@@ -43,10 +43,14 @@ def import_mt(cache, number=1, chapter=1):
     return words
 
 
-def import_lxx(cache, morphology, number=1, chapter=1):
+def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None):
     root = ET.parse(cache / "swete-genesis.xml")
     chapter_node = root.find(f".//{{*}}div[@subtype='chapter'][@n='{chapter}']")
-    verse = chapter_node.find(f"./{{*}}div[@subtype='verse'][@n='{number}']/{{*}}p")
+    verse_node = chapter_node.find(f"./{{*}}div[@subtype='verse'][@n='{number}']")
+    paragraphs = verse_node.findall("./{*}p")
+    if paragraph is None and len(paragraphs) != 1:
+        raise ValueError(f"Genesis {chapter}:{number} needs an explicit paragraph selection")
+    verse = paragraphs[0 if paragraph is None else paragraph - 1]
     if any(child.tag.rsplit("}", 1)[-1] not in {"lb", "pb", "note"} for child in verse):
         raise ValueError(f"Unexpected Genesis {chapter}:{number} TEI markup")
     text = (verse.text or "") + "".join(child.tail or "" for child in verse)
@@ -78,8 +82,12 @@ def add_surface(text, surface, space):
     return text + surface, start
 
 
-def build_verse(corpus, draft, words, number=1, chapter=1):
+def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None):
     verse_id = f"{corpus}/{draft['edition']}/Gen/{chapter}/{number}"
+    native_reference = f"Gen {chapter}:{number}"
+    if paragraph is not None:
+        verse_id += f"/p{paragraph}"
+        native_reference += f" (paragraph {paragraph})"
     source_text, source_tokens, component_ids = "", [], {}
     punctuation = 0
     for upstream, language, parts, morphology in words:
@@ -137,7 +145,7 @@ def build_verse(corpus, draft, words, number=1, chapter=1):
                                    status="omitted" if reference in omissions else "linked",
                                    reason=omissions.get(reference)))
         layers[layer] = dict(text=text, tokens=tokens)
-    return dict(id=verse_id, native_reference=f"Gen {chapter}:{number}", source_text=source_text,
+    return dict(id=verse_id, native_reference=native_reference, source_text=source_text,
                 source_tokens=source_tokens, layers=layers, edges=edges, accounting=accounting,
                 revision=1, review="draft", notes=draft["notes"])
 
@@ -199,20 +207,24 @@ def build(cache, chapter_batch=False):
             drafts.update(batch)
         for (chapter, number), entry in sorted(drafts.items()):
             mt_words = import_mt(cache, number, chapter)
-            lxx_words = import_lxx(cache, entry["lxx"]["morphology"], number, chapter)
+            greek_ref = entry["lxx"].get("source_ref", [chapter, number, None])
+            greek_chapter, greek_number, paragraph = greek_ref
+            lxx_words = import_lxx(cache, entry["lxx"]["morphology"], greek_number,
+                                   greek_chapter, paragraph)
             mt_draft, lxx_draft = entry["mt"], entry["lxx"]
             if "edition" not in mt_draft:
                 mt_draft = expand_authoring(mt_draft, mt_words, "wlc")
                 lxx_draft = expand_authoring(lxx_draft, lxx_words, "swete")
             mt = build_verse("mt", mt_draft, mt_words, number, chapter)
-            lxx = build_verse("lxx", lxx_draft, lxx_words, number, chapter)
+            lxx = build_verse("lxx", lxx_draft, lxx_words, greek_number, greek_chapter, paragraph)
             mt["source_artifact"] = manifest["wlc-genesis.xml"]
             lxx["source_artifact"] = manifest["swete-genesis.xml"]
             lxx["data_license"] = "https://creativecommons.org/licenses/by-sa/4.0/"
             verses.extend([mt, lxx])
             correspondence.append(dict(mapping_id=f"gen-{chapter}-{number}", mt=[mt["id"]], lxx=[lxx["id"]],
                                        relation="equivalent", scope="canonical",
-                                       provenance="pilot editorial mapping", review="draft"))
+                                       provenance=entry.get("mapping_provenance", "pilot editorial mapping"),
+                                       review="draft"))
     return dict(schema_version=1, text_version=1, canonicalization_version=1,
                 verses=verses, correspondence=correspondence)
 

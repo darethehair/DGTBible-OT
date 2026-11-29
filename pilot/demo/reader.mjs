@@ -94,6 +94,12 @@ function renderPassages(verses, correspondence) {
         const reference = pair[0].native_reference.replace(/^Gen /, "Genesis ");
         card.querySelector("h1").textContent = reference;
         card.querySelector("main").replaceChildren(...pair.map(renderVerse));
+        if (pair[1].native_reference !== pair[0].native_reference) {
+            const note = document.createElement("p");
+            note.className = "hint";
+            note.textContent = `Swete reference: ${pair[1].native_reference.replace(/^Gen /, "Genesis ")}`;
+            card.querySelector("main section:last-child h2").after(note);
+        }
         if (index) {
             card.querySelector("footer")?.remove();
             template.parentElement.append(card);

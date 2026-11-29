@@ -116,3 +116,11 @@ if (verses.length >= 68) {
         assert.ok(!highlight(verse, second.id).has(first.id));
     }
 }
+
+if (verses.length >= 112) {
+    const greek = verses.find(verse => verse.id === "lxx/swete/Gen/3/1/p1");
+    assert.ok(greek);
+    assert.equal(greek.native_reference, "Gen 3:1 (paragraph 1)");
+    assert.ok(greek.layers.direct.text.includes("were naked"));
+    assert.ok(!greek.source_text.includes("ὄφις"));
+}
