@@ -17,7 +17,7 @@
   "mt":{
    "transliteration":"hă|lôʾ|ʾim|têṭîḇ|śəʾēṯ|wə|ʾim|lōʾ|ṯêṭîḇ|la|ppeṯaḥ|ḥaṭṭāʾṯ|rōḇēṣ|wə|ʾēle|ḵā|təšûqāṯ|ô|wə|ʾattā|timšol|b|ô",
    "literal":"question|not|if|you do well|lifting|and|if|not|you do well|at the|entrance|sin|crouches|and|toward|you|desire|its|and|you|will rule|over|it",
-   "direct":"3:If|4:you do well|,|+:will there~English support for the Hebrew nominal clause|2:not|+:be~English copula in the Hebrew nominal clause|5:a lifting up|?|6:But|7:if|+:you do~English auxiliary construction|8:not|9:do well|,|12:sin|13:is crouching|10:at the|11:entrance|.|14:And|18:its|17:desire|+:is~English copula in the Hebrew verbless clause|15:toward|16:you|,|19:and|20:you|21:will rule|22:over|23:it|.”",
+   "direct":"3:If|4:you do well|,|+:will there~English support for the Hebrew nominal clause|2:not|+:be~English copula in the Hebrew nominal clause|5:a lifting up|?|6:But|7:if|9:you do|8:not|9:act well|,|12:sin|13:is crouching|10:at the|11:entrance|.|14:And|18:its|17:desire|+:is~English copula in the Hebrew verbless clause|15:toward|16:you|,|19:and|20:you|21:will rule|22:over|23:it|.”",
    "omit":{"1":"Hebrew interrogative prefix is realized by English question word order"},
    "notes":["The compressed Hebrew expression lifting up has no explicit object. It may suggest an uplifted face or acceptance. The draft leaves that open."]
   },

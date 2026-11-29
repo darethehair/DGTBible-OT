@@ -83,3 +83,5 @@ Original experimental Genesis 1 document remains external; exact HTML SHA256 741
 2026-11-29 Genesis 4:17–20 draft batch, based on b625bf0c47a8901556bbd1d48ea9dd3e5c46549c. Preserved both source genealogies, including the two Hebrew spellings in 4:18 and the Greek names. Build and alignment regressions passed for 200 Genesis records plus Daniel. Resume at Genesis 4:21.
 
 2026-11-29 Genesis 4:21–26 draft batch, based on verified 3f6d17da371519cc2bb19ffb9cc0088c992f9301. Completed chapter 4 draft in both traditions, including the TEI's verse-embedded poetry lines. Preserved the musical instruments, names and the different final clauses in 4:26. Build, spans, coverage and highlights passed on 212 Genesis records and Daniel. Next: separate linguistic review of Genesis 4, using the pinned digital editions only.
+
+2026-11-29 Genesis 4 separate AI review after a42dad269481c03d0f2325f50c295457624eaeb6. Completed and reviewed Genesis 4 in both traditions from the pinned files. See docs/GENESIS-4-PILOT-REVIEW.md. Owner directs that printed scan comparison is not required for this draft work. Resume at Genesis 5:1. No formal certification or production integration.
