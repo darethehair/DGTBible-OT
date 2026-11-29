@@ -58,9 +58,14 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None):
     if paragraph is None and len(paragraphs) != 1:
         raise ValueError(f"Genesis {chapter}:{number} needs an explicit paragraph selection")
     verse = paragraphs[0 if paragraph is None else paragraph - 1]
-    if any(child.tag.rsplit("}", 1)[-1] not in {"lb", "pb", "note"} for child in verse):
+    if any(child.tag.rsplit("}", 1)[-1] not in {"lb", "pb", "note", "l"} for child in verse):
         raise ValueError(f"Unexpected Genesis {chapter}:{number} TEI markup")
-    text = (verse.text or "") + "".join(child.tail or "" for child in verse)
+    fragments = [verse.text or ""]
+    for child in verse:
+        if child.tag.endswith("}l"):
+            fragments.extend((" ", "".join(child.itertext()), " "))
+        fragments.append(child.tail or "")
+    text = "".join(fragments)
     parses = iter(morphology)
     words = []
     index = 0
