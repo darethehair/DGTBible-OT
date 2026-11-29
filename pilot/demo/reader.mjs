@@ -2,13 +2,13 @@ import { highlight } from "./highlight.mjs";
 
 const main = document.querySelector("main");
 const titles = ["Hebrew MT", "Greek LXX"];
-const layers = [
-    ["transliteration", "Transliteration"],
-    ["literal", "Literal English"],
-    ["direct", "Direct English"],
+const traditions = [
+    { name: "Hebrew", sourceLabel: "Hebrew · MT", language: "hbo", direction: "rtl" },
+    { name: "Greek", sourceLabel: "Greek · LXX", language: "grc", direction: "ltr" },
 ];
 
 function renderVerse(verse, index) {
+    const tradition = traditions[index];
     const section = document.createElement("section");
     const title = document.createElement("h2");
     title.textContent = titles[index];
@@ -61,7 +61,13 @@ function renderVerse(verse, index) {
 
     row(verse.source_text, verse.source_tokens.flatMap(word =>
         word.components.length ? word.components : [word]
-    ), "original", "Original", index === 0 ? "hbo" : "grc", index === 0 ? "rtl" : "ltr");
+    ), "original", tradition.sourceLabel, tradition.language, tradition.direction);
+
+    const layers = [
+        ["transliteration", "Transliteration"],
+        ["literal", `Literal ${tradition.name}-Order English`],
+        ["direct", `Direct ${tradition.name} Translation`],
+    ];
     for (const [key, label] of layers) {
         const { text, tokens } = verse.layers[key];
         row(text, tokens, key, label, key === "transliteration" ? "und-Latn" : "en", "ltr");
