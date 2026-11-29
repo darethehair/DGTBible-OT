@@ -47,13 +47,16 @@ def import_lxx(cache, morphology, number=1):
     root = ET.parse(cache / "swete-genesis.xml")
     chapter = root.find(".//{*}div[@subtype='chapter'][@n='1']")
     verse = chapter.find(f"./{{*}}div[@subtype='verse'][@n='{number}']/{{*}}p")
-    if any(child.tag.rsplit("}", 1)[-1] not in {"lb", "note"} for child in verse):
+    if any(child.tag.rsplit("}", 1)[-1] not in {"lb", "pb", "note"} for child in verse):
         raise ValueError(f"Unexpected Genesis 1:{number} TEI markup")
     text = (verse.text or "") + "".join(child.tail or "" for child in verse)
     parses = iter(morphology)
     words = []
     index = 0
     for chunk in text.split():
+        if chunk.startswith("§"):
+            words.append((None, None, [("§", None, None)], None))
+            chunk = chunk[1:]
         end = len(chunk)
         while end and unicodedata.category(chunk[end - 1]).startswith("P"):
             end -= 1
