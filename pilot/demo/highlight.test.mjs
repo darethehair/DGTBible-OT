@@ -136,3 +136,17 @@ if (verses.length >= 112) {
         assert.ok(highlight(greek, target.id).has(id));
     }
 }
+
+if (verses.length >= 118) {
+    const first = verses.find(verse => verse.id === "lxx/swete/Gen/3/1/p1");
+    const second = verses.find(verse => verse.id === "lxx/swete/Gen/3/1/p2");
+    assert.ok(first && second);
+    assert.ok(!first.source_text.includes("ὄφις"));
+    assert.ok(second.source_text.includes("ὄφις"));
+    assert.ok(!second.source_text.includes("γυμνοί"));
+    const death = verses.find(verse => verse.id === "mt/wlc/Gen/3/3");
+    const suffix = death.source_tokens.at(-2).components.at(-1);
+    assert.equal(suffix.morphology, "Sn");
+    assert.equal(suffix.lemma_id, null);
+    assert.ok(![...highlight(death, suffix.id)].some(id => id.includes("/direct/")));
+}

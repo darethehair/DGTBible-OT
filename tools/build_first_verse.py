@@ -22,13 +22,13 @@ def import_mt(cache, number=1, chapter=1):
             language, morphology = "hbo", element.attrib["morph"]
             lemmas = element.attrib["lemma"].split("/")
             tags = morphology[1:].split("/")
-            # OSHB gives the lexical lemma to the host, leaving pronominal suffixes unnumbered.
+            # OSHB gives the lexical lemma to the host, leaving pronominal suffixes and paragogic nun unnumbered.
             if len(lemmas) != len(parts):
-                lexical_tags = [tag for tag in tags if not tag.startswith("Sp")]
+                lexical_tags = [tag for tag in tags if not (tag.startswith("Sp") or tag == "Sn")]
                 if len(lemmas) != len(lexical_tags):
                     raise ValueError(f"Unexpected OSHB lemma segmentation for {element.attrib['id']}")
                 lexical = iter(lemmas)
-                lemmas = [None if tag.startswith("Sp") else next(lexical) for tag in tags]
+                lemmas = [None if tag.startswith("Sp") or tag == "Sn" else next(lexical) for tag in tags]
             components = [
                 (part, "oshb:" + lemma if lemma else None, morph)
                 for part, lemma, morph in zip(parts, lemmas, tags, strict=True)
@@ -119,7 +119,7 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None):
                                         for c in fragment) else "word"
             targets = []
             for surface in fragment.split():
-                space = (kind == "word" and not text.endswith(("“", "—"))) or surface == "“"
+                space = (kind == "word" and not text.endswith(("“", "‘", "—"))) or surface in {"“", "‘"}
                 text, start = add_surface(text, surface, space)
                 target = f"{verse_id}/{layer}/{len(tokens) + 1}"
                 targets.append(target)
