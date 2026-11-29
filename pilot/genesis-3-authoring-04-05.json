@@ -3,14 +3,14 @@
   "mt":{
    "transliteration":"wa|yyōʾmer|ha|nnāḥāš|ʾel|hā|ʾiššā|lōʾ|môṯ|təmûṯû|n",
    "literal":"And|said|the|serpent|to|the|woman|not|dying|you all shall die|~No separate English expression for the ending n",
-   "direct":"1:And|3:the|4:serpent|2:said|5:to|6:the|7:woman|,|“|10:You all shall|8:not|9:surely|10:die|.",
+   "direct":"1:And|3:the|4:serpent|2:said|5:to|6:the|7:woman|,|“|10:You all shall|9:surely|8:not|10:die|.",
    "omit":{"11":"No separate English expression for the ending n"}
   },
   "lxx":{
    "morphology":[["καί","CONJ"],["λέγω","V.AOR.ACT.IND.3SG"],["ὁ","ART.NOM.SG.M"],["ὄφις","N.NOM.SG.M"],["ὁ","ART.DAT.SG.F"],["γυνή","N.DAT.SG.F"],["οὐ","PARTICLE.NEG"],["θάνατος","N.DAT.SG.M"],["ἀποθνῄσκω","V.FUT.MID.IND.2PL"]],
    "transliteration":"kai|eipen|ho|ophis|tēi|gynaiki|Ou|thanatōi|apothaneisthe",
    "literal":"And|said|the|serpent|to the|woman|not|with death|you all shall die",
-   "direct":"1:And|3:the|4:serpent|2:said|5:to the|6:woman|,|“|9:You all shall|7:not|8:surely|9:die|."
+   "direct":"1:And|3:the|4:serpent|2:said|5:to the|6:woman|,|“|9:You all shall|8:surely|7:not|9:die|."
   }
  },
  "5":{

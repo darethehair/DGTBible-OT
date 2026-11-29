@@ -25,7 +25,7 @@
    "morphology":[["καί","CONJ"],["λέγω","V.AOR.ACT.IND.3SG"],["κύριος","N.NOM.SG.M"],["ὁ","ART.NOM.SG.M"],["θεός","N.NOM.SG.M"],["ἰδού","PARTICLE"],["Ἀδάμ","PROPN"],["γίνομαι","V.PRF.ACT.IND.3SG"],["ὡς","CONJ"],["εἷς","NUM.NOM.SG.M"],["ἐκ","PREP"],["ἐγώ","PRON.GEN.1PL"],["ὁ","ART.GEN.SG.N"],["γινώσκω","V.PRES.ACT.INF"],["καλός","ADJ.ACC.SG.N"],["καί","CONJ"],["πονηρός","ADJ.ACC.SG.N"],["καί","CONJ"],["νῦν","ADV"],["μή","PARTICLE.NEG"],["ποτέ","ADV"],["ἐκτείνω","V.AOR.ACT.SBJV.3SG"],["ὁ","ART.ACC.SG.F"],["χείρ","N.ACC.SG.F"],["καί","CONJ"],["λαμβάνω","V.AOR.ACT.SBJV.3SG"],["ὁ","ART.GEN.SG.N"],["ξύλον","N.GEN.SG.N"],["ὁ","ART.GEN.SG.F"],["ζωή","N.GEN.SG.F"],["καί","CONJ"],["ἐσθίω","V.AOR.ACT.SBJV.3SG"],["καί","CONJ"],["ζάω","V.FUT.MID.IND.3SG"],["εἰς","PREP"],["ὁ","ART.ACC.SG.M"],["αἰών","N.ACC.SG.M"]],
    "transliteration":"Kai|eipen|Kyrios|ho|theos|Idou|Adam|gegonen|hōs|heis|ex|hēmōn|tou|ginōskein|kalon|kai|ponēron|kai|nyn|mē|pote|ekteinēi|tēn|cheira|kai|labēi|tou|xylou|tēs|zōēs|kai|phagēi|kai|zēsetai|eis|ton|aiōna",
    "literal":"And|said|Lord|the|God|look|Adam|has become|like|one|from|us|of the|knowing|good|and|evil|and|now|not|ever|he stretch out|the|hand|and|take|of the|tree|of the|life|and|eat|and|he will live|into|the|age",
-   "direct":"1:And|3:the Lord|5:God|2:said|,|“|6:Look|,|7:Adam|8:has become|9:like|10:one|11:of|12:us|,|13:in|14:knowing|15:good|16:and|17:evil|.|18:And|19:now|,|20,21:lest|22:he stretch out|23:his|24:hand|25:and|26:take|27:from the|28:tree|29:of|30:life|31:and|32:eat|,|33:and|34:he will live|35,36,37:forever|.”",
+   "direct":"1:And|3:the Lord|5:God|2:said|,|“|6:Look|,|7:Adam|8:has become|9:like|10:one|11:of|12:us|,|13:in|14:knowing|15:good|16:and|17:evil|.|18:And|19:now|,|20,21:he might|22:stretch out|23:his|24:hand|25:and|26:take|27:from the|28:tree|29:of|30:life|31:and|32:eat|,|33:and|34:he will live|35,36,37:forever|.”",
    "omit":{"4":"Article before God unexpressed in English"}
   }
  },
@@ -49,7 +49,7 @@
   "mt":{
    "transliteration":"wa|yəḡāreš|ʾeṯ|hā|ʾāḏām|wa|yyaškēn|mi|qqeḏem|lə|ḡan|ʿēḏen|ʾeṯ|ha|kəruḇîm|wə|ʾēṯ|lahaṭ|ha|ḥereḇ|ha|mmiṯhappeḵeṯ|li|šəmōr|ʾeṯ|dereḵ|ʿēṣ|ha|ḥayyîm",
    "literal":"And|drove out|~Direct-object marker|the|human|and|stationed|from|east|of|garden of|Eden|~Direct-object marker|the|cherubim|and|~Direct-object marker|flame of|the|sword|the|turning|to|guard|~Direct-object marker|way to|tree of|the|life",
-   "direct":"1:And|2:he drove out|4:the|5:human|,|6:and|7:stationed|14:the|15:cherubim|16:and|+:the~English article for the construct noun|18:flame of|19:the|20:sword|22:that turned|8,9:east|10:of|+:the~English article for the construct noun|11:garden of|12:Eden|,|23:to|24:guard|+:the~English article for the construct noun|26:way to|+:the~English article for the construct noun|27:tree of|29:life|.",
+   "direct":"1:And|2:he drove out|4:the|5:human|,|6:and|7:stationed|8,9:east|10:of|+:the~English article for the construct noun|11:garden of|12:Eden|14:the|15:cherubim|16:and|+:the~English article for the construct noun|18:flame of|19:the|20:sword|22:that turned|,|23:to|24:guard|+:the~English article for the construct noun|26:way to|+:the~English article for the construct noun|27:tree of|29:life|.",
    "omit":{"3":"Direct-object marker","13":"Direct-object marker","17":"Direct-object marker","21":"Article of the attributive participle is unexpressed in the English relative clause","25":"Direct-object marker","28":"Hebrew article before life unexpressed in the English tree name"}
   },
   "lxx":{

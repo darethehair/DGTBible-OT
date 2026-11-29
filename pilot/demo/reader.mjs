@@ -82,6 +82,19 @@ function renderVerse(verse, index) {
         const { text, tokens } = verse.layers[key];
         row(text, tokens, key, label, key === "transliteration" ? "und-Latn" : "en", "ltr");
     }
+    if (verse.notes.length) {
+        const details = document.createElement("details");
+        details.className = "verse-notes";
+        const summary = document.createElement("summary");
+        summary.textContent = "Translation notes";
+        details.append(summary);
+        for (const note of verse.notes) {
+            const paragraph = document.createElement("p");
+            paragraph.textContent = note;
+            details.append(paragraph);
+        }
+        section.append(details);
+    }
     return section;
 }
 

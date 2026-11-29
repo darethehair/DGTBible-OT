@@ -3,22 +3,22 @@
   "mt":{
    "transliteration":"wa|yyōʾmer|mî|higgîḏ|lə|ḵā|kî|ʿêrōm|ʾattā|hă|min|hā|ʿēṣ|ʾăšer|ṣiwwîṯî|ḵā|lə|ḇiltî|ʾăḵol|mimme|nnû|ʾāḵāltā",
    "literal":"And|he said|who|told|to|you|that|naked|you|question|from|the|tree|that|I commanded|you|to|not|eat|from|it|you ate",
-   "direct":"1:And|2:he said|,|“|3:Who|4:told|6:you|7:that|9:you|+:were~English copula in the Hebrew verbless clause|8:naked|?|10:Did|22:you eat|11:from|12:the|13:tree|14:that|15:I commanded|16:you|18:not|17:to|19:eat|?”",
-   "omit":{"5":"Hebrew indirect object construction is rendered as English told you","20":"Second from expression absorbed in the earlier English phrase","21":"Resumptive object unexpressed after the fruit clause is reordered"}
+   "direct":"1:And|2:he said|,|“|3:Who|4:told|6:you|7:that|9:you|+:were~English copula in the Hebrew verbless clause|8:naked|?|10:Did|22:you eat|11:from|12:the|13:tree|14:that|15:I commanded|16:you|18:not|17:to|19:eat|20:from|?”",
+   "omit":{"5":"Hebrew indirect object construction is rendered as English told you","21":"Resumptive object unexpressed after the fruit clause is reordered"}
   },
   "lxx":{
    "morphology":[["καί","CONJ"],["λέγω","V.AOR.ACT.IND.3SG"],["αὐτός","PRON.DAT.SG.M"],["τίς","INT.NOM.SG.M"],["ἀναγγέλλω","V.AOR.ACT.IND.3SG"],["σύ","PRON.DAT.2SG"],["ὅτι","CONJ"],["γυμνός","ADJ.NOM.SG.M"],["εἰμί","V.PRES.ACT.IND.2SG"],["εἰ","CONJ"],["μή","PARTICLE.NEG"],["ἀπό","PREP"],["ὁ","ART.GEN.SG.N"],["ξύλον","N.GEN.SG.N"],["ὅς","REL.GEN.SG.N"],["ἐντέλλομαι","V.AOR.MID.IND.1SG"],["σύ","PRON.DAT.2SG"],["οὗτος","DEM.GEN.SG.N"],["μόνος","ADJ.GEN.SG.N"],["μή","PARTICLE.NEG"],["ἐσθίω","V.AOR.ACT.INF"],["ἀπό","PREP"],["αὐτός","PRON.GEN.SG.N"],["ἐσθίω","V.AOR.ACT.IND.2SG"]],
    "transliteration":"kai|eipen|autōi|Tis|anēngeilen|soi|hoti|gymnos|ei|ei|mē|apo|tou|xylou|hou|eneteilamēn|soi|toutou|monou|mē|phagein|apʼ|autou|ephages",
    "literal":"And|he said|to him|who|told|you|that|naked|you are|if|not|from|the|tree|which|I commanded|you|this|alone|not|to eat|from|it|you ate",
-   "direct":"1:And|2:he said|3:to him|,|“|4:Who|5:told|6:you|7:that|9:you are|8:naked|?|10,11:Could it be that|24:you ate|12:from|18:this|19:one|14:tree|15:that|16:I commanded|17:you|20:not|21:to eat|?”",
-   "omit":{"13":"English demonstrative supplies definiteness","22":"Second from expression absorbed in the earlier English phrase","23":"Resumptive object unexpressed after the tree is introduced"}
+   "direct":"1:And|2:he said|3:to him|,|“|4:Who|5:told|6:you|7:that|9:you are|8:naked|?|10,11:Could it be that|24:you ate|12:from|18:this|19:one|14:tree|15:that|16:I commanded|17:you|20:not|21:to eat|22:from|?”",
+   "omit":{"13":"English demonstrative supplies definiteness","23":"Resumptive object unexpressed after the tree is introduced"}
   }
  },
  "12":{
   "mt":{
    "transliteration":"wa|yyōʾmer|hā|ʾāḏām|hā|ʾiššā|ʾăšer|nāṯattā|ʿimmāḏ|î|hîʾ|nāṯənā|l|î|min|hā|ʿēṣ|wā|ʾōḵēl",
    "literal":"And|said|the|human|the|woman|whom|you gave|with|me|she|gave|to|me|from|the|tree|and|I ate",
-   "direct":"1:And|3:the|4:human|2:said|,|“|5:The|6:woman|7:whom|8:you gave|9:to be with|10:me|,|11:she|12:gave|13:to|14:me|+:something~English object supplied from the following phrase|15:from|16:the|17:tree|,|18:and|19:I ate|.”"
+   "direct":"1:And|3:the|4:human|2:said|,|“|5:The|6:woman|7:whom|8:you gave|9:to be with|10:me|,|11:she|12:gave|+:something~English object supplied from the following phrase|15:from|16:the|17:tree|13:to|14:me|,|18:and|19:I ate|.”"
   },
   "lxx":{
    "morphology":[["καί","CONJ"],["λέγω","V.AOR.ACT.IND.3SG"],["ὁ","ART.NOM.SG.M"],["Ἀδάμ","PROPN"],["ὁ","ART.NOM.SG.F"],["γυνή","N.NOM.SG.F"],["ὅς","REL.ACC.SG.F"],["δίδωμι","V.AOR.ACT.IND.2SG"],["μετά","PREP"],["ἐγώ","PRON.GEN.1SG"],["οὗτος","DEM.NOM.SG.F"],["ἐγώ","PRON.DAT.1SG"],["δίδωμι","V.AOR.ACT.IND.3SG"],["ἀπό","PREP"],["ὁ","ART.GEN.SG.N"],["ξύλον","N.GEN.SG.N"],["καί","CONJ"],["ἐσθίω","V.AOR.ACT.IND.1SG"]],
