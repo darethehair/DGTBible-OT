@@ -4,7 +4,7 @@ Open-source direct translations of the Hebrew, Aramaic and Greek Old Testament, 
 
 **Status: foundational planning and experimental research. No certified OT translation or production integration yet.**
 
-The pilot is paused at the [Greek source licensing decision](docs/SOURCE-PINS.md#pilot-audit-decision-pending).
+The pilot is paused at the [Greek source licensing decision](docs/SOURCE-PINS.md#pilot-audit-decision-pending). The [Swete evaluation](docs/SWETE-EVALUATION.md) is available for owner review.
 
 ## Scope
 
