@@ -12,9 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 LAYERS = ("transliteration", "literal", "direct")
 
 
-def import_mt(cache, number=1):
+def import_mt(cache, number=1, chapter=1):
     root = ET.parse(cache / "wlc-genesis.xml")
-    verse = root.find(f".//{{*}}verse[@osisID='Gen.1.{number}']")
+    verse = root.find(f".//{{*}}verse[@osisID='Gen.{chapter}.{number}']")
     words = []
     for element in verse:
         if element.tag.endswith("}w"):
@@ -43,12 +43,12 @@ def import_mt(cache, number=1):
     return words
 
 
-def import_lxx(cache, morphology, number=1):
+def import_lxx(cache, morphology, number=1, chapter=1):
     root = ET.parse(cache / "swete-genesis.xml")
-    chapter = root.find(".//{*}div[@subtype='chapter'][@n='1']")
-    verse = chapter.find(f"./{{*}}div[@subtype='verse'][@n='{number}']/{{*}}p")
+    chapter_node = root.find(f".//{{*}}div[@subtype='chapter'][@n='{chapter}']")
+    verse = chapter_node.find(f"./{{*}}div[@subtype='verse'][@n='{number}']/{{*}}p")
     if any(child.tag.rsplit("}", 1)[-1] not in {"lb", "pb", "note"} for child in verse):
-        raise ValueError(f"Unexpected Genesis 1:{number} TEI markup")
+        raise ValueError(f"Unexpected Genesis {chapter}:{number} TEI markup")
     text = (verse.text or "") + "".join(child.tail or "" for child in verse)
     parses = iter(morphology)
     words = []
@@ -67,7 +67,7 @@ def import_lxx(cache, morphology, number=1):
         if end < len(chunk):
             words.append((None, None, [(chunk[end:], None, None)], None))
     if next(parses, None) is not None:
-        raise ValueError(f"Unused morphology for Genesis 1:{number}")
+        raise ValueError(f"Unused morphology for Genesis {chapter}:{number}")
     return words
 
 
@@ -78,8 +78,8 @@ def add_surface(text, surface, space):
     return text + surface, start
 
 
-def build_verse(corpus, draft, words, number=1):
-    verse_id = f"{corpus}/{draft['edition']}/Gen/1/{number}"
+def build_verse(corpus, draft, words, number=1, chapter=1):
+    verse_id = f"{corpus}/{draft['edition']}/Gen/{chapter}/{number}"
     source_text, source_tokens, component_ids = "", [], {}
     punctuation = 0
     for upstream, language, parts, morphology in words:
@@ -137,7 +137,7 @@ def build_verse(corpus, draft, words, number=1):
                                    status="omitted" if reference in omissions else "linked",
                                    reason=omissions.get(reference)))
         layers[layer] = dict(text=text, tokens=tokens)
-    return dict(id=verse_id, native_reference=f"Gen 1:{number}", source_text=source_text,
+    return dict(id=verse_id, native_reference=f"Gen {chapter}:{number}", source_text=source_text,
                 source_tokens=source_tokens, layers=layers, edges=edges, accounting=accounting,
                 revision=1, review="draft", notes=draft["notes"])
 
@@ -188,28 +188,29 @@ def build(cache, chapter_batch=False):
                            relation="equivalent", scope="canonical",
                            provenance="pilot editorial mapping", review="draft")]
     if chapter_batch:
-        drafts = json.loads((ROOT / "pilot/genesis-1-2-3.json").read_text(encoding="utf-8"))
-        for path in sorted((ROOT / "pilot").glob("genesis-1-authoring-*.json")):
-            batch = json.loads(path.read_text(encoding="utf-8"))
+        first_batch = json.loads((ROOT / "pilot/genesis-1-2-3.json").read_text(encoding="utf-8"))
+        drafts = {(1, int(number)): entry for number, entry in first_batch.items()}
+        for path in sorted((ROOT / "pilot").glob("genesis-*-authoring-*.json")):
+            chapter = int(path.name.split("-")[1])
+            batch = {(chapter, int(number)): entry for number, entry in
+                     json.loads(path.read_text(encoding="utf-8")).items()}
             if drafts.keys() & batch.keys():
                 raise ValueError(f"Duplicate verse in {path.name}")
             drafts.update(batch)
-        for key in sorted(drafts, key=int):
-            entry = drafts[key]
-            number = int(key)
-            mt_words = import_mt(cache, number)
-            lxx_words = import_lxx(cache, entry["lxx"]["morphology"], number)
+        for (chapter, number), entry in sorted(drafts.items()):
+            mt_words = import_mt(cache, number, chapter)
+            lxx_words = import_lxx(cache, entry["lxx"]["morphology"], number, chapter)
             mt_draft, lxx_draft = entry["mt"], entry["lxx"]
             if "edition" not in mt_draft:
                 mt_draft = expand_authoring(mt_draft, mt_words, "wlc")
                 lxx_draft = expand_authoring(lxx_draft, lxx_words, "swete")
-            mt = build_verse("mt", mt_draft, mt_words, number)
-            lxx = build_verse("lxx", lxx_draft, lxx_words, number)
+            mt = build_verse("mt", mt_draft, mt_words, number, chapter)
+            lxx = build_verse("lxx", lxx_draft, lxx_words, number, chapter)
             mt["source_artifact"] = manifest["wlc-genesis.xml"]
             lxx["source_artifact"] = manifest["swete-genesis.xml"]
             lxx["data_license"] = "https://creativecommons.org/licenses/by-sa/4.0/"
             verses.extend([mt, lxx])
-            correspondence.append(dict(mapping_id=f"gen-1-{number}", mt=[mt["id"]], lxx=[lxx["id"]],
+            correspondence.append(dict(mapping_id=f"gen-{chapter}-{number}", mt=[mt["id"]], lxx=[lxx["id"]],
                                        relation="equivalent", scope="canonical",
                                        provenance="pilot editorial mapping", review="draft"))
     return dict(schema_version=1, text_version=1, canonicalization_version=1,

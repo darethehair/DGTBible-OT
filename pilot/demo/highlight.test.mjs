@@ -69,8 +69,8 @@ for (const verse of verses) {
 }
 console.log(`Exact highlight sets and Unicode spans passed for ${verses.length} verse records.`);
 
-if (verses.length === 62) {
-    assert.equal(new Set(verses.map(verse => verse.id)).size, 62);
+if (verses.length >= 62) {
+    assert.equal(new Set(verses.map(verse => verse.id)).size, verses.length);
     for (const verse of verses) {
         const components = new Set(verse.source_tokens.flatMap(word => word.components.map(c => c.id)));
         for (const [key, layer] of Object.entries(verse.layers)) {
@@ -97,8 +97,22 @@ if (verses.length === 62) {
             }
         }
     }
-    const swete31 = verses.at(-1);
+    const swete31 = verses[61];
     assert.equal(swete31.source_text.match(/ἡμέρα/g).length, 2);
     assert.equal(swete31.layers.direct.tokens.filter(token => token.surface === "day").length, 1);
-    console.log("Full Genesis 1 occurrence accounting and supplied-word checks passed.");
+    console.log("Full chapter-batch occurrence accounting and supplied-word checks passed.");
+}
+
+if (verses.length >= 68) {
+    const mt = verses.find(verse => verse.id === "mt/wlc/Gen/2/2");
+    const lxx = verses.find(verse => verse.id === "lxx/swete/Gen/2/2");
+    const ordinals = verse => verse.layers.direct.tokens.filter(token =>
+        token.surface === "sixth" || token.surface === "seventh");
+    assert.deepEqual(ordinals(mt).map(token => token.surface), ["seventh", "seventh"]);
+    assert.deepEqual(ordinals(lxx).map(token => token.surface), ["sixth", "seventh"]);
+    for (const verse of [mt, lxx]) {
+        const [first, second] = ordinals(verse);
+        assert.ok(!highlight(verse, first.id).has(second.id));
+        assert.ok(!highlight(verse, second.id).has(first.id));
+    }
 }

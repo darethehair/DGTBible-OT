@@ -15,9 +15,9 @@ The Greek pilot data is CC BY-SA 4.0 and includes changes to the First1KGreek da
 
 The default command builds the first-verse fixture. The chapter build is experimental and has a separate review report.
 
-Add `--chapter-batch` to the build command to preview the complete Genesis 1 draft. The test command checks extra regressions when those verses are present.
+Add `--chapter-batch` to the build command to preview the complete Genesis 1 and current Genesis 2 draft. The test command checks extra regressions when those verses are present.
 
-For new verse pairs, `genesis-1-authoring-*.json` uses one pipe-delimited
+For new verse pairs, `genesis-*-authoring-*.json` uses one pipe-delimited
 transliteration and literal-English slot per pinned source component, in
 source order. Use `~reason` for a literal omission. Write direct English in
 reading order using `slot:text`, plain punctuation, or `+:text~reason` for
