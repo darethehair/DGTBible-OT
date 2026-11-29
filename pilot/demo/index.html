@@ -4,29 +4,76 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Genesis 1:1 | DGTBible-OT pilot</title>
 <style>
-:root{color-scheme:light dark;font:100% system-ui;--accent:#164b93;--selected:#dceaff;--line:#c4c9d1}
-@media(prefers-color-scheme:dark){:root{--accent:#9ecaff;--selected:#234a75;--line:#606670}}
-body{max-width:65rem;margin:auto;padding:1.4rem}
-h1,h2{color:var(--accent)}
-main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
-@media(max-width:43rem){main{grid-template-columns:1fr}}
-section{border:1px solid var(--line);border-radius:.7rem;padding:1rem}
-button{font:inherit;padding:.15em;border:0;background:transparent;color:inherit;cursor:pointer}
-button:focus-visible{outline:2px solid var(--accent)}
-.active{background:var(--selected);color:var(--accent)}
-[dir=rtl]{font-size:1.65rem}
-[dir=rtl] button{padding:.1em 0}
-small{display:block;margin-top:.8rem}
+:root {
+    color-scheme: light dark;
+    font: 100%/1.5 system-ui, sans-serif;
+    --page: #f3f5f7; --card: #fff; --ink: #20252b; --muted: #526173;
+    --accent: #245fa8; --selected: #dceaff; --line: #d3d9e0; --literal: #f0f3f6;
+    --serif: "Noto Serif", Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --page: #17191b; --card: #1d1f21; --ink: #f3f4f6; --muted: #adb8c6;
+        --accent: #79adff; --selected: #24374d; --line: #363a3f; --literal: #24272a;
+    }
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: clamp(.75rem, 3vw, 2rem); background: var(--page); color: var(--ink); }
+.study-card {
+    max-width: 66rem; margin: auto; padding: clamp(1rem, 2.5vw, 1.4rem);
+    background: var(--card); border: 1px solid var(--line); border-radius: 1rem;
+    box-shadow: 0 .4rem 1.4rem #0002;
+}
+.verse-header { display: flex; align-items: baseline; flex-wrap: wrap; gap: .55rem; }
+h1 { margin: 0; font: bold 1.55rem/1.25 var(--serif); }
+.badge {
+    padding: .12rem .45rem; border-radius: .3rem;
+    background: var(--selected); color: var(--accent); font-size: .7rem; font-weight: 750;
+}
+.hint { margin: .5rem 0 1rem; color: var(--muted); font-size: .85rem; }
+main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+section + section { border-inline-start: 1px solid var(--line); padding-inline-start: 1.25rem; }
+h2 { margin: 0; font: bold 1.15rem var(--serif); }
+.layer-label {
+    display: block; margin-top: .9rem; margin-bottom: .2rem; color: var(--muted);
+    text-transform: uppercase; font-size: .7rem; font-weight: 750; letter-spacing: .11em;
+}
+.layer-original { font: 1.55rem/1.7 var(--serif); }
+.layer-original[dir="rtl"] { font-family: "Noto Serif Hebrew", Georgia, serif; }
+.layer-transliteration { color: var(--muted); font-style: italic; }
+.layer-literal {
+    border-inline-start: .2rem solid var(--accent); padding: .45rem .65rem;
+    background: var(--literal); border-radius: 0 .5rem .5rem 0; font: 1.1rem/1.6 var(--serif);
+}
+.layer-direct { font: 1.22rem/1.6 var(--serif); }
+button {
+    font: inherit; padding: 0; border: 0; border-radius: .15rem;
+    background: transparent; color: inherit; cursor: pointer;
+    text-decoration: underline dotted color-mix(in srgb, var(--accent) 50%, transparent);
+    text-underline-offset: .18em;
+}
+button:focus-visible { outline: 2px solid var(--accent); }
+button.active { background: var(--selected); color: var(--accent); }
+footer { margin-top: 1rem; padding-top: .65rem; border-top: 1px solid var(--line); color: var(--muted); }
+summary, a { color: var(--accent); }
+summary { cursor: pointer; font-size: .85rem; font-weight: 700; }
+footer small { display: block; margin-top: .5rem; }
+@media (max-width: 45rem) {
+    main { grid-template-columns: 1fr; }
+    section + section { border-inline-start: 0; padding-inline-start: 0; border-top: 1px solid var(--line); padding-top: 1rem; }
+}
 </style>
-<h1>Genesis 1:1</h1>
-<p>Hover, tap, or focus a word or Hebrew subword to see its links.</p>
+<article class="study-card">
+<header class="verse-header"><h1>Genesis 1:1</h1><span class="badge">DGT</span></header>
+<p class="hint">Hover, tap, or focus a word or Hebrew subword to see its links.</p>
 <main aria-label="Parallel readings"></main>
-<footer><small>Experimental translation and alignment. Hebrew text from the Westminster Leningrad Codex, with annotations from
+<footer><details><summary>Sources and credits</summary><small>Experimental translation and alignment. Hebrew text from the Westminster Leningrad Codex, with annotations from
 <a href="https://github.com/openscriptures/morphhb">Open Scriptures Hebrew Bible</a>
 (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).
 Greek text from H. B. Swete’s Septuagint (1901), adapted from the
 <a href="https://github.com/OpenGreekAndLatin/First1KGreek">First1KGreek transcription</a>,
 University of Leipzig and Digital Divide Data
-(<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).</small></footer>
+(<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).</small></details></footer>
+</article>
 <script type="module" src="./reader.mjs"></script>
 </html>

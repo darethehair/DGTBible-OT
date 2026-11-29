@@ -41,10 +41,12 @@ function renderVerse(verse, index) {
         return button;
     }
 
-    function row(text, items, label, language, direction) {
+    function row(text, items, key, label, language, direction) {
         const caption = document.createElement("small");
+        caption.className = "layer-label";
         caption.textContent = label;
         const line = document.createElement("div");
+        line.className = `layer-${key}`;
         line.lang = language;
         line.dir = direction;
         const codepoints = Array.from(text);
@@ -59,10 +61,10 @@ function renderVerse(verse, index) {
 
     row(verse.source_text, verse.source_tokens.flatMap(word =>
         word.components.length ? word.components : [word]
-    ), "Original", index === 0 ? "hbo" : "grc", index === 0 ? "rtl" : "ltr");
+    ), "original", "Original", index === 0 ? "hbo" : "grc", index === 0 ? "rtl" : "ltr");
     for (const [key, label] of layers) {
         const { text, tokens } = verse.layers[key];
-        row(text, tokens, label, key === "transliteration" ? "und-Latn" : "en", "ltr");
+        row(text, tokens, key, label, key === "transliteration" ? "und-Latn" : "en", "ltr");
     }
     return section;
 }
