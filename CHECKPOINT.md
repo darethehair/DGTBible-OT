@@ -1,0 +1,2 @@
+# Checkpoint
+2026-11-29: foundational design documentation initiated. No source data pinned, no implementation, no certified chapters, no production integration. Next: complete source/license audit and propose versioned schema + pilot regression fixtures; await owner approval before bulk work. Genesis 1 eight-layer chat example exists as experimental document; not yet archived here. Record exact commits and verification evidence when work proceeds.
