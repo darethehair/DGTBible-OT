@@ -21,11 +21,21 @@ def import_mt(cache, number=1):
             parts = element.text.split("/")
             language, morphology = "hbo", element.attrib["morph"]
             lemmas = element.attrib["lemma"].split("/")
+            tags = morphology[1:].split("/")
+            # OSHB gives the lexical lemma to the host, leaving pronominal suffixes unnumbered.
+            if len(lemmas) != len(parts):
+                lexical_tags = [tag for tag in tags if not tag.startswith("Sp")]
+                if len(lemmas) != len(lexical_tags):
+                    raise ValueError(f"Unexpected OSHB lemma segmentation for {element.attrib['id']}")
+                lexical = iter(lemmas)
+                lemmas = [None if tag.startswith("Sp") else next(lexical) for tag in tags]
             components = [
-                (part, "oshb:" + lemma, morph)
-                for part, lemma, morph in zip(parts, lemmas, morphology[1:].split("/"), strict=True)
+                (part, "oshb:" + lemma if lemma else None, morph)
+                for part, lemma, morph in zip(parts, lemmas, tags, strict=True)
             ]
             words.append((element.attrib["id"], language, components, morphology))
+        elif element.tag.endswith("}note") and element.get("n") in {"c", "p"}:
+            continue
         elif element.tag.endswith("}seg"):
             words.append((None, None, [(element.text, None, None)], None))
         else:
@@ -151,8 +161,8 @@ def expand_authoring(rows, words, edition):
     }
     for fragment in rows["direct"].split("|"):
         source, separator, surface = fragment.partition(":")
-        if not separator:
-            draft["direct"].append([source, None])
+        if not separator or fragment == ":":
+            draft["direct"].append([fragment, None])
         elif source == "+":
             text, reason = surface.split("~", 1)
             draft["direct"].append([text, None, reason])
