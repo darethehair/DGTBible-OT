@@ -1,0 +1,16 @@
+# Genesis 1:1 alignment fixture
+
+Run from the repository root with Python 3.10+ and Node.js:
+
+```sh
+python3 tools/fetch_pilot_sources.py /tmp/dgt-sources
+python3 tools/build_first_verse.py /tmp/dgt-sources pilot/demo/verse.json
+node pilot/demo/highlight.test.mjs pilot/demo/verse.json
+python3 -m http.server --directory pilot/demo 8000
+```
+
+Open http://localhost:8000/. The source lock verifies the raw XML before the build. The generated verse JSON includes the decoded running text, stable occurrence IDs, subword spans, morphology, layer text, explicit edges and omissions. In the Hebrew display, OSIS segmentation slashes are metadata and the visible split is selectable within the word. Greek morphology is independently authored for this verse.
+
+The Greek pilot data is CC BY-SA 4.0 and includes changes to the First1KGreek data in the form of verse extraction, tokenization and added linguistic layers. The Hebrew annotations retain the Open Scriptures Hebrew Bible CC BY 4.0 attribution. The generated file is a build artifact.
+
+This is a single-verse draft that exercises the first import and alignment path. It has no chapter-level or certification claim.

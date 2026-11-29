@@ -1,0 +1,77 @@
+import { highlight } from "./highlight.mjs";
+
+const main = document.querySelector("main");
+const titles = ["Westminster Leningrad Codex", "Swete Septuagint"];
+const layers = [
+    ["transliteration", "Transliteration"],
+    ["literal", "Literal English"],
+    ["direct", "Direct English"],
+];
+
+function renderVerse(verse, index) {
+    const section = document.createElement("section");
+    const title = document.createElement("h2");
+    title.textContent = titles[index];
+    section.append(title);
+    const controls = new Map();
+    let pinned = null;
+
+    function paint(id) {
+        const targets = id ? highlight(verse, id) : new Set();
+        for (const [key, control] of controls) {
+            control.classList.toggle("active", targets.has(key));
+        }
+    }
+
+    function token(item) {
+        if (item.kind === "punctuation") return document.createTextNode(item.surface);
+        const button = document.createElement("button");
+        button.textContent = item.surface;
+        controls.set(item.id, button);
+        button.addEventListener("pointerenter", event => {
+            if (event.pointerType === "mouse") paint(item.id);
+        });
+        button.addEventListener("pointerleave", () => paint(pinned));
+        button.addEventListener("focus", () => paint(item.id));
+        button.addEventListener("blur", () => paint(pinned));
+        button.addEventListener("click", () => {
+            pinned = pinned === item.id ? null : item.id;
+            paint(pinned);
+        });
+        return button;
+    }
+
+    function row(text, items, label, language, direction) {
+        const caption = document.createElement("small");
+        caption.textContent = label;
+        const line = document.createElement("div");
+        line.lang = language;
+        line.dir = direction;
+        const codepoints = Array.from(text);
+        let cursor = 0;
+        for (const item of items) {
+            line.append(codepoints.slice(cursor, item.start).join(""), token(item));
+            cursor = item.end;
+        }
+        line.append(codepoints.slice(cursor).join(""));
+        section.append(caption, line);
+    }
+
+    row(verse.source_text, verse.source_tokens.flatMap(word =>
+        word.components.length ? word.components : [word]
+    ), "Original", index === 0 ? "hbo" : "grc", index === 0 ? "rtl" : "ltr");
+    for (const [key, label] of layers) {
+        const { text, tokens } = verse.layers[key];
+        row(text, tokens, label, key === "transliteration" ? "und-Latn" : "en", "ltr");
+    }
+    return section;
+}
+
+try {
+    const response = await fetch("./verse.json");
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const { verses } = await response.json();
+    main.append(...verses.map(renderVerse));
+} catch (error) {
+    main.textContent = `Unable to load the verse data. ${error.message}`;
+}
