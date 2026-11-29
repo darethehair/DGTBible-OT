@@ -34,7 +34,7 @@ def import_mt(cache, number=1, chapter=1):
                 for part, lemma, morph in zip(parts, lemmas, tags, strict=True)
             ]
             words.append((element.attrib["id"], language, components, morphology))
-        elif element.tag.endswith("}note") and element.get("n") in {"c", "p"}:
+        elif element.tag.endswith("}note") and element.get("n") in {"1", "c", "p"}:
             continue
         elif element.tag.endswith("}seg"):
             words.append((None, None, [(element.text, None, None)], None))
