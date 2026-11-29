@@ -125,10 +125,11 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None):
                 targets.append(target)
                 tokens.append(dict(id=target, kind=kind, surface=surface, start=start, end=len(text)))
             if reference:
-                linked.add(reference)
+                references = reference if isinstance(reference, list) else [reference]
+                linked.update(references)
                 relation = "transliteration" if layer == "transliteration" else (
                     "grammatical" if fragment.lower() in {"the", "in", "and", "now"} else "lexical")
-                sources = [component_ids[reference]]
+                sources = [component_ids[ref] for ref in references]
             elif reason:
                 relation, sources = "supplied", []
             elif kind == "punctuation":
@@ -178,7 +179,10 @@ def expand_authoring(rows, words, edition):
             text, reason = surface.split("~", 1)
             draft["direct"].append([text, None, reason])
         else:
-            draft["direct"].append([surface, references[int(source) - 1]])
+            slots = [int(slot) for slot in source.split(",")]
+            if any(slot < 1 or slot > len(references) for slot in slots) or len(set(slots)) != len(slots):
+                raise ValueError(f"Invalid source slots {source}")
+            draft["direct"].append([surface, [references[slot - 1] for slot in slots]])
     return draft
 
 

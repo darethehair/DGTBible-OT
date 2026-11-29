@@ -19,14 +19,14 @@
   "mt":{
    "transliteration":"wa|yəṣaw|YHWH|ʾĕlōhîm|ʿal|hā|ʾāḏām|lē|ʾmōr|mi|kkol|ʿēṣ|ha|ggān|ʾāḵōl|tōʾḵēl",
    "literal":"And|commanded|LORD|God|upon|the|human|to|say|from|every|tree of|the|garden|eating|you may eat",
-   "direct":"1:And|3:the LORD|4:God|2:commanded|6:the|7:human|9:saying|,|“|16:You may eat|15:freely|10:from|11:every|12:tree of|13:the|14:garden|,",
+   "direct":"1:And|3:the LORD|4:God|2:commanded|6:the|7:human|,|9:saying|,|“|16:You may eat|15:freely|10:from|11:every|12:tree of|13:the|14:garden|,",
    "omit":{"5":"Preposition of Hebrew command construction unexpressed with the English direct object","8":"Hebrew infinitive prefix is unexpressed in saying"}
   },
   "lxx":{
    "morphology":[["καί","CONJ"],["ἐντέλλομαι","V.AOR.MID.IND.3SG"],["κύριος","N.NOM.SG.M"],["ὁ","ART.NOM.SG.M"],["θεός","N.NOM.SG.M"],["ὁ","ART.DAT.SG.M"],["Ἀδάμ","PROPN"],["λέγω","V.PRES.ACT.PTCP.NOM.SG.M"],["ἀπό","PREP"],["πᾶς","ADJ.GEN.SG.N"],["ξύλον","N.GEN.SG.N"],["ὁ","ART.GEN.SG.N"],["ἐν","PREP"],["ὁ","ART.DAT.SG.M"],["παράδεισος","N.DAT.SG.M"],["βρῶσις","N.DAT.SG.F"],["ἐσθίω","V.FUT.MID.IND.2SG"]],
    "transliteration":"kai|eneteilato|Kyrios|ho|theos|tōi|Adam|legōn|Apo|pantos|xylou|tou|en|tōi|paradeisōi|brōsei|phagēi",
    "literal":"And|commanded|Lord|the|God|to the|Adam|saying|from|every|tree|the one|in|the|park|with eating|you shall eat",
-   "direct":"1:And|3:the Lord|5:God|2:commanded|7:Adam|8:saying|,|“|17:You may eat|16:freely|9:from|10:every|11:tree|13:in|14:the|15:park|,",
+   "direct":"1:And|3:the Lord|5:God|2:commanded|7:Adam|,|8:saying|,|“|17:You may eat|16:freely|9:from|10:every|11:tree|13:in|14:the|15:park|,",
    "omit":{"4":"Article before God unexpressed in English","6":"Greek dative article before personal name unexpressed in English","12":"Repeated article introduces the modifying phrase"},
    "notes":["The opening permission addresses Adam using singular forms. The following Greek prohibition switches to plural."]
   }
@@ -51,7 +51,7 @@
   "mt":{
    "transliteration":"wa|yyōʾmer|YHWH|ʾĕlōhîm|lōʾ|ṭôḇ|hĕyôṯ|hā|ʾāḏām|lə|ḇadd|ô|ʾeʿĕśeh|ll|ô|ʿēzer|kə|neḡd|ô",
    "literal":"And|said|LORD|God|not|good|being of|the|human|by|aloneness|his|I will make|for|him|helper|as|corresponding to|him",
-   "direct":"1:And|3:the LORD|4:God|2:said|,|“|+:It is~English introductory subject and copula|5:not|6:good|+:for~English marks the subject of the infinitive|8:the|9:human|7:to be|10:by|11:himself|.|13:I will make|+:a~English indefinite article|16:helper|17:as|18:one corresponding to|19:him|14:for|15:him|.”",
+   "direct":"1:And|3:the LORD|4:God|2:said|,|“|+:It is~English introductory subject and copula|5:not|6:good|+:for~English marks the subject of the infinitive|8:the|9:human|7:to be|10:by|11:himself|.|13:I will make|14:for|15:him|+:a~English indefinite article|16:helper|17,18:corresponding to|19:him|.”",
    "omit":{"12":"Hebrew possessive suffix is absorbed in English himself"},
    "notes":["The Hebrew makes the helper corresponding to the human. The singular divine speech differs from Swete's plural."]
   },
@@ -59,7 +59,7 @@
    "morphology":[["καί","CONJ"],["λέγω","V.AOR.ACT.IND.3SG"],["κύριος","N.NOM.SG.M"],["ὁ","ART.NOM.SG.M"],["θεός","N.NOM.SG.M"],["οὐ","PARTICLE.NEG"],["καλός","ADJ.NOM.SG.N"],["εἰμί","V.PRES.ACT.INF"],["ὁ","ART.ACC.SG.M"],["ἄνθρωπος","N.ACC.SG.M"],["μόνος","ADJ.ACC.SG.M"],["ποιέω","V.AOR.ACT.SBJV.1PL"],["αὐτός","PRON.DAT.SG.M"],["βοηθός","N.ACC.SG.M"],["κατά","PREP"],["αὐτός","PRON.ACC.SG.M"]],
    "transliteration":"Kai|eipen|Kyrios|ho|theos|Ou|kalon|einai|ton|anthrōpon|monon|poiēsōmen|autōi|boēthon|katʼ|auton",
    "literal":"And|said|Lord|the|God|not|good|to be|the|human|alone|let us make|for him|helper|according to|him",
-   "direct":"1:And|3:the Lord|5:God|2:said|,|“|+:It is~English introductory subject and copula|6:not|7:good|+:for~English marks the subject of the infinitive|9:the|10:human|8:to be|11:alone|.|12:Let us make|+:a~English indefinite article|14:helper|15:corresponding to|16:him|13:for him|.”",
+   "direct":"1:And|3:the Lord|5:God|2:said|,|“|+:It is~English introductory subject and copula|6:not|7:good|+:for~English marks the subject of the infinitive|9:the|10:human|8:to be|11:alone|.|12:Let us make|13:for him|+:a~English indefinite article|14:helper|15:corresponding to|16:him|.”",
    "omit":{"4":"Article before God unexpressed in English"}
   }
  }

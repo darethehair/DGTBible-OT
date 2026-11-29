@@ -1,4 +1,4 @@
-# Genesis 1 pilot reader
+# Genesis pilot reader
 
 Run from the repository root with Python 3.10+ and Node.js:
 
@@ -15,12 +15,13 @@ The Greek pilot data is CC BY-SA 4.0 and includes changes to the First1KGreek da
 
 The default command builds the first-verse fixture. The chapter build is experimental and has a separate review report.
 
-Add `--chapter-batch` to the build command to preview the complete Genesis 1 and current Genesis 2 draft. The test command checks extra regressions when those verses are present.
+Add `--chapter-batch` to the build command to preview the reviewed drafts of Genesis 1 and 2. The test command checks extra regressions when those verses are present.
 
 For new verse pairs, `genesis-*-authoring-*.json` uses one pipe-delimited
 transliteration and literal-English slot per pinned source component, in
 source order. Use `~reason` for a literal omission. Write direct English in
-reading order using `slot:text`, plain punctuation, or `+:text~reason` for
+reading order using `slot:text`, `slot,slot:text` for a shared rendering,
+plain punctuation, or `+:text~reason` for
 supplied English. List any unused direct slots with their omission reasons.
 The builder resolves slots to stable component IDs and rejects incomplete
 accounting. Slots depend on the exact pinned source and its segmentation.

@@ -51,7 +51,7 @@
   "mt":{
    "transliteration":"wa|yyîṣer|YHWH|ʾĕlōhîm|ʾeṯ|hā|ʾāḏām|ʿāp̄ār|min|hā|ʾăḏāmā|wa|yyippaḥ|bə|ʾappā|w|nišmaṯ|ḥayyîm|wa|yəhî|hā|ʾāḏām|lə|nep̄eš|ḥayyā",
    "literal":"And|formed|LORD|God|~Direct-object marker|the|human|dust|from|the|ground|and|breathed|into|nostrils|his|breath of|life|and|became|the|human|as|creature|living",
-   "direct":"1:And|3:the LORD|4:God|2:formed|6:the|7:human|+:from~English marks the material expressed by the appositional noun|8:dust|9:from|10:the|11:ground|12:and|13:breathed|14:into|16:his|15:nostrils|+:the~English article for the construct noun|17:breath of|18:life|.|19:And|21:the|22:human|20:became|+:a~English indefinite article|25:living|24:creature|.",
+   "direct":"1:And|3:the LORD|4:God|2:formed|6:the|7:human|+:using~English marks the material expressed by the appositional noun|8:dust|9:from|10:the|11:ground|12:and|13:breathed|14:into|16:his|15:nostrils|+:the~English article for the construct noun|17:breath of|18:life|.|19:And|21:the|22:human|20:became|+:a~English indefinite article|25:living|24:creature|.",
    "omit":{"5":"Direct-object marker","23":"Hebrew result preposition absorbed by became"},
    "notes":["The Hebrew juxtaposes ʾāḏām, human, and ʾăḏāmā, ground."]
   },
@@ -59,7 +59,7 @@
    "morphology":[["καί","CONJ"],["πλάσσω","V.AOR.ACT.IND.3SG"],["ὁ","ART.NOM.SG.M"],["θεός","N.NOM.SG.M"],["ὁ","ART.ACC.SG.M"],["ἄνθρωπος","N.ACC.SG.M"],["χοῦς","N.ACC.SG.M"],["ἀπό","PREP"],["ὁ","ART.GEN.SG.F"],["γῆ","N.GEN.SG.F"],["καί","CONJ"],["ἐμφυσάω","V.AOR.ACT.IND.3SG"],["εἰς","PREP"],["ὁ","ART.ACC.SG.N"],["πρόσωπον","N.ACC.SG.N"],["αὐτός","PRON.GEN.SG.M"],["πνοή","N.ACC.SG.F"],["ζωή","N.GEN.SG.F"],["καί","CONJ"],["γίνομαι","V.AOR.MID.IND.3SG"],["ὁ","ART.NOM.SG.M"],["ἄνθρωπος","N.NOM.SG.M"],["εἰς","PREP"],["ψυχή","N.ACC.SG.F"],["ζάω","V.PRES.ACT.PTCP.ACC.SG.F"]],
    "transliteration":"kai|eplasen|ho|theos|ton|anthrōpon|choun|apo|tēs|gēs|kai|enephysēsen|eis|to|prosōpon|autou|pnoēn|zōēs|kai|egeneto|ho|anthrōpos|eis|psychēn|zōsan",
    "literal":"And|formed|the|God|the|human|dust|from|the|earth|and|breathed|into|the|face|of him|breath|of life|and|became|the|human|into|creature|living",
-   "direct":"1:And|4:God|2:formed|5:the|6:human|+:from~English marks the material expressed by the appositional noun|7:dust|8:from|9:the|10:earth|11:and|12:breathed|13:into|16:his|15:face|+:the~English definite article with breath of life|17:breath|18:of life|.|19:And|21:the|22:human|20:became|+:a~English indefinite article|25:living|24:creature|.",
+   "direct":"1:And|4:God|2:formed|5:the|6:human|+:using~English marks the material expressed by the appositional noun|7:dust|8:from|9:the|10:earth|11:and|12:breathed|13:into|16:his|15:face|+:the~English definite article with breath of life|17:breath|18:of life|.|19:And|21:the|22:human|20:became|+:a~English indefinite article|25:living|24:creature|.",
    "omit":{"3":"Article before God unexpressed in English","14":"English possessive supplies definiteness","23":"Greek result preposition absorbed by became"},
    "notes":["Swete has God alone and specifies the human's face, where the MT has the divine name and nostrils."]
   }

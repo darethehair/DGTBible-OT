@@ -124,3 +124,15 @@ if (verses.length >= 112) {
     assert.ok(greek.layers.direct.text.includes("were naked"));
     assert.ok(!greek.source_text.includes("ὄφις"));
 }
+
+if (verses.length >= 112) {
+    const greek = verses.find(verse => verse.id === "lxx/swete/Gen/2/19");
+    const target = greek.layers.direct.tokens.find(token => token.surface === "whatever");
+    const edge = greek.edges.find(item => item.target_ids.includes(target.id));
+    assert.deepEqual(edge.source_ids.map(id => id.split("/").slice(-2).join("/")),
+        ["31/1", "32/1", "33/1"]);
+    for (const id of edge.source_ids) {
+        assert.ok(highlight(greek, id).has(target.id));
+        assert.ok(highlight(greek, target.id).has(id));
+    }
+}
