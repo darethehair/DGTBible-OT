@@ -150,3 +150,16 @@ if (verses.length >= 118) {
     assert.equal(suffix.lemma_id, null);
     assert.ok(![...highlight(death, suffix.id)].some(id => id.includes("/direct/")));
 }
+
+if (verses.length >= 126) {
+    for (const [id, expected] of [
+        ["mt/wlc/Gen/3/6", "he ate"],
+        ["lxx/swete/Gen/3/6", "they ate"],
+    ]) {
+        const verse = verses.find(item => item.id === id);
+        assert.ok(verse.layers.direct.text.endsWith(expected + "."));
+        const verbs = verse.layers.direct.tokens.filter(token => token.surface === "ate");
+        assert.equal(verbs.length, 2);
+        assert.ok(!highlight(verse, verbs[1].id).has(verbs[0].id));
+    }
+}
