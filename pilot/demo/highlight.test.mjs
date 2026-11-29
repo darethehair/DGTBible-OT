@@ -68,3 +68,37 @@ for (const verse of verses) {
     }
 }
 console.log(`Exact highlight sets and Unicode spans passed for ${verses.length} verse records.`);
+
+if (verses.length === 62) {
+    assert.equal(new Set(verses.map(verse => verse.id)).size, 62);
+    for (const verse of verses) {
+        const components = new Set(verse.source_tokens.flatMap(word => word.components.map(c => c.id)));
+        for (const [key, layer] of Object.entries(verse.layers)) {
+            const ids = new Set(layer.tokens.map(token => token.id));
+            assert.equal(ids.size, layer.tokens.length);
+            const edges = verse.edges.filter(edge => edge.target_layer === key);
+            const linked = new Set(edges.flatMap(edge => edge.source_ids));
+            const represented = new Set(edges.flatMap(edge => edge.target_ids));
+            assert.ok([...linked].every(id => components.has(id)));
+            assert.ok([...represented].every(id => ids.has(id)));
+            assert.ok(layer.tokens.filter(token => token.kind === "word")
+                .every(token => represented.has(token.id)));
+            const accounting = verse.accounting.filter(item => item.layer === key);
+            assert.deepEqual(new Set(accounting.map(item => item.id)), components);
+            assert.equal(accounting.length, components.size);
+            for (const item of accounting) {
+                assert.equal(linked.has(item.id), item.status === "linked");
+                if (item.status === "omitted") assert.ok(item.reason);
+            }
+            for (const edge of edges.filter(edge => edge.relation === "supplied")) {
+                assert.ok(edge.reason);
+                assert.equal(edge.source_ids.length, 0);
+                for (const id of edge.target_ids) assert.equal(highlight(verse, id).size, 0);
+            }
+        }
+    }
+    const swete31 = verses.at(-1);
+    assert.equal(swete31.source_text.match(/ἡμέρα/g).length, 2);
+    assert.equal(swete31.layers.direct.tokens.filter(token => token.surface === "day").length, 1);
+    console.log("Full Genesis 1 occurrence accounting and supplied-word checks passed.");
+}

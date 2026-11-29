@@ -19,14 +19,14 @@
   "mt":{
    "transliteration":"wa|yyiqrāʾ|ʾĕlōhîm|la|yyabbāšā|ʾereṣ|û|lə|miqwē|ha|mmayim|qārāʾ|yammîm|wa|yyarʾ|ʾĕlōhîm|kî|ṭôḇ",
    "literal":"And|called|God|to the|dry land|earth|and|to|gathering of|the|waters|called|seas|and|saw|God|that|good",
-   "direct":"1:And|3:God|2:called|4:the|5:dry land|6:Earth|,|7:and|+:he~Subject carried forward from the first clause|12:called|+:the~English article before the construct phrase|9:gathering of|10:the|11:waters|13:Seas|.|14:And|16:God|15:saw|17:that|+:it was~English subject and copula in the Hebrew verbless clause|18:good|.",
+   "direct":"1:And|3:God|2:called|4:the|5:dry land|6:Earth|,|7:and|12:he called|+:the~English article before the construct phrase|9:gathering of|10:the|11:waters|13:Seas|.|14:And|16:God|15:saw|17:that|+:it was~English subject and copula in the Hebrew verbless clause|18:good|.",
    "omit":{"8":"Hebrew naming construction with to rendered as a direct object"}
   },
   "lxx":{
    "morphology":[["καί","CONJ"],["καλέω","V.AOR.ACT.IND.3SG"],["ὁ","ART.NOM.SG.M"],["θεός","N.NOM.SG.M"],["ὁ","ART.ACC.SG.F"],["ξηρός","ADJ.ACC.SG.F"],["γῆ","N.ACC.SG.F"],["καί","CONJ"],["ὁ","ART.ACC.PL.N"],["σύστημα","N.ACC.PL.N"],["ὁ","ART.GEN.PL.N"],["ὕδωρ","N.GEN.PL.N"],["καλέω","V.AOR.ACT.IND.3SG"],["θάλασσα","N.ACC.PL.F"],["καί","CONJ"],["ὁράω","V.AOR.ACT.IND.3SG"],["ὁ","ART.NOM.SG.M"],["θεός","N.NOM.SG.M"],["ὅτι","CONJ"],["καλός","ADJ.NOM.SG.N"]],
    "transliteration":"kai|ekalesen|ho|theos|tēn|xēran|gēn|kai|ta|systemata|tōn|hydatōn|ekalesen|thalassas|kai|iden|ho|theos|hoti|kalon",
    "literal":"And|called|the|God|the|dry land|earth|and|the|collections|of the|waters|called|seas|and|saw|the|God|that|good",
-   "direct":"1:And|4:God|2:called|5:the|6:dry land|7:Earth|,|8:and|+:he~Subject carried forward from the first clause|13:called|9:the|10:collections|11:of the|12:waters|14:Seas|.|15:And|18:God|16:saw|19:that|+:it was~English subject and copula in the Greek verbless clause|20:good|.",
+   "direct":"1:And|4:God|2:called|5:the|6:dry land|7:Earth|,|8:and|13:he called|9:the|10:collections|11:of the|12:waters|14:Seas|.|15:And|18:God|16:saw|19:that|+:it was~English subject and copula in the Greek verbless clause|20:good|.",
    "omit":{"3":"Article before God unexpressed in English","17":"Article before God unexpressed in English"},
    "notes":["Swete prints the spelling συστέματα. The lemma is recorded under the usual spelling σύστημα."]
   }

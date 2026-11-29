@@ -18,7 +18,7 @@
   "mt":{
    "transliteration":"wa|yyōʾmer|ʾĕlōhîm|hinnē|nāṯattî|lā|ḵem|ʾeṯ|kol|ʿēśeḇ|zōrēaʿ|zeraʿ|ʾăšer|ʿal|pənê|ḵol|hā|ʾāreṣ|wə|ʾeṯ|kol|hā|ʿēṣ|ʾăšer|b|ô|p̄ərî|ʿēṣ|zōrēaʿ|zāraʿ|lā|ḵem|yihye|lə|ʾoḵlā",
    "literal":"And|said|God|look|I have given|to|you|~Direct-object marker|every|plant|producing|seed|that|over|the face of|all|the|earth|and|~Direct-object marker|every|the|tree|that|in|it|fruit of|tree|producing|seed|to|you|it will be|for|food",
-   "direct":"1:And|3:God|2:said|,|“|4:Look|,|5:I have given|6:to|7:you|9:every|10:plant|11:producing|12:seed|13:that|+:is~English copula in the Hebrew relative clause|14:on|15:the face of|16:all|17:the|18:earth|,|19:and|21:every|23:tree|24:that|+:has~English existential rendering of the Hebrew verbless relative clause|27:fruit|28:of a tree|29:producing|30:seed|25:in|26:it|.|33:It will be|31:to|32:you|34:for|35:food|.",
+   "direct":"1:And|3:God|2:said|,|“|4:Look|,|5:I have given|6:to|7:you|9:every|10:plant|11:producing|12:seed|13:that|+:is~English copula in the Hebrew relative clause|14:on|15:the face of|16:all|17:the|18:earth|,|19:and|21:every|23:tree|24:that|+:has~English existential rendering of the Hebrew verbless relative clause|27:fruit|28:of a tree|29:producing|30:seed|25:in|26:it|.|33:It will be|34:for|35:food|31:for|32:you|.",
    "omit":{"8":"Direct-object marker","20":"Direct-object marker","22":"Hebrew article unexpressed after English every"},
    "notes":["The speech continues through 1:30."]
   },
@@ -26,7 +26,7 @@
    "morphology":[["καί","CONJ"],["λέγω","V.AOR.ACT.IND.3SG"],["ὁ","ART.NOM.SG.M"],["θεός","N.NOM.SG.M"],["ἰδού","PARTICLE"],["δίδωμι","V.PRF.ACT.IND.1SG"],["σύ","PRON.DAT.2PL"],["πᾶς","ADJ.ACC.SG.M"],["χόρτος","N.ACC.SG.M"],["σπόριμος","ADJ.ACC.SG.M"],["σπείρω","V.PRES.ACT.PTCP.ACC.SG.N"],["σπέρμα","N.ACC.SG.N"],["ὅς","REL.NOM.SG.N"],["εἰμί","V.PRES.ACT.IND.3SG"],["ἐπάνω","PREP"],["πᾶς","ADJ.GEN.SG.F"],["ὁ","ART.GEN.SG.F"],["γῆ","N.GEN.SG.F"],["καί","CONJ"],["πᾶς","ADJ.ACC.SG.N"],["ξύλον","N.ACC.SG.N"],["ὅς","REL.NOM.SG.N"],["ἔχω","V.PRES.ACT.IND.3SG"],["ἐν","PREP"],["ἑαυτοῦ","PRON.DAT.SG.N"],["καρπός","N.ACC.SG.M"],["σπέρμα","N.GEN.SG.N"],["σπόριμος","ADJ.GEN.SG.N"],["σύ","PRON.DAT.2PL"],["εἰμί","V.FUT.MID.IND.3SG"],["εἰς","PREP"],["βρῶσις","N.ACC.SG.F"]],
    "transliteration":"kai|eipen|ho|theos|idou|dedōka|hymin|pan|chorton|sporimon|speiron|sperma|ho|estin|epanō|pasēs|tēs|gēs|kai|pan|xylon|ho|echei|en|heautōi|karpon|spermatos|sporimou|hymin|estai|eis|brōsin",
    "literal":"And|said|the|God|look|I have given|to you|every|plant|fit for sowing|sowing|seed|which|is|over|all|the|earth|and|every|tree|which|has|in|itself|fruit|of seed|fit for sowing|to you|it will be|for|food",
-   "direct":"1:And|4:God|2:said|,|“|5:Look|,|6:I have given|7:to you|8:every|9:plant|10:fit for sowing|11:sowing|12:seed|13:that|14:is|15:over|16:all|17:the|18:earth|,|19:and|20:every|21:tree|22:that|23:has|26:fruit|27:with seed|28:fit for sowing|24:in|25:itself|.|30:It will be|29:to you|31:for|32:food|,",
+   "direct":"1:And|4:God|2:said|,|“|5:Look|,|6:I have given|7:to you|8:every|9:plant|10:fit for sowing|,|11:bearing|12:seed|,|13:that|14:is|15:over|16:all|17:the|18:earth|,|19:and|20:every|21:tree|22:that|23:has|26:fruit|27:with seed|28:fit for sowing|24:in|25:itself|.|30:It will be|31:for|32:food|29:for you|,",
    "omit":{"3":"Article before God unexpressed in English"},
    "notes":["Swete prints the formally neuter participle σπεῖρον and relative ὅ after masculine χόρτον. The English retains the sense of the sequence without changing the printed forms."]
   }

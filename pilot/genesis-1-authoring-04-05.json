@@ -18,13 +18,13 @@
     "mt": {
       "transliteration": "wa|yyiqrāʾ|ʾĕlōhîm|lā|ʾôr|yôm|wə|la|ḥōšeḵ|qārāʾ|lāylā|wa|yəhî|ʿereḇ|wa|yəhî|ḇōqer|yôm|ʾeḥāḏ",
       "literal": "And|called|God|to the|light|day|and|to the|darkness|called|night|and|there was|evening|and|there was|morning|day|one",
-      "direct": "1:And|3:God|2:called|4:the|5:light|6:Day|,|7:and|+:he~Subject carried forward from the first clause|10:called|8:the|9:darkness|11:Night|.|12:And|13:there was|14:evening|,|15:and|16:there was|17:morning|—|18:day|19:one|."
+      "direct": "1:And|3:God|2:called|4:the|5:light|6:Day|,|7:and|10:he called|8:the|9:darkness|11:Night|.|12:And|13:there was|14:evening|,|15:and|16:there was|17:morning|—|18:day|19:one|."
     },
     "lxx": {
       "morphology": [["καί","CONJ"],["καλέω","V.AOR.ACT.IND.3SG"],["ὁ","ART.NOM.SG.M"],["θεός","N.NOM.SG.M"],["ὁ","ART.ACC.SG.N"],["φῶς","N.ACC.SG.N"],["ἡμέρα","N.ACC.SG.F"],["καί","CONJ"],["ὁ","ART.ACC.SG.N"],["σκότος","N.ACC.SG.N"],["καλέω","V.AOR.ACT.IND.3SG"],["νύξ","N.ACC.SG.F"],["καί","CONJ"],["γίνομαι","V.AOR.MID.IND.3SG"],["ἑσπέρα","N.NOM.SG.F"],["καί","CONJ"],["γίνομαι","V.AOR.MID.IND.3SG"],["πρωί","ADV"],["ἡμέρα","N.NOM.SG.F"],["εἷς","NUM.NOM.SG.F"]],
       "transliteration": "kai|ekalesen|ho|theos|to|phōs|hēmeran|kai|to|skotos|ekalesen|nykta|kai|egeneto|hespera|kai|egeneto|prōi|hēmera|mia",
       "literal": "And|called|the|God|the|light|day|and|the|darkness|called|night|and|came|evening|and|came|morning|day|one",
-      "direct": "1:And|4:God|2:called|5:the|6:light|7:Day|,|8:and|+:he~Subject carried forward from the first clause|11:called|9:the|10:darkness|12:Night|.|13:And|15:evening|14:came|,|16:and|18:morning|17:came|—|19:day|20:one|.",
+      "direct": "1:And|4:God|2:called|5:the|6:light|7:Day|,|8:and|11:he called|9:the|10:darkness|12:Night|.|13:And|15:evening|14:came|,|16:and|18:morning|17:came|—|19:day|20:one|.",
       "omit": {"3":"Article before God unexpressed in English"}
     }
   }

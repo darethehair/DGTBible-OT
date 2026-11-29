@@ -111,7 +111,7 @@ def build_verse(corpus, draft, words, number=1):
                                         for c in fragment) else "word"
             targets = []
             for surface in fragment.split():
-                space = (kind == "word" and not text.endswith("“")) or surface == "“"
+                space = (kind == "word" and not text.endswith(("“", "—"))) or surface == "“"
                 text, start = add_surface(text, surface, space)
                 target = f"{verse_id}/{layer}/{len(tokens) + 1}"
                 targets.append(target)

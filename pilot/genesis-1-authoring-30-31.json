@@ -2,16 +2,16 @@
  "30":{
   "mt":{
    "transliteration":"û|lə|ḵol|ḥayyaṯ|hā|ʾāreṣ|û|lə|ḵol|ʿôp̄|ha|ššāmayim|û|lə|ḵol|rômēś|ʿal|hā|ʾāreṣ|ʾăšer|b|ô|nep̄eš|ḥayyā|ʾeṯ|kol|yereq|ʿēśeḇ|lə|ʾoḵlā|wa|yəhî|ḵēn",
-   "literal":"and|to|every|animal of|the|earth|and|to|every|bird of|the|heavens|and|to|every|thing creeping|on|the|earth|which|in|it|creature|living|~Direct-object marker|every|green part of|plant|for|food|and|it was|so",
-   "direct":"1:And|2:to|3:every|4:animal of|5:the|6:earth|,|7:and|8:to|9:every|10:bird of|11:the|12:heavens|,|13:and|14:to|15:every|16:thing creeping|17:on|18:the|19:earth|20:that|+:has~English existential rendering of the Hebrew verbless relative clause|24:living|23:life|21:in|22:it|,|+:I have given~Verb carried forward from verse 29|26:every|27:green|28:plant|29:for|30:food|.”|31:And|32:it was|33:so|.",
-   "omit":{"25":"Direct-object marker"},
-   "notes":["The verbal phrase is carried over from verse 29. Nep̄eš ḥayyā refers here to the life within the creature. The direct rendering keeps both elements of the Hebrew expression."]
+   "literal":"and|to|every|animal of|the|earth|and|to|every|bird of|the|heavens|and|to|every|thing creeping|on|the|earth|which|in|it|life|living|~Direct-object marker|every|green part of|plant|for|food|and|it was|so",
+   "direct":"1:And|2:to|3:every|4:animal of|5:the|6:earth|,|7:and|8:to|9:every|10:bird of|11:the|12:heavens|,|13:and|14:to|15:everything|16:creeping|17:on|18:the|19:earth|20:that|+:has~English existential rendering of the Hebrew verbless relative clause|23:life|21:in|22:it|,|+:I have given~Verb carried forward from verse 29|26:every|27:green|28:plant|29:for|30:food|.”|31:And|32:it was|33:so|.",
+   "omit":{"24":"Adjective expressed with the English noun life","25":"Direct-object marker"},
+   "notes":["The verbal phrase is carried over from verse 29. Nep̄eš ḥayyā refers here to the life within the creature. The English word life renders the phrase idiomatically."]
   },
   "lxx":{
    "morphology":[["καί","CONJ"],["πᾶς","ADJ.DAT.PL.N"],["ὁ","ART.DAT.PL.N"],["θηρίον","N.DAT.PL.N"],["ὁ","ART.GEN.SG.F"],["γῆ","N.GEN.SG.F"],["καί","CONJ"],["πᾶς","ADJ.DAT.PL.N"],["ὁ","ART.DAT.PL.N"],["πετεινόν","N.DAT.PL.N"],["ὁ","ART.GEN.SG.M"],["οὐρανός","N.GEN.SG.M"],["καί","CONJ"],["πᾶς","ADJ.DAT.SG.N"],["ἑρπετόν","N.DAT.SG.N"],["ὁ","ART.DAT.SG.N"],["ἕρπω","V.PRES.ACT.PTCP.DAT.SG.N"],["ἐπί","PREP"],["ὁ","ART.GEN.SG.F"],["γῆ","N.GEN.SG.F"],["ὅς","REL.NOM.SG.N"],["ἔχω","V.PRES.ACT.IND.3SG"],["ἐν","PREP"],["ἑαυτοῦ","PRON.DAT.SG.N"],["ψυχή","N.ACC.SG.F"],["ζωή","N.GEN.SG.F"],["καί","CONJ"],["πᾶς","ADJ.ACC.PL.N"],["χόρτος","N.ACC.SG.M"],["χλωρός","ADJ.ACC.SG.M"],["εἰς","PREP"],["βρῶσις","N.ACC.SG.F"],["καί","CONJ"],["γίνομαι","V.AOR.MID.IND.3SG"],["οὕτως","ADV"]],
    "transliteration":"kai|pasi|tois|thēriois|tēs|gēs|kai|pasi|tois|peteinois|tou|ouranou|kai|panti|herpetōi|tōi|herponti|epi|tēs|gēs|ho|echei|en|heautōi|psychēn|zōēs|kai|panta|chorton|chlōron|eis|brōsin|kai|egeneto|houtōs",
    "literal":"and|to all|the|wild animals|of the|earth|and|to all|the|birds|of the|heaven|and|to every|creeping thing|the one|creeping|upon|the|earth|which|has|in|itself|a soul|of life|and|all|grass|green|for|food|and|it came to be|so",
-   "direct":"1:And|2:to all|3:the|4:wild animals|5:of the|6:earth|,|7:and|8:to all|9:the|10:birds|11:of the|12:heaven|,|13:and|14:to every|15:creeping thing|17:that creeps|18:upon|19:the|20:earth|,|21:which|22:has|26:living|25:soul|23:in|24:itself|,|27:and|+:I have given~Verb carried forward from verse 29|28:all|30:green|29:grass|31:for|32:food|.”|33:And|34:it came to be|35:so|.",
+   "direct":"1:And|2:to all|3:the|4:wild animals|5:of the|6:earth|,|7:and|8:to all|9:the|10:birds|11:of the|12:heaven|,|13:and|14:to every|15:creeping thing|17:that creeps|18:upon|19:the|20:earth|,|21:which|22:has|+:a~English indefinite article|26:living|25:soul|23:in|24:itself|,|+:I have given~Verb carried forward from verse 29|27:also|28:all|30:green|29:grass|31:for|32:food|.”|33:And|34:it came to be|35:so|.",
    "omit":{"16":"Article introduces the modifying participle"},
    "notes":["The clause is elliptical. Greek καὶ before all green grass is retained and the gift verb is supplied from 1:29. The noun phrase ψυχὴν ζωῆς is literally “a soul of life.”"]
   }
