@@ -129,6 +129,38 @@ def build_verse(corpus, draft, words, number=1):
                 revision=1, review="draft", notes=draft["notes"])
 
 
+def expand_authoring(rows, words, edition):
+    """Resolve source-order authoring slots to the imported occurrence IDs."""
+    references = [f"{upstream}:{index}" for upstream, language, parts, _ in words
+                  if language for index in range(1, len(parts) + 1)]
+    draft = dict(edition=edition, omissions={}, notes=rows.get("notes", []))
+    for layer in ("transliteration", "literal"):
+        fragments = rows[layer].split("|")
+        draft[layer] = []
+        omissions = draft["omissions"][layer] = {}
+        for reference, fragment in zip(references, fragments, strict=True):
+            if fragment.startswith("~"):
+                omissions[reference] = fragment[1:]
+            else:
+                draft[layer].append([fragment, reference])
+        if layer == "literal":
+            draft[layer].append([".", None])
+    draft["direct"] = []
+    omissions = draft["omissions"]["direct"] = {
+        references[int(slot) - 1]: reason for slot, reason in rows.get("omit", {}).items()
+    }
+    for fragment in rows["direct"].split("|"):
+        source, separator, surface = fragment.partition(":")
+        if not separator:
+            draft["direct"].append([source, None])
+        elif source == "+":
+            text, reason = surface.split("~", 1)
+            draft["direct"].append([text, None, reason])
+        else:
+            draft["direct"].append([surface, references[int(source) - 1]])
+    return draft
+
+
 def build(cache, chapter_batch=False):
     fetch(cache, verify_only=True)
     draft = json.loads((ROOT / "pilot/genesis-1-1.json").read_text(encoding="utf-8"))
@@ -144,11 +176,22 @@ def build(cache, chapter_batch=False):
                            provenance="pilot editorial mapping", review="draft")]
     if chapter_batch:
         drafts = json.loads((ROOT / "pilot/genesis-1-2-3.json").read_text(encoding="utf-8"))
-        for key, entry in drafts.items():
+        for path in sorted((ROOT / "pilot").glob("genesis-1-authoring-*.json")):
+            batch = json.loads(path.read_text(encoding="utf-8"))
+            if drafts.keys() & batch.keys():
+                raise ValueError(f"Duplicate verse in {path.name}")
+            drafts.update(batch)
+        for key in sorted(drafts, key=int):
+            entry = drafts[key]
             number = int(key)
-            mt = build_verse("mt", entry["mt"], import_mt(cache, number), number)
-            lxx = build_verse("lxx", entry["lxx"],
-                              import_lxx(cache, entry["lxx"]["morphology"], number), number)
+            mt_words = import_mt(cache, number)
+            lxx_words = import_lxx(cache, entry["lxx"]["morphology"], number)
+            mt_draft, lxx_draft = entry["mt"], entry["lxx"]
+            if "edition" not in mt_draft:
+                mt_draft = expand_authoring(mt_draft, mt_words, "wlc")
+                lxx_draft = expand_authoring(lxx_draft, lxx_words, "swete")
+            mt = build_verse("mt", mt_draft, mt_words, number)
+            lxx = build_verse("lxx", lxx_draft, lxx_words, number)
             mt["source_artifact"] = manifest["wlc-genesis.xml"]
             lxx["source_artifact"] = manifest["swete-genesis.xml"]
             lxx["data_license"] = "https://creativecommons.org/licenses/by-sa/4.0/"
