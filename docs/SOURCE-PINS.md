@@ -17,3 +17,7 @@ The pinned [OpenScriptorium data license](https://github.com/OpenScriptorium/lxx
 The morphology grant does not resolve the authorization or edition identity of the surface text bundled with it. Review printed-edition status by jurisdiction separately from the digital transcription and any later editorial changes. The Greek candidate is blocked for public redistribution pending documented clearance. Do not bundle it, the older experimental renderings, or a demo derived from it while that decision is pending.
 
 Owner decision: retain the pin and pursue documented clearance for the exact transcription, or authorize investigation of a named alternative such as a pinned Swete transcription with a verified rights chain and compatible morphology. Approving investigation would not itself approve a replacement edition or release. No source archives were downloaded during this audit. Inventory, checksums and source comparison remain pending.
+
+## Approved pilot inputs — 2026-11-29
+
+The owner approved First1KGreek Swete for Genesis 1 and CC BY-SA 4.0 distribution of the adapted Greek pilot dataset. This supersedes Rahlfs for the experimental pilot only. See [the evaluation](SWETE-EVALUATION.md) and [the input lock](../sources/pilot-lock.json). The lock identifies the exact WLC Genesis and Daniel OSIS files and the exact Swete Genesis TEI file. SHA-256 values cover the complete upstream files. Raw files are retrieved into a local cache. Component licenses and attribution travel with the source metadata.
