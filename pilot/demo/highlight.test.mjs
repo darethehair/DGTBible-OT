@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { highlight } from "./highlight.mjs";
 
-const { verses } = JSON.parse(readFileSync(process.argv[2], "utf8"));
+const { verses, language_fixture } = JSON.parse(readFileSync(process.argv[2], "utf8"));
 const [mt, lxx] = verses;
 function check(verse, selected, expected) {
     const qualify = suffix => `${verse.id}/${suffix}`;
@@ -56,7 +56,7 @@ if (verses.length >= 54) {
         }
     }
 }
-for (const verse of verses) {
+for (const verse of language_fixture ? [...verses, language_fixture] : verses) {
     for (const [text, tokens] of [
         [verse.source_text, verse.source_tokens.flatMap(word =>
             [word, ...word.components])],
@@ -71,7 +71,7 @@ console.log(`Exact highlight sets and Unicode spans passed for ${verses.length} 
 
 if (verses.length >= 62) {
     assert.equal(new Set(verses.map(verse => verse.id)).size, verses.length);
-    for (const verse of verses) {
+    for (const verse of language_fixture ? [...verses, language_fixture] : verses) {
         const components = new Set(verse.source_tokens.flatMap(word => word.components.map(c => c.id)));
         for (const [key, layer] of Object.entries(verse.layers)) {
             const ids = new Set(layer.tokens.map(token => token.id));
@@ -162,4 +162,23 @@ if (verses.length >= 126) {
         assert.equal(verbs.length, 2);
         assert.ok(!highlight(verse, verbs[1].id).has(verbs[0].id));
     }
+}
+
+if (language_fixture) {
+    const words = language_fixture.source_tokens.filter(token => token.kind === "word");
+    assert.deepEqual(words.map(word => word.language), [
+        "hbo", "hbo", "hbo", "hbo", "arc", "arc", "arc", "arc", "arc", "arc", "arc", "arc",
+    ]);
+    assert.equal(words[3].upstream_id, "27gc8");
+    assert.equal(words[4].upstream_id, "27Lsp");
+    const [reading] = language_fixture.readings;
+    assert.equal(reading.display, "ketiv");
+    assert.ok(language_fixture.source_text.includes(reading.ketiv.surface));
+    assert.equal(reading.qere.upstream_id, "27ExP");
+    assert.equal(reading.qere.language, "arc");
+    const [prefix, ending] = words[4].components;
+    const direct = [...highlight(language_fixture, prefix.id)].filter(id => id.includes("/direct/"));
+    assert.deepEqual(direct.map(id => language_fixture.layers.direct.tokens
+        .find(token => token.id === id).surface), ["O", "king"]);
+    assert.ok(![...highlight(language_fixture, ending.id)].some(id => id.includes("/direct/")));
 }

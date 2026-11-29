@@ -33,7 +33,18 @@ h1 { margin: 0; font: bold 1.55rem/1.25 var(--serif); }
 }
 .hint { margin: .5rem 0 1rem; color: var(--muted); font-size: .85rem; }
 main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
-section + section { border-inline-start: 1px solid var(--line); padding-inline-start: 1.25rem; }
+[data-tradition="lxx"] { border-inline-start: 1px solid var(--line); padding-inline-start: 1.25rem; }
+main.single { grid-template-columns: 1fr; }
+main.single section { border: 0; padding: 0; }
+[hidden] { display: none !important; }
+#reader-controls {
+    max-width: 66rem; margin: 0 auto 1rem; padding: 1rem;
+    border: 1px solid var(--line); border-radius: 1rem; background: var(--card);
+}
+#reader-controls fieldset { display: inline-block; margin: .5rem .5rem 0 0; border: 1px solid var(--line); }
+#reader-controls label { display: inline-block; margin-inline-end: .55rem; }
+#fixture-link { display: inline-block; margin-inline-start: .65rem; }
+.layer-original[lang="arc"] { border-inline-start: .2rem solid #b3823c; padding-inline-start: .55rem; }
 h2 { margin: 0; font: bold 1.15rem var(--serif); }
 .layer-label {
     display: block; margin-top: .9rem; margin-bottom: .2rem; color: var(--muted);
@@ -62,9 +73,31 @@ summary { cursor: pointer; font-size: .85rem; font-weight: 700; }
 footer small { display: block; margin-top: .5rem; }
 @media (max-width: 45rem) {
     main { grid-template-columns: 1fr; }
-    section + section { border-inline-start: 0; padding-inline-start: 0; border-top: 1px solid var(--line); padding-top: 1rem; }
+    [data-tradition="lxx"] { border-inline-start: 0; padding-inline-start: 0; border-top: 1px solid var(--line); padding-top: 1rem; }
 }
 </style>
+<form id="reader-controls" hidden>
+<label for="reading-mode">Reading view</label>
+<select id="reading-mode">
+    <option value="parallel">Parallel</option>
+    <option value="mt">Hebrew MT only</option>
+    <option value="lxx">Greek LXX only</option>
+</select>
+<a id="fixture-link" href="#daniel-2-4" hidden>Daniel 2:4 language sample</a>
+<br>
+<fieldset><legend>Hebrew MT</legend>
+<label><input type="checkbox" data-toggle="mt.original" checked> Original</label>
+<label><input type="checkbox" data-toggle="mt.transliteration" checked> Transliteration</label>
+<label><input type="checkbox" data-toggle="mt.literal" checked> Literal English</label>
+<label><input type="checkbox" data-toggle="mt.direct" checked> Direct translation</label>
+</fieldset>
+<fieldset><legend>Greek LXX</legend>
+<label><input type="checkbox" data-toggle="lxx.original" checked> Original</label>
+<label><input type="checkbox" data-toggle="lxx.transliteration" checked> Transliteration</label>
+<label><input type="checkbox" data-toggle="lxx.literal" checked> Literal English</label>
+<label><input type="checkbox" data-toggle="lxx.direct" checked> Direct translation</label>
+</fieldset>
+</form>
 <article class="study-card">
 <header class="verse-header"><h1>Genesis 1:1</h1><span class="badge">DGT</span></header>
 <p class="hint">Hover, tap, or focus a word or Hebrew subword to see its links.</p>

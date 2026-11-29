@@ -7,11 +7,12 @@ const traditions = [
     { name: "Greek", sourceLabel: "Greek · LXX", language: "grc", direction: "ltr" },
 ];
 
-function renderVerse(verse, index) {
+function renderVerse(verse, index, mixed = false) {
     const tradition = traditions[index];
     const section = document.createElement("section");
     const title = document.createElement("h2");
-    title.textContent = titles[index];
+    section.dataset.tradition = index ? "lxx" : "mt";
+    title.textContent = mixed ? "Hebrew and Biblical Aramaic" : titles[index];
     section.append(title);
     const controls = new Map();
     let pinned = null;
@@ -54,9 +55,11 @@ function renderVerse(verse, index) {
     function row(text, items, key, label, language, direction) {
         const caption = document.createElement("small");
         caption.className = "layer-label";
+        caption.dataset.layer = key;
         caption.textContent = label;
         const line = document.createElement("div");
         line.className = `layer-${key}`;
+        line.dataset.layer = key;
         line.lang = language;
         line.dir = direction;
         const codepoints = Array.from(text);
@@ -69,14 +72,26 @@ function renderVerse(verse, index) {
         section.append(caption, line);
     }
 
-    row(verse.source_text, verse.source_tokens.flatMap(word =>
-        word.components.length ? word.components : [word]
-    ), "original", tradition.sourceLabel, tradition.language, tradition.direction);
+    const components = verse.source_tokens.flatMap(word =>
+        word.components.length ? word.components : [word]);
+    if (mixed) {
+        const start = components.find(item => item.language === "arc").start;
+        const codepoints = Array.from(verse.source_text);
+        row(codepoints.slice(0, start).join(""), components.filter(item => item.start < start),
+            "original", "Hebrew", "hbo", "rtl");
+        row(codepoints.slice(start).join(""), components.filter(item => item.start >= start)
+            .map(item => ({ ...item, start: item.start - start, end: item.end - start })),
+            "original", "Biblical Aramaic", "arc", "rtl");
+    } else {
+        row(verse.source_text, components, "original", tradition.sourceLabel,
+            tradition.language, tradition.direction);
+    }
 
+    const languageName = mixed ? "Hebrew–Aramaic" : tradition.name;
     const layers = [
         ["transliteration", "Transliteration"],
-        ["literal", `Literal ${tradition.name}-Order English`],
-        ["direct", `Direct ${tradition.name} Translation`],
+        ["literal", `Literal ${languageName}-Order English`],
+        ["direct", `Direct ${languageName} Translation`],
     ];
     for (const [key, label] of layers) {
         const { text, tokens } = verse.layers[key];
@@ -93,20 +108,34 @@ function renderVerse(verse, index) {
             paragraph.textContent = note;
             details.append(paragraph);
         }
+        for (const reading of verse.readings ?? []) {
+            const alternate = document.createElement("p");
+            alternate.textContent = "Written (ketiv): ";
+            const written = document.createElement("bdi");
+            written.lang = "arc";
+            written.dir = "rtl";
+            written.textContent = reading.ketiv.surface;
+            const read = written.cloneNode();
+            read.textContent = reading.qere.surface;
+            alternate.append(written, " · Read (qere): ", read);
+            details.append(alternate);
+        }
         section.append(details);
     }
     return section;
 }
 
-function renderPassages(verses, correspondence) {
+function renderPassages(verses, correspondence, fixture) {
     const byId = new Map(verses.map(verse => [verse.id, verse]));
     const template = document.querySelector(".study-card");
+    const emptyCard = template.cloneNode(true);
+    const add = card => template.parentElement.append(card);
     for (const [index, mapping] of correspondence.entries()) {
-        const card = index ? template.cloneNode(true) : template;
+        const card = index ? emptyCard.cloneNode(true) : template;
         const pair = [byId.get(mapping.mt[0]), byId.get(mapping.lxx[0])];
         const reference = pair[0].native_reference.replace(/^Gen /, "Genesis ");
         card.querySelector("h1").textContent = reference;
-        card.querySelector("main").replaceChildren(...pair.map(renderVerse));
+        card.querySelector("main").replaceChildren(...pair.map((verse, index) => renderVerse(verse, index)));
         if (pair[1].native_reference !== pair[0].native_reference) {
             const note = document.createElement("p");
             note.className = "hint";
@@ -115,16 +144,49 @@ function renderPassages(verses, correspondence) {
         }
         if (index) {
             card.querySelector("footer")?.remove();
-            template.parentElement.append(card);
+            add(card);
         }
     }
+    if (fixture) {
+        const card = emptyCard.cloneNode(true);
+        card.id = "daniel-2-4";
+        card.querySelector("h1").textContent = "Daniel 2:4";
+        card.querySelector("main").replaceChildren(renderVerse(fixture, 0, true));
+        card.querySelector("footer")?.remove();
+        add(card);
+        document.querySelector("#fixture-link").hidden = false;
+    }
+}
+
+function updateControls() {
+    const mode = document.querySelector("#reading-mode").value;
+    const checked = new Set(Array.from(document.querySelectorAll("[data-toggle]:checked"),
+        input => input.dataset.toggle));
+    for (const card of document.querySelectorAll(".study-card")) {
+        const single = mode !== "parallel" || card.id === "daniel-2-4";
+        card.querySelector("main").classList.toggle("single", single);
+        card.hidden = card.id === "daniel-2-4" && mode === "lxx";
+        for (const section of card.querySelectorAll("[data-tradition]")) {
+            const tradition = section.dataset.tradition;
+            section.hidden = mode !== "parallel" && tradition !== mode;
+            for (const layer of section.querySelectorAll("[data-layer]")) {
+                layer.hidden = !checked.has(tradition + "." + layer.dataset.layer);
+            }
+        }
+    }
+    document.querySelector("#fixture-link").hidden =
+        mode === "lxx" || !document.querySelector("#daniel-2-4");
+
 }
 
 try {
     const response = await fetch("./verse.json");
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const { verses, correspondence } = await response.json();
-    renderPassages(verses, correspondence);
+    const { verses, correspondence, language_fixture } = await response.json();
+    renderPassages(verses, correspondence, language_fixture);
+    document.querySelector("#reader-controls").hidden = false;
+    document.querySelector("#reader-controls").addEventListener("change", updateControls);
+    updateControls();
 } catch (error) {
     main.textContent = `Unable to load the verse data. ${error.message}`;
 }

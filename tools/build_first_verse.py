@@ -12,23 +12,28 @@ ROOT = Path(__file__).resolve().parents[1]
 LAYERS = ("transliteration", "literal", "direct")
 
 
-def import_mt(cache, number=1, chapter=1):
-    root = ET.parse(cache / "wlc-genesis.xml")
-    verse = root.find(f".//{{*}}verse[@osisID='Gen.{chapter}.{number}']")
+def import_mt(cache, number=1, chapter=1, book="Gen"):
+    filename = {"Gen": "wlc-genesis.xml", "Dan": "wlc-daniel.xml"}[book]
+    root = ET.parse(cache / filename)
+    verse = root.find(f".//{{*}}verse[@osisID='{book}.{chapter}.{number}']")
     words = []
     for element in verse:
         if element.tag.endswith("}w"):
             parts = element.text.split("/")
-            language, morphology = "hbo", element.attrib["morph"]
+            morphology = element.attrib["morph"]
+            language = {"H": "hbo", "A": "arc"}[morphology[0]]
             lemmas = element.attrib["lemma"].split("/")
             tags = morphology[1:].split("/")
             # OSHB gives the lexical lemma to the host, leaving pronominal suffixes and paragogic nun unnumbered.
             if len(lemmas) != len(parts):
-                lexical_tags = [tag for tag in tags if not (tag.startswith("Sp") or tag == "Sn")]
-                if len(lemmas) != len(lexical_tags):
+                unnumbered = [
+                    tag.startswith("Sp") or tag == "Sn" or (language == "arc" and tag == "Td")
+                    for tag in tags
+                ]
+                if len(lemmas) != unnumbered.count(False):
                     raise ValueError(f"Unexpected OSHB lemma segmentation for {element.attrib['id']}")
                 lexical = iter(lemmas)
-                lemmas = [None if tag.startswith("Sp") or tag == "Sn" else next(lexical) for tag in tags]
+                lemmas = [None if missing else next(lexical) for missing in unnumbered]
             components = [
                 (part, "oshb:" + lemma if lemma else None, morph)
                 for part, lemma, morph in zip(parts, lemmas, tags, strict=True)
@@ -36,6 +41,8 @@ def import_mt(cache, number=1, chapter=1):
             words.append((element.attrib["id"], language, components, morphology))
         elif element.tag.endswith("}note") and element.get("n") in {"1", "c", "p"}:
             continue
+        elif book == "Dan" and element.tag.endswith("}note") and element.get("type") == "variant":
+            continue  # The alternate reading is exported separately by the fixture builder.
         elif element.tag.endswith("}seg"):
             words.append((None, None, [(element.text, None, None)], None))
         else:
@@ -82,9 +89,9 @@ def add_surface(text, surface, space):
     return text + surface, start
 
 
-def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None):
-    verse_id = f"{corpus}/{draft['edition']}/Gen/{chapter}/{number}"
-    native_reference = f"Gen {chapter}:{number}"
+def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book="Gen"):
+    verse_id = f"{corpus}/{draft['edition']}/{book}/{chapter}/{number}"
+    native_reference = f"{book} {chapter}:{number}"
     if paragraph is not None:
         verse_id += f"/p{paragraph}"
         native_reference += f" (paragraph {paragraph})"
@@ -186,6 +193,25 @@ def expand_authoring(rows, words, edition):
     return draft
 
 
+def build_daniel_fixture(cache, artifact):
+    rows = json.loads((ROOT / "pilot/daniel-2-4.json").read_text(encoding="utf-8"))
+    words = import_mt(cache, 4, 2, "Dan")
+    verse = build_verse("mt", expand_authoring(rows, words, "wlc"), words, 4, 2, book="Dan")
+    root = ET.parse(cache / "wlc-daniel.xml")
+    entry = root.find(".//{*}verse[@osisID='Dan.2.4']")
+    original = entry.find("./{*}w[@type='x-ketiv']")
+    alternate = entry.find("./{*}note[@type='variant']/{*}rdg[@type='x-qere']/{*}w")
+    verse["source_artifact"] = artifact
+    verse["readings"] = [{
+        "display": "ketiv",
+        "ketiv": dict(surface=original.text.replace("/", ""), upstream_id=original.get("id"),
+                      morphology=original.get("morph"), language="arc"),
+        "qere": dict(surface=alternate.text.replace("/", ""), upstream_id=alternate.get("id"),
+                     morphology=alternate.get("morph"), language="arc"),
+    }]
+    return verse
+
+
 def build(cache, chapter_batch=False):
     fetch(cache, verify_only=True)
     draft = json.loads((ROOT / "pilot/genesis-1-1.json").read_text(encoding="utf-8"))
@@ -229,8 +255,11 @@ def build(cache, chapter_batch=False):
                                        relation="equivalent", scope="canonical",
                                        provenance=entry.get("mapping_provenance", "pilot editorial mapping"),
                                        review="draft"))
-    return dict(schema_version=1, text_version=1, canonicalization_version=1,
-                verses=verses, correspondence=correspondence)
+    result = dict(schema_version=1, text_version=1, canonicalization_version=1,
+                  verses=verses, correspondence=correspondence)
+    if chapter_batch:
+        result["language_fixture"] = build_daniel_fixture(cache, manifest["wlc-daniel.xml"])
+    return result
 
 
 if __name__ == "__main__":

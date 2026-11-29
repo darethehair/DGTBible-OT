@@ -25,3 +25,9 @@ plain punctuation, or `+:text~reason` for
 supplied English. List any unused direct slots with their omission reasons.
 The builder resolves slots to stable component IDs and rejects incomplete
 accounting. Slots depend on the exact pinned source and its segmentation.
+
+The chapter preview accepts independent Hebrew MT and Greek LXX layer toggles
+and three reading views. The Daniel 2:4 sample is available from the controls.
+It shows the WLC written reading in the original layer, keeps the alternate
+reading in Translation notes, and explicitly labels the Hebrew and Biblical
+Aramaic spans. It uses the existing Hebrew layer controls.
