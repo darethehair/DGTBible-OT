@@ -75,11 +75,27 @@ function renderVerse(verse, index) {
     return section;
 }
 
+function renderPassages(verses, correspondence) {
+    const byId = new Map(verses.map(verse => [verse.id, verse]));
+    const template = document.querySelector(".study-card");
+    for (const [index, mapping] of correspondence.entries()) {
+        const card = index ? template.cloneNode(true) : template;
+        const pair = [byId.get(mapping.mt[0]), byId.get(mapping.lxx[0])];
+        const reference = pair[0].native_reference.replace(/^Gen /, "Genesis ");
+        card.querySelector("h1").textContent = reference;
+        card.querySelector("main").replaceChildren(...pair.map(renderVerse));
+        if (index) {
+            card.querySelector("footer")?.remove();
+            template.parentElement.append(card);
+        }
+    }
+}
+
 try {
     const response = await fetch("./verse.json");
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const { verses } = await response.json();
-    main.append(...verses.map(renderVerse));
+    const { verses, correspondence } = await response.json();
+    renderPassages(verses, correspondence);
 } catch (error) {
     main.textContent = `Unable to load the verse data. ${error.message}`;
 }

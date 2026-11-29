@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { highlight } from "./highlight.mjs";
 
-const { verses: [mt, lxx] } = JSON.parse(readFileSync(process.argv[2], "utf8"));
+const { verses } = JSON.parse(readFileSync(process.argv[2], "utf8"));
+const [mt, lxx] = verses;
 function check(verse, selected, expected) {
     const qualify = suffix => `${verse.id}/${suffix}`;
     assert.deepEqual(highlight(verse, qualify(selected)), new Set(expected.map(qualify)));
@@ -16,7 +17,18 @@ check(mt, "direct/2", ["direct/2"]);
 check(lxx, "literal/4", ["src/4/1", "transliteration/4", "literal/4"]);
 check(lxx, "direct/6", ["src/6/1", "transliteration/6", "literal/6", "direct/6"]);
 
-for (const verse of [mt, lxx]) {
+if (verses.length > 2) {
+    const [, , mt2, , mt3, lxx3] = verses;
+    check(mt2, "src/01qNN/1", ["src/01qNN/1", "transliteration/10", "literal/10", "direct/11"]);
+    check(mt3, "src/01W26/1", ["src/01W26/1", "transliteration/5", "literal/7", "direct/9"]);
+    check(lxx3, "src/6/1", ["src/6/1", "transliteration/6", "literal/9", "direct/7"]);
+    check(lxx3, "direct/6", [
+        "src/5/1", "transliteration/5", "literal/5", "literal/6", "literal/7", "literal/8",
+        "direct/6", "direct/8", "direct/9", "direct/10",
+    ]);
+    assert.ok(mt2.source_text.includes("עַל־פְּנֵ֣י"));
+}
+for (const verse of verses) {
     for (const [text, tokens] of [
         [verse.source_text, verse.source_tokens.flatMap(word =>
             [word, ...word.components])],
@@ -27,4 +39,4 @@ for (const verse of [mt, lxx]) {
         }
     }
 }
-console.log("Eight exact highlight sets and all verse spans passed.");
+console.log(`Exact highlight sets and Unicode spans passed for ${verses.length} verse records.`);

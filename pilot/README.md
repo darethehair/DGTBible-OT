@@ -14,3 +14,5 @@ Open http://localhost:8000/. The source lock verifies the raw XML before the bui
 The Greek pilot data is CC BY-SA 4.0 and includes changes to the First1KGreek data in the form of verse extraction, tokenization and added linguistic layers. The Hebrew annotations retain the Open Scriptures Hebrew Bible CC BY 4.0 attribution. The generated file is a build artifact.
 
 This is a single-verse draft that exercises the first import and alignment path. It has no chapter-level or certification claim.
+
+Add `--chapter-batch` to the build command to preview the current Genesis 1:1–3 draft. The test command checks extra regressions when those verses are present.
