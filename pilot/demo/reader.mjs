@@ -23,8 +23,18 @@ function renderVerse(verse, index) {
         }
     }
 
+    const suppliedReasons = new Map(verse.edges
+        .filter(edge => edge.relation === "supplied" && !edge.source_ids.length)
+        .flatMap(edge => edge.target_ids.map(id => [id, edge.reason])));
+
     function token(item) {
         if (item.kind === "punctuation") return document.createTextNode(item.surface);
+        if (suppliedReasons.has(item.id)) {
+            const span = document.createElement("span");
+            span.textContent = item.surface;
+            span.title = suppliedReasons.get(item.id);
+            return span;
+        }
         const button = document.createElement("button");
         button.textContent = item.surface;
         controls.set(item.id, button);

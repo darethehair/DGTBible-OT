@@ -13,12 +13,14 @@ check(mt, "direct/6", ["src/01TSc/1", "transliteration/6", "literal/5", "direct/
 check(mt, "direct/7", ["src/01TSc/2", "transliteration/7", "literal/6", "direct/7"]);
 check(mt, "src/01k5P/1", ["src/01k5P/1", "transliteration/8", "literal/7", "direct/8"]);
 check(mt, "src/01k5P/2", ["src/01k5P/2", "transliteration/9"]);
-check(mt, "direct/2", ["direct/2"]);
+check(mt, "direct/2", []);
 check(lxx, "literal/4", ["src/4/1", "transliteration/4", "literal/4"]);
 check(lxx, "direct/6", ["src/6/1", "transliteration/6", "literal/6", "direct/6"]);
 
 if (verses.length > 2) {
     const [, , mt2, , mt3, lxx3] = verses;
+    const lay = mt2.layers.direct.tokens.find(token => token.surface === "lay");
+    assert.deepEqual(highlight(mt2, lay.id), new Set());
     check(mt2, "src/01qNN/1", ["src/01qNN/1", "transliteration/10", "literal/10", "direct/11"]);
     check(mt3, "src/01W26/1", ["src/01W26/1", "transliteration/5", "literal/7", "direct/9"]);
     check(lxx3, "src/6/1", ["src/6/1", "transliteration/6", "literal/9", "direct/7"]);
