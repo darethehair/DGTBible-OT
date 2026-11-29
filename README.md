@@ -24,6 +24,10 @@ Open-source direct translations of the Hebrew, Aramaic and Greek Old Testament, 
 | [Alignment](docs/OT-ALIGNMENT-STANDARD.md) | Simultaneous alignment and hover precision |
 | [Certification](docs/OT-CERTIFICATION.md) | Pilot and quality gates |
 | [Interface](docs/OT-INTERFACE.md) | Future display requirements |
+| [Candidate source pins](docs/SOURCE-PINS.md) | Exact upstream revisions and preliminary rights audit |
+| [Data schema](docs/OT-DATA-SCHEMA.md) | Proposed versioned token and alignment format |
+| [Transliteration](docs/OT-TRANSLITERATION.md) | Provisional language-specific conventions |
+| [Regression fixtures](docs/OT-REGRESSION-FIXTURES.md) | Positive and negative hover tests |
 | [Checkpoint](CHECKPOINT.md) | Current state and resumption |
 | [Roadmap](ROADMAP.md) | Future work |
 
