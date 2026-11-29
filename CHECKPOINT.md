@@ -79,3 +79,5 @@ Original experimental Genesis 1 document remains external; exact HTML SHA256 741
 2026-11-29 Genesis 4:13–14 draft batch, based on f535c9798e6f10c546de68633f416b84f2803a1f. Preserved the ambiguity of the Hebrew guilt/punishment idiom and the Greek forgiveness reading. Build and alignment regressions passed for 188 Genesis records plus Daniel. Resume at Genesis 4:15.
 
 2026-11-29 Genesis 4:15–16 draft batch, based on f535c9798e6f10c546de68633f416b84f2803a1f. Preserved the contrasting vengeance clauses and locations, with uncertainty in the Greek noted. Owner directs using the pinned digital texts without scan checks. The build, spans, coverage and highlight tests passed for 192 Genesis records plus Daniel. Resume at 4:17. Chapter review remains pending.
+
+2026-11-29 Genesis 4:17–20 draft batch, based on b625bf0c47a8901556bbd1d48ea9dd3e5c46549c. Preserved both source genealogies, including the two Hebrew spellings in 4:18 and the Greek names. Build and alignment regressions passed for 200 Genesis records plus Daniel. Resume at Genesis 4:21.
