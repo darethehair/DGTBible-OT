@@ -42,6 +42,20 @@ if (verses.length >= 20) {
     assert.ok(!highlight(lxx9, firstWater.id).has(secondWater.id));
     assert.ok(!highlight(lxx9, secondWater.id).has(firstWater.id));
 }
+if (verses.length >= 54) {
+    for (const verse of verses.slice(52, 54)) {
+        const direct = verse.layers.direct.tokens;
+        const him = direct.find(token => token.surface === "him");
+        const them = direct.find(token => token.surface === "them");
+        assert.ok(!highlight(verse, him.id).has(them.id));
+        assert.ok(!highlight(verse, them.id).has(him.id));
+        const verbs = direct.filter(token => ["created", "made"].includes(token.surface));
+        assert.equal(verbs.length, 3);
+        for (const verb of verbs) {
+            assert.equal(verbs.filter(other => highlight(verse, verb.id).has(other.id)).length, 1);
+        }
+    }
+}
 for (const verse of verses) {
     for (const [text, tokens] of [
         [verse.source_text, verse.source_tokens.flatMap(word =>
