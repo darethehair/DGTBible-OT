@@ -1,7 +1,7 @@
 import { highlight } from "./highlight.mjs";
 
 const main = document.querySelector("main");
-const titles = ["Westminster Leningrad Codex", "Swete Septuagint"];
+const titles = ["Hebrew MT", "Greek LXX"];
 const layers = [
     ["transliteration", "Transliteration"],
     ["literal", "Literal English"],
