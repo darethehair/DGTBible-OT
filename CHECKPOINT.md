@@ -75,3 +75,5 @@ Original experimental Genesis 1 document remains external; exact HTML SHA256 741
 2026-11-29 Genesis 4:6–8 draft batch, based on verified fbf7a72f62c5f7f211a55b892f4d44ca91ce02f7. Preserved the distinct Hebrew and Greek speeches in 4:7 and the Greek invitation in 4:8. Build, Unicode spans, coverage and highlight regressions passed for 176 verse records plus the Daniel fixture. Print spot-check for the flagged Greek forms in 4:1–2 and rendered preview for this batch remain pending. Resume at Genesis 4:9.
 
 2026-11-29 Genesis 4:9–12 draft batch, based on verified dfd97e9be7b2ed7599914582ab69160035642d4b. Added both traditions and accounted for the split Greek copula in 4:9. Preserved the Hebrew fugitive/wanderer and Greek groaning/trembling in 4:12. All 184 Genesis records and the Daniel sample passed build and regression checks. Resume at Genesis 4:13.
+
+2026-11-29 Genesis 4:13–14 draft batch, based on f535c9798e6f10c546de68633f416b84f2803a1f. Preserved the ambiguity of the Hebrew guilt/punishment idiom and the Greek forgiveness reading. Build and alignment regressions passed for 188 Genesis records plus Daniel. Resume at Genesis 4:15.
