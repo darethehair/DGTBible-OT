@@ -182,3 +182,15 @@ if (language_fixture) {
         .find(token => token.id === id).surface), ["O", "king"]);
     assert.ok(![...highlight(language_fixture, ending.id)].some(id => id.includes("/direct/")));
 }
+
+if (verses.length >= 170) {
+    const mt = verses.find(verse => verse.id === "mt/wlc/Gen/4/5");
+    const lxx = verses.find(verse => verse.id === "lxx/swete/Gen/4/5");
+    assert.match(mt.layers.direct.text, /became very angry/);
+    assert.match(lxx.layers.direct.text, /grieved Cain greatly/);
+    for (const verse of [mt, lxx]) {
+        const [first, last] = verse.layers.direct.tokens.filter(token => token.surface === "Cain");
+        assert.ok(!highlight(verse, first.id).has(last.id));
+        assert.ok(!highlight(verse, last.id).has(first.id));
+    }
+}
