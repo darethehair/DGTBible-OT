@@ -30,6 +30,18 @@ if (verses.length > 2) {
     ]);
     assert.ok(mt2.source_text.includes("עַל־פְּנֵ֣י"));
 }
+if (verses.length >= 20) {
+    const [, , , , , , mt4, , , , , , , , mt8, lxx8, , lxx9] = verses;
+    const direct = (verse, word) => verse.layers.direct.tokens.filter(token => token.surface === word);
+    const [firstLight, secondLight] = direct(mt4, "light");
+    assert.ok(!highlight(mt4, firstLight.id).has(secondLight.id));
+    assert.ok(!highlight(mt4, secondLight.id).has(firstLight.id));
+    assert.equal(direct(mt8, "good").length, 0);
+    assert.equal(direct(lxx8, "good").length, 1);
+    const [firstWater, secondWater] = direct(lxx9, "water");
+    assert.ok(!highlight(lxx9, firstWater.id).has(secondWater.id));
+    assert.ok(!highlight(lxx9, secondWater.id).has(firstWater.id));
+}
 for (const verse of verses) {
     for (const [text, tokens] of [
         [verse.source_text, verse.source_tokens.flatMap(word =>

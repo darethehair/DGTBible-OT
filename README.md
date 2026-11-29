@@ -4,7 +4,7 @@ Open-source direct translations of the Hebrew, Aramaic and Greek Old Testament, 
 
 **Status: foundational planning and experimental research. No certified OT translation or production integration yet.**
 
-The [Genesis 1:1–3 draft fixture](pilot/README.md) exercises the pinned inputs and highlight logic locally.
+The [Genesis 1:1–10 draft fixture](pilot/README.md) exercises the pinned inputs and highlight logic locally.
 
 The owner approved [Swete](docs/SWETE-EVALUATION.md) for the Greek pilot. The pinned pilot inputs can now be fetched and verified with `python3 tools/fetch_pilot_sources.py /path/to/source-cache`. Genesis 1 print comparison is in progress.
 
