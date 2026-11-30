@@ -271,3 +271,39 @@ if (verses.length >= 320) {
     assert.match(mt.layers.direct.text, /gopher wood.*compartments/);
     assert.match(lxx.layers.direct.text, /squared timbers.*nests/);
 }
+
+if (verses.length >= 368) {
+    const find = id => verses.find(verse => verse.id === id);
+    for (const [id, ordinal, expected] of [
+        ["mt/wlc/Gen/7/11", "seventeenth", 2],
+        ["lxx/swete/Gen/7/11", "twenty-seventh", 3],
+    ]) {
+        const verse = find(id);
+        const date = verse.layers.direct.tokens.find(token => token.surface === ordinal);
+        const targets = highlight(verse, date.id);
+        const sources = [...targets].filter(target => target.includes("/src/"));
+        assert.equal(sources.length, expected);
+        for (const source of sources) assert.ok(highlight(verse, source).has(date.id));
+        for (const word of verse.layers.direct.tokens.filter(token => token.surface === "month")) {
+            assert.ok(!targets.has(word.id));
+        }
+    }
+    assert.match(find("mt/wlc/Gen/7/11").layers.direct.text, /second month/);
+    assert.doesNotMatch(find("lxx/swete/Gen/7/11").layers.direct.text, /second month/);
+
+    const greek = find("lxx/swete/Gen/7/17");
+    const [supplied, present] = greek.layers.direct.tokens.filter(token => token.surface === "forty");
+    assert.deepEqual(highlight(greek, supplied.id), new Set());
+    assert.ok(highlight(greek, present.id).has("lxx/swete/Gen/7/17/src/10/1"));
+    assert.ok(!highlight(greek, present.id).has(supplied.id));
+
+    const birds = find("lxx/swete/Gen/7/8");
+    const [first, second] = birds.layers.direct.tokens.filter(token => token.surface === "birds");
+    assert.ok(highlight(birds, first.id).has("lxx/swete/Gen/7/8/src/4/1"));
+    assert.ok(highlight(birds, second.id).has("lxx/swete/Gen/7/8/src/21/1"));
+    assert.ok(!highlight(birds, first.id).has(second.id));
+    assert.ok(!highlight(birds, second.id).has(first.id));
+    const all = birds.layers.direct.tokens.find(token => token.surface === "all");
+    assert.ok(highlight(birds, all.id).has("lxx/swete/Gen/7/8/src/24/1"));
+    assert.ok(highlight(birds, all.id).has("lxx/swete/Gen/7/8/src/25/1"));
+}
