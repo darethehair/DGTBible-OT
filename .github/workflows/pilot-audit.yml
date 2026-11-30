@@ -1,0 +1,63 @@
+name: Pilot audit and preview
+on:
+  push:
+    branches: [main, 'audit/preview-infrastructure']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch pinned sources
+        run: python tools/fetch_pilot_sources.py /tmp/dgt-sources
+      - name: Build and test
+        run: |
+          python tools/build_first_verse.py /tmp/dgt-sources pilot/demo/verse.json --chapter-batch
+          node pilot/demo/highlight.test.mjs pilot/demo/verse.json
+          python tools/audit_pilot.py pilot/demo/verse.json
+          python tools/build_first_verse.py /tmp/dgt-sources /tmp/repeat.json --chapter-batch
+          cmp pilot/demo/verse.json /tmp/repeat.json
+      - name: Package experimental preview
+        run: |
+          mkdir -p preview
+          cp pilot/demo/index.html pilot/demo/reader.mjs pilot/demo/highlight.mjs pilot/demo/verse.json preview/
+          cp sources/pilot-lock.json preview/
+          cp pilot/README.md preview/README.md
+          cp docs/SOURCE-PINS.md preview/SOURCE-PINS.md
+          printf '%s\n' 'Experimental draft; not certified. Greek adapted data CC BY-SA 4.0; Hebrew annotations CC BY 4.0. See pilot-lock.json and SOURCE-PINS.md for attribution.' > preview/NOTICE.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: experimental-ot-preview
+          path: preview/
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: preview/
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: audit
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: ot-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy audited experimental preview
+        id: deployment
+        uses: actions/deploy-pages@v4
