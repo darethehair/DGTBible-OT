@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Genesis 1:1 | DGTBible-OT pilot</title>
+<title>DGTBible-OT · Experimental study Bible</title>
 <style>
 :root {
     color-scheme: light dark;
@@ -75,8 +75,28 @@ footer small { display: block; margin-top: .5rem; }
     main { grid-template-columns: 1fr; }
     [data-tradition="lxx"] { border-inline-start: 0; padding-inline-start: 0; border-top: 1px solid var(--line); padding-top: 1rem; }
 }
+html[data-theme="light"] { color-scheme: light; --page:#f3f5f7; --card:#fff; --ink:#20252b; --muted:#526173; --accent:#245fa8; --selected:#dceaff; --line:#d3d9e0; --literal:#f0f3f6; }
+html[data-theme="dark"] { color-scheme: dark; --page:#17191b; --card:#1d1f21; --ink:#f3f4f6; --muted:#adb8c6; --accent:#79adff; --selected:#24374d; --line:#363a3f; --literal:#24272a; }
+#navigation { display:flex; flex-wrap:wrap; gap:.65rem; align-items:end; margin:.8rem 0; }
+#navigation label { display:grid; gap:.2rem; font-size:.8rem; }
+#navigation select, #navigation button, .passage-nav button { font:inherit; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:.45rem; padding:.35rem .6rem; text-decoration:none; }
+#navigation button[aria-pressed="true"] { background:var(--selected); color:var(--accent); border-color:var(--accent); }
+.passage-nav { max-width:66rem; margin:1rem auto; display:flex; align-items:center; justify-content:space-between; gap:.5rem; }
+.passage-nav button:disabled { opacity:.4; cursor:default; }
+body.compact .study-card { border:0; box-shadow:none; border-radius:0; padding:.25rem 1rem; margin-top:0; }
+body.compact .study-card .hint, body.compact .study-card h2, body.compact .study-card .layer-label, body.compact .study-card .verse-notes { display:none; }
+body.compact .study-card h1 { font: .85rem system-ui; color:var(--muted); }
+body.compact .study-card .layer-direct { font-size:1.1rem; }
 </style>
 <form id="reader-controls" hidden>
+<h1>DGTBible-OT</h1><p class="hint">Experimental direct translation from the biblical languages</p>
+<div id="navigation">
+<label>Book<select id="book-select"></select></label>
+<label>Chapter<select id="chapter-select"></select></label>
+<label>Verse<select id="verse-select"></select></label>
+<div role="group" aria-label="Reading mode"><button type="button" data-view="study" aria-pressed="true">Study</button> <button type="button" data-view="chapter" aria-pressed="false">Chapter</button> <button type="button" data-view="compact" aria-pressed="false">Compact</button></div>
+<label>Theme<select id="theme-select"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+</div>
 <label for="reading-mode">Reading view</label>
 <select id="reading-mode">
     <option value="parallel">Parallel</option>
@@ -98,7 +118,8 @@ footer small { display: block; margin-top: .5rem; }
 <label><input type="checkbox" data-toggle="lxx.direct" checked> Direct translation</label>
 </fieldset>
 </form>
-<article class="study-card">
+<nav class="passage-nav" hidden><button type="button" data-step="-1">← Previous</button><span data-position></span><button type="button" data-step="1">Next →</button></nav>
+<div id="passages"><article class="study-card">
 <header class="verse-header"><h1>Genesis 1:1</h1><span class="badge">DGT</span></header>
 <p class="hint">Hover, tap, or focus a word or Hebrew subword to see its links.</p>
 <main aria-label="Parallel readings"></main>
@@ -109,6 +130,7 @@ Greek text from H. B. Swete’s Septuagint (1901), adapted from the
 <a href="https://github.com/OpenGreekAndLatin/First1KGreek">First1KGreek transcription</a>,
 University of Leipzig and Digital Divide Data
 (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).</small></details></footer>
-</article>
+</article></div>
+<nav class="passage-nav" hidden><button type="button" data-step="-1">← Previous</button><span data-position></span><button type="button" data-step="1">Next →</button></nav>
 <script type="module" src="./reader.mjs"></script>
 </html>
