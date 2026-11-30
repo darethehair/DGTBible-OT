@@ -24,10 +24,10 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
             language = {"H": "hbo", "A": "arc"}[morphology[0]]
             lemmas = element.attrib["lemma"].split("/")
             tags = morphology[1:].split("/")
-            # OSHB gives the lexical lemma to the host, leaving pronominal suffixes and paragogic nun unnumbered.
+            # OSHB leaves certain grammatical suffixes unnumbered.
             if len(lemmas) != len(parts):
                 unnumbered = [
-                    tag.startswith("Sp") or tag == "Sn" or (language == "arc" and tag == "Td")
+                    tag.startswith("Sp") or tag in {"Sd", "Sn"} or (language == "arc" and tag == "Td")
                     for tag in tags
                 ]
                 if len(lemmas) != unnumbered.count(False):

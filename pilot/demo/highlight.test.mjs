@@ -223,3 +223,51 @@ if (verses.length >= 276) {
         }
     }
 }
+
+if (verses.length >= 320) {
+    const find = id => verses.find(verse => verse.id === id);
+    const greek = find("lxx/swete/Gen/6/1/p2");
+    assert.equal(greek.native_reference, "Gen 6:1 (paragraph 2)");
+    assert.ok(greek.source_text.includes("ἤρξαντο"));
+    assert.ok(!greek.source_text.includes("Νῶε"));
+
+    const angels = find("lxx/swete/Gen/6/2");
+    const words = angels.layers.direct.tokens;
+    const god = words.find(token => token.surface === "God");
+    const angel = words.find(token => token.surface === "angels");
+    assert.deepEqual(highlight(angels, god.id), new Set());
+    check(angels, angel.id.slice(angels.id.length + 1), [
+        "src/4/1", "transliteration/4", "literal/4", angel.id.slice(angels.id.length + 1),
+    ]);
+
+    const roof = find("mt/wlc/Gen/6/16");
+    const direction = roof.source_tokens.find(token => token.upstream_id === "01EZX");
+    const suffix = direction.components.at(-1);
+    assert.equal(suffix.morphology, "Sd");
+    assert.equal(suffix.lemma_id, null);
+    const above = roof.layers.direct.tokens.find(token => token.surface === "above");
+    assert.ok(highlight(roof, above.id).has(direction.components[2].id));
+    assert.ok(!highlight(roof, above.id).has(suffix.id));
+    assert.ok(![...highlight(roof, suffix.id)].some(id => id.includes("/direct/")));
+
+    for (const id of ["mt/wlc/Gen/6/9", "lxx/swete/Gen/6/9"]) {
+        const verse = find(id);
+        const name = id.startsWith("mt/") ? "Noah" : "Noe";
+        const names = verse.layers.direct.tokens.filter(token => token.surface === name);
+        assert.equal(names.length, 3);
+        for (const selected of names) {
+            const targets = highlight(verse, selected.id);
+            const sources = [...targets].filter(target => target.includes("/src/"));
+            assert.equal(sources.length, 1);
+            assert.ok(highlight(verse, sources[0]).has(selected.id));
+            for (const other of names.filter(token => token !== selected)) {
+                assert.ok(!targets.has(other.id));
+            }
+        }
+    }
+
+    const mt = find("mt/wlc/Gen/6/14");
+    const lxx = find("lxx/swete/Gen/6/14");
+    assert.match(mt.layers.direct.text, /gopher wood.*compartments/);
+    assert.match(lxx.layers.direct.text, /squared timbers.*nests/);
+}
