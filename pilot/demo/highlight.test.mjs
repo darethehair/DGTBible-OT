@@ -530,3 +530,18 @@ if (verses.length >= 761) {
     const counted = belief.layers.direct.tokens.find(token => token.surface === "counted");
     assert.ok(highlight(belief, counted.id).has("lxx/swete/Gen/15/6/src/7/1"));
 }
+
+if (verses.length >= 792) {
+    const find = id => verses.find(verse => verse.id === id);
+    const ages = correspondence.find(row => row.mapping_id === "gen-16-15");
+    assert.deepEqual(ages.mt, ["mt/wlc/Gen/16/15", "mt/wlc/Gen/16/16"]);
+    assert.deepEqual(ages.lxx, ["lxx/swete/Gen/16/15"]);
+    const greek = find(ages.lxx[0]);
+    const age = greek.layers.direct.tokens.find(token => token.surface === "86");
+    assert.equal([...highlight(greek, age.id)].filter(id => id.includes("/src/")).length, 2);
+    const mistreatment = find("lxx/swete/Gen/16/4");
+    const supplied = mistreatment.layers.direct.tokens.find(token => token.surface === "standing");
+    assert.deepEqual(highlight(mistreatment, supplied.id), new Set());
+    assert.match(find("mt/wlc/Gen/16/12").layers.direct.text, /wild donkey/);
+    assert.match(find("lxx/swete/Gen/16/12").layers.direct.text, /untamed man/);
+}

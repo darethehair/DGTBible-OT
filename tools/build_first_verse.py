@@ -47,7 +47,7 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                 for part, lemma, morph in zip(parts, lemmas, tags, strict=True)
             ]
             words.append((element.attrib["id"], language, components, morphology))
-        elif element.tag.endswith("}note") and element.get("n") in {"1", "c", "k", "n", "p", "q"}:
+        elif element.tag.endswith("}note") and element.get("n") in {"1", "4", "c", "k", "n", "p", "q", "v"}:
             continue
         elif element.tag.endswith("}note") and element.get("type") == "variant":
             continue  # The alternate reading is exported separately.
@@ -84,7 +84,7 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None):
         if (chapter, number) == (9, 1) and chunk.startswith("IX"):
             words.append((None, None, [("IX", None, None)], None))
             chunk = chunk[2:]
-        if (chapter, number, chunk) in {(8, 22, "IX"), (11, 4, "L")}:
+        if (chapter, number, chunk) in {(8, 22, "IX"), (11, 4, "L"), (16, 6, "Α"), (16, 9, "Α"), (16, 12, "Α")}:
             words.append((None, None, [(" " + chunk, None, None)], None))
             continue
         if chunk.startswith("§") and chunk[1:].isdigit():
