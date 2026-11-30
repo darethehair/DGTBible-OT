@@ -97,7 +97,7 @@ function renderVerse(verse, index, mixed = false) {
         const { text, tokens } = verse.layers[key];
         row(text, tokens, key, label, key === "transliteration" ? "und-Latn" : "en", "ltr");
     }
-    if (verse.notes.length) {
+    if (verse.notes.length || verse.readings?.length) {
         const details = document.createElement("details");
         details.className = "verse-notes";
         const summary = document.createElement("summary");
@@ -138,6 +138,9 @@ function renderPassages(verses, correspondence, fixture) {
         const firstReference = hebrew[0].native_reference;
         const multiple = hebrew.length > 1;
         const heading = firstReference.replace(/^Gen /, "Genesis ");
+        card.dataset.book = "Genesis";
+        card.dataset.chapter = firstReference.match(/(\d+):/)[1];
+        card.dataset.verses = hebrew.map(v => v.native_reference.match(/:(\d+)/)[1]).join(",");
         card.querySelector("h1").textContent = multiple
             ? `${heading}–${hebrew.at(-1).native_reference.split(":").at(-1)}` : heading;
         const greekSection = renderVerse(greek, 1);
@@ -167,6 +170,7 @@ function renderPassages(verses, correspondence, fixture) {
     if (fixture) {
         const card = emptyCard.cloneNode(true);
         card.id = "daniel-2-4";
+        card.dataset.book = "Daniel"; card.dataset.chapter = "2"; card.dataset.verses = "4";
         card.querySelector("h1").textContent = "Daniel 2:4";
         card.querySelector("main").replaceChildren(renderVerse(fixture, 0, true));
         card.querySelector("footer")?.remove();
@@ -182,7 +186,7 @@ function updateControls() {
     for (const card of document.querySelectorAll(".study-card")) {
         const single = mode !== "parallel" || card.id === "daniel-2-4";
         card.querySelector("main").classList.toggle("single", single);
-        card.hidden = card.id === "daniel-2-4" && mode === "lxx";
+        card.hidden = !matchesNavigation(card);
         for (const column of card.querySelectorAll("[data-reading-column]")) {
             column.hidden = mode !== "parallel" && column.dataset.readingColumn !== mode;
         }
@@ -190,13 +194,101 @@ function updateControls() {
             const tradition = section.dataset.tradition;
             section.hidden = mode !== "parallel" && tradition !== mode;
             for (const layer of section.querySelectorAll("[data-layer]")) {
-                layer.hidden = !checked.has(tradition + "." + layer.dataset.layer);
+                layer.hidden = view === "compact" ? layer.dataset.layer !== "direct" : !checked.has(tradition + "." + layer.dataset.layer);
             }
         }
     }
     document.querySelector("#fixture-link").hidden =
-        mode === "lxx" || !document.querySelector("#daniel-2-4");
+        !document.querySelector("#daniel-2-4");
+    updateNavigationButtons();
 
+}
+
+let view = "study";
+const bookSelect = document.querySelector("#book-select");
+const chapterSelect = document.querySelector("#chapter-select");
+const verseSelect = document.querySelector("#verse-select");
+const allCards = () => Array.from(document.querySelectorAll(".study-card"));
+const unique = values => [...new Set(values)];
+function options(select, values, preferred) {
+    select.replaceChildren(...values.map(value => new Option(value, value)));
+    if (values.includes(preferred)) select.value = preferred;
+}
+function chapters(book) {
+    return unique(allCards().filter(c => c.dataset.book === book).map(c => c.dataset.chapter));
+}
+function chapterCards() {
+    return allCards().filter(c => c.dataset.book === bookSelect.value && c.dataset.chapter === chapterSelect.value);
+}
+function fillVerses(preferred) {
+    options(verseSelect, unique(chapterCards().flatMap(c => c.dataset.verses.split(","))), preferred);
+}
+function fillChapters(preferredChapter, preferredVerse) {
+    options(chapterSelect, chapters(bookSelect.value), preferredChapter);
+    fillVerses(preferredVerse);
+}
+function matchesNavigation(card) {
+    return card.dataset.book === bookSelect.value && card.dataset.chapter === chapterSelect.value &&
+        (view !== "study" || card.dataset.verses.split(",").includes(verseSelect.value));
+}
+function positions() {
+    return view === "study" ? allCards() : allCards().filter((c,i,a) => i === 0 ||
+        c.dataset.book !== a[i-1].dataset.book || c.dataset.chapter !== a[i-1].dataset.chapter);
+}
+function currentIndex() {
+    return positions().findIndex(c => c.dataset.book === bookSelect.value &&
+        c.dataset.chapter === chapterSelect.value && (view !== "study" || c.dataset.verses.split(",").includes(verseSelect.value)));
+}
+function updateNavigationButtons() {
+    const i = currentIndex(), length = positions().length;
+    for (const nav of document.querySelectorAll(".passage-nav")) {
+        nav.hidden = false;
+        nav.querySelector("[data-step='-1']").disabled = i <= 0;
+        nav.querySelector("[data-step='1']").disabled = i < 0 || i >= length-1;
+        nav.querySelector("[data-position]").textContent = bookSelect.value + " " + chapterSelect.value + (view === "study" ? ":" + verseSelect.value : "");
+    }
+    verseSelect.disabled = view !== "study";
+    for (const button of document.querySelectorAll("[data-view]")) button.setAttribute("aria-pressed", String(button.dataset.view === view));
+    document.body.classList.toggle("compact", view === "compact");
+    const fixture = bookSelect.value === "Daniel";
+    const reading = document.querySelector("#reading-mode");
+    if (fixture && reading.value === "lxx") reading.value = "mt";
+}
+function refresh() {
+    if (bookSelect.value === "Daniel" && document.querySelector("#reading-mode").value === "lxx") document.querySelector("#reading-mode").value = "mt";
+    updateControls();
+    try { localStorage.setItem("dgt-ot-location", JSON.stringify([bookSelect.value,chapterSelect.value,verseSelect.value,view])); } catch {}
+}
+function navigate(card) {
+    if (!card) return;
+    bookSelect.value = card.dataset.book;
+    fillChapters(card.dataset.chapter,card.dataset.verses.split(",")[0]);
+    refresh();
+    window.scrollTo(0,0);
+}
+function initNavigation() {
+    let saved = [];
+    try { saved = JSON.parse(localStorage.getItem("dgt-ot-location") || "[]"); } catch {}
+    options(bookSelect, unique(allCards().map(c => c.dataset.book)), saved[0]);
+    fillChapters(saved[1],saved[2]);
+    if (["study","chapter","compact"].includes(saved[3])) view = saved[3];
+    bookSelect.addEventListener("change",()=>{fillChapters();refresh()});
+    chapterSelect.addEventListener("change",()=>{fillVerses();refresh()});
+    verseSelect.addEventListener("change",refresh);
+    document.querySelector("#reading-mode").addEventListener("change",refresh);
+    for (const button of document.querySelectorAll("[data-view]")) button.addEventListener("click",()=>{view=button.dataset.view;refresh()});
+    for (const button of document.querySelectorAll("[data-step]")) button.addEventListener("click",()=>navigate(positions()[currentIndex()+Number(button.dataset.step)]));
+    document.querySelector("#fixture-link").addEventListener("click",event=>{event.preventDefault();navigate(document.querySelector("#daniel-2-4"))});
+    const theme = document.querySelector("#theme-select");
+    try { theme.value = localStorage.getItem("dgt-ot-theme") || "system"; } catch {}
+    function applyTheme() {
+        if (theme.value === "system") delete document.documentElement.dataset.theme;
+        else document.documentElement.dataset.theme = theme.value;
+        try { localStorage.setItem("dgt-ot-theme",theme.value); } catch {}
+    }
+    theme.addEventListener("change",applyTheme);
+    applyTheme();
+    refresh();
 }
 
 try {
@@ -204,6 +296,7 @@ try {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const { verses, correspondence, language_fixture } = await response.json();
     renderPassages(verses, correspondence, language_fixture);
+    initNavigation();
     document.querySelector("#reader-controls").hidden = false;
     document.querySelector("#reader-controls").addEventListener("change", updateControls);
     updateControls();
