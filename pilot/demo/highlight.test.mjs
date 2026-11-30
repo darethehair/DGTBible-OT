@@ -388,3 +388,21 @@ if (verses.length >= 470) {
         for (const source of sources) assert.ok(highlight(verse, source).has(age.id));
     }
 }
+
+if (verses.length >= 534) {
+    const find = id => verses.find(verse => verse.id === id);
+    const lineage = find("lxx/swete/Gen/10/24");
+    const [first, second] = lineage.layers.direct.tokens.filter(token => token.surface === "Kainam");
+    assert.ok(first && second);
+    assert.ok(highlight(lineage, first.id).has("lxx/swete/Gen/10/24/src/5/1"));
+    assert.ok(highlight(lineage, second.id).has("lxx/swete/Gen/10/24/src/7/1"));
+    assert.ok(!highlight(lineage, first.id).has(second.id));
+    assert.ok(!highlight(lineage, second.id).has(first.id));
+    assert.doesNotMatch(find("mt/wlc/Gen/10/24").layers.direct.text, /Kainam/);
+
+    const greek = find("lxx/swete/Gen/10/20");
+    const name = greek.layers.direct.tokens.find(token => token.surface === "Ham");
+    assert.deepEqual(highlight(greek, name.id), new Set());
+    assert.match(find("lxx/swete/Gen/10/8").layers.direct.text, /a giant/);
+    assert.match(find("mt/wlc/Gen/10/8").layers.direct.text, /a mighty man/);
+}
