@@ -27,7 +27,7 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
             # OSHB leaves certain grammatical suffixes unnumbered.
             if len(lemmas) != len(parts):
                 unnumbered = [
-                    tag.startswith("Sp") or tag in {"Sd", "Sn"} or (language == "arc" and tag == "Td")
+                    tag.startswith("Sp") or tag in {"Sd", "Sh", "Sn"} or (language == "arc" and tag == "Td")
                     for tag in tags
                 ]
                 if len(lemmas) != unnumbered.count(False):
@@ -75,8 +75,8 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None):
         if (chapter, number) == (9, 1) and chunk.startswith("IX"):
             words.append((None, None, [("IX", None, None)], None))
             chunk = chunk[2:]
-        if (chapter, number, chunk) == (8, 22, "IX"):
-            words.append((None, None, [(" IX", None, None)], None))
+        if (chapter, number, chunk) in {(8, 22, "IX"), (11, 4, "L")}:
+            words.append((None, None, [(" " + chunk, None, None)], None))
             continue
         if chunk.startswith("§"):
             words.append((None, None, [("§", None, None)], None))

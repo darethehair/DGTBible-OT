@@ -406,3 +406,42 @@ if (verses.length >= 534) {
     assert.match(find("lxx/swete/Gen/10/8").layers.direct.text, /a giant/);
     assert.match(find("mt/wlc/Gen/10/8").layers.direct.text, /a mighty man/);
 }
+
+if (verses.length >= 598) {
+    const find = id => verses.find(verse => verse.id === id);
+    const babel = find("mt/wlc/Gen/11/9");
+    const confusion = find("lxx/swete/Gen/11/9");
+    assert.match(babel.layers.direct.text, /Babel/);
+    assert.match(confusion.layers.direct.text, /Confusion/);
+    const tower = find("lxx/swete/Gen/11/4");
+    const build = tower.layers.direct.tokens.find(token => token.surface === "build");
+    assert.deepEqual(highlight(tower, build.id), new Set());
+    const marker = tower.source_tokens.find(token => token.surface.trim() === "L");
+    assert.equal(marker.kind, "punctuation");
+
+    const invitation = find("mt/wlc/Gen/11/7");
+    const word = invitation.source_tokens.find(token => token.upstream_id === "01v6S");
+    const suffix = word.components.at(-1);
+    assert.equal(suffix.morphology, "Sh");
+    assert.equal(suffix.lemma_id, null);
+    const come = invitation.layers.direct.tokens.find(token => token.surface === "Come");
+    assert.ok(highlight(invitation, come.id).has(word.components[0].id));
+    assert.ok(!highlight(invitation, come.id).has(suffix.id));
+
+    for (const [id, amount, count] of [
+        ["mt/wlc/Gen/11/12", "35", 3], ["lxx/swete/Gen/11/12", "135", 3],
+        ["mt/wlc/Gen/11/17", "430", 4], ["lxx/swete/Gen/11/17", "370", 2],
+    ]) {
+        const verse = find(id);
+        const age = verse.layers.direct.tokens.find(token => token.surface === amount);
+        const targets = highlight(verse, age.id);
+        assert.equal([...targets].filter(target => target.includes("/src/")).length, count);
+    }
+    const genealogy = find("lxx/swete/Gen/11/13");
+    const names = genealogy.layers.direct.tokens.filter(token => token.surface === "Kainan");
+    assert.equal(names.length, 3);
+    for (const name of names) {
+        const targets = highlight(genealogy, name.id);
+        assert.equal(names.filter(other => targets.has(other.id)).length, 1);
+    }
+}
