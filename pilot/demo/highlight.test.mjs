@@ -488,3 +488,25 @@ if (verses.length >= 674) {
     const offspring = greek.layers.direct.tokens.find(token => token.surface === "offspring");
     assert.ok(highlight(greek, offspring.id).has("lxx/swete/Gen/13/17/src/20/1"));
 }
+
+if (verses.length >= 722) {
+    const find = id => verses.find(verse => verse.id === id);
+    assert.match(find("mt/wlc/Gen/14/16").layers.direct.text, /all the possessions/);
+    const greek = find("lxx/swete/Gen/14/16");
+    const horses = greek.layers.direct.tokens.find(token => token.surface === "horses");
+    assert.ok(highlight(greek, horses.id).has("lxx/swete/Gen/14/16/src/5/1"));
+
+    const number = find("mt/wlc/Gen/14/14");
+    const men = number.layers.direct.tokens.find(token => token.surface === "318");
+    assert.equal([...highlight(number, men.id)].filter(id => id.includes("/src/")).length, 5);
+
+    const offering = find("mt/wlc/Gen/14/18");
+    const name = offering.layers.direct.tokens.find(token => token.surface === "Melchizedek");
+    const links = [...highlight(offering, name.id)].filter(id => id.includes("/src/"));
+    assert.equal(links.length, 2);
+    for (const link of links) assert.ok(highlight(offering, link).has(name.id));
+
+    const oath = find("lxx/swete/Gen/14/22");
+    const supplied = oath.layers.direct.tokens.find(token => token.surface === "made");
+    assert.deepEqual(highlight(oath, supplied.id), new Set());
+}

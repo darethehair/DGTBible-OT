@@ -4,6 +4,7 @@ import argparse
 import json
 import unicodedata
 import xml.etree.ElementTree as ET
+from functools import lru_cache
 from pathlib import Path
 
 from fetch_pilot_sources import LOCK, fetch
@@ -12,9 +13,16 @@ ROOT = Path(__file__).resolve().parents[1]
 LAYERS = ("transliteration", "literal", "direct")
 
 
+@lru_cache(maxsize=3)
+def parse_source(path, modified_at):
+    """Reuse one parsed tree per pinned XML file during a chapter build."""
+    return ET.parse(path)
+
+
 def import_mt(cache, number=1, chapter=1, book="Gen"):
     filename = {"Gen": "wlc-genesis.xml", "Dan": "wlc-daniel.xml"}[book]
-    root = ET.parse(cache / filename)
+    path = cache / filename
+    root = parse_source(path, path.stat().st_mtime_ns)
     verse = root.find(f".//{{*}}verse[@osisID='{book}.{chapter}.{number}']")
     words = []
     for element in verse:
@@ -39,7 +47,7 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                 for part, lemma, morph in zip(parts, lemmas, tags, strict=True)
             ]
             words.append((element.attrib["id"], language, components, morphology))
-        elif element.tag.endswith("}note") and element.get("n") in {"1", "c", "p", "q"}:
+        elif element.tag.endswith("}note") and element.get("n") in {"1", "c", "k", "n", "p", "q"}:
             continue
         elif element.tag.endswith("}note") and element.get("type") == "variant":
             continue  # The alternate reading is exported separately.
@@ -51,7 +59,8 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
 
 
 def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None):
-    root = ET.parse(cache / "swete-genesis.xml")
+    path = cache / "swete-genesis.xml"
+    root = parse_source(path, path.stat().st_mtime_ns)
     chapter_node = root.find(f".//{{*}}div[@subtype='chapter'][@n='{chapter}']")
     verse_node = chapter_node.find(f"./{{*}}div[@subtype='verse'][@n='{number}']")
     paragraphs = verse_node.findall("./{*}p")
@@ -217,7 +226,8 @@ def build_daniel_fixture(cache, artifact):
 
 def import_mt_readings(cache, book, chapter, number):
     filename = {"Gen": "wlc-genesis.xml", "Dan": "wlc-daniel.xml"}[book]
-    root = ET.parse(cache / filename)
+    path = cache / filename
+    root = parse_source(path, path.stat().st_mtime_ns)
     entry = root.find(f".//{{*}}verse[@osisID='{book}.{chapter}.{number}']")
     readings = []
     for original in entry.findall("./{*}w[@type='x-ketiv']"):
@@ -236,6 +246,7 @@ def reading_form(element):
 
 def build(cache, chapter_batch=False):
     fetch(cache, verify_only=True)
+    parse_source.cache_clear()
     draft = json.loads((ROOT / "pilot/genesis-1-1.json").read_text(encoding="utf-8"))
     mt = build_verse("mt", draft["mt"], import_mt(cache))
     lxx = build_verse("lxx", draft["lxx"], import_lxx(cache, draft["lxx"]["morphology"]))
