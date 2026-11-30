@@ -69,7 +69,7 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None):
     if paragraph is None and len(paragraphs) != 1:
         raise ValueError(f"Genesis {chapter}:{number} needs an explicit paragraph selection")
     verse = paragraphs[0 if paragraph is None else paragraph - 1]
-    if any(child.tag.rsplit("}", 1)[-1] not in {"lb", "pb", "note", "l"} for child in verse):
+    if any(child.tag.rsplit("}", 1)[-1] not in {"lb", "pb", "note", "l", "milestone"} for child in verse):
         raise ValueError(f"Unexpected Genesis {chapter}:{number} TEI markup")
     fragments = [verse.text or ""]
     for child in verse:
@@ -85,6 +85,9 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None):
             words.append((None, None, [("IX", None, None)], None))
             chunk = chunk[2:]
         if (chapter, number, chunk) in {(8, 22, "IX"), (11, 4, "L")}:
+            words.append((None, None, [(" " + chunk, None, None)], None))
+            continue
+        if chunk.startswith("§") and chunk[1:].isdigit():
             words.append((None, None, [(" " + chunk, None, None)], None))
             continue
         if chunk.startswith("§"):
@@ -244,6 +247,18 @@ def reading_form(element):
                 morphology=morph, language={"H": "hbo", "A": "arc"}[morph[0]])
 
 
+def build_mt_draft(cache, draft, number, chapter, artifact):
+    words = import_mt(cache, number, chapter)
+    export_readings = draft.get("export_readings")
+    if "edition" not in draft:
+        draft = expand_authoring(draft, words, "wlc")
+    result = build_verse("mt", draft, words, number, chapter)
+    result["source_artifact"] = artifact
+    if export_readings:
+        result["readings"] = import_mt_readings(cache, "Gen", chapter, number)
+    return result
+
+
 def build(cache, chapter_batch=False):
     fetch(cache, verify_only=True)
     parse_source.cache_clear()
@@ -268,26 +283,33 @@ def build(cache, chapter_batch=False):
             if drafts.keys() & batch.keys():
                 raise ValueError(f"Duplicate verse in {path.name}")
             drafts.update(batch)
-        for (chapter, number), entry in sorted(drafts.items()):
-            mt_words = import_mt(cache, number, chapter)
-            greek_ref = entry["lxx"].get("source_ref", [chapter, number, None])
-            greek_chapter, greek_number, paragraph = greek_ref
-            lxx_words = import_lxx(cache, entry["lxx"]["morphology"], greek_number,
-                                   greek_chapter, paragraph)
-            mt_draft, lxx_draft = entry["mt"], entry["lxx"]
-            if "edition" not in mt_draft:
-                mt_draft = expand_authoring(mt_draft, mt_words, "wlc")
+        pending = dict(drafts)
+        for chapter, number in sorted(drafts):
+            entry = pending.pop((chapter, number), None)
+            if entry is None:
+                continue
+            mt_drafts = [entry["mt"]]
+            for following in range(number + 1, entry.get("mt_through", number) + 1):
+                continuation = pending.pop((chapter, following))
+                if set(continuation) != {"mt"}:
+                    raise ValueError(f"MT continuation {chapter}:{following} has another passage mapping")
+                mt_drafts.append(continuation["mt"])
+            mt_passage = [
+                build_mt_draft(cache, row, verse_number, chapter, manifest["wlc-genesis.xml"])
+                for verse_number, row in enumerate(mt_drafts, number)
+            ]
+            lxx_draft = entry["lxx"]
+            greek_chapter, greek_number, paragraph = lxx_draft.get("source_ref", [chapter, number, None])
+            lxx_words = import_lxx(cache, lxx_draft["morphology"], greek_number, greek_chapter, paragraph)
+            if "edition" not in lxx_draft:
                 lxx_draft = expand_authoring(lxx_draft, lxx_words, "swete")
-            mt = build_verse("mt", mt_draft, mt_words, number, chapter)
             lxx = build_verse("lxx", lxx_draft, lxx_words, greek_number, greek_chapter, paragraph)
-            mt["source_artifact"] = manifest["wlc-genesis.xml"]
-            if entry["mt"].get("export_readings"):
-                mt["readings"] = import_mt_readings(cache, "Gen", chapter, number)
             lxx["source_artifact"] = manifest["swete-genesis.xml"]
             lxx["data_license"] = "https://creativecommons.org/licenses/by-sa/4.0/"
-            verses.extend([mt, lxx])
-            correspondence.append(dict(mapping_id=f"gen-{chapter}-{number}", mt=[mt["id"]], lxx=[lxx["id"]],
-                                       relation="equivalent", scope="canonical",
+            verses.extend([*mt_passage, lxx])
+            correspondence.append(dict(mapping_id=f"gen-{chapter}-{number}",
+                                       mt=[verse["id"] for verse in mt_passage], lxx=[lxx["id"]],
+                                       relation=entry.get("mapping_relation", "equivalent"), scope="canonical",
                                        provenance=entry.get("mapping_provenance", "pilot editorial mapping"),
                                        review="draft"))
     result = dict(schema_version=1, text_version=1, canonicalization_version=1,

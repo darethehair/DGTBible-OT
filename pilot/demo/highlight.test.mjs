@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { highlight } from "./highlight.mjs";
 
-const { verses, language_fixture } = JSON.parse(readFileSync(process.argv[2], "utf8"));
+const { verses, correspondence, language_fixture } = JSON.parse(readFileSync(process.argv[2], "utf8"));
 const [mt, lxx] = verses;
 function check(verse, selected, expected) {
     const qualify = suffix => `${verse.id}/${suffix}`;
@@ -509,4 +509,24 @@ if (verses.length >= 722) {
     const oath = find("lxx/swete/Gen/14/22");
     const supplied = oath.layers.direct.tokens.find(token => token.surface === "made");
     assert.deepEqual(highlight(oath, supplied.id), new Set());
+}
+
+if (verses.length >= 761) {
+    const find = id => verses.find(verse => verse.id === id);
+    const land = correspondence.find(mapping => mapping.mapping_id === "gen-15-18");
+    assert.deepEqual(land.mt, [18, 19, 20, 21].map(n => `mt/wlc/Gen/15/${n}`));
+    assert.deepEqual(land.lxx, ["lxx/swete/Gen/15/18"]);
+    const coverage = correspondence.flatMap(mapping => [...mapping.mt, ...mapping.lxx]);
+    assert.deepEqual([...coverage].sort(), verses.map(verse => verse.id).sort());
+    const greek = find(land.lxx[0]);
+    assert.ok(greek.source_tokens.some(token => token.kind === "punctuation" &&
+        token.surface.trim() === "§20"));
+    const hivites = greek.layers.direct.tokens.find(token => token.surface === "Heuaious");
+    assert.ok(highlight(greek, hivites.id).has("lxx/swete/Gen/15/18/src/49/1"));
+
+    assert.match(find("mt/wlc/Gen/15/11").layers.direct.text, /drove them away/);
+    assert.match(find("lxx/swete/Gen/15/11").layers.direct.text, /sat together with them/);
+    const belief = find("lxx/swete/Gen/15/6");
+    const counted = belief.layers.direct.tokens.find(token => token.surface === "counted");
+    assert.ok(highlight(belief, counted.id).has("lxx/swete/Gen/15/6/src/7/1"));
 }

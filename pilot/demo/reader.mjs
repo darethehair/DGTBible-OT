@@ -133,15 +133,31 @@ function renderPassages(verses, correspondence, fixture) {
     const add = card => template.parentElement.append(card);
     for (const [index, mapping] of correspondence.entries()) {
         const card = index ? emptyCard.cloneNode(true) : template;
-        const pair = [byId.get(mapping.mt[0]), byId.get(mapping.lxx[0])];
-        const reference = pair[0].native_reference.replace(/^Gen /, "Genesis ");
-        card.querySelector("h1").textContent = reference;
-        card.querySelector("main").replaceChildren(...pair.map((verse, index) => renderVerse(verse, index)));
-        if (pair[1].native_reference !== pair[0].native_reference) {
+        const hebrew = mapping.mt.map(id => byId.get(id));
+        const greek = byId.get(mapping.lxx[0]);
+        const firstReference = hebrew[0].native_reference;
+        const multiple = hebrew.length > 1;
+        const heading = firstReference.replace(/^Gen /, "Genesis ");
+        card.querySelector("h1").textContent = multiple
+            ? `${heading}–${hebrew.at(-1).native_reference.split(":").at(-1)}` : heading;
+        const greekSection = renderVerse(greek, 1);
+        const hebrewSections = hebrew.map(verse => renderVerse(verse, 0));
+        if (multiple) {
+            const column = document.createElement("div");
+            column.dataset.readingColumn = "mt";
+            hebrewSections.forEach((section, i) => {
+                section.querySelector("h2").textContent = `Hebrew MT · ${hebrew[i].native_reference.replace(/^Gen /, "Genesis ")}`;
+            });
+            column.append(...hebrewSections);
+            card.querySelector("main").replaceChildren(column, greekSection);
+        } else {
+            card.querySelector("main").replaceChildren(hebrewSections[0], greekSection);
+        }
+        if (multiple || greek.native_reference !== firstReference) {
             const note = document.createElement("p");
             note.className = "hint";
-            note.textContent = `Swete reference: ${pair[1].native_reference.replace(/^Gen /, "Genesis ")}`;
-            card.querySelector("main section:last-child h2").after(note);
+            note.textContent = `Swete reference: ${greek.native_reference.replace(/^Gen /, "Genesis ")}`;
+            greekSection.querySelector("h2").after(note);
         }
         if (index) {
             card.querySelector("footer")?.remove();
@@ -167,6 +183,9 @@ function updateControls() {
         const single = mode !== "parallel" || card.id === "daniel-2-4";
         card.querySelector("main").classList.toggle("single", single);
         card.hidden = card.id === "daniel-2-4" && mode === "lxx";
+        for (const column of card.querySelectorAll("[data-reading-column]")) {
+            column.hidden = mode !== "parallel" && column.dataset.readingColumn !== mode;
+        }
         for (const section of card.querySelectorAll("[data-tradition]")) {
             const tradition = section.dataset.tradition;
             section.hidden = mode !== "parallel" && tradition !== mode;
