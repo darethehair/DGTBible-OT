@@ -194,3 +194,32 @@ if (verses.length >= 170) {
         assert.ok(!highlight(verse, last.id).has(first.id));
     }
 }
+
+if (verses.length >= 276) {
+    const find = id => verses.find(verse => verse.id === id);
+    for (const [tradition, number, age] of [
+        ["mt/wlc", 3, "130"], ["lxx/swete", 3, "230"],
+        ["mt/wlc", 28, "182"], ["lxx/swete", 28, "188"],
+        ["mt/wlc", 31, "777"], ["lxx/swete", 31, "753"],
+    ]) {
+        const verse = find(`${tradition}/Gen/5/${number}`);
+        const target = verse.layers.direct.tokens.find(token => token.surface === age);
+        const years = verse.layers.direct.tokens.find(token => token.surface === "years");
+        const sources = [...highlight(verse, target.id)].filter(id => id.includes("/src/"));
+        assert.ok(sources.length > 1);
+        assert.ok(!highlight(verse, target.id).has(years.id));
+        for (const id of sources) assert.ok(highlight(verse, id).has(target.id));
+    }
+    assert.match(find("mt/wlc/Gen/5/24").layers.direct.text, /walked with God/);
+    assert.match(find("lxx/swete/Gen/5/24").layers.direct.text, /pleased God/);
+    const greek = find("lxx/swete/Gen/6/1/p1");
+    assert.equal(greek.native_reference, "Gen 6:1 (paragraph 1)");
+    assert.ok(!greek.source_text.includes("ἤρξαντο"));
+    for (const [verse, name] of [[find("mt/wlc/Gen/5/32"), "Noah"], [greek, "Noe"]]) {
+        const names = verse.layers.direct.tokens.filter(token => token.surface === name);
+        assert.equal(names.length, 2);
+        for (const [first, second] of [names, [...names].reverse()]) {
+            assert.ok(!highlight(verse, first.id).has(second.id));
+        }
+    }
+}
