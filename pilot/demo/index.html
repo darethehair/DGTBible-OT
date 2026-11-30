@@ -87,7 +87,12 @@ body.compact .study-card { border:0; box-shadow:none; border-radius:0; padding:.
 body.compact .study-card .hint, body.compact .study-card h2, body.compact .study-card .layer-label, body.compact .study-card .verse-notes { display:none; }
 body.compact .study-card h1 { font: .85rem system-ui; color:var(--muted); }
 body.compact .study-card .layer-direct { font-size:1.1rem; }
+html[data-width="wide"] :is(.study-card,#reader-controls,.passage-nav){max-width:min(100%,max(66rem,80vw))}
+html[data-width="full"] :is(.study-card,#reader-controls,.passage-nav){max-width:none}
 </style>
+<script>
+(()=>{const key='dgt-ot-width',root=document.documentElement;let width='standard';try{width=localStorage.getItem(key)||width}catch{};if(!['standard','wide','full'].includes(width))width='standard';root.dataset.width=width;document.addEventListener('DOMContentLoaded',()=>{const select=document.getElementById('width-select');select.value=width;select.addEventListener('change',()=>{root.dataset.width=select.value;try{localStorage.setItem(key,select.value)}catch{}})})})();
+</script>
 <form id="reader-controls" hidden>
 <h1>DGTBible-OT</h1><p class="hint">Experimental direct translation from the biblical languages</p>
 <div id="navigation">
@@ -95,6 +100,7 @@ body.compact .study-card .layer-direct { font-size:1.1rem; }
 <label>Chapter<select id="chapter-select"></select></label>
 <label>Verse<select id="verse-select"></select></label>
 <div role="group" aria-label="Reading mode"><button type="button" data-view="study" aria-pressed="true">Study</button> <button type="button" data-view="chapter" aria-pressed="false">Chapter</button> <button type="button" data-view="compact" aria-pressed="false">Compact</button></div>
+<label>Width<select id="width-select"><option value="standard">Standard</option><option value="wide">Wide</option><option value="full">Full</option></select></label>
 <label>Theme<select id="theme-select"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
 </div>
 <label for="reading-mode">Reading view</label>
