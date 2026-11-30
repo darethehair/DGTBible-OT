@@ -560,3 +560,25 @@ if (verses.length >= 846) {
     const took = greek.layers.direct.tokens.find(token => token.surface === "took");
     assert.deepEqual(highlight(greek, took.id), new Set());
 }
+
+if (verses.length >= 912) {
+    const find = id => verses.find(verse => verse.id === id);
+    const exchange = find("lxx/swete/Gen/18/28");
+    const numbers = exchange.layers.direct.tokens.filter(token =>
+        ["five", "forty-five"].includes(token.surface));
+    assert.deepEqual(numbers.map(token => token.surface), ["five", "five", "forty-five"]);
+    const expected = [[7], [11], [24, 25]];
+    for (const [index, token] of numbers.entries()) {
+        const links = highlight(exchange, token.id);
+        assert.deepEqual([...links].filter(id => id.includes("/src/")).sort(),
+            expected[index].map(slot => `lxx/swete/Gen/18/28/src/${slot}/1`));
+        assert.equal(numbers.filter(other => links.has(other.id)).length, 1);
+    }
+    const question = find("lxx/swete/Gen/18/14");
+    const supplied = question.layers.direct.tokens.filter(token =>
+        ["anything", "Lord"].includes(token.surface));
+    assert.equal(supplied.length, 2);
+    for (const token of supplied) assert.deepEqual(highlight(question, token.id), new Set());
+    assert.doesNotMatch(find("mt/wlc/Gen/18/16").layers.direct.text, /Gomorrah/);
+    assert.match(find("lxx/swete/Gen/18/16").layers.direct.text, /Gomorrah/);
+}
