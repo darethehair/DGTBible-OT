@@ -348,3 +348,43 @@ if (verses.length >= 412) {
     assert.deepEqual(highlight(seasons, cease.id), new Set());
     assert.match(find("mt/wlc/Gen/8/22").layers.direct.text, /summer and winter/);
 }
+
+if (verses.length >= 470) {
+    const find = id => verses.find(verse => verse.id === id);
+    const opening = find("lxx/swete/Gen/9/1");
+    assert.ok(opening.source_text.startsWith("IXκαὶ"));
+    assert.equal(opening.source_tokens[0].kind, "punctuation");
+    assert.equal(opening.source_tokens[0].language, null);
+    assert.equal(opening.source_tokens[1].surface, "καὶ");
+
+    for (const [id, expected] of [["lxx/swete/Gen/9/8", "Noe"], ["lxx/swete/Gen/9/9", "covenant"]]) {
+        const verse = find(id);
+        const supplied = verse.layers.direct.tokens.find(token => token.surface === expected);
+        assert.deepEqual(highlight(verse, supplied.id), new Set());
+    }
+
+    for (const tradition of ["mt/wlc", "lxx/swete"]) {
+        const verse = find(`${tradition}/Gen/9/23`);
+        const [first, second] = verse.layers.direct.tokens.filter(token => token.surface === "nakedness");
+        assert.ok(first && second);
+        assert.ok(!highlight(verse, first.id).has(second.id));
+        assert.ok(!highlight(verse, second.id).has(first.id));
+    }
+
+    const speech = find("lxx/swete/Gen/9/26");
+    assert.ok(speech.source_text.includes("Εὐλογητὸς"));
+    assert.match(speech.layers.direct.text, /Canaan will be his servant/);
+    assert.match(find("lxx/swete/Gen/9/27").layers.direct.text, /Canaan become their servant/);
+
+    for (const [id, expected, count] of [
+        ["mt/wlc/Gen/9/28", "350", 4], ["lxx/swete/Gen/9/28", "300", 1],
+        ["mt/wlc/Gen/9/29", "950", 4], ["lxx/swete/Gen/9/29", "950", 2],
+    ]) {
+        const verse = find(id);
+        const age = verse.layers.direct.tokens.find(token => token.surface === expected);
+        const targets = highlight(verse, age.id);
+        const sources = [...targets].filter(target => target.includes("/src/"));
+        assert.equal(sources.length, count);
+        for (const source of sources) assert.ok(highlight(verse, source).has(age.id));
+    }
+}

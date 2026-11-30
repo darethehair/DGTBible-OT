@@ -39,7 +39,7 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                 for part, lemma, morph in zip(parts, lemmas, tags, strict=True)
             ]
             words.append((element.attrib["id"], language, components, morphology))
-        elif element.tag.endswith("}note") and element.get("n") in {"1", "c", "p"}:
+        elif element.tag.endswith("}note") and element.get("n") in {"1", "c", "p", "q"}:
             continue
         elif element.tag.endswith("}note") and element.get("type") == "variant":
             continue  # The alternate reading is exported separately.
@@ -55,6 +55,8 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None):
     chapter_node = root.find(f".//{{*}}div[@subtype='chapter'][@n='{chapter}']")
     verse_node = chapter_node.find(f"./{{*}}div[@subtype='verse'][@n='{number}']")
     paragraphs = verse_node.findall("./{*}p")
+    if not paragraphs and verse_node.find("./{*}l") is not None:
+        paragraphs = [verse_node]
     if paragraph is None and len(paragraphs) != 1:
         raise ValueError(f"Genesis {chapter}:{number} needs an explicit paragraph selection")
     verse = paragraphs[0 if paragraph is None else paragraph - 1]
@@ -70,6 +72,9 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None):
     words = []
     index = 0
     for chunk in text.split():
+        if (chapter, number) == (9, 1) and chunk.startswith("IX"):
+            words.append((None, None, [("IX", None, None)], None))
+            chunk = chunk[2:]
         if (chapter, number, chunk) == (8, 22, "IX"):
             words.append((None, None, [(" IX", None, None)], None))
             continue
@@ -109,7 +114,7 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
         kind = "word" if language else "punctuation"
         surface = "".join(part[0] for part in parts)
         source_text, start = add_surface(
-            source_text, surface, bool(language) and not source_text.endswith("־"))
+            source_text, surface, bool(language) and not source_text.endswith(("־", "IX")))
         if upstream is None:
             punctuation += 1
         word_id = f"{verse_id}/src/{upstream or f'p{punctuation}'}"
