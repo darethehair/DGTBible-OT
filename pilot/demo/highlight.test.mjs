@@ -465,3 +465,26 @@ if (verses.length >= 638) {
     assert.match(find("lxx/swete/Gen/12/16").layers.direct.text, /mules/);
     assert.match(find("lxx/swete/Gen/12/20").layers.direct.text, /Lot with him/);
 }
+
+if (verses.length >= 674) {
+    const find = id => verses.find(verse => verse.id === id);
+    const tent = find("mt/wlc/Gen/13/3");
+    const [reading] = tent.readings;
+    assert.equal(reading.ketiv.upstream_id, "0188E");
+    assert.equal(reading.qere.upstream_id, "01Gdj");
+    assert.ok(tent.source_text.includes(reading.ketiv.surface));
+    const owner = tent.layers.direct.tokens.filter(token => token.surface === "his").at(-1);
+    assert.ok(highlight(tent, owner.id).has("mt/wlc/Gen/13/3/src/0188E/2"));
+    assert.ok(!highlight(tent, owner.id).has("mt/wlc/Gen/13/3/src/0188E/1"));
+
+    assert.match(find("mt/wlc/Gen/13/4").layers.direct.text, /altar/);
+    assert.match(find("lxx/swete/Gen/13/4").layers.direct.text, /tent/);
+    const region = find("lxx/swete/Gen/13/10");
+    const saw = region.layers.direct.tokens.find(token => token.surface === "saw");
+    assert.deepEqual(highlight(region, saw.id), new Set());
+
+    assert.doesNotMatch(find("mt/wlc/Gen/13/17").layers.direct.text, /offspring/);
+    const greek = find("lxx/swete/Gen/13/17");
+    const offspring = greek.layers.direct.tokens.find(token => token.surface === "offspring");
+    assert.ok(highlight(greek, offspring.id).has("lxx/swete/Gen/13/17/src/20/1"));
+}
