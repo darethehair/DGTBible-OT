@@ -41,8 +41,8 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
             words.append((element.attrib["id"], language, components, morphology))
         elif element.tag.endswith("}note") and element.get("n") in {"1", "c", "p"}:
             continue
-        elif book == "Dan" and element.tag.endswith("}note") and element.get("type") == "variant":
-            continue  # The alternate reading is exported separately by the fixture builder.
+        elif element.tag.endswith("}note") and element.get("type") == "variant":
+            continue  # The alternate reading is exported separately.
         elif element.tag.endswith("}seg"):
             words.append((None, None, [(element.text, None, None)], None))
         else:
@@ -70,6 +70,9 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None):
     words = []
     index = 0
     for chunk in text.split():
+        if (chapter, number, chunk) == (8, 22, "IX"):
+            words.append((None, None, [(" IX", None, None)], None))
+            continue
         if chunk.startswith("§"):
             words.append((None, None, [("§", None, None)], None))
             chunk = chunk[1:]
@@ -202,19 +205,28 @@ def build_daniel_fixture(cache, artifact):
     rows = json.loads((ROOT / "pilot/daniel-2-4.json").read_text(encoding="utf-8"))
     words = import_mt(cache, 4, 2, "Dan")
     verse = build_verse("mt", expand_authoring(rows, words, "wlc"), words, 4, 2, book="Dan")
-    root = ET.parse(cache / "wlc-daniel.xml")
-    entry = root.find(".//{*}verse[@osisID='Dan.2.4']")
-    original = entry.find("./{*}w[@type='x-ketiv']")
-    alternate = entry.find("./{*}note[@type='variant']/{*}rdg[@type='x-qere']/{*}w")
     verse["source_artifact"] = artifact
-    verse["readings"] = [{
-        "display": "ketiv",
-        "ketiv": dict(surface=original.text.replace("/", ""), upstream_id=original.get("id"),
-                      morphology=original.get("morph"), language="arc"),
-        "qere": dict(surface=alternate.text.replace("/", ""), upstream_id=alternate.get("id"),
-                     morphology=alternate.get("morph"), language="arc"),
-    }]
+    verse["readings"] = import_mt_readings(cache, "Dan", 2, 4)
     return verse
+
+
+def import_mt_readings(cache, book, chapter, number):
+    filename = {"Gen": "wlc-genesis.xml", "Dan": "wlc-daniel.xml"}[book]
+    root = ET.parse(cache / filename)
+    entry = root.find(f".//{{*}}verse[@osisID='{book}.{chapter}.{number}']")
+    readings = []
+    for original in entry.findall("./{*}w[@type='x-ketiv']"):
+        note = next(note for note in entry.findall("./{*}note[@type='variant']")
+                    if note.findtext("./{*}catchWord") == original.text)
+        alternate = note.find("./{*}rdg[@type='x-qere']/{*}w")
+        readings.append(dict(display="ketiv", ketiv=reading_form(original), qere=reading_form(alternate)))
+    return readings
+
+
+def reading_form(element):
+    morph = element.attrib["morph"]
+    return dict(surface=element.text.replace("/", ""), upstream_id=element.attrib["id"],
+                morphology=morph, language={"H": "hbo", "A": "arc"}[morph[0]])
 
 
 def build(cache, chapter_batch=False):
@@ -253,6 +265,8 @@ def build(cache, chapter_batch=False):
             mt = build_verse("mt", mt_draft, mt_words, number, chapter)
             lxx = build_verse("lxx", lxx_draft, lxx_words, greek_number, greek_chapter, paragraph)
             mt["source_artifact"] = manifest["wlc-genesis.xml"]
+            if entry["mt"].get("export_readings"):
+                mt["readings"] = import_mt_readings(cache, "Gen", chapter, number)
             lxx["source_artifact"] = manifest["swete-genesis.xml"]
             lxx["data_license"] = "https://creativecommons.org/licenses/by-sa/4.0/"
             verses.extend([mt, lxx])

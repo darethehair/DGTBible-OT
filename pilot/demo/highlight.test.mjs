@@ -307,3 +307,44 @@ if (verses.length >= 368) {
     assert.ok(highlight(birds, all.id).has("lxx/swete/Gen/7/8/src/24/1"));
     assert.ok(highlight(birds, all.id).has("lxx/swete/Gen/7/8/src/25/1"));
 }
+
+if (verses.length >= 412) {
+    const find = id => verses.find(verse => verse.id === id);
+    const hebrew = find("mt/wlc/Gen/8/7");
+    const greek = find("lxx/swete/Gen/8/7");
+    assert.match(hebrew.layers.direct.text, /went out and back/);
+    assert.match(greek.layers.direct.text, /did not return/);
+    const not = greek.layers.direct.tokens.find(token => token.surface === "not");
+    const returned = greek.layers.direct.tokens.find(token => token.surface === "return");
+    const selected = highlight(greek, not.id);
+    assert.ok(selected.has("lxx/swete/Gen/8/7/src/13/1"));
+    assert.ok(!selected.has(returned.id));
+
+    const mountains = find("mt/wlc/Gen/8/5");
+    const [first, second] = mountains.layers.direct.tokens.filter(token => token.surface === "tenth");
+    assert.ok(!highlight(mountains, first.id).has(second.id));
+    assert.ok(!highlight(mountains, second.id).has(first.id));
+    assert.match(find("lxx/swete/Gen/8/5").layers.direct.text, /eleventh month/);
+
+    const bring = find("mt/wlc/Gen/8/17");
+    const [reading] = bring.readings;
+    assert.equal(reading.display, "ketiv");
+    assert.equal(reading.ketiv.upstream_id, "01Pdv");
+    assert.equal(reading.ketiv.language, "hbo");
+    assert.equal(reading.qere.upstream_id, "01S7t");
+    assert.equal(reading.qere.language, "hbo");
+    assert.ok(bring.source_text.includes(reading.ketiv.surface));
+    assert.ok(!bring.source_text.includes(reading.qere.surface));
+    const command = bring.layers.direct.tokens.find(token => token.surface === "Bring");
+    assert.ok(highlight(bring, command.id).has("mt/wlc/Gen/8/17/src/01Pdv/1"));
+
+    const seasons = find("lxx/swete/Gen/8/22");
+    assert.match(seasons.layers.direct.text, /summer and spring/);
+    assert.ok(seasons.source_text.endsWith("κατα- IX"));
+    const marker = seasons.source_tokens.at(-1);
+    assert.equal(marker.kind, "punctuation");
+    assert.equal(marker.language, null);
+    const cease = seasons.layers.direct.tokens.find(token => token.surface === "cease");
+    assert.deepEqual(highlight(seasons, cease.id), new Set());
+    assert.match(find("mt/wlc/Gen/8/22").layers.direct.text, /summer and winter/);
+}

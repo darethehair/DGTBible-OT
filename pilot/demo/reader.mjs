@@ -112,10 +112,11 @@ function renderVerse(verse, index, mixed = false) {
             const alternate = document.createElement("p");
             alternate.textContent = "Written (ketiv): ";
             const written = document.createElement("bdi");
-            written.lang = "arc";
+            written.lang = reading.ketiv.language;
             written.dir = "rtl";
             written.textContent = reading.ketiv.surface;
             const read = written.cloneNode();
+            read.lang = reading.qere.language;
             read.textContent = reading.qere.surface;
             alternate.append(written, " · Read (qere): ", read);
             details.append(alternate);
