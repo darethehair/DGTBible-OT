@@ -678,3 +678,23 @@ if (verses.length >= 1140) {
     assert.ok(highlight(oath, cities.id).has("lxx/swete/Gen/22/17/src/33/1"));
     assert.match(find("mt/wlc/Gen/22/17").layers.direct.text, /gate of its enemies/);
 }
+
+if (verses.length >= 1180) {
+    const find = id => verses.find(verse => verse.id === id);
+    const age = find("mt/wlc/Gen/23/1");
+    const number = age.layers.direct.tokens.find(token => token.surface === "127");
+    const years = age.layers.direct.tokens.filter(token => token.surface === "years");
+    assert.equal(years.length, 2);
+    const links = highlight(age, number.id);
+    assert.equal([...links].filter(id => id.includes("/src/")).length, 3);
+    for (const token of years) assert.ok(!links.has(token.id));
+
+    const he = find("mt/wlc/Gen/23/16");
+    const gr = find("lxx/swete/Gen/23/16");
+    assert.match(he.layers.direct.text, /400 shekels/);
+    assert.match(gr.layers.direct.text, /400 didrachms/);
+    const transfer = find("lxx/swete/Gen/23/20");
+    const by = transfer.layers.direct.tokens.find(token => token.surface === "by");
+    assert.deepEqual([...highlight(transfer, by.id)].filter(id => id.includes("/src/")).sort(),
+        [16, 17].map(slot => `lxx/swete/Gen/23/20/src/${slot}/1`));
+}
