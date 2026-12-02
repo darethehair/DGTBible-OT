@@ -749,3 +749,28 @@ if (verses.length >= 1452) {
     const grain = barley.layers.direct.tokens.find(token => token.surface === "barley");
     assert.ok(highlight(barley, grain.id).has("lxx/swete/Gen/26/12/src/15/1"));
 }
+
+if (verses.length >= 1544) {
+    const find = id => verses.find(verse => verse.id === id);
+    const touch = find("lxx/swete/Gen/27/22");
+    const hands = touch.layers.direct.tokens.filter(token => token.surface === "hands");
+    assert.equal(hands.length, 2);
+    for (const [index, token] of hands.entries()) {
+        const hits = highlight(touch, token.id);
+        assert.deepEqual([...hits].filter(id => id.includes("/src/")),
+            [`lxx/swete/Gen/27/22/src/${20 + index}/1`]);
+        assert.ok(!hits.has(hands[1 - index].id));
+    }
+
+    const blessing = find("mt/wlc/Gen/27/29");
+    assert.match(blessing.layers.direct.text, /sons of your mother/);
+    assert.equal(blessing.readings[0].qere.upstream_id, "01DTM");
+    assert.match(find("lxx/swete/Gen/27/29").layers.direct.text, /father's sons/);
+    const fragment = find("lxx/swete/Gen/27/46");
+    const heading = fragment.source_tokens.at(-1);
+    assert.equal(heading.surface.trim(), "XXVIII");
+    assert.equal(heading.kind, "punctuation");
+    assert.deepEqual(highlight(fragment, heading.id), new Set([heading.id]));
+    const implied = fragment.layers.direct.tokens.find(token => token.surface === "because");
+    assert.deepEqual(highlight(fragment, implied.id), new Set());
+}
