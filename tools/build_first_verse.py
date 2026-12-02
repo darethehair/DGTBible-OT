@@ -59,6 +59,8 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
             words.append((element.attrib["id"], language, components, morphology))
         elif element.tag.endswith("}note") and element.get("n") in {"1", "4", "a", "c", "k", "n", "p", "q", "v"}:
             continue
+        elif element.tag.endswith("}note") and re.fullmatch(r"KJV:Gen\.\d+\.\d+", element.text or ""):
+            continue  # A cross-reference, separate from the pinned running text.
         elif element.tag.endswith("}note") and element.get("type") == "variant":
             continue  # The alternate reading is exported separately.
         elif element.tag.endswith("}seg"):
@@ -90,12 +92,12 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None):
     parses = iter(morphology)
     words = []
     index = 0
-    heading = {(9, 1): "IX", (28, 1): "XXVIII"}.get((chapter, number))
+    heading = {(9, 1): "IX", (28, 1): "XXVIII", (32, 1): "XXXII"}.get((chapter, number))
     for chunk in text.split():
         if heading and chunk.startswith(heading):
             words.append((None, None, [(heading, None, None)], None))
             chunk = chunk[len(heading):]
-        if (chapter, number, chunk) in {(8, 22, "IX"), (11, 4, "L"), (16, 6, "Α"), (16, 9, "Α"), (16, 12, "Α"), (19, 26, "D"), (21, 3, "D"), (21, 6, "Α"), (22, 3, "D"), (24, 7, "D"), (26, 12, "Α"), (27, 46, "XXVIII")}:
+        if (chapter, number, chunk) in {(8, 22, "IX"), (11, 4, "L"), (16, 6, "Α"), (16, 9, "Α"), (16, 12, "Α"), (19, 26, "D"), (21, 3, "D"), (21, 6, "Α"), (22, 3, "D"), (24, 7, "D"), (26, 12, "Α"), (27, 46, "XXVIII"), (31, 55, "XXXII")}:
             words.append((None, None, [(" " + chunk, None, None)], None))
             continue
         if chunk.startswith("§") and chunk[1:].isdigit():
@@ -147,7 +149,7 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
         kind = "word" if language else "punctuation"
         surface = "".join(part[0] for part in parts)
         source_text, start = add_surface(
-            source_text, surface, bool(language) and not source_text.endswith(("־", "IX", "XXVIII")))
+            source_text, surface, bool(language) and not source_text.endswith(("־", "IX", "XXVIII", "XXXII")))
         if upstream is None:
             punctuation += 1
         word_id = f"{verse_id}/src/{upstream or f'p{punctuation}'}"

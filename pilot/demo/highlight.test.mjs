@@ -875,3 +875,20 @@ if (verses.length >= 1851) {
     assert.deepEqual(pact.lxx, ["lxx/swete/Gen/31/52"]);
     assert.equal(pact.relation, "partial");
 }
+
+if (verses.length >= 1917) {
+    const departure = correspondence.find(mapping => mapping.mapping_id === "gen-32-1");
+    assert.deepEqual(departure.mt, ["mt/wlc/Gen/32/1"]);
+    assert.deepEqual(departure.lxx, ["lxx/swete/Gen/31/55"]);
+    assert.equal(departure.relation, "partial");
+
+    const find = id => verses.find(verse => verse.id === id);
+    const camp = find("lxx/swete/Gen/32/1");
+    assert.match(camp.source_text, /^XXXIIεἰς/);
+    assert.equal(camp.source_tokens[0].kind, "punctuation");
+    const ford = find("lxx/swete/Gen/32/22");
+    const servants = ford.layers.direct.tokens.find(token => token.surface === "servants");
+    assert.deepEqual(highlight(ford, servants.id), new Set());
+    assert.match(find("mt/wlc/Gen/32/25").layers.direct.text, /wrestled/);
+    assert.doesNotMatch(find("lxx/swete/Gen/32/24").layers.direct.text, /wrestled/);
+}
