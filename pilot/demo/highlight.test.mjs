@@ -728,9 +728,24 @@ if (verses.length >= 1382) {
     const buried = burial.layers.direct.tokens.find(token => token.surface === "buried");
     assert.deepEqual(highlight(burial, buried.id), new Set());
 
+    const bargain = find("lxx/swete/Gen/25/31");
+    const joined = bargain.source_tokens.find(token => token.surface === "Ἰακὼβτῷ");
+    assert.deepEqual(joined.components.map(component => component.surface), ["Ἰακὼβ", "τῷ"]);
+    assert.match(bargain.layers.transliteration.text, /\bIakōb tōi\b/);
+    assert.match(bargain.layers.literal.text, /Jacob to the Esau/);
+    const jacob = bargain.layers.direct.tokens.find(token => token.surface === "Jacob");
+    const toEsau = bargain.layers.direct.tokens.find(token => token.surface === "to");
+    for (const [index, target] of [jacob, toEsau].entries()) {
+        assert.deepEqual([...highlight(bargain, target.id)].filter(id => id.includes("/src/")),
+            [joined.components[index].id]);
+    }
+
     const meal = find("lxx/swete/Gen/25/34");
     const birthright = meal.layers.direct.tokens.find(token => token.surface === "birthright");
     assert.deepEqual([...highlight(meal, birthright.id)].filter(id => id.includes("/src/")).sort(),
+        [21, 22].map(slot => `lxx/swete/Gen/25/34/src/${slot}/1`));
+    const literalBirthright = meal.layers.literal.tokens.find(token => token.surface === "birthright");
+    assert.deepEqual([...highlight(meal, literalBirthright.id)].filter(id => id.includes("/src/")).sort(),
         [21, 22].map(slot => `lxx/swete/Gen/25/34/src/${slot}/1`));
 }
 

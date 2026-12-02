@@ -25,6 +25,12 @@ plain punctuation, or `+:text~reason` for
 supplied English. List any unused direct slots with their omission reasons.
 The builder resolves slots to stable component IDs and rejects incomplete
 accounting. Slots depend on the exact pinned source and its segmentation.
+In the literal layer, a `+` slot shares the preceding gloss with the next
+component of a split word. For joined Greek words, supply a list of
+`[surface, lemma, morphology]` components in the morphology slot. The
+surfaces must concatenate to the exact pinned token. The builder checks each
+running layer for common editorial descriptions. Put explanations in notes
+or metadata.
 
 The chapter preview accepts independent Hebrew MT and Greek LXX layer toggles
 and three reading views. The Daniel 2:4 sample is available from the controls.

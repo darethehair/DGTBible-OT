@@ -187,3 +187,13 @@ Pinned checksums, deterministic build, highlight regressions, audit and precedin
 2026-12-02 Genesis 28:1–22, based on verified main 09ba4f6. Completed all eight layers and separately reviewed Isaac's blessing, Jacob's dream, the place names and the vow. Corrected several English clause and particle orders. Preserved the difference between MT dust and Swete sand, the different directions and the different wording of the return in the vow. The incomplete Greek opening and the missing awakening verb are supplied and unhighlighted. The first Greek chapter marker stays in the original text.
 
 Pinned checksums, deterministic build, alignment regressions, structural audit and preceding-data comparison passed for 1,588 Genesis records and 792 mappings, plus Daniel. Zero structural errors and no new wide-link candidates. New regressions check the joined chapter marker, the split blessing verb, two occurrences of “sea” and the supplied awakening verb. Approximate elapsed intervals for this chapter were three minutes of authoring and linking and two minutes for the separate linguistic review, before final QA. Draft status. Scope complete through Genesis 28. Resume at Genesis 29:1.
+
+2026-12-02 Editorial wording correction, based on verified main 672dc82. Scanned the transliteration, literal English and direct English of all 1,588 Genesis records and the Daniel fixture. Reviewed hits in context and changed the following 74 Swete verses, including twelve joined tokens now represented as separate components:
+
+- Genesis 6:21–22, 7:8, 12, 9:20, 11:15, 22, 13:11, 15:8, 17, 16:8, 11, 15, 17:10, 22.
+- Genesis 18:2, 5, 8, 19:16–17, 20:5, 14, 22:2, 7, 15, 17, 23:16, 20.
+- Genesis 24:7, 11, 14, 27, 29–30, 35, 40, 42–44, 46–48, 50, 54, 59, 61.
+- Genesis 25:8–9, 13, 17–18, 25, 29, 31, 33–34, 26:1, 7–8, 16, 18, 29, 34.
+- Genesis 27:1–2, 6–7, 10, 12, 15, 18, 40–41 and 28:3.
+
+In 25:31 the original retains Ἰακὼβτῷ. Jacob and the dative article have distinct spans and links. Split forms with a recoverable gloss share one literal rendering. The contextual verb in 16:15 is supplied. The standard and build now guard all running layers against editorial descriptions. All pinned source text, parent token IDs, correspondence and untouched records compared exactly. Source checksums, deterministic build, highlight regressions and structural audit passed. The audit found zero structural errors and the same 15 earlier wide-link candidates. Resume at Genesis 29:1.

@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 import unicodedata
 import xml.etree.ElementTree as ET
 from functools import lru_cache
@@ -11,6 +12,15 @@ from fetch_pilot_sources import LOCK, fetch
 
 ROOT = Path(__file__).resolve().parents[1]
 LAYERS = ("transliteration", "literal", "direct")
+EDITORIAL_TEXT = re.compile(
+    r"\b(?:fragment|ending|first part|attached article|with article|object marker|"
+    r"question marker|extra letter|the pinned (?:text|Greek|Hebrew)|see (?:the )?notes?|"
+    r"editorial (?:note|description)|(?:incomplete|unclear|damaged|supplied|irregular|"
+    r"omitted|repeated) (?:word|name|form|text|verb|noun|conjunction|article|pronoun))\b"
+    r"|[,\[(]\s*(?:damaged|fused|apparent corruption)\b"
+    r"|\(\s*(?:stem|prefix|suffix|article|copula|conjunction|literal|supplied)\s*\)",
+    re.IGNORECASE,
+)
 
 
 @lru_cache(maxsize=3)
@@ -99,8 +109,18 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None):
             end -= 1
         if end:
             index += 1
-            lemma, morph = next(parses)
-            words.append((str(index), "grc", [(chunk[:end], "pilot-grc:" + lemma, morph)], morph))
+            parse = next(parses)
+            surface = chunk[:end]
+            if isinstance(parse[0], list):
+                parts = [(part, "pilot-grc:" + lemma, morph) for part, lemma, morph in parse]
+                if ("".join(part for part, _, _ in parts) != surface or
+                        any(not part or unicodedata.category(part[0]).startswith("M")
+                            for part, _, _ in parts)):
+                    raise ValueError(f"Invalid Greek component spans in Genesis {chapter}:{number}: {surface}")
+                words.append((str(index), "grc", parts, None))
+            else:
+                lemma, morph = parse
+                words.append((str(index), "grc", [(surface, "pilot-grc:" + lemma, morph)], morph))
         if end < len(chunk):
             words.append((None, None, [(chunk[end:], None, None)], None))
     if next(parses, None) is not None:
@@ -173,11 +193,13 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                               relation=relation, reason=reason[0] if reason else None))
         omissions = draft["omissions"].get(layer, {})
         if linked & omissions.keys() or linked | omissions.keys() != component_ids.keys():
-            raise ValueError(f"Incomplete or conflicting source accounting in {corpus}/{layer}")
+            raise ValueError(f"Incomplete or conflicting source accounting in {verse_id}/{layer}")
         for reference, component_id in component_ids.items():
             accounting.append(dict(id=component_id, layer=layer,
                                    status="omitted" if reference in omissions else "linked",
                                    reason=omissions.get(reference)))
+        if match := EDITORIAL_TEXT.search(text):
+            raise ValueError(f"{verse_id} {layer}: editorial wording in running text: {match[0]!r}")
         layers[layer] = dict(text=text, tokens=tokens)
     return dict(id=verse_id, native_reference=native_reference, source_text=source_text,
                 source_tokens=source_tokens, layers=layers, edges=edges, accounting=accounting,
@@ -193,11 +215,18 @@ def expand_authoring(rows, words, edition):
         fragments = rows[layer].split("|")
         draft[layer] = []
         omissions = draft["omissions"][layer] = {}
+        previous = None
         for reference, fragment in zip(references, fragments, strict=True):
-            if fragment.startswith("~"):
+            if layer == "literal" and fragment == "+":
+                if previous is None:
+                    raise ValueError("A shared literal gloss must follow a rendered component")
+                previous.append(reference)
+            elif fragment.startswith("~"):
                 omissions[reference] = fragment[1:]
+                previous = None
             else:
-                draft[layer].append([fragment, reference])
+                previous = [reference]
+                draft[layer].append([fragment, previous])
         if layer == "literal":
             draft[layer].append([".", None])
     draft["direct"] = []
