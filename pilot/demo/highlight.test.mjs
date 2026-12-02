@@ -905,3 +905,18 @@ if (verses.length >= 1957) {
     assert.match(find("lxx/swete/Gen/33/20").layers.direct.text, /called upon/);
     assert.match(find("mt/wlc/Gen/33/20").layers.direct.text, /El, the God of Israel/);
 }
+
+if (verses.length >= 2019) {
+    const find = id => verses.find(verse => verse.id === id);
+    const mt = find("mt/wlc/Gen/34/25");
+    const lxx = find("lxx/swete/Gen/34/25");
+    const male = verse => verse.layers.direct.tokens.find(token => token.surface === "male");
+    assert.ok([...highlight(mt, male(mt).id)].some(id => id.includes("/src/")));
+    assert.deepEqual(highlight(lxx, male(lxx).id), new Set());
+    const every = lxx.layers.direct.tokens.find(token => token.surface === "every");
+    assert.ok(highlight(lxx, every.id).has("lxx/swete/Gen/34/25/src/35/1"));
+    assert.match(find("mt/wlc/Gen/34/27").layers.direct.text, /the slain/);
+    assert.match(find("lxx/swete/Gen/34/27").layers.direct.text, /the wounded/);
+    assert.match(find("mt/wlc/Gen/34/31").layers.direct.text, /Should he treat/);
+    assert.match(find("lxx/swete/Gen/34/31").layers.direct.text, /should they treat/);
+}
