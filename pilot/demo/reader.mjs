@@ -12,6 +12,7 @@ function renderVerse(verse, index, mixed = false) {
     const section = document.createElement("section");
     const title = document.createElement("h2");
     section.dataset.tradition = index ? "lxx" : "mt";
+    section.dataset.verseId = verse.id;
     title.textContent = mixed ? "Hebrew and Biblical Aramaic" : titles[index];
     section.append(title);
     const controls = new Map();
@@ -34,10 +35,13 @@ function renderVerse(verse, index, mixed = false) {
             const span = document.createElement("span");
             span.textContent = item.surface;
             span.title = suppliedReasons.get(item.id);
+            span.dataset.token = item.id;
+            span.addEventListener("click",()=>{if(picking)selectWord(verse,item)});
             return span;
         }
         const button = document.createElement("button");
         button.textContent = item.surface;
+        button.dataset.token = item.id;
         controls.set(item.id, button);
         button.addEventListener("pointerenter", event => {
             if (event.pointerType === "mouse") paint(item.id);
@@ -46,6 +50,7 @@ function renderVerse(verse, index, mixed = false) {
         button.addEventListener("focus", () => paint(item.id));
         button.addEventListener("blur", () => paint(pinned));
         button.addEventListener("click", () => {
+            if (picking) { selectWord(verse,item); return; }
             pinned = pinned === item.id ? null : item.id;
             paint(pinned);
         });
@@ -201,6 +206,7 @@ function updateControls() {
     document.querySelector("#fixture-link").hidden =
         !document.querySelector("#daniel-2-4");
     updateNavigationButtons();
+    updateGrammar();
 
 }
 
@@ -291,11 +297,112 @@ function initNavigation() {
     refresh();
 }
 
+
+const $=id=>document.getElementById(id);
+let corpus=[], picking=false, hits=[], shown=0;
+const norm=s=>String(s||'').normalize('NFD').toLowerCase().replace(/\p{M}/gu,'').replace(/ς/g,'σ').trim();
+const words=s=>norm(s).match(/[\p{L}\p{N}]+(?:[ʾʿ’'][\p{L}\p{N}]+)*/gu)||[];
+const components=v=>v.source_tokens.flatMap(w=>w.components?.length?w.components:[w]).filter(w=>w.language);
+const tradition=v=>v.id.split('/')[0];
+const linked=(v,id)=>components(v).filter(w=>w.id===id||w.parent_id===id||v.edges.some(e=>e.target_ids.includes(id)&&e.source_ids.includes(w.id)));
+const glossary={"Grammar":"How words are formed and work together in a sentence. The overlays show selected properties of the original Greek words.","Word type":"The job a word performs: for example, a noun names something and a verb expresses an action or state.","Tense":"The verb form indicates how an action or state is presented (aspect), and often its time in the indicative. Time is not determined by tense alone.","Voice":"Describes how the subject relates to the action: doing it, participating in it, or receiving it.","Mood":"Describes how a verb presents an action, for example as a statement, command, or possibility. Infinitives and participles are nonfinite forms grouped here for convenience.","Case":"A noun or related word changes form to indicate its grammatical relationship to other words.","Number":"Whether the word refers to one (singular) or more than one (plural).","Gender":"A grammatical classification (masculine, feminine, neuter). It does not necessarily describe biological sex.","Person":"Indicates whether the speaker (first), the person addressed (second), or someone or something else (third) is involved.","Present":"Typically views an action or state from within, often as ongoing or habitual. In the indicative it commonly refers to present time.","Imperfect":"An indicative form typically viewing a past action or state as ongoing, repeated, or in progress.","Future":"Typically presents an action or state as future. Its precise force depends on context.","Aorist":"Typically presents an action as a whole, without focusing on its internal progress. In the indicative it normally refers to past time. It does not inherently mean once-for-all.","Perfect":"Often presents a state or result associated with a prior action; the exact emphasis depends on the verb and context.","Pluperfect":"Often presents a past state or result associated with an earlier action.","Active":"The subject typically performs the action or is described by the verb: for example, God loved the world (John 3:16).","Middle":"The subject participates in or is involved in the action in a way expressed by the verb. It need not mean doing something to oneself.","Passive":"The subject typically receives or undergoes the action: for example, Jesus was baptized (Matthew 3:16).","Middle/passive":"The same Greek form can represent middle or passive voice; context may distinguish them.","Middle deponent":"Traditional label for a verb with middle forms often translated with an active English expression.","Passive deponent":"Traditional label for a verb with passive forms often translated with an active English expression.","Middle/passive deponent":"Traditional label for a verb with middle or passive forms often translated with an active English expression.","Indicative":"Normally presents an assertion or question, rather than a command or wish. Example: God loved the world (John 3:16).","Subjunctive":"Often appears in purpose clauses, conditions, exhortations, and other contexts involving potential or intended action. Example: that you love one another (John 13:34).","Imperative":"Typically expresses a command, request, or instruction. Example: love your enemies (Matthew 5:44).","Optative":"Can express a wish or possibility; uncommon in the New Testament. Example: may the God of hope fill you (Romans 15:13).","Infinitive":"A nonfinite verb form often translated with 'to', as in 'to love'. It can serve several grammatical roles.","Participle":"A nonfinite verb form with verbal and adjectival properties, often translated with an English -ing word or a relative clause.","Nominative":"Frequently marks the subject of a clause or a noun describing the subject.","Genitive":"Often expresses a relationship, such as possession, source, or description. English 'of' is a common but not universal equivalent.","Dative":"Often marks a recipient, means, location, or other relationship, depending on context.","Accusative":"Frequently marks the direct object, but has other uses including extent and direction.","Vocative":"Used in direct address, as when speaking to someone by name or title.","Singular":"Grammatical number referring to one.","Plural":"Grammatical number referring to more than one.","Masculine":"A grammatical gender category; it does not necessarily imply male sex.","Feminine":"A grammatical gender category; it does not necessarily imply female sex.","Neuter":"A grammatical gender category distinct from masculine and feminine.","First person":"The speaker or writer: I or we.","Second person":"The person or people being addressed: you.","Third person":"Someone or something being spoken about: he, she, it, or they.","Noun":"Names a person, place, object, idea, or other entity.","Verb":"Expresses an action, occurrence, or state.","Adjective":"Describes or qualifies a noun; it can also stand in place of a noun.","Article":"A word such as the Greek definite article, often translated 'the'. Its use does not always correspond to English.","Pronoun":"A word that stands for or refers to a person or thing.","Personal pronoun":"A pronoun identifying grammatical persons, such as I, you, or they.","Relative pronoun":"Introduces a clause relating to another word, such as who or which.","Demonstrative pronoun":"Points to someone or something, such as this or that.","Interrogative pronoun":"Asks a question, such as who or what.","Indefinite pronoun":"Refers nonspecifically to someone or something.","Reflexive pronoun":"Refers back to the subject, such as himself.","Possessive pronoun":"Expresses possession or relationship, such as mine.","Reciprocal pronoun":"Expresses a mutual relationship, such as one another.","Adverb":"Modifies a verb, adjective, another adverb, or sometimes a clause.","Preposition":"Introduces a relationship such as location, direction, means, or association.","Conjunction":"Connects words, phrases, or clauses, such as and or because.","Particle":"A small function word that can express negation, emphasis, connection, or other nuances.","Conditional particle":"A function word involved in expressing a condition.","Interjection":"A word expressing an exclamation or reaction.","Other":"A source grammatical category outside the main word-type groups.","Hebrew word":"A Hebrew expression appearing within the Greek text.","Aramaic word":"An Aramaic expression appearing within the Greek text.","Unspecified":"The source code does not identify a more specific grammatical property.","Stem":"A Hebrew or Aramaic verb pattern that often changes the meaning or voice of its root.","Qal":"The basic Hebrew verb stem, often active.","Niphal":"Often passive, middle or reflexive relative to Qal.","Piel":"Often expresses a factitive, intensive or other derived meaning; context matters.","Pual":"Often the passive counterpart of Piel.","Hiphil":"Often expresses causation or a related derived meaning.","Hophal":"Often the passive counterpart of Hiphil.","Hithpael":"Often reflexive or reciprocal, but usage varies.","Peal":"The basic Biblical Aramaic verb stem.","Pael":"An Aramaic derived stem, often factitive or intensive.","Aphel":"An Aramaic derived stem, often causative.","Conjugation":"Hebrew and Aramaic verb forms express combinations of aspect, time, modality and discourse function. They do not correspond directly to Greek tenses.","Perfect (qatal)":"A suffix-conjugated Semitic verb form, often presenting an action as complete or a state. Context matters.","Imperfect (yiqtol)":"A prefix-conjugated Semitic verb form, often expressing incomplete, future, habitual or modal action.","Sequential imperfect":"A Hebrew narrative form often advancing a sequence of past events (wayyiqtol).","Sequential perfect":"A Hebrew form often used in sequences, especially instructions and future contexts (weqatal).","State":"A Semitic noun or adjective form, often absolute or construct.","Absolute":"The ordinary independent noun form.","Construct":"A noun form linked to a following noun, often expressing an 'of' relationship.","Determined":"An Aramaic noun state often associated with definiteness.","Dual":"Grammatical number typically referring to two.","Strong's / lemma":"A dictionary identity, not an individual inflected occurrence. Hebrew entries use OSHB identifiers; Greek entries use the draft's Greek lemmas."};
+const palette=['#1557a5','#ad273b','#08775b','#8052a5','#a04c14','#006d80','#8a6500','#9a386e','#65666d','#525d67'],dark=['#8bbcff','#ff939c','#73e0b5','#cba5ff','#ffb17a','#69dce8','#efd075','#f6a0d0','#bfc3ca','#b3c3d1'];
+const maps={pos:{N:'Noun',V:'Verb',A:'Adjective',ART:'Article',T:'Particle',P:'Pronoun',R:'Preposition',PREP:'Preposition',C:'Conjunction',CONJ:'Conjunction',ADV:'Adverb',D:'Adverb',S:'Suffix',I:'Interjection'},case:{NOM:'Nominative',GEN:'Genitive',DAT:'Dative',ACC:'Accusative',VOC:'Vocative'},tense:{PRES:'Present',IMPF:'Imperfect',FUT:'Future',AOR:'Aorist',PERF:'Perfect',PLUP:'Pluperfect'},voice:{ACT:'Active',MID:'Middle',PASS:'Passive',MP:'Middle/passive'},mood:{IND:'Indicative',SUBJ:'Subjunctive',IMP:'Imperative',OPT:'Optative',INF:'Infinitive',PTCP:'Participle',PART:'Participle'},number:{SG:'Singular',PL:'Plural',DU:'Dual',s:'Singular',p:'Plural',d:'Dual'},gender:{M:'Masculine',F:'Feminine',N:'Neuter',m:'Masculine',f:'Feminine',c:'Common',b:'Both'},state:{a:'Absolute',c:'Construct',d:'Determined'}};
+const stemsH={q:'Qal',N:'Niphal',p:'Piel',P:'Pual',h:'Hiphil',H:'Hophal',t:'Hithpael'},stemsA={q:'Peal',p:'Pael',h:'Aphel'};
+const conjugations={p:'Perfect (qatal)',i:'Imperfect (yiqtol)',w:'Sequential imperfect',q:'Sequential perfect',v:'Imperative',r:'Participle',s:'Participle',a:'Infinitive',c:'Infinitive',j:'Jussive',h:'Cohortative'};
+function parse(w){
+ const raw=String(w.morphology||''),r={};if(!raw)return r;
+ if(w.language==='grc'){
+  const parts=raw.split('.');r.pos=maps.pos[parts[0]];
+  for(const k of ['case','tense','voice','mood','number','gender'])for(const part of parts.slice(1)){if(maps[k][part])r[k]=maps[k][part];if(k==='number'&&/^[123](SG|PL)$/.test(part))r[k]=maps.number[part.slice(1)];}
+ }else{
+  const p=raw[0];r.pos=maps.pos[p];if(p==='T'&&raw[1]==='d')r.pos='Article';
+  if(p==='V'){r.stem=(w.language==='arc'?stemsA:stemsH)[raw[1]];r.conjugation=conjugations[raw[2]];if(raw.length>=6&&/^[123]$/.test(raw[3])){r.gender=maps.gender[raw[4]];r.number=maps.number[raw[5]]}else if(raw[2]==='r'||raw[2]==='s'){r.gender=maps.gender[raw[3]];r.number=maps.number[raw[4]];r.state=maps.state[raw[5]]}}
+  else if(['N','A'].includes(p)){r.gender=maps.gender[raw[2]];r.number=maps.number[raw[3]];r.state=maps.state[raw[4]]}
+  else if(['P','S'].includes(p)){r.gender=maps.gender[raw[3]];r.number=maps.number[raw[4]]}
+ }
+ return r;
+}
+const pop=document.createElement('div');pop.className='grammar-pop';pop.id='grammar-popup';pop.hidden=true;pop.setAttribute('role','tooltip');document.body.append(pop);let anchor=null,pin=false;
+function help(label){const s=document.createElement('span');s.textContent=label;if(glossary[label]){s.className='grammar-help-term';s.dataset.help=label;s.tabIndex=0}return s}
+function hideHelp(){if(anchor)anchor.removeAttribute('aria-describedby');anchor=null;pin=false;pop.hidden=true}
+function showHelp(el,p=false){hideHelp();anchor=el;pin=p;el.setAttribute('aria-describedby',pop.id);pop.textContent=el.dataset.help+': '+glossary[el.dataset.help];pop.hidden=false;const r=el.getBoundingClientRect();pop.style.left=Math.max(8,Math.min(r.left,innerWidth-pop.offsetWidth-8))+'px';pop.style.top=Math.max(8,r.bottom+8+pop.offsetHeight<innerHeight?r.bottom+8:r.top-pop.offsetHeight-8)+'px'}
+document.addEventListener('pointerover',e=>{const el=e.target.closest?.('[data-help]');if(el&&!pin&&e.pointerType!=='touch')showHelp(el)});
+document.addEventListener('pointerout',e=>{if(!pin&&anchor&&e.target.closest?.('[data-help]')===anchor&&!anchor.contains(e.relatedTarget))hideHelp()});
+document.addEventListener('focusin',e=>{const el=e.target.closest?.('[data-help]');if(el&&!pin)showHelp(el)});
+document.addEventListener('focusout',e=>{if(!pin&&anchor===e.target)hideHelp()});
+document.addEventListener('click',e=>{const el=e.target.closest?.('[data-help]');if(el){if(pin&&anchor===el)hideHelp();else showHelp(el,true)}else hideHelp()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){hideHelp();setPicking(false)}else if(['Enter',' '].includes(e.key)&&e.target.dataset.help){e.preventDefault();showHelp(e.target,true)}});
+window.addEventListener('scroll',hideHelp,true);window.addEventListener('resize',hideHelp);
+for(const k of ['Word type','Tense','Voice','Mood','Case','Number','Gender','Stem','Conjugation','State',...new Set(Object.values(maps).flatMap(m=>Object.values(m)).concat(Object.values(stemsH),Object.values(stemsA),Object.values(conjugations)))])$('grammar-terms').append(help(k));
+function typography(){
+ const families={noto:'"Noto Serif",Georgia,serif',georgia:'Georgia,serif',sans:'"Noto Sans",system-ui,sans-serif',mono:'"DejaVu Sans Mono",monospace',sblh:'"SBL Hebrew","Noto Serif Hebrew",serif',gentium:'"Gentium Plus","Noto Serif",serif',sblg:'"SBL Greek","Noto Serif",serif'};
+ let prefs={};try{prefs=JSON.parse(localStorage.getItem('dgt-ot-fonts')||'{}')}catch{}
+ function apply(){for(const k of ['hebrew','greek','english']){const f=$(k+'-font'),s=$(k+'-size');f.value=[...f.options].some(o=>o.value===prefs[k+'Font'])?prefs[k+'Font']:'default';s.value=Number.isFinite(Number(prefs[k+'Size']))?Math.min(175,Math.max(75,Number(prefs[k+'Size']))):100;$(k+'-size-value').textContent=s.value+'%';if(f.value==='default')document.documentElement.style.removeProperty('--'+k+'-font');else document.documentElement.style.setProperty('--'+k+'-font',families[f.value]+(k==='hebrew'?', "Noto Serif Hebrew", serif':''));document.documentElement.style.setProperty('--'+k+'-scale',Number(s.value)/100)}}
+ for(const k of ['hebrew','greek','english'])for(const [suffix,field] of [['font','Font'],['size','Size']])$(k+'-'+suffix).addEventListener('input',e=>{prefs[k+field]=e.target.value;apply();try{localStorage.setItem('dgt-ot-fonts',JSON.stringify(prefs))}catch{}});
+ $('reset-fonts').onclick=()=>{prefs={};apply();try{localStorage.removeItem('dgt-ot-fonts')}catch{}};apply();
+}
+function setPicking(on){picking=on;document.body.classList.toggle('picking',on);$('pick-word').setAttribute('aria-pressed',String(on));$('pick-word').textContent=on?'Cancel picking':'Pick a word from a verse'}
+function selectWord(v,item){
+ setPicking(false);$('word-study').open=true;$('search-tradition').value=tradition(v);$('word-query').value=item.surface;const direct=components(v).find(w=>w.id===item.id);$('search-kind').value=direct?'original':item.id.includes('/transliteration/')?'transliteration':item.id.includes('/literal/')?'literal':'direct';
+ const area=$('selected-word');area.replaceChildren();const heading=document.createElement('strong');heading.textContent=item.surface+' · '+v.native_reference;area.append(heading);
+ const links=linked(v,item.id);
+ for(const w of links){const p=document.createElement('p');p.append(w.surface+' · '+(w.lemma_id||'No lexical ID')+' · ');for(const [i,label] of Object.values(parse(w)).filter(Boolean).entries()){if(i)p.append(' · ');p.append(help(label))}p.append(' ['+(w.morphology||'no morphology')+']');area.append(p);if(w.lemma_id){const b=document.createElement('button');b.type='button';b.textContent='Find related forms: '+w.lemma_id;b.onclick=()=>{$('word-query').value=w.lemma_id;$('search-kind').value='lemma';search()};area.append(b)}}
+ if(!links.length)area.append(document.createTextNode(' · No direct source link.'));
+ search();$('word-study').scrollIntoView({block:'start'});
+}
+function search(){
+ const raw=$('word-query').value.trim(),q=norm(raw),mode=$('search-kind').value,tr=$('search-tradition').value;
+ hits=[];shown=0;$('word-results').replaceChildren();$('word-choices').replaceChildren();if(!q){$('word-status').textContent='Enter a word.';$('more-words').hidden=true;return}
+ for(const v of corpus){if(tr!=='both'&&tradition(v)!==tr)continue;
+  const kinds=mode==='auto'?['original','transliteration','direct','literal','lemma']:[mode],ids=new Set(),found=[];
+  for(const k of kinds){let matched=[];
+   if(k==='original'){matched=v.source_tokens.filter(w=>w.language&&norm(w.surface)===q).flatMap(w=>w.components?.length?w.components:[w]);matched.push(...components(v).filter(w=>norm(w.surface)===q))}
+   else if(k==='lemma'){matched=components(v).filter(w=>norm(w.lemma_id)===q||norm(w.lemma_id?.replace(/^[^:]+:/,''))===q)}
+   else matched=(v.layers[k]?.tokens||[]).filter(w=>w.kind!=='punctuation'&&norm(w.surface)===q);
+   if(matched.length){found.push(k);for(const w of matched){ids.add(w.id);for(const c of linked(v,w.id))ids.add(c.id)}}
+  }
+  if(found.length)hits.push({v,ids,found});
+ }
+ $('word-status').textContent=hits.length+' matching native verses in the available draft (MT: '+hits.filter(h=>tradition(h.v)==='mt').length+', LXX: '+hits.filter(h=>tradition(h.v)==='lxx').length+').';appendResults();
+}
+function appendResults(){
+ for(const {v,ids,found} of hits.slice(shown,shown+40)){
+  const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=v.native_reference+' · '+(tradition(v)==='mt'?'Hebrew MT':'Greek LXX');b.onclick=()=>{const section=[...document.querySelectorAll('[data-verse-id]')].find(s=>s.dataset.verseId===v.id);if(section){view='study';$('reading-mode').value=tradition(v);navigate(section.closest('.study-card'))}};li.append(b);
+  const source=document.createElement('p');source.dir=tradition(v)==='mt'?'rtl':'ltr';const src=Array.from(v.source_text);let cursor=0;for(const w of components(v)){source.append(src.slice(cursor,w.start).join(''));const el=document.createElement(ids.has(w.id)?'mark':'span');el.textContent=w.surface;source.append(el);cursor=w.end}source.append(src.slice(cursor).join(''));li.append(source);
+  for(const k of ['direct',...found.filter(k=>k==='transliteration'||k==='literal')]){const layer=v.layers[k],p=document.createElement('p');let last=0;const chars=Array.from(layer.text);for(const w of layer.tokens){p.append(chars.slice(last,w.start).join(''));const active=ids.has(w.id)||v.edges.some(e=>e.target_ids.includes(w.id)&&e.source_ids.some(id=>ids.has(id)));const el=document.createElement(active?'mark':'span');el.textContent=w.surface;p.append(el);last=w.end}p.append(chars.slice(last).join(''));li.append(p)}
+  $('word-results').append(li);
+ }shown=Math.min(shown+40,hits.length);$('more-words').hidden=shown>=hits.length;
+}
+const grammarMode=$('grammar-mode');
+const labels={pos:'Word type',case:'Case',tense:'Tense',voice:'Voice',mood:'Mood',number:'Number',gender:'Gender',stem:'Stem',conjugation:'Conjugation',state:'State'};
+function updateGrammar(){
+ const mode=grammarMode.value,legend=$('grammar-legend');legend.replaceChildren();legend.hidden=mode==='off'||view==='compact';
+ document.querySelectorAll('.grammar-colour,.grammar-mood,.grammar-passive').forEach(el=>{el.classList.remove('grammar-colour','grammar-mood','grammar-passive');for(const k of ['--gl','--gd','--ml','--md'])el.style.removeProperty(k)});
+ if(legend.hidden)return;
+ const channels=mode==='combined'?['tense','mood','voice']:[mode],used=new Map(channels.map(k=>[k,new Set()]));
+ const categories=k=>[...new Set(k==='stem'?[...Object.values(stemsH),...Object.values(stemsA)]:k==='conjugation'?Object.values(conjugations):Object.values(maps[k]||{}))];
+ function decorate(el,k,val){const i=categories(k).indexOf(val);if(i<0)return;if(mode==='combined'&&k==='voice'){if(val==='Passive')el.classList.add('grammar-passive');return}if(mode==='combined'&&k==='mood'){if(val==='Indicative')return;el.classList.add('grammar-mood');el.style.setProperty('--ml',['#e4e3ff','#f4dfb0','#e0ecfa','#dceee6','#f0dce6','#f0dce6'][Math.max(0,i-1)]||'#e4e3ff');el.style.setProperty('--md',['#39345c','#493c20','#243b55','#25443b','#4c2e43','#4c2e43'][Math.max(0,i-1)]||'#39345c');return}el.classList.add('grammar-colour');el.style.setProperty('--gl',palette[i%palette.length]);el.style.setProperty('--gd',dark[i%dark.length])}
+ const byId=new Map(corpus.map(v=>[v.id,v]));
+ for(const section of document.querySelectorAll('.study-card:not([hidden]) section[data-verse-id]:not([hidden])')){
+  if(section.closest('[data-reading-column]')?.hidden)continue;const v=byId.get(section.dataset.verseId);if(!v)continue;
+  for(const el of section.querySelectorAll('.layer-original:not([hidden]) [data-token],.layer-transliteration:not([hidden]) [data-token]')){
+   const ws=linked(v,el.dataset.token);for(const k of channels){const vals=new Set(ws.map(w=>mode==='combined'&&w.language!=='grc'?undefined:parse(w)[k]));if(vals.size!==1)continue;const val=[...vals][0];if(!val)continue;decorate(el,k,val);used.get(k).add(val)}
+  }
+ }
+ for(const k of channels){const group=document.createElement('div');group.append(help(labels[k]),': ');for(const val of used.get(k)){const s=help(val);decorate(s,k,val);group.append(s,' ')}if(!used.get(k).size)group.append('No applicable tagged forms.');legend.append(group)}
+}
+function initExtras(verses){
+ corpus=verses;typography();$('pick-word').onclick=()=>{setPicking(!picking);if(picking)document.querySelector('.study-card:not([hidden])')?.scrollIntoView({block:'start'})};$('find-word').onclick=()=>{$('selected-word').replaceChildren();search()};$('word-query').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('selected-word').replaceChildren();search()}});$('more-words').onclick=appendResults;
+ try{const saved=localStorage.getItem('dgt-ot-grammar');if([...grammarMode.options].some(o=>o.value===saved))grammarMode.value=saved}catch{}grammarMode.addEventListener('change',()=>{try{localStorage.setItem('dgt-ot-grammar',grammarMode.value)}catch{}updateGrammar()});
+}
+
 try {
     const response = await fetch("./verse.json");
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const { verses, correspondence, language_fixture } = await response.json();
     renderPassages(verses, correspondence, language_fixture);
+    initExtras(language_fixture?[...verses,language_fixture]:verses);
     initNavigation();
     document.querySelector("#reader-controls").hidden = false;
     document.querySelector("#reader-controls").addEventListener("change", updateControls);
