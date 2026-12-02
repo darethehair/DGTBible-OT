@@ -841,3 +841,21 @@ if (verses.length >= 1658) {
         [10, 11].map(slot => `lxx/swete/Gen/29/24/src/${slot}/1`));
     assert.ok(!first.has(servants[1].id));
 }
+
+if (verses.length >= 1744) {
+    const find = id => verses.find(verse => verse.id === id);
+    const command = find("lxx/swete/Gen/30/3");
+    const her = command.layers.direct.tokens.find(token => token.surface === "her");
+    assert.deepEqual(highlight(command, her.id), new Set());
+
+    const flocks = find("lxx/swete/Gen/30/32");
+    assert.match(flocks.layers.direct.text, /Let your sheep pass by/);
+    assert.match(find("mt/wlc/Gen/30/32").layers.direct.text, /I will pass through/);
+
+    const household = find("lxx/swete/Gen/30/43");
+    const cattle = household.layers.direct.tokens.find(token => token.surface === "cattle");
+    assert.ok(highlight(household, cattle.id).has("lxx/swete/Gen/30/43/src/13/1"));
+    const female = household.layers.literal.tokens.find(token => token.surface === "female");
+    assert.deepEqual([...highlight(household, female.id)].filter(id => id.includes("/src/")).sort(),
+        [17, 18].map(slot => `lxx/swete/Gen/30/43/src/${slot}/1`));
+}
