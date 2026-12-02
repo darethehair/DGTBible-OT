@@ -859,3 +859,19 @@ if (verses.length >= 1744) {
     assert.deepEqual([...highlight(household, female.id)].filter(id => id.includes("/src/")).sort(),
         [17, 18].map(slot => `lxx/swete/Gen/30/43/src/${slot}/1`));
 }
+
+if (verses.length >= 1851) {
+    const find = id => verses.find(verse => verse.id === id);
+    const names = find("mt/wlc/Gen/31/47");
+    const aramaic = names.source_tokens.filter(token => token.language === "arc");
+    assert.equal(aramaic.length, 2);
+    const jegar = names.layers.direct.tokens.find(token => token.surface === "Jegar");
+    assert.deepEqual([...highlight(names, jegar.id)].filter(id => id.includes("/src/")).sort(),
+        aramaic.flatMap(token => token.components.map(part => part.id)).sort());
+    assert.match(find("lxx/swete/Gen/31/47").layers.direct.text, /Heap of witness/);
+
+    const pact = correspondence.find(mapping => mapping.mapping_id === "gen-31-51");
+    assert.deepEqual(pact.mt, ["mt/wlc/Gen/31/51", "mt/wlc/Gen/31/52"]);
+    assert.deepEqual(pact.lxx, ["lxx/swete/Gen/31/52"]);
+    assert.equal(pact.relation, "partial");
+}
