@@ -714,3 +714,22 @@ if (verses.length >= 1314) {
     assert.match(house.layers.direct.text, /mother’s house/);
     assert.match(find("mt/wlc/Gen/24/67").layers.direct.text, /tent of Sarah/);
 }
+
+if (verses.length >= 1382) {
+    const find = id => verses.find(verse => verse.id === id);
+    const oracle = find("mt/wlc/Gen/25/23");
+    const [reading] = oracle.readings;
+    assert.equal(reading.ketiv.upstream_id, "01ptA");
+    assert.equal(reading.qere.upstream_id, "01eWf");
+    const nations = oracle.layers.direct.tokens.find(token => token.surface === "nations");
+    assert.ok(highlight(oracle, nations.id).has("mt/wlc/Gen/25/23/src/01ptA/1"));
+
+    const burial = find("lxx/swete/Gen/25/9");
+    const buried = burial.layers.direct.tokens.find(token => token.surface === "buried");
+    assert.deepEqual(highlight(burial, buried.id), new Set());
+
+    const meal = find("lxx/swete/Gen/25/34");
+    const birthright = meal.layers.direct.tokens.find(token => token.surface === "birthright");
+    assert.deepEqual([...highlight(meal, birthright.id)].filter(id => id.includes("/src/")).sort(),
+        [21, 22].map(slot => `lxx/swete/Gen/25/34/src/${slot}/1`));
+}
