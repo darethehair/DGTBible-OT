@@ -892,3 +892,16 @@ if (verses.length >= 1917) {
     assert.match(find("mt/wlc/Gen/32/25").layers.direct.text, /wrestled/);
     assert.doesNotMatch(find("lxx/swete/Gen/32/24").layers.direct.text, /wrestled/);
 }
+
+if (verses.length >= 1957) {
+    const find = id => verses.find(verse => verse.id === id);
+    const embrace = find("lxx/swete/Gen/33/4");
+    const went = embrace.layers.direct.tokens.find(token => token.surface === "went");
+    assert.deepEqual(highlight(embrace, went.id), new Set());
+    const purchase = find("lxx/swete/Gen/33/19");
+    const lambs = purchase.layers.direct.tokens.find(token => token.surface === "lambs");
+    assert.ok(highlight(purchase, lambs.id).has("lxx/swete/Gen/33/19/src/18/1"));
+    assert.match(find("mt/wlc/Gen/33/19").layers.direct.text, /qesitahs/);
+    assert.match(find("lxx/swete/Gen/33/20").layers.direct.text, /called upon/);
+    assert.match(find("mt/wlc/Gen/33/20").layers.direct.text, /El, the God of Israel/);
+}
