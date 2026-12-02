@@ -608,3 +608,21 @@ if (verses.length >= 988) {
     assert.deepEqual(correspondence.find(row => row.mapping_id === "gen-19-29").lxx,
         [destruction.id]);
 }
+
+if (verses.length >= 1024) {
+    const find = id => verses.find(verse => verse.id === id);
+    const fear = find("lxx/swete/Gen/20/2");
+    const kill = fear.layers.direct.tokens.find(token => token.surface === "kill");
+    const men = fear.layers.direct.tokens.find(token => token.surface === "men");
+    assert.deepEqual(highlight(fear, kill.id), new Set());
+    assert.ok(highlight(fear, men.id).has("lxx/swete/Gen/20/2/src/24/1"));
+    assert.ok(!highlight(fear, men.id).has(kill.id));
+    assert.doesNotMatch(find("mt/wlc/Gen/20/2").layers.direct.text, /afraid/);
+
+    const gifts = find("lxx/swete/Gen/20/14");
+    const female = gifts.layers.direct.tokens.find(token => token.surface === "female");
+    const parts = [...highlight(gifts, female.id)].filter(id => id.includes("/src/"));
+    assert.deepEqual(parts.sort(), [11, 12].map(slot => `lxx/swete/Gen/20/14/src/${slot}/1`));
+    assert.doesNotMatch(find("mt/wlc/Gen/20/14").layers.direct.text, /didrachms/);
+    assert.match(gifts.layers.direct.text, /didrachms/);
+}
