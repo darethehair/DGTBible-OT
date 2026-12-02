@@ -820,3 +820,24 @@ if (verses.length >= 1588) {
     const awoke = awakening.layers.direct.tokens.find(token => token.surface === "awoke");
     assert.deepEqual(highlight(awakening, awoke.id), new Set());
 }
+
+if (verses.length >= 1658) {
+    const find = id => verses.find(verse => verse.id === id);
+    const lxx = find("lxx/swete/Gen/29/5");
+    const knows = lxx.layers.direct.tokens.filter(token => token.surface === "know");
+    assert.equal(knows.length, 2);
+    assert.deepEqual(highlight(lxx, knows[0].id), new Set());
+    assert.ok(highlight(lxx, knows[1].id).has("lxx/swete/Gen/29/5/src/11/1"));
+
+    const mt = find("mt/wlc/Gen/29/8");
+    assert.match(mt.layers.direct.text, /the flocks are gathered/);
+    assert.match(find("lxx/swete/Gen/29/8").layers.direct.text, /the shepherds gather/);
+
+    const handover = find("lxx/swete/Gen/29/24");
+    const servants = handover.layers.literal.tokens.filter(token => token.surface === "servant");
+    assert.equal(servants.length, 2);
+    const first = highlight(handover, servants[0].id);
+    assert.deepEqual([...first].filter(id => id.includes("/src/")).sort(),
+        [10, 11].map(slot => `lxx/swete/Gen/29/24/src/${slot}/1`));
+    assert.ok(!first.has(servants[1].id));
+}
