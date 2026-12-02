@@ -4,3 +4,6 @@ Visible language labels always available, independent of textual notes. Hebrew n
 
 ## Reader study controls
 The experimental reader has persistent Hebrew/Aramaic, Greek and English typography preferences, exact-form and native lemma concordance searches over available draft verses, and language-specific grammar overlays. MT and LXX results retain native references and lexical namespaces. Greek draft lemmas are not automatically asserted to be Strong's numbers; OSHB identities are preserved as supplied. Unknown morphology is left undecoded. Translation and alignment data are not changed by these features.
+
+## Visual parity with NT
+Use the NT reader as the visual reference for theme palette, typography, controls, alignment colours and spacing. Study mode uses a full reference heading; chapter mode uses one reading surface with compact clickable verse numbers rather than repeated cards, badges or hover instructions. Retain MT/LXX columns, native-reference differences and explicit Biblical Aramaic labels. Keep visual changes separate from translation data.

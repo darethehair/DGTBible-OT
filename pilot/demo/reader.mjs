@@ -61,6 +61,7 @@ function renderVerse(verse, index, mixed = false) {
         const caption = document.createElement("small");
         caption.className = "layer-label";
         caption.dataset.layer = key;
+        caption.lang = language;
         caption.textContent = label;
         const line = document.createElement("div");
         line.className = `layer-${key}`;
@@ -205,6 +206,17 @@ function updateControls() {
     }
     document.querySelector("#fixture-link").hidden =
         !document.querySelector("#daniel-2-4");
+    document.body.classList.toggle("chapter-mode",view==="chapter");
+    const chapterHeading=document.querySelector("#chapter-heading");
+    chapterHeading.hidden=view!=="chapter";
+    chapterHeading.textContent=bookSelect.value+" "+chapterSelect.value;
+    for(const card of allCards()){
+        const number=card.querySelector(".chapter-number");
+        number.hidden=view!=="chapter";
+        number.textContent=card.dataset.verses.replace(/,/g,"–");
+        number.title="Study "+card.querySelector("h1").textContent;
+        number.onclick=()=>{view="study";navigate(card)};
+    }
     updateNavigationButtons();
     updateGrammar();
 
