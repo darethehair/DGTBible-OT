@@ -582,3 +582,29 @@ if (verses.length >= 912) {
     assert.doesNotMatch(find("mt/wlc/Gen/18/16").layers.direct.text, /Gomorrah/);
     assert.match(find("lxx/swete/Gen/18/16").layers.direct.text, /Gomorrah/);
 }
+
+if (verses.length >= 988) {
+    const find = id => verses.find(verse => verse.id === id);
+    const wife = find("lxx/swete/Gen/19/26");
+    const marker = wife.source_tokens.find(token => token.surface.trim() === "D");
+    assert.equal(marker?.kind, "punctuation");
+    assert.deepEqual(highlight(wife, marker.id), new Set([marker.id]));
+    const mt = find("mt/wlc/Gen/19/28");
+    const greek = find("lxx/swete/Gen/19/28");
+    const smoke = mt.layers.direct.tokens.filter(token => token.surface === "smoke");
+    assert.equal(smoke.length, 2);
+    assert.ok(!highlight(mt, smoke[0].id).has(smoke[1].id));
+    assert.match(greek.layers.direct.text, /flame.*vapor/);
+    assert.doesNotMatch(greek.layers.direct.text, /smoke/);
+    const destruction = find("lxx/swete/Gen/19/29/p1");
+    const lords = destruction.layers.direct.tokens.filter(token => token.surface === "Lord");
+    assert.equal(lords.length, 2);
+    for (const [index, word] of lords.entries()) {
+        const links = highlight(destruction, word.id);
+        assert.deepEqual([...links].filter(id => id.includes("/src/")),
+            [`lxx/swete/Gen/19/29/p1/src/${[6, 28][index]}/1`]);
+        assert.ok(!links.has(lords[1 - index].id));
+    }
+    assert.deepEqual(correspondence.find(row => row.mapping_id === "gen-19-29").lxx,
+        [destruction.id]);
+}
