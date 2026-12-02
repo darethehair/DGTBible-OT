@@ -733,3 +733,19 @@ if (verses.length >= 1382) {
     assert.deepEqual([...highlight(meal, birthright.id)].filter(id => id.includes("/src/")).sort(),
         [21, 22].map(slot => `lxx/swete/Gen/25/34/src/${slot}/1`));
 }
+
+if (verses.length >= 1452) {
+    const find = id => verses.find(verse => verse.id === id);
+    const mt = find("mt/wlc/Gen/26/32");
+    const gr = find("lxx/swete/Gen/26/32");
+    assert.match(mt.layers.direct.text, /We have found water/);
+    assert.match(gr.layers.direct.text, /We did not find water/);
+    const not = gr.layers.direct.tokens.find(token => token.surface === "not");
+    assert.ok(highlight(gr, not.id).has("lxx/swete/Gen/26/32/src/21/1"));
+    const question = find("lxx/swete/Gen/26/20");
+    const water = question.layers.direct.tokens.find(token => token.surface === "water");
+    assert.deepEqual(highlight(question, water.id), new Set());
+    const barley = find("lxx/swete/Gen/26/12");
+    const grain = barley.layers.direct.tokens.find(token => token.surface === "barley");
+    assert.ok(highlight(barley, grain.id).has("lxx/swete/Gen/26/12/src/15/1"));
+}
