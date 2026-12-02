@@ -774,3 +774,34 @@ if (verses.length >= 1544) {
     const implied = fragment.layers.direct.tokens.find(token => token.surface === "because");
     assert.deepEqual(highlight(fragment, implied.id), new Set());
 }
+
+if (verses.length >= 1588) {
+    const find = id => verses.find(verse => verse.id === id);
+    const opening = find("lxx/swete/Gen/28/1");
+    const heading = opening.source_tokens[0];
+    assert.equal(heading.surface, "XXVIII");
+    assert.equal(heading.kind, "punctuation");
+    assert.match(opening.source_text, /^XXVIIIτὸν/);
+    const called = opening.layers.direct.tokens.find(token => token.surface === "called");
+    assert.deepEqual(highlight(opening, called.id), new Set());
+
+    const blessing = find("lxx/swete/Gen/28/3");
+    const bless = blessing.layers.direct.tokens.find(token => token.surface === "bless");
+    assert.deepEqual([...highlight(blessing, bless.id)].filter(id => id.includes("/src/")).sort(),
+        [5, 6].map(slot => `lxx/swete/Gen/28/3/src/${slot}/1`));
+
+    const directions = find("lxx/swete/Gen/28/14");
+    const sea = directions.layers.direct.tokens.filter(token => token.surface === "sea");
+    assert.equal(sea.length, 2);
+    for (const [index, token] of sea.entries()) {
+        const other = sea[1 - index];
+        const hits = highlight(directions, token.id);
+        assert.deepEqual([...hits].filter(id => id.includes("/src/")),
+            [`lxx/swete/Gen/28/14/src/${index === 0 ? 10 : 14}/1`]);
+        assert.ok(!hits.has(other.id));
+    }
+    assert.match(find("mt/wlc/Gen/28/14").layers.direct.text, /dust of the earth/);
+    const awakening = find("lxx/swete/Gen/28/16");
+    const awoke = awakening.layers.direct.tokens.find(token => token.surface === "awoke");
+    assert.deepEqual(highlight(awakening, awoke.id), new Set());
+}
