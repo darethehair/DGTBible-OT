@@ -84,7 +84,7 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None):
         if (chapter, number) == (9, 1) and chunk.startswith("IX"):
             words.append((None, None, [("IX", None, None)], None))
             chunk = chunk[2:]
-        if (chapter, number, chunk) in {(8, 22, "IX"), (11, 4, "L"), (16, 6, "Α"), (16, 9, "Α"), (16, 12, "Α"), (19, 26, "D"), (21, 3, "D"), (21, 6, "Α")}:
+        if (chapter, number, chunk) in {(8, 22, "IX"), (11, 4, "L"), (16, 6, "Α"), (16, 9, "Α"), (16, 12, "Α"), (19, 26, "D"), (21, 3, "D"), (21, 6, "Α"), (22, 3, "D")}:
             words.append((None, None, [(" " + chunk, None, None)], None))
             continue
         if chunk.startswith("§") and chunk[1:].isdigit():

@@ -652,3 +652,29 @@ if (verses.length >= 1092) {
         assert.equal([...highlight(verse, token.id)].filter(target => target.includes("/src/")).length, 1);
     }
 }
+
+if (verses.length >= 1140) {
+    const find = id => verses.find(verse => verse.id === id);
+    const travel = find("lxx/swete/Gen/22/3");
+    const third = travel.layers.direct.tokens.find(token => token.surface === "third");
+    assert.ok(highlight(travel, third.id).has("lxx/swete/Gen/22/3/src/40/1"));
+    assert.doesNotMatch(find("mt/wlc/Gen/22/3").layers.direct.text, /third day/);
+    assert.match(find("mt/wlc/Gen/22/4").layers.direct.text, /third day/);
+
+    const call = find("lxx/swete/Gen/22/11");
+    const names = call.layers.direct.tokens.filter(token => token.surface === "Abraham");
+    assert.equal(names.length, 2);
+    for (const [index, token] of names.entries()) {
+        const targets = highlight(call, token.id);
+        assert.deepEqual([...targets].filter(id => id.includes("/src/")),
+            [`lxx/swete/Gen/22/11/src/${12 + index}/1`]);
+        assert.ok(!targets.has(names[1 - index].id));
+    }
+
+    const oath = find("lxx/swete/Gen/22/17");
+    const sand = oath.layers.direct.tokens.find(token => token.surface === "sand");
+    const cities = oath.layers.direct.tokens.find(token => token.surface === "cities");
+    assert.deepEqual(highlight(oath, sand.id), new Set());
+    assert.ok(highlight(oath, cities.id).has("lxx/swete/Gen/22/17/src/33/1"));
+    assert.match(find("mt/wlc/Gen/22/17").layers.direct.text, /gate of its enemies/);
+}
