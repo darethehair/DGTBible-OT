@@ -626,3 +626,29 @@ if (verses.length >= 1024) {
     assert.doesNotMatch(find("mt/wlc/Gen/20/14").layers.direct.text, /didrachms/);
     assert.match(gifts.layers.direct.text, /didrachms/);
 }
+
+if (verses.length >= 1092) {
+    const find = id => verses.find(verse => verse.id === id);
+    const mt = find("mt/wlc/Gen/21/16");
+    const greek = find("lxx/swete/Gen/21/16");
+    assert.match(mt.layers.direct.text, /lifted her voice and wept/);
+    assert.match(greek.layers.direct.text, /the child cried out and wept/);
+    const child = greek.layers.direct.tokens.filter(token => token.surface === "child");
+    assert.equal(child.length, 2);
+    assert.ok(!highlight(greek, child[0].id).has(child[1].id));
+    assert.ok(highlight(greek, child[1].id).has("lxx/swete/Gen/21/16/src/28/1"));
+
+    const meeting = find("lxx/swete/Gen/21/22");
+    for (const word of ["Abimelech", "went"]) {
+        const token = meeting.layers.direct.tokens.find(token => token.surface === word);
+        assert.deepEqual(highlight(meeting, token.id), new Set());
+    }
+    const attendant = meeting.layers.direct.tokens.find(token => token.surface === "Ochozath");
+    assert.ok(highlight(meeting, attendant.id).has("lxx/swete/Gen/21/22/src/8/1"));
+
+    for (const [id, word] of [["mt/wlc/Gen/21/33", "tamarisk"], ["lxx/swete/Gen/21/33", "field"]]) {
+        const verse = find(id);
+        const token = verse.layers.direct.tokens.find(token => token.surface === word);
+        assert.equal([...highlight(verse, token.id)].filter(target => target.includes("/src/")).length, 1);
+    }
+}
