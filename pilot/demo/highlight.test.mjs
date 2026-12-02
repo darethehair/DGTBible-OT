@@ -698,3 +698,19 @@ if (verses.length >= 1180) {
     assert.deepEqual([...highlight(transfer, by.id)].filter(id => id.includes("/src/")).sort(),
         [16, 17].map(slot => `lxx/swete/Gen/23/20/src/${slot}/1`));
 }
+
+if (verses.length >= 1314) {
+    const find = id => verses.find(verse => verse.id === id);
+    const ring = find("mt/wlc/Gen/24/22");
+    const mass = ring.layers.direct.tokens.find(token => token.surface === "beka");
+    const unit = ring.layers.direct.tokens.find(token => token.surface === "shekels");
+    assert.ok([...highlight(ring, mass.id)].some(id => id.includes("/src/")));
+    assert.deepEqual(highlight(ring, unit.id), new Set());
+    const ear = find("lxx/swete/Gen/24/22");
+    assert.match(ear.layers.direct.text, /earrings, each a drachma/);
+    assert.match(find("mt/wlc/Gen/24/59").layers.direct.text, /her nurse/);
+    assert.match(find("lxx/swete/Gen/24/59").layers.direct.text, /her possessions/);
+    const house = find("lxx/swete/Gen/24/67");
+    assert.match(house.layers.direct.text, /mother’s house/);
+    assert.match(find("mt/wlc/Gen/24/67").layers.direct.text, /tent of Sarah/);
+}
