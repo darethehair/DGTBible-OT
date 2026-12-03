@@ -1109,3 +1109,21 @@ if (verses.length >= 3006) {
         assert.ok(!linked.has(greek[1 - index].components[0].id));
     }
 }
+
+if (verses.length >= 3058) {
+    const find = id => verses.find(verse => verse.id === id);
+    const reply = find("mt/wlc/Gen/50/20");
+    const intentions = reply.layers.direct.tokens.filter(token => token.surface === "intended");
+    const brothers = "mt/wlc/Gen/50/20/src/01Jmh/1";
+    const god = "mt/wlc/Gen/50/20/src/01pWf/1";
+    assert.equal(intentions.length, 2);
+    assert.ok(highlight(reply, intentions[0].id).has(brothers));
+    assert.ok(!highlight(reply, intentions[0].id).has(god));
+    assert.ok(highlight(reply, intentions[1].id).has(god));
+    assert.ok(!highlight(reply, intentions[1].id).has(brothers));
+    assert.match(find("mt/wlc/Gen/50/19").layers.direct.text, /am I in the place of God\?/);
+    assert.match(find("lxx/swete/Gen/50/19").layers.direct.text, /I belong to God/);
+    const opening = find("lxx/swete/Gen/50/1");
+    assert.match(opening.source_text, /\bL\b/);
+    assert.doesNotMatch(opening.layers.transliteration.text, /\bL\b/);
+}
