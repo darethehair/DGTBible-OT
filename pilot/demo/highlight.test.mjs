@@ -1127,3 +1127,16 @@ if (verses.length >= 3058) {
     assert.match(opening.source_text, /\bL\b/);
     assert.doesNotMatch(opening.layers.transliteration.text, /\bL\b/);
 }
+
+const exodusOpening = verses.find(verse => verse.id === "mt/wlc/Exod/1/1");
+if (exodusOpening) {
+    const pair = correspondence.find(item => item.mapping_id === "exod-1-1");
+    assert.deepEqual(pair.lxx, ["lxx/swete/Exod/1/1"]);
+    const census = verses.find(verse => verse.id === "lxx/swete/Exod/1/5");
+    assert.match(census.layers.direct.text, /seventy-five/);
+    const hebrew = verses.find(verse => verse.id === "mt/wlc/Exod/1/5");
+    assert.match(hebrew.layers.direct.text, /seventy\./);
+    const departure = verses.find(verse => verse.id === "lxx/swete/Exod/1/10");
+    const land = departure.layers.direct.tokens.find(token => token.surface === "land");
+    assert.deepEqual(highlight(departure, land.id), new Set());
+}

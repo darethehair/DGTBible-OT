@@ -336,7 +336,7 @@ def append_book(cache, manifest, book, drafts, verses, correspondence):
             lxx_words = import_lxx(cache, lxx_draft["morphology"], greek_number, greek_chapter, paragraph, book)
             if "edition" not in lxx_draft:
                 lxx_draft = expand_authoring(lxx_draft, lxx_words, "swete")
-            lxx = build_verse("lxx", lxx_draft, lxx_words, greek_number, greek_chapter, paragraph)
+            lxx = build_verse("lxx", lxx_draft, lxx_words, greek_number, greek_chapter, paragraph, book=book)
             lxx["source_artifact"] = manifest[artifact_name(book, "lxx")]
             lxx["data_license"] = "https://creativecommons.org/licenses/by-sa/4.0/"
             lxx_passage.append(lxx)
