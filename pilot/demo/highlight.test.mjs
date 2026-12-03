@@ -1069,3 +1069,19 @@ if (verses.length >= 2834) {
     assert.ok(highlight(greek, nine.id).has(count.components[0].id));
     assert.ok(!highlight(greek, nine.id).has(all.components[0].id));
 }
+
+if (verses.length >= 2896) {
+    const find = id => verses.find(verse => verse.id === id);
+    for (const number of [5, 6]) {
+        const pair = correspondence.find(item => item.mapping_id === `gen-47-${number}`);
+        assert.equal(pair.relation, "partial");
+    }
+    const flock = find("lxx/swete/Gen/47/17");
+    assert.match(flock.source_text, /\bF\b/);
+    assert.doesNotMatch(flock.layers.transliteration.text, /\bF\b/);
+    const oath = find("lxx/swete/Gen/47/31");
+    const staff = oath.layers.direct.tokens.find(token => token.surface === "staff");
+    const rod = oath.source_tokens.find(token => token.surface === "ῥάβδου");
+    assert.ok(highlight(oath, staff.id).has(rod.components[0].id));
+    assert.match(find("mt/wlc/Gen/47/31").layers.direct.text, /head of the bed/);
+}
