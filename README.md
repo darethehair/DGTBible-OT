@@ -23,7 +23,7 @@ The owner approved [Swete](docs/SWETE-EVALUATION.md) for the Greek pilot. The pi
 
 - Study, Chapter, Compact, and custom Passage views over the available draft, with independent MT/LXX layer controls and parallel native-reference correspondence.
 - Word and exact phrase search across the original text, transliteration, direct and literal English; native lexical identity and grammar overlays; occurrence-specific highlights.
-- Continuous Compact English reading, optional inline verse numbers for clean copying, and remembered display preference. Native chapter boundaries are retained; editorial paragraph metadata is not yet available for the OT.
+- Continuous Compact English reading, optional inline verse numbers under Appearance for clean copying, and remembered display preference. Native chapter boundaries are retained; editorial paragraph metadata is not yet available for the OT.
 - Scripture reference lookup (e.g. Genesis 1:1–5), using MT numbering in parallel/MT mode and native Swete numbering in LXX-only mode. Parallel mode includes mapped counterparts, not guessed equivalent verse numbers.
 - Independent Hebrew/Aramaic, Greek and English typography, reader width, and light/dark themes.
 - OT chronological sequence, reading plans and recorded audio remain future work; they require native-reference-aware data and recordings, not merely UI changes.

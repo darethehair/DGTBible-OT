@@ -351,8 +351,8 @@ function openPassage(){
  }catch(e){status.textContent=e.message}
 }
 function renderCompactProse(){
- const root=document.querySelector("#compact-prose"),toggle=document.querySelector("#compact-number-setting");
- root.hidden=view!=="compact";toggle.hidden=view!=="compact";root.replaceChildren();
+ const root=document.querySelector("#compact-prose");
+ root.hidden=view!=="compact";root.replaceChildren();
  if(view!=="compact")return;
  const mode=document.querySelector("#reading-mode").value,showNumbers=document.querySelector("#continuous-numbers").checked;
  const byId=new Map(corpus.map(v=>[v.id,v]));
