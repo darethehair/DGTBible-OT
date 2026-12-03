@@ -12,6 +12,11 @@ from fetch_pilot_sources import LOCK, fetch
 
 ROOT = Path(__file__).resolve().parents[1]
 LAYERS = ("transliteration", "literal", "direct")
+BOOKS = json.loads((ROOT / "sources/books.json").read_text(encoding="utf-8"))
+BOOK_SLUGS = {b["code"]: b["slug"] for b in BOOKS}
+
+def artifact_name(book, corpus):
+    return ("wlc-" if corpus == "mt" else "swete-") + BOOK_SLUGS[book] + ".xml"
 EDITORIAL_TEXT = re.compile(
     r"\b(?:fragment|ending|first part|attached article|with article|object marker|"
     r"question marker|extra letter|the pinned (?:text|Greek|Hebrew)|see (?:the )?notes?|"
@@ -30,7 +35,7 @@ def parse_source(path, modified_at):
 
 
 def import_mt(cache, number=1, chapter=1, book="Gen"):
-    filename = {"Gen": "wlc-genesis.xml", "Dan": "wlc-daniel.xml"}[book]
+    filename = artifact_name(book, "mt")
     path = cache / filename
     root = parse_source(path, path.stat().st_mtime_ns)
     verse = root.find(f".//{{*}}verse[@osisID='{book}.{chapter}.{number}']")
@@ -59,7 +64,7 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
             words.append((element.attrib["id"], language, components, morphology))
         elif element.tag.endswith("}note") and element.get("n") in {"1", "4", "a", "c", "k", "n", "p", "q", "v"}:
             continue
-        elif element.tag.endswith("}note") and re.fullmatch(r"KJV:Gen\.\d+\.\d+", element.text or ""):
+        elif element.tag.endswith("}note") and re.fullmatch(r"KJV:" + re.escape(book) + r"\.\d+\.\d+", element.text or ""):
             continue  # A cross-reference, separate from the pinned running text.
         elif (element.tag.endswith("}note") and element.get("type") == "alternative"
               and element.find("./{*}rdg[@type='x-accent']") is not None):
@@ -76,8 +81,8 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
     return words
 
 
-def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None):
-    path = cache / "swete-genesis.xml"
+def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen"):
+    path = cache / artifact_name(book, "lxx")
     root = parse_source(path, path.stat().st_mtime_ns)
     chapter_node = root.find(f".//{{*}}div[@subtype='chapter'][@n='{chapter}']")
     verse_node = chapter_node.find(f"./{{*}}div[@subtype='verse'][@n='{number}']")
@@ -85,10 +90,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None):
     if not paragraphs and verse_node.find("./{*}l") is not None:
         paragraphs = [verse_node]
     if paragraph is None and len(paragraphs) != 1:
-        raise ValueError(f"Genesis {chapter}:{number} needs an explicit paragraph selection")
+        raise ValueError(f"{book} {chapter}:{number} needs an explicit paragraph selection")
     verse = paragraphs[0 if paragraph is None else paragraph - 1]
     if any(child.tag.rsplit("}", 1)[-1] not in {"lb", "pb", "note", "l", "milestone"} for child in verse):
-        raise ValueError(f"Unexpected Genesis {chapter}:{number} TEI markup")
+        raise ValueError(f"Unexpected {book} {chapter}:{number} TEI markup")
     fragments = [verse.text or ""]
     for child in verse:
         if child.tag.endswith("}l"):
@@ -98,12 +103,12 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None):
     parses = iter(morphology)
     words = []
     index = 0
-    heading = {(9, 1): "IX", (28, 1): "XXVIII", (32, 1): "XXXII"}.get((chapter, number))
+    heading = {(9, 1): "IX", (28, 1): "XXVIII", (32, 1): "XXXII"}.get((chapter, number)) if book == "Gen" else None
     for chunk in text.split():
         if heading and chunk.startswith(heading):
             words.append((None, None, [(heading, None, None)], None))
             chunk = chunk[len(heading):]
-        if (chapter, number, chunk) in {(8, 22, "IX"), (11, 4, "L"), (16, 6, "Α"), (16, 9, "Α"), (16, 12, "Α"), (19, 26, "D"), (21, 3, "D"), (21, 6, "Α"), (22, 3, "D"), (24, 7, "D"), (26, 12, "Α"), (27, 46, "XXVIII"), (31, 55, "XXXII"), (38, 6, "D"), (41, 42, "D"), (42, 30, "E"), (47, 17, "F"), (49, 33, "L"), (50, 1, "L")}:
+        if book == "Gen" and (chapter, number, chunk) in {(8, 22, "IX"), (11, 4, "L"), (16, 6, "Α"), (16, 9, "Α"), (16, 12, "Α"), (19, 26, "D"), (21, 3, "D"), (21, 6, "Α"), (22, 3, "D"), (24, 7, "D"), (26, 12, "Α"), (27, 46, "XXVIII"), (31, 55, "XXXII"), (38, 6, "D"), (41, 42, "D"), (42, 30, "E"), (47, 17, "F"), (49, 33, "L"), (50, 1, "L")}:
             words.append((None, None, [(" " + chunk, None, None)], None))
             continue
         if chunk.startswith("§") and chunk[1:].isdigit():
@@ -124,7 +129,7 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None):
                 if ("".join(part for part, _, _ in parts) != surface or
                         any(not part or unicodedata.category(part[0]).startswith("M")
                             for part, _, _ in parts)):
-                    raise ValueError(f"Invalid Greek component spans in Genesis {chapter}:{number}: {surface}")
+                    raise ValueError(f"Invalid Greek component spans in {book} {chapter}:{number}: {surface}")
                 words.append((str(index), "grc", parts, None))
             else:
                 lemma, morph = parse
@@ -132,7 +137,7 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None):
         if end < len(chunk):
             words.append((None, None, [(chunk[end:], None, None)], None))
     if next(parses, None) is not None:
-        raise ValueError(f"Unused morphology for Genesis {chapter}:{number}")
+        raise ValueError(f"Unused morphology for {book} {chapter}:{number}")
     return words
 
 
@@ -266,7 +271,7 @@ def build_daniel_fixture(cache, artifact):
 
 
 def import_mt_readings(cache, book, chapter, number):
-    filename = {"Gen": "wlc-genesis.xml", "Dan": "wlc-daniel.xml"}[book]
+    filename = artifact_name(book, "mt")
     path = cache / filename
     root = parse_source(path, path.stat().st_mtime_ns)
     entry = root.find(f".//{{*}}verse[@osisID='{book}.{chapter}.{number}']")
@@ -285,16 +290,62 @@ def reading_form(element):
                 morphology=morph, language={"H": "hbo", "A": "arc"}[morph[0]])
 
 
-def build_mt_draft(cache, draft, number, chapter, artifact):
-    words = import_mt(cache, number, chapter)
+def build_mt_draft(cache, draft, number, chapter, artifact, book="Gen"):
+    words = import_mt(cache, number, chapter, book)
     export_readings = draft.get("export_readings")
     if "edition" not in draft:
         draft = expand_authoring(draft, words, "wlc")
-    result = build_verse("mt", draft, words, number, chapter)
+    result = build_verse("mt", draft, words, number, chapter, book=book)
     result["source_artifact"] = artifact
     if export_readings:
-        result["readings"] = import_mt_readings(cache, "Gen", chapter, number)
+        result["readings"] = import_mt_readings(cache, book, chapter, number)
     return result
+
+
+def load_book_drafts(slug):
+    drafts = {}
+    for path in sorted((ROOT / "pilot").glob(f"{slug}-*-authoring-*.json")):
+        chapter = int(path.name[len(slug)+1:].split("-")[0])
+        batch = {(chapter, int(number)): entry for number, entry in
+                 json.loads(path.read_text(encoding="utf-8")).items()}
+        if drafts.keys() & batch.keys():
+            raise ValueError(f"Duplicate verse in {path.name}")
+        drafts.update(batch)
+    return drafts
+
+
+def append_book(cache, manifest, book, drafts, verses, correspondence):
+    pending = dict(drafts)
+    for chapter, number in sorted(drafts):
+        entry = pending.pop((chapter, number), None)
+        if entry is None:
+            continue
+        mt_drafts = [entry["mt"]]
+        for following in range(number + 1, entry.get("mt_through", number) + 1):
+            continuation = pending.pop((chapter, following))
+            if set(continuation) != {"mt"}:
+                raise ValueError(f"MT continuation {chapter}:{following} has another passage mapping")
+            mt_drafts.append(continuation["mt"])
+        mt_passage = [
+            build_mt_draft(cache, row, verse_number, chapter, manifest[artifact_name(book, "mt")], book)
+            for verse_number, row in enumerate(mt_drafts, number)
+        ]
+        lxx_passage = []
+        for lxx_draft in [entry["lxx"], *entry.get("lxx_continuations", [])]:
+            greek_chapter, greek_number, paragraph = lxx_draft.get("source_ref", [chapter, number, None])
+            lxx_words = import_lxx(cache, lxx_draft["morphology"], greek_number, greek_chapter, paragraph, book)
+            if "edition" not in lxx_draft:
+                lxx_draft = expand_authoring(lxx_draft, lxx_words, "swete")
+            lxx = build_verse("lxx", lxx_draft, lxx_words, greek_number, greek_chapter, paragraph)
+            lxx["source_artifact"] = manifest[artifact_name(book, "lxx")]
+            lxx["data_license"] = "https://creativecommons.org/licenses/by-sa/4.0/"
+            lxx_passage.append(lxx)
+        verses.extend([*mt_passage, *lxx_passage])
+        correspondence.append(dict(mapping_id=f"{book.lower()}-{chapter}-{number}",
+                                   mt=[verse["id"] for verse in mt_passage], lxx=[verse["id"] for verse in lxx_passage],
+                                   relation=entry.get("mapping_relation", "equivalent"), scope="canonical",
+                                   provenance=entry.get("mapping_provenance", "pilot editorial mapping"),
+                                   review="draft"))
 
 
 def build(cache, chapter_batch=False):
@@ -321,37 +372,14 @@ def build(cache, chapter_batch=False):
             if drafts.keys() & batch.keys():
                 raise ValueError(f"Duplicate verse in {path.name}")
             drafts.update(batch)
-        pending = dict(drafts)
-        for chapter, number in sorted(drafts):
-            entry = pending.pop((chapter, number), None)
-            if entry is None:
+        append_book(cache, manifest, "Gen", drafts, verses, correspondence)
+        for item in BOOKS:
+            book, slug = item["code"], item["slug"]
+            if book == "Gen":
                 continue
-            mt_drafts = [entry["mt"]]
-            for following in range(number + 1, entry.get("mt_through", number) + 1):
-                continuation = pending.pop((chapter, following))
-                if set(continuation) != {"mt"}:
-                    raise ValueError(f"MT continuation {chapter}:{following} has another passage mapping")
-                mt_drafts.append(continuation["mt"])
-            mt_passage = [
-                build_mt_draft(cache, row, verse_number, chapter, manifest["wlc-genesis.xml"])
-                for verse_number, row in enumerate(mt_drafts, number)
-            ]
-            lxx_passage = []
-            for lxx_draft in [entry["lxx"], *entry.get("lxx_continuations", [])]:
-                greek_chapter, greek_number, paragraph = lxx_draft.get("source_ref", [chapter, number, None])
-                lxx_words = import_lxx(cache, lxx_draft["morphology"], greek_number, greek_chapter, paragraph)
-                if "edition" not in lxx_draft:
-                    lxx_draft = expand_authoring(lxx_draft, lxx_words, "swete")
-                lxx = build_verse("lxx", lxx_draft, lxx_words, greek_number, greek_chapter, paragraph)
-                lxx["source_artifact"] = manifest["swete-genesis.xml"]
-                lxx["data_license"] = "https://creativecommons.org/licenses/by-sa/4.0/"
-                lxx_passage.append(lxx)
-            verses.extend([*mt_passage, *lxx_passage])
-            correspondence.append(dict(mapping_id=f"gen-{chapter}-{number}",
-                                       mt=[verse["id"] for verse in mt_passage], lxx=[verse["id"] for verse in lxx_passage],
-                                       relation=entry.get("mapping_relation", "equivalent"), scope="canonical",
-                                       provenance=entry.get("mapping_provenance", "pilot editorial mapping"),
-                                       review="draft"))
+            drafts = load_book_drafts(slug)
+            if drafts:
+                append_book(cache, manifest, book, drafts, verses, correspondence)
     result = dict(schema_version=1, text_version=1, canonicalization_version=1,
                   verses=verses, correspondence=correspondence)
     if chapter_batch:

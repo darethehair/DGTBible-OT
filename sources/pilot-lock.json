@@ -18,6 +18,18 @@
       "sha256": "6e410d3e8eae24874f103b63047ac89c7227c2733474cddbb592cf6c37e717f3",
       "license": "CC BY-SA 4.0",
       "attribution": "H. B. Swete (1901), digitized by First1KGreek/Open Greek and Latin and the University of Leipzig, corrected and encoded by Digital Divide Data; see TEI header for contributor credits"
+    },
+    "wlc-exodus.xml": {
+      "url": "https://raw.githubusercontent.com/openscriptures/morphhb/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Exod.xml",
+      "sha256": "04868367cdacb6ccdc61488e923e20f918172042e6437842a0621f63ac5b847f",
+      "license": "Public domain text; CC BY 4.0 annotations",
+      "attribution": "Original work of the Open Scriptures Hebrew Bible available at https://github.com/openscriptures/morphhb"
+    },
+    "swete-exodus.xml": {
+      "url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg002/tlg0527.tlg002.1st1K-grc1.xml",
+      "sha256": "11c5f357ec79815948c6a13b723c95a25328bb64f8f9861e168ee6cb74f8e2ec",
+      "license": "CC BY-SA 4.0",
+      "attribution": "H. B. Swete (1901), digitized by First1KGreek/Open Greek and Latin and the University of Leipzig, corrected and encoded by Digital Divide Data; see TEI header for contributor credits"
     }
   }
 }

@@ -23,7 +23,7 @@ for mapping in data["correspondence"]:
             used[ref] += 1
 check(set(used) == set(ids), "Correspondence does not cover exactly the generated records")
 check(all(n == 1 for n in used.values()), "Repeated verse in correspondence (requires explicit review)")
-expected = [31,25,24,26,32,22,24,22,29,32,32,20,18,24,21]
+expected = [31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,38,18,34,24,20,67,34,35,46,22,35,43,54,33,20,31,29,43,36,30,23,23,57,38,34,34,28,34,31,22,33,26]
 for chapter, count in enumerate(expected, 1):
     for number in range(1, count + 1):
         check(f"mt/wlc/Gen/{chapter}/{number}" in by_id, f"Missing MT Genesis {chapter}:{number}")

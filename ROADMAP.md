@@ -1,8 +1,6 @@
 # Roadmap
-1. Source rights, pinned editions, canonical mapping and schema.
-2. Genesis 1 reference pilot with simultaneous alignment.
-3. Challenge passages and regression suite; measure efficiency and review UI.
-4. Owner approval gate before scaling.
-5. Incremental independently certified MT/LXX releases, downloadable datasets.
-6. Controlled integration into DGTBible, concordance, offline storage, reading plans and corpus-aware audio.
-No bulk translation or production integration authorized yet.
+1. Completed: Genesis source locks, alignment pilot, 50 reviewed draft chapters and protected baseline.
+2. Sequential OT draft translation: Exodus next, with book-aware builder and source locks; verify sources and native correspondence for each additional book.
+3. Incremental independently certified MT/LXX releases and downloadable datasets (separate approval).
+4. Controlled integration into DGTBible, concordance, offline storage, reading plans and corpus-aware audio.
+Production integration and formal certification require explicit approval.

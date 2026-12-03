@@ -2,6 +2,9 @@ import { highlight } from "./highlight.mjs";
 
 const main = document.querySelector("main");
 const titles = ["Hebrew MT", "Greek LXX"];
+const BOOKS=[{"code":"Gen","name":"Genesis","slug":"genesis"},{"code":"Exod","name":"Exodus","slug":"exodus"},{"code":"Lev","name":"Leviticus","slug":"leviticus"},{"code":"Num","name":"Numbers","slug":"numbers"},{"code":"Deut","name":"Deuteronomy","slug":"deuteronomy"},{"code":"Josh","name":"Joshua","slug":"joshua"},{"code":"Judg","name":"Judges","slug":"judges"},{"code":"Ruth","name":"Ruth","slug":"ruth"},{"code":"1Sam","name":"1 Samuel","slug":"1-samuel"},{"code":"2Sam","name":"2 Samuel","slug":"2-samuel"},{"code":"1Kgs","name":"1 Kings","slug":"1-kings"},{"code":"2Kgs","name":"2 Kings","slug":"2-kings"},{"code":"1Chr","name":"1 Chronicles","slug":"1-chronicles"},{"code":"2Chr","name":"2 Chronicles","slug":"2-chronicles"},{"code":"Ezra","name":"Ezra","slug":"ezra"},{"code":"Neh","name":"Nehemiah","slug":"nehemiah"},{"code":"Esth","name":"Esther","slug":"esther"},{"code":"Job","name":"Job","slug":"job"},{"code":"Ps","name":"Psalms","slug":"psalms"},{"code":"Prov","name":"Proverbs","slug":"proverbs"},{"code":"Eccl","name":"Ecclesiastes","slug":"ecclesiastes"},{"code":"Song","name":"Song of Songs","slug":"song-of-songs"},{"code":"Isa","name":"Isaiah","slug":"isaiah"},{"code":"Jer","name":"Jeremiah","slug":"jeremiah"},{"code":"Lam","name":"Lamentations","slug":"lamentations"},{"code":"Ezek","name":"Ezekiel","slug":"ezekiel"},{"code":"Dan","name":"Daniel","slug":"daniel"},{"code":"Hos","name":"Hosea","slug":"hosea"},{"code":"Joel","name":"Joel","slug":"joel"},{"code":"Amos","name":"Amos","slug":"amos"},{"code":"Obad","name":"Obadiah","slug":"obadiah"},{"code":"Jonah","name":"Jonah","slug":"jonah"},{"code":"Mic","name":"Micah","slug":"micah"},{"code":"Nah","name":"Nahum","slug":"nahum"},{"code":"Hab","name":"Habakkuk","slug":"habakkuk"},{"code":"Zeph","name":"Zephaniah","slug":"zephaniah"},{"code":"Hag","name":"Haggai","slug":"haggai"},{"code":"Zech","name":"Zechariah","slug":"zechariah"},{"code":"Mal","name":"Malachi","slug":"malachi"}];
+const bookByCode=new Map(BOOKS.map(b=>[b.code,b]));
+const referenceLabel=v=>v.native_reference.replace(/^\S+/,code=>bookByCode.get(code)?.name||code);
 const traditions = [
     { name: "Hebrew", sourceLabel: "Hebrew · MT", language: "hbo", direction: "rtl" },
     { name: "Greek", sourceLabel: "Greek · LXX", language: "grc", direction: "ltr" },
@@ -143,8 +146,8 @@ function renderPassages(verses, correspondence, fixture) {
         const greek = mapping.lxx.map(id => byId.get(id));
         const firstReference = hebrew[0].native_reference;
         const multiple = hebrew.length > 1;
-        const heading = firstReference.replace(/^Gen /, "Genesis ");
-        card.dataset.book = "Genesis";
+        const heading = referenceLabel(hebrew[0]);
+        card.dataset.book = bookByCode.get(hebrew[0].id.split("/")[2])?.name || firstReference.split(" ")[0];
         card.dataset.chapter = firstReference.match(/(\d+):/)[1];
         card.dataset.verses = hebrew.map(v => v.native_reference.match(/:(\d+)/)[1]).join(",");
         card.querySelector("h1").textContent = multiple
@@ -155,7 +158,7 @@ function renderPassages(verses, correspondence, fixture) {
             const column = document.createElement("div");
             column.dataset.readingColumn = key;
             sections.forEach((section, i) => {
-                const reference = readings[i].native_reference.replace(/^Gen /, "Genesis ");
+                const reference = referenceLabel(readings[i]);
                 section.querySelector("h2").textContent = `${titles[traditionIndex]} · ${reference}`;
             });
             column.append(...sections);
@@ -166,7 +169,7 @@ function renderPassages(verses, correspondence, fixture) {
         if (greek.length === 1 && (multiple || greek[0].native_reference !== firstReference)) {
             const note = document.createElement("p");
             note.className = "hint";
-            note.textContent = `Swete reference: ${greek[0].native_reference.replace(/^Gen /, "Genesis ")}`;
+            note.textContent = `Swete reference: ${referenceLabel(greek[0])}`;
             greekColumn.querySelector("h2").after(note);
         }
         if (index) {
@@ -273,12 +276,12 @@ function updateNavigationButtons() {
     verseSelect.disabled = view !== "study";
     for (const button of document.querySelectorAll("[data-view]")) button.setAttribute("aria-pressed", String(button.dataset.view === view));
     document.body.classList.toggle("compact", view === "compact");
-    const fixture = bookSelect.value === "Daniel";
+    const fixture = bookSelect.value === "Daniel" && !allCards().some(c=>c.dataset.book==="Daniel"&&c.id!=="daniel-2-4");
     const reading = document.querySelector("#reading-mode");
     if (fixture && reading.value === "lxx") reading.value = "mt";
 }
 function refresh() {
-    if (bookSelect.value === "Daniel" && document.querySelector("#reading-mode").value === "lxx") document.querySelector("#reading-mode").value = "mt";
+    if (bookSelect.value === "Daniel" && !allCards().some(c=>c.dataset.book==="Daniel"&&c.id!=="daniel-2-4") && document.querySelector("#reading-mode").value === "lxx") document.querySelector("#reading-mode").value = "mt";
     updateControls();
     try { localStorage.setItem("dgt-ot-location", JSON.stringify([bookSelect.value,chapterSelect.value,verseSelect.value,view])); } catch {}
 }
@@ -320,8 +323,8 @@ function initNavigation() {
     refresh();
 }
 function nativePosition(v){
- const m=v.native_reference.match(/^(Gen(?:esis)?|Dan(?:iel)?)\s+(\d+):(\d+)/i);
- return m?{book:/^gen/i.test(m[1])?"Genesis":"Daniel",chapter:+m[2],verse:+m[3]}:null;
+ const m=v.native_reference.match(/^(\S+)\s+(\d+):(\d+)/);
+ return m?{book:bookByCode.get(m[1])?.name||m[1],chapter:+m[2],verse:+m[3]}:null;
 }
 function openPassage(){
  const status=document.querySelector("#passage-status");
@@ -331,9 +334,9 @@ function openPassage(){
   const tr=mode==="lxx"?"lxx":"mt";
   const selected=new Set();let book=bookSelect.value;
   for(const part of input.replace(/[–—]/g,"-").split(",")){
-   const m=part.trim().match(/^(?:(Genesis|Gen|Daniel|Dan)\s*)?(\d+)(?::(\d+))?(?:\s*-\s*(\d+)(?::(\d+))?)?$/i);
+   const m=part.trim().match(/^(?:(.*?)\s+)?(\d+)(?::(\d+))?(?:\s*-\s*(\d+)(?::(\d+))?)?$/i);
    if(!m)throw Error("Enter a reference such as Genesis 1:1–5 or Genesis 1:30–2:3.");
-   if(m[1])book=/^gen/i.test(m[1])?"Genesis":"Daniel";
+   if(m[1]){const item=BOOKS.find(b=>[b.name,b.code,b.slug].some(n=>n.toLowerCase()===m[1].toLowerCase()));if(!item)throw Error("Unknown book: "+m[1]);book=item.name;}
    const first=+m[2]*1000+(m[3]?+m[3]:0);
    const last=m[4]?(m[3]&&!m[5]?+m[2]*1000+ +m[4]:+m[4]*1000+(m[5]?+m[5]:999)):(m[3]?first:+m[2]*1000+999);
    if(last<first)throw Error("The range ends before it begins.");

@@ -23,6 +23,7 @@ jobs:
       - name: Build and test
         run: |
           python tools/build_first_verse.py /tmp/dgt-sources pilot/demo/verse.json --chapter-batch
+          python tools/verify_genesis_baseline.py pilot/demo/verse.json
           node --check pilot/demo/reader.mjs
           node pilot/demo/highlight.test.mjs pilot/demo/verse.json
           python tools/audit_pilot.py pilot/demo/verse.json
