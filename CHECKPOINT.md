@@ -289,3 +289,7 @@ Pinned hashes, deterministic build, editorial wording check, highlight regressio
 2026-12-03 Exodus 1:1–22, based on main 7c1755b. Completed all eight layers and separately reviewed both traditions. Preserved the Greek count of seventy-five, fortified cities including On, and distinct household wording in verse 21. Recorded incomplete Greek phrases and supplied English in notes. Fixed Greek book identifiers at the shared builder call site so new books retain their native references.
 
 Pinned hashes, deterministic build, highlight regressions, structural audit and protected Genesis checks passed. All 3,102 records and 1,545 mappings validate with zero structural errors. All earlier records, mappings, and the Daniel fixture compare exactly. Draft status. Resume at Exodus 2:1.
+
+2026-12-03 Exodus 2:1–25, based on main 2c0fddf. Completed all eight layers and separately reviewed the rescue of Moses, his flight to Midian, and the cry from Egypt. Preserved the distinct Greek repetitions, the difference at 2:25, and the incomplete Greek clauses with notes and unhighlighted supplied English.
+
+Pinned hashes, deterministic output, highlight regressions, structural audit and Genesis protection passed. All 3,152 records and 1,570 mappings validate with zero structural errors. Earlier verse records, mappings and Daniel compare exactly. Draft status. Resume at Exodus 3:1.
