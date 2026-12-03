@@ -1012,3 +1012,19 @@ if (verses.length >= 2385) {
     const forgot = forgotten.layers.direct.tokens.find(token => token.surface === "forgot");
     assert.deepEqual(highlight(forgotten, forgot.id), new Set());
 }
+
+if (verses.length >= 2499) {
+    const find = id => verses.find(verse => verse.id === id);
+    const famine = find("lxx/swete/Gen/41/54");
+    const no = famine.layers.direct.tokens.find(token => token.surface === "no");
+    assert.ok(highlight(famine, no.id).has("lxx/swete/Gen/41/54/src/23/1"));
+    assert.match(find("mt/wlc/Gen/41/54").layers.direct.text, /there was bread/);
+    const name = find("lxx/swete/Gen/41/45");
+    const called = name.layers.direct.tokens.find(token => token.surface === "called");
+    assert.deepEqual(highlight(name, called.id), new Set());
+    const wind = find("lxx/swete/Gen/41/6");
+    const joined = wind.source_tokens.find(token => token.surface === "καὶἀνεμόΦοροι");
+    assert.deepEqual(joined.components.map(part => part.surface), ["καὶ", "ἀνεμόΦοροι"]);
+    const windblown = wind.layers.direct.tokens.find(token => token.surface === "windblown");
+    assert.ok(!highlight(wind, windblown.id).has(joined.components[0].id));
+}
