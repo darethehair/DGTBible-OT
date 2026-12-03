@@ -1085,3 +1085,14 @@ if (verses.length >= 2896) {
     assert.ok(highlight(oath, staff.id).has(rod.components[0].id));
     assert.match(find("mt/wlc/Gen/47/31").layers.direct.text, /head of the bed/);
 }
+
+if (verses.length >= 2940) {
+    const blessing = verses.find(verse => verse.id === "lxx/swete/Gen/48/20");
+    for (const name of ["Ephraim", "Manasseh"]) {
+        const occurrences = blessing.layers.direct.tokens.filter(token => token.surface === name);
+        assert.equal(occurrences.length, 2);
+        const suppliedIndex = name === "Ephraim" ? 0 : 1;
+        assert.deepEqual(highlight(blessing, occurrences[suppliedIndex].id), new Set());
+        assert.ok(highlight(blessing, occurrences[1 - suppliedIndex].id).size > 0);
+    }
+}
