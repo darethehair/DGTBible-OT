@@ -305,3 +305,7 @@ The pinned hashes, deterministic build, exact highlight regressions, structural 
 2026-12-03 Exodus 5:1–23, based on main 817c954. Completed all eight layers and separately reviewed the demands before Pharaoh, the brick quotas and the complaints. Preserved the Greek requests and accusation where they differ from Hebrew, the repeated speech introducer, and the incomplete opening and closing clauses. The attached V and standalone VI remain in the Greek original. Supplied English has no source highlight.
 
 Pinned hashes, deterministic build, highlight regressions, structural audit and Genesis protection passed. All 3,303 records and 1,645 mappings validate with zero structural errors. Earlier records, mappings and Daniel compare exactly. Draft status. Resume at Exodus 6:1.
+
+2026-12-03 Exodus 6:1–30, based on main f09d5f6. Completed all eight layers and separately reviewed the covenant promises, genealogy and renewed commission. Preserved Greek’s distinct covenant wording, family relationships, names and ages. Grouped the two native references in both traditions for 6:21–22 because part of the first family list appears in the next Greek verse. Retained the Greek chapter markers and recorded incomplete forms in notes.
+
+Pinned hashes, deterministic build, highlight regressions, structural audit and Genesis protection passed. All 3,363 records and 1,674 mappings validate with zero structural errors. Earlier records, mappings and Daniel compare exactly. Draft status. Resume at Exodus 7:1.
