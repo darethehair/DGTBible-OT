@@ -1000,3 +1000,15 @@ if (verses.length >= 2339) {
     assert.deepEqual(highlight(cry, voice.id), new Set());
     assert.equal(find("mt/wlc/Gen/39/20").readings.length, 1);
 }
+
+if (verses.length >= 2385) {
+    const find = id => verses.find(verse => verse.id === id);
+    assert.match(find("mt/wlc/Gen/40/13").layers.direct.text, /lift up your head/);
+    assert.match(find("lxx/swete/Gen/40/13").layers.direct.text, /remember your office/);
+    const interpretation = find("lxx/swete/Gen/40/12");
+    const days = interpretation.layers.direct.tokens.find(token => token.surface === "days");
+    assert.deepEqual(highlight(interpretation, days.id), new Set());
+    const forgotten = find("lxx/swete/Gen/40/23");
+    const forgot = forgotten.layers.direct.tokens.find(token => token.surface === "forgot");
+    assert.deepEqual(highlight(forgotten, forgot.id), new Set());
+}
