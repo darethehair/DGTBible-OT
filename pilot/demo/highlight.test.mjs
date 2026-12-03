@@ -960,3 +960,17 @@ if (verses.length >= 2162) {
     assert.match(find("mt/wlc/Gen/36/31").layers.direct.text, /sons of Israel/);
     assert.match(find("lxx/swete/Gen/36/31").layers.direct.text, /in Jerusalem/);
 }
+
+if (verses.length >= 2233) {
+    const find = id => verses.find(verse => verse.id === id);
+    const price = find("lxx/swete/Gen/37/28");
+    const gold = price.layers.direct.tokens.find(token => token.surface === "gold");
+    assert.ok(highlight(price, gold.id).has("lxx/swete/Gen/37/28/src/25/1"));
+    const pieces = price.layers.direct.tokens.find(token => token.surface === "pieces");
+    assert.deepEqual(highlight(price, pieces.id), new Set());
+    assert.match(find("mt/wlc/Gen/37/28").layers.direct.text, /pieces of silver/);
+    const sale = correspondence.find(item => item.mapping_id === "gen-37-35");
+    assert.deepEqual(sale.mt, [35, 36].map(n => `mt/wlc/Gen/37/${n}`));
+    assert.deepEqual(sale.lxx, ["lxx/swete/Gen/37/35"]);
+    assert.equal(sale.relation, "partial");
+}
