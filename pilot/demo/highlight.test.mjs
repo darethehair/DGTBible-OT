@@ -1028,3 +1028,18 @@ if (verses.length >= 2499) {
     const windblown = wind.layers.direct.tokens.find(token => token.surface === "windblown");
     assert.ok(!highlight(wind, windblown.id).has(joined.components[0].id));
 }
+
+if (verses.length >= 2575) {
+    const find = id => verses.find(verse => verse.id === id);
+    const brothers = find("lxx/swete/Gen/42/1");
+    const sons = brothers.layers.direct.tokens.find(token => token.surface === "sons");
+    assert.deepEqual(highlight(brothers, sons.id), new Set());
+    const speech = find("lxx/swete/Gen/42/36");
+    const joined = speech.source_tokens.find(token => token.surface === "λήμἐπ");
+    assert.deepEqual(joined.components.map(part => part.surface), ["λήμ", "ἐπ"]);
+    const upon = speech.layers.direct.tokens.find(token => token.surface === "upon");
+    assert.ok(highlight(speech, upon.id).has(joined.components[1].id));
+    assert.ok(!highlight(speech, upon.id).has(joined.components[0].id));
+    assert.match(find("mt/wlc/Gen/42/38").layers.direct.text, /harm befalls him/);
+    assert.match(find("lxx/swete/Gen/42/38").layers.direct.text, /he falls ill/);
+}
