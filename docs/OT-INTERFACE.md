@@ -7,3 +7,6 @@ The experimental reader has persistent Hebrew/Aramaic, Greek and English typogra
 
 ## Visual parity with NT
 Use the NT reader as the visual reference for theme palette, typography, controls, alignment colours and spacing. Study mode uses a full reference heading; chapter mode uses one reading surface with compact clickable verse numbers rather than repeated cards, badges or hover instructions. Retain MT/LXX columns, native-reference differences and explicit Biblical Aramaic labels. Keep visual changes separate from translation data.
+
+## Recent NT parity additions
+Exact consecutive-word phrases are searchable within a native verse in each running layer. Custom reference lookup opens an aligned Passage view using the selected tradition's native numbering (MT in parallel mode), with correspondence-driven counterparts. Compact displays continuous direct English by tradition, with optional remembered inline native verse numbers and chapter boundaries. Do not invent editorial paragraph divisions; add reviewed paragraph metadata separately. Future OT chronological ordering and narration must preserve MT/LXX identity and correspondence, use shading-only audio highlighting and optional inline numbers, and avoid importing NT chronology or recordings.

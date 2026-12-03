@@ -199,7 +199,7 @@ function updateControls() {
         }
         for (const section of card.querySelectorAll("[data-tradition]")) {
             const tradition = section.dataset.tradition;
-            section.hidden = mode !== "parallel" && tradition !== mode;
+            section.hidden = (mode !== "parallel" && tradition !== mode) || (view==="range" && tradition===rangeTradition && !rangeIds.has(section.dataset.verseId));
             for (const layer of section.querySelectorAll("[data-layer]")) {
                 layer.hidden = view === "compact" ? layer.dataset.layer !== "direct" : !checked.has(tradition + "." + layer.dataset.layer);
             }
@@ -209,8 +209,10 @@ function updateControls() {
         !document.querySelector("#daniel-2-4");
     document.body.classList.toggle("chapter-mode",view==="chapter");
     const chapterHeading=document.querySelector("#chapter-heading");
-    chapterHeading.hidden=view!=="chapter";
-    chapterHeading.textContent=bookSelect.value+" "+chapterSelect.value;
+    chapterHeading.hidden=!["chapter","range","compact"].includes(view);
+    chapterHeading.textContent=view==="range"?rangeTitle:bookSelect.value+" "+chapterSelect.value;
+    document.body.classList.toggle("range-mode",view==="range");
+    renderCompactProse();
     for(const card of allCards()){
         const number=card.querySelector(".chapter-number");
         number.hidden=view!=="chapter";
@@ -223,7 +225,7 @@ function updateControls() {
 
 }
 
-let view = "study";
+let view = "study", rangeCards=new Set(), rangeTitle="", rangeIds=new Set(), rangeTradition="mt";
 const bookSelect = document.querySelector("#book-select");
 const chapterSelect = document.querySelector("#chapter-select");
 const verseSelect = document.querySelector("#verse-select");
@@ -247,6 +249,8 @@ function fillChapters(preferredChapter, preferredVerse) {
     fillVerses(preferredVerse);
 }
 function matchesNavigation(card) {
+    if(view==="range")return rangeCards.has(card);
+    if(view==="compact")return false;
     return card.dataset.book === bookSelect.value && card.dataset.chapter === chapterSelect.value &&
         (view !== "study" || card.dataset.verses.split(",").includes(verseSelect.value));
 }
@@ -261,7 +265,7 @@ function currentIndex() {
 function updateNavigationButtons() {
     const i = currentIndex(), length = positions().length;
     for (const nav of document.querySelectorAll(".passage-nav")) {
-        nav.hidden = false;
+        nav.hidden = view==="range";
         nav.querySelector("[data-step='-1']").disabled = i <= 0;
         nav.querySelector("[data-step='1']").disabled = i < 0 || i >= length-1;
         nav.querySelector("[data-position]").textContent = bookSelect.value + " " + chapterSelect.value + (view === "study" ? ":" + verseSelect.value : "");
@@ -291,13 +295,13 @@ function initNavigation() {
     options(bookSelect, unique(allCards().map(c => c.dataset.book)), saved[0]);
     fillChapters(saved[1],saved[2]);
     if (["study","chapter","compact"].includes(saved[3])) view = saved[3];
-    bookSelect.addEventListener("change",()=>{fillChapters();refresh()});
-    chapterSelect.addEventListener("change",()=>{fillVerses();refresh()});
+    bookSelect.addEventListener("change",()=>{if(view==="range")view="study";fillChapters();refresh()});
+    chapterSelect.addEventListener("change",()=>{if(view==="range")view="study";fillVerses();refresh()});
     verseSelect.addEventListener("change",refresh);
     document.querySelector("#reading-mode").addEventListener("change",refresh);
     for (const button of document.querySelectorAll("[data-view]")) button.addEventListener("click",()=>{view=button.dataset.view;refresh()});
     for (const button of document.querySelectorAll("[data-step]")) button.addEventListener("click",()=>navigate(positions()[currentIndex()+Number(button.dataset.step)]));
-    document.querySelector("#fixture-link").addEventListener("click",event=>{event.preventDefault();navigate(document.querySelector("#daniel-2-4"))});
+    document.querySelector("#fixture-link").addEventListener("click",event=>{event.preventDefault();view="study";navigate(document.querySelector("#daniel-2-4"))});
     const theme = document.querySelector("#theme-select");
     try { theme.value = localStorage.getItem("dgt-ot-theme") || "system"; } catch {}
     function applyTheme() {
@@ -307,7 +311,66 @@ function initNavigation() {
     }
     theme.addEventListener("change",applyTheme);
     applyTheme();
+    document.querySelector("#find-passage").onclick=openPassage;
+    document.querySelector("#passage-query").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();openPassage()}});
+    document.querySelector("#reader-controls").addEventListener("submit",e=>e.preventDefault());
+    const numbers=document.querySelector("#continuous-numbers");
+    try{numbers.checked=localStorage.getItem("dgt-ot-continuous-numbers")!=="off"}catch{}
+    numbers.onchange=()=>{try{localStorage.setItem("dgt-ot-continuous-numbers",numbers.checked?"on":"off")}catch{}renderCompactProse()};
     refresh();
+}
+function nativePosition(v){
+ const m=v.native_reference.match(/^(Gen(?:esis)?|Dan(?:iel)?)\s+(\d+):(\d+)/i);
+ return m?{book:/^gen/i.test(m[1])?"Genesis":"Daniel",chapter:+m[2],verse:+m[3]}:null;
+}
+function openPassage(){
+ const status=document.querySelector("#passage-status");
+ try{
+  const input=document.querySelector("#passage-query").value.trim();
+  const mode=document.querySelector("#reading-mode").value;
+  const tr=mode==="lxx"?"lxx":"mt";
+  const selected=new Set();let book=bookSelect.value;
+  for(const part of input.replace(/[–—]/g,"-").split(",")){
+   const m=part.trim().match(/^(?:(Genesis|Gen|Daniel|Dan)\s*)?(\d+)(?::(\d+))?(?:\s*-\s*(\d+)(?::(\d+))?)?$/i);
+   if(!m)throw Error("Enter a reference such as Genesis 1:1–5 or Genesis 1:30–2:3.");
+   if(m[1])book=/^gen/i.test(m[1])?"Genesis":"Daniel";
+   const first=+m[2]*1000+(m[3]?+m[3]:0);
+   const last=m[4]?(m[3]&&!m[5]?+m[2]*1000+ +m[4]:+m[4]*1000+(m[5]?+m[5]:999)):(m[3]?first:+m[2]*1000+999);
+   if(last<first)throw Error("The range ends before it begins.");
+   const candidates=corpus.filter(v=>{const p=nativePosition(v);return tradition(v)===tr&&p?.book===book});
+   const matches=candidates.filter(v=>{const p=nativePosition(v),n=p.chapter*1000+p.verse;return n>=first&&n<=last});
+   if(!matches.length|| (m[3]&&!candidates.some(v=>{const p=nativePosition(v);return p.chapter*1000+p.verse===first})) || ((m[5]||m[3]&&m[4])&&!candidates.some(v=>{const p=nativePosition(v);return p.chapter*1000+p.verse===last})) || (!m[3]&&!candidates.some(v=>nativePosition(v).chapter===+m[2])) || (m[4]&&!m[3]&&!candidates.some(v=>nativePosition(v).chapter===+m[4])))throw Error("The requested reference is not fully available in this draft.");
+   matches.forEach(v=>selected.add(v.id));
+  }
+  if(selected.size>500)throw Error("Select at most 500 native verses.");
+  rangeCards=new Set(allCards().filter(c=>[...c.querySelectorAll("[data-verse-id]")].some(s=>selected.has(s.dataset.verseId))));
+  if(!rangeCards.size)throw Error("No matching passages.");
+  rangeIds=selected;rangeTitle=input;rangeTradition=tr;
+  if(selected.size===1){view="study";navigate([...rangeCards][0]);status.textContent="";return}
+  view="range";refresh();status.textContent=selected.size+" "+(tr==="mt"?"MT":"LXX")+" verses selected; parallel mode includes their mapped counterparts.";document.querySelector("#chapter-heading").scrollIntoView({block:"start"});
+ }catch(e){status.textContent=e.message}
+}
+function renderCompactProse(){
+ const root=document.querySelector("#compact-prose"),toggle=document.querySelector("#compact-number-setting");
+ root.hidden=view!=="compact";toggle.hidden=view!=="compact";root.replaceChildren();
+ if(view!=="compact")return;
+ const mode=document.querySelector("#reading-mode").value,showNumbers=document.querySelector("#continuous-numbers").checked;
+ const byId=new Map(corpus.map(v=>[v.id,v]));
+ for(const tr of (mode==="parallel"?["mt","lxx"]:[mode])){
+  const entries=chapterCards().flatMap(card=>[...card.querySelectorAll('[data-tradition="'+tr+'"]')].map(s=>({card,v:byId.get(s.dataset.verseId)}))).filter(x=>x.v);
+  if(!entries.length)continue;
+  const column=document.createElement("section"),h=document.createElement("h3");h.textContent=tr==="mt"?"Hebrew MT":"Greek LXX";column.append(h);
+  let paragraph=null,previousChapter=null;
+  for(const {card,v} of entries){
+   const p=nativePosition(v);
+   if(!paragraph||p?.chapter!==previousChapter){paragraph=document.createElement("p");column.append(paragraph);previousChapter=p?.chapter}
+   else paragraph.append(" ");
+   if(showNumbers){const b=document.createElement("button");b.type="button";b.className="compact-inline-number";b.textContent=p?.verse??v.native_reference;b.title=v.native_reference;b.onclick=()=>{view="study";navigate(card)};paragraph.append(b)}
+   paragraph.append(document.createTextNode(v.layers.direct.text));
+  }
+  root.append(column);
+ }
+ root.classList.toggle("parallel-prose",mode==="parallel");
 }
 
 
@@ -364,20 +427,35 @@ function selectWord(v,item){
  if(!links.length)area.append(document.createTextNode(' · No direct source link.'));
  search();$('word-study').scrollIntoView({block:'start'});
 }
+// Map consecutive whole-word matches back to exact authored occurrence spans.
+function phraseItems(v,k,parts){
+ const original=k==="original",text=original?v.source_text:v.layers[k]?.text;
+ if(!text)return [];
+ const items=original?components(v):v.layers[k].tokens;
+ const sequence=[...text.matchAll(/[\p{L}\p{M}\p{N}ʾʿ]+(?:[’'][\p{L}\p{M}\p{N}ʾʿ]+)*/gu)].map(m=>({word:norm(m[0]),start:Array.from(text.slice(0,m.index)).length,end:Array.from(text.slice(0,m.index+m[0].length)).length})).filter(w=>w.word);
+ const matches=new Set();
+ for(let i=0;i<=sequence.length-parts.length;i++)if(parts.every((w,j)=>w===sequence[i+j].word)){
+  const a=sequence[i].start,b=sequence[i+parts.length-1].end;
+  for(const item of items)if(item.start<b&&item.end>a&&item.kind!=="punctuation")matches.add(item);
+ }
+ return [...matches];
+}
 function search(){
  const raw=$('word-query').value.trim(),q=norm(raw),mode=$('search-kind').value,tr=$('search-tradition').value;
- hits=[];shown=0;$('word-results').replaceChildren();$('word-choices').replaceChildren();if(!q){$('word-status').textContent='Enter a word.';$('more-words').hidden=true;return}
+ hits=[];shown=0;$('word-results').replaceChildren();$('word-choices').replaceChildren();$('more-words').hidden=true;if(!q){$('word-status').textContent='Enter a word or phrase.';return}
+ const parts=words(raw);const phrase=parts.length>1&&/\s/.test(raw);if(phrase&&mode==='lemma'){$('word-status').textContent='Dictionary identity search accepts one word or ID. Choose an exact phrase mode.';return}
  for(const v of corpus){if(tr!=='both'&&tradition(v)!==tr)continue;
-  const kinds=mode==='auto'?['original','transliteration','direct','literal','lemma']:[mode],ids=new Set(),found=[];
+  const kinds=mode==='auto'?(phrase?['original','transliteration','direct','literal']:['original','transliteration','direct','literal','lemma']):[mode],ids=new Set(),found=[];
   for(const k of kinds){let matched=[];
-   if(k==='original'){matched=v.source_tokens.filter(w=>w.language&&norm(w.surface)===q).flatMap(w=>w.components?.length?w.components:[w]);matched.push(...components(v).filter(w=>norm(w.surface)===q))}
+   if(phrase)matched=phraseItems(v,k,parts);
+   else if(k==='original'){matched=v.source_tokens.filter(w=>w.language&&norm(w.surface)===q).flatMap(w=>w.components?.length?w.components:[w]);matched.push(...components(v).filter(w=>norm(w.surface)===q))}
    else if(k==='lemma'){matched=components(v).filter(w=>norm(w.lemma_id)===q||norm(w.lemma_id?.replace(/^[^:]+:/,''))===q)}
    else matched=(v.layers[k]?.tokens||[]).filter(w=>w.kind!=='punctuation'&&norm(w.surface)===q);
    if(matched.length){found.push(k);for(const w of matched){ids.add(w.id);for(const c of linked(v,w.id))ids.add(c.id)}}
   }
   if(found.length)hits.push({v,ids,found});
  }
- $('word-status').textContent=hits.length+' matching native verses in the available draft (MT: '+hits.filter(h=>tradition(h.v)==='mt').length+', LXX: '+hits.filter(h=>tradition(h.v)==='lxx').length+').';appendResults();
+ $('word-status').textContent=(phrase?'Exact phrase · ':'')+hits.length+' matching native verses in the available draft (MT: '+hits.filter(h=>tradition(h.v)==='mt').length+', LXX: '+hits.filter(h=>tradition(h.v)==='lxx').length+').';appendResults();
 }
 function appendResults(){
  for(const {v,ids,found} of hits.slice(shown,shown+40)){

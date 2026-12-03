@@ -2,7 +2,9 @@
 
 Open-source direct translations of the Hebrew, Aramaic and Greek Old Testament, with linguistic alignment and study data.
 
-**Status: foundational planning and experimental research. No certified OT translation or production integration yet.**
+**Status: ongoing experimental OT translation and reader development. No certified complete OT translation or production integration yet.**
+
+**[Open the OT reader on GitHub Pages](https://darethehair.github.io/DGTBible-OT/)**
 
 The [Genesis 1–46 pilot reader](pilot/README.md) exercises the pinned inputs and highlight logic locally.
 
@@ -16,6 +18,15 @@ The owner approved [Swete](docs/SWETE-EVALUATION.md) for the Greek pilot. The pi
 - Four layers per corpus: original text, transliteration, source-order literal English, readable direct English.
 - Precise word/subword alignment, language-aware concordance, visible Aramaic transitions, native RTL display and native-reference passage correspondence.
 - Freely redistributable source components and independently downloadable datasets are goals; exact licenses and versions are not yet approved.
+
+## Reader features
+
+- Study, Chapter, Compact, and custom Passage views over the available draft, with independent MT/LXX layer controls and parallel native-reference correspondence.
+- Word and exact phrase search across the original text, transliteration, direct and literal English; native lexical identity and grammar overlays; occurrence-specific highlights.
+- Continuous Compact English reading, optional inline verse numbers for clean copying, and remembered display preference. Native chapter boundaries are retained; editorial paragraph metadata is not yet available for the OT.
+- Scripture reference lookup (e.g. Genesis 1:1–5), using MT numbering in parallel/MT mode and native Swete numbering in LXX-only mode. Parallel mode includes mapped counterparts, not guessed equivalent verse numbers.
+- Independent Hebrew/Aramaic, Greek and English typography, reader width, and light/dark themes.
+- OT chronological sequence, reading plans and recorded audio remain future work; they require native-reference-aware data and recordings, not merely UI changes.
 
 ## Specifications
 
