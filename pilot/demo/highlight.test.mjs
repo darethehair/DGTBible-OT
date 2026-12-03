@@ -938,3 +938,25 @@ if (verses.length >= 2077) {
     assert.ok(highlight(death, to.id).has(joined.components[1].id));
     assert.ok(!highlight(death, to.id).has(joined.components[0].id));
 }
+
+if (verses.length >= 2162) {
+    const find = id => verses.find(verse => verse.id === id);
+    const migration = correspondence.find(item => item.mapping_id === "gen-36-6");
+    assert.deepEqual(migration.mt, [6, 7].map(n => `mt/wlc/Gen/36/${n}`));
+    assert.deepEqual(migration.lxx, [6, 7].map(n => `lxx/swete/Gen/36/${n}`));
+    const ending = correspondence.find(item => item.mapping_id === "gen-36-42");
+    assert.deepEqual(ending.mt, [42, 43].map(n => `mt/wlc/Gen/36/${n}`));
+    assert.deepEqual(ending.lxx, ["lxx/swete/Gen/36/42"]);
+    assert.equal(ending.relation, "partial");
+
+    const wives = find("lxx/swete/Gen/36/2");
+    const daughters = wives.layers.direct.tokens.filter(token => token.surface === "daughter");
+    assert.equal(daughters.length, 2);
+    assert.deepEqual([...highlight(wives, daughters[0].id)].filter(id => id.includes("/src/")).sort(),
+        [13, 14].map(slot => `lxx/swete/Gen/36/2/src/${slot}/1`));
+    assert.ok(!highlight(wives, daughters[0].id).has(daughters[1].id));
+
+    assert.equal(find("mt/wlc/Gen/36/5").readings.length, 1);
+    assert.match(find("mt/wlc/Gen/36/31").layers.direct.text, /sons of Israel/);
+    assert.match(find("lxx/swete/Gen/36/31").layers.direct.text, /in Jerusalem/);
+}
