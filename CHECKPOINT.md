@@ -293,3 +293,7 @@ Pinned hashes, deterministic build, highlight regressions, structural audit and 
 2026-12-03 Exodus 2:1–25, based on main 2c0fddf. Completed all eight layers and separately reviewed the rescue of Moses, his flight to Midian, and the cry from Egypt. Preserved the distinct Greek repetitions, the difference at 2:25, and the incomplete Greek clauses with notes and unhighlighted supplied English.
 
 Pinned hashes, deterministic output, highlight regressions, structural audit and Genesis protection passed. All 3,152 records and 1,570 mappings validate with zero structural errors. Earlier verse records, mappings and Daniel compare exactly. Draft status. Resume at Exodus 3:1.
+
+2026-12-03 Exodus 3:1–22, based on main a7f649f. Completed all eight layers and separately reviewed the burning bush, commission and divine name. Preserved the distinctions in 3:14 and 3:19, and documented the separate lists of peoples and damaged Greek forms. Added positive and negative checks for the three Hebrew name-verb occurrences.
+
+Pinned hashes, deterministic output, highlight regressions, structural audit and Genesis protection passed. All 3,196 records and 1,592 mappings validate with zero structural errors. Earlier records, mappings, and Daniel compare exactly. Draft status. Resume at Exodus 4:1.

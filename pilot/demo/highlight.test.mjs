@@ -1140,3 +1140,15 @@ if (exodusOpening) {
     const land = departure.layers.direct.tokens.find(token => token.surface === "land");
     assert.deepEqual(highlight(departure, land.id), new Set());
 }
+
+const divineName = verses.find(verse => verse.id === "mt/wlc/Exod/3/14");
+if (divineName) {
+    const repeated = divineName.layers.direct.tokens.filter(token => token.surface.toLowerCase() === "am");
+    const sources = ["02dQK", "02XwG", "02Gxe"].map(id => `mt/wlc/Exod/3/14/src/${id}/1`);
+    assert.equal(repeated.length, sources.length);
+    for (const [index, token] of repeated.entries()) {
+        assert.deepEqual(sources.filter(id => highlight(divineName, token.id).has(id)), [sources[index]]);
+    }
+    const greek = verses.find(verse => verse.id === "lxx/swete/Exod/3/14");
+    assert.match(greek.layers.direct.text, /I am the One who is/);
+}
