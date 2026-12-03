@@ -4,7 +4,7 @@ Open-source direct translations of the Hebrew, Aramaic and Greek Old Testament, 
 
 **Status: foundational planning and experimental research. No certified OT translation or production integration yet.**
 
-The [Genesis 1–44 pilot reader](pilot/README.md) exercises the pinned inputs and highlight logic locally.
+The [Genesis 1–45 pilot reader](pilot/README.md) exercises the pinned inputs and highlight logic locally.
 
 The owner approved [Swete](docs/SWETE-EVALUATION.md) for the Greek pilot. The pinned pilot inputs can now be fetched and verified with `python3 tools/fetch_pilot_sources.py /path/to/source-cache`. Chapter authoring uses the pinned digital editions and records apparent transcription issues in the pilot notes.
 

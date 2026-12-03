@@ -1043,3 +1043,13 @@ if (verses.length >= 2575) {
     assert.match(find("mt/wlc/Gen/42/38").layers.direct.text, /harm befalls him/);
     assert.match(find("lxx/swete/Gen/42/38").layers.direct.text, /he falls ill/);
 }
+
+if (verses.length >= 2766) {
+    const reply = correspondence.find(item => item.mapping_id === "gen-45-27");
+    assert.deepEqual(reply.mt, ["mt/wlc/Gen/45/27", "mt/wlc/Gen/45/28"]);
+    assert.deepEqual(reply.lxx, ["lxx/swete/Gen/45/27"]);
+    const speech = verses.find(verse => verse.id === reply.lxx[0]);
+    const wagons = speech.layers.direct.tokens.find(token => token.surface === "wagons");
+    assert.deepEqual(highlight(speech, wagons.id), new Set());
+    assert.match(speech.layers.direct.text, /Israel said/);
+}
