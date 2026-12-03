@@ -986,3 +986,17 @@ if (verses.length >= 2293) {
     assert.match(find("mt/wlc/Gen/38/12").layers.direct.text, /his friend/);
     assert.match(shearing.layers.direct.text, /his shepherd/);
 }
+
+if (verses.length >= 2339) {
+    const find = id => verses.find(verse => verse.id === id);
+    const opening = find("lxx/swete/Gen/39/1");
+    const joined = opening.source_tokens.find(token => token.surface === "τῶν,οἳ");
+    assert.deepEqual(joined.components.map(part => part.surface), ["τῶν,", "οἳ"]);
+    const who = opening.layers.direct.tokens.find(token => token.surface === "who");
+    assert.ok(highlight(opening, who.id).has(joined.components[1].id));
+    assert.ok(!highlight(opening, who.id).has(joined.components[0].id));
+    const cry = find("lxx/swete/Gen/39/15");
+    const voice = cry.layers.direct.tokens.find(token => token.surface === "voice");
+    assert.deepEqual(highlight(cry, voice.id), new Set());
+    assert.equal(find("mt/wlc/Gen/39/20").readings.length, 1);
+}
