@@ -301,3 +301,7 @@ Pinned hashes, deterministic output, highlight regressions, structural audit and
 2026-12-03 Exodus 4:1–31, based on main 4b9d647. Completed all eight layers and separately reviewed the signs, Aaron’s commission and the circumcision episode. Kept the Greek reference to a messenger of the Lord and its distinct description of circumcision. Grouped MT 4:25–26 with pinned Greek 4:25 and preserved the standalone V in the Greek original.
 
 The pinned hashes, deterministic build, exact highlight regressions, structural audit and Genesis protection passed. All 3,257 records and 1,622 mappings validate with zero structural errors. Earlier records, mappings and Daniel compare exactly. Draft status. Resume at Exodus 5:1.
+
+2026-12-03 Exodus 5:1–23, based on main 817c954. Completed all eight layers and separately reviewed the demands before Pharaoh, the brick quotas and the complaints. Preserved the Greek requests and accusation where they differ from Hebrew, the repeated speech introducer, and the incomplete opening and closing clauses. The attached V and standalone VI remain in the Greek original. Supplied English has no source highlight.
+
+Pinned hashes, deterministic build, highlight regressions, structural audit and Genesis protection passed. All 3,303 records and 1,645 mappings validate with zero structural errors. Earlier records, mappings and Daniel compare exactly. Draft status. Resume at Exodus 6:1.

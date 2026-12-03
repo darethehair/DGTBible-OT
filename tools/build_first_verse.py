@@ -103,12 +103,12 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     parses = iter(morphology)
     words = []
     index = 0
-    heading = {(9, 1): "IX", (28, 1): "XXVIII", (32, 1): "XXXII"}.get((chapter, number)) if book == "Gen" else None
+    heading = {(9, 1): "IX", (28, 1): "XXVIII", (32, 1): "XXXII"}.get((chapter, number)) if book == "Gen" else ("V" if (book, chapter, number) == ("Exod", 5, 1) else None)
     for chunk in text.split():
         if heading and chunk.startswith(heading):
             words.append((None, None, [(heading, None, None)], None))
             chunk = chunk[len(heading):]
-        if (book, chapter, number, chunk) == ("Exod", 4, 31, "V") or book == "Gen" and (chapter, number, chunk) in {(8, 22, "IX"), (11, 4, "L"), (16, 6, "Α"), (16, 9, "Α"), (16, 12, "Α"), (19, 26, "D"), (21, 3, "D"), (21, 6, "Α"), (22, 3, "D"), (24, 7, "D"), (26, 12, "Α"), (27, 46, "XXVIII"), (31, 55, "XXXII"), (38, 6, "D"), (41, 42, "D"), (42, 30, "E"), (47, 17, "F"), (49, 33, "L"), (50, 1, "L")}:
+        if (book, chapter, number, chunk) in {("Exod", 4, 31, "V"), ("Exod", 5, 23, "VI")} or book == "Gen" and (chapter, number, chunk) in {(8, 22, "IX"), (11, 4, "L"), (16, 6, "Α"), (16, 9, "Α"), (16, 12, "Α"), (19, 26, "D"), (21, 3, "D"), (21, 6, "Α"), (22, 3, "D"), (24, 7, "D"), (26, 12, "Α"), (27, 46, "XXVIII"), (31, 55, "XXXII"), (38, 6, "D"), (41, 42, "D"), (42, 30, "E"), (47, 17, "F"), (49, 33, "L"), (50, 1, "L")}:
             words.append((None, None, [(" " + chunk, None, None)], None))
             continue
         if chunk.startswith("§") and chunk[1:].isdigit():
@@ -160,7 +160,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
         kind = "word" if language else "punctuation"
         surface = "".join(part[0] for part in parts)
         source_text, start = add_surface(
-            source_text, surface, bool(language) and not source_text.endswith(("־", "IX", "XXVIII", "XXXII")))
+            source_text, surface, bool(language) and not source_text.endswith(("־", "IX", "XXVIII", "XXXII"))
+            and not (corpus == "lxx" and (book, chapter, number, source_text) == ("Exod", 5, 1, "V")))
         if upstream is None:
             punctuation += 1
         word_id = f"{verse_id}/src/{upstream or f'p{punctuation}'}"
