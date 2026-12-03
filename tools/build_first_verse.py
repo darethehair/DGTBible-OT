@@ -64,6 +64,9 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
         elif (element.tag.endswith("}note") and element.get("type") == "alternative"
               and element.find("./{*}rdg[@type='x-accent']") is not None):
             continue  # Alternate accents do not replace the pinned running text.
+        elif (element.tag.endswith("}note") and element.get("type") == "exegesis"
+              and element.find("./{*}rdg") is not None):
+            continue  # Upstream note about the manuscript's word division.
         elif element.tag.endswith("}note") and element.get("type") == "variant":
             continue  # The alternate reading is exported separately.
         elif element.tag.endswith("}seg"):
@@ -100,7 +103,7 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None):
         if heading and chunk.startswith(heading):
             words.append((None, None, [(heading, None, None)], None))
             chunk = chunk[len(heading):]
-        if (chapter, number, chunk) in {(8, 22, "IX"), (11, 4, "L"), (16, 6, "Α"), (16, 9, "Α"), (16, 12, "Α"), (19, 26, "D"), (21, 3, "D"), (21, 6, "Α"), (22, 3, "D"), (24, 7, "D"), (26, 12, "Α"), (27, 46, "XXVIII"), (31, 55, "XXXII")}:
+        if (chapter, number, chunk) in {(8, 22, "IX"), (11, 4, "L"), (16, 6, "Α"), (16, 9, "Α"), (16, 12, "Α"), (19, 26, "D"), (21, 3, "D"), (21, 6, "Α"), (22, 3, "D"), (24, 7, "D"), (26, 12, "Α"), (27, 46, "XXVIII"), (31, 55, "XXXII"), (38, 6, "D")}:
             words.append((None, None, [(" " + chunk, None, None)], None))
             continue
         if chunk.startswith("§") and chunk[1:].isdigit():

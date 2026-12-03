@@ -974,3 +974,15 @@ if (verses.length >= 2233) {
     assert.deepEqual(sale.lxx, ["lxx/swete/Gen/37/35"]);
     assert.equal(sale.relation, "partial");
 }
+
+if (verses.length >= 2293) {
+    const find = id => verses.find(verse => verse.id === id);
+    const shearing = find("lxx/swete/Gen/38/12");
+    const joined = shearing.source_tokens.find(token => token.surface === "κείρονταςτὰ");
+    assert.deepEqual(joined.components.map(part => part.surface), ["κείροντας", "τὰ"]);
+    const direct = shearing.layers.direct.tokens.find(token => token.surface === "shearing");
+    assert.ok(highlight(shearing, direct.id).has(joined.components[0].id));
+    assert.ok(!highlight(shearing, direct.id).has(joined.components[1].id));
+    assert.match(find("mt/wlc/Gen/38/12").layers.direct.text, /his friend/);
+    assert.match(shearing.layers.direct.text, /his shepherd/);
+}
