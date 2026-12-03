@@ -313,3 +313,7 @@ Pinned hashes, deterministic build, highlight regressions, structural audit and 
 2026-12-03 Exodus 7:1–29, based on main f924e72. Completed all eight layers and separately reviewed Pharaoh’s audiences, the staffs and the first plague. The four initial frog-plague verses are WLC 7:26–29 and Swete 8:1–4. Preserved native IDs and separate occurrence links for joined Greek words, and recorded incomplete Greek clauses and the missing age in notes.
 
 Pinned hashes, deterministic build, highlight regressions, structural audit and Genesis protection passed. All 3,421 records and 1,703 mappings validate with zero structural errors. Earlier records, mappings and Daniel compare exactly. Draft status. Resume at MT Exodus 8:1 and Swete 8:5.
+
+2026-12-03 Exodus 8:1–28 in WLC and 8:5–32 in Swete, based on main 32ed2ce. Completed all eight layers and separately reviewed the frogs, gnats and swarms. Kept Greek’s repeated rise of the frogs and the distinction between Hebrew swarms and Greek dog flies. Documented the damaged fragments and retained the isolated markers in the Greek original.
+
+Pinned hashes, deterministic build, highlight regressions, structural audit and Genesis protection passed. All 3,477 records and 1,731 mappings validate with zero structural errors. Earlier records, mappings and Daniel compare exactly. Draft status. Resume at Exodus 9:1 in both traditions.
