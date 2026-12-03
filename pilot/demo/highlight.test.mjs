@@ -1096,3 +1096,16 @@ if (verses.length >= 2940) {
         assert.ok(highlight(blessing, occurrences[1 - suppliedIndex].id).size > 0);
     }
 }
+
+if (verses.length >= 3006) {
+    const verse = verses.find(item => item.id === "lxx/swete/Gen/49/4");
+    const english = verse.layers.direct.tokens.filter(token => token.surface === "defiled");
+    const greek = verse.source_tokens.filter(token => token.surface === "ἐμίανας");
+    assert.equal(english.length, 2);
+    assert.equal(greek.length, 2);
+    for (const index of [0, 1]) {
+        const linked = highlight(verse, english[index].id);
+        assert.ok(linked.has(greek[index].components[0].id));
+        assert.ok(!linked.has(greek[1 - index].components[0].id));
+    }
+}
