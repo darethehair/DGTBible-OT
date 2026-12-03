@@ -920,3 +920,21 @@ if (verses.length >= 2019) {
     assert.match(find("mt/wlc/Gen/34/31").layers.direct.text, /Should he treat/);
     assert.match(find("lxx/swete/Gen/34/31").layers.direct.text, /should they treat/);
 }
+
+if (verses.length >= 2077) {
+    const mapping = correspondence.find(item => item.mapping_id === "gen-35-21");
+    assert.equal(mapping.relation, "partial");
+    assert.deepEqual(mapping.mt, [21, 22].map(n => `mt/wlc/Gen/35/${n}`));
+    assert.deepEqual(mapping.lxx, [21, 22].map(n => `lxx/swete/Gen/35/${n}`));
+    const naming = verses.find(verse => verse.id === "lxx/swete/Gen/35/15");
+    for (const word of ["God", "Bethel"]) {
+        const token = naming.layers.direct.tokens.find(item => item.surface === word);
+        assert.deepEqual(highlight(naming, token.id), new Set());
+    }
+    const death = verses.find(verse => verse.id === "lxx/swete/Gen/35/29");
+    const joined = death.source_tokens.find(token => token.surface === "προσεπρὸς");
+    assert.deepEqual(joined.components.map(part => part.surface), ["προσε", "πρὸς"]);
+    const to = death.layers.direct.tokens.find(token => token.surface === "to");
+    assert.ok(highlight(death, to.id).has(joined.components[1].id));
+    assert.ok(!highlight(death, to.id).has(joined.components[0].id));
+}

@@ -61,6 +61,9 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
             continue
         elif element.tag.endswith("}note") and re.fullmatch(r"KJV:Gen\.\d+\.\d+", element.text or ""):
             continue  # A cross-reference, separate from the pinned running text.
+        elif (element.tag.endswith("}note") and element.get("type") == "alternative"
+              and element.find("./{*}rdg[@type='x-accent']") is not None):
+            continue  # Alternate accents do not replace the pinned running text.
         elif element.tag.endswith("}note") and element.get("type") == "variant":
             continue  # The alternate reading is exported separately.
         elif element.tag.endswith("}seg"):
@@ -330,17 +333,19 @@ def build(cache, chapter_batch=False):
                 build_mt_draft(cache, row, verse_number, chapter, manifest["wlc-genesis.xml"])
                 for verse_number, row in enumerate(mt_drafts, number)
             ]
-            lxx_draft = entry["lxx"]
-            greek_chapter, greek_number, paragraph = lxx_draft.get("source_ref", [chapter, number, None])
-            lxx_words = import_lxx(cache, lxx_draft["morphology"], greek_number, greek_chapter, paragraph)
-            if "edition" not in lxx_draft:
-                lxx_draft = expand_authoring(lxx_draft, lxx_words, "swete")
-            lxx = build_verse("lxx", lxx_draft, lxx_words, greek_number, greek_chapter, paragraph)
-            lxx["source_artifact"] = manifest["swete-genesis.xml"]
-            lxx["data_license"] = "https://creativecommons.org/licenses/by-sa/4.0/"
-            verses.extend([*mt_passage, lxx])
+            lxx_passage = []
+            for lxx_draft in [entry["lxx"], *entry.get("lxx_continuations", [])]:
+                greek_chapter, greek_number, paragraph = lxx_draft.get("source_ref", [chapter, number, None])
+                lxx_words = import_lxx(cache, lxx_draft["morphology"], greek_number, greek_chapter, paragraph)
+                if "edition" not in lxx_draft:
+                    lxx_draft = expand_authoring(lxx_draft, lxx_words, "swete")
+                lxx = build_verse("lxx", lxx_draft, lxx_words, greek_number, greek_chapter, paragraph)
+                lxx["source_artifact"] = manifest["swete-genesis.xml"]
+                lxx["data_license"] = "https://creativecommons.org/licenses/by-sa/4.0/"
+                lxx_passage.append(lxx)
+            verses.extend([*mt_passage, *lxx_passage])
             correspondence.append(dict(mapping_id=f"gen-{chapter}-{number}",
-                                       mt=[verse["id"] for verse in mt_passage], lxx=[lxx["id"]],
+                                       mt=[verse["id"] for verse in mt_passage], lxx=[verse["id"] for verse in lxx_passage],
                                        relation=entry.get("mapping_relation", "equivalent"), scope="canonical",
                                        provenance=entry.get("mapping_provenance", "pilot editorial mapping"),
                                        review="draft"))
