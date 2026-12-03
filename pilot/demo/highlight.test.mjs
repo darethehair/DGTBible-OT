@@ -1053,3 +1053,19 @@ if (verses.length >= 2766) {
     assert.deepEqual(highlight(speech, wagons.id), new Set());
     assert.match(speech.layers.direct.text, /Israel said/);
 }
+
+if (verses.length >= 2834) {
+    const find = id => verses.find(verse => verse.id === id);
+    const names = find("lxx/swete/Gen/46/24");
+    const naphtali = names.layers.direct.tokens.find(token => token.surface === "Naphtali");
+    assert.deepEqual(highlight(names, naphtali.id), new Set());
+    const hebrew = find("mt/wlc/Gen/46/27");
+    const greek = find("lxx/swete/Gen/46/27");
+    assert.match(hebrew.layers.direct.text, /numbered seventy\./);
+    assert.match(greek.layers.direct.text, /numbered seventy-five\./);
+    const nine = greek.layers.direct.tokens.find(token => token.surface === "nine");
+    const count = greek.source_tokens.find(token => token.surface === "ἐννέα");
+    const all = greek.source_tokens.find(token => token.surface === "ἑβδομήκοντα");
+    assert.ok(highlight(greek, nine.id).has(count.components[0].id));
+    assert.ok(!highlight(greek, nine.id).has(all.components[0].id));
+}
