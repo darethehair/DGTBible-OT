@@ -309,3 +309,7 @@ Pinned hashes, deterministic build, highlight regressions, structural audit and 
 2026-12-03 Exodus 6:1–30, based on main f09d5f6. Completed all eight layers and separately reviewed the covenant promises, genealogy and renewed commission. Preserved Greek’s distinct covenant wording, family relationships, names and ages. Grouped the two native references in both traditions for 6:21–22 because part of the first family list appears in the next Greek verse. Retained the Greek chapter markers and recorded incomplete forms in notes.
 
 Pinned hashes, deterministic build, highlight regressions, structural audit and Genesis protection passed. All 3,363 records and 1,674 mappings validate with zero structural errors. Earlier records, mappings and Daniel compare exactly. Draft status. Resume at Exodus 7:1.
+
+2026-12-03 Exodus 7:1–29, based on main f924e72. Completed all eight layers and separately reviewed Pharaoh’s audiences, the staffs and the first plague. The four initial frog-plague verses are WLC 7:26–29 and Swete 8:1–4. Preserved native IDs and separate occurrence links for joined Greek words, and recorded incomplete Greek clauses and the missing age in notes.
+
+Pinned hashes, deterministic build, highlight regressions, structural audit and Genesis protection passed. All 3,421 records and 1,703 mappings validate with zero structural errors. Earlier records, mappings and Daniel compare exactly. Draft status. Resume at MT Exodus 8:1 and Swete 8:5.

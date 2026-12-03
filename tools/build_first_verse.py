@@ -15,7 +15,7 @@ LAYERS = ("transliteration", "literal", "direct")
 BOOKS = json.loads((ROOT / "sources/books.json").read_text(encoding="utf-8"))
 BOOK_SLUGS = {b["code"]: b["slug"] for b in BOOKS}
 EXODUS_ATTACHED_HEADINGS = {(5, 1): "V", (6, 1): "VI"}
-EXODUS_STANDALONE_HEADINGS = {(4, 31, "V"), (5, 23, "VI"), (6, 30, "VII")}
+EXODUS_STANDALONE_HEADINGS = {(4, 31, "V"), (5, 23, "VI"), (6, 30, "VII"), (7, 1, "VII")}
 
 def artifact_name(book, corpus):
     return ("wlc-" if corpus == "mt" else "swete-") + BOOK_SLUGS[book] + ".xml"
