@@ -1339,3 +1339,13 @@ if (northFrames) {
     const source = northFrames.source_tokens.find(token => token.surface === "βορρᾶν");
     assert.ok(highlight(northFrames, north.id).has(source.components[0].id));
 }
+
+const courtyardGate = verses.find(verse => verse.id === "lxx/swete/Exod/27/16");
+if (courtyardGate) {
+    const hebrewGate = verses.find(verse => verse.id === "mt/wlc/Exod/27/16");
+    assert.match(courtyardGate.layers.direct.text, /twenty cubits high/);
+    assert.match(hebrewGate.layers.direct.text, /twenty cubits long/);
+    const high = courtyardGate.layers.direct.tokens.find(token => token.surface === "high");
+    const source = courtyardGate.source_tokens.find(token => token.surface === "ὔψος");
+    assert.ok(highlight(courtyardGate, high.id).has(source.components[0].id));
+}
