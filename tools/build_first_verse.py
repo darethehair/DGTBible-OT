@@ -15,7 +15,7 @@ LAYERS = ("transliteration", "literal", "direct")
 BOOKS = json.loads((ROOT / "sources/books.json").read_text(encoding="utf-8"))
 BOOK_SLUGS = {b["code"]: b["slug"] for b in BOOKS}
 EXODUS_ATTACHED_HEADINGS = {(5, 1): "V", (6, 1): "VI"}
-EXODUS_STANDALONE_HEADINGS = {(4, 31, "V"), (5, 23, "VI"), (6, 30, "VII"), (7, 1, "VII"), (8, 18, "F"), (8, 21, "2"), (12, 31, "F")}
+EXODUS_STANDALONE_HEADINGS = {(4, 31, "V"), (5, 23, "VI"), (6, 30, "VII"), (7, 1, "VII"), (8, 18, "F"), (8, 21, "2"), (12, 31, "F"), (15, 27, "XVI")}
 
 def artifact_name(book, corpus):
     return ("wlc-" if corpus == "mt" else "swete-") + BOOK_SLUGS[book] + ".xml"
@@ -93,12 +93,14 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         paragraphs = [verse_node]
     if paragraph is None and len(paragraphs) != 1:
         raise ValueError(f"{book} {chapter}:{number} needs an explicit paragraph selection")
-    verse = paragraphs[0 if paragraph is None else paragraph - 1]
-    if any(child.tag.rsplit("}", 1)[-1] not in {"lb", "pb", "note", "l", "milestone"} for child in verse):
+    mixed_verse = (book, chapter, number, paragraph) == ("Exod", 15, 19, None)
+    verse = verse_node if mixed_verse else paragraphs[0 if paragraph is None else paragraph - 1]
+    text_elements = {"l", "p"} if mixed_verse else {"l"}
+    if any(child.tag.rsplit("}", 1)[-1] not in text_elements | {"lb", "pb", "note", "milestone"} for child in verse):
         raise ValueError(f"Unexpected {book} {chapter}:{number} TEI markup")
     fragments = [verse.text or ""]
     for child in verse:
-        if child.tag.endswith("}l"):
+        if child.tag.rsplit("}", 1)[-1] in text_elements:
             fragments.extend((" ", "".join(child.itertext()), " "))
         fragments.append(child.tail or "")
     text = "".join(fragments)

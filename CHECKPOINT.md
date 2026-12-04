@@ -349,3 +349,7 @@ Pinned hashes, deterministic build, highlight regressions, structural audit and 
 2026-12-03 Exodus 14:1–31, based on main a69d8fa. Completed all eight layers and separately reviewed Pharaoh’s pursuit, the crossing and the return of the sea. Retained the distinct wind directions, chariot wording and references to the Egyptians at the shore. Grouped the four native records of 14:9–10 for the shifted placement of Pharaoh’s approach.
 
 Pinned hashes, deterministic build, highlight regressions, structural audit, native correspondence and Genesis protection passed. All 3,833 records and 1,908 mappings validate with zero structural errors or new wide-link candidates. Earlier records, mappings and Daniel compare exactly. Draft status. Resume at Exodus 15:1.
+
+2026-12-03 Exodus 15:1–27, based on main 605ad8e. Completed all eight layers and separately reviewed the song, Miriam’s refrain and the journey to the springs. Preserved the differences in battle imagery, the place name Bitterness, and the incomplete Greek ending. Included the verse line and following paragraph of Swete 15:19, with an exact occurrence regression. Documented supplied English and damaged readings.
+
+Pinned hashes, deterministic build, highlight regressions, structural audit and Genesis protection passed. All 3,887 records and 1,935 mappings validate with zero structural errors. The one new wide link is the reviewed Greek passive imperative “let them be turned to stone” at 15:16. Earlier records, mappings and Daniel compare exactly. Draft status. Resume at Exodus 16:1.

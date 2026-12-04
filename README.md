@@ -6,7 +6,7 @@ Open-source direct translations of the Hebrew, Aramaic and Greek Old Testament, 
 
 **[Open the OT reader on GitHub Pages](https://darethehair.github.io/DGTBible-OT/)**
 
-All 50 chapters of Genesis are complete as reviewed pilot drafts: 3,058 native verse records and 1,523 correspondence mappings. [Protected baseline](baseline/genesis.json). Exodus 1–14 are available as a reviewed draft in both pinned traditions. The [pilot reader](pilot/README.md) exercises the pinned inputs and highlight logic locally.
+All 50 chapters of Genesis are complete as reviewed pilot drafts: 3,058 native verse records and 1,523 correspondence mappings. [Protected baseline](baseline/genesis.json). Exodus 1–15 are available as a reviewed draft in both pinned traditions. The [pilot reader](pilot/README.md) exercises the pinned inputs and highlight logic locally.
 
 The owner approved [Swete](docs/SWETE-EVALUATION.md) for the Greek pilot. The pinned pilot inputs can now be fetched and verified with `python3 tools/fetch_pilot_sources.py /path/to/source-cache`. Chapter authoring uses the pinned digital editions and records apparent transcription issues in the pilot notes.
 

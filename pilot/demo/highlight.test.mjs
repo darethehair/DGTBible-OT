@@ -1193,3 +1193,14 @@ if (exodusSixDays) {
     assert.ok(highlight(exodusSixDays, six.id).has(sixthSource.components[0].id));
     assert.ok(!highlight(exodusSixDays, six.id).has(seventhSource.components[0].id));
 }
+
+const seaRetelling = verses.find(verse => verse.id === "lxx/swete/Exod/15/19");
+if (seaRetelling) {
+    assert.match(seaRetelling.source_text, /^Ὅτι εἰσῆλθεν ἵππος Φαραὼ/);
+    assert.match(seaRetelling.source_text, /καὶ ἐπήγαγεν/);
+    const horse = seaRetelling.layers.direct.tokens.find(token => token.surface === "horse");
+    const sourceHorse = seaRetelling.source_tokens.find(token => token.surface === "ἵππος");
+    const firstSea = seaRetelling.source_tokens.find(token => token.surface === "θάλασσαν");
+    assert.ok(highlight(seaRetelling, horse.id).has(sourceHorse.components[0].id));
+    assert.ok(!highlight(seaRetelling, horse.id).has(firstSea.components[0].id));
+}
