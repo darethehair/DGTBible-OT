@@ -1254,3 +1254,15 @@ if (commandmentsOrder) {
     assert.ok(highlight(joined, heaven.id).has(word.components[0].id));
     assert.ok(!highlight(joined, heaven.id).has(word.components[1].id));
 }
+
+const slaveBetrothal = verses.find(verse => verse.id === "lxx/swete/Exod/21/8");
+if (slaveBetrothal) {
+    const word = slaveBetrothal.source_tokens.find(token => token.surface === "αὐτῆςἣναὐτῷ");
+    assert.deepEqual(word.components.map(component => component.surface), ["αὐτῆς", "ἣν", "αὐτῷ"]);
+    const himself = slaveBetrothal.layers.direct.tokens.find(token => token.surface === "himself");
+    assert.ok(highlight(slaveBetrothal, himself.id).has(word.components[2].id));
+    assert.ok(!highlight(slaveBetrothal, himself.id).has(word.components[0].id));
+    const order = correspondence.find(row => row.mapping_id === "exod-21-16");
+    assert.deepEqual(order.mt, ["mt/wlc/Exod/21/16", "mt/wlc/Exod/21/17"]);
+    assert.deepEqual(order.lxx, ["lxx/swete/Exod/21/16", "lxx/swete/Exod/21/17"]);
+}
