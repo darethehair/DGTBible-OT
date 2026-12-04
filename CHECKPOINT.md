@@ -325,3 +325,7 @@ Pinned hashes, deterministic build, highlight regressions, structural audit and 
 2026-12-03 Exodus 10:1–29, based on main 5d983cf. Recovered the interrupted chapter draft and completed all eight layers. Separately reviewed the locusts, the darkness and Pharaoh’s final warning. Kept the Hebrew east wind and Sea of Reeds distinct from the Greek south wind and Red Sea. Recorded damaged Greek forms and implied readings in notes. Added a regression for the joined relative and split verb in Greek 10:2, checking both positive and negative links.
 
 Pinned hashes, deterministic build, highlight regressions, structural audit and Genesis protection passed. All 3,605 records and 1,795 mappings validate with zero structural errors or new wide-link candidates. Earlier records, mappings and Daniel compare exactly. Draft status. Resume at Exodus 11:1.
+
+2026-12-03 Exodus 11:1–10, based on main 9d84cb9. Completed all eight layers and separately reviewed the final plague announcement. Greek includes the secret request for clothing and the Egyptians’ lending. Kept the distinct wording about the dog, Moses’s departure, and the signs. Preserved a joined conjunction and explained the damaged Greek forms and supplied imperative in notes.
+
+Pinned hashes, deterministic build, highlight regressions, structural audit and Genesis protection passed. All 3,625 records and 1,805 mappings validate with zero structural errors or new wide-link candidates. Earlier records, mappings and Daniel compare exactly. Draft status. Resume at Exodus 12:1.
