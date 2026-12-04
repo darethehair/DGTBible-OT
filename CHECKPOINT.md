@@ -321,3 +321,7 @@ Pinned hashes, deterministic build, highlight regressions, structural audit and 
 2026-12-03 Exodus 9:1–35, based on main 6f0a6d3. Completed all eight layers and separately reviewed the livestock plague, boils and hail. Preserved the distinct Greek imperative and future wording, the hand and staff difference, and Greek’s additional references to fire and rain. Documented incomplete phrases in notes.
 
 Pinned hashes, deterministic build, highlight regressions, structural audit and Genesis protection passed. All 3,547 records and 1,766 mappings validate with zero structural errors. The audit surfaced one new reviewed wide link at MT 9:15, where a single inflected verb renders “you would have been wiped out.” Earlier records, mappings and Daniel compare exactly. Draft status. Resume at Exodus 10:1.
+
+2026-12-03 Exodus 10:1–29, based on main 5d983cf. Recovered the interrupted chapter draft and completed all eight layers. Separately reviewed the locusts, the darkness and Pharaoh’s final warning. Kept the Hebrew east wind and Sea of Reeds distinct from the Greek south wind and Red Sea. Recorded damaged Greek forms and implied readings in notes. Added a regression for the joined relative and split verb in Greek 10:2, checking both positive and negative links.
+
+Pinned hashes, deterministic build, highlight regressions, structural audit and Genesis protection passed. All 3,605 records and 1,795 mappings validate with zero structural errors or new wide-link candidates. Earlier records, mappings and Daniel compare exactly. Draft status. Resume at Exodus 11:1.

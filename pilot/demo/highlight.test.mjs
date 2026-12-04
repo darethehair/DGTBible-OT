@@ -1152,3 +1152,17 @@ if (divineName) {
     const greek = verses.find(verse => verse.id === "lxx/swete/Exod/3/14");
     assert.match(greek.layers.direct.text, /I am the One who is/);
 }
+
+const signsToRecount = verses.find(verse => verse.id === "lxx/swete/Exod/10/2");
+if (signsToRecount) {
+    const joined = signsToRecount.source_tokens.find(token => token.surface === "ὅσαἑ");
+    const continuation = signsToRecount.source_tokens.find(token => token.surface === "μπἑπαιχα");
+    assert.deepEqual(joined.components.map(part => part.surface), ["ὅσα", "ἑ"]);
+    const how = signsToRecount.layers.direct.tokens.find(token => token.surface === "how");
+    const sport = signsToRecount.layers.direct.tokens.find(token => token.surface === "sport");
+    assert.ok(highlight(signsToRecount, how.id).has(joined.components[0].id));
+    assert.ok(!highlight(signsToRecount, how.id).has(joined.components[1].id));
+    assert.ok(highlight(signsToRecount, sport.id).has(joined.components[1].id));
+    assert.ok(highlight(signsToRecount, sport.id).has(continuation.components[0].id));
+    assert.ok(!highlight(signsToRecount, sport.id).has(joined.components[0].id));
+}
