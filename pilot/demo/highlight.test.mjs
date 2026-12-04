@@ -1179,3 +1179,17 @@ if (exodusResidence) {
     assert.ok(highlight(exodusResidence, canaan.id).has(canaanSource.components[0].id));
     assert.ok(!highlight(exodusResidence, canaan.id).has(egyptSource.components[0].id));
 }
+
+const exodusSixDays = verses.find(verse => verse.id === "lxx/swete/Exod/13/6");
+if (exodusSixDays) {
+    const hebrew = verses.find(verse => verse.id === "mt/wlc/Exod/13/6");
+    const following = verses.find(verse => verse.id === "lxx/swete/Exod/13/7");
+    assert.match(hebrew.layers.direct.text, /seven days/);
+    assert.match(exodusSixDays.layers.direct.text, /six days/);
+    assert.match(following.layers.direct.text, /seven days/);
+    const six = exodusSixDays.layers.direct.tokens.find(token => token.surface === "six");
+    const sixthSource = exodusSixDays.source_tokens.find(token => token.surface === "ἓξ");
+    const seventhSource = exodusSixDays.source_tokens.find(token => token.surface === "ἑβδόμη");
+    assert.ok(highlight(exodusSixDays, six.id).has(sixthSource.components[0].id));
+    assert.ok(!highlight(exodusSixDays, six.id).has(seventhSource.components[0].id));
+}

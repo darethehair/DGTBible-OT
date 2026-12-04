@@ -341,3 +341,7 @@ Pinned hashes, deterministic build, highlight regressions, structural audit and 
 2026-12-03 Exodus 12:29–51, based on main 9ad6c81. Completed all eight layers and separately reviewed the departure, chronology and Passover eligibility. Kept Greek’s references to the captive woman, Canaan and 435 years, Hebrew’s 430 years and explicit departure count, and notes for the damaged Greek clauses. Added positive and negative checks for the occurrence of Canaan.
 
 Pinned hashes, deterministic build, highlight regressions, structural audit and Genesis protection passed. All 3,727 records and 1,856 mappings validate with zero structural errors or new wide-link candidates. Both traditions cover all 51 native verses. Earlier records including Exodus 12:1–28, mappings and Daniel compare exactly. Draft status. Resume at Exodus 13:1.
+
+2026-12-03 Exodus 13:1–22, based on main e642474. Completed all eight layers and separately reviewed the firstborn ordinances, the route and the pillars. Kept Swete’s six days at 13:6 and seven at 13:7, its redemption clause for the donkey, and its fifth-generation reading. Added an occurrence-specific positive and negative regression for six and seventh.
+
+Pinned hashes, deterministic build, highlight regressions, structural audit and Genesis protection passed. All 3,771 records and 1,878 mappings validate with zero structural errors or new wide-link candidates. Earlier records, mappings and Daniel compare exactly. Draft status. Resume at Exodus 14:1.
