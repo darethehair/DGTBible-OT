@@ -1398,3 +1398,11 @@ if (incenseAtonement) {
         assert.ok(!active.has(originals[1 - index].components[0].id));
     }
 }
+
+const tabernacleInventory = correspondence.find(row => row.mapping_id === "exod-31-8");
+if (tabernacleInventory) {
+    assert.deepEqual(tabernacleInventory.mt, ["mt/wlc/Exod/31/8", "mt/wlc/Exod/31/9"]);
+    assert.deepEqual(tabernacleInventory.lxx, ["lxx/swete/Exod/31/8", "lxx/swete/Exod/31/9"]);
+    const lxx = verses.find(verse => verse.id === "lxx/swete/Exod/31/8");
+    assert.match(lxx.layers.direct.text, /^the altars/);
+}
