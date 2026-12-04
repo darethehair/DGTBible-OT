@@ -1349,3 +1349,20 @@ if (courtyardGate) {
     const source = courtyardGate.source_tokens.find(token => token.surface === "ὔψος");
     assert.ok(highlight(courtyardGate, high.id).has(source.components[0].id));
 }
+
+const breastpiece = correspondence.find(row => row.mapping_id === "exod-28-23");
+if (breastpiece) {
+    assert.deepEqual(breastpiece.mt, [23, 24, 25, 26, 27, 28, 29, 30].map(number => `mt/wlc/Exod/28/${number}`));
+    assert.deepEqual(breastpiece.lxx, [23, 24, 25, 26].map(number => `lxx/swete/Exod/28/${number}`));
+    assert.deepEqual(correspondence.find(row => row.mapping_id === "exod-28-31").lxx, ["lxx/swete/Exod/28/27"]);
+    const nameStones = verses.find(verse => verse.id === "lxx/swete/Exod/28/9");
+    const stones = nameStones.layers.direct.tokens.filter(token => token.surface === "stones");
+    const originals = nameStones.source_tokens.filter(token => /^λ[ίί]θους$/u.test(token.surface));
+    assert.equal(stones.length, 2);
+    assert.equal(originals.length, 2);
+    for (const [index, stone] of stones.entries()) {
+        const active = highlight(nameStones, stone.id);
+        assert.ok(active.has(originals[index].components[0].id));
+        assert.ok(!active.has(originals[1 - index].components[0].id));
+    }
+}
