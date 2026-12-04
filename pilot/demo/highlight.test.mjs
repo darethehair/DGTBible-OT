@@ -1287,3 +1287,16 @@ if (firstBreakIn) {
         assert.deepEqual(passage.lxx, [`lxx/swete/Exod/22/${number + 1}`]);
     }
 }
+
+const covenantRefrains = verses.find(verse => verse.id === "lxx/swete/Exod/23/22");
+if (covenantRefrains) {
+    const voices = covenantRefrains.source_tokens.filter(token => token.surface === "φωνῆς");
+    const translated = covenantRefrains.layers.direct.tokens.filter(token => token.surface === "voice");
+    assert.equal(voices.length, 2);
+    assert.equal(translated.length, 2);
+    for (const index of [0, 1]) {
+        const active = highlight(covenantRefrains, translated[index].id);
+        assert.ok(active.has(voices[index].components[0].id));
+        assert.ok(!active.has(voices[1 - index].components[0].id));
+    }
+}
