@@ -1266,3 +1266,15 @@ if (slaveBetrothal) {
     assert.deepEqual(order.mt, ["mt/wlc/Exod/21/16", "mt/wlc/Exod/21/17"]);
     assert.deepEqual(order.lxx, ["lxx/swete/Exod/21/16", "lxx/swete/Exod/21/17"]);
 }
+
+const livestockTheft = correspondence.find(row => row.mapping_id === "exod-21-37");
+if (livestockTheft) {
+    assert.deepEqual(livestockTheft.mt, ["mt/wlc/Exod/21/37"]);
+    assert.deepEqual(livestockTheft.lxx, ["lxx/swete/Exod/22/1"]);
+    const theft = verses.find(verse => verse.id === livestockTheft.lxx[0]);
+    const word = theft.source_tokens.find(token => token.surface === "ἀντὶτοῦ");
+    assert.deepEqual(word.components.map(component => component.surface), ["ἀντὶ", "τοῦ"]);
+    const compensation = theft.layers.direct.tokens.find(token => token.surface === "for");
+    assert.ok(highlight(theft, compensation.id).has(word.components[0].id));
+    assert.ok(!highlight(theft, compensation.id).has(word.components[1].id));
+}
