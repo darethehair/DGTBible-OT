@@ -1439,3 +1439,14 @@ if (mercyName) {
     assert.ok(highlight(mercyName, compassionate.id).has(compassionPart.id));
     assert.ok(!highlight(mercyName, compassionate.id).has(godPart.id));
 }
+
+const offeringInventory = correspondence.find(row => row.mapping_id === "exod-35-8");
+if (offeringInventory) {
+    const nativeRange = Array.from({length: 12}, (_, index) => index + 8);
+    assert.deepEqual(offeringInventory.mt, nativeRange.map(verse => `mt/wlc/Exod/35/${verse}`));
+    assert.deepEqual(offeringInventory.lxx, nativeRange.map(verse => `lxx/swete/Exod/35/${verse}`));
+    const ending = verses.find(verse => verse.id === "lxx/swete/Exod/35/35");
+    const heading = ending.source_tokens.find(token => token.surface.trim() === "XXXVI");
+    assert.equal(heading.kind, "punctuation");
+    assert.doesNotMatch(ending.layers.transliteration.text, /XXXVI/u);
+}
