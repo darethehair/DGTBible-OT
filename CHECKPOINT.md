@@ -345,3 +345,7 @@ Pinned hashes, deterministic build, highlight regressions, structural audit and 
 2026-12-03 Exodus 13:1–22, based on main e642474. Completed all eight layers and separately reviewed the firstborn ordinances, the route and the pillars. Kept Swete’s six days at 13:6 and seven at 13:7, its redemption clause for the donkey, and its fifth-generation reading. Added an occurrence-specific positive and negative regression for six and seventh.
 
 Pinned hashes, deterministic build, highlight regressions, structural audit and Genesis protection passed. All 3,771 records and 1,878 mappings validate with zero structural errors or new wide-link candidates. Earlier records, mappings and Daniel compare exactly. Draft status. Resume at Exodus 14:1.
+
+2026-12-03 Exodus 14:1–31, based on main a69d8fa. Completed all eight layers and separately reviewed Pharaoh’s pursuit, the crossing and the return of the sea. Retained the distinct wind directions, chariot wording and references to the Egyptians at the shore. Grouped the four native records of 14:9–10 for the shifted placement of Pharaoh’s approach.
+
+Pinned hashes, deterministic build, highlight regressions, structural audit, native correspondence and Genesis protection passed. All 3,833 records and 1,908 mappings validate with zero structural errors or new wide-link candidates. Earlier records, mappings and Daniel compare exactly. Draft status. Resume at Exodus 15:1.
