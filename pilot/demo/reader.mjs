@@ -135,13 +135,18 @@ function renderVerse(verse, index, mixed = false) {
     return section;
 }
 
+let cards=[], cardByVerse=new Map(), cardData=new WeakMap();
 function renderPassages(verses, correspondence, fixture) {
     const byId = new Map(verses.map(verse => [verse.id, verse]));
     const template = document.querySelector(".study-card");
     const emptyCard = template.cloneNode(true);
-    const add = card => template.parentElement.append(card);
+    const parent=template.parentElement;
+    template.remove();
+    const add = card => {cards.push(card);};
     for (const [index, mapping] of correspondence.entries()) {
-        const card = index ? emptyCard.cloneNode(true) : template;
+        const card = emptyCard.cloneNode(false);
+        const header=emptyCard.querySelector(".verse-header").cloneNode(true);
+        card.append(header);
         const hebrew = mapping.mt.map(id => byId.get(id));
         const greek = mapping.lxx.map(id => byId.get(id));
         const firstReference = hebrew[0].native_reference;
@@ -152,7 +157,20 @@ function renderPassages(verses, correspondence, fixture) {
         card.dataset.verses = hebrew.map(v => v.native_reference.match(/:(\d+)/)[1]).join(",");
         card.querySelector("h1").textContent = multiple
             ? `${heading}–${hebrew.at(-1).native_reference.split(":").at(-1)}` : heading;
-        function readingColumn(readings, traditionIndex, key) {
+        cardData.set(card,{hebrew,greek});
+        for(const v of [...hebrew,...greek])cardByVerse.set(v.id,card);
+        add(card);
+    }
+    if(fixture){const card=emptyCard.cloneNode(false);card.id="daniel-2-4";card.dataset.book="Daniel";card.dataset.chapter="2";card.dataset.verses="4";card.append(emptyCard.querySelector(".verse-header").cloneNode(true));card.querySelector("h1").textContent="Daniel 2:4";cardData.set(card,{hebrew:[fixture],greek:[],fixture:true});cardByVerse.set(fixture.id,card);add(card);}
+    const credits=emptyCard.querySelector("footer");if(credits){credits.id="source-credits";parent.after(credits);}
+}
+function mountCard(card){
+    if(card.querySelector("main"))return;
+    const {hebrew,greek,fixture}=cardData.get(card);
+    const firstReference=hebrew[0].native_reference,multiple=hebrew.length>1;
+    const main=document.createElement("main");main.setAttribute("aria-label","Parallel readings");card.append(main);
+    if(fixture){main.append(renderVerse(hebrew[0],0,true));return;}
+    function readingColumn(readings, traditionIndex, key) {
             const sections = readings.map(verse => renderVerse(verse, traditionIndex));
             if (sections.length === 1) return sections[0];
             const column = document.createElement("div");
@@ -172,28 +190,17 @@ function renderPassages(verses, correspondence, fixture) {
             note.textContent = `Swete reference: ${referenceLabel(greek[0])}`;
             greekColumn.querySelector("h2").after(note);
         }
-        if (index) {
-            card.querySelector("footer")?.remove();
-            add(card);
-        }
-    }
-    if (fixture) {
-        const card = emptyCard.cloneNode(true);
-        card.id = "daniel-2-4";
-        card.dataset.book = "Daniel"; card.dataset.chapter = "2"; card.dataset.verses = "4";
-        card.querySelector("h1").textContent = "Daniel 2:4";
-        card.querySelector("main").replaceChildren(renderVerse(fixture, 0, true));
-        card.querySelector("footer")?.remove();
-        add(card);
-        document.querySelector("#fixture-link").hidden = false;
-    }
 }
 
 function updateControls() {
     const mode = document.querySelector("#reading-mode").value;
     const checked = new Set(Array.from(document.querySelectorAll("[data-toggle]:checked"),
         input => input.dataset.toggle));
-    for (const card of document.querySelectorAll(".study-card")) {
+    const visible=allCards().filter(matchesNavigation);
+    const root=document.querySelector("#passages");
+    for(const card of root.querySelectorAll(".study-card"))if(!visible.includes(card)){card.remove();card.querySelector("main")?.remove();}
+    for(const card of visible){mountCard(card);root.append(card);}
+    for (const card of visible) {
         const single = mode !== "parallel" || card.id === "daniel-2-4";
         card.querySelector("main").classList.toggle("single", single);
         card.hidden = !matchesNavigation(card);
@@ -209,14 +216,14 @@ function updateControls() {
         }
     }
     document.querySelector("#fixture-link").hidden =
-        !document.querySelector("#daniel-2-4");
+        !allCards().some(c=>c.id==="daniel-2-4");
     document.body.classList.toggle("chapter-mode",view==="chapter");
     const chapterHeading=document.querySelector("#chapter-heading");
     chapterHeading.hidden=!["chapter","range","compact"].includes(view);
     chapterHeading.textContent=view==="range"?rangeTitle:bookSelect.value+" "+chapterSelect.value;
     document.body.classList.toggle("range-mode",view==="range");
     renderCompactProse();
-    for(const card of allCards()){
+    for(const card of visible){
         const number=card.querySelector(".chapter-number");
         number.hidden=view!=="chapter";
         number.textContent=card.dataset.verses.replace(/,/g,"–");
@@ -232,7 +239,7 @@ let view = "study", rangeCards=new Set(), rangeTitle="", rangeIds=new Set(), ran
 const bookSelect = document.querySelector("#book-select");
 const chapterSelect = document.querySelector("#chapter-select");
 const verseSelect = document.querySelector("#verse-select");
-const allCards = () => Array.from(document.querySelectorAll(".study-card"));
+const allCards = () => cards;
 const unique = values => [...new Set(values)];
 function options(select, values, preferred) {
     select.replaceChildren(...values.map(value => new Option(value, value)));
@@ -304,7 +311,7 @@ function initNavigation() {
     document.querySelector("#reading-mode").addEventListener("change",refresh);
     for (const button of document.querySelectorAll("[data-view]")) button.addEventListener("click",()=>{view=button.dataset.view;refresh()});
     for (const button of document.querySelectorAll("[data-step]")) button.addEventListener("click",()=>navigate(positions()[currentIndex()+Number(button.dataset.step)]));
-    document.querySelector("#fixture-link").addEventListener("click",event=>{event.preventDefault();view="study";navigate(document.querySelector("#daniel-2-4"))});
+    document.querySelector("#fixture-link").addEventListener("click",event=>{event.preventDefault();view="study";navigate(allCards().find(c=>c.id==="daniel-2-4"))});
     const theme = document.querySelector("#theme-select");
     try { theme.value = localStorage.getItem("dgt-ot-theme") || "system"; } catch {}
     function applyTheme() {
@@ -346,7 +353,7 @@ function openPassage(){
    matches.forEach(v=>selected.add(v.id));
   }
   if(selected.size>500)throw Error("Select at most 500 native verses.");
-  rangeCards=new Set(allCards().filter(c=>[...c.querySelectorAll("[data-verse-id]")].some(s=>selected.has(s.dataset.verseId))));
+  rangeCards=new Set([...selected].map(id=>cardByVerse.get(id)).filter(Boolean));
   if(!rangeCards.size)throw Error("No matching passages.");
   rangeIds=selected;rangeTitle=input;rangeTradition=tr;
   if(selected.size===1){view="study";navigate([...rangeCards][0]);status.textContent="";return}
@@ -360,7 +367,7 @@ function renderCompactProse(){
  const mode=document.querySelector("#reading-mode").value,showNumbers=document.querySelector("#continuous-numbers").checked;
  const byId=new Map(corpus.map(v=>[v.id,v]));
  for(const tr of (mode==="parallel"?["mt","lxx"]:[mode])){
-  const entries=chapterCards().flatMap(card=>[...card.querySelectorAll('[data-tradition="'+tr+'"]')].map(s=>({card,v:byId.get(s.dataset.verseId)}))).filter(x=>x.v);
+  const entries=chapterCards().flatMap(card=>(cardData.get(card)[tr==="mt"?"hebrew":"greek"]||[]).map(v=>({card,v})));
   if(!entries.length)continue;
   const column=document.createElement("section"),h=document.createElement("h3");h.textContent=tr==="mt"?"Hebrew MT":"Greek LXX";column.append(h);
   let paragraph=null,previousChapter=null;
@@ -462,7 +469,7 @@ function search(){
 }
 function appendResults(){
  for(const {v,ids,found} of hits.slice(shown,shown+40)){
-  const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=v.native_reference+' · '+(tradition(v)==='mt'?'Hebrew MT':'Greek LXX');b.onclick=()=>{const section=[...document.querySelectorAll('[data-verse-id]')].find(s=>s.dataset.verseId===v.id);if(section){view='study';$('reading-mode').value=tradition(v);navigate(section.closest('.study-card'))}};li.append(b);
+  const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=v.native_reference+' · '+(tradition(v)==='mt'?'Hebrew MT':'Greek LXX');b.onclick=()=>{const card=cardByVerse.get(v.id);if(card){view='study';$('reading-mode').value=tradition(v);navigate(card)}};li.append(b);
   const source=document.createElement('p');source.dir=tradition(v)==='mt'?'rtl':'ltr';const src=Array.from(v.source_text);let cursor=0;for(const w of components(v)){source.append(src.slice(cursor,w.start).join(''));const el=document.createElement(ids.has(w.id)?'mark':'span');el.textContent=w.surface;source.append(el);cursor=w.end}source.append(src.slice(cursor).join(''));li.append(source);
   for(const k of ['direct',...found.filter(k=>k==='transliteration'||k==='literal')]){const layer=v.layers[k],p=document.createElement('p');let last=0;const chars=Array.from(layer.text);for(const w of layer.tokens){p.append(chars.slice(last,w.start).join(''));const active=ids.has(w.id)||v.edges.some(e=>e.target_ids.includes(w.id)&&e.source_ids.some(id=>ids.has(id)));const el=document.createElement(active?'mark':'span');el.textContent=w.surface;p.append(el);last=w.end}p.append(chars.slice(last).join(''));li.append(p)}
   $('word-results').append(li);
@@ -502,5 +509,5 @@ try {
     document.querySelector("#reader-controls").addEventListener("change", updateControls);
     updateControls();
 } catch (error) {
-    main.textContent = `Unable to load the verse data. ${error.message}`;
+    const errorMessage=document.createElement("p");errorMessage.textContent=`Unable to load the verse data. ${error.message}`;document.querySelector("#passages").append(errorMessage);
 }
