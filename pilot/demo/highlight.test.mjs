@@ -1230,3 +1230,27 @@ if (sinaiBoundary) {
     assert.deepEqual(heading.components, []);
     assert.ok(!sinaiBoundary.layers.transliteration.tokens.some(token => token.surface === "XX"));
 }
+
+const commandmentsHeading = verses.find(verse => verse.id === "lxx/swete/Exod/20/1");
+if (commandmentsHeading) {
+    assert.equal(commandmentsHeading.source_text.trim(), "XX");
+    assert.ok(commandmentsHeading.source_tokens.every(token => !token.components.length));
+    for (const layer of ["transliteration", "literal", "direct"]) {
+        assert.deepEqual(commandmentsHeading.layers[layer].tokens, []);
+    }
+    assert.equal(correspondence.find(row => row.mapping_id === "exod-20-1").relation, "unmatched");
+}
+
+const commandmentsOrder = correspondence.find(row => row.mapping_id === "exod-20-13");
+if (commandmentsOrder) {
+    assert.deepEqual(commandmentsOrder.mt, [13, 14, 15].map(number => `mt/wlc/Exod/20/${number}`));
+    assert.deepEqual(commandmentsOrder.lxx, [13, 14, 15].map(number => `lxx/swete/Exod/20/${number}`));
+    const swete = commandmentsOrder.lxx.map(id => verses.find(verse => verse.id === id));
+    assert.match(swete[1].layers.direct.text, /not steal/);
+    assert.match(swete[2].layers.direct.text, /not murder/);
+    const joined = verses.find(verse => verse.id === "lxx/swete/Exod/20/22");
+    const word = joined.source_tokens.find(token => token.surface === "οὐρανοῦλελάληκα");
+    const heaven = joined.layers.direct.tokens.find(token => token.surface === "heaven");
+    assert.ok(highlight(joined, heaven.id).has(word.components[0].id));
+    assert.ok(!highlight(joined, heaven.id).has(word.components[1].id));
+}

@@ -369,3 +369,7 @@ Pinned hashes, deterministic build, highlight regressions, structural audit and 
 2026-12-03 Exodus 19:1–25, based on main 835a7d5. Authored and separately reviewed all eight layers. Preserved the kingdom of priests and royal priesthood, mountain and heaven as origins of the call, and the different descriptions of the trumpet and the trembling. Used narrow heading recognition and a regression for the nonlexical XX marker at the end of the pinned Greek chapter.
 
 Pinned hashes, deterministic build, highlight regressions, structural audit and Genesis protection passed across 4,091 records and 2,034 mappings. Zero structural errors and 20 inherited wide links. Earlier records, mappings and Daniel compare exactly. Draft status. Resume at Exodus 20:1.
+
+2026-12-04 Exodus 20:1–26, based on main 36d2f7c. Completed the chapter and separately reviewed both translations and occurrence links. Preserved the marker-only Swete 20:1, grouped the differently ordered prohibitions at 20:13–15, and noted the inferred sense of the truncated prohibition at Swete 20:13. Kept the joined heaven/speaking form intact with separate occurrence links and added regressions for the marker, correspondence and joined form.
+
+Pinned hashes, deterministic build, highlight regressions, structural audit and Genesis protection passed across 4,143 verse records and 2,058 mappings. Zero structural errors and 20 inherited wide links. Earlier records, mappings and Daniel compare exactly. Draft status. Resume at Exodus 21:1.
