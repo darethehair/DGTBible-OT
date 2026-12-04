@@ -1450,3 +1450,12 @@ if (offeringInventory) {
     assert.equal(heading.kind, "punctuation");
     assert.doesNotMatch(ending.layers.transliteration.text, /XXXVI/u);
 }
+
+const tentConstruction = correspondence.find(row => row.mapping_id === "exod-36-8");
+if (tentConstruction) {
+    assert.deepEqual(tentConstruction.lxx, ["lxx/swete/Exod/37/1", "lxx/swete/Exod/37/2"]);
+    assert.equal(tentConstruction.mt.length, 27);
+    assert.deepEqual(correspondence.find(row => row.mapping_id === "exod-36-35").lxx, ["lxx/swete/Exod/37/3"]);
+    const verse = verses.find(row => row.id === "lxx/swete/Exod/36/1");
+    assert.equal(verse.source_tokens.find(token => token.surface === "XXXVI").kind, "punctuation");
+}
