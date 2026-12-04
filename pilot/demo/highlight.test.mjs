@@ -1216,3 +1216,9 @@ if (handBattle) {
     assert.ok(highlight(handBattle, joshua.id).has(first.components[0].id));
     assert.ok(!highlight(handBattle, joshua.id).has(second.components[0].id));
 }
+
+const jethroAdvice = correspondence.find(row => row.mapping_id === "exod-18-17");
+if (jethroAdvice) {
+    assert.deepEqual(jethroAdvice.mt, ["mt/wlc/Exod/18/17", "mt/wlc/Exod/18/18"]);
+    assert.deepEqual(jethroAdvice.lxx, ["lxx/swete/Exod/18/17", "lxx/swete/Exod/18/18"]);
+}

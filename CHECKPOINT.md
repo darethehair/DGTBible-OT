@@ -361,3 +361,7 @@ Pinned hashes, deterministic build, highlight regressions, structural audit and 
 2026-12-03 Exodus 17:1–16 MT and 17:1–12 Swete TEI, based on main e0f3b4b. Authored all eight layers and separately reviewed the water dispute and the Amalek narrative. The pin places the narrative corresponding to MT 17:12–16 in one Greek record, so the passage correspondence preserves that grouping. The regression checks exact verse coverage and distinguishes both Greek occurrences of Joshua. Preserved the Greek Testing and Abuse, refuge and hidden hand independently of their Hebrew counterparts.
 
 Pinned hashes, deterministic build, highlight regressions, structural audit and Genesis protection passed across 3,987 records and 1,983 mappings. Zero structural errors and 20 inherited wide links. Earlier records, mappings and Daniel compare exactly. Draft status. Resume at Exodus 18:1.
+
+2026-12-03 Exodus 18:1–27, based on main d754cca. Authored and separately reviewed all eight layers. Preserved the Greek report of Jethro’s arrival, the sword versus hand distinction, and the difference between dishonest gain and pride. Grouped 18:17–18 across both traditions because the counsel begins at different verse boundaries, with an exact correspondence regression.
+
+Pinned hashes, deterministic build, highlight regressions, structural audit and Genesis protection passed across 4,041 records and 2,009 mappings. Zero structural errors and 20 inherited wide links. Earlier records, mappings and Daniel compare exactly. Draft status. Resume at Exodus 19:1.
