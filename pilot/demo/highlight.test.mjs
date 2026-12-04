@@ -1366,3 +1366,22 @@ if (breastpiece) {
         assert.ok(!active.has(originals[1 - index].components[0].id));
     }
 }
+
+const ordinationBlood = correspondence.find(row => row.mapping_id === "exod-29-20");
+if (ordinationBlood) {
+    assert.deepEqual(ordinationBlood.mt, [20, 21].map(number => `mt/wlc/Exod/29/${number}`));
+    assert.deepEqual(ordinationBlood.lxx, [20, 21].map(number => `lxx/swete/Exod/29/${number}`));
+    const finalPromise = correspondence.find(row => row.mapping_id === "exod-29-45");
+    assert.deepEqual(finalPromise.mt, [45, 46].map(number => `mt/wlc/Exod/29/${number}`));
+    assert.deepEqual(finalPromise.lxx, ["lxx/swete/Exod/29/45"]);
+    const blood = verses.find(verse => verse.id === "lxx/swete/Exod/29/20");
+    const ears = blood.layers.direct.tokens.filter(token => ["ear", "ears"].includes(token.surface));
+    const originalEars = blood.source_tokens.filter(token => ["ὠτὸς", "ὤτων"].includes(token.surface));
+    assert.equal(ears.length, 2);
+    assert.equal(originalEars.length, 2);
+    for (const [index, ear] of ears.entries()) {
+        const active = highlight(blood, ear.id);
+        assert.ok(active.has(originalEars[index].components[0].id));
+        assert.ok(!active.has(originalEars[1 - index].components[0].id));
+    }
+}
