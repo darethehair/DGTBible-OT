@@ -1316,3 +1316,16 @@ if (sinaiAscent) {
         assert.ok(!active.has(sources[1 - index].components[0].id));
     }
 }
+
+const tentContributions = correspondence.find(row => row.mapping_id === "exod-25-6");
+if (tentContributions) {
+    assert.deepEqual(tentContributions.mt, ["mt/wlc/Exod/25/6", "mt/wlc/Exod/25/7"]);
+    assert.deepEqual(tentContributions.lxx, ["lxx/swete/Exod/25/6"]);
+    assert.deepEqual(correspondence.find(row => row.mapping_id === "exod-25-8").lxx, ["lxx/swete/Exod/25/7"]);
+    const cups = correspondence.find(row => row.mapping_id === "exod-25-33");
+    assert.deepEqual(cups.mt, [33, 34, 35].map(number => `mt/wlc/Exod/25/${number}`));
+    assert.deepEqual(cups.lxx, [32, 33, 34, 35].map(number => `lxx/swete/Exod/25/${number}`));
+    const ends = correspondence.find(row => row.mapping_id === "exod-25-39");
+    assert.deepEqual(ends.mt, ["mt/wlc/Exod/25/39", "mt/wlc/Exod/25/40"]);
+    assert.deepEqual(ends.lxx, ["lxx/swete/Exod/25/39"]);
+}
