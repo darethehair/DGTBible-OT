@@ -333,3 +333,7 @@ Pinned hashes, deterministic build, highlight regressions, structural audit and 
 2026-12-03 Exodus 12:1–14, based on main 1cd1f40. Saved this verified section of the long Passover chapter as an interruption-safe checkpoint. Completed all eight layers and separately reviewed the calendar, household lamb, blood and memorial instructions. Preserved the Greek bone prohibition and the Greek “shelter” alongside the Hebrew “pass over.”
 
 Pinned hashes, deterministic build, highlight regressions, structural audit and Genesis protection passed. All 3,653 records and 1,819 mappings validate with zero structural errors or new wide-link candidates. Earlier records, mappings and Daniel compare exactly. Draft status. Resume at Exodus 12:15.
+
+2026-12-03 Exodus 12:15–28, based on main a2fab98. Completed all eight layers and separately reviewed the unleavened bread ordinances and instructions to the elders. Preserved Greek’s future wording and references to blood beside the door, supplied missing connective wording selectively, and recorded omissions and damage in notes.
+
+Pinned hashes, deterministic build, highlight regressions, structural audit and Genesis protection passed. All 3,681 records and 1,833 mappings validate with zero structural errors or new wide-link candidates. The previously pushed section of Exodus 12 compares exactly, as do the earlier chapters and Daniel. Draft status. Resume at Exodus 12:29.
