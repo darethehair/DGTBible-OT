@@ -1426,3 +1426,16 @@ if (withPresence) {
     const meSource = greek.source_tokens.find(token => token.surface === "με");
     assert.ok(highlight(greek, me.id).has(meSource.components[0].id));
 }
+
+const mercyName = verses.find(verse => verse.id === "lxx/swete/Exod/34/6");
+if (mercyName) {
+    const joined = mercyName.source_tokens.find(token => token.components?.length === 2);
+    assert.ok(joined);
+    const god = mercyName.layers.direct.tokens.find(token => token.surface === "God");
+    const compassionate = mercyName.layers.direct.tokens.find(token => token.surface === "compassionate");
+    const [godPart, compassionPart] = joined.components;
+    assert.ok(highlight(mercyName, god.id).has(godPart.id));
+    assert.ok(!highlight(mercyName, god.id).has(compassionPart.id));
+    assert.ok(highlight(mercyName, compassionate.id).has(compassionPart.id));
+    assert.ok(!highlight(mercyName, compassionate.id).has(godPart.id));
+}
