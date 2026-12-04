@@ -121,13 +121,48 @@ html[data-width=wide] .chapter-mode #passages,html[data-width=wide] #chapter-hea
 @media(max-width:560px){.chapter-mode #passages{padding:.3rem .65rem}.chapter-mode .study-card{padding-left:2rem}.passage-nav button{font-size:.78rem;padding:.55rem .45rem}}
 #compact-prose{max-width:66rem;margin:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:1rem 1.25rem;font-family:var(--english-font,Georgia,serif);font-size:calc(1.13rem * var(--english-scale,1));line-height:1.72}#compact-prose.parallel-prose{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}#compact-prose h3{font:700 .85rem system-ui;color:var(--accent)}#compact-prose p{margin:0 0 1em}.continuous-number-toggle{display:flex;align-items:center;gap:.35rem;margin:.6rem 0;font-size:.8rem;color:var(--muted)}.compact-inline-number{display:inline;vertical-align:super;border:0;background:transparent;color:var(--accent);font:700 .68em system-ui;padding:0 .15em;cursor:pointer}.range-mode .study-card{margin:.5rem auto}.range-mode #chapter-heading{margin-bottom:1rem}html[data-width=wide] #compact-prose{max-width:min(100%,max(66rem,80vw))}html[data-width=full] #compact-prose{max-width:none}@media(max-width:600px){#compact-prose.parallel-prose{grid-template-columns:1fr}}
 .project-footer{max-width:66rem;margin:1rem auto;padding:1rem .5rem;text-align:center;font-size:.8rem;line-height:1.7}.project-footer a{color:var(--accent)}
+
+/* Align the application shell and primary controls with the NT reader. */
+body{padding:0 0 1rem}
+.app-header{background:#18251f;color:#fff;border-bottom:3px solid var(--accent2);padding:1.1rem max(1rem,calc((100% - 66rem)/2));margin-bottom:1.2rem}
+.app-brand{display:flex;align-items:center;gap:.9rem}
+.app-brand-text{min-width:0}
+.app-mark{flex:0 0 3.2rem;width:3.2rem;height:3.2rem;border:1px solid #e9d690;border-radius:50%;display:grid;place-items:center;font:700 1rem Georgia,serif;color:#f5dd91}
+.app-title-row{display:flex;align-items:baseline;gap:.55rem;flex-wrap:wrap}
+.app-title-row h1{font:700 1.65rem Georgia,serif;margin:0;display:flex;align-items:baseline;gap:.55rem;flex-wrap:wrap}
+.app-title-row h1 .badge{font:.72rem system-ui,sans-serif!important;font-weight:800!important;letter-spacing:.03em;color:#d9b965;background:transparent;border:1px solid #d9b96555;border-radius:999px;padding:.13rem .42rem;white-space:nowrap}
+#version-status{font:normal .75rem system-ui,sans-serif;white-space:nowrap;color:#e5e7eb}
+#version-status button{margin-inline:.4rem;padding:.2rem .5rem;font:inherit;color:inherit;border:1px solid #ffffff55;border-radius:6px;text-decoration:none}
+.app-brand p{margin:.18rem 0 0;color:#c8d1cc;font-size:.88rem}
+html[data-theme=dark] .app-header{background:#0d0f12}
+@media(prefers-color-scheme:dark){html:not([data-theme=light]) .app-header{background:#0d0f12}}
+html[data-width=wide] .app-header{padding-inline:max(1rem,min(10vw,calc((100% - 66rem)/2)))}
+html[data-width=full] .app-header{padding-inline:1.2rem}
+#reader-controls,#passages,.passage-nav,#source-credits,.project-footer{width:calc(100% - 2rem);margin-inline:auto}
+#source-credits{max-width:66rem}
+#passages .study-card{width:100%}
+.passage-search{display:flex;gap:.5rem;margin-top:.35rem}
+.passage-search input{flex:1;min-width:0;font:1.05rem system-ui,sans-serif;padding:.75rem .85rem;border:1px solid var(--line);border-radius:10px;background:var(--page);color:var(--ink)}
+#find-passage{border:0;border-radius:10px;padding:.72rem 1rem;background:var(--accent);color:white;font:700 .85rem system-ui,sans-serif;text-decoration:none}
+html[data-theme=dark] #find-passage{color:#101820}
+@media(prefers-color-scheme:dark){html:not([data-theme=light]) #find-passage{color:#101820}}
+#passage-status:empty{display:none}
+#navigation{align-items:center;gap:.7rem;margin:.85rem 0 1rem}
+#navigation label{display:flex;align-items:center;gap:.4rem;margin:0}
+#navigation [role=group]{display:flex;gap:.35rem;flex-wrap:wrap}
+#navigation button{padding:.42rem .8rem;background:transparent}
+#navigation button[aria-pressed=true]{background:var(--accent);color:var(--card)}
+#reader-controls input[type=checkbox]{accent-color:var(--accent)}
+@media(max-width:560px){.app-header{padding:.8rem}.app-brand{gap:.6rem}.app-mark{flex-basis:2.6rem;width:2.6rem;height:2.6rem}.app-title-row h1{font-size:1.2rem;gap:.3rem}.app-title-row{gap:.3rem}.app-brand p{font-size:.77rem}#version-status{font-size:.68rem}#reader-controls,#passages,.passage-nav,#source-credits,.project-footer{width:calc(100% - 1rem)}}
+
 </style>
 <script>
 (()=>{const key='dgt-ot-width',root=document.documentElement;let width='standard';try{width=localStorage.getItem(key)||width}catch{};if(!['standard','wide','full'].includes(width))width='standard';root.dataset.width=width;document.addEventListener('DOMContentLoaded',()=>{const select=document.getElementById('width-select');select.value=width;select.addEventListener('change',()=>{root.dataset.width=select.value;try{localStorage.setItem(key,select.value)}catch{}})})})();
 </script>
+<header class="app-header"><div class="app-brand"><div class="app-mark" aria-hidden="true">DGT</div><div class="app-brand-text"><div class="app-title-row"><h1>DGTBible-OT</h1><span id="version-status" hidden aria-live="polite"></span></div><p>Direct translation from the biblical languages</p></div></div></header>
 <form id="reader-controls" hidden>
-<h1>DGTBible-OT</h1><span id="version-status" hidden aria-live="polite" style="font:normal .75rem system-ui;margin-inline:.5rem"><style>#version-status button{margin-inline:.4rem;padding:.2rem .5rem;font:inherit}</style></span><p class="hint">Direct translation from the biblical languages · Experimental preview</p>
-<div class="study-tools"><label>Scripture lookup <input id="passage-query" type="search" placeholder="Genesis 1:1–5"></label><button type="button" id="find-passage">Go</button></div><p id="passage-status" role="status"></p><div id="navigation">
+<div class="lookup-label"><label for="passage-query">Scripture lookup</label></div>
+<div class="passage-search"><input id="passage-query" type="search" placeholder="Genesis 1:1–5"><button type="button" id="find-passage">Go</button></div><p id="passage-status" role="status"></p><div id="navigation">
 <label>Book<select id="book-select"></select></label>
 <label>Chapter<select id="chapter-select"></select></label>
 <label>Verse<select id="verse-select"></select></label>
