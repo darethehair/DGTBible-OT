@@ -1385,3 +1385,16 @@ if (ordinationBlood) {
         assert.ok(!active.has(originalEars[1 - index].components[0].id));
     }
 }
+
+const incenseAtonement = verses.find(verse => verse.id === "mt/wlc/Exod/30/10");
+if (incenseAtonement) {
+    const times = incenseAtonement.layers.direct.tokens.filter(token => token.surface.toLowerCase() === "once");
+    const originals = incenseAtonement.source_tokens.filter(token => token.surface.startsWith("אַחַ"));
+    assert.equal(times.length, 2);
+    assert.equal(originals.length, 2);
+    for (const [index, token] of times.entries()) {
+        const active = highlight(incenseAtonement, token.id);
+        assert.ok(active.has(originals[index].components[0].id));
+        assert.ok(!active.has(originals[1 - index].components[0].id));
+    }
+}
