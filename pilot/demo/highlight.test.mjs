@@ -1204,3 +1204,15 @@ if (seaRetelling) {
     assert.ok(highlight(seaRetelling, horse.id).has(sourceHorse.components[0].id));
     assert.ok(!highlight(seaRetelling, horse.id).has(firstSea.components[0].id));
 }
+
+const handBattle = verses.find(verse => verse.id === "lxx/swete/Exod/17/12");
+if (handBattle) {
+    const passage = correspondence.find(row => row.mapping_id === "exod-17-12");
+    assert.deepEqual(passage.mt, [12, 13, 14, 15, 16].map(number => `mt/wlc/Exod/17/${number}`));
+    assert.deepEqual(passage.lxx, [handBattle.id]);
+    const joshua = handBattle.layers.direct.tokens.find(token => token.surface === "Joshua");
+    const first = handBattle.source_tokens.find(token => token.surface === "Ἰησοῦς");
+    const second = handBattle.source_tokens.find(token => token.surface === "Ἰησοῖ");
+    assert.ok(highlight(handBattle, joshua.id).has(first.components[0].id));
+    assert.ok(!highlight(handBattle, joshua.id).has(second.components[0].id));
+}
