@@ -337,3 +337,7 @@ Pinned hashes, deterministic build, highlight regressions, structural audit and 
 2026-12-03 Exodus 12:15–28, based on main a2fab98. Completed all eight layers and separately reviewed the unleavened bread ordinances and instructions to the elders. Preserved Greek’s future wording and references to blood beside the door, supplied missing connective wording selectively, and recorded omissions and damage in notes.
 
 Pinned hashes, deterministic build, highlight regressions, structural audit and Genesis protection passed. All 3,681 records and 1,833 mappings validate with zero structural errors or new wide-link candidates. The previously pushed section of Exodus 12 compares exactly, as do the earlier chapters and Daniel. Draft status. Resume at Exodus 12:29.
+
+2026-12-03 Exodus 12:29–51, based on main 9ad6c81. Completed all eight layers and separately reviewed the departure, chronology and Passover eligibility. Kept Greek’s references to the captive woman, Canaan and 435 years, Hebrew’s 430 years and explicit departure count, and notes for the damaged Greek clauses. Added positive and negative checks for the occurrence of Canaan.
+
+Pinned hashes, deterministic build, highlight regressions, structural audit and Genesis protection passed. All 3,727 records and 1,856 mappings validate with zero structural errors or new wide-link candidates. Both traditions cover all 51 native verses. Earlier records including Exodus 12:1–28, mappings and Daniel compare exactly. Draft status. Resume at Exodus 13:1.

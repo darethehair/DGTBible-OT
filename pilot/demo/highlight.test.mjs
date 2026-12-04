@@ -1166,3 +1166,16 @@ if (signsToRecount) {
     assert.ok(highlight(signsToRecount, sport.id).has(continuation.components[0].id));
     assert.ok(!highlight(signsToRecount, sport.id).has(joined.components[0].id));
 }
+
+const exodusResidence = verses.find(verse => verse.id === "lxx/swete/Exod/12/40");
+if (exodusResidence) {
+    const hebrew = verses.find(verse => verse.id === "mt/wlc/Exod/12/40");
+    assert.match(hebrew.layers.direct.text, /four hundred and thirty years/);
+    assert.doesNotMatch(hebrew.layers.direct.text, /Canaan/);
+    assert.match(exodusResidence.layers.direct.text, /four hundred and thirty-five years/);
+    const canaan = exodusResidence.layers.direct.tokens.find(token => token.surface === "Canaan");
+    const egyptSource = exodusResidence.source_tokens.find(token => token.surface === "Αἰγύπτῳ");
+    const canaanSource = exodusResidence.source_tokens.find(token => token.surface === "Χανάαν");
+    assert.ok(highlight(exodusResidence, canaan.id).has(canaanSource.components[0].id));
+    assert.ok(!highlight(exodusResidence, canaan.id).has(egyptSource.components[0].id));
+}
