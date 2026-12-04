@@ -329,3 +329,7 @@ Pinned hashes, deterministic build, highlight regressions, structural audit and 
 2026-12-03 Exodus 11:1–10, based on main 9d84cb9. Completed all eight layers and separately reviewed the final plague announcement. Greek includes the secret request for clothing and the Egyptians’ lending. Kept the distinct wording about the dog, Moses’s departure, and the signs. Preserved a joined conjunction and explained the damaged Greek forms and supplied imperative in notes.
 
 Pinned hashes, deterministic build, highlight regressions, structural audit and Genesis protection passed. All 3,625 records and 1,805 mappings validate with zero structural errors or new wide-link candidates. Earlier records, mappings and Daniel compare exactly. Draft status. Resume at Exodus 12:1.
+
+2026-12-03 Exodus 12:1–14, based on main 1cd1f40. Saved this verified section of the long Passover chapter as an interruption-safe checkpoint. Completed all eight layers and separately reviewed the calendar, household lamb, blood and memorial instructions. Preserved the Greek bone prohibition and the Greek “shelter” alongside the Hebrew “pass over.”
+
+Pinned hashes, deterministic build, highlight regressions, structural audit and Genesis protection passed. All 3,653 records and 1,819 mappings validate with zero structural errors or new wide-link candidates. Earlier records, mappings and Daniel compare exactly. Draft status. Resume at Exodus 12:15.
