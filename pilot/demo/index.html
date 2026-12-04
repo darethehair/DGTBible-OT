@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
+<meta name="dgt-deployment" content="__DGT_DEPLOYMENT__">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DGTBible-OT · Experimental study Bible</title>
 <style>
@@ -125,7 +126,7 @@ html[data-width=wide] .chapter-mode #passages,html[data-width=wide] #chapter-hea
 (()=>{const key='dgt-ot-width',root=document.documentElement;let width='standard';try{width=localStorage.getItem(key)||width}catch{};if(!['standard','wide','full'].includes(width))width='standard';root.dataset.width=width;document.addEventListener('DOMContentLoaded',()=>{const select=document.getElementById('width-select');select.value=width;select.addEventListener('change',()=>{root.dataset.width=select.value;try{localStorage.setItem(key,select.value)}catch{}})})})();
 </script>
 <form id="reader-controls" hidden>
-<h1>DGTBible-OT</h1><p class="hint">Direct translation from the biblical languages · Experimental preview</p>
+<h1>DGTBible-OT</h1><span id="version-status" hidden aria-live="polite" style="font:normal .75rem system-ui;margin-inline:.5rem"><style>#version-status button{margin-inline:.4rem;padding:.2rem .5rem;font:inherit}</style></span><p class="hint">Direct translation from the biblical languages · Experimental preview</p>
 <div class="study-tools"><label>Scripture lookup <input id="passage-query" type="search" placeholder="Genesis 1:1–5"></label><button type="button" id="find-passage">Go</button></div><p id="passage-status" role="status"></p><div id="navigation">
 <label>Book<select id="book-select"></select></label>
 <label>Chapter<select id="chapter-select"></select></label>
@@ -173,5 +174,6 @@ University of Leipzig and Digital Divide Data
 </article></div>
 <nav class="passage-nav" hidden><button type="button" data-step="-1">← Previous</button><span data-position></span><button type="button" data-step="1">Next →</button></nav>
 <footer class="project-footer">Experimental study edition · DGTBible-OT · Created by <a href="https://github.com/darethehair" target="_blank" rel="noopener noreferrer">Darethehair</a> with assistance from ChatGPT · <a href="https://github.com/darethehair/DGTBible-OT" target="_blank" rel="noopener noreferrer">GitHub repository</a> · <a href="https://darethehair.github.io/DGTBible/" target="_blank" rel="noopener noreferrer">New Testament app</a></footer>
+<script defer src="./version-check.js"></script>
 <script type="module" src="./reader.mjs"></script>
 </html>

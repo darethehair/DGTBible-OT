@@ -32,9 +32,9 @@ jobs:
       - name: Package experimental preview
         run: |
           mkdir -p preview
-          cp pilot/demo/index.html pilot/demo/reader.mjs pilot/demo/highlight.mjs pilot/demo/verse.json preview/
+          cp pilot/demo/index.html pilot/demo/reader.mjs pilot/demo/highlight.mjs pilot/demo/version-check.js pilot/demo/verse.json preview/
           python - <<'PY'
-          import os
+          import os, json
           from pathlib import Path
           p = Path("preview/index.html")
           html = p.read_text(encoding="utf-8")
@@ -43,7 +43,9 @@ jobs:
           marker = "<h1>DGTBible-OT</h1>"
           assert marker in html, "Missing version header"
           html = html.replace(marker, f'<h1>DGTBible-OT <a class="badge" style="font-family:system-ui,sans-serif;vertical-align:middle;text-decoration:none" title="Exact deployed commit" href="https://github.com/darethehair/DGTBible-OT/commit/{sha}">{version}</a></h1>', 1)
+          html = html.replace("__DGT_DEPLOYMENT__", sha)
           p.write_text(html, encoding="utf-8")
+          Path("preview/version.json").write_text(json.dumps({"commit":sha,"version":version}), encoding="utf-8")
           PY
           cp sources/pilot-lock.json preview/
           cp pilot/README.md preview/README.md
