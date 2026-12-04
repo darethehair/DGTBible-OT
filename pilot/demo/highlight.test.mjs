@@ -1416,3 +1416,13 @@ if (wineShouts) {
     assert.ok(active.has(compound.components[1].id));
     assert.ok(!active.has(compound.components[0].id));
 }
+
+const withPresence = verses.find(verse => verse.id === "mt/wlc/Exod/33/15");
+if (withPresence) {
+    const greek = verses.find(verse => verse.id === "lxx/swete/Exod/33/15");
+    assert.match(withPresence.layers.direct.text, /bring us up/);
+    assert.match(greek.layers.direct.text, /bring me up/);
+    const me = greek.layers.direct.tokens.find(token => token.surface === "me");
+    const meSource = greek.source_tokens.find(token => token.surface === "με");
+    assert.ok(highlight(greek, me.id).has(meSource.components[0].id));
+}
