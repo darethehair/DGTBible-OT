@@ -365,3 +365,7 @@ Pinned hashes, deterministic build, highlight regressions, structural audit and 
 2026-12-03 Exodus 18:1–27, based on main d754cca. Authored and separately reviewed all eight layers. Preserved the Greek report of Jethro’s arrival, the sword versus hand distinction, and the difference between dishonest gain and pride. Grouped 18:17–18 across both traditions because the counsel begins at different verse boundaries, with an exact correspondence regression.
 
 Pinned hashes, deterministic build, highlight regressions, structural audit and Genesis protection passed across 4,041 records and 2,009 mappings. Zero structural errors and 20 inherited wide links. Earlier records, mappings and Daniel compare exactly. Draft status. Resume at Exodus 19:1.
+
+2026-12-03 Exodus 19:1–25, based on main 835a7d5. Authored and separately reviewed all eight layers. Preserved the kingdom of priests and royal priesthood, mountain and heaven as origins of the call, and the different descriptions of the trumpet and the trembling. Used narrow heading recognition and a regression for the nonlexical XX marker at the end of the pinned Greek chapter.
+
+Pinned hashes, deterministic build, highlight regressions, structural audit and Genesis protection passed across 4,091 records and 2,034 mappings. Zero structural errors and 20 inherited wide links. Earlier records, mappings and Daniel compare exactly. Draft status. Resume at Exodus 20:1.

@@ -1222,3 +1222,11 @@ if (jethroAdvice) {
     assert.deepEqual(jethroAdvice.mt, ["mt/wlc/Exod/18/17", "mt/wlc/Exod/18/18"]);
     assert.deepEqual(jethroAdvice.lxx, ["lxx/swete/Exod/18/17", "lxx/swete/Exod/18/18"]);
 }
+
+const sinaiBoundary = verses.find(verse => verse.id === "lxx/swete/Exod/19/25");
+if (sinaiBoundary) {
+    assert.match(sinaiBoundary.source_text, / XX$/);
+    const heading = sinaiBoundary.source_tokens.find(token => token.surface.trim() === "XX");
+    assert.deepEqual(heading.components, []);
+    assert.ok(!sinaiBoundary.layers.transliteration.tokens.some(token => token.surface === "XX"));
+}
