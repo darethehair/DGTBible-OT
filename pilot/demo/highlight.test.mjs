@@ -1406,3 +1406,13 @@ if (tabernacleInventory) {
     const lxx = verses.find(verse => verse.id === "lxx/swete/Exod/31/8");
     assert.match(lxx.layers.direct.text, /^the altars/);
 }
+
+const wineShouts = verses.find(verse => verse.id === "lxx/swete/Exod/32/18");
+if (wineShouts) {
+    const compound = wineShouts.source_tokens.find(token => token.surface === "ἐξαρχόντωνοἴνου");
+    const wine = wineShouts.layers.direct.tokens.find(token => token.surface === "wine");
+    assert.equal(compound.components.length, 2);
+    const active = highlight(wineShouts, wine.id);
+    assert.ok(active.has(compound.components[1].id));
+    assert.ok(!active.has(compound.components[0].id));
+}
