@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LAYERS = ("transliteration", "literal", "direct")
 BOOKS = json.loads((ROOT / "sources/books.json").read_text(encoding="utf-8"))
 BOOK_SLUGS = {b["code"]: b["slug"] for b in BOOKS}
-EXODUS_ATTACHED_HEADINGS = {(5, 1): "V", (6, 1): "VI"}
+EXODUS_ATTACHED_HEADINGS = {(5, 1): "V", (6, 1): "VI", (16, 1): "XVI"}
 EXODUS_STANDALONE_HEADINGS = {(4, 31, "V"), (5, 23, "VI"), (6, 30, "VII"), (7, 1, "VII"), (8, 18, "F"), (8, 21, "2"), (12, 31, "F"), (15, 27, "XVI")}
 
 def artifact_name(book, corpus):
