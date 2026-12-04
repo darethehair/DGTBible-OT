@@ -317,3 +317,7 @@ Pinned hashes, deterministic build, highlight regressions, structural audit and 
 2026-12-03 Exodus 8:1–28 in WLC and 8:5–32 in Swete, based on main 32ed2ce. Completed all eight layers and separately reviewed the frogs, gnats and swarms. Kept Greek’s repeated rise of the frogs and the distinction between Hebrew swarms and Greek dog flies. Documented the damaged fragments and retained the isolated markers in the Greek original.
 
 Pinned hashes, deterministic build, highlight regressions, structural audit and Genesis protection passed. All 3,477 records and 1,731 mappings validate with zero structural errors. Earlier records, mappings and Daniel compare exactly. Draft status. Resume at Exodus 9:1 in both traditions.
+
+2026-12-03 Exodus 9:1–35, based on main 6f0a6d3. Completed all eight layers and separately reviewed the livestock plague, boils and hail. Preserved the distinct Greek imperative and future wording, the hand and staff difference, and Greek’s additional references to fire and rain. Documented incomplete phrases in notes.
+
+Pinned hashes, deterministic build, highlight regressions, structural audit and Genesis protection passed. All 3,547 records and 1,766 mappings validate with zero structural errors. The audit surfaced one new reviewed wide link at MT 9:15, where a single inflected verb renders “you would have been wiped out.” Earlier records, mappings and Daniel compare exactly. Draft status. Resume at Exodus 10:1.
