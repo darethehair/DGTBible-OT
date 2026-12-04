@@ -1300,3 +1300,19 @@ if (covenantRefrains) {
         assert.ok(!active.has(voices[1 - index].components[0].id));
     }
 }
+
+const sinaiAscent = correspondence.find(row => row.mapping_id === "exod-24-12");
+if (sinaiAscent) {
+    assert.deepEqual(sinaiAscent.mt, [12, 13, 14, 15, 16, 17, 18].map(number => `mt/wlc/Exod/24/${number}`));
+    assert.deepEqual(sinaiAscent.lxx, ["lxx/swete/Exod/24/12"]);
+    const passage = verses.find(verse => verse.id === sinaiAscent.lxx[0]);
+    const joshua = passage.layers.direct.tokens.filter(token => token.surface === "Joshua");
+    const sources = passage.source_tokens.filter(token => token.surface === "Ἰησοῦς");
+    assert.equal(joshua.length, 2);
+    assert.equal(sources.length, 2);
+    for (const index of [0, 1]) {
+        const active = highlight(passage, joshua[index].id);
+        assert.ok(active.has(sources[index].components[0].id));
+        assert.ok(!active.has(sources[1 - index].components[0].id));
+    }
+}
