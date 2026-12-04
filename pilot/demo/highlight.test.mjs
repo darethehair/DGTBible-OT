@@ -1329,3 +1329,13 @@ if (tentContributions) {
     assert.deepEqual(ends.mt, ["mt/wlc/Exod/25/39", "mt/wlc/Exod/25/40"]);
     assert.deepEqual(ends.lxx, ["lxx/swete/Exod/25/39"]);
 }
+
+const northFrames = verses.find(verse => verse.id === "lxx/swete/Exod/26/18");
+if (northFrames) {
+    const southFrames = verses.find(verse => verse.id === "mt/wlc/Exod/26/18");
+    assert.match(northFrames.layers.direct.text, /north/);
+    assert.match(southFrames.layers.direct.text, /south/);
+    const north = northFrames.layers.direct.tokens.find(token => token.surface === "north");
+    const source = northFrames.source_tokens.find(token => token.surface === "βορρᾶν");
+    assert.ok(highlight(northFrames, north.id).has(source.components[0].id));
+}
