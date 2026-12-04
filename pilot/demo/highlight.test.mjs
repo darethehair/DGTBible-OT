@@ -1459,3 +1459,11 @@ if (tentConstruction) {
     const verse = verses.find(row => row.id === "lxx/swete/Exod/36/1");
     assert.equal(verse.source_tokens.find(token => token.surface === "XXXVI").kind, "punctuation");
 }
+
+const arkConstruction = correspondence.find(row => row.mapping_id === "exod-37-1");
+if (arkConstruction) {
+    assert.deepEqual(arkConstruction.lxx, ["lxx/swete/Exod/38/1"]);
+    const vessels = correspondence.find(row => row.mapping_id === "exod-37-10");
+    assert.deepEqual(vessels.lxx, [9, 10, 11, 12].map(number => `lxx/swete/Exod/38/${number}`));
+    assert.equal(vessels.mt.length, 7);
+}
