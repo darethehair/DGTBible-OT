@@ -1278,3 +1278,12 @@ if (livestockTheft) {
     assert.ok(highlight(theft, compensation.id).has(word.components[0].id));
     assert.ok(!highlight(theft, compensation.id).has(word.components[1].id));
 }
+
+const firstBreakIn = correspondence.find(row => row.mapping_id === "exod-22-1");
+if (firstBreakIn) {
+    for (let number = 1; number <= 30; number += 1) {
+        const passage = correspondence.find(row => row.mapping_id === `exod-22-${number}`);
+        assert.deepEqual(passage.mt, [`mt/wlc/Exod/22/${number}`]);
+        assert.deepEqual(passage.lxx, [`lxx/swete/Exod/22/${number + 1}`]);
+    }
+}
