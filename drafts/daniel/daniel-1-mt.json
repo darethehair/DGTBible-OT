@@ -1,0 +1,200 @@
+{
+  "1": {
+    "transliteration": "bi|šnaṯ|šālôš|lə|malḵûṯ|yəhôyāqîm|meleḵ|yəhûḏāh|bāʾ|nəḇûḵaḏneʾṣṣar|meleḵ|bāḇel|yərûšālayim|wa|yāṣar|ʿālê|hā",
+    "literal": "in|year of|three|of|reign of|Jehoiakim|king of|Judah|came|Nebuchadnezzar|king of|Babylon|Jerusalem|and|he besieged|against|it",
+    "direct": "1:In|+:the~English article|3:third|2:year|4:of|+:the~English article|5:reign of|6:Jehoiakim|,|7:king of|8:Judah|,|10:Nebuchadnezzar|,|11:king of|12:Babylon|,|9:came|+:to~English marks destination|13:Jerusalem|14:and|15:besieged|17:it|.",
+    "omit": {
+      "16": "English siege verb takes a direct object"
+    }
+  },
+  "2": {
+    "transliteration": "wa|yyittēn|ʾăḏōnā|y|bə|yāḏ|ô|ʾeṯ|yəhôyāqîm|meleḵ|yəhûḏāh|û|mi|qəṣāṯ|kəlê|ḇêṯ|hā|ʾĕlōhîm|wa|yəḇîʾē|m|ʾereṣ|šinʿār|bêṯ|ʾĕlōhāy|w|wə|ʾeṯ|ha|kēlîm|hēḇîʾ|bêṯ|ʾôṣar|ʾĕlōhāy|w",
+    "literal": "and|gave|Lord|my|in|hand|his|~Object marker|Jehoiakim|king of|Judah|and|from|some|vessels of|house of|the|God|and|he brought|them|land of|Shinar|house of|god|his|and|~Object marker|the|vessels|he brought|house of|treasury of|god|his",
+    "direct": "1:And|+:the~English article|3:Lord|2:gave|9:Jehoiakim|,|10:king of|11:Judah|,|12:and|14:some|13:of|+:the~English article|15:vessels of|+:the~English article|16:house of|18:God|5:into|7:his|6:hand|.|19:And|20:he brought|21:them|+:to the~English marks destination and definiteness|22:land of|23:Shinar|,|+:to the~English marks the second destination|24:house of|26:his|25:god|,|27:and|31:he brought|29:the|30:vessels|+:into the~English marks destination and definiteness|32,33:treasury of|35:his|34:god|.",
+    "omit": {
+      "8": "Object marker",
+      "28": "Object marker",
+      "4": "English uses the title Lord and the name God without the Hebrew suffix or article",
+      "17": "English uses the title Lord and the name God without the Hebrew suffix or article"
+    }
+  },
+  "3": {
+    "transliteration": "wa|yyōʾmer|ha|mmeleḵ|lə|ʾašpənaz|raḇ|sārîsāy|w|lə|hāḇîʾ|mi|bənê|yiśrāʾēl|û|mi|zzeraʿ|ha|mməlûḵā|û|min|ha|partəmîm",
+    "literal": "and|said|the|king|to|Ashpenaz|chief of|eunuchs|his|to|bring|from|sons of|Israel|and|from|seed of|the|royalty|and|from|the|nobles",
+    "direct": "1:And|3:the|4:king|2:told|6:Ashpenaz|,|9:his|7:chief|8:eunuch|,|10:to|11:bring|+:some~English expresses the partitive|12:from|+:the~English article|13:sons of|14:Israel|,|15:and|16:from|18:the|19:royal|17:family|20:and|21:from|22:the|23:nobles|,",
+    "omit": {
+      "5": "English speech verb takes a direct object"
+    }
+  },
+  "4": {
+    "transliteration": "yəlāḏîm|ʾăšer|ʾên|bā|hem|kol|mûm|wə|ṭôḇê|marʾeh|û|maśkîlîm|bə|ḵol|ḥoḵmāh|wə|yōḏəʿê|ḏaʿaṯ|û|məḇînê|maddāʿ|wa|ʾăšer|kōaḥ|bā|hem|la|ʿămōḏ|bə|hêḵal|ha|mmeleḵ|û|la|lamməḏā|m|sēp̄er|û|ləšôn|kaśdîm",
+    "literal": "young men|who|without|in|them|any|defect|and|good of|appearance|and|skilled|in|all|wisdom|and|knowing|knowledge|and|understanding|learning|and|who|strength|in|them|to|stand|in|palace of|the|king|and|to|teach|them|writing|and|language of|Chaldeans",
+    "direct": "1:young men|3:without|6:any|7:defect|,|8:and|9,10:good-looking|,|11:and|12:skilled|13:in|14:all|15:wisdom|,|16:and|17:well versed in|18:knowledge|,|19:and|20:grasping|21:learning|,|22:and|23:who|+:were~English supplies the copula|24:able|27:to|28:serve|29:in|+:the~English article|30:palace of|31:the|32:king|.|33:And|+:he was~English supplies the continuing subject and auxiliary|34:to|35:teach|36:them|+:the~English article|37:literature|38:and|39:language of|+:the~English article|40:Chaldeans|.",
+    "omit": {
+      "2": "English uses adjectives and a possessive verb",
+      "4": "English uses adjectives and a possessive verb",
+      "5": "English uses adjectives and a possessive verb",
+      "25": "English uses adjectives and a possessive verb",
+      "26": "English uses adjectives and a possessive verb"
+    },
+    "export_readings": true,
+    "notes": [
+      "The pinned written form for “defect” is unpointed. The Roman rendering follows the supplied reading tradition."
+    ]
+  },
+  "5": {
+    "transliteration": "wa|yəman|lā|hem|ha|mmeleḵ|dəḇar|yôm|bə|yôm|ô|mi|paṯ|bag|ha|mmeleḵ|û|mi|yên|mištāy|w|û|lə|ḡaddəlā|m|šānîm|šālôš|û|mi|qəṣāṯā|m|yaʿamḏû|li|p̄ənê|ha|mmeleḵ",
+    "literal": "and|assigned|to|them|the|king|portion of|day|in|day|its|from|food|portion|the|king|and|from|wine of|drinking|his|and|to|raise|them|years|three|and|from|end|their|they would stand|before|face of|the|king",
+    "direct": "1:And|5:the|6:king|2:assigned|3:to|4:them|+:a~English article|8:daily|7:portion|12:from|15:the|16:king’s|13,14:food|17:and|18:from|+:the~English article|19:wine|21:he|20:drank|.|22:And|+:they were~English supplies the subject and auxiliary|23:to|24:be trained|+:for~English marks duration|27:three|26:years|.|28:And|29:at|+:the~English article|30:end|31:of that time|,|32:they would stand|33,34:before|35:the|36:king|.",
+    "omit": {
+      "9": "English uses one daily modifier for the distributive expression and omits the training object after passivization",
+      "10": "English uses one daily modifier for the distributive expression and omits the training object after passivization",
+      "11": "English uses one daily modifier for the distributive expression and omits the training object after passivization",
+      "25": "English passivization represents the object as the subject"
+    }
+  },
+  "6": {
+    "transliteration": "wa|yəhî|ḇā|hem|mi|bənê|yəhûḏāh|dāniyyēʾl|ḥănanyā|mîšāʾēl|wa|ʿăzaryā",
+    "literal": "and|there were|among|them|from|sons of|Judah|Daniel|Hananiah|Mishael|and|Azariah",
+    "direct": "1:And|3:among|4:them|2:there were|8:Daniel|,|9:Hananiah|,|10:Mishael|,|11:and|12:Azariah|,|5:from|+:the~English article|6:sons of|7:Judah|.",
+    "omit": {}
+  },
+  "7": {
+    "transliteration": "wa|yyāśem|lā|hem|śar|ha|ssārîsîm|šēmôṯ|wa|yyāśem|lə|ḏāniyyēʾl|bēlṭəšaʾṣṣar|wə|la|ḥănanyā|šaḏraḵ|û|lə|mîšāʾēl|mêšaḵ|wə|la|ʿăzaryā|ʿăḇēḏ|nəḡô",
+    "literal": "and|assigned|to|them|chief of|the|eunuchs|names|and|he assigned|to|Daniel|Belteshazzar|and|to|Hananiah|Shadrach|and|to|Mishael|Meshach|and|to|Azariah|Abed|Nego",
+    "direct": "1:And|+:the~English article|5:chief of|6:the|7:eunuchs|2:assigned|8:names|3:to|4:them|.|9:And|10:he gave the names|13:Belteshazzar|11:to|12:Daniel|,|17:Shadrach|15:to|16:Hananiah|,|21:Meshach|19:to|20:Mishael|,|22:and|25:Abed|26:Nego|23:to|24:Azariah|.",
+    "omit": {
+      "14": "English list punctuation",
+      "18": "English list punctuation"
+    }
+  },
+  "8": {
+    "transliteration": "wa|yyāśem|dāniyyēʾl|ʿal|libb|ô|ʾăšer|lōʾ|yiṯgāʾal|bə|p̄aṯbaḡ|ha|mmeleḵ|û|ḇə|yên|mištāy|w|wa|yəḇaqqēš|mi|śśar|ha|ssārîsîm|ʾăšer|lōʾ|yiṯgāʾāl",
+    "literal": "and|he set|Daniel|upon|heart|his|that|not|he would defile himself|with|portion of food of|the|king|and|with|wine of|drinking|his|and|he requested|from|chief of|the|eunuchs|that|not|he would defile himself",
+    "direct": "1:But|3:Daniel|2,4,5,6:resolved|7:that|9:he would|8:not|9:defile himself|10:with|12:the|13:king’s|11:food|14:or|15:with|+:the~English article|16:wine|18:he|17:drank|.|19:And|20:he requested|21:from|+:the~English article|22:chief of|23:the|24:eunuchs|+:permission~English supplies the understood object of the request|25:that|27:he might|26:not|27:defile himself|.",
+    "omit": {}
+  },
+  "9": {
+    "transliteration": "wa|yyittēn|hā|ʾĕlōhîm|ʾeṯ|dāniyyēʾl|lə|ḥeseḏ|û|lə|raḥămîm|li|p̄ənê|śar|ha|ssārîsîm",
+    "literal": "and|gave|the|God|~Object marker|Daniel|for|favor|and|for|compassion|before|face of|chief of|the|eunuchs",
+    "direct": "1:And|4:God|2:gave|6:Daniel|8:favor|9:and|11:compassion|12,13:in the sight of|+:the~English article|14:chief of|15:the|16:eunuchs|.",
+    "omit": {
+      "5": "Object marker",
+      "3": "English name and double-object construction",
+      "7": "English name and double-object construction",
+      "10": "English name and double-object construction"
+    }
+  },
+  "10": {
+    "transliteration": "wa|yyōʾmer|śar|ha|ssārîsîm|lə|ḏāniyyēʾl|yārēʾ|ʾănî|ʾeṯ|ʾăḏōnî|y|ha|mmeleḵ|ʾăšer|minnā|ʾeṯ|maʾăḵal|ḵem|wə|ʾeṯ|mištê|ḵem|ʾăšer|lā|mmā|yirʾeh|ʾeṯ|pənê|ḵem|zōʿăp̄îm|min|ha|yəlāḏîm|ʾăšer|kə|ḡîl|ḵem|wə|ḥiyyaḇtem|ʾeṯ|rōʾšî|y|la|mmeleḵ",
+    "literal": "and|said|chief of|the|eunuchs|to|Daniel|fear|I|~Object marker|lord|my|the|king|who|appointed|~Object marker|food|your|and|~Object marker|drink|your|who|for|what|would he see|~Object marker|faces|your|looking troubled|than|the|young men|who|like|age|your|and|you would make liable|~Object marker|head|my|to the|king",
+    "direct": "1:And|+:the~English article|3:chief of|4:the|5:eunuchs|2:said|6:to|7:Daniel|,|9:I|8:fear|12:my|11:lord|,|13:the|14:king|,|15:who|16:appointed|19:your|18:food|20:and|23:your|22:drink|.|25,26:Why|27:would he see|30:your|29:faces|31:looking worse|32:than|+:those of~English supplies the basis for comparison|33:the|34:young men|35:who|+:are~English copula|36:of|38:your|37:age|?|39:Then|40:you would put|43:my|42:head|+:at risk~English supplies the complement of the causative idiom|44:before the|45:king|.",
+    "omit": {
+      "10": "Object marker",
+      "17": "Object marker",
+      "21": "Object marker",
+      "28": "Object marker",
+      "41": "Object marker",
+      "24": "English replaces the connector with sentence punctuation"
+    }
+  },
+  "11": {
+    "transliteration": "wa|yyōʾmer|dāniyyēʾl|ʾel|ha|mmelṣar|ʾăšer|minnā|śar|ha|ssārîsîm|ʿal|dāniyyēʾl|ḥănanyā|mîšāʾēl|wa|ʿăzaryā",
+    "literal": "and|said|Daniel|to|the|overseer|whom|appointed|chief of|the|eunuchs|over|Daniel|Hananiah|Mishael|and|Azariah",
+    "direct": "1:Then|3:Daniel|2:said|4:to|5:the|6:overseer|7:whom|+:the~English article|9:chief of|10:the|11:eunuchs|8:appointed|12:over|13:Daniel|,|14:Hananiah|,|15:Mishael|,|16:and|17:Azariah|:",
+    "omit": {}
+  },
+  "12": {
+    "transliteration": "nas|nāʾ|ʾeṯ|ʿăḇāḏe|ḵā|yāmîm|ʿăśārā|wə|yittənū|lā|nū|min|ha|zzērōʿîm|wə|nōʾḵəlā|û|mayim|wə|ništeh",
+    "literal": "test|please|~Object marker|servants|your|days|ten|and|let them give|to|us|from|the|seeds|and|let us eat|and|water|and|let us drink",
+    "direct": "2:Please|1:test|5:your|4:servants|+:for~English marks duration|7:ten|6:days|.|8:And|9:let them give|10:to|11:us|12:some of|13:the|14:plant food|16:to eat|17:and|18:water|20:to drink|.",
+    "omit": {
+      "3": "Object marker",
+      "15": "English uses parallel infinitives",
+      "19": "English uses parallel infinitives"
+    },
+    "notes": [
+      "The expression denotes food grown from seed; it does not specify a particular crop."
+    ]
+  },
+  "13": {
+    "transliteration": "wə|yērāʾû|lə|p̄āne|ḵā|marʾê|nū|û|marʾēh|ha|yəlāḏîm|hā|ʾōḵəlîm|ʾēṯ|paṯbaḡ|ha|mmeleḵ|wə|ḵa|ʾăšer|tirʾe|ʿăśēh|ʿim|ʿăḇāḏe|ḵā",
+    "literal": "and|let be seen|before|face of|you|appearance|our|and|appearance of|the|young men|the ones|eating|~Object marker|portion of food of|the|king|and|as|which|you see|do|with|servants|your",
+    "direct": "1:And|2:look at|7:our|6:appearance|8:and|+:the~English article|9:appearance of|10:the|11:young men|12:who|13:eat|16:the|17:king’s|15:food|,|18:and|22:do|23:with|25:your|24:servants|19:as|21:you see|.",
+    "omit": {
+      "14": "Object marker",
+      "3": "English active imperative and comparative clause",
+      "4": "English active imperative and comparative clause",
+      "5": "English active imperative and comparative clause",
+      "20": "English active imperative and comparative clause"
+    }
+  },
+  "14": {
+    "transliteration": "wa|yyišmaʿ|lā|hem|la|ddāḇār|ha|zzeh|wa|yənassē|m|yāmîm|ʿăśārā",
+    "literal": "and|he listened|to|them|in the|matter|the|this|and|he tested|them|days|ten",
+    "direct": "1:And|2:he listened|3:to|4:them|5:in|8:this|6:matter|9:and|10:he tested|11:them|+:for~English marks duration|13:ten|12:days|.",
+    "omit": {
+      "7": "English demonstrative marks definiteness"
+    }
+  },
+  "15": {
+    "transliteration": "û|mi|qəṣāṯ|yāmîm|ʿăśārā|nirʾâ|marʾê|hem|ṭôḇ|û|ḇərîʾê|bāśār|min|kol|ha|yəlāḏîm|hā|ʾōḵəlîm|ʾēṯ|paṯbaḡ|ha|mmeleḵ",
+    "literal": "and|from|end|days|ten|appeared|appearance|their|good|and|healthy of|flesh|than|all|the|young men|the ones|eating|~Object marker|portion of food of|the|king",
+    "direct": "1:And|2:at|+:the~English article|3:end of|5:ten|4:days|,|8:they|6:looked|9:better|10:and|11:fuller|12:in flesh|13:than|14:all|15:the|16:young men|17:who|18:ate|21:the|22:king’s|20:food|.",
+    "omit": {
+      "19": "Object marker",
+      "7": "English carries the visual sense in looked"
+    }
+  },
+  "16": {
+    "transliteration": "wa|yəhî|ha|mmelṣar|nōśēʾ|ʾeṯ|paṯbāḡā|m|wə|yên|mištê|hem|wə|nōṯēn|lā|hem|zērəʿōnîm",
+    "literal": "and|it was|the|overseer|taking away|~Object marker|portion of food|their|and|wine of|drinking|their|and|giving|to|them|seeds",
+    "direct": "1:So|3:the|4:overseer|2:kept|5:taking away|8:their|7:food|9:and|+:the~English article|10:wine|12:they|11:were to drink|13:and|14:giving|15:to|16:them|17:plant food|.",
+    "omit": {
+      "6": "Object marker"
+    }
+  },
+  "17": {
+    "transliteration": "wə|ha|yəlāḏîm|hā|ʾēlle|ʾarbaʿtā|m|nāṯan|lā|hem|hā|ʾĕlōhîm|maddāʿ|wə|haśkēl|bə|ḵol|sēp̄er|wə|ḥoḵmāh|wə|ḏāniyyēʾl|hēḇîn|bə|ḵol|ḥāzôn|wa|ḥălōmôṯ",
+    "literal": "and|the|young men|the|these|four of|them|gave|to|them|the|God|knowledge|and|insight|in|all|writing|and|wisdom|and|Daniel|understood|in|all|vision|and|dreams",
+    "direct": "1:And|12:God|8:gave|5:these|6:four|3:young men|13:knowledge|14:and|15:insight|16:in|17:all|18:literature|19:and|20:wisdom|.|21:And|22:Daniel|23:understood|25:all|26:visions|27:and|28:dreams|.",
+    "omit": {
+      "2": "English demonstrative, fronted recipients, proper name, and transitive verb",
+      "4": "English demonstrative, fronted recipients, proper name, and transitive verb",
+      "7": "English demonstrative, fronted recipients, proper name, and transitive verb",
+      "9": "English demonstrative, fronted recipients, proper name, and transitive verb",
+      "10": "English demonstrative, fronted recipients, proper name, and transitive verb",
+      "11": "English demonstrative, fronted recipients, proper name, and transitive verb",
+      "24": "English demonstrative, fronted recipients, proper name, and transitive verb"
+    }
+  },
+  "18": {
+    "transliteration": "û|lə|mi|qəṣāṯ|ha|yyāmîm|ʾăšer|ʾāmar|ha|mmeleḵ|la|hăḇîʾā|m|wa|yəḇîʾē|m|śar|ha|ssārîsîm|li|p̄ənê|nəḇuḵaḏneṣṣar",
+    "literal": "and|at|from|end|the|days|which|said|the|king|to|bring|them|and|brought|them|chief of|the|eunuchs|before|face of|Nebuchadnezzar",
+    "direct": "1:And|2:at|+:the~English article|4:close of|5:the|6:days|7:when|9:the|10:king|8:had said|11:to|12:bring|13:them|+:in~English marks movement toward the court|,|+:the~English article|17:chief of|18:the|19:eunuchs|15:brought|16:them|20,21:before|22:Nebuchadnezzar|.",
+    "omit": {
+      "3": "English temporal clause and resumed conjunction",
+      "14": "English temporal clause and resumed conjunction"
+    }
+  },
+  "19": {
+    "transliteration": "wa|yəḏabbēr|ʾittā|m|ha|mmeleḵ|wə|lōʾ|nimṣāʾ|mi|kullā|m|kə|ḏāniyyēʾl|ḥănanyā|mîšāʾēl|wa|ʿăzaryā|wa|yaʿamḏû|li|p̄ənê|ha|mmeleḵ",
+    "literal": "and|spoke|with|them|the|king|and|not|was found|from|all|them|like|Daniel|Hananiah|Mishael|and|Azariah|and|they stood|before|face of|the|king",
+    "direct": "1:And|5:the|6:king|2:spoke|3:with|4:them|,|7:and|8:none|9:was found|10:among|11:all|12:of them|13:like|14:Daniel|,|15:Hananiah|,|16:Mishael|,|17:and|18:Azariah|.|19:So|20:they entered service|21,22:before|23:the|24:king|.",
+    "omit": {}
+  },
+  "20": {
+    "transliteration": "wə|ḵol|dəḇar|ḥāḵmaṯ|bînā|ʾăšer|biqqēš|mē|hem|ha|mmeleḵ|wa|yyimṣāʾē|m|ʿeśer|yāḏôṯ|ʿal|kol|ha|ḥarṭummîm|hā|ʾaššāp̄îm|ʾăšer|bə|ḵol|malḵûṯ|ô",
+    "literal": "and|every|matter of|wisdom of|understanding|that|inquired|from|them|the|king|and|found|them|ten|parts|above|all|the|magicians|the|enchanters|who|in|all|kingdom|his",
+    "direct": "1:And|+:in~English marks the scope of comparison|2:every|3:matter of|4:wise|5:understanding|6:that|10:the|11:king|7:asked|9:them|8:about|,|13:he found|14:them|15:ten|16:times|17:better than|18:all|19:the|20:magicians|+:and~English coordinates the two groups|21:the|22:enchanters|23:who|+:were~English copula|24:in|25:all|27:his|26:kingdom|.",
+    "omit": {
+      "12": "English temporal construction"
+    }
+  },
+  "21": {
+    "transliteration": "wa|yəhî|dāniyyēʾl|ʿaḏ|šnaṯ|ʾaḥaṯ|lə|kôreš|ha|mmeleḵ",
+    "literal": "and|was|Daniel|until|year of|one|of|Cyrus|the|king",
+    "direct": "1:And|3:Daniel|2:remained|4:until|+:the~English article|6:first|5:year|7:of|8:Cyrus|9:the|10:king|.",
+    "omit": {}
+  }
+}
