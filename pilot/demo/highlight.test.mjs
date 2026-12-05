@@ -1482,3 +1482,29 @@ if (sanctuaryGold) {
     assert.ok(active.has(twenty[1].components[0].id));
     assert.ok(!active.has(twenty[0].components[0].id));
 }
+
+const priestlyGarments = correspondence.find(row => row.mapping_id === "exod-39-1");
+if (priestlyGarments) {
+    assert.deepEqual(priestlyGarments.lxx, ["lxx/swete/Exod/36/8"]);
+    const attachments = correspondence.find(row => row.mapping_id === "exod-39-16");
+    assert.equal(attachments.mt.length, 6);
+    assert.deepEqual(attachments.lxx, Array.from({length: 7}, (_, index) => `lxx/swete/Exod/36/${index + 23}`));
+    const completion = correspondence.find(row => row.mapping_id === "exod-39-32");
+    assert.deepEqual(completion.lxx, [11, 12, 13].map(number => `lxx/swete/Exod/39/${number}`));
+
+    const hem = verses.find(row => row.id === "mt/wlc/Exod/39/26");
+    const bells = hem.layers.direct.tokens.filter(token => token.surface === "bell");
+    const originals = hem.source_tokens.filter(token => token.surface.startsWith("פַּעֲמֹ"));
+    assert.equal(bells.length, 2);
+    assert.equal(originals.length, 2);
+    for (const [index, bell] of bells.entries()) {
+        const active = highlight(hem, bell.id);
+        assert.ok(active.has(originals[index].components[0].id));
+        assert.ok(!active.has(originals[1 - index].components[0].id));
+    }
+    const sweteHem = verses.find(row => row.id === "lxx/swete/Exod/36/34");
+    assert.equal(sweteHem.layers.direct.tokens.filter(token => token.surface === "bell").length, 1);
+    const cords = verses.find(row => row.id === "lxx/swete/Exod/36/25");
+    assert.equal(cords.source_tokens.find(token => token.surface.trim() === "(18)").kind, "punctuation");
+    assert.doesNotMatch(cords.layers.transliteration.text, /\(18\)/u);
+}
