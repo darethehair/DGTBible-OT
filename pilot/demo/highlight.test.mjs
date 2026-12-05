@@ -1584,3 +1584,24 @@ if (danielStone) {
     assert.ok(active.has(mountainSource.components[0].id));
     assert.ok(!active.has(stone.components[0].id));
 }
+
+const furnace = correspondence.find(row => row.mapping_id === "dan-3-24");
+if (furnace) {
+    assert.deepEqual(furnace.mt, ["mt/wlc/Dan/3/24"]);
+    assert.deepEqual(furnace.lxx, ["lxx/swete-old-greek/Dan/3/91"]);
+    const greek = verses.filter(verse => verse.id.startsWith("lxx/swete-old-greek/Dan/3/"));
+    assert.equal(greek.length, 33);
+    assert.deepEqual(greek.map(verse => +verse.id.split("/")[4]),
+        [...Array.from({length: 23}, (_, index) => index + 1),
+         ...Array.from({length: 10}, (_, index) => index + 91)]);
+    const escape = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/3/92");
+    const mt = verses.find(verse => verse.id === "mt/wlc/Dan/3/25");
+    assert.match(mt.layers.direct.text, /son of gods/);
+    assert.match(escape.layers.direct.text, /angel of God/);
+    const angel = escape.layers.direct.tokens.find(token => token.surface === "angel");
+    const angelSource = escape.source_tokens.find(token => token.surface === "ἀγγέλου");
+    const godSource = escape.source_tokens.find(token => token.surface === "θεοῦ");
+    const active = highlight(escape, angel.id);
+    assert.ok(active.has(angelSource.components[0].id));
+    assert.ok(!active.has(godSource.components[0].id));
+}

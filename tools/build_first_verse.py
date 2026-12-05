@@ -79,6 +79,8 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
         elif (element.tag.endswith("}note") and element.get("type") == "exegesis"
               and element.find("./{*}rdg") is not None):
             continue  # Upstream note about the manuscript's word division.
+        elif book == "Dan" and element.tag.endswith("}note") and element.get("n") == "y":
+            continue  # OSHB describes its yathir readings outside the running text.
         elif element.tag.endswith("}note") and element.get("type") == "variant":
             continue  # The alternate reading is exported separately.
         elif element.tag.endswith("}seg"):
