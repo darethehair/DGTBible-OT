@@ -1,4 +1,5 @@
 import { highlight } from "./highlight.mjs";
+import { syncManuscripts } from "./manuscript-engine/leningrad.mjs";
 
 const main = document.querySelector("main");
 const titles = ["Hebrew MT", "Greek LXX"];
@@ -239,6 +240,17 @@ function updateControls() {
     }
     updateNavigationButtons();
     updateGrammar();
+    const toggle=document.querySelector('#show-leningrad');
+    toggle.closest('label').hidden=view!=='study'||mode==='lxx';
+    const sections=visible.flatMap(c=>[...c.querySelectorAll('[data-tradition="mt"]:not([hidden])')]);
+    syncManuscripts(sections,view==='study'&&mode!=='lxx'&&toggle.checked,section=>{
+        const id=section.dataset.verseId;
+        const card=section.closest('.study-card');
+        const verse=cardData.get(card)?.hebrew.find(v=>v.id===id);
+        const m=verse?.native_reference.match(/^(.*?)\s+(\d+):(\d+)$/);
+        if(!m)return null;
+        return {book:bookByCode.get(m[1])?.name||m[1],chapter:+m[2],verse:+m[3]};
+    });
 
 }
 
@@ -316,6 +328,7 @@ function initNavigation() {
     chapterSelect.addEventListener("change",()=>{if(view==="range")view="study";fillVerses();refresh()});
     verseSelect.addEventListener("change",refresh);
     document.querySelector("#reading-mode").addEventListener("change",refresh);
+    document.querySelector("#show-leningrad").addEventListener("change",updateControls);
     for (const button of document.querySelectorAll("[data-view]")) button.addEventListener("click",()=>{view=button.dataset.view;refresh()});
     for (const button of document.querySelectorAll("[data-step]")) button.addEventListener("click",()=>navigate(positions()[currentIndex()+Number(button.dataset.step)]));
     document.querySelector("#fixture-link").addEventListener("click",event=>{event.preventDefault();view="study";navigate(allCards().find(c=>c.id==="daniel-2-4"))});

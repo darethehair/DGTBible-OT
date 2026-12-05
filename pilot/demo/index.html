@@ -155,6 +155,28 @@ html[data-theme=dark] #find-passage{color:#101820}
 #reader-controls input[type=checkbox]{accent-color:var(--accent)}
 @media(max-width:560px){.app-header{padding:.8rem}.app-brand{gap:.6rem}.app-mark{flex-basis:2.6rem;width:2.6rem;height:2.6rem}.app-title-row h1{font-size:1.2rem;gap:.3rem}.app-title-row{gap:.3rem}.app-brand p{font-size:.77rem}#version-status{font-size:.68rem}#reader-controls,#passages,.passage-nav,#source-credits,.project-footer{width:calc(100% - 1rem)}}
 
+.ms-toggle{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin-top:.85rem;font-size:.88rem;cursor:pointer}
+.ms-toggle input{width:auto;flex:none}
+.ms-toggle small{font-size:.78rem;opacity:.8}
+.ms-panel{margin-top:.65rem;min-width:0}
+.ms-panel[hidden]{display:none!important}
+.ms-crop{display:block!important;width:min(100%,420px);padding:0!important;margin:.3rem 0!important;overflow:hidden;background:#e3d5b6!important;border:0!important;border-radius:4px!important;cursor:zoom-in;color:inherit}
+.ms-picture{position:relative;overflow:hidden;width:100%;background:#e3d5b6;user-select:none}
+.ms-picture img{display:block;object-fit:fill;pointer-events:none}
+.ms-note{display:block;font-size:.75rem;line-height:1.45;margin:.35rem 0;overflow-wrap:anywhere}
+.ms-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ms-dialog{box-sizing:border-box;width:min(96vw,1100px);max-width:96vw;max-height:94vh;max-height:94dvh;padding:.65rem;border:1px solid currentColor;border-radius:9px;background:var(--card,#fff);color:var(--ink,#232323);overflow:auto}
+html[data-theme="dark"] .ms-dialog{background:#17221d;color:#e8ece9}
+.ms-dialog::backdrop{background:rgba(0,0,0,.72)}
+.ms-toolbar{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin-bottom:.5rem;font-size:.8rem}
+.ms-toolbar button{padding:.4rem .6rem;font-size:.8rem}
+.ms-toolbar input[type=range]{width:clamp(70px,18vw,140px)}
+.ms-toolbar label{display:flex;align-items:center;gap:.25rem}
+.ms-toolbar input[type=checkbox]{width:auto}
+.ms-viewport{width:100%;height:min(68vh,800px);height:min(68dvh,800px);overflow:auto;background:#221f18;cursor:grab;overscroll-behavior:contain;touch-action:pan-x pan-y}
+.ms-stage{min-width:100%;margin:0 auto}
+@media(max-width:600px){.ms-dialog{padding:.4rem}.ms-toolbar{gap:.3rem}.ms-viewport{height:64vh;height:64dvh}}
+.ms-toggle[hidden]{display:none!important}
 </style>
 <script>
 (()=>{const key='dgt-ot-width',root=document.documentElement;let width='standard';try{width=localStorage.getItem(key)||width}catch{};if(!['standard','wide','full'].includes(width))width='standard';root.dataset.width=width;document.addEventListener('DOMContentLoaded',()=>{const select=document.getElementById('width-select');select.value=width;select.addEventListener('change',()=>{root.dataset.width=select.value;try{localStorage.setItem(key,select.value)}catch{}})})})();
@@ -195,6 +217,7 @@ html[data-theme=dark] #find-passage{color:#101820}
 </fieldset>
 </form>
 <nav class="passage-nav" hidden><button type="button" data-step="-1">← Previous</button><span data-position></span><button type="button" data-step="1">Next →</button></nav>
+<label class="ms-toggle" style="max-width:66rem;margin:.6rem auto"><input type="checkbox" id="show-leningrad"> Show manuscript (Leningrad Codex)</label>
 <div id="passages"><h2 id="chapter-heading" hidden></h2><div id="compact-prose" hidden></div><article class="study-card">
 <header class="verse-header"><h1>Genesis 1:1</h1><button type="button" class="chapter-number" hidden></button></header>
 
