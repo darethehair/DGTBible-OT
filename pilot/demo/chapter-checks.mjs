@@ -73,6 +73,21 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(kings.layers.direct.text, /kings who will arise/);
         assert.match(kingdoms.layers.direct.text, /kingdoms which will perish/);
     }
+    const count = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/8/14");
+    if (count) {
+        const mt = verses.find(verse => verse.id === "mt/wlc/Dan/8/14");
+        assert.match(count.layers.direct.text, /three hundred days, evening and morning/);
+        assert.match(mt.layers.direct.text, /three hundred evenings and mornings/);
+        assert.doesNotMatch(mt.layers.direct.text, /days/);
+        const vision = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/8/25");
+        const lifted = vision.layers.direct.tokens.find(token => token.surface === "lifted");
+        const verb = vision.source_tokens.filter(token => ["ὑψωθή", "σεται"].includes(token.surface));
+        assert.equal(verb.length, 2);
+        const active = highlight(vision, lifted.id);
+        for (const token of verb) assert.ok(active.has(token.components[0].id));
+        const heart = vision.source_tokens.find(token => token.surface === "καρδία");
+        assert.ok(!active.has(heart.components[0].id));
+    }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
