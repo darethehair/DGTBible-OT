@@ -10,16 +10,20 @@ const traditions = [
     { name: "Greek", sourceLabel: "Greek · LXX", language: "grc", direction: "ltr" },
 ];
 
-function renderVerse(verse, index, mixed = false) {
+function renderVerse(verse, index) {
+    const sourceLanguages = new Set(verse.source_tokens.map(token => token.language));
+    const mixed = sourceLanguages.has("hbo") && sourceLanguages.has("arc");
     const edition = verse.id.split("/")[1];
     const tradition = edition === "swete-old-greek"
         ? { ...traditions[index], sourceLabel: "Greek · Old Greek (Swete)" }
-        : traditions[index];
+        : !index && sourceLanguages.has("arc")
+            ? { name: "Biblical Aramaic", sourceLabel: "Biblical Aramaic · MT", language: "arc", direction: "rtl" }
+            : traditions[index];
     const section = document.createElement("section");
     const title = document.createElement("h2");
     section.dataset.tradition = index ? "lxx" : "mt";
     section.dataset.verseId = verse.id;
-    title.textContent = mixed ? "Hebrew and Biblical Aramaic" : titles[index];
+    title.textContent = mixed ? "Hebrew and Biblical Aramaic" : tradition.language === "arc" ? "Biblical Aramaic MT" : titles[index];
     section.append(title);
     const controls = new Map();
     let pinned = null;
@@ -164,7 +168,7 @@ function renderPassages(verses, correspondence, fixture) {
         for(const v of [...hebrew,...greek])cardByVerse.set(v.id,card);
         add(card);
     }
-    if(fixture){const card=emptyCard.cloneNode(false);card.id="daniel-2-4";card.dataset.book="Daniel";card.dataset.chapter="2";card.dataset.verses="4";card.append(emptyCard.querySelector(".verse-header").cloneNode(true));card.querySelector("h1").textContent="Daniel 2:4";cardData.set(card,{hebrew:[fixture],greek:[],fixture:true});cardByVerse.set(fixture.id,card);add(card);}
+    if(fixture && !byId.has(fixture.id)){const card=emptyCard.cloneNode(false);card.id="daniel-2-4";card.dataset.book="Daniel";card.dataset.chapter="2";card.dataset.verses="4";card.append(emptyCard.querySelector(".verse-header").cloneNode(true));card.querySelector("h1").textContent="Daniel 2:4";cardData.set(card,{hebrew:[fixture],greek:[],fixture:true});cardByVerse.set(fixture.id,card);add(card);}
     const credits=emptyCard.querySelector("footer");if(credits){credits.id="source-credits";parent.after(credits);}
 }
 function mountCard(card){
@@ -172,7 +176,7 @@ function mountCard(card){
     const {hebrew,greek,fixture}=cardData.get(card);
     const firstReference=hebrew[0].native_reference,multiple=hebrew.length>1;
     const main=document.createElement("main");main.setAttribute("aria-label","Parallel readings");card.append(main);
-    if(fixture){main.append(renderVerse(hebrew[0],0,true));return;}
+    if(fixture){main.append(renderVerse(hebrew[0],0));return;}
     function readingColumn(readings, traditionIndex, key) {
             const sections = readings.map(verse => renderVerse(verse, traditionIndex));
             if (sections.length === 1) return sections[0];
@@ -180,7 +184,7 @@ function mountCard(card){
             column.dataset.readingColumn = key;
             sections.forEach((section, i) => {
                 const reference = referenceLabel(readings[i]);
-                section.querySelector("h2").textContent = `${titles[traditionIndex]} · ${reference}`;
+                section.querySelector("h2").append(` · ${reference}`);
             });
             column.append(...sections);
             return column;
@@ -506,7 +510,7 @@ try {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const { verses, correspondence, language_fixture } = await response.json();
     renderPassages(verses, correspondence, language_fixture);
-    initExtras(language_fixture?[...verses,language_fixture]:verses);
+    initExtras(language_fixture && !verses.some(verse => verse.id === language_fixture.id) ? [...verses, language_fixture] : verses);
     initNavigation();
     document.querySelector("#reader-controls").hidden = false;
     document.querySelector("#reader-controls").addEventListener("change", updateControls);

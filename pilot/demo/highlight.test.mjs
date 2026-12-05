@@ -1555,3 +1555,19 @@ if (danielCourt) {
     assert.equal(opening.source_tokens[0].surface, "ΕΙΙΙ");
     assert.equal(opening.source_tokens[0].kind, "punctuation");
 }
+
+const danielLanguage = verses.find(verse => verse.id === "mt/wlc/Dan/2/4");
+if (danielLanguage) {
+    assert.deepEqual(danielLanguage, language_fixture);
+    const transition = danielLanguage.source_tokens.filter(token => token.kind === "word");
+    assert.deepEqual(transition.slice(0, 7).map(token => token.language),
+        ["hbo", "hbo", "hbo", "hbo", "arc", "arc", "arc"]);
+    const nextVerse = verses.find(verse => verse.id === "mt/wlc/Dan/2/5");
+    assert.deepEqual(new Set(nextVerse.source_tokens.filter(token => token.kind === "word").map(token => token.language)),
+        new Set(["arc"]));
+    const address = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/2/4");
+    assert.match(address.layers.direct.text, /O lord king/);
+    const answer = address.layers.direct.tokens.find(token => token.surface === "interpretation");
+    const interpretation = address.source_tokens.find(token => token.surface === "σύγκρισιν");
+    assert.ok(highlight(address, answer.id).has(interpretation.components[0].id));
+}
