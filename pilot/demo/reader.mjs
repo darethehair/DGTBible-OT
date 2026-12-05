@@ -166,7 +166,7 @@ function renderPassages(verses, correspondence, fixture) {
         card.dataset.verses = hebrew.map(v => v.native_reference.match(/:(\d+)/)[1]).join(",");
         card.querySelector("h1").textContent = multiple
             ? `${heading}–${hebrew.at(-1).native_reference.split(":").at(-1)}` : heading;
-        cardData.set(card,{hebrew,greek});
+        cardData.set(card,{hebrew,greek,mapping});
         for(const v of [...hebrew,...greek])cardByVerse.set(v.id,card);
         add(card);
     }
@@ -175,7 +175,7 @@ function renderPassages(verses, correspondence, fixture) {
 }
 function mountCard(card){
     if(card.querySelector("main"))return;
-    const {hebrew,greek,fixture}=cardData.get(card);
+    const {hebrew,greek,fixture,mapping}=cardData.get(card);
     const firstReference=hebrew[0].native_reference,multiple=hebrew.length>1;
     const main=document.createElement("main");main.setAttribute("aria-label","Parallel readings");card.append(main);
     if(fixture){main.append(renderVerse(hebrew[0],0));return;}
@@ -193,6 +193,16 @@ function mountCard(card){
         }
         const greekColumn = readingColumn(greek, 1, "lxx");
         card.querySelector("main").replaceChildren(readingColumn(hebrew, 0, "mt"), greekColumn);
+        if (mapping?.relation === "partial" && mapping.provenance) {
+            const note = document.createElement("p");
+            note.className = "hint";
+            note.setAttribute("role","note");
+            note.textContent = mapping.mapping_id === "dan-5-17"
+                ? "Aramaic Daniel 5:18–22 has no direct counterpart in the Old Greek Septuagint. The Greek passages below (5:17 and 5:23) correspond only to portions of Aramaic 5:17–25."
+                : "Partial MT/LXX correspondence: " + mapping.provenance;
+            const column = greekColumn.matches("[data-reading-column]") ? greekColumn : greekColumn.querySelector("h2");
+            if (column === greekColumn) column.prepend(note); else column.after(note);
+        }
         if (greek.length === 1 && (multiple || greek[0].native_reference !== firstReference)) {
             const note = document.createElement("p");
             note.className = "hint";
