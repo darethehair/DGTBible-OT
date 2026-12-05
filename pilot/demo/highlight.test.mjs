@@ -1467,3 +1467,18 @@ if (arkConstruction) {
     assert.deepEqual(vessels.lxx, [9, 10, 11, 12].map(number => `lxx/swete/Exod/38/${number}`));
     assert.equal(vessels.mt.length, 7);
 }
+
+const sanctuaryGold = correspondence.find(row => row.mapping_id === "exod-38-24");
+if (sanctuaryGold) {
+    assert.deepEqual(sanctuaryGold.lxx, Array.from({length: 10}, (_, index) => `lxx/swete/Exod/39/${index + 1}`));
+    const hebrew = verses.find(row => row.id === "mt/wlc/Exod/38/24");
+    const greek = verses.find(row => row.id === "lxx/swete/Exod/39/1");
+    assert.match(hebrew.layers.direct.text, /730/);
+    assert.match(greek.layers.direct.text, /720/);
+    const twenty = greek.source_tokens.filter(token => token.surface === "εἴκοσι");
+    assert.equal(twenty.length, 2);
+    const shekels = greek.layers.direct.tokens.find(token => token.surface === "720");
+    const active = highlight(greek, shekels.id);
+    assert.ok(active.has(twenty[1].components[0].id));
+    assert.ok(!active.has(twenty[0].components[0].id));
+}
