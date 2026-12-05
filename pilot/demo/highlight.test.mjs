@@ -1571,3 +1571,16 @@ if (danielLanguage) {
     const interpretation = address.source_tokens.find(token => token.surface === "σύγκρισιν");
     assert.ok(highlight(address, answer.id).has(interpretation.components[0].id));
 }
+
+const danielStone = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/2/34");
+if (danielStone) {
+    const mtStone = verses.find(verse => verse.id === "mt/wlc/Dan/2/34");
+    assert.doesNotMatch(mtStone.layers.direct.text, /mountain/);
+    assert.match(danielStone.layers.direct.text, /from a mountain/);
+    const mountain = danielStone.layers.direct.tokens.find(token => token.surface === "mountain");
+    const stone = danielStone.source_tokens.find(token => token.surface === "λίθος");
+    const mountainSource = danielStone.source_tokens.find(token => token.surface === "ὄρους");
+    const active = highlight(danielStone, mountain.id);
+    assert.ok(active.has(mountainSource.components[0].id));
+    assert.ok(!active.has(stone.components[0].id));
+}
