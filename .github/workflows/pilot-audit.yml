@@ -36,6 +36,8 @@ jobs:
           python tools/build_leningrad_index.py preview/manuscript-engine/data
           node --check preview/manuscript-engine/leningrad.mjs
           node --check preview/manuscript-engine/viewer.mjs
+          node pilot/demo/manuscript-engine/alexandrinus.test.mjs
+          rm preview/manuscript-engine/alexandrinus.test.mjs
           cp pilot/demo/index.html pilot/demo/reader.mjs pilot/demo/highlight.mjs pilot/demo/version-check.js pilot/demo/verse.json preview/
           python - <<'PY'
           import os, json
