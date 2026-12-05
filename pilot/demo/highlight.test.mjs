@@ -1508,3 +1508,30 @@ if (priestlyGarments) {
     assert.equal(cords.source_tokens.find(token => token.surface.trim() === "(18)").kind, "punctuation");
     assert.doesNotMatch(cords.layers.transliteration.text, /\(18\)/u);
 }
+
+const arkInstallation = correspondence.find(row => row.mapping_id === "exod-40-20");
+if (arkInstallation) {
+    assert.deepEqual(arkInstallation.lxx, ["lxx/swete/Exod/40/18"]);
+    const altar = correspondence.find(row => row.mapping_id === "exod-40-28");
+    assert.deepEqual(altar.mt, [28, 29, 30, 31, 32].map(number => `mt/wlc/Exod/40/${number}`));
+    assert.deepEqual(altar.lxx, ["lxx/swete/Exod/40/26"]);
+
+    const mt = verses.find(row => row.id === "mt/wlc/Exod/40/20");
+    const lxx = verses.find(row => row.id === "lxx/swete/Exod/40/18");
+    assert.match(mt.layers.direct.text, /poles on the ark/);
+    assert.match(lxx.layers.direct.text, /poles under the ark/);
+    for (const [record, spelling, count] of [[mt, /^ארן$/u, 3], [lxx, /^κιβωτον$/u, 2]]) {
+        const sourceArks = record.source_tokens.flatMap(token =>
+            (token.components ?? []).filter(component =>
+                spelling.test(component.surface.normalize("NFD").replace(/\p{M}/gu, ""))));
+        assert.equal(sourceArks.length, count);
+        const arks = record.layers.direct.tokens.filter(token => token.surface === "ark");
+        assert.equal(sourceArks.length, arks.length);
+        for (const [index, ark] of arks.entries()) {
+            const active = highlight(record, ark.id);
+            for (const [sourceIndex, source] of sourceArks.entries()) {
+                assert.equal(active.has(source.id), sourceIndex === index);
+            }
+        }
+    }
+}
