@@ -331,7 +331,10 @@ function updateNavigationButtons() {
 function refresh() {
     if (bookSelect.value === "Daniel" && !allCards().some(c=>c.dataset.book==="Daniel"&&c.id!=="daniel-2-4") && document.querySelector("#reading-mode").value === "lxx") document.querySelector("#reading-mode").value = "mt";
     updateControls();
-    try { localStorage.setItem("dgt-ot-location", JSON.stringify([bookSelect.value,chapterSelect.value,verseSelect.value,view])); } catch {}
+    const query=document.querySelector("#passage-query");
+    query.value=view==="range"?rangeTitle:bookSelect.value+" "+chapterSelect.value+(view==="study"?":"+verseSelect.value:"");
+    if(view!=="range")document.querySelector("#passage-status").textContent="";
+    try { localStorage.setItem("dgt-ot-location", JSON.stringify([bookSelect.value,chapterSelect.value,verseSelect.value,view,view==="range"?rangeTitle:null,document.querySelector("#reading-mode").value])); } catch {}
 }
 function navigate(card) {
     if (!card) return;
@@ -346,6 +349,8 @@ function initNavigation() {
     options(bookSelect, unique(allCards().map(c => c.dataset.book)), saved[0]);
     fillChapters(saved[1],saved[2]);
     if (["study","chapter","compact"].includes(saved[3])) view = saved[3];
+    const reading=document.querySelector("#reading-mode");
+    if([...reading.options].some(o=>o.value===saved[5]))reading.value=saved[5];
     bookSelect.addEventListener("change",()=>{if(view==="range")view="study";fillChapters();refresh()});
     chapterSelect.addEventListener("change",()=>{if(view==="range")view="study";fillVerses();refresh()});
     verseSelect.addEventListener("change",refresh);
@@ -365,19 +370,20 @@ function initNavigation() {
     }
     theme.addEventListener("change",applyTheme);
     applyTheme();
-    document.querySelector("#find-passage").onclick=openPassage;
+    document.querySelector("#find-passage").onclick=()=>openPassage();
     document.querySelector("#passage-query").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();openPassage()}});
     document.querySelector("#reader-controls").addEventListener("submit",e=>e.preventDefault());
     const numbers=document.querySelector("#continuous-numbers");
     try{numbers.checked=localStorage.getItem("dgt-ot-continuous-numbers")!=="off"}catch{}
     numbers.onchange=()=>{try{localStorage.setItem("dgt-ot-continuous-numbers",numbers.checked?"on":"off")}catch{}renderCompactProse()};
     refresh();
+    if(saved[3]==="range"&&typeof saved[4]==="string"){document.querySelector("#passage-query").value=saved[4];openPassage(false);}
 }
 function nativePosition(v){
  const m=v.native_reference.match(/^(\S+)\s+(\d+):(\d+)/);
  return m?{book:bookByCode.get(m[1])?.name||m[1],chapter:+m[2],verse:+m[3]}:null;
 }
-function openPassage(){
+function openPassage(scroll=true){
  const status=document.querySelector("#passage-status");
  try{
   const input=document.querySelector("#passage-query").value.trim();
@@ -400,8 +406,14 @@ function openPassage(){
   rangeCards=new Set([...selected].map(id=>cardByVerse.get(id)).filter(Boolean));
   if(!rangeCards.size)throw Error("No matching passages.");
   rangeIds=selected;rangeTitle=input;rangeTradition=tr;
-  if(selected.size===1){view="study";navigate([...rangeCards][0]);status.textContent="";return}
-  view="range";refresh();status.textContent=selected.size+" "+(tr==="mt"?"MT":"LXX")+" verses selected; parallel mode includes their mapped counterparts.";document.querySelector("#chapter-heading").scrollIntoView({block:"start"});
+  const firstCard=[...rangeCards][0];
+  bookSelect.value=firstCard.dataset.book;
+  const firstSelected=corpus.find(v=>selected.has(v.id));
+  const pos=firstSelected&&nativePosition(firstSelected);
+  const preferred=tr==="mt"&&pos?String(pos.verse):firstCard.dataset.verses.split(",")[0];
+  fillChapters(firstCard.dataset.chapter,preferred);
+  if(selected.size===1){view="study";refresh();if(scroll)window.scrollTo(0,0);status.textContent="";return}
+  view="range";refresh();status.textContent=selected.size+" "+(tr==="mt"?"MT":"LXX")+" verses selected; parallel mode includes their mapped counterparts.";if(scroll)document.querySelector("#chapter-heading").scrollIntoView({block:"start"});
  }catch(e){status.textContent=e.message}
 }
 function renderCompactProse(){
