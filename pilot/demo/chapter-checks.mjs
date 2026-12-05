@@ -26,6 +26,20 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(!active.has(recipients[0].components.at(-1).id));
         assert.ok(!active.has(recipients[2].components[1].id));
     }
+    const inscription = verses.find(verse => verse.id === "mt/wlc/Dan/5/25");
+    if (inscription) {
+        const names = inscription.layers.direct.tokens.filter(token => token.surface === "Mene");
+        const menes = inscription.source_tokens.filter(token => /^מְנֵ/u.test(token.surface));
+        assert.equal(names.length, 2);
+        assert.equal(menes.length, 2);
+        for (const [index, token] of names.entries()) {
+            const active = highlight(inscription, token.id);
+            assert.ok(active.has(menes[index].components[0].id));
+            assert.ok(!active.has(menes[1 - index].components[0].id));
+        }
+        const passage = correspondence.find(row => row.mapping_id === "dan-5-17");
+        assert.deepEqual(passage.lxx, ["lxx/swete-old-greek/Dan/5/17", "lxx/swete-old-greek/Dan/5/23"]);
+    }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
