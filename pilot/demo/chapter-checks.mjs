@@ -88,6 +88,21 @@ export function checkChapterRegressions({ verses, correspondence }) {
         const heart = vision.source_tokens.find(token => token.surface === "καρδία");
         assert.ok(!active.has(heart.components[0].id));
     }
+    const prophecy = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/9/26");
+    if (prophecy) {
+        const mt = verses.find(verse => verse.id === "mt/wlc/Dan/9/25");
+        assert.match(mt.layers.direct.text, /seven weeks\. And for sixty-two weeks/);
+        const anointing = prophecy.layers.direct.tokens.find(token => token.surface === "anointing");
+        const anointed = prophecy.layers.direct.tokens.find(token => token.surface === "anointed");
+        const noun = prophecy.source_tokens.find(token => token.surface === "χρίσμα");
+        const title = prophecy.source_tokens.find(token => token.surface === "χριστοῦ");
+        assert.ok(highlight(prophecy, anointing.id).has(noun.components[0].id));
+        assert.ok(!highlight(prophecy, anointing.id).has(title.components[0].id));
+        assert.ok(highlight(prophecy, anointed.id).has(title.components[0].id));
+        assert.ok(!highlight(prophecy, anointed.id).has(noun.components[0].id));
+        const final = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/9/27");
+        assert.match(final.layers.direct.text, /sixty-two years/);
+    }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
