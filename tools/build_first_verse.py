@@ -18,7 +18,10 @@ EXODUS_ATTACHED_HEADINGS = {(5, 1): "V", (6, 1): "VI", (16, 1): "XVI", (36, 1): 
 EXODUS_STANDALONE_HEADINGS = {(4, 31, "V"), (5, 23, "VI"), (6, 30, "VII"), (7, 1, "VII"), (8, 18, "F"), (8, 21, "2"), (12, 31, "F"), (15, 27, "XVI"), (19, 25, "XX"), (20, 1, "XX"), (20, 14, "(13)"), (21, 1, "XXI"), (25, 11, "B"), (25, 25, "(27)"), (35, 35, "XXXVI"), (37, 1, "(9)"), (37, 6, "(9)"), (38, 24, "(5,6)"), (38, 24, "(7)"), (38, 24, "(29)"), (39, 1, "1"), (36, 25, "(18)"), (39, 16, "(37)"), (39, 21, "(34)"), (39, 21, "(40)")}
 
 GREEK_PRIMARY = {"Dan": "swete-old-greek"}
-DANIEL_ATTACHED_HEADINGS = {(1, 1): "ΕΙΙΙ"}
+DANIEL_ATTACHED_HEADINGS = {
+    (1, 1): "ΕΙΙΙ", (4, "30a"): "ᵃ", (4, "30b"): "b", (4, "30c"): "c",
+    (4, "34a"): "a", (4, "34b"): "ᵇ", (4, "34c"): "c",
+}
 
 def artifact_name(book, corpus, edition=None):
     if corpus == "mt":
@@ -58,6 +61,7 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
             if len(lemmas) != len(parts):
                 unnumbered = [
                     tag.startswith("Sp") or tag in {"Sd", "Sh", "Sn"} or (language == "arc" and tag == "Td")
+                    or (book == "Dan" and element.attrib["id"] == "27CqB" and tag == "To")
                     for tag in tags
                 ]
                 if len(lemmas) != unnumbered.count(False):
@@ -103,6 +107,8 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     mixed_verse = (book, chapter, number, paragraph) == ("Exod", 15, 19, None)
     verse = verse_node if mixed_verse else paragraphs[0 if paragraph is None else paragraph - 1]
     text_elements = {"l", "p"} if mixed_verse else {"l"}
+    if (book, chapter, number) == ("Dan", 4, "34c"):
+        text_elements.add("lg")
     if any(child.tag.rsplit("}", 1)[-1] not in text_elements | {"lb", "pb", "note", "milestone"} for child in verse):
         raise ValueError(f"Unexpected {book} {chapter}:{number} TEI markup")
     fragments = [verse.text or ""]
@@ -111,7 +117,7 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             fragments.extend((" ", "".join(child.itertext()), " "))
         fragments.append(child.tail or "")
     text = "".join(fragments)
-    parses = iter(morphology)
+    parses = None if morphology is None else iter(morphology)
     words = []
     index = 0
     heading = {(9, 1): "IX", (28, 1): "XXVIII", (32, 1): "XXXII"}.get((chapter, number)) if book == "Gen" else EXODUS_ATTACHED_HEADINGS.get((chapter, number)) if book == "Exod" else None
@@ -121,6 +127,7 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         if heading and chunk.startswith(heading):
             words.append((None, None, [(heading, None, None)], None))
             chunk = chunk[len(heading):]
+            heading = None
         if book == "Exod" and (chapter, number, chunk) in EXODUS_STANDALONE_HEADINGS or book == "Gen" and (chapter, number, chunk) in {(8, 22, "IX"), (11, 4, "L"), (16, 6, "Α"), (16, 9, "Α"), (16, 12, "Α"), (19, 26, "D"), (21, 3, "D"), (21, 6, "Α"), (22, 3, "D"), (24, 7, "D"), (26, 12, "Α"), (27, 46, "XXVIII"), (31, 55, "XXXII"), (38, 6, "D"), (41, 42, "D"), (42, 30, "E"), (47, 17, "F"), (49, 33, "L"), (50, 1, "L")}:
             words.append((None, None, [(" " + chunk, None, None)], None))
             continue
@@ -135,8 +142,8 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             end -= 1
         if end:
             index += 1
-            parse = next(parses)
             surface = chunk[:end]
+            parse = next(parses) if parses is not None else (None, None)
             if isinstance(parse[0], list):
                 parts = [(part, "pilot-grc:" + lemma, morph) for part, lemma, morph in parse]
                 if ("".join(part for part, _, _ in parts) != surface or
@@ -146,10 +153,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
                 words.append((str(index), "grc", parts, None))
             else:
                 lemma, morph = parse
-                words.append((str(index), "grc", [(surface, "pilot-grc:" + lemma, morph)], morph))
+                words.append((str(index), "grc", [(surface, "pilot-grc:" + lemma if lemma else None, morph)], morph))
         if end < len(chunk):
             words.append((None, None, [(chunk[end:], None, None)], None))
-    if next(parses, None) is not None:
+    if parses is not None and next(parses, None) is not None:
         raise ValueError(f"Unused morphology for {book} {chapter}:{number}")
     return words
 

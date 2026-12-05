@@ -1,0 +1,35 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+import { highlight } from "./highlight.mjs";
+
+export function checkChapterRegressions({ verses, correspondence }) {
+    const danielDream = correspondence.find(row => row.mapping_id === "dan-4-7");
+    if (danielDream) {
+        const oldGreek = "lxx/swete-old-greek/Dan/4/";
+        assert.deepEqual(danielDream.lxx, ["7", "9", "8"].map(ref => oldGreek + ref));
+        const fulfilled = correspondence.find(row => row.mapping_id === "dan-4-30");
+        assert.deepEqual(fulfilled.lxx, ["30", "30a", "30b", "30c"].map(ref => oldGreek + ref));
+        const confession = verses.find(verse => verse.id === oldGreek + "30a");
+        assert.equal(confession.source_tokens[0].surface, "ᵃ");
+        assert.equal(confession.source_tokens[0].kind, "punctuation");
+        const conclusion = verses.find(verse => verse.id === oldGreek + "34c");
+        assert.match(conclusion.source_text, /θεκέλ, ἕσταται\.$/u);
+        const beasts = verses.find(verse => verse.id === "mt/wlc/Dan/4/22");
+        const recipients = beasts.source_tokens.filter(token => token.surface.endsWith("לָ֣ךְ"));
+        const feed = beasts.layers.direct.tokens.find(token => token.surface === "feed");
+        const feedRecipient = beasts.layers.direct.tokens[
+            beasts.layers.direct.tokens.indexOf(feed) + 1];
+        assert.equal(feedRecipient.surface, "you");
+        const active = highlight(beasts, feedRecipient.id);
+        assert.ok(active.has(recipients[1].components[1].id));
+        assert.ok(!active.has(recipients[0].components.at(-1).id));
+        assert.ok(!active.has(recipients[2].components[1].id));
+    }
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+    const data = JSON.parse(readFileSync(process.argv[2], "utf8"));
+    checkChapterRegressions(data);
+    console.log(`Chapter regressions passed for ${data.verses.length} records.`);
+}

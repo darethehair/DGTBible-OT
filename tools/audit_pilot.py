@@ -1,10 +1,16 @@
 """Independent read-only audit of generated pilot data (not linguistic certification)."""
+import argparse
 import json
 import sys
 from collections import Counter
 from pathlib import Path
 
-data = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("data", type=Path)
+parser.add_argument("--chapter", action="store_true",
+                    help="Audit a chapter extract without requiring all Genesis verses")
+args = parser.parse_args()
+data = json.loads(args.data.read_text(encoding="utf-8"))
 errors = []
 warnings = []
 def check(condition, message):
@@ -24,9 +30,10 @@ for mapping in data["correspondence"]:
 check(set(used) == set(ids), "Correspondence does not cover exactly the generated records")
 check(all(n == 1 for n in used.values()), "Repeated verse in correspondence (requires explicit review)")
 expected = [31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,38,18,34,24,20,67,34,35,46,22,35,43,54,33,20,31,29,43,36,30,23,23,57,38,34,34,28,34,31,22,33,26]
-for chapter, count in enumerate(expected, 1):
-    for number in range(1, count + 1):
-        check(f"mt/wlc/Gen/{chapter}/{number}" in by_id, f"Missing MT Genesis {chapter}:{number}")
+if not args.chapter:
+    for chapter, count in enumerate(expected, 1):
+        for number in range(1, count + 1):
+            check(f"mt/wlc/Gen/{chapter}/{number}" in by_id, f"Missing MT Genesis {chapter}:{number}")
 for v in verses + ([data["language_fixture"]] if "language_fixture" in data else []):
     vid = v["id"]
     source = {}

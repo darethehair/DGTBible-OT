@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { highlight } from "./highlight.mjs";
+import { checkChapterRegressions } from "./chapter-checks.mjs";
 
 const { verses, correspondence, language_fixture } = JSON.parse(readFileSync(process.argv[2], "utf8"));
 const [mt, lxx] = verses;
@@ -1605,3 +1606,5 @@ if (furnace) {
     assert.ok(active.has(angelSource.components[0].id));
     assert.ok(!active.has(godSource.components[0].id));
 }
+
+checkChapterRegressions({ verses, correspondence });
