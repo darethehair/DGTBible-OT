@@ -54,6 +54,25 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.equal(oath.source_tokens[0].kind, "punctuation");
         assert.equal(oath.source_tokens[0].surface, "a");
     }
+    const clouds = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/7/13");
+    if (clouds) {
+        const mt = verses.find(verse => verse.id === "mt/wlc/Dan/7/13");
+        assert.match(mt.layers.direct.text, /to the Ancient of Days/);
+        assert.match(clouds.layers.direct.text, /like an Ancient of Days/);
+        const comparisons = clouds.layers.direct.tokens.filter(token => token.surface === "like");
+        const sources = clouds.source_tokens.filter(token => token.surface === "ὡς");
+        assert.equal(comparisons.length, 2);
+        assert.equal(sources.length, 2);
+        for (const [index, token] of comparisons.entries()) {
+            const active = highlight(clouds, token.id);
+            assert.ok(active.has(sources[index].components[0].id));
+            assert.ok(!active.has(sources[1 - index].components[0].id));
+        }
+        const kings = verses.find(verse => verse.id === "mt/wlc/Dan/7/17");
+        const kingdoms = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/7/17");
+        assert.match(kings.layers.direct.text, /kings who will arise/);
+        assert.match(kingdoms.layers.direct.text, /kingdoms which will perish/);
+    }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
