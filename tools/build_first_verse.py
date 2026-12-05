@@ -20,6 +20,7 @@ EXODUS_STANDALONE_HEADINGS = {(4, 31, "V"), (5, 23, "VI"), (6, 30, "VII"), (7, 1
 GREEK_PRIMARY = {"Dan": "swete-old-greek"}
 DANIEL_ATTACHED_HEADINGS = {
     (1, 1): "ΕΙΙΙ", (4, "30a"): "ᵃ", (4, "30b"): "b", (4, "30c"): "c",
+    (6, 1): "(2)", (6, "12a"): "a",
     (4, "34a"): "a", (4, "34b"): "ᵇ", (4, "34c"): "c",
 }
 

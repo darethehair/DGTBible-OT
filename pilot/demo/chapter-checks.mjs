@@ -40,6 +40,20 @@ export function checkChapterRegressions({ verses, correspondence }) {
         const passage = correspondence.find(row => row.mapping_id === "dan-5-17");
         assert.deepEqual(passage.lxx, ["lxx/swete-old-greek/Dan/5/17", "lxx/swete-old-greek/Dan/5/23"]);
     }
+    const satraps = correspondence.find(row => row.mapping_id === "dan-6-1");
+    if (satraps) {
+        assert.deepEqual(satraps.lxx, ["lxx/swete-old-greek/Dan/5/31", "lxx/swete-old-greek/Dan/6/1"]);
+        const mt = verses.find(verse => verse.id === "mt/wlc/Dan/6/2");
+        const greek = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/6/1");
+        assert.match(mt.layers.direct.text, /a hundred and twenty satraps/);
+        assert.match(greek.layers.direct.text, /a hundred twenty-seven satraps/);
+        const marker = greek.source_tokens.find(token => token.surface === "(2)");
+        assert.equal(marker.kind, "punctuation");
+        assert.deepEqual(highlight(greek, marker.id), new Set([marker.id]));
+        const oath = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/6/12a");
+        assert.equal(oath.source_tokens[0].kind, "punctuation");
+        assert.equal(oath.source_tokens[0].surface, "a");
+    }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
