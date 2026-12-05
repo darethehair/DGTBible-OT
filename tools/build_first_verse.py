@@ -17,8 +17,13 @@ BOOK_SLUGS = {b["code"]: b["slug"] for b in BOOKS}
 EXODUS_ATTACHED_HEADINGS = {(5, 1): "V", (6, 1): "VI", (16, 1): "XVI", (36, 1): "XXXVI", (37, 1): "1"}
 EXODUS_STANDALONE_HEADINGS = {(4, 31, "V"), (5, 23, "VI"), (6, 30, "VII"), (7, 1, "VII"), (8, 18, "F"), (8, 21, "2"), (12, 31, "F"), (15, 27, "XVI"), (19, 25, "XX"), (20, 1, "XX"), (20, 14, "(13)"), (21, 1, "XXI"), (25, 11, "B"), (25, 25, "(27)"), (35, 35, "XXXVI"), (37, 1, "(9)"), (37, 6, "(9)"), (38, 24, "(5,6)"), (38, 24, "(7)"), (38, 24, "(29)"), (39, 1, "1"), (36, 25, "(18)"), (39, 16, "(37)"), (39, 21, "(34)"), (39, 21, "(40)")}
 
-def artifact_name(book, corpus):
-    return ("wlc-" if corpus == "mt" else "swete-") + BOOK_SLUGS[book] + ".xml"
+GREEK_PRIMARY = {"Dan": "swete-old-greek"}
+DANIEL_ATTACHED_HEADINGS = {(1, 1): "ΕΙΙΙ"}
+
+def artifact_name(book, corpus, edition=None):
+    if corpus == "mt":
+        return "wlc-" + BOOK_SLUGS[book] + ".xml"
+    return (edition or GREEK_PRIMARY.get(book, "swete")) + "-" + BOOK_SLUGS[book] + ".xml"
 EDITORIAL_TEXT = re.compile(
     r"\b(?:fragment|ending|first part|attached article|with article|object marker|"
     r"question marker|extra letter|the pinned (?:text|Greek|Hebrew)|see (?:the )?notes?|"
@@ -83,8 +88,8 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
     return words
 
 
-def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen"):
-    path = cache / artifact_name(book, "lxx")
+def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen", edition=None):
+    path = cache / artifact_name(book, "lxx", edition)
     root = parse_source(path, path.stat().st_mtime_ns)
     chapter_node = root.find(f".//{{*}}div[@subtype='chapter'][@n='{chapter}']")
     verse_node = chapter_node.find(f"./{{*}}div[@subtype='verse'][@n='{number}']")
@@ -108,6 +113,8 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     words = []
     index = 0
     heading = {(9, 1): "IX", (28, 1): "XXVIII", (32, 1): "XXXII"}.get((chapter, number)) if book == "Gen" else EXODUS_ATTACHED_HEADINGS.get((chapter, number)) if book == "Exod" else None
+    if book == "Dan":
+        heading = DANIEL_ATTACHED_HEADINGS.get((chapter, number))
     for chunk in text.split():
         if heading and chunk.startswith(heading):
             words.append((None, None, [(heading, None, None)], None))
@@ -339,11 +346,12 @@ def append_book(cache, manifest, book, drafts, verses, correspondence):
         lxx_passage = []
         for lxx_draft in [entry["lxx"], *entry.get("lxx_continuations", [])]:
             greek_chapter, greek_number, paragraph = lxx_draft.get("source_ref", [chapter, number, None])
-            lxx_words = import_lxx(cache, lxx_draft["morphology"], greek_number, greek_chapter, paragraph, book)
+            edition = lxx_draft.get("edition", GREEK_PRIMARY.get(book, "swete"))
+            lxx_words = import_lxx(cache, lxx_draft["morphology"], greek_number, greek_chapter, paragraph, book, edition)
             if "edition" not in lxx_draft:
-                lxx_draft = expand_authoring(lxx_draft, lxx_words, "swete")
+                lxx_draft = expand_authoring(lxx_draft, lxx_words, edition)
             lxx = build_verse("lxx", lxx_draft, lxx_words, greek_number, greek_chapter, paragraph, book=book)
-            lxx["source_artifact"] = manifest[artifact_name(book, "lxx")]
+            lxx["source_artifact"] = manifest[artifact_name(book, "lxx", edition)]
             lxx["data_license"] = "https://creativecommons.org/licenses/by-sa/4.0/"
             lxx_passage.append(lxx)
         verses.extend([*mt_passage, *lxx_passage])

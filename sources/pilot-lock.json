@@ -30,6 +30,12 @@
       "sha256": "11c5f357ec79815948c6a13b723c95a25328bb64f8f9861e168ee6cb74f8e2ec",
       "license": "CC BY-SA 4.0",
       "attribution": "H. B. Swete (1901), digitized by First1KGreek/Open Greek and Latin and the University of Leipzig, corrected and encoded by Digital Divide Data; see TEI header for contributor credits"
+    },
+    "swete-old-greek-daniel.xml": {
+      "url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg056/tlg0527.tlg056.1st1K-grc1.xml",
+      "sha256": "fa8160a315688cd94c30f534de26b9ec6250d4c41ab2059eafff3e43a5a6a465",
+      "license": "CC BY-SA 4.0",
+      "attribution": "H. B. Swete (1905), Old Greek Daniel, digitized by First1KGreek/Open Greek and Latin and the University of Leipzig, corrected and encoded by Digital Divide Data; see TEI header for contributor credits"
     }
   }
 }

@@ -1535,3 +1535,23 @@ if (arkInstallation) {
         }
     }
 }
+
+const danielCourt = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/1/20");
+if (danielCourt) {
+    assert.equal(danielCourt.native_reference, "Dan 1:20");
+    assert.match(danielCourt.layers.direct.text, /appointed them rulers/);
+    const mt = verses.find(verse => verse.id === "mt/wlc/Dan/1/20");
+    assert.doesNotMatch(mt.layers.direct.text, /appointed/);
+    const kingdom = danielCourt.layers.direct.tokens.filter(token => token.surface === "kingdom");
+    const sources = danielCourt.source_tokens.filter(token => token.surface === "βασιλείᾳ");
+    assert.equal(kingdom.length, 2);
+    assert.equal(sources.length, 2);
+    for (const [index, token] of kingdom.entries()) {
+        const active = highlight(danielCourt, token.id);
+        assert.ok(active.has(sources[index].components[0].id));
+        assert.ok(!active.has(sources[1 - index].components[0].id));
+    }
+    const opening = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/1/1");
+    assert.equal(opening.source_tokens[0].surface, "ΕΙΙΙ");
+    assert.equal(opening.source_tokens[0].kind, "punctuation");
+}

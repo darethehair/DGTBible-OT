@@ -11,7 +11,10 @@ const traditions = [
 ];
 
 function renderVerse(verse, index, mixed = false) {
-    const tradition = traditions[index];
+    const edition = verse.id.split("/")[1];
+    const tradition = edition === "swete-old-greek"
+        ? { ...traditions[index], sourceLabel: "Greek · Old Greek (Swete)" }
+        : traditions[index];
     const section = document.createElement("section");
     const title = document.createElement("h2");
     section.dataset.tradition = index ? "lxx" : "mt";
