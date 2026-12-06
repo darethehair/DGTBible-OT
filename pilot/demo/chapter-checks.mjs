@@ -465,6 +465,19 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(dateLxx.source_tokens.some(t => t.surface === "ἄτῃ"));
     }
 
+    const levTwentyFour = verses.find(v => v.id === "mt/wlc/Lev/24/7");
+    if (levTwentyFour) {
+        const greek = verses.find(v => v.id === "lxx/swete/Lev/24/7");
+        assert.doesNotMatch(levTwentyFour.layers.direct.text, /salt/);
+        assert.match(greek.layers.direct.text, /frankincense and salt/);
+        const salt = greek.layers.direct.tokens.find(t => t.surface === "salt");
+        const nativeSalt = greek.source_tokens.find(t => t.surface === "ἅλα");
+        const frankincense = greek.source_tokens.find(t => t.surface.normalize("NFD").replace(/\p{M}/gu, "") === "λιβανον");
+        const active = highlight(greek, salt.id);
+        assert.ok(active.has(nativeSalt.components[0].id));
+        assert.ok(!active.has(frankincense.components[0].id));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
