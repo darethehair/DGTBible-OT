@@ -490,6 +490,18 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(passage.lxx, ["lxx/swete/Lev/25/52", "lxx/swete/Lev/25/53"]);
     }
 
+    const levTwentySix = verses.find(v => v.id === "mt/wlc/Lev/26/11");
+    if (levTwentySix) {
+        const greek = verses.find(v => v.id === "lxx/swete/Lev/26/11");
+        assert.match(levTwentySix.layers.direct.text, /my dwelling/);
+        assert.match(greek.layers.direct.text, /my covenant/);
+        const passage = correspondence.find(r => r.mapping_id === "lev-26-5");
+        assert.deepEqual(passage.mt, ["mt/wlc/Lev/26/5", "mt/wlc/Lev/26/6"]);
+        assert.deepEqual(passage.lxx, ["lxx/swete/Lev/26/5", "lxx/swete/Lev/26/6"]);
+        const greekWar = verses.find(v => v.id === "lxx/swete/Lev/26/5");
+        assert.match(greekWar.layers.direct.text, /war shall not pass/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
