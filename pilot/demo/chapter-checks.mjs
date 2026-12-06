@@ -4,6 +4,21 @@ import { pathToFileURL } from "node:url";
 import { highlight } from "./highlight.mjs";
 
 export function checkChapterRegressions({ verses, correspondence }) {
+    const lev2 = verses.find(verse => verse.id === "lxx/swete/Lev/2/16");
+    if (lev2) {
+        const norm = text => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+        for (const [english, greek] of [["oil", "ελαιω"], ["frankincense", "λιβανον"]]) {
+            const source = lev2.source_tokens.filter(token => norm(token.surface) === greek);
+            const words = lev2.layers.direct.tokens.filter(token => token.surface === english);
+            assert.equal(source.length, 2);
+            assert.equal(words.length, 2);
+            for (const [i,word] of words.entries()) {
+                const active = highlight(lev2, word.id);
+                assert.ok(active.has(source[i].components[0].id));
+                assert.ok(!active.has(source[1-i].components[0].id));
+            }
+        }
+    }
     const lev6 = verses.find(verse => verse.id === "lxx/swete/Lev/1/6");
     if (lev6) {
         const repeated = lev6.source_tokens.filter(token => token.surface.normalize("NFC") === "ἐκδείραντες".normalize("NFC"));
