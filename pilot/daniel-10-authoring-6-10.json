@@ -2,9 +2,12 @@
   "6": {
     "mt": {
       "transliteration": "û|ḡəwiyyāṯ|ô|ḵə|ṯaršîš|û|p̄ānāy|w|kə|marʾēh|ḇārāq|wə|ʿênāy|w|kə|lappîḏê|ʾēš|û|zərōʿōṯāy|w|û|marḡəlōṯāy|w|kə|ʿên|nəḥōšeṯ|qālāl|wə|qôl|dəḇārāy|w|kə|qôl|hāmôn",
-      "literal": "and|body|his|like|beryl|and|face|his|like|appearance of|lightning|and|eyes|his|like|torches of|fire|and|arms|his|and|feet|his|like|appearance of|bronze|polished|and|sound of|words|his|like|sound of|a multitude",
-      "direct": "1:And|3:his|2:body|+:was~Supplied for English syntax|4:like|5:beryl|,|6:and|8:his|7:face|9:like|10:the appearance of|11:lightning|,|12:and|14:his|13:eyes|15:like|16:torches of|17:fire|,|18:and|20:his|19:arms|21:and|23:his|22:feet|24:like|25:the appearance of|27:polished|26:bronze|,|28:and|29:the sound of|31:his|30:words|32:like|33:the sound of|34:a multitude|.",
-      "omit": {}
+      "literal": "and|body|his|like|tarshish stone|and|face|his|like|appearance of|lightning|and|eyes|his|like|torches of|fire|and|arms|his|and|feet|his|like|appearance of|bronze|polished|and|sound of|words|his|like|sound of|a multitude",
+      "direct": "1:And|3:his|2:body|+:was~Supplied for English syntax|4:like|5:tarshish stone|,|6:and|8:his|7:face|9:like|10:the appearance of|11:lightning|,|12:and|14:his|13:eyes|15:like|16:torches of|17:fire|,|18:and|20:his|19:arms|21:and|23:his|22:feet|24:like|25:the appearance of|27:polished|26:bronze|,|28:and|29:the sound of|31:his|30:words|32:like|33:the sound of|34:a multitude|.",
+      "omit": {},
+      "notes": [
+        "The precise mineral denoted by תַרְשִׁישׁ is uncertain; the name is retained."
+      ]
     },
     "lxx": {
       "transliteration": "kai|to|stoma|autou|hōsei|thalassēs|kai|to|prosōpon|autou|hōsei|horasis|astrapēs|kai|hoi|ophthalmoi|autou|hōsei|lampades|pyros|kai|hoi|brachiones|autou|kai|hoi|podes|hōsei|chalkos|exastraptōn|kai|phōnē|lalias|autou|hōsei|phōnē|thorybou",
@@ -182,7 +185,7 @@
     "mt": {
       "transliteration": "wə|rāʾîṯî|ʾănî|dāniyyēʾl|lə|ḇaddî|y|ʾeṯ|ha|mmarʾāh|wə|hā|ʾănāšîm|ʾăšer|hāyû|ʿimmî|y|lōʾ|rāʾû|ʾeṯ|ha|mmarʾāh|ʾăḇāl|ḥărāḏāh|ḡəḏōlāh|nāp̄əlāh|ʿălê|hem|way|yiḇrəḥû|bə|hēḥāḇēʾ",
       "literal": "and|I saw|I|Daniel|to|separateness|my|~Direct-object marker|the|vision|and|the|men|who|were|with|me|not|saw|~Direct-object marker|the|vision|but|terror|great|fell|upon|them|and|they fled|in|hiding",
-      "direct": "1:And|3:I|,|4:Daniel|,|5,6,7:alone|2:saw|9:the|10:vision|,|11:and|12:the|13:men|14:who|15:were|16:with|17:me|18:did not|19:see|21:the|22:vision|,|23:but|25:great|24:terror|26:fell|27:upon|28:them|,|29:and|30:they fled|31:into|32:hiding|.",
+      "direct": "1:And|3:I|,|4:Daniel|,|5,6,7:alone|2:saw|9:the|10:vision|,|11:and|12:the|13:men|14:who|15:were|16:with|17:me|18:did not|19:see|21:the|22:vision|,|23:but|25:great|24:terror|26:fell|27:upon|28:them|,|29:and|30:they fled|31:in|32:hiding|.",
       "omit": {
         "8": "Direct-object marker",
         "20": "Direct-object marker"
@@ -485,7 +488,7 @@
     "lxx": {
       "transliteration": "kai|ouk|ēkousa|tēn|phōnēn|lalias|autou|egō|ēmēn|peptōkōs|epi|prosōpon|mou|epi|tēn|gēn",
       "literal": "and|not|I heard|the|sound|of speech|his|I|was|fallen|upon|face|my|upon|the|ground",
-      "direct": "1:And|3:I did|2:not|3:hear|4:the|5:sound|6:of|7:his|6:speech|.|8:I|9:was|10:fallen|11:upon|13:my|12:face|14:upon|15:the|16:ground|.",
+      "direct": "1:And|3:I did|2:not|3:hear|4:the|5:sound|6:of|7:his|6:speech|.|8:I|9:was|10:lying fallen|11:upon|13:my|12:face|14:upon|15:the|16:ground|.",
       "omit": {},
       "morphology": [
         [

@@ -1,12 +1,15 @@
 {
   "1": {
     "mt": {
-      "transliteration": "bî|šnaṯ|šālôš|lə|ḵôreš|meleḵ|pāras|dāḇār|niḡlāh|lə|dāniyyēʾl|ʾăšer|niqrāʾ|šəm|ô|bēləṭšaʾṣṣar|we|ʾĕmeṯ|ha|ddāḇār|wə|ṣāḇāʾ|ḡāḏôl|û|ḇîn|ʾeṯ|ha|ddāḇār|û|ḇînāh|l|ô|ba|mmarʾeh",
+      "transliteration": "bi|šnaṯ|šālôš|lə|ḵôreš|meleḵ|pāras|dāḇār|niḡlāh|lə|dāniyyēʾl|ʾăšer|niqrāʾ|šəm|ô|bēləṭšaʾṣṣar|we|ʾĕmeṯ|ha|ddāḇār|wə|ṣāḇāʾ|ḡāḏôl|û|ḇîn|ʾeṯ|ha|ddāḇār|û|ḇînāh|l|ô|ba|mmarʾeh",
       "literal": "in|year of|three|of|Cyrus|king of|Persia|a word|was revealed|to|Daniel|who|was called|name|his|Belteshazzar|and|true|the|word|and|conflict|great|and|he understood|~Direct-object marker|the|word|and|understanding|to|him|in the|vision",
-      "direct": "1:In|+:the~Supplied for English syntax|3:third|2:year|4:of|5:Cyrus|,|6:king of|7:Persia|,|8:a word|9:was revealed|10:to|11:Daniel|,|12,15:whose|14:name|13:was called|16:Belteshazzar|.|17:And|19:the|20:word|+:was~Supplied for English syntax|18:true|,|21:and|+:there was~Supplied for English syntax|23:great|22:conflict|.|24:And|25:he understood|27:the|28:word|,|29:and|30:understanding|+:came~Supplied for English syntax|31:to|32:him|33:in the|34:vision|.",
+      "direct": "1:In|+:the~Supplied for English syntax|3:third|2:year|4:of|5:Cyrus|,|6:king of|7:Persia|,|8:a word|9:was revealed|10:to|11:Daniel|,|12,15:whose|14:name|13:was called|16:Belteshazzar|.|17:And|19:the|20:word|+:was~Supplied for English syntax|18:true|,|21:and|+:there was~Supplied for English syntax|23:great|22:conflict|.|24:And|25:he understood|27:the|28:word|,|29:and|30:understanding|+:was~Supplied for English syntax|31:with|32:him|33:in the|34:vision|.",
       "omit": {
         "26": "Direct-object marker"
-      }
+      },
+      "notes": [
+        "צָבָא may denote conflict, service, or a host; 'conflict' is retained in context."
+      ]
     },
     "lxx": {
       "transliteration": "En|tōi|eniautōi|tōi|prōtōi|Kyrou|tou|basileōs|Persōn|prostagma|edeichthē|tōi|Daniēl|hos|epeklēthē|to|onoma|Baltasar|kai|alēthes|to|horama|kai|to|prostagma|kai|to|plēthos|to|ischyron|dianoēthēsetai|to|prostagma|kai|dienoēthēn|auto|en|horamati",
@@ -187,7 +190,7 @@
     "mt": {
       "transliteration": "ba|yyāmîm|hā|hēm|ʾănî|dāniyyēʾl|hāyîṯî|miṯʾabbēl|šəlōšāh|šāḇuʿîm|yāmîm",
       "literal": "in the|days|the|those|I|Daniel|I was|mourning|three|weeks|days",
-      "direct": "1:In|4:those|2:days|,|5:I|,|6:Daniel|,|7:was|8:mourning|9:three|10:weeks|+:of~Supplied for English syntax|11:days|.",
+      "direct": "1:In|4:those|2:days|,|5:I|,|6:Daniel|,|7:was|8:mourning|9:three|10:weeks|11:of days|.",
       "omit": {
         "3": "Function conveyed by adjacent wording or English syntax"
       }
@@ -246,14 +249,19 @@
         2,
         null
       ]
-    }
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding passage with independent native MT and Old Greek wording."
   },
   "3": {
     "mt": {
       "transliteration": "leḥem|ḥămuḏôṯ|lōʾ|ʾāḵaltî|û|ḇāśār|wā|yayin|lōʾ|ḇāʾ|ʾel|pî|y|wə|sôḵ|lōʾ|sāḵtî|ʿaḏ|məlōʾṯ|šəlōšeṯ|šāḇuʿîm|yāmîm",
       "literal": "bread of|delights|not|I ate|and|meat|and|wine|not|entered|into|mouth|my|and|anointing|not|I anointed|until|completion of|three|weeks|days",
-      "direct": "4:I ate|3:no|1:bread of|2:delights|,|5:and|6:meat|7:and|8:wine|9:did not|10:enter|11:into|13:my|12:mouth|.|14:And|17:I did|16:not|15:anoint myself|18:until|19:the completion of|20:three|21:weeks|+:of~Supplied for English syntax|22:days|.",
-      "omit": {}
+      "direct": "4:I ate|3:no|1:bread of|2:delights|,|5:and|6:meat|7:and|8:wine|9:did not|10:enter|11:into|13:my|12:mouth|.|14:And|17:I did|16:not|15:at all|17:anoint myself|18:until|19:the completion of|20:three|21:weeks|22:of days|.",
+      "omit": {},
+      "notes": [
+        "The infinitive absolute סוֹךְ intensifies the following finite verb."
+      ]
     },
     "lxx": {
       "transliteration": "arton|epithymiōn|ouk|ephagon|kai|kreas|kai|oinos|ouk|eisēlthen|eis|to|stoma|mou|elaion|ouk|ēleipsamēn|heōs|tou|syntelesai|me|tas|treis|hebdomadas|tōn|hēmerōn",
@@ -374,7 +382,9 @@
         3,
         null
       ]
-    }
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding passage with independent native MT and Old Greek wording."
   },
   "4": {
     "mt": {
@@ -505,11 +515,13 @@
         4,
         null
       ]
-    }
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding passage with independent native MT and Old Greek wording."
   },
   "5": {
     "mt": {
-      "transliteration": "wā|ʾeśśāʾ|ʾeṯ|ʿênay|y|wā|ʾēreʾ|wə|hinnēh|ʾîš|ʾeḥāḏ|lāḇûš|baddîm|û|māṯənāy|w|ḥăḡurîm|bə|ḵeṯem|ʾûp̄āz",
+      "transliteration": "wā|ʾeśśāʾ|ʾeṯ|ʿêna|y|wā|ʾēreʾ|wə|hinnēh|ʾîš|ʾeḥāḏ|lāḇûš|baddîm|û|māṯənāy|w|ḥăḡurîm|bə|ḵeṯem|ʾûp̄āz",
       "literal": "and|I lifted|~Direct-object marker|eyes|my|and|I saw|and|behold|a man|one|clothed in|linen|and|loins|his|girded|with|gold of|Uphaz",
       "direct": "1:And|2:I lifted|5:my|4:eyes|6:and|7:saw|,|8:and|9:behold|,|11:one|10:man|12:clothed in|13:linen|,|14:and|16:his|15:loins|+:were~Supplied for English syntax|17:girded|18:with|19:gold of|20:Uphaz|.",
       "omit": {

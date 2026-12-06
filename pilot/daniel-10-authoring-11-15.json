@@ -3,7 +3,7 @@
     "mt": {
       "transliteration": "way|yōʾmer|ʾēla|y|dāniyyēʾl|ʾîš|ḥămuḏôṯ|hāḇēn|ba|ddəḇārîm|ʾăšer|ʾānōḵî|ḏōḇēr|ʾēle|ḵā|wa|ʿămōḏ|ʿal|ʿāmdə|ḵā|kî|ʿattāh|šullaḥtî|ʾēle|ḵā|û|ḇə|ḏabbər|ô|ʿimmî|y|ʾeṯ|ha|ddāḇār|ha|zzeh|ʿāmaḏtî|marʿîḏ",
       "literal": "and|he said|to|me|Daniel|man of|preciousness|understand|in the|words|that|I|am speaking|to|you|and|stand|upon|standing place|your|for|now|I have been sent|to|you|and|when|speaking|his|with|me|~Direct-object marker|the|word|the|this|I stood|trembling",
-      "direct": "1:And|2:he said|3:to|4:me|,|5:Daniel|,|7:precious|6:man|,|8:understand|9:the|10:words|11:that|12:I|13:am speaking|14:to|15:you|,|16:and|17:stand|18:upon|20:your|19:standing place|,|21:for|22:now|23:I have been sent|24:to|25:you|.|26:And|27:when|29:he|28:spoke|36:this|34:word|30:with|31:me|,|37:I stood|38:trembling|.",
+      "direct": "1:And|2:he said|3:to|4:me|,|5:Daniel|,|6:man of|7:preciousness|,|8:understand|9:the|10:words|11:that|12:I|13:am speaking|14:to|15:you|,|16:and|17:stand|18:at|20:your|19:standing place|,|21:for|22:now|23:I have been sent|24:to|25:you|.|26:And|27:when|29:he|28:spoke|36:this|34:word|30:with|31:me|,|37:I stood|38:trembling|.",
       "omit": {
         "32": "Direct-object marker",
         "33": "Function conveyed by adjacent wording or English syntax",
@@ -525,7 +525,7 @@
     "mt": {
       "transliteration": "û|ḇāʾṯî|la|hăḇîn|ḵā|ʾēṯ|ʾăšer|yiqreh|lə|ʿammə|ḵā|bə|ʾaḥărîṯ|ha|yyāmîm|kî|ʿôḏ|ḥāzôn|la|yyāmîm",
       "literal": "and|I came|to|make understand|you|~Direct-object marker|what|will happen|to|people|your|in|the latter part of|the|days|for|still|a vision|for the|days",
-      "direct": "1:And|2:I came|3:to|4:make|5:you|4:understand|7:what|8:will happen|9:to|11:your|10:people|12:in|13:the latter part of|14:the|15:days|,|16:for|17:there is still|18:a vision|19:for the|20:days|.",
+      "direct": "1:And|2:I came|3:to|4:make|5:you|4:understand|7:what|8:will happen|9:to|11:your|10:people|12:in|13:the latter part of|14:the|15:days|,|16:for|+:there is~Supplied for English syntax|17:still|18:a vision|19:for the|20:days|.",
       "omit": {
         "6": "Direct-object marker"
       }
@@ -635,7 +635,7 @@
     "mt": {
       "transliteration": "û|ḇə|ḏabbər|ô|ʿimmî|y|ka|ddəḇārîm|hā|ʾēlleh|nāṯattî|p̄āna|y|ʾarṣā|h|wə|neʾĕlāmtî",
       "literal": "and|when|speaking|his|with|me|according to the|words|the|these|I set|face|my|ground|toward|and|I became mute",
-      "direct": "1:And|2:when|4:he|3:spoke|5:with|6:me|7:according to|10:these|8:words|,|11:I set|13:my|12:face|15:toward|14:the ground|,|16:and|17:I became mute|.",
+      "direct": "1:And|2:when|4:he|3:spoke|5:with|6:me|7:in accordance with|10:these|8:words|,|11:I set|13:my|12:face|15:toward|14:the ground|,|16:and|17:I became mute|.",
       "omit": {
         "9": "Function conveyed by adjacent wording or English syntax"
       }
@@ -732,6 +732,8 @@
         15,
         null
       ]
-    }
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding passage with independent native MT and Old Greek wording."
   }
 }

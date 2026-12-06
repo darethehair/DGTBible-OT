@@ -3,7 +3,7 @@
     "mt": {
       "transliteration": "wə|hinnēh|ki|ḏəmûṯ|bənê|ʾāḏām|nōḡēaʿ|ʿal|śəp̄āṯā|y|wā|ʾep̄taḥ|pî|y|wā|ʾăḏabbərā|h|wā|ʾōmərā|h|ʾel|hā|ʿōmēḏ|lə|neḡdî|y|ʾăḏōnî|y|ba|mmarʾāh|nehpəḵû|ṣîray|y|ʿāla|y|wə|lōʾ|ʿāṣartî|kōaḥ",
       "literal": "and|behold|like|likeness of|sons of|humanity|touching|upon|lips|my|and|I opened|mouth|my|and|I spoke|~Hebrew volitional ending conveyed by the verb|and|I said|~Hebrew volitional ending conveyed by the verb|to|the|one standing|to|opposition of|me|lord|my|at the|vision|were turned|pangs|my|upon|me|and|not|I retained|strength",
-      "direct": "1:And|2:behold|,|+:one~Supplied for English syntax|3:like|4:the likeness of|5:the sons of|6:humanity|7:was touching|10:my|9:lips|.|11:And|12:I opened|14:my|13:mouth|15:and|16:spoke|18:and|19:said|21:to|22:the|23:one standing|24,25:before|26:me|,|28:My|27:lord|,|29:at the|30:vision|33:my|32:pangs|31:were turned|34:upon|35:me|,|36:and|38:I did|37:not|38:retain|39:strength|.",
+      "direct": "1:And|2:behold|,|+:one~Supplied for English syntax|3:like|4:the likeness of|5:the sons of|6:humanity|7:was touching|10:my|9:lips|.|11:And|12:I opened|14:my|13:mouth|15:and|16:spoke|18:and|19:said|21:to|22:the|23:one standing|24,25:before|26:me|,|28:My|27:lord|,|29:at the|30:vision|33:my|32:pangs|31:turned|34:upon|35:me|,|36:and|38:I did|37:not|38:retain|39:strength|.",
       "omit": {
         "8": "Preposition governed by the verb touch, implicit in English",
         "17": "Hebrew volitional ending conveyed by the verb",
@@ -197,13 +197,13 @@
     "mt": {
       "transliteration": "wə|hêḵ|yûḵal|ʿeḇeḏ|ʾăḏōnî|y|zeh|lə|ḏabbēr|ʿim|ʾăḏōnî|y|zeh|wa|ʾănî|mē|ʿattāh|lōʾ|yaʿămāḏ|bî|y|ḵōaḥ|û|nəšāmāh|lōʾ|nišʾărāh|ḇî|y",
       "literal": "and|how|will be able|servant of|lord|my|this|to|speak|with|lord|my|this|and|I|from|now|not|will stand|in|me|strength|and|breath|not|was left|in|me",
-      "direct": "1:And|2:how|3:can|7:this|4:servant of|6:my|5:lord|9:speak|10:with|12:my|11:lord|13:here|?|14:And|16:from|17:now|18:no|22:strength|19:will remain|20:in|21:me|,|23:and|25:no|24:breath|26:is left|27:in|28:me|.",
+      "direct": "1:And|2:how|3:can|7:this|4:servant of|6:my|5:lord|9:speak|10:with|12:my|11:lord|13:here|?|14:And|15:as for me|,|16:from|17:now|18:no|22:strength|19:will remain|20:in|21:me|,|23:and|25:no|24:breath|26:is left|27:in|28:me|.",
       "omit": {
-        "8": "Infinitival preposition absorbed after the English modal can",
-        "15": "Resumptive independent first-person pronoun conveyed by the following first-person clause"
+        "8": "Infinitival preposition absorbed after the English modal can"
       },
       "notes": [
-        "The repeated demonstratives in the address are retained."
+        "The repeated demonstratives in the address are retained.",
+        "The independent pronoun is a resumptive topic ('as for me'); the following clause conveys its reference."
       ]
     },
     "lxx": {
@@ -320,7 +320,9 @@
         17,
         null
       ]
-    }
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding passage with independent native MT and Old Greek wording."
   },
   "18": {
     "mt": {
@@ -397,13 +399,15 @@
         18,
         null
       ]
-    }
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding passage with independent native MT and Old Greek wording."
   },
   "19": {
     "mt": {
       "transliteration": "way|yōʾmer|ʾal|tîrāʾ|ʾîš|ḥămuḏôṯ|šālôm|lā|ḵ|ḥăzaq|wa|ḥăzāq|û|ḇə|ḏabbər|ô|ʿimmî|y|hiṯḥazzaqtî|wā|ʾōmərā|h|yəḏabbēr|ʾăḏōnî|y|kî|ḥizzaqtā|nî",
       "literal": "and|he said|not|fear|man of|preciousness|peace|to|you|be strong|and|be strong|and|when|speaking|his|with|me|I strengthened myself|and|I said|~Hebrew volitional ending conveyed by the verb|let speak|lord|my|for|you strengthened|me",
-      "direct": "1:And|2:he said|,|3:Do not|4:fear|,|6:precious|5:man|.|7:Peace|8:to|9:you|.|10:Be strong|11:and|12:be strong|.|13:And|14:when|16:he|15:spoke|17:with|18:me|,|19:I strengthened myself|,|20:and|21:I said|,|23:Let|25:my|24:lord|23:speak|,|26:for|27:you strengthened|28:me|.",
+      "direct": "1:And|2:he said|,|3:Do not|4:fear|,|5:man of|6:preciousness|.|7:Peace|8:to|9:you|.|10:Be strong|11:and|12:be strong|.|13:And|14:when|16:he|15:spoke|17:with|18:me|,|19:I strengthened myself|,|20:and|21:I said|,|23:Let|25:my|24:lord|23:speak|,|26:for|27:you strengthened|28:me|.",
       "omit": {
         "22": "Hebrew volitional ending conveyed by the verb"
       },
@@ -675,13 +679,15 @@
         20,
         null
       ]
-    }
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Corresponding passage with independent native MT and Old Greek wording."
   },
   "21": {
     "mt": {
       "transliteration": "ʾăḇāl|ʾaggîḏ|lə|ḵā|ʾeṯ|hā|rāšûm|bi|ḵəṯāḇ|ʾĕmeṯ|wə|ʾên|ʾeḥāḏ|miṯḥazzēq|ʿimmî|y|ʿal|ʾēlleh|kî|ʾim|mîḵāʾēl|śar|ḵem",
       "literal": "but|I will tell|to|you|~Direct-object marker|the|written|in|writing of|truth|and|there is not|one|strengthening himself|with|me|against|these|except|if|Michael|prince|your",
-      "direct": "1:But|2:I will tell|3,4:you|6,7:what is written|8:in|9:the writing of|10:truth|.|11:And|12:there is no|13:one|14:standing strong|15:with|16:me|17:against|18:these|,|19,20:except|21:Michael|,|23:your|22:prince|.",
+      "direct": "1:But|2:I will declare|3:to|4:you|6,7:what is written|8:in|9:the writing of|10:truth|.|11:And|12:there is no|13:one|14:standing strong|15:with|16:me|17:against|18:these|,|19,20:except|21:Michael|,|23:your|22:prince|.",
       "omit": {
         "5": "Direct-object marker"
       }
