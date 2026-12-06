@@ -1,7 +1,7 @@
 import {page,result} from './engine.mjs';
 import {mountViewer} from './viewer.mjs';
 import bundledIndex from './alexandrinus-index.mjs';
-import {approximateLookup} from './alexandrinus-estimates.mjs';
+import {pageLookup,fullPage} from './alexandrinus-pages.mjs';
 
 const active=new Map();
 const credits={name:'Codex Alexandrinus',credits:[
@@ -24,7 +24,7 @@ export function parsePage(data, coordinateMethod='Masoretica HTR zones'){
    if(!Array.isArray(z)||z.length!==4||!z.every(Number.isFinite))throw Error('Invalid verse rectangle');
    const [x,y,w,h]=z.map(n=>n/100);return {x,y,w,h};
   });
-  entries.set(norm(m[1])+'|'+Number(m[2])+'|'+Number(m[3]),page(id,url,w,h,regions,{coordinateMethod,confidence:entry.c}));
+  entries.set(norm(m[1])+'|'+Number(m[2])+'|'+Number(m[3]),page(id,url,w,h,regions,{coordinateMethod:coordinateMethod+' — unverified verse association',confidence:entry.c,unverifiedAssociation:true}));
  }
  return {id,entries};
 }
@@ -43,8 +43,14 @@ function makeLink(label,url){const a=document.createElement('a');a.textContent=l
 export function lookup(ref){
  if(ref.oldGreek)return result([]);
  const key=norm(ref.book)+'|'+ref.chapter+'|'+ref.verse;
- const precise=[...bundled.values()].map(s=>s.entries.get(key)).filter(Boolean).sort((a,b)=>Number(a.id.slice(1))-Number(b.id.slice(1)));
- return result(precise.length?precise:approximateLookup(ref));
+ const indexed=[...bundled.values()].map(s=>s.entries.get(key)).filter(Boolean);
+ // n152 showed incorrect verse associations in the manuscript investigation.
+ // Keep the original authorized index intact; suppress suspect verse crops.
+ const located=indexed.filter(p=>p.id!=='n152');
+ const fallback=indexed.filter(p=>p.id==='n152').map(p=>fullPage(p.id,p.width,p.height,'Masoretica HTR page association'));
+ const selected=located.length?located.concat(fallback):[...fallback,...pageLookup(ref)];
+ const unique=[...new Map(selected.map(p=>[p.id,p])).values()];
+ return result(unique.sort((a,b)=>Number(a.id.slice(1))-Number(b.id.slice(1))));
 }
 function draw(state){
  const {root,ref,viewer}=state;
@@ -57,7 +63,7 @@ function draw(state){
  }
  const r=lookup(ref);
  if(r.status==='ok')viewer.show(r);
- else {head.textContent='No indexed verse coordinates available for this passage. ';root.append(head);}
+ else {head.textContent='No indexed verse coordinates or candidate manuscript page available for this passage. ';root.append(head);}
  const link=document.createElement('small');link.className='ms-note';
  const q=new URLSearchParams({book:ref.book,chapter:String(ref.chapter),verse:String(ref.verse),manuscript:'alexandrinus'});
  link.append(makeLink('Look up '+ref.book+' '+ref.chapter+':'+ref.verse+' in Masoretica','https://www.masoretica.org/?'+q),' (external reference numbering may differ).');

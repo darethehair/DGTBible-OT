@@ -39,7 +39,7 @@ jobs:
           node --check preview/manuscript-engine/leningrad.mjs
           node --check preview/manuscript-engine/viewer.mjs
           node pilot/demo/manuscript-engine/alexandrinus.test.mjs pilot/demo/verse.json
-          rm preview/manuscript-engine/alexandrinus.test.mjs
+          rm preview/manuscript-engine/alexandrinus.test.mjs preview/manuscript-engine/alexandrinus-estimates.mjs
           cp pilot/demo/index.html pilot/demo/reader.mjs pilot/demo/highlight.mjs pilot/demo/version-check.js pilot/demo/offline.js pilot/demo/sw.js pilot/demo/manifest.webmanifest pilot/demo/icon.svg pilot/demo/verse.json preview/
           python - <<'PY'
           import os, json
