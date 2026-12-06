@@ -743,6 +743,24 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(v("lxx/swete", "16/50").source_text, /XVII$/);
     }
 
+
+    const numbersEighteen = verses.find(v => v.id === "mt/wlc/Num/18/1");
+    if (numbersEighteen) {
+        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/18/" + ref);
+        assert.match(numbersEighteen.layers.direct.text, /bear the iniquity of the sanctuary/);
+        assert.match(v("lxx/swete", "1").layers.direct.text, /receive the first portions of the holy things/);
+        assert.match(v("mt/wlc", "16").layers.direct.text, /age of a month.*twenty gerahs/);
+        assert.doesNotMatch(v("lxx/swete", "16").layers.direct.text, /month|twenty/);
+        assert.match(v("mt/wlc", "18").layers.direct.text, /right thigh/);
+        assert.match(v("lxx/swete", "18").layers.direct.text, /right arm/);
+        const marker = v("lxx/swete", "32/p2");
+        assert.equal(marker.source_text, "XIX");
+        assert.equal(marker.source_tokens[0].kind, "punctuation");
+        assert.deepEqual(Object.values(marker.layers).map(layer => layer.text), ["", "", ""]);
+        assert.deepEqual(correspondence.find(row => row.mt.includes("mt/wlc/Num/18/32")).lxx,
+            ["lxx/swete/Num/18/32/p1", "lxx/swete/Num/18/32/p2"]);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
