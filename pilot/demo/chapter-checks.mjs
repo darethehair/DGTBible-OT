@@ -502,6 +502,17 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(greekWar.layers.direct.text, /war shall not pass/);
     }
 
+    const levTwentySeven = verses.find(v => v.id === "mt/wlc/Lev/27/25");
+    if (levTwentySeven) {
+        const greek = verses.find(v => v.id === "lxx/swete/Lev/27/25");
+        assert.match(levTwentySeven.layers.direct.text, /shekel shall be twenty gerahs/);
+        assert.match(greek.layers.direct.text, /didrachma shall be twenty obols/);
+        const silver = verses.find(v => v.id === "lxx/swete/Lev/27/3");
+        assert.match(silver.layers.direct.text, /fifty didrachmas of silver/);
+        const partial = verses.find(v => v.id === "lxx/swete/Lev/27/5");
+        assert.doesNotMatch(partial.layers.direct.text, /female|didrachma/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
