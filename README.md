@@ -28,6 +28,7 @@ The owner approved [Swete](docs/SWETE-EVALUATION.md) for the Greek pilot. The pi
 - Independent Hebrew/Aramaic, Greek and English typography, reader width, and light/dark themes.
 - Optional Leningrad and Alexandrinus manuscript crops in Study mode. Alexandrinus uses an initially limited bundled Masoretica HTR index with project-specific permission; see [manuscript sources and attribution](docs/OT-MANUSCRIPTS.md).
 - Shareable passage links preserve reading view and tradition, including native-reference ranges.
+- Installable offline reader caches the available translated Scripture and linguistic study assets after initial loading. External manuscript photographs require a connection; updates use the version checker.
 - OT chronological sequence, reading plans and recorded audio remain future work; they require native-reference-aware data and recordings, not merely UI changes.
 
 ## Specifications
