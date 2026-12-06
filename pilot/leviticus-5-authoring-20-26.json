@@ -52,7 +52,7 @@
     "mt": {
       "transliteration": "nep̄eš|kî|ṯeḥĕṭāʾ|û|māʿălāh|maʿal|ba|YHWH|wə|kiḥēš|ba|ʿămîṯ|ô|bə|p̄iqqāḏôn|ʾô|ḇi|ṯəśûmeṯ|yāḏ|ʾô|ḇə|ḡāzēl|ʾô|ʿāšaq|ʾeṯ|ʿămîṯ|ô",
       "literal": "a person|when|sins|and|acts unfaithfully|an act of unfaithfulness|against|Yahweh|and|he deceives|against|neighbor|his|in|a deposit|or|by|pledge of|hand|or|in|robbery|or|he oppresses|~Direct object marker|neighbor|his",
-      "direct": "2:When|1:a person|3:sins|4:and|5:acts unfaithfully|6:an act of unfaithfulness|7:against|8:Yahweh|9:and|10:he deceives|11:against|13:his|12:neighbor|14:in|15:a deposit|,|16:or|17:in|18:a pledge of|19:hand|,|20:or|21:in|22:robbery|,|23:or|24:he oppresses|27:his|26:neighbor|,",
+      "direct": "2:When|1:a person|3:sins|4:and|5:acts unfaithfully|6:in unfaithfulness|7:against|8:Yahweh|9:and|10:he deceives|11:to|13:his|12:neighbor|14:in|15:a deposit|,|16:or|17:in|18:a pledge of|19:hand|,|20:or|21:in|22:robbery|,|23:or|24:he oppresses|27:his|26:neighbor|,",
       "omit": {
         "25": "Direct object marker"
       }
@@ -60,7 +60,7 @@
     "lxx": {
       "transliteration": "Psychē|ean|hamartēi|kai|paridōn|paridēi|tas|entolas|kyriou|kai|pseusētai|ta|pros|ton|plēsion|en|parathēkēi|ē|peri|koinōnias|ē|peri|harpagēs|ē|ēdikēsen|ti|ton|plēsion",
       "literal": "a person|if|sins|and|having disregarded|he disregards|the|commandments|of the Lord|and|he lies|the|toward|the|neighbor|in|a deposit|or|concerning|partnership|or|concerning|robbery|or|he wronged|anything|the|neighbor",
-      "direct": "2:If|1:a person|3:sins|4:and|5:having disregarded|6:he disregards|7:the|8:commandments|9:of the Lord|10:and|11:he lies|12:the matters|13:concerning|14:the|15:neighbor|16:in|17:a deposit|,|18:or|19:concerning|20:partnership|,|21:or|22:concerning|23:robbery|,|24:or|25:he wronged|27:the|28:neighbor|26:in any respect|,",
+      "direct": "2:If|1:a person|3:sins|4:and|5:having disregarded|6:he disregards|7:the|8:commandments|9:of the Lord|10:and|11:he lies about|12:the matters|13:concerning|14:the|15:neighbor|16:in|17:a deposit|,|18:or|19:concerning|20:partnership|,|21:or|22:concerning|23:robbery|,|24:or|25:he wronged|27:the|28:neighbor|26:in any respect|,",
       "omit": {},
       "morphology": [
         [
@@ -189,13 +189,13 @@
     "mt": {
       "transliteration": "ʾô|māṣāʾ|ʾăḇēḏāh|wə|kiḥēš|bā|h|wə|nišbaʿ|ʿal|šāqer|ʿal|ʾaḥaṯ|mi|kkōl|ʾăšer|yaʿăśe|hā|ʾāḏām|la|ḥăṭōʾ|ḇā|hēnnāh",
       "literal": "or|he found|lost property|and|he deceives|in|it|and|he swears|upon|falsehood|upon|one|from|all|which|he does|the|a person|to|sin|in|them",
-      "direct": "1:Or|2:he found|3:lost property|4:and|5:he deceives|6:about|7:it|8:and|9:he swears|10,11:falsely|,|12:concerning|13:one|14:of|15:all|16:which|18:the|19:a person|17:he does|20:to|21:sin|22:in|23:them|,",
+      "direct": "1:Or|2:he found|3:lost property|4:and|5:he deceives|6:about|7:it|8:and|9:he swears|10,11:falsely|,|12:concerning|13:one|14:of|15:all|16:which|18:the|19:person|17:does|20:to|21:sin|22:in|23:them|,",
       "omit": {}
     },
     "lxx": {
       "transliteration": "ē|heuren|apōvlian|kai|pseusētai|peri|autēs|kai|omosēi|adikōs|peri|henos|apo|pantōn|hōn|ean|poiēsēi|ho|anthrōpos|hōste|hamartein|en|toutois",
       "literal": "or|he found|lost property|and|he lies|concerning|it|and|he swears|unjustly|concerning|one|from|all|which|~Conditional particle|he does|the|a person|so as|to sin|in|these",
-      "direct": "1:Or|2:he found|3:lost property|4:and|5:he lies|6:concerning|7:it|8:and|9:he swears|10:unjustly|,|11:concerning|12:one|13:of|14:all|15:which|18:the|19:a person|17:he does|20:so as|21:to sin|22:in|23:these|,",
+      "direct": "1:Or|2:he found|3:lost property|4:and|5:he lies|6:concerning|7:it|8:and|9:he swears|10:unjustly|,|11:concerning|12:one|13:of|14:all|15:which|18:the|19:person|17:does|20:so as|21:to sin|22:in|23:these|,",
       "omit": {
         "16": "Conditional particle"
       },
@@ -402,7 +402,7 @@
     "mt": {
       "transliteration": "wə|kipper|ʿālāy|w|ha|kōhēn|li|p̄ənê|YHWH|wə|nislaḥ|l|ô|ʿal|ʾaḥaṯ|mi|kkōl|ʾăšer|yaʿăśe|lə|ʾašmāh|ḇā|h",
       "literal": "and|shall make atonement|for|him|the|priest|to|face of|Yahweh|and|it shall be forgiven|for|him|for|one|from|all|which|he does|to|guilt|in|it",
-      "direct": "1:And|5:the|6:priest|2:shall make atonement|3:for|4:him|7,8:before|9:Yahweh|10:and|11:it shall be forgiven|12:to|13:him|14:for|15:one|16:of|17:all|18:which|19:he does|20:to|21:guilt|22:in|23:it|.",
+      "direct": "1:And|5:the|6:priest|2:shall make atonement|3:for|4:him|7,8:before|9:Yahweh|10:and|11:it shall be forgiven|12:to|13:him|14:for|15:one|16:of|17:all|18:which|19:he does|20:incurring|21:guilt|22:in|23:it|.",
       "omit": {}
     },
     "lxx": {

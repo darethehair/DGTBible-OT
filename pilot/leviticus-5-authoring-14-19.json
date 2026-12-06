@@ -50,7 +50,7 @@
     "mt": {
       "transliteration": "nep̄eš|kî|ṯimʿōl|maʿal|wə|ḥāṭəʾāh|bi|šəḡāḡāh|mi|qqāḏšê|YHWH|wə|hēḇîʾ|ʾeṯ|ʾăšām|ô|la|YHWH|ʾayil|tāmîm|min|ha|ṣṣōʾn|bə|ʿerkkə|ḵā|kesep̄|šəqālîm|bə|šeqel|ha|qōḏeš|lə|ʾāšām",
       "literal": "a person|when|acts unfaithfully|an act of unfaithfulness|and|sins|in|error|from|holy things of|Yahweh|and|he shall bring|~Direct object marker|guilt offering|his|to|Yahweh|a ram|unblemished|from|the|flock|according to|valuation|your|silver of|shekels|by|shekel of|the|sanctuary|for|guilt offering",
-      "direct": "2:When|1:a person|3:acts unfaithfully|4:an act of unfaithfulness|5:and|6:sins|7:in|8:error|9:from|10:the holy things of|11:Yahweh|,|12:and|13:he shall bring|16:his|15:guilt offering|17:to|18:Yahweh|:|+:an~Supplied for English syntax|20:unblemished|19:ram|21:from|22:the|23:flock|24:according to|26:your|25:valuation|28:shekels|27:of silver|29:by|30:the shekel of|31:the|32:sanctuary|33:for|+:a~Supplied for English syntax|34:guilt offering|.",
+      "direct": "2:When|1:a person|3:acts unfaithfully|4:in unfaithfulness|5:and|6:sins|7:in|8:error|9:from|10:the holy things of|11:Yahweh|,|12:then|13:he shall bring|16:his|15:guilt offering|17:to|18:Yahweh|:|+:an~Supplied for English syntax|20:unblemished|19:ram|21:from|22:the|23:flock|24:according to|26:your|25:valuation|,|28:shekels|27:of silver|29:by|30:the shekel of|31:the|32:sanctuary|33:for|+:a~Supplied for English syntax|34:guilt offering|.",
       "omit": {
         "14": "Direct object marker"
       }
@@ -58,7 +58,7 @@
     "lxx": {
       "transliteration": "psychē|ean|lathēi|auton|lēthē|kai|hamartēi|akousiōs|apo|tōn|hagiōn|kyriou|kai|oisei|tēs|plēmmelias|autou|tōi|kyriōi|krion|amōmon|ek|tōn|probatōn|timēs|argyriou|siklōn|tōi|siklōi|tōn|hagiōn|peri|hou|eplēmmelēsen",
       "literal": "a person|if|escapes notice|him|forgetfulness|and|sins|unintentionally|from|the|holy things|of the Lord|and|he will bring|of the|transgression|his|to the|Lord|a ram|unblemished|from|the|sheep|of value|of silver|of shekels|by the|shekel|of the|holy things|concerning|which|he transgressed",
-      "direct": "2:If|1:a person|,|5:forgetfulness|3:escapes notice|4:him|6:and|7:sins|8:unintentionally|9:from|10:the|11:holy things|12:of the Lord|,|13:and|14:he will bring|+:an offering~Implied object of the genitive|15:for|17:his|16:transgression|18:to the|19:Lord|:|+:an~Supplied for English syntax|21:unblemished|20:ram|22:from|23:the|24:sheep|25:of value|27:of shekels|26:of silver|28:by the|29:shekel|30:of the|31:holy things|32:concerning|33:which|34:he transgressed|.",
+      "direct": "2:If|1:a person|,|5:forgetfulness|3:escapes|4:him|3:notice|6:and|7:sins|8:unintentionally|9:from|10:the|11:holy things|12:of the Lord|,|13:and|14:he will bring|+:an offering~Implied object of the genitive|15:for|17:his|16:transgression|18:to the|19:Lord|:|+:an~Supplied for English syntax|21:unblemished|20:ram|22:from|23:the|24:sheep|25:valued in|27:of shekels|26:of silver|28:by the|29:shekel|30:of the|31:holy things|32:concerning|33:which|34:he transgressed|.",
       "omit": {},
       "morphology": [
         [
@@ -211,10 +211,8 @@
     "mt": {
       "transliteration": "wə|hēḇîʾ|ʾayil|tāmîm|min|ha|ṣṣōʾn|bə|ʿerkkə|ḵā|lə|ʾāšām|ʾel|ha|kōhēn|wə|kipper|ʿālāy|w|ha|kōhēn|ʿal|šiḡḡāṯ|ô|ʾăšer|šāḡāḡ|wə|hûʾ|lōʾ|yāḏaʿ|wə|nislaḥ|l|ô",
       "literal": "and|he shall bring|a ram|unblemished|from|the|flock|according to|valuation|your|for|guilt offering|to|the|priest|and|shall make atonement|for|him|the|priest|for|error|his|which|he erred|and|he|not|he knew|and|it shall be forgiven|for|him",
-      "direct": "1:And|2:he shall bring|+:an~Supplied for English syntax|4:unblemished|3:ram|5:from|6:the|7:flock|8:according to|10:your|9:valuation|11:for|+:a~Supplied for English syntax|12:guilt offering|13:to|14:the|15:priest|.|16:And|20:the|21:priest|17:shall make atonement|18:for|19:him|22:for|24:his|23:error|25:which|26:he erred|27:and|28:he|30:did|29:not|30:know|32:it shall be forgiven|33:to|34:him|.",
-      "omit": {
-        "31": "Conjunction conveyed by punctuation before forgiveness"
-      }
+      "direct": "1:And|2:he shall bring|+:an~Supplied for English syntax|4:unblemished|3:ram|5:from|6:the|7:flock|8:according to|10:your|9:valuation|11:for|+:a~Supplied for English syntax|12:guilt offering|13:to|14:the|15:priest|.|16:And|20:the|21:priest|17:shall make atonement|18:for|19:him|22:for|24:his|23:error|25:which|26:he erred|27:and|28:he|30:did|29:not|30:know|,|31:and|32:it shall be forgiven|33:to|34:him|.",
+      "omit": {}
     },
     "lxx": {
       "transliteration": "kai|oisei|krion|amōmon|ek|tōn|probatōn|timēs|argyriou|eis|plēmmelian|pros|ton|hierea|kai|exilasetai|peri|autou|ho|hiereus|peri|tēs|agnoias|autou|hēs|ēgnoēsen|kai|autos|ouk|ēidei|kai|aphethēsetai|autōi",

@@ -160,13 +160,13 @@
     "mt": {
       "transliteration": "wə|ʾim|nep̄eš|kî|ṯeḥĕṭāʾ|wə|ʿāśəṯāh|ʾaḥaṯ|mi|kol|miṣwôṯ|YHWH|ʾăšer|lōʾ|ṯēʿāśênāh|wə|lōʾ|yāḏaʿ|wə|ʾāšēm|wə|nāśā|ʿăwōn|ô",
       "literal": "and|if|a person|when|sins|and|she does|one|from|any|commandments of|Yahweh|which|not|shall be done|and|not|he knew|and|he incurs guilt|and|he shall bear|iniquity|his",
-      "direct": "1:And|2:if|3:a person|4:when|5:sins|6:and|7:does|8:one|9:of|10:any of|11:the commandments of|12:Yahweh|13:which|15:shall|14:not|15:be done|,|16:and|18:he does|17:not|18:know|,|19:and|20:he incurs guilt|21:and|22:he shall bear|24:his|23:iniquity|.",
+      "direct": "1:And|2,4:if|3:a person|5:sins|6:and|7:does|8:one|9:of|10:all|11:the commandments of|12:Yahweh|13:which|15:shall|14:not|15:be done|,|16:and|18:he does|17:not|18:know|,|19:and|20:he incurs guilt|21:and|22:he shall bear|24:his|23:iniquity|.",
       "omit": {}
     },
     "lxx": {
       "transliteration": "Kai|hē|psychē|ē|an|hamartēi|kai|poiēsē|mian|apo|pasōn|tōn|entolōn|kyriou|hōn|ou|dei|poiein|kai|ouk|egnō|kai|plēmmelēsēi|kai|labēi|tēn|hamartian",
       "literal": "and|the|person|or|~Modal particle|sins|and|does|one|from|all|the|commandments|of the Lord|which|not|it is necessary|to do|and|not|he knew|and|he transgresses|and|he bears|the|sin",
-      "direct": "1:And|2:the|3:person|4:if|6:sins|7:and|8:does|9:one|10:of|11:all|12:the|13:commandments|14:of the Lord|15:which|17:one ought|16:not|18:to do|,|19:and|21:he did|20:not|21:know|,|22:and|23:he transgresses|24:and|25:he bears|26:the|27:sin|.",
+      "direct": "1:And|4:if|2:the|3:person|6:sins|7:and|8:does|9:one|10:of|11:all|12:the|13:commandments|14:of the Lord|15:which|17:one ought|16:not|18:to do|,|19:and|21:he did|20:not|21:know|,|22:and|23:he transgresses|24:and|25:he bears|26:the|27:sin|.",
       "omit": {
         "5": "Modal particle"
       },

@@ -149,7 +149,7 @@
     "mt": {
       "transliteration": "ʾô|mi|kkōl|ʾăšer|yiššāḇaʿ|ʿālāy|w|la|ššeqer|wə|šillam|ʾōṯ|ô|bə|rōʾš|ô|wa|ḥămišiṯāy|w|yōsēp̄|ʿālāy|w|la|ʾăšer|hûʾ|l|ô|yittəne|nnû|bə|yôm|ʾašmāṯ|ô",
       "literal": "or|from|all|which|he swears|concerning|it|for the|falsehood|and|he shall repay|~Direct object marker|it|in|principal|its|and|fifth portions|its|he shall add|upon|it|to|whom|it|belongs to|him|he shall give|it|on|day of|guilt|his",
-      "direct": "1:Or|2:from|3:all|4:which|5:he swears|6:concerning|7:it|8,9:falsely|,|10:and|11:he shall repay|13:it|14:in|16:its|15:principal|17:and|20:he shall add|19:its|18:fifth portions|21:upon|22:it|.|23:to|24:whom|25:it|26,27:belongs|28:he shall give|29:it|30:on|31:the day of|33:his|32:guilt|.",
+      "direct": "1:Or|2:from|3:all|4:which|5:he swears|6:concerning|7:it|8,9:falsely|,|10:and|11:he shall repay|13:it|14:in|16:its|15:principal|17:and|20:he shall add|19:its|18:fifth portions|21:upon|22:it|.|23:To|24:whom|25:it|26,27:belongs|28:he shall give|29:it|30:on|31:the day of|33:his|32:guilt|.",
       "omit": {
         "12": "Direct object marker"
       }
@@ -157,7 +157,7 @@
     "lxx": {
       "transliteration": "apo|pantos|pragmatos|hou|ōmosen|peri|autou|adikōs|kai|apotisei|auto|to|kephalaion|kai|to|pempton|prosthēsei|ep᾽|auto|tinos|estin|autōi|apodōsei|hēi|hēmerai|elenchthēi",
       "literal": "from|any|matter|which|he swore|concerning|it|unjustly|and|he shall repay|it|the|principal|and|the|fifth|he shall add|upon|it|whose|it is|to him|he shall restore|on which|day|he is convicted",
-      "direct": "1:From|2:any|3:matter|4:which|5:he swore|6:concerning|7:it|8:unjustly|,|9:and|10:he shall repay|12:the|13:principal|11:of it|14:and|17:he shall add|15:the|16:fifth|18:upon|19:it|.|20:whose|21:it is|23:he shall restore|+:it~Supplied for English syntax|22:to him|24:on which|25:day|26:he is convicted|.",
+      "direct": "1:From|2:any|3:matter|4:which|5:he swore|6:concerning|7:it|8:unjustly|,|9:and|10:he shall repay|12:the|13:principal|11:of it|14:and|17:he shall add|15:the|16:fifth|18:upon|19:it|.|20:Whose|21:it is|,|23:he shall restore|+:it~Supplied for English syntax|22:to him|24:on which|25:day|26:he is convicted|.",
       "omit": {},
       "morphology": [
         [

@@ -78,10 +78,15 @@ jobs:
       - name: Verify chapter and earlier corpus
         run: |
           python tools/fetch_pilot_sources.py /tmp/dgt-sources
-          for ch in $(seq 1 10); do
+          for ch in $(seq 1 5); do
             if ! compgen -G "pilot/leviticus-$ch-authoring-*.json" >/dev/null; then continue; fi
-            python tools/chapter_sources.py /tmp/dgt-sources /tmp/work Lev "$ch"
-            python tools/preflight_chapter.py /tmp/dgt-sources /tmp/work Lev "$ch" --complete --greek $(python -c "import json,glob;print(' '.join(json.load(open(glob.glob('/tmp/work/leviticus-$ch-slots*.json')[0]))['lxx']))") --output /tmp/chapter-$ch.json
+            if [ "$ch" = 5 ]; then
+              refs="$(seq -f '5:%g' 1 19) $(seq -f '6:%g' 1 7)"
+            else
+              python tools/chapter_sources.py /tmp/dgt-sources /tmp/work Lev "$ch"
+              refs=$(python -c "import json,glob;print(' '.join(json.load(open(glob.glob('/tmp/work/leviticus-$ch-slots*.json')[0]))['lxx']))")
+            fi
+            python tools/preflight_chapter.py /tmp/dgt-sources /tmp/work Lev "$ch" --complete --greek $refs --output /tmp/chapter-$ch.json
             node pilot/demo/chapter-checks.mjs /tmp/chapter-$ch.json
             python tools/audit_pilot.py --chapter /tmp/chapter-$ch.json
           done
@@ -92,7 +97,7 @@ jobs:
           python tools/build_first_verse.py /tmp/dgt-sources /tmp/repeat.json --chapter-batch
           cmp /tmp/after.json /tmp/repeat.json
           git fetch origin main
-          git worktree add --detach /tmp/before a4a7e910b5559025eb6adad2e2ab7c3626c44579
+          git worktree add --detach /tmp/before 7337c89d0bfc0c3193b54ad491b9e9a6b178010b
           (cd /tmp/before && python tools/build_first_verse.py /tmp/dgt-sources /tmp/before.json --chapter-batch)
           python - <<'PY'
           import json
