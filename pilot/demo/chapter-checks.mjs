@@ -330,6 +330,23 @@ export function checkChapterRegressions({ verses, correspondence }) {
             ["lxx/swete/Lev/13/43", "lxx/swete/Lev/13/44"]);
     }
 
+    const levFourteen = verses.find(v => v.id === "mt/wlc/Lev/14/14");
+    if (levFourteen) {
+        const norm = t => t.normalize("NFD").replace(/\p{M}/gu, "");
+        const rights = levFourteen.source_tokens.flatMap(t => t.components).filter(c => norm(c.surface) === "ימנית");
+        const words = levFourteen.layers.direct.tokens.filter(t => t.surface === "right");
+        assert.equal(rights.length, 3);
+        assert.equal(words.length, 3);
+        for (const [i, word] of words.entries()) {
+            const active = highlight(levFourteen, word.id);
+            assert.deepEqual(rights.filter(c => active.has(c.id)).map(c => c.id), [rights[i].id]);
+        }
+        const mt = verses.find(v => v.id === "mt/wlc/Lev/14/39");
+        const lxx = verses.find(v => v.id === "lxx/swete/Lev/14/39");
+        assert.match(mt.layers.direct.text, /if the lesion has spread/);
+        assert.match(lxx.layers.direct.text, /the lesion did not spread/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
