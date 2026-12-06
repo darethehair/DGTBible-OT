@@ -252,6 +252,22 @@ export function checkChapterRegressions({ verses, correspondence }) {
             for (let j = 0; j < 3; j++) assert.equal(active.has(source[j].components[0].id), i === j);
         }
     }
+    const levEight = correspondence.find(row => row.mapping_id === "lev-8-10");
+    if (levEight) {
+        assert.deepEqual(levEight.mt, ["mt/wlc/Lev/8/10", "mt/wlc/Lev/8/11"]);
+        assert.deepEqual(levEight.lxx, ["lxx/swete/Lev/8/10", "lxx/swete/Lev/8/11"]);
+        const verse = verses.find(v => v.id === "mt/wlc/Lev/8/8");
+        const norm = s => s.normalize("NFD").replace(/\p{M}/gu, "");
+        const source = verse.source_tokens.flatMap(t => t.components).filter(c => norm(c.surface) === "חשן");
+        const words = verse.layers.direct.tokens.filter(t => t.surface === "breastpiece");
+        assert.equal(source.length, 2);
+        assert.equal(words.length, 2);
+        for (const [i, word] of words.entries()) {
+            const active = highlight(verse, word.id);
+            assert.ok(active.has(source[i].id));
+            assert.ok(!active.has(source[1-i].id));
+        }
+    }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
