@@ -1,20 +1,37 @@
-import {cropLayout,iiifCropUrl} from './engine.mjs';
+import {cropLayout,iiifCropUrl,cropVerseRegions} from './engine.mjs';
 const ns='http://www.w3.org/2000/svg';
+let nextMask=0;
 function el(n,attrs){const e=document.createElementNS(ns,n);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);return e}
 function button(label,action){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=action;return b}
+// White mask areas dim neighboring ink; overlapping black holes preserve
+// the union of verse zones without double shading or seams.
+function inlineOverlay(p,b){
+ const zones=cropVerseRegions(p,b);
+ if(!zones.length)return null;
+ const id='ms-verse-mask-'+(++nextMask);
+ const svg=el('svg',{viewBox:'0 0 1000 1000',preserveAspectRatio:'none','aria-hidden':'true'});
+ svg.classList.add('ms-overlay');
+ const defs=el('defs',{}),mask=el('mask',{id,maskUnits:'userSpaceOnUse',maskContentUnits:'userSpaceOnUse',x:0,y:0,width:1000,height:1000,'mask-type':'luminance'});
+ mask.append(el('rect',{x:0,y:0,width:1000,height:1000,fill:'white'}));
+ for(const r of zones)mask.append(el('rect',{x:r.x*1000,y:r.y*1000,width:r.w*1000,height:r.h*1000,fill:'black'}));
+ defs.append(mask);svg.append(defs,el('rect',{x:0,y:0,width:1000,height:1000,fill:'#19150e','fill-opacity':.30,mask:'url(#'+id+')'}));
+ return svg;
+}
 function photo(p,b,highlight=false,name='Manuscript',previewWidth=null){
  const wrap=document.createElement('div');wrap.className='ms-picture';wrap.style.aspectRatio=String(p.width*b.w)+' / '+String(p.height*b.h);
  const im=document.createElement('img');im.alt=name+' '+p.id;im.draggable=false;
+ const contextOverlay=previewWidth===null?null:inlineOverlay(p,b);
+ if(contextOverlay)contextOverlay.style.visibility='hidden';
  const cssCrop='position:absolute;max-width:none;width:'+(100/b.w)+'%;height:'+(100/b.h)+'%;left:'+(-100*b.x/b.w)+'%;top:'+(-100*b.y/b.h)+'%;';
  const cropUrl=previewWidth===null?null:iiifCropUrl(p,b,previewWidth);
  const directCrop='position:absolute;max-width:none;width:100%;height:100%;left:0;top:0;';
  const unavailable=()=>{wrap.replaceChildren();wrap.textContent='Photograph unavailable.'};
  function setPhoto(url,style,onError){
   im.style.cssText=style;
-  if(previewWidth!==null){im.style.visibility='hidden';im.onload=()=>{im.style.visibility='visible'};im.decoding='async'}
+  if(previewWidth!==null){im.style.visibility='hidden';im.onload=()=>{im.style.visibility='visible';if(contextOverlay)contextOverlay.style.visibility='visible'};im.decoding='async'}
   im.onerror=onError;im.src=url;
  }
- wrap.append(im);
+ wrap.append(im);if(contextOverlay)wrap.append(contextOverlay);
  if(cropUrl)setPhoto(cropUrl,directCrop,()=>setPhoto(p.url,cssCrop,unavailable));
  else setPhoto(p.url,cssCrop,unavailable);
  if(highlight){const svg=el('svg',{viewBox:'0 0 1000 1000',preserveAspectRatio:'none','aria-hidden':'true'});svg.classList.add('ms-overlay');for(const r of p.regions)svg.append(el('rect',{x:r.x*1000,y:r.y*1000,width:r.w*1000,height:r.h*1000,fill:'#ffc000','fill-opacity':.25,stroke:'#ba8700','stroke-width':1.5}));wrap.append(svg)}
@@ -24,7 +41,7 @@ function link(label,url){const a=document.createElement('a');a.textContent=label
 export function mountViewer(root,{name='Manuscript',credits:sourceCredits=[]}={}){
  let current=null,index=0,zoom=100,highlight=true,dialog=null,viewport=null,stage=null,previousFocus=null;
  function close(){if(dialog?.open)dialog.close();dialog?.remove();dialog=null;viewport=null;stage=null;previousFocus?.focus?.({preventScroll:true});previousFocus=null}
- function credits(){const n=document.createElement('small');n.className='ms-note';n.append('Crops may include neighboring words. ');sourceCredits.forEach(([label,url],i)=>{if(i)n.append(' · ');n.append(link(label,url))});return n}
+ function credits(){const n=document.createElement('small');n.className='ms-note';n.append('Verse zones are approximate; neighboring text is dimmed. ');sourceCredits.forEach(([label,url],i)=>{if(i)n.append(' · ');n.append(link(label,url))});return n}
  function notes(){const missing=current?.metadata?.missing||[];const n=document.createElement('small');n.className='ms-note';const messages=[];if(current?.metadata?.correctionOnly)messages.push('Correction-only reading; not original-hand text.');if(missing.length)messages.push('Photograph unavailable for '+missing.join(', ')+'.');n.textContent=messages.join(' ');return n}
  function draw(){
   close();root.replaceChildren();if(!current||current.status==='disabled'||current.status==='stale')return;

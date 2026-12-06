@@ -107,3 +107,24 @@ const greekPage=seed.entries.get('genesis|1|1');
 const greekBoxes=cropLayout(greekPage);
 assert.ok(greekBoxes[0].box.y<Math.min(...greekPage.regions.map(r=>r.y))-.004);
 console.log('Adaptive vertical manuscript margins and page-boundary checks passed');
+
+// Inline masks preserve the union of the individual line zones, not the
+// entire bounding rectangle; cropping and clipping are page-independent.
+import {cropVerseRegions} from './engine.mjs';
+const actualZones=cropVerseRegions(lev36,box36);
+assert.equal(actualZones.length,3);
+assert.ok(actualZones[0].y>0);
+assert.ok(actualZones[2].y+actualZones[2].h<1);
+assert.ok(actualZones[2].x>actualZones[1].x);
+const clippedZones=cropVerseRegions(page('mask','https://example.invalid/page.jpg',1000,1000,[
+ {x:.1,y:.2,w:.3,h:.2},{x:.3,y:.3,w:.2,h:.2},{x:.8,y:.8,w:.1,h:.1}
+]),{x:.2,y:.25,w:.2,h:.2});
+assert.equal(clippedZones.length,2);
+assert.ok(Math.abs(clippedZones[0].x)<1e-10);
+assert.ok(Math.abs(clippedZones[0].w-1)<1e-10);
+assert.ok(Math.abs(clippedZones[1].x-.5)<1e-10);
+assert.ok(Math.abs(clippedZones[1].y-.25)<1e-10);
+assert.ok(cropVerseRegions(greekPage,greekBoxes[0].box).length>0);
+assert.ok(viewer.includes("mask-type"));
+assert.ok(viewer.includes("contextOverlay"));
+console.log('Inline manuscript verse-mask geometry checks passed');

@@ -45,3 +45,16 @@ export function iiifCropUrl(p,b,targetWidth=1100){
  url.pathname=url.pathname.replace(/\/full\/(?:max|full)\/0\/default\.jpg$/,'/'+[x,y,w,h].join(',')+'/'+width+',/0/default.jpg');
  return url.href;
 }
+
+// Intersect original verse zones with an inline crop and express them in
+// crop-relative coordinates. Separate line fragments remain separate.
+export function cropVerseRegions(p,b){
+ const regions=[];
+ for(const r of p.regions){
+  const x=Math.max(b.x,r.x),y=Math.max(b.y,r.y);
+  const right=Math.min(b.x+b.w,r.x+r.w),bottom=Math.min(b.y+b.h,r.y+r.h);
+  if(right<=x||bottom<=y)continue;
+  regions.push({x:(x-b.x)/b.w,y:(y-b.y)/b.h,w:(right-x)/b.w,h:(bottom-y)/b.h});
+ }
+ return regions;
+}
