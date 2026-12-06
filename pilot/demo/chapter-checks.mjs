@@ -793,6 +793,21 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(v("lxx/swete", "24").layers.direct.text, /you certainly shall not enter/);
     }
 
+
+    const numbersTwentyOne = verses.find(v => v.id === "mt/wlc/Num/21/9");
+    if (numbersTwentyOne) {
+        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/21/" + ref);
+        assert.match(numbersTwentyOne.layers.direct.text, /he lived/);
+        assert.doesNotMatch(v("lxx/swete", "9").layers.direct.text, /he lived/);
+        assert.match(v("mt/wlc", "21").layers.direct.text, /Israel sent messengers/);
+        const greek = v("lxx/swete", "21");
+        assert.match(greek.layers.direct.text, /Moses sent envoys/);
+        assert.deepEqual(greek.source_tokens.find(token => token.surface === "Ἀμορεἰρηνικοῖς")
+            .components.map(component => component.surface), ["Ἀμορ", "εἰρηνικοῖς"]);
+        assert.deepEqual(correspondence.find(row => row.mt.includes("mt/wlc/Num/21/35")).lxx,
+            ["lxx/swete/Num/21/34"]);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
