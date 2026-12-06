@@ -43,7 +43,7 @@ assert.equal(layout[1].ratio,1);
 assert.ok(Math.abs(layout[0].ratio/layout[0].box.w-layout[1].ratio/layout[1].box.w)<1e-10);
 const single=cropLayout(page('test','https://example.invalid/page.jpg',4000,6000,[{x:.7,y:.1,w:.06,h:.025}]));
 assert.ok(single[0].ratio < .35);
-assert.equal(single[0].maxWidth,160);
+assert.ok(Math.abs(single[0].maxWidth-160)<1e-8);
 const wide=cropLayout(page('test','https://example.invalid/page.jpg',4000,6000,[{x:.1,y:.1,w:.6,h:.025}]));
 assert.equal(wide[0].ratio,1);
 console.log('Manuscript proportional crop scaling checks passed');
@@ -73,3 +73,16 @@ assert.equal(iiifCropUrl(lev,{x:.1,y:.2,w:.2,h:.1},1100),ia+'/438,1049,877,526/8
 assert.equal(iiifCropUrl(seed.entries.get('genesis|1|1'),{x:.1,y:.2,w:.2,h:.1},500),null);
 assert.equal(iiifCropUrl({...lev,url:'https://example.invalid/full/max/0/default.jpg'},{x:.1,y:.2,w:.2,h:.1},500),null);
 console.log('Manuscript IIIF crop URL checks passed');
+
+// Actual pinned TEI geometry: Leviticus 3:5, surf-057B. Five line zones
+// merge into one narrow-column crop, which must NOT be treated as one word.
+const lev35=page('surf-057B',ia+'/full/max/0/default.jpg',4383,5247,
+ [[1556,2233,1823,2357],[1523,2295,2257,2459],[1563,2423,2257,2561],[1541,2507,2261,2656],[1925,2605,2276,2733]].map(([x,y,r,b])=>({x:x/4383,y:y/5247,w:(r-x)/4383,h:(b-y)/5247})));
+const lev35Layout=cropLayout(lev35);
+assert.equal(lev35Layout.length,1);
+assert.equal(lev35Layout[0].ratio,1);
+assert.equal(lev35Layout[0].maxWidth,null);
+const narrowTall=cropLayout(page('test','https://example.invalid/page.jpg',4383,5247,[{x:.1,y:.2,w:.10,h:.08}]));
+assert.equal(narrowTall[0].ratio,1);
+assert.equal(narrowTall[0].maxWidth,null);
+console.log('Leviticus 3:5 narrow multi-line crop regression passed');

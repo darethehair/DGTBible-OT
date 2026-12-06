@@ -10,13 +10,14 @@ export function result(pages,metadata={}){return {status:pages.length?'ok':'unav
 // fragment as if it were a whole manuscript column. All crops of a page
 // use the same scale, independent of their individual bounding boxes.
 export function cropLayout(p){
- const boxes=crops(p).map(r=>padded(r));
+ const groups=crops(p);
+ const boxes=groups.map(r=>padded(r));
  const widest=Math.max(0,...boxes.map(b=>b.w));
- // A substantial crop fills the column. Only small isolated crops need a
- // stricter magnification limit; all fragments on the same page share scale.
- const minimum=boxes.length===1?.20:.16;
- const referenceWidth=Math.max(minimum,widest);
- return boxes.map(box=>({box,ratio:box.w/referenceWidth,maxWidth:boxes.length===1&&widest<.20?160:null}));
+ // Page columns vary in width. A single crop can contain an entire verse:
+ // classify by source line geometry, not by the number of merged crops.
+ const substantial=groups.some(g=>g.w>=.12||g.h>=.055);
+ const referenceWidth=substantial?widest:Math.max(.20,widest);
+ return boxes.map(box=>({box,ratio:box.w/referenceWidth,maxWidth:substantial?null:160*box.w/widest}));
 }
 
 // Derive a bounded IIIF region request only from a known full-page IIIF URL.
