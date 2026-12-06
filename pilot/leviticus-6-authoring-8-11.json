@@ -11,7 +11,7 @@
     "lxx": {
       "transliteration": "kai|aphelei|ap᾽|autou|tēi|draki|apo|tēs|semidaleōs|tēs|thysias|syn|tōi|elaiōi|autēs|kai|syn|tōi|libanōi|autēs|ta|onta|epi|tēs|thysias|kai|anoisei|epi|to|thysiastērion|karpōma|osmē|euōdias|to|mnēmosynon|autēs|tōi|kyriōi",
       "literal": "and|he will remove|from|it|with the|handful|from|the|fine flour|of the|sacrifice|with|the|oil|its|and|with|the|frankincense|its|the|being|upon|the|sacrifice|and|he will offer|upon|the|altar|an offering|an aroma|of fragrance|the|memorial|its|to the|Lord",
-      "direct": "1:And|2:he will remove|3:from|4:it|5:with the|6:handful|7:from|8:the|9:fine flour|10:of the|11:sacrifice|12:with|15:its|14:oil|16:and|17:with|20:its|19:frankincense|21:the things|22:being|23:upon|24:the|25:sacrifice|,|26:and|27:he will offer|36:its|35:memorial|28:upon|29:the|30:altar|,|31:an offering|,|32:an aroma|33:of fragrance|37:to the|38:Lord|.",
+      "direct": "1:And|2:he will remove|3:from|4:it|5:with the|6:handful|7:from|8:the|9:fine flour|10:of the|11:sacrifice|12:with|15:its|14:oil|16:and|17:with|20:its|19:frankincense|21:the things|22:that are|23:upon|24:the|25:sacrifice|,|26:and|27:he will offer|36:its|35:memorial|28:upon|29:the|30:altar|,|31:an offering|,|32:an aroma|33:of fragrance|37:to the|38:Lord|.",
       "omit": {
         "13": "Article absorbed by possessive",
         "18": "Article absorbed by possessive",
@@ -190,7 +190,7 @@
     "lxx": {
       "transliteration": "pan|arsenikon|tōn|hiereōn|edontai|autēn|nomimon|aiōnion|eis|tas|geneas|hymōn|apo|tōn|karpōmatōn|Kyriou|pas|hos|ean|hapsētai|autōn|hagiasthēsetai",
       "literal": "every|male|of the|priests|will eat|it|ordinance|eternal|for|the|generations|your|from|the|offerings|of the Lord|everyone|who|~Conditional particle|touches|them|will be sanctified",
-      "direct": "1:Every|2:male|3:of the|4:priests|5:will eat|6:it|:|8:eternal|7:ordinance|9:for|12:your|11:generations|13:from|14:the|15:offerings|16:of the Lord|.|17:everyone|18:who|20:touches|21:them|22:will be sanctified|.",
+      "direct": "1:Every|2:male|3:of the|4:priests|5:will eat|6:it|:|8:eternal|7:ordinance|9:for|12:your|11:generations|13:from|14:the|15:offerings|16:of the Lord|.|17:Everyone|18:who|20:touches|21:them|22:will be sanctified|.",
       "omit": {
         "10": "Article absorbed by possessive",
         "19": "Conditional particle"

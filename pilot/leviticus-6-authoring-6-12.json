@@ -74,7 +74,7 @@
     "lxx": {
       "transliteration": "Houtos|ho|nomos|tēs|thysias|hēn|prosaxousin|autēn|hoi|hyioi|Aarōn|enanti|kyriou|apenanti|tou|thysiastēriou",
       "literal": "this|the|law|of the|sacrifice|which|they will bring|it|the|sons|of Aaron|before|the Lord|opposite|the|altar",
-      "direct": "1:This|+:is~Supplied for English syntax|2:the|3:law|4:of the|5:sacrifice|6:which|9:the|10:sons|11:of Aaron|7:they will bring|12:before|13:the Lord|14:opposite|15:the|16:altar|.",
+      "direct": "1:This|+:is~Supplied for English syntax|2:the|3:law|4:of the|5:sacrifice|6:which|9:the|10:sons|11:of Aaron|7:will bring|12:before|13:the Lord|14:opposite|15:the|16:altar|.",
       "omit": {
         "8": "Resumptive pronoun conveyed by relative clause"
       },
@@ -157,7 +157,7 @@
     "mt": {
       "transliteration": "wə|ha|nnôṯereṯ|mimme|nnāh|yōʾḵəlû|ʾahărōn|û|ḇānāy|w|maṣṣôṯ|tēʾāḵēl|bə|māqôm|qāḏōš|ba|ḥăṣar|ʾōhel|môʿēḏ|yōʾḵəlû|hā",
       "literal": "and|the|remaining|from|it|shall eat|Aaron|and|sons|his|unleavened bread|shall be eaten|in|place|holy|in the|court of|tent of|meeting|shall eat|it",
-      "direct": "1:And|7:Aaron|8:and|10:his|9:sons|6:shall eat|2:the|3:remainder|4:from|5:it|.|12:It shall be eaten|11:as unleavened bread|13:in|+:a~Supplied for English syntax|15:holy|14:place|;|16:in the|17:the court of|18:the tent of|19:meeting|20:they shall eat|21:it|.",
+      "direct": "1:And|7:Aaron|8:and|10:his|9:sons|6:shall eat|2:the|3:remainder|4:from|5:it|.|12:It shall be eaten|11:as unleavened bread|13:in|+:a~Supplied for English syntax|15:holy|14:place|;|16:in the|17:court of|18:the tent of|19:meeting|20:they shall eat|21:it|.",
       "omit": {}
     },
     "lxx": {

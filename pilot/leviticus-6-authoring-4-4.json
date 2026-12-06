@@ -3,7 +3,7 @@
     "mt": {
       "transliteration": "û|pāšaṭ|ʾeṯ|bəḡāḏāy|w|wə|lāḇaš|bəḡāḏîm|ʾăḥērîm|wə|hôṣîʾ|ʾeṯ|ha|dešen|ʾel|mi|ḥûṣ|la|mmaḥăneh|ʾel|māqôm|ṭāhôr",
       "literal": "and|he shall strip off|~Direct object marker|clothes|his|and|he shall put on|clothes|other|and|he shall bring out|~Direct object marker|the|ashes|to|from|outside|the|camp|to|a place|clean",
-      "direct": "1:And|2:he shall strip off|5:his|4:clothes|6:and|7:he shall put on|9:other|8:clothes|,|10:and|11:he shall bring out|13:the|14:ashes|15,16,17:outside|18:the|19:camp|20:to|22:clean|21:a place|.",
+      "direct": "1:And|2:he shall strip off|5:his|4:clothes|6:and|7:he shall put on|9:other|8:clothes|,|10:and|11:he shall bring out|13:the|14:ashes|15,16,17:outside|18:the|19:camp|20:to|+:a~Supplied for English syntax|22:clean|21:place|.",
       "omit": {
         "3": "Direct object marker",
         "12": "Direct object marker"

@@ -3,7 +3,7 @@
     "mt": {
       "transliteration": "zeh|qorbān|ʾahărōn|û|ḇānāy|w|ʾăšer|yaqrîḇû|la|YHWH|bə|yôm|himmāšaḥ|ʾōṯ|ô|ʿăśîriṯ|hā|ʾêp̄āh|sōleṯ|minḥā|tāmîḏ|maḥăṣîṯā|h|ba|bbōqer|û|maḥăṣîṯā|h|bā|ʿereḇ",
       "literal": "this|offering of|Aaron|and|sons|his|which|they shall bring near|to|Yahweh|on|day of|being anointed|~Direct object marker|him|tenth of|the|ephah|fine flour|grain offering|continually|half|its|in the|morning|and|half|its|in the|evening",
-      "direct": "1:This|+:is~Supplied for English syntax|2:the offering of|3:Aaron|4:and|6:his|5:sons|7:which|8:they shall bring near|9:to|10:Yahweh|11:on|12:the day of|15:him|13:anointing|:|16:a tenth of|17:the|18:ephah|+:of~Supplied for English syntax|19:fine flour|,|21:a continual|20:grain offering|,|23:its|22:half|24:in the|25:morning|26:and|28:its|27:half|29:in the|30:evening|.",
+      "direct": "1:This|+:is~Supplied for English syntax|2:the offering of|3:Aaron|4:and|6:his|5:sons|7:which|8:they shall bring near|9:to|10:Yahweh|11:on|12:the day|15:he|13:is anointed|:|16:a tenth of|17:the|18:ephah|+:of~Supplied for English syntax|19:fine flour|,|21:a continual|20:grain offering|,|23:its|22:half|24:in the|25:morning|26:and|28:its|27:half|29:in the|30:evening|.",
       "omit": {
         "14": "Direct object marker"
       }
@@ -184,7 +184,7 @@
     "mt": {
       "transliteration": "ʿal|maḥăḇaṯ|ba|ššemen|tēʿāśeh|murbeḵeṯ|ṯəḇîʾe|nnāh|tup̄înê|minḥaṯ|pittîm|taqrîḇ|rêaḥ|nîḥōaḥ|la|YHWH",
       "literal": "upon|griddle|in the|oil|it shall be made|mixed with oil|you shall bring|it|baked pieces of|grain offering of|pieces|you shall bring near|aroma of|soothing|to|Yahweh",
-      "direct": "1:Upon|+:a~Supplied for English syntax|2:griddle|3:in the|4:oil|5:it shall be made|;|6:mixed with oil|,|7:you shall bring|8:it|.|12:You shall bring|9:baked pieces of|10:the grain offering of|11:pieces|,|13:an aroma of|14:soothing|15:to|16:Yahweh|.",
+      "direct": "1:Upon|+:a~Supplied for English syntax|2:griddle|3:in|4:oil|5:it shall be made|;|6:mixed with oil|,|7:you shall bring|8:it|.|12:You shall bring|9:baked pieces of|10:the grain offering of|11:pieces|,|13:an aroma of|14:soothing|15:to|16:Yahweh|.",
       "omit": {},
       "notes": [
         "The precise cooking terms מֻרְבֶּכֶת and תֻּפִינֵי are uncertain; the renderings are tentative."
@@ -277,7 +277,7 @@
     "mt": {
       "transliteration": "wə|ha|kōhēn|ha|mmāšîaḥ|taḥtāy|w|mi|bānāy|w|yaʿăśe|ʾōṯā|h|ḥoq|ʿôlām|la|YHWH|kālîl|toqṭār",
       "literal": "and|the|priest|the|anointed|in place of|him|from|sons|his|he shall make|~Direct object marker|it|statute|forever|to|Yahweh|whole|shall be burned as smoke",
-      "direct": "1:And|2:the|5:anointed|3:priest|6:in place of|7:him|8:from|10:his|9:sons|11:he shall make|13:it|:|14:a statute|15:forever|16:to|17:Yahweh|;|19:it shall be burned as smoke|18:entirely|.",
+      "direct": "1:And|2:the|5:anointed|3:priest|6:in place of|7:him|8:from|10:his|9:sons|11:shall make|13:it|:|14:a statute|15:forever|16:to|17:Yahweh|;|19:it shall be burned as smoke|18:entirely|.",
       "omit": {
         "4": "Attributive article absorbed",
         "12": "Direct object marker"
@@ -286,7 +286,7 @@
     "lxx": {
       "transliteration": "ho|hiereus|ho|christos|ant᾽|autou|ek|tōn|hyiōn|autou|poiēsei|autēn|nomos|aiōnios|hapan|epitelesthēsetai",
       "literal": "the|priest|the|anointed|instead of|him|from|the|sons|his|he will make|it|law|eternal|all|will be completed",
-      "direct": "1:The|4:anointed|2:priest|5:instead of|6:him|7:from|10:his|9:sons|11:he will make|12:it|:|14:eternal|13:law|;|15:all|+:of it~Supplied for English syntax|16:will be completed|.",
+      "direct": "1:The|4:anointed|2:priest|5:instead of|6:him|7:from|10:his|9:sons|11:will make|12:it|:|14:eternal|13:law|;|15:all|+:of it~Supplied for English syntax|16:will be completed|.",
       "omit": {
         "3": "Attributive article absorbed",
         "8": "Article absorbed by possessive"
@@ -478,7 +478,7 @@
     "mt": {
       "transliteration": "dabbēr|ʾel|ʾahărōn|wə|ʾel|bānāy|w|lē|ʾmōr|zōʾṯ|tôraṯ|ha|ḥaṭṭāʾṯ|bi|məqôm|ʾăšer|tiššāḥēṭ|hā|ʿōlāh|tiššāḥēṭ|ha|ḥaṭṭāʾṯ|li|p̄ənê|YHWH|qōḏeš|qāḏāšîm|hîʾ",
       "literal": "speak|to|Aaron|and|to|sons|his|to|say|this|instruction of|the|sin offering|in|place of|which|shall be slaughtered|the|burnt offering|shall be slaughtered|the|sin offering|to|face of|Yahweh|holiness of|holy things|it",
-      "direct": "1:Speak|2:to|3:Aaron|4:and|5:to|7:his|6:sons|,|9:saying|:|10:this|+:is~Supplied for English syntax|11:the instruction of|12:the|13:sin offering|.|14:in|15:the place|16:where|18:the|19:burnt offering|17:shall be slaughtered|,|21:the|22:sin offering|20:shall be slaughtered|23,24:before|25:Yahweh|.|28:It|+:is~Supplied for English syntax|26,27:most holy|.",
+      "direct": "1:Speak|2:to|3:Aaron|4:and|5:to|7:his|6:sons|,|9:saying|:|10:This|+:is~Supplied for English syntax|11:the instruction of|12:the|13:sin offering|.|14:In|15:the place|16:where|18:the|19:burnt offering|17:shall be slaughtered|,|21:the|22:sin offering|20:shall be slaughtered|23,24:before|25:Yahweh|.|28:It|+:is~Supplied for English syntax|26,27:most holy|.",
       "omit": {
         "8": "Infinitive marker expressed by English participle"
       }
@@ -486,7 +486,7 @@
     "lxx": {
       "transliteration": "Lalēson|Aarōn|kai|tois|hyiois|autou|legōn|Houtos|ho|nomos|tēs|hamartias|en|topōi|hou|sphazousin|to|holokautōma|sphaxousin|ta|peri|tēs|hamartias|enanti|Kyriou|hagia|hagiōn|estin",
       "literal": "speak|Aaron|and|to the|sons|his|saying|this|the|law|of the|sin offering|in|place|where|they slaughter|the|a whole burnt offering|they will slaughter|the|concerning|the|sin offering|before|the Lord|holy things|holy things|it is",
-      "direct": "1:Speak|+:to~Supplied for English syntax|2:Aaron|3:and|4:to|6:his|5:sons|,|7:saying|:|8:this|+:is~Supplied for English syntax|9:the|10:law|11:of the|12:sin offering|.|13:in|+:the~Supplied for English syntax|14:place|15:where|16:they slaughter|17:the|18:whole burnt offering|,|19:they will slaughter|20:the things|21:for|22:the|23:sin offering|24:before|25:the Lord|.|28:it is|26,27:most holy|.",
+      "direct": "1:Speak|+:to~Supplied for English syntax|2:Aaron|3:and|4:to|6:his|5:sons|,|7:saying|:|8:This|+:is~Supplied for English syntax|9:the|10:law|11:of the|12:sin offering|.|13:In|+:the~Supplied for English syntax|14:place|15:where|16:they slaughter|17:the|18:whole burnt offering|,|19:they will slaughter|20:the things|21:for|22:the|23:sin offering|24:before|25:the Lord|.|28:It is|26,27:most holy|.",
       "omit": {},
       "morphology": [
         [
