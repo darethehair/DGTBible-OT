@@ -1,0 +1,85 @@
+name: Daniel remaining source slots and verification
+on:
+  push:
+    branches: [draft/daniel-finish-chatgpt]
+    paths: ['.github/workflows/daniel-finish-experiment.yml', 'pilot/daniel-11-authoring-*.json', 'pilot/daniel-12-authoring-*.json', 'pilot/demo/chapter-checks.mjs']
+permissions:
+  contents: read
+jobs:
+  prepare:
+    if: contains(github.event.head_commit.message, 'Prepare')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare pinned chapter slots and reviewed form lookup
+        run: |
+          python tools/fetch_pilot_sources.py /tmp/dgt-sources
+          python tools/build_first_verse.py /tmp/dgt-sources /tmp/base.json --chapter-batch
+          python tools/chapter_sources.py /tmp/dgt-sources /tmp/work Dan 11 --reviewed-build /tmp/base.json
+          python tools/chapter_sources.py /tmp/dgt-sources /tmp/work Dan 12
+          python - <<'PY'
+          import json,glob,sys
+          sys.path.insert(0,'tools')
+          from chapter_sources import normalized_form
+          lookup=json.load(open(glob.glob('/tmp/work/lookup-*.json')[0]))
+          for p in sorted(glob.glob('/tmp/work/*slots*.json')):
+              d=json.load(open(p))
+              assert not d['source_errors'],d['source_errors']
+              for tr in ('mt','lxx'):
+                  for ref,slots in d[tr].items():
+                      out=[]
+                      for s in slots:
+                          lang=s['language']; form=normalized_form(lang,s['surface'])
+                          candidates=lookup.get(lang,{}).get(form,[])
+                          if tr=='mt':
+                              ts=sorted({c[3] for c in candidates if c[1]==s['lemma'] and c[2]==s['morphology'] and c[3]})
+                              out.append([s['surface'],s['morphology'],ts])
+                          else:
+                              out.append([s['surface'], sorted({(c[1],c[2]) for c in candidates})])
+                      print('SLOTS',tr,ref,json.dumps(out,ensure_ascii=False,separators=(',',':')))
+          PY
+  verify:
+    if: contains(github.event.head_commit.message, 'Verify completed')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify chapter and earlier corpus
+        run: |
+          python tools/fetch_pilot_sources.py /tmp/dgt-sources
+          for ch in 11 12; do
+            if ! compgen -G "pilot/daniel-$ch-authoring-*.json" >/dev/null; then continue; fi
+            python tools/chapter_sources.py /tmp/dgt-sources /tmp/work Dan "$ch"
+            python tools/preflight_chapter.py /tmp/dgt-sources /tmp/work Dan "$ch" --complete --greek $(python -c "import json,glob;print(' '.join(json.load(open(glob.glob('/tmp/work/daniel-$ch-slots*.json')[0]))['lxx']))") --output /tmp/chapter-$ch.json
+            node pilot/demo/chapter-checks.mjs /tmp/chapter-$ch.json
+            python tools/audit_pilot.py --chapter /tmp/chapter-$ch.json
+          done
+          python tools/build_first_verse.py /tmp/dgt-sources /tmp/after.json --chapter-batch
+          python tools/verify_genesis_baseline.py /tmp/after.json
+          node pilot/demo/highlight.test.mjs /tmp/after.json
+          python tools/audit_pilot.py /tmp/after.json
+          python tools/build_first_verse.py /tmp/dgt-sources /tmp/repeat.json --chapter-batch
+          cmp /tmp/after.json /tmp/repeat.json
+          git worktree add --detach /tmp/before 9ff0ef159e35a124b0b6c45384723d2f3c2eba4b
+          (cd /tmp/before && python tools/build_first_verse.py /tmp/dgt-sources /tmp/before.json --chapter-batch)
+          python - <<'PY'
+          import json
+          a=json.load(open('/tmp/after.json'));b=json.load(open('/tmp/before.json'))
+          for k,id in [('verses','id'),('correspondence','mapping_id')]:
+              now={r[id]:r for r in a[k]}
+              assert all(now[r[id]]==r for r in b[k]),k
+              print(k,len(b[k]),'prior records unchanged;',len(a[k]),'total')
+          assert a['language_fixture']==b['language_fixture']
+          PY
