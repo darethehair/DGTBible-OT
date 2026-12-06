@@ -56,6 +56,7 @@ jobs:
           cp sources/pilot-lock.json preview/
           cp pilot/README.md preview/README.md
           cp docs/SOURCE-PINS.md preview/SOURCE-PINS.md
+          cp docs/OT-MANUSCRIPTS.md preview/OT-MANUSCRIPTS.md
           printf '%s\n' 'Experimental draft; not certified. Greek adapted data CC BY-SA 4.0; Hebrew annotations CC BY 4.0. See pilot-lock.json and SOURCE-PINS.md for attribution.' > preview/NOTICE.txt
       - uses: actions/upload-artifact@v4
         with:

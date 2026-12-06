@@ -1,5 +1,6 @@
 import {page,result} from './engine.mjs';
 import {mountViewer} from './viewer.mjs';
+import bundledIndex from './alexandrinus-index.mjs';
 
 const sources=new Map(), active=new Map();
 const credits={name:'Codex Alexandrinus',credits:[
@@ -8,7 +9,7 @@ const credits={name:'Codex Alexandrinus',credits:[
  ['Masoretica HTR · Idan Dershowitz','https://www.masoretica.org/']
 ]};
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
-export function parsePage(data){
+export function parsePage(data, coordinateMethod='Experimental HTR zones (local file)'){
  const report=data?._meta?.report;
  const id=data?.page;
  if(report?.manuscript!=='alexandrinus'||report.page!==id||!/^n\d+$/.test(id)||!Array.isArray(report.imageSize)||report.imageSize.length!==2||!data.verses)throw Error('Not an Alexandrinus HTR page');
@@ -22,10 +23,22 @@ export function parsePage(data){
    if(!Array.isArray(z)||z.length!==4||!z.every(Number.isFinite))throw Error('Invalid verse rectangle');
    const [x,y,w,h]=z.map(n=>n/100);return {x,y,w,h};
   });
-  entries.set(norm(m[1])+'|'+Number(m[2])+'|'+Number(m[3]),page(id,url,w,h,regions,{coordinateMethod:'Experimental HTR zones (local file)',confidence:entry.c}));
+  entries.set(norm(m[1])+'|'+Number(m[2])+'|'+Number(m[3]),page(id,url,w,h,regions,{coordinateMethod,confidence:entry.c}));
  }
  return {id,entries};
 }
+export function loadBundledIndex(index){
+ const pages=new Map();
+ for(const item of index){
+  const p=parsePage({page:item.page,_meta:{report:{manuscript:'alexandrinus',page:item.page,imageSize:item.imageSize}},verses:item.verses},'Masoretica HTR zones (bundled index)');
+  if(pages.has(p.id))throw Error('Duplicate Alexandrinus page '+p.id);
+  pages.set(p.id,p);
+ }
+ return pages;
+}
+const bundled=loadBundledIndex(bundledIndex);
+for(const [id,p] of bundled)sources.set(id,p);
+export const bundledCoverage={pages:bundled.size,verses:new Set([...bundled.values()].flatMap(p=>[...p.entries.keys()])).size};
 function makeLink(label,url){const a=document.createElement('a');a.textContent=label;a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
 function lookup(ref){
  if(ref.oldGreek)return result([]);
@@ -43,7 +56,7 @@ function draw(state){
  }
  const r=lookup(ref);
  if(r.status==='ok')viewer.show(r);
- else {head.textContent='No local verse coordinates loaded for this passage. ';root.append(head);}
+ else {head.textContent='No indexed verse coordinates available for this passage. ';root.append(head);}
  const link=document.createElement('small');link.className='ms-note';
  const q=new URLSearchParams({book:ref.book,chapter:String(ref.chapter),verse:String(ref.verse),manuscript:'alexandrinus'});
  link.append(makeLink('Look up '+ref.book+' '+ref.chapter+':'+ref.verse+' in Masoretica','https://www.masoretica.org/?'+q),' (external reference numbering may differ).');
@@ -61,12 +74,14 @@ export function syncAlexandrinus(sections,enabled,refFor){
  }
 }
 export function initAlexandrinusImport(input,status){
+ const coverage='Bundled HTR index: '+bundledCoverage.verses+' verse(s) across '+bundledCoverage.pages+' page(s). Coverage is incomplete.';
+ status.textContent=coverage;
  input.addEventListener('change',async()=>{
   let count=0,failed=0;
   for(const file of input.files){
    try{const p=parsePage(JSON.parse(await file.text()));sources.set(p.id,p);count++}catch{failed++}
   }
-  status.textContent=count+' page file(s) loaded for this session.'+(failed?' '+failed+' invalid file(s).':'');
+  status.textContent=coverage+' '+count+' additional page file(s) loaded for this session.'+(failed?' '+failed+' invalid file(s).':'');
   input.value='';
   for(const state of active.values())draw(state);
  });
