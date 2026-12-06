@@ -4,6 +4,28 @@ import { pathToFileURL } from "node:url";
 import { highlight } from "./highlight.mjs";
 
 export function checkChapterRegressions({ verses, correspondence }) {
+    const lev6 = verses.find(verse => verse.id === "lxx/swete/Lev/1/6");
+    if (lev6) {
+        const repeated = lev6.source_tokens.filter(token => token.surface.normalize("NFC") === "ἐκδείραντες".normalize("NFC"));
+        const words = lev6.layers.direct.tokens.filter(token => token.surface.toLowerCase() === "skinned");
+        assert.equal(repeated.length, 2);
+        assert.equal(words.length, 2);
+        for (const [index, word] of words.entries()) {
+            const active = highlight(lev6, word.id);
+            assert.ok(active.has(repeated[index].components[0].id));
+            assert.ok(!active.has(repeated[1-index].components[0].id));
+        }
+        const lev5 = verses.find(verse => verse.id === "mt/wlc/Lev/1/5");
+        const blood = lev5.layers.direct.tokens.filter(token => token.surface === "blood");
+        assert.equal(blood.length, 2);
+        const source = lev5.source_tokens.flatMap(token => token.components).filter(component => component.surface.replace(/[\u0591-\u05af\u05bd]/g, "") === "דָּם");
+        assert.equal(source.length, 2);
+        for (const [i,word] of blood.entries()) {
+            const active = highlight(lev5, word.id);
+            assert.ok(active.has(source[i].id));
+            assert.ok(!active.has(source[1-i].id));
+        }
+    }
     const awakening = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/12/2");
     if (awakening) {
         const mt = verses.find(verse => verse.id === "mt/wlc/Dan/12/2");
