@@ -1,12 +1,22 @@
-import {cropLayout} from './engine.mjs';
+import {cropLayout,iiifCropUrl} from './engine.mjs';
 const ns='http://www.w3.org/2000/svg';
 function el(n,attrs){const e=document.createElementNS(ns,n);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);return e}
 function button(label,action){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=action;return b}
-function photo(p,b,highlight=false,name='Manuscript'){
+function photo(p,b,highlight=false,name='Manuscript',previewWidth=null){
  const wrap=document.createElement('div');wrap.className='ms-picture';wrap.style.aspectRatio=String(p.width*b.w)+' / '+String(p.height*b.h);
  const im=document.createElement('img');im.alt=name+' '+p.id;im.draggable=false;
- im.style.cssText='position:absolute;max-width:none;width:'+(100/b.w)+'%;height:'+(100/b.h)+'%;left:'+(-100*b.x/b.w)+'%;top:'+(-100*b.y/b.h)+'%;';
- im.onerror=()=>{wrap.replaceChildren();wrap.textContent='Photograph unavailable.'};im.src=p.url;wrap.append(im);
+ const cssCrop='position:absolute;max-width:none;width:'+(100/b.w)+'%;height:'+(100/b.h)+'%;left:'+(-100*b.x/b.w)+'%;top:'+(-100*b.y/b.h)+'%;';
+ const cropUrl=previewWidth===null?null:iiifCropUrl(p,b,previewWidth);
+ const directCrop='position:absolute;max-width:none;width:100%;height:100%;left:0;top:0;';
+ const unavailable=()=>{wrap.replaceChildren();wrap.textContent='Photograph unavailable.'};
+ function setPhoto(url,style,onError){
+  im.style.cssText=style;
+  if(previewWidth!==null){im.style.visibility='hidden';im.onload=()=>{im.style.visibility='visible'};im.decoding='async'}
+  im.onerror=onError;im.src=url;
+ }
+ wrap.append(im);
+ if(cropUrl)setPhoto(cropUrl,directCrop,()=>setPhoto(p.url,cssCrop,unavailable));
+ else setPhoto(p.url,cssCrop,unavailable);
  if(highlight){const svg=el('svg',{viewBox:'0 0 1000 1000',preserveAspectRatio:'none','aria-hidden':'true'});svg.classList.add('ms-overlay');for(const r of p.regions)svg.append(el('rect',{x:r.x*1000,y:r.y*1000,width:r.w*1000,height:r.h*1000,fill:'#ffc000','fill-opacity':.25,stroke:'#ba8700','stroke-width':1.5}));wrap.append(svg)}
  return wrap
 }
@@ -20,7 +30,7 @@ export function mountViewer(root,{name='Manuscript',credits:sourceCredits=[]}={}
   close();root.replaceChildren();if(!current||current.status==='disabled'||current.status==='stale')return;
   if(current.status!=='ok'){const msg=document.createElement('p');msg.className='ms-note';msg.textContent=current.message||'Manuscript unavailable for this verse.';root.append(msg);return}
   for(const [i,p] of current.pages.entries()){
-   for(const {box,ratio,maxWidth} of cropLayout(p)){const b=button('',()=>open(i,b));b.className='ms-crop';b.style.width=(100*ratio)+'%';if(maxWidth!=null)b.style.maxWidth=maxWidth+'px';b.setAttribute('aria-label','Explore full manuscript page '+p.id);b.title='Open full manuscript page '+p.id;b.append(photo(p,box,false,name));root.append(b)}
+   for(const {box,ratio,maxWidth} of cropLayout(p)){const b=button('',()=>open(i,b));b.className='ms-crop';b.style.width=(100*ratio)+'%';if(maxWidth!=null)b.style.maxWidth=maxWidth+'px';b.setAttribute('aria-label','Explore full manuscript page '+p.id);b.title='Open full manuscript page '+p.id;b.append(photo(p,box,false,name,Math.max(96,Math.round((maxWidth===null?1100:maxWidth*2)*ratio))));root.append(b)}
    const note=document.createElement('small');note.className='ms-note';note.textContent=p.id+' · '+p.metadata.coordinateMethod;root.append(note)
   }
   const n=notes();if(n.textContent)root.append(n);root.append(credits());

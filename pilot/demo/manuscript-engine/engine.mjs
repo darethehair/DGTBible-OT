@@ -18,3 +18,19 @@ export function cropLayout(p){
  const referenceWidth=Math.max(minimum,widest);
  return boxes.map(box=>({box,ratio:box.w/referenceWidth,maxWidth:boxes.length===1&&widest<.20?160:null}));
 }
+
+// Derive a bounded IIIF region request only from a known full-page IIIF URL.
+// Use the same photograph and orientation as the existing CSS crop.
+export function iiifCropUrl(p,b,targetWidth=1100){
+ let url;
+ try{url=new URL(p.url)}catch{return null}
+ if(url.protocol!=='https:'||url.hostname!=='iiif.archive.org'||!/^\/image\/iiif\/[23]\//.test(url.pathname)||!/\/full\/(?:max|full)\/0\/default\.jpg$/.test(url.pathname))return null;
+ const x=Math.floor(b.x*p.width),y=Math.floor(b.y*p.height);
+ const right=Math.min(Math.floor(p.width),Math.ceil((b.x+b.w)*p.width));
+ const bottom=Math.min(Math.floor(p.height),Math.ceil((b.y+b.h)*p.height));
+ const w=right-x,h=bottom-y;
+ if(w<=0||h<=0||!Number.isFinite(targetWidth)||targetWidth<=0)return null;
+ const width=Math.min(w,Math.max(1,Math.round(targetWidth)));
+ url.pathname=url.pathname.replace(/\/full\/(?:max|full)\/0\/default\.jpg$/,'/'+[x,y,w,h].join(',')+'/'+width+',/0/default.jpg');
+ return url.href;
+}

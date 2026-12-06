@@ -63,3 +63,13 @@ const viewer=readFileSync(new URL('./viewer.mjs',import.meta.url),'utf8');
 assert.ok(!viewer.includes('420*ratio'));
 assert.ok(!html.includes('width:min(100%,420px)'));
 console.log('Full-column manuscript scaling checks passed');
+
+// Real pinned Leningrad IIIF source from the Leviticus 3:2 screenshot.
+import {iiifCropUrl} from './engine.mjs';
+const ia='https://iiif.archive.org/image/iiif/3/Leningrad_Codex_Color_Images%2FLeningrad_Codex_Color_jp2.zip%2FLeningrad_Codex_Color_jp2%2FLeningrad_Codex_Color_0113.jp2';
+const lev=page('surf-057B',ia+'/full/max/0/default.jpg',4383,5247,[{x:.1,y:.2,w:.2,h:.1}]);
+assert.equal(iiifCropUrl(lev,{x:.1,y:.2,w:.2,h:.1},500),ia+'/438,1049,877,526/500,/0/default.jpg');
+assert.equal(iiifCropUrl(lev,{x:.1,y:.2,w:.2,h:.1},1100),ia+'/438,1049,877,526/877,/0/default.jpg');
+assert.equal(iiifCropUrl(seed.entries.get('genesis|1|1'),{x:.1,y:.2,w:.2,h:.1},500),null);
+assert.equal(iiifCropUrl({...lev,url:'https://example.invalid/full/max/0/default.jpg'},{x:.1,y:.2,w:.2,h:.1},500),null);
+console.log('Manuscript IIIF crop URL checks passed');
