@@ -347,6 +347,22 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(lxx.layers.direct.text, /the lesion did not spread/);
     }
 
+    const levFifteen = verses.find(v => v.id === "lxx/swete/Lev/15/19");
+    if (levFifteen) {
+        const joined = levFifteen.source_tokens.find(t => t.surface === "ἁπτόαὐτῆς");
+        assert.deepEqual(joined.components.map(c => c.surface), ["ἁπτό", "αὐτῆς"]);
+        const direct = levFifteen.layers.direct.tokens;
+        const i = direct.findIndex(t => t.surface === "touching");
+        assert.ok(highlight(levFifteen, direct[i].id).has(joined.components[0].id));
+        assert.ok(!highlight(levFifteen, direct[i].id).has(joined.components[1].id));
+        assert.ok(highlight(levFifteen, direct[i + 1].id).has(joined.components[1].id));
+        assert.ok(!highlight(levFifteen, direct[i + 1].id).has(joined.components[0].id));
+        const mt = verses.find(v => v.id === "mt/wlc/Lev/15/27");
+        const lxx = verses.find(v => v.id === "lxx/swete/Lev/15/27");
+        assert.match(mt.layers.direct.text, /touching them/);
+        assert.match(lxx.layers.direct.text, /touching her/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
