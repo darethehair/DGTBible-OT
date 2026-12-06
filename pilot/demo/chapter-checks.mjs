@@ -556,6 +556,19 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(payment.layers.direct.text, /twenty obols per shekel/);
     }
 
+    const numbersFour = verses.find(v => v.id === "mt/wlc/Num/4/3");
+    if (numbersFour) {
+        const greek = verses.find(v => v.id === "lxx/swete/Num/4/3");
+        assert.match(numbersFour.layers.direct.text, /thirty years old/);
+        assert.match(greek.layers.direct.text, /twenty-five years old/);
+        const mtAltar = verses.find(v => v.id === "mt/wlc/Num/4/13");
+        const lxxAltar = verses.find(v => v.id === "lxx/swete/Num/4/13");
+        assert.match(mtAltar.layers.direct.text, /remove ashes/);
+        assert.match(lxxAltar.layers.direct.text, /lay the cover/);
+        const extra = verses.find(v => v.id === "lxx/swete/Num/4/14");
+        assert.match(extra.layers.direct.text, /the basin and its stand/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
