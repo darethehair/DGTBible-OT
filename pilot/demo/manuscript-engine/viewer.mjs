@@ -1,4 +1,4 @@
-import {crops,padded} from './engine.mjs';
+import {cropLayout} from './engine.mjs';
 const ns='http://www.w3.org/2000/svg';
 function el(n,attrs){const e=document.createElementNS(ns,n);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);return e}
 function button(label,action){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=action;return b}
@@ -20,7 +20,7 @@ export function mountViewer(root,{name='Manuscript',credits:sourceCredits=[]}={}
   close();root.replaceChildren();if(!current||current.status==='disabled'||current.status==='stale')return;
   if(current.status!=='ok'){const msg=document.createElement('p');msg.className='ms-note';msg.textContent=current.message||'Manuscript unavailable for this verse.';root.append(msg);return}
   for(const [i,p] of current.pages.entries()){
-   for(const r of crops(p)){const b=button('',()=>open(i,b));b.className='ms-crop';b.setAttribute('aria-label','Explore full manuscript page '+p.id);b.title='Open full manuscript page '+p.id;b.append(photo(p,padded(r),false,name));root.append(b)}
+   for(const {box,ratio} of cropLayout(p)){const b=button('',()=>open(i,b));b.className='ms-crop';b.style.width='min('+(100*ratio)+'%, '+(420*ratio)+'px)';b.setAttribute('aria-label','Explore full manuscript page '+p.id);b.title='Open full manuscript page '+p.id;b.append(photo(p,box,false,name));root.append(b)}
    const note=document.createElement('small');note.className='ms-note';note.textContent=p.id+' · '+p.metadata.coordinateMethod;root.append(note)
   }
   const n=notes();if(n.textContent)root.append(n);root.append(credits());

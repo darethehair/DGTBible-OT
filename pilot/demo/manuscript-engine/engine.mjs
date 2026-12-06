@@ -5,3 +5,12 @@ export function crops(p){const groups=[];for(const r of p.regions){const g=group
 export function padded(r,pad=.004){const x=Math.max(0,r.x-pad),y=Math.max(0,r.y-pad);return rect(x,y,Math.min(1,r.x+r.w+pad)-x,Math.min(1,r.y+r.h+pad)-y);}
 export function createEngine(providers){let epoch=0;const cache=new Map();return {cancel(){epoch++},async lookup(id,ref,{enabled=false}={}){const ticket=++epoch;if(!enabled)return {status:'disabled',pages:[]};const provider=providers[id];if(!provider)return {status:'unavailable',pages:[]};const key=JSON.stringify([id,ref]);try{let result=cache.get(key);if(!result){result=await provider.lookup(ref);if(result.status==='ok'){cache.set(key,result);if(cache.size>80)cache.delete(cache.keys().next().value)}}return ticket===epoch?result:{status:'stale',pages:[]};}catch(e){return ticket===epoch?{status:'error',pages:[],message:String(e.message||e)}:{status:'stale',pages:[]};}},clear(){epoch++;cache.clear();}};}
 export function result(pages,metadata={}){return {status:pages.length?'ok':'unavailable',pages,metadata};}
+
+// Fit the widest crop to the available column, but never magnify a narrow
+// fragment as if it were a whole manuscript column. All crops of a page
+// use the same scale, independent of their individual bounding boxes.
+export function cropLayout(p){
+ const boxes=crops(p).map(r=>padded(r));
+ const referenceWidth=Math.max(.32,...boxes.map(b=>b.w));
+ return boxes.map(box=>({box,ratio:box.w/referenceWidth}));
+}

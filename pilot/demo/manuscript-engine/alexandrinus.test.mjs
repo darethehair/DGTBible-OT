@@ -32,3 +32,17 @@ assert.ok(!reader.includes('initAlexandrinusImport'));
 assert.ok(html.includes('id="show-alexandrinus"'));
 assert.ok(html.includes('id="show-leningrad"'));
 console.log('Alexandrinus bundled-index, lookup and reader controls checks passed');
+
+// Regression: a one-word fragment must not expand to full column width.
+import {page,cropLayout} from './engine.mjs';
+const fragmented=page('test','https://example.invalid/page.jpg',4000,6000,[{x:.7,y:.1,w:.06,h:.025},{x:.1,y:.2,w:.3,h:.025}]);
+const layout=cropLayout(fragmented);
+assert.equal(layout.length,2);
+assert.ok(layout[0].ratio < .25);
+assert.ok(layout[1].ratio > .9);
+assert.ok(Math.abs(layout[0].ratio/layout[0].box.w-layout[1].ratio/layout[1].box.w)<1e-10);
+const single=cropLayout(page('test','https://example.invalid/page.jpg',4000,6000,[{x:.7,y:.1,w:.06,h:.025}]));
+assert.ok(single[0].ratio < .25);
+const wide=cropLayout(page('test','https://example.invalid/page.jpg',4000,6000,[{x:.1,y:.1,w:.6,h:.025}]));
+assert.equal(wide[0].ratio,1);
+console.log('Manuscript proportional crop scaling checks passed');
