@@ -101,25 +101,36 @@ try{
  // from the public reference text. No reference text is redistributed.
  function verseLengths(d){
   const result=new Map();
-  const chapters=Array.isArray(d.chapters)?d.chapters.map((c,i)=>[c.chapter??c.number??i+1,c]):Object.entries(d.chapters||{});
+  const arrayEntries=(a,kind)=>{
+   const offset=a[0]==null?0:1;
+   return a.flatMap((v,i)=>v==null?[]:[[typeof v==='object'?(v[kind]??v.number??i+offset):i+offset,v]]);
+  };
+  const chapters=Array.isArray(d.chapters)?arrayEntries(d.chapters,'chapter'):Object.entries(d.chapters||{});
   for(const [ch,c] of chapters){
+   if(c==null)continue;
    const vs=c.verses??c;
-   const entries=Array.isArray(vs)?vs.map((v,i)=>[v.verse??v.number??i+1,v]):Object.entries(vs);
+   const entries=Array.isArray(vs)?arrayEntries(vs,'verse'):Object.entries(vs||{});
    for(const [n,v] of entries){
+    if(v==null)continue;
     const value=typeof v==='string'?v:v.text??v.greek??v.content??'';
-    if(typeof value==='string'&&/^\d+$/.test(String(ch))&&/^\d+$/.test(String(n)))result.set(ch+':'+n,(value.normalize('NFD').match(/\p{Script=Greek}/gu)||[]).length);
+    if(typeof value==='string'&&/^\d+$/.test(String(ch))&&/^\d+$/.test(String(n))&&+ch>0&&+n>0)result.set(ch+':'+n,(value.normalize('NFD').match(/\p{Script=Greek}/gu)||[]).length);
    }
   }
+  const first=Array.isArray(d.chapters)?d.chapters.find(c=>c!=null):Object.values(d.chapters||{}).find(c=>c!=null);
+  const vs=first?.verses??first;
+  console.log('TEXT STRUCTURE',JSON.stringify({book:d.book,chaptersArray:Array.isArray(d.chapters),chapterZeroNull:d.chapters?.[0]==null,verseArray:Array.isArray(vs),verseZeroNull:vs?.[0]==null,firstVerseTypes:Array.isArray(vs)?vs.slice(0,4).map(v=>v==null?'null':typeof v):[],lengths:result.size,firstReferences:[...result.keys()].slice(0,5)}));
   return result;
  }
  const comparisons=[];
+ const lengthCache=new Map();
  const ref=s=>{const m=String(s).match(/(\d+):(\d+)/);return m?[+m[1],+m[2]]:null};
  const number=s=>{const a=ref(s);return a?a[0]*10000+a[1]:-1};
  for(const o of observations.filter(o=>o.approx&&o.page)){
   const d=htr.get('n'+o.page);
   const t=[...texts.values()].find(x=>String(x.book).toLowerCase()===o.book.toLowerCase());
   if(!d||!t)continue;
-  const lens=verseLengths(t),start=number(d._meta?.start),end=number(d._meta?.end);
+  if(!lengthCache.has(o.book))lengthCache.set(o.book,verseLengths(t));
+  const lens=lengthCache.get(o.book),start=number(d._meta?.start),end=number(d._meta?.end);
   const keys=[...lens.keys()].filter(k=>number(k)>=start&&number(k)<=end&&lens.get(k)>0).sort((a,b)=>number(a)-number(b));
   const i=keys.indexOf(o.chapter+':'+o.verse);
   if(i<0)continue;
@@ -134,4 +145,5 @@ try{
  await writeFile(out+'/analysis.json',JSON.stringify({release,resources:[...resources.values()],observations,comparisons},null,2));
  console.log('ESTIMATION SUMMARY',JSON.stringify({release,observations:observations.length,approximate:observations.filter(o=>o.approx).length,rangePages:htr.size,comparisons:comparisons.length}));
  if(!observations.some(o=>o.chapter===12&&o.verse===8&&o.approx))throw Error('Target approximate highlight was not reproduced');
+ if(!comparisons.length)throw Error('No valid verse-length comparisons; inspect reference text structure');
 }finally{await browser.close()}
