@@ -602,6 +602,22 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(verse("lxx/swete", 16).layers.direct.text, /before the Tyrian/);
     }
 
+    const numbersSeven = verses.find(v => v.id === "mt/wlc/Num/7/29");
+    if (numbersSeven) {
+        const verse = (tradition, n) => verses.find(v => v.id === tradition + "/Num/7/" + n);
+        assert.match(numbersSeven.layers.direct.text, /two cattle, five rams, five he-goats/);
+        assert.doesNotMatch(verse("lxx/swete", 29).layers.direct.text, /heifers|rams|he-goats/);
+        assert.match(verse("lxx/swete", 41).layers.direct.text, /two heifers, five rams, five year-old ewe lambs/);
+        assert.doesNotMatch(verse("mt/wlc", 89).layers.direct.text, /voice of the Lord/);
+        assert.match(verse("lxx/swete", 89).layers.direct.text, /voice of the Lord/);
+        const repeated = verse("mt/wlc", 17);
+        const fives = repeated.layers.direct.tokens.filter(t => t.surface === "five");
+        const anchors = fives.map(t => repeated.edges.filter(e => e.target_layer === "direct" && e.target_ids.includes(t.id)).flatMap(e => e.source_ids));
+        assert.equal(fives.length, 3);
+        assert.ok(anchors.every(ids => ids.length === 1));
+        assert.equal(new Set(anchors.flat()).size, 3);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
