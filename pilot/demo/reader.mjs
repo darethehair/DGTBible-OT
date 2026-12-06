@@ -342,6 +342,41 @@ function navigate(card) {
     refresh();
     window.scrollTo(0,0);
 }
+// Shared links use the MT navigation anchor for ordinary reading views.
+// Native range selections retain their own tradition and explicit book.
+function shareState(){
+ const reading=document.querySelector('#reading-mode').value;
+ const ref=view==='range'?rangeTitle:bookSelect.value+' '+chapterSelect.value+(view==='study'?':'+verseSelect.value:'');
+ return {ref,view,reading,anchor:bookSelect.value,rangeTradition};
+}
+function restoreSharedPassage(){
+ const q=new URLSearchParams(location.hash.slice(1));
+ if(!q.has('ref'))return false;
+ const ref=q.get('ref'),target=q.get('view')||'study',mode=q.get('reading')||'parallel';
+ const reading=document.querySelector('#reading-mode'),status=document.querySelector('#passage-status');
+ if(!ref||ref.length>2000||!['study','chapter','compact','range'].includes(target)||!['parallel','mt','lxx'].includes(mode)){status.textContent='Invalid passage link.';return false;}
+ if(target==='range'){
+  const previous=reading.value,previousBook=bookSelect.value;
+  const tr=q.get('rangeTradition');
+  const anchor=q.get('anchor');
+  if(anchor&&[...bookSelect.options].some(o=>o.value===anchor))bookSelect.value=anchor;
+  reading.value=tr==='lxx'?'lxx':tr==='mt'?'mt':mode;
+  document.querySelector('#passage-query').value=ref;
+  if(!openPassage(false)){bookSelect.value=previousBook;reading.value=previous;return false;}
+  reading.value=mode;updateControls();return true;
+ }
+ const m=ref.match(/^(.*?)\s+(\d+)(?::(\d+))?$/);
+ if(!m||!allCards().some(card=>card.dataset.book===m[1]&&card.dataset.chapter===m[2]&&(target!=='study'||card.dataset.verses.split(',').includes(m[3])))){
+  status.textContent='The linked passage is not available in this draft.';return false;
+ }
+ reading.value=mode;view=target;bookSelect.value=m[1];fillChapters(m[2],m[3]);refresh();return true;
+}
+async function copyPassageLink(){
+ const url=new URL(location.href);url.search='';url.hash=new URLSearchParams(shareState()).toString();
+ const status=document.querySelector('#passage-status');
+ try{await navigator.clipboard.writeText(url.href);status.textContent='Passage link copied.';}
+ catch{status.replaceChildren();const input=document.createElement('input');input.type='url';input.readOnly=true;input.value=url.href;input.setAttribute('aria-label','Shareable passage link');status.append('Copy this link: ',input);input.focus();input.select();}
+}
 function initNavigation() {
     let saved = [];
     try { saved = JSON.parse(localStorage.getItem("dgt-ot-location") || "[]"); } catch {}
@@ -376,6 +411,9 @@ function initNavigation() {
     numbers.onchange=()=>{try{localStorage.setItem("dgt-ot-continuous-numbers",numbers.checked?"on":"off")}catch{}renderCompactProse()};
     refresh();
     if(saved[3]==="range"&&typeof saved[4]==="string"){document.querySelector("#passage-query").value=saved[4];openPassage(false);}
+    restoreSharedPassage();
+    document.querySelector('#copy-passage-link').onclick=copyPassageLink;
+    window.addEventListener('hashchange',restoreSharedPassage);
 }
 function nativePosition(v){
  const m=v.native_reference.match(/^(\S+)\s+(\d+):(\d+)/);
@@ -410,9 +448,9 @@ function openPassage(scroll=true){
   const pos=firstSelected&&nativePosition(firstSelected);
   const preferred=tr==="mt"&&pos?String(pos.verse):firstCard.dataset.verses.split(",")[0];
   fillChapters(firstCard.dataset.chapter,preferred);
-  if(selected.size===1){view="study";refresh();if(scroll)window.scrollTo(0,0);status.textContent="";return}
-  view="range";refresh();status.textContent=selected.size+" "+(tr==="mt"?"MT":"LXX")+" verses selected; parallel mode includes their mapped counterparts.";if(scroll)document.querySelector("#chapter-heading").scrollIntoView({block:"start"});
- }catch(e){status.textContent=e.message}
+  if(selected.size===1&&tr==="mt"){view="study";refresh();if(scroll)window.scrollTo(0,0);status.textContent="";return true}
+  view="range";refresh();status.textContent=selected.size+" "+(tr==="mt"?"MT":"LXX")+" verses selected; parallel mode includes their mapped counterparts.";if(scroll)document.querySelector("#chapter-heading").scrollIntoView({block:"start"});return true;
+ }catch(e){status.textContent=e.message;return false}
 }
 function renderCompactProse(){
  const root=document.querySelector("#compact-prose");
