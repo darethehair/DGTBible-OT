@@ -236,6 +236,22 @@ export function checkChapterRegressions({ verses, correspondence }) {
         const final = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/9/27");
         assert.match(final.layers.direct.text, /sixty-two years/);
     }
+    const levSevenEnd = correspondence.find(row => row.mapping_id === "lev-7-37");
+    if (levSevenEnd) {
+        assert.deepEqual(levSevenEnd.mt, ["mt/wlc/Lev/7/37", "mt/wlc/Lev/7/38"]);
+        assert.deepEqual(levSevenEnd.lxx, ["lxx/swete/Lev/7/27"]);
+        const start = correspondence.find(row => row.mapping_id === "lev-7-1");
+        assert.deepEqual(start.lxx, ["lxx/swete/Lev/6/31"]);
+        const fat = verses.find(v => v.id === "lxx/swete/Lev/6/33");
+        const source = fat.source_tokens.filter(t => t.surface === "στέαρ");
+        const direct = fat.layers.direct.tokens.filter(t => t.surface === "fat");
+        assert.equal(source.length, 3);
+        assert.equal(direct.length, 3);
+        for (let i = 0; i < 3; i++) {
+            const active = highlight(fat, direct[i].id);
+            for (let j = 0; j < 3; j++) assert.equal(active.has(source[j].components[0].id), i === j);
+        }
+    }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
