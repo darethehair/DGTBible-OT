@@ -18,6 +18,14 @@ jobs:
         run: |
           python tools/fetch_pilot_sources.py /tmp/dgt-sources
           python tools/build_first_verse.py /tmp/dgt-sources /tmp/base.json --chapter-batch
+          PYTHONPATH=tools python - <<'PY'
+          from pathlib import Path
+          from build_first_verse import import_mt
+          words = import_mt(Path('/tmp/dgt-sources'), 42, 11, 'Lev')
+          word = next(w for w in words if w[0] == '03tYz')
+          assert word[2][0][0] == 'גָּח֜וֹן', word
+          print('Lev 11:42 enlarged waw preserved:', word[2][0][0])
+          PY
           python tools/chapter_sources.py /tmp/dgt-sources /tmp/work Lev 11 --reviewed-build /tmp/base.json
           python - <<'PY'
           import json,glob,sys
