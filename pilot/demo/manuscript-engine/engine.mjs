@@ -11,7 +11,17 @@ export function result(pages,metadata={}){return {status:pages.length?'ok':'unav
 // use the same scale, independent of their individual bounding boxes.
 export function cropLayout(p){
  const groups=crops(p);
- const boxes=groups.map(r=>padded(r));
+ // Estimate typical glyph/line height from the original zones, not the
+ // height of merged multi-line crops. Keep horizontal scaling unchanged.
+ const heights=p.regions.map(r=>r.h).filter(h=>h>0&&h<=.065).sort((a,b)=>a-b);
+ const line=heights.length?heights[Math.floor(heights.length/2)]:.025;
+ const topPad=Math.max(.004,Math.min(.025,line*.45));
+ const bottomPad=Math.max(.004,Math.min(.035,line*.65));
+ const boxes=groups.map(r=>{
+  const b=padded(r);
+  const y=Math.max(0,r.y-topPad),bottom=Math.min(1,r.y+r.h+bottomPad);
+  return rect(b.x,y,b.w,bottom-y);
+ });
  const widest=Math.max(0,...boxes.map(b=>b.w));
  // Page columns vary in width. A single crop can contain an entire verse:
  // classify by source line geometry, not by the number of merged crops.

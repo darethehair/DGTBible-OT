@@ -9,3 +9,5 @@ Alexandrinus is available in Study mode with a bundled, derived verse-location i
 ## Image delivery
 
 Leningrad inline previews request cropped, resized JPEGs from the exact pinned Internet Archive IIIF photograph. Failed crop requests fall back to the original full-photo CSS crop. Full-page viewing retains the original photograph and coordinates. Alexandrinus currently retains the original photograph path pending confirmation of an equivalent IIIF image identity. Inline previews are shown after loading to avoid partially painted images.
+
+Inline crops use line-height-adaptive vertical margins to reduce edge clipping of ink and vowel marks. These margins may expose adjacent verse text; the original coordinates, full-page highlights and horizontal proportional scaling are unchanged.

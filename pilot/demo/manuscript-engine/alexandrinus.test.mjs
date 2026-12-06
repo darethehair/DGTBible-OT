@@ -86,3 +86,24 @@ const narrowTall=cropLayout(page('test','https://example.invalid/page.jpg',4383,
 assert.equal(narrowTall[0].ratio,1);
 assert.equal(narrowTall[0].maxWidth,null);
 console.log('Leviticus 3:5 narrow multi-line crop regression passed');
+
+// Real Leviticus 3:6 coordinates, including the short final line. Give
+// glyphs/diacritics breathing room without changing horizontal scale.
+const lev36=page('surf-057B',ia+'/full/max/0/default.jpg',4383,5247,
+ [[1541,2656,2272,2835],[1534,2781,2272,2923],[1706,2883,2283,3022]].map(([x,y,r,b])=>({x:x/4383,y:y/5247,w:(r-x)/4383,h:(b-y)/5247})));
+const lev36Layout=cropLayout(lev36);
+assert.equal(lev36Layout.length,1);
+assert.equal(lev36Layout[0].ratio,1);
+assert.equal(lev36Layout[0].maxWidth,null);
+const box36=lev36Layout[0].box;
+assert.ok(box36.y*5247<2656-55);
+assert.ok((box36.y+box36.h)*5247>3022+85);
+assert.ok(Math.abs(box36.w-(2283-1534)/4383-.008)<1e-10);
+const edgePage=page('edge','https://example.invalid/page.jpg',1000,2000,[{x:0,y:0,w:.2,h:.03},{x:.7,y:.97,w:.2,h:.03}]);
+const edgeBoxes=cropLayout(edgePage).map(v=>v.box);
+assert.equal(edgeBoxes[0].y,0);
+assert.ok(Math.abs(edgeBoxes[1].y+edgeBoxes[1].h-1)<1e-10);
+const greekPage=seed.entries.get('genesis|1|1');
+const greekBoxes=cropLayout(greekPage);
+assert.ok(greekBoxes[0].box.y<Math.min(...greekPage.regions.map(r=>r.y))-.004);
+console.log('Adaptive vertical manuscript margins and page-boundary checks passed');
