@@ -420,6 +420,18 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    const levTwenty = verses.find(v => v.id === "mt/wlc/Lev/20/2");
+    if (levTwenty) {
+        const greek = verses.find(v => v.id === "lxx/swete/Lev/20/2");
+        assert.match(levTwenty.layers.direct.text, /Molech/);
+        assert.match(greek.layers.direct.text, /to a ruler/);
+        assert.doesNotMatch(greek.layers.direct.text, /Molech/);
+        const mt = verses.find(v => v.id === "mt/wlc/Lev/20/22");
+        const lxx = verses.find(v => v.id === "lxx/swete/Lev/20/22");
+        assert.match(mt.layers.direct.text, /vomit you out/);
+        assert.match(lxx.layers.direct.text, /disgusted with you/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
