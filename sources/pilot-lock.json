@@ -36,6 +36,18 @@
       "sha256": "fa8160a315688cd94c30f534de26b9ec6250d4c41ab2059eafff3e43a5a6a465",
       "license": "CC BY-SA 4.0",
       "attribution": "H. B. Swete (1905), Old Greek Daniel, digitized by First1KGreek/Open Greek and Latin and the University of Leipzig, corrected and encoded by Digital Divide Data; see TEI header for contributor credits"
+    },
+    "wlc-leviticus.xml": {
+      "url": "https://raw.githubusercontent.com/openscriptures/morphhb/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Lev.xml",
+      "sha256": "e21e70265c9ef500182f8ccb4f4e1186e5a79e1169d24cef23cc479baf07b191",
+      "license": "Public domain text; CC BY 4.0 annotations",
+      "attribution": "Original work of the Open Scriptures Hebrew Bible available at https://github.com/openscriptures/morphhb"
+    },
+    "swete-leviticus.xml": {
+      "url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg003/tlg0527.tlg003.1st1K-grc1.xml",
+      "sha256": "e6507fd4800bbbcc2ac58a78b404f89a5504aec0743046ba0c2dff3c57a6de16",
+      "license": "CC BY-SA 4.0",
+      "attribution": "H. B. Swete (1901), digitized by First1KGreek/Open Greek and Latin and the University of Leipzig, corrected and encoded by Digital Divide Data; see TEI header for contributor credits"
     }
   }
 }

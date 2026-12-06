@@ -1,3 +1,2 @@
 # Leviticus experiment
-Base: e51f4b49aac979ac4763f9a865a2f18ae639783b
-Owner authorized Leviticus 1–10. Same MT and Swete editions/revisions as Exodus, new book pins to be confirmed from immutable raw XML in Actions. No accepted corpus changes. First unfinished verse Lev 1:1. Prepare all 10 native inventories; review and verify before pushing each chapter. No background processing is implied.
+Base main e51f4b49aac979ac4763f9a865a2f18ae639783b. Owner scope Lev 1–10. WLC and Swete (1901) XML headers and licenses verified; raw SHA256 pins added on this draft branch. Source-slot preparation succeeded for all 10 chapters in run 47658315666, job 146109811790. Use `draft-work/authoring-helper.js` and this job's numbered slots, or regenerate with chapter_sources.py. Native chapter breaks differ in chapters 5–7; align cross-chapter Greek references explicitly, with no omission or duplication. First unfinished Lev 1:1; no translation yet. Existing main corpus untouched.
