@@ -808,6 +808,21 @@ export function checkChapterRegressions({ verses, correspondence }) {
             ["lxx/swete/Num/21/34"]);
     }
 
+
+    const numbersTwentyTwo = verses.find(v => v.id === "mt/wlc/Num/22/2");
+    if (numbersTwentyTwo) {
+        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/22/" + ref);
+        assert.deepEqual(correspondence.find(row => row.mt.includes(numbersTwentyTwo.id)).lxx,
+            ["lxx/swete/Num/22/2", "lxx/swete/Num/22/3"]);
+        assert.match(v("lxx/swete", "3").layers.direct.text, /^Amorite/);
+        assert.match(v("mt/wlc", "18").layers.direct.text, /silver and gold/);
+        assert.doesNotMatch(v("lxx/swete", "18").layers.direct.text, /gold/);
+        assert.match(v("mt/wlc", "28").layers.direct.text, /three times/);
+        assert.match(v("lxx/swete", "28").layers.direct.text, /third time/);
+        assert.match(v("mt/wlc", "41").layers.direct.text, /high places of Baal/);
+        assert.match(v("lxx/swete", "41").layers.direct.text, /pillar of Baal/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
