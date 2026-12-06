@@ -147,6 +147,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         if book == "Exod" and (chapter, number, chunk) in EXODUS_STANDALONE_HEADINGS or book == "Gen" and (chapter, number, chunk) in {(8, 22, "IX"), (11, 4, "L"), (16, 6, "Α"), (16, 9, "Α"), (16, 12, "Α"), (19, 26, "D"), (21, 3, "D"), (21, 6, "Α"), (22, 3, "D"), (24, 7, "D"), (26, 12, "Α"), (27, 46, "XXVIII"), (31, 55, "XXXII"), (38, 6, "D"), (41, 42, "D"), (42, 30, "E"), (47, 17, "F"), (49, 33, "L"), (50, 1, "L")}:
             words.append((None, None, [(" " + chunk, None, None)], None))
             continue
+        if book == "Num" and (chapter, number) in {(16, 50), (17, 1)} and chunk == "XVII":
+            # The pinned TEI duplicates a chapter heading; retain the source marker only.
+            words.append((None, None, [(" " + chunk if words else chunk, None, None)], None))
+            continue
         if chunk.startswith("§") and chunk[1:].isdigit():
             words.append((None, None, [(" " + chunk, None, None)], None))
             continue
@@ -262,6 +266,9 @@ def expand_authoring(rows, words, edition):
     references = [f"{upstream}:{index}" for upstream, language, parts, _ in words
                   if language for index in range(1, len(parts) + 1)]
     draft = dict(edition=edition, omissions={}, notes=rows.get("notes", []))
+    if not references and words and all(rows[layer] == "" for layer in LAYERS):
+        # Pinned heading-only native record: no lexical material, so leave all derived layers blank.
+        return {**draft, **{layer: [] for layer in LAYERS}}
     for layer in ("transliteration", "literal"):
         fragments = rows[layer].split("|")
         draft[layer] = []

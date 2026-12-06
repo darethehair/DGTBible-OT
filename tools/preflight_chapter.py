@@ -18,6 +18,10 @@ def punctuation(value):
 
 def validate_compact(row, source, error):
     count = len(source) if source is not None else None
+    if count == 0:
+        if any(row.get(layer) != "" for layer in ("transliteration", "literal", "direct")) or row.get("omit"):
+            error("nonlexical record must leave all derived layers and omissions empty")
+        return
     for layer in ("transliteration", "literal"):
         value = row.get(layer)
         if not isinstance(value, str):

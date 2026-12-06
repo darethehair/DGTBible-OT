@@ -730,6 +730,19 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(v("lxx/swete", 26).layers.direct.text, /your wrongdoing/);
     }
 
+    const numbersSeventeen = verses.find(v => v.id === "mt/wlc/Num/17/23");
+    if (numbersSeventeen) {
+        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/" + ref);
+        assert.match(numbersSeventeen.layers.direct.text, /ripened almonds/);
+        assert.match(v("lxx/swete", "17/8").layers.direct.text, /Moses and Aaron.*nuts/);
+        assert.deepEqual(correspondence.find(row => row.mt.includes("mt/wlc/Num/17/1")).lxx, ["lxx/swete/Num/16/36"]);
+        const marker = v("lxx/swete", "17/1");
+        assert.equal(marker.source_text, "XVII");
+        assert.equal(marker.source_tokens[0].kind, "punctuation");
+        assert.deepEqual(Object.values(marker.layers).map(layer => layer.text), ["", "", ""]);
+        assert.match(v("lxx/swete", "16/50").source_text, /XVII$/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
