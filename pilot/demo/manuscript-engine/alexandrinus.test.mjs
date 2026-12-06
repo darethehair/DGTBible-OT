@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {parsePage,loadBundledIndex,bundledCoverage} from './alexandrinus.mjs';
+import {parsePage,loadBundledIndex,bundledCoverage,lookup} from './alexandrinus.mjs';
 const data={page:'n22',_meta:{report:{manuscript:'alexandrinus',page:'n22',imageSize:[4096,6144]}},verses:{'Genesis|1|1':{c:.9,z:[[10,20,30,4]]}}};
 const p=parsePage(data);assert.equal(p.id,'n22');assert.deepEqual(p.entries.get('genesis|1|1').regions,[{x:.1,y:.2,w:.3,h:.04}]);
 assert.throws(()=>parsePage({...data,page:'wrong'}));
@@ -18,4 +18,17 @@ assert.ok(seed.entries.get('genesis|1|9'));
 assert.ok(seed.entries.get('genesis|1|13'));
 assert.equal(seed.entries.has('genesis|1|3'),false);
 assert.throws(()=>loadBundledIndex([bundledIndex[0],bundledIndex[0]]));
-console.log('Alexandrinus coordinate import and bundled-index checks passed');
+assert.equal(lookup({book:'Genesis',chapter:1,verse:1}).status,'ok');
+assert.equal(lookup({book:'Genesis',chapter:1,verse:9999}).status,'unavailable');
+assert.equal(lookup({book:'Daniel',chapter:1,verse:1,oldGreek:true}).status,'unavailable');
+import {readFileSync} from 'node:fs';
+const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const reader=readFileSync(new URL('../reader.mjs',import.meta.url),'utf8');
+for(const id of ['alexandrinus-import','alexandrinus-files','alexandrinus-status']){
+ assert.ok(!html.includes(id));
+ assert.ok(!reader.includes(id));
+}
+assert.ok(!reader.includes('initAlexandrinusImport'));
+assert.ok(html.includes('id="show-alexandrinus"'));
+assert.ok(html.includes('id="show-leningrad"'));
+console.log('Alexandrinus bundled-index, lookup and reader controls checks passed');

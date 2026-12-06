@@ -2,14 +2,14 @@ import {page,result} from './engine.mjs';
 import {mountViewer} from './viewer.mjs';
 import bundledIndex from './alexandrinus-index.mjs';
 
-const sources=new Map(), active=new Map();
+const active=new Map();
 const credits={name:'Codex Alexandrinus',credits:[
  ['British Library · Codex Alexandrinus','https://searcharchives.bl.uk/catalog/040-001614686'],
  ['Public-domain British Museum facsimile · Internet Archive','https://archive.org/details/codex-alexandrinus'],
  ['Masoretica HTR · Idan Dershowitz','https://www.masoretica.org/']
 ]};
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
-export function parsePage(data, coordinateMethod='Experimental HTR zones (local file)'){
+export function parsePage(data, coordinateMethod='Masoretica HTR zones'){
  const report=data?._meta?.report;
  const id=data?.page;
  if(report?.manuscript!=='alexandrinus'||report.page!==id||!/^n\d+$/.test(id)||!Array.isArray(report.imageSize)||report.imageSize.length!==2||!data.verses)throw Error('Not an Alexandrinus HTR page');
@@ -37,13 +37,12 @@ export function loadBundledIndex(index){
  return pages;
 }
 const bundled=loadBundledIndex(bundledIndex);
-for(const [id,p] of bundled)sources.set(id,p);
 export const bundledCoverage={pages:bundled.size,verses:new Set([...bundled.values()].flatMap(p=>[...p.entries.keys()])).size};
 function makeLink(label,url){const a=document.createElement('a');a.textContent=label;a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
-function lookup(ref){
+export function lookup(ref){
  if(ref.oldGreek)return result([]);
  const key=norm(ref.book)+'|'+ref.chapter+'|'+ref.verse;
- return result([...sources.values()].map(s=>s.entries.get(key)).filter(Boolean).sort((a,b)=>Number(a.id.slice(1))-Number(b.id.slice(1))));
+ return result([...bundled.values()].map(s=>s.entries.get(key)).filter(Boolean).sort((a,b)=>Number(a.id.slice(1))-Number(b.id.slice(1))));
 }
 function draw(state){
  const {root,ref,viewer}=state;
@@ -72,17 +71,4 @@ export function syncAlexandrinus(sections,enabled,refFor){
   section.append(root);
   const state={root,ref,viewer:mountViewer(root,credits)};active.set(section,state);draw(state);
  }
-}
-export function initAlexandrinusImport(input,status){
- const coverage='Bundled HTR index: '+bundledCoverage.verses+' verse(s) across '+bundledCoverage.pages+' page(s). Coverage is incomplete.';
- status.textContent=coverage;
- input.addEventListener('change',async()=>{
-  let count=0,failed=0;
-  for(const file of input.files){
-   try{const p=parsePage(JSON.parse(await file.text()));sources.set(p.id,p);count++}catch{failed++}
-  }
-  status.textContent=coverage+' '+count+' additional page file(s) loaded for this session.'+(failed?' '+failed+' invalid file(s).':'');
-  input.value='';
-  for(const state of active.values())draw(state);
- });
 }

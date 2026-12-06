@@ -1,6 +1,6 @@
 import { highlight } from "./highlight.mjs";
 import { syncManuscripts } from "./manuscript-engine/leningrad.mjs";
-import { syncAlexandrinus, initAlexandrinusImport } from "./manuscript-engine/alexandrinus.mjs";
+import { syncAlexandrinus } from "./manuscript-engine/alexandrinus.mjs";
 
 const main = document.querySelector("main");
 const titles = ["Hebrew MT", "Greek LXX"];
@@ -254,7 +254,6 @@ function updateControls() {
     const greekToggle=document.querySelector('#show-alexandrinus');
     const greekEnabled=view==='study'&&mode!=='mt';
     greekToggle.closest('label').hidden=!greekEnabled;
-    document.querySelector('#alexandrinus-import').hidden=!(greekEnabled&&greekToggle.checked);
     const greekSections=visible.flatMap(c=>[...c.querySelectorAll('[data-tradition="lxx"]:not([hidden])')]);
     syncAlexandrinus(greekSections,greekEnabled&&greekToggle.checked,section=>{
         const v=cardData.get(section.closest('.study-card'))?.greek.find(v=>v.id===section.dataset.verseId);
@@ -357,7 +356,6 @@ function initNavigation() {
     document.querySelector("#reading-mode").addEventListener("change",refresh);
     document.querySelector("#show-leningrad").addEventListener("change",updateControls);
     document.querySelector("#show-alexandrinus").addEventListener("change",updateControls);
-    initAlexandrinusImport(document.querySelector("#alexandrinus-files"),document.querySelector("#alexandrinus-status"));
     for (const button of document.querySelectorAll("[data-view]")) button.addEventListener("click",()=>{view=button.dataset.view;refresh()});
     for (const button of document.querySelectorAll("[data-step]")) button.addEventListener("click",()=>navigate(positions()[currentIndex()+Number(button.dataset.step)]));
     document.querySelector("#fixture-link").addEventListener("click",event=>{event.preventDefault();view="study";navigate(allCards().find(c=>c.id==="daniel-2-4"))});
