@@ -100,10 +100,10 @@ def validate_morphology(row, source, error):
                                                                 for part in entry):
             expanded.append(word)
             continue
-        if (isinstance(entry, list) and len(entry) == 1 and isinstance(entry[0], list) and entry[0]
+        if (isinstance(entry, list) and entry
                 and all(isinstance(part, list) and len(part) == 3
-                        and all(isinstance(item, str) and item.strip() for item in part) for part in entry[0])):
-            pieces = [part[0] for part in entry[0]]
+                        and all(isinstance(item, str) and item.strip() for item in part) for part in entry)):
+            pieces = [part[0] for part in entry]
             if "".join(pieces) == word["surface"] and all(not unicodedata.category(piece[0]).startswith("M")
                                                          for piece in pieces):
                 expanded.extend(pieces)

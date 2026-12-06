@@ -317,6 +317,19 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(edge.source_ids, []);
         for (const id of edge.target_ids) assert.equal(highlight(verse, id).size, 0);
     }
+    const levThirteen = verses.find(v => v.id === "lxx/swete/Lev/13/2");
+    if (levThirteen) {
+        const joined = levThirteen.source_tokens.find(t => t.surface === "Ἀνἐάν");
+        assert.ok(joined);
+        assert.deepEqual(joined.components.map(c => c.surface), ["Ἀν", "ἐάν"]);
+        const word = levThirteen.layers.direct.tokens.find(t => t.surface === "If");
+        const active = highlight(levThirteen, word.id);
+        assert.ok(active.has(joined.components[1].id));
+        assert.ok(!active.has(joined.components[0].id));
+        assert.deepEqual(correspondence.find(r => r.mapping_id === "lev-13-43").lxx,
+            ["lxx/swete/Lev/13/43", "lxx/swete/Lev/13/44"]);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
