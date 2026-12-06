@@ -442,6 +442,17 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(greek.layers.direct.text, /remove the turban/);
     }
 
+    const levTwentyTwo = verses.find(v => v.id === "mt/wlc/Lev/22/23");
+    if (levTwentyTwo) {
+        const greek = verses.find(v => v.id === "lxx/swete/Lev/22/23");
+        assert.match(levTwentyTwo.layers.direct.text, /freewill offering/);
+        assert.match(greek.layers.direct.text, /ear cut off or with docked tail/);
+        const commands = verses.find(v => v.id === "lxx/swete/Lev/22/31");
+        const supplied = commands.layers.direct.tokens.find(t => t.surface === "commands");
+        assert.ok(supplied);
+        assert.ok(!commands.source_tokens.flatMap(t => t.components).some(c => highlight(commands, supplied.id).has(c.id)));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
