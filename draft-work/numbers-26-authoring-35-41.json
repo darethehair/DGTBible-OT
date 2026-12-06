@@ -1,0 +1,513 @@
+{
+  "35": {
+    "mt": {
+      "literal": "these|sons of|Ephraim|by|clans|their|for|Shuthelah|clan of|the|Shuthelahite|for|Becher|clan of|the|Bechrite|for|Tahan|clan of|the|Tahanite",
+      "direct": "1:These are|+:the~Supplied for English syntax|2:sons of|3:Ephraim|4:by|6:their|5:clans|:|7:for|8:Shuthelah|,|+:the~Supplied for English syntax|9:clan of|10:the|11:Shuthelahites|;|12:for|13:Becher|,|+:the~Supplied for English syntax|14:clan of|15:the|16:Bechrites|;|17:for|18:Tahan|,|+:the~Supplied for English syntax|19:clan of|20:the|21:Tahanites|.",
+      "omit": {},
+      "transliteration": "ʾēlle|ḇənê|ʾep̄rayim|lə|mišpəḥōṯā|m|lə|šûtelaḥ|mišppaḥaṯ|ha|ššutalḥî|lə|ḇeḵer|mišppaḥaṯ|ha|bakrî|lə|taḥan|mišppaḥaṯ|ha|taḥănî"
+    },
+    "lxx": {
+      "literal": "and|these|sons of|Ephraim|for the|Soutala|division of|the|Soutalaei|for the|Tanach|division of|the|Tanachei",
+      "direct": "1:And|2:these|+:are the~Supplied for English syntax|3:sons of|4:Ephraim|:|5:for|6:Soutala|,|+:the~Supplied for English syntax|7:division of|8:the|9:Soutalaei|;|10:for|11:Tanach|,|+:the~Supplied for English syntax|12:division of|13:the|14:Tanachei|.",
+      "omit": {},
+      "transliteration": "kai|houtoi|hyioi|Ephraim|tōi|Soutala|dēmos|ho|Soutalaei|tōi|Tanach|dēmos|ho|Tanachei",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ἐφράιμ",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Σουτάλα",
+          "PN.INDECL"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Σουταλαεί",
+          "PN.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Τάναχ",
+          "PN.INDECL"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Ταναχεί",
+          "PN.INDECL"
+        ]
+      ],
+      "notes": [
+        "Swete lists no Becher clan in the Ephraim block."
+      ],
+      "source_ref": [
+        26,
+        39,
+        null
+      ]
+    }
+  },
+  "36": {
+    "mt": {
+      "literal": "and|these|sons of|Shuthelah|for|Eran|clan of|the|Eranite",
+      "direct": "1:And|2:these|+:are the~Supplied for English syntax|3:sons of|4:Shuthelah|:|5:for|6:Eran|,|+:the~Supplied for English syntax|7:clan of|8:the|9:Eranites|.",
+      "omit": {},
+      "transliteration": "wə|ʾēlle|bənê|šûtālaḥ|lə|ʿērān|mišppaḥaṯ|hā|ʿērānî"
+    },
+    "lxx": {
+      "literal": "these|sons of|Soutala|for the|Eden|division of|the|Edenei",
+      "direct": "1:These are|+:the~Supplied for English syntax|2:sons of|3:Soutala|:|4:for|5:Eden|,|+:the~Supplied for English syntax|6:division of|7:the|8:Edenei|.",
+      "omit": {},
+      "transliteration": "houtoi|hyioi|Soutala|tōi|᾿eden|dēmos|ho|Edenei",
+      "morphology": [
+        [
+          "οὗτος",
+          "DEM.NOM.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Σουτάλα",
+          "PN.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Ἐδέν",
+          "PN.INDECL"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Ἐδενεί",
+          "PN.INDECL"
+        ]
+      ],
+      "source_ref": [
+        26,
+        40,
+        null
+      ]
+    }
+  },
+  "37": {
+    "mt": {
+      "literal": "these|clans of|sons of|Ephraim|according to|mustered of|them|two|and|thirty|thousand|and|five|hundreds|these|sons of|Joseph|by|clans|their",
+      "direct": "1:These are|+:the~Supplied for English syntax|2:clans of|+:the~Supplied for English syntax|3:sons of|4:Ephraim|,|5:according to|7:them|6:muster|:|8,9,10:thirty-two|11:thousand|12:and|13:five|14:hundred|.|15:These are|+:the~Supplied for English syntax|16:sons of|17:Joseph|18:by|20:their|19:clans|.",
+      "omit": {},
+      "transliteration": "ʾēlle|mišpəḥōṯ|bənê|ʾep̄rayim|li|p̄əquḏê|hem|šənayim|û|šəlōšîm|ʾelep̄|wa|ḥămēš|mēʾôṯ|ʾēlle|ḇənê|yôsēp̄|lə|mišpəḥōṯā|m"
+    },
+    "lxx": {
+      "literal": "these|divisions of|Ephraim|from|muster of|them|two|and|thirty|thousands|and|five hundred|these|divisions of|sons of|Ioseph|by|divisions|their",
+      "direct": "1:These are|+:the~Supplied for English syntax|2:divisions of|3:Ephraim|,|4:from|6:them|5:muster of|:|7,8,9:thirty-two|10:thousand|11:and|12:five hundred|.|13:These are|+:the~Supplied for English syntax|14:divisions of|+:the~Supplied for English syntax|15:sons of|16:Ioseph|17:by|19:their|18:divisions|.",
+      "omit": {},
+      "transliteration": "houtoi|dēmoi|᾿ephraim|ex|episkepseōs|autōn|dyo|kai|triakonta|chiliades|kai|pentakosioi|houtoi|dēmoi|hyiōn|᾿iōsēph|kata|dēmous|autōn",
+      "morphology": [
+        [
+          "οὗτος",
+          "DEM.NOM.PL.M"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ἐφράιμ",
+          "PN.INDECL"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ἐπίσκεψις",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "δύο",
+          "NUM"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "τριάκοντα",
+          "NUM"
+        ],
+        [
+          "χιλιάς",
+          "N.NOM.PL.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πεντακόσιοι",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.PL.M"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ἰωσήφ",
+          "PN.INDECL"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "δῆμος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ]
+      ],
+      "source_ref": [
+        26,
+        41,
+        null
+      ]
+    }
+  },
+  "38": {
+    "mt": {
+      "literal": "sons of|Benjamin|by|clans|their|for|Bela|clan of|the|Belaite|for|Ashbel|clan of|the|Ashbelite|for|Ahiram|clan of|the|Ahiramite",
+      "direct": "+:The~Supplied for English syntax|1:sons of|2:Benjamin|3:by|5:their|4:clans|:|6:for|7:Bela|,|+:the~Supplied for English syntax|8:clan of|9:the|10:Belaites|;|11:for|12:Ashbel|,|+:the~Supplied for English syntax|13:clan of|14:the|15:Ashbelites|;|16:for|17:Ahiram|,|+:the~Supplied for English syntax|18:clan of|19:the|20:Ahiramites|;",
+      "omit": {},
+      "transliteration": "bənê|ḇinyāmîn|lə|mišpəḥōṯā|m|lə|velaʿ|mišppaḥaṯ|ha|balʿî|lə|ʾašbēl|mišppaḥaṯ|hā|ʾašbēlî|la|ʾăḥîrām|mišppaḥaṯ|hā|ʾăḥîrāmî"
+    },
+    "lxx": {
+      "literal": "sons of|Beniamein|by|divisions|their|for the|Bale|division of|the|Baleei|for the|Asyber|division of|the|Asyberei|for the|Iacheiran|division of|the|Iacheiranei",
+      "direct": "+:The~Supplied for English syntax|1:sons of|2:Beniamein|3:by|5:their|4:divisions|:|6:for|7:Bale|,|+:the~Supplied for English syntax|8:division of|9:the|10:Baleei|;|11:for|12:Asyber|,|+:the~Supplied for English syntax|13:division of|14:the|15:Asyberei|;|16:for|17:Iacheiran|,|+:the~Supplied for English syntax|18:division of|19:the|20:Iacheiranei|;",
+      "omit": {},
+      "transliteration": "Hyioi|Beniamein|kata|dēmous|autōn|tōi|bale|dēmos|ho|baleei|tōi|᾿asybēr|dēmos|ho|᾿asybērei|tōi|᾿iacheiran|dēmos|ho|᾿iacheiranei",
+      "morphology": [
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Βενιαμεὶν",
+          "PROPN"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "δῆμος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Βάλε",
+          "PN.INDECL"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Βαλέει",
+          "PN.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Ἀσυβήρ",
+          "PN.INDECL"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Ἀσυβηρεί",
+          "PN.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Ἰαχειράν",
+          "PN.INDECL"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Ἰαχειρανεί",
+          "PN.INDECL"
+        ]
+      ],
+      "source_ref": [
+        26,
+        42,
+        null
+      ]
+    }
+  },
+  "39": {
+    "mt": {
+      "literal": "for|Shephupham|clan of|the|Shuphamite|for|Hupham|clan of|the|Huphamite",
+      "direct": "1:for|2:Shephupham|,|+:the~Supplied for English syntax|3:clan of|4:the|5:Shuphamites|;|6:for|7:Hupham|,|+:the~Supplied for English syntax|8:clan of|9:the|10:Huphamites|.",
+      "omit": {},
+      "transliteration": "li|šəpûpām|mišppaḥaṯ|ha|ššûpāmî|lə|ḥûpām|mišppaḥaṯ|ha|ḥûpāmî"
+    },
+    "lxx": {
+      "literal": "for the|Sophan|division of|the|Sophanei",
+      "direct": "1:for|2:Sophan|,|+:the~Supplied for English syntax|3:division of|4:the|5:Sophanei|.",
+      "omit": {},
+      "transliteration": "tōi|Sōphan|dēmos|ho|Sōphanei",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Σωφάν",
+          "PN.INDECL"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Σωφανεί",
+          "PN.INDECL"
+        ]
+      ],
+      "notes": [
+        "Swete has no Hupham clause here."
+      ],
+      "source_ref": [
+        26,
+        43,
+        null
+      ]
+    }
+  },
+  "40": {
+    "mt": {
+      "literal": "and|were|sons of|Bela|Ard|and|Naaman|clan of|the|Ardite|for|Naaman|clan of|the|Naamite",
+      "direct": "1:And|+:the~Supplied for English syntax|3:sons of|4:Bela|2:were|5:Ard|6:and|7:Naaman|:|+:the~Supplied for English syntax|8:clan of|9:the|10:Ardites|;|11:for|12:Naaman|,|+:the~Supplied for English syntax|13:clan of|14:the|15:Naamites|.",
+      "omit": {},
+      "transliteration": "wa|yyihyû|ḇənê|velaʿ|ʾardd|wə|naʿămān|mišppaḥaṯ|hā|ʾarddî|lə|naʿămān|mišppaḥaṯ|ha|nnaʿămî"
+    },
+    "lxx": {
+      "literal": "and|were|the|sons of|Bale|Adar|and|Noemanei",
+      "direct": "1:And|3:the|4:sons of|5:Bale|2:were|6:Adar|7:and|8:Noemanei|.",
+      "omit": {},
+      "transliteration": "kai|egenonto|hoi|hyioi|bale|᾿adar|kai|Noemanei",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Βάλε",
+          "PN.INDECL"
+        ],
+        [
+          "Ἀδάρ",
+          "PN.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Νοεμανεί",
+          "PN.INDECL"
+        ]
+      ],
+      "notes": [
+        "The Greek names only the sons, without separate clan clauses."
+      ],
+      "source_ref": [
+        26,
+        44,
+        null
+      ]
+    }
+  },
+  "41": {
+    "mt": {
+      "literal": "these|sons of|Benjamin|by|clans|their|and|mustered of|them|five|and|forty|thousand|and|six|hundreds",
+      "direct": "1:These are|+:the~Supplied for English syntax|2:sons of|3:Benjamin|4:by|6:their|5:clans|;|7:and|9:them|8:mustered men|+:were~Supplied for English syntax|10,11,12:forty-five|13:thousand|14:and|15:six|16:hundred|.",
+      "omit": {},
+      "transliteration": "ʾēlle|ḇənê|ḇinyāmîn|lə|mišpəḥōṯā|m|û|p̄əquḏê|hem|ḥămiššā|wə|ʾarbāʿîm|ʾelep̄|wə|šēš|mēʾôṯ"
+    },
+    "lxx": {
+      "literal": "these|sons|by|divisions|their|from|muster of|them|five|and|thirty|thousands|and|five hundred",
+      "direct": "1:These are|+:the~Supplied for English syntax|2:sons|3:by|5:their|4:divisions|,|6:from|8:them|7:muster of|:|9,10,11:thirty-five|12:thousand|13:and|14:five hundred|.",
+      "omit": {},
+      "transliteration": "houtoi|hyioi|kata|dēmous|autōn|ex|episkepseōs|autōn|pente|kai|triakonta|chiliades|kai|pentakosioi",
+      "morphology": [
+        [
+          "οὗτος",
+          "DEM.NOM.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "δῆμος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ἐπίσκεψις",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "πέντε",
+          "NUM"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "τριάκοντα",
+          "NUM"
+        ],
+        [
+          "χιλιάς",
+          "N.NOM.PL.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πεντακόσιοι",
+          "ADJ.NOM.PL.M"
+        ]
+      ],
+      "notes": [
+        "The Greek Benjamin count is 35,500; the Hebrew count is 45,600."
+      ],
+      "source_ref": [
+        26,
+        45,
+        null
+      ]
+    }
+  }
+}
