@@ -631,6 +631,20 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(!greek.edges.some(e => e.target_layer === "direct" && e.target_ids.includes(levites.id) && e.source_ids.length));
     }
 
+    const numbersNine = verses.find(v => v.id === "mt/wlc/Num/9/3");
+    if (numbersNine) {
+        const verse = (tradition, n) => verses.find(v => v.id === tradition + "/Num/9/" + n);
+        assert.match(numbersNine.layers.direct.text, /this month, between the evenings/);
+        assert.match(verse("lxx/swete", 3).layers.direct.text, /first month, toward evening/);
+        assert.match(verse("mt/wlc", 22).layers.direct.text, /two days or a month or longer/);
+        assert.doesNotMatch(verse("lxx/swete", 22).layers.direct.text, /two days|longer/);
+        assert.match(verse("lxx/swete", 20).layers.direct.text, /voice of the Lord.*command of the Tyrian/);
+        const greek = verse("lxx/swete", 9);
+        const lord = greek.layers.direct.tokens.find(t => t.surface === "Lord");
+        assert.ok(lord);
+        assert.ok(!greek.edges.some(e => e.target_layer === "direct" && e.target_ids.includes(lord.id) && e.source_ids.length));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
