@@ -645,6 +645,21 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(!greek.edges.some(e => e.target_layer === "direct" && e.target_ids.includes(lord.id) && e.source_ids.length));
     }
 
+    const numbersTen = verses.find(v => v.id === "mt/wlc/Num/10/6");
+    if (numbersTen) {
+        const verse = (tradition, n) => verses.find(v => v.id === tradition + "/Num/10/" + n);
+        assert.match(numbersTen.layers.direct.text, /encamped southward/);
+        assert.match(verse("lxx/swete", 6).layers.direct.text, /beside the sea.*fourth signal.*toward the north/);
+        assert.match(verse("mt/wlc", 31).layers.direct.text, /as eyes/);
+        assert.match(verse("lxx/swete", 31).layers.direct.text, /an elder among us/);
+        for (const n of [34, 36]) {
+            const mt = verse("mt/wlc", n);
+            assert.match(mt.source_text, /׆/);
+            assert.doesNotMatch(mt.source_text, /Inverted nun/);
+            assert.doesNotMatch(mt.layers.direct.text + mt.layers.literal.text, /׆|Inverted nun/);
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

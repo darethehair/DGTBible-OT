@@ -85,6 +85,10 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
               and element.tag.endswith("}note") and element.get("n") == "5"
               and (element.text or "").startswith("Large letter(s).")):
             continue  # Typography annotation, not running Hebrew.
+        elif ((book, chapter, number) in {("Num", 10, 34), ("Num", 10, 36)}
+              and element.tag.endswith("}note") and element.get("n") == "8"
+              and (element.text or "").strip() == "Inverted nun in the text."):
+            continue  # Retain the following inverted-nun segment, not its annotation.
         elif element.tag.endswith("}note") and element.get("n") in {"1", "4", "a", "c", "k", "n", "p", "q", "v"}:
             continue
         elif element.tag.endswith("}note") and re.fullmatch(r"KJV:" + re.escape(book) + r"\.\d+\.\d+", element.text or ""):
