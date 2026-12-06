@@ -3,7 +3,7 @@
     "mt": {
       "transliteration": "û|ḇā|ʿēṯ|ha|hîʾ|yaʿămōḏ|mîḵāʾēl|ha|śśar|ha|gāḏôl|hā|ʿōmēḏ|ʿal|bənê|ʿamme|ḵā|wə|hāyəṯāh|ʿēṯ|ṣārāh|ʾăšer|lōʾ|nihyəṯā|mi|hyôṯ|ggôy|ʿaḏ|hā|ʿēṯ|ha|hîʾ|û|ḇā|ʿēṯ|ha|hîʾ|yimmālēṭ|ʿammə|ḵā|kol|ha|nimṣā|kāṯûḇ|ba|sēp̄er",
       "literal": "and|at the|time|the|that|will arise|Michael|the|prince|the|great|the|one standing|over|sons of|people|your|and|there will be|a time of|distress|which|not|has occurred|from|being|a nation|until|the|time|the|that|and|at the|time|the|that|will escape|people|your|everyone|the|one found|written|in the|book",
-      "direct": "1:And|2:at|5:that|3:time|7:Michael|6:will arise|,|8:the|11:great|9:prince|12:who|13:stands|14:over|15:the sons of|17:your|16:people|.|18:And|19:there will be|20:a time of|21:distress|22:which|24:has|23:not|24:occurred|25:since|26:there was|27:a nation|28:until|32:that|30:time|.|33:And|34:at|37:that|35:time|40:your|39:people|38:will escape|,|41:everyone|43:one found|44:written|45:in the|46:book|.",
+      "direct": "1:And|2:at|5:that|3:time|7:Michael|6:will arise|,|8:the|11:great|9:prince|12:who|13:stands|14:over|15:the sons of|17:your|16:people|.|18:And|19:there will be|20:a time of|21:distress|22:which|24:has|23:not|24:occurred|25:since|26:there was|27:a nation|28:until|32:that|30:time|.|33:And|34:at|37:that|35:time|40:your|39:people|38:will escape|,|41:everyone|43:found|44:written|45:in the|46:book|.",
       "omit": {
         "4": "Article absorbed by adjective or demonstrative",
         "10": "Article absorbed by adjective or demonstrative",
@@ -16,7 +16,7 @@
     "lxx": {
       "transliteration": "Kai|kata|tēn|chōran|ekeinēn|pareleusetai|Michaēl|ho|hangelos|ho|megas|ho|hestēkōs|epi|tous|hyious|tou|laou|sou|ekeinē|hē|hēmera|thlipseōs|hoia|ouk|egenēthē|aphʼ|hou|egenēthēsan|heōs|tēs|hēmeras|ekeinēs|kai|en|ekeinēi|tēi|hēmerai|hypsōthēsetai|pas|ho|laos|hos|an|eurethēi|engegrammenos|en|tōi|bibliōi",
       "literal": "and|at|the|country|that|will pass by|Michael|the|angel|the|great|the|one standing|over|the|sons|of the|people|your|that|the|day|of distress|such as|not|has occurred|from|which|they came into being|until|the|day|that|and|in|that|the|day|will be exalted|all|the|people|who|~Modal particle|may be found|registered|in|the|book",
-      "direct": "1:And|2:in|5:that|4:country|7:Michael|6:will pass by|,|8:the|11:great|9:angel|12:who|13:stands|14:over|15:the|16:sons|17:of|19:your|18:people|.|20:that|22:day|+:will be~Supplied to complete the verbless clause|+:a day~English requires a complement in the nominal clause|23:of distress|24:such as|26:has|25:not|26:occurred|27,28:since|29:they came into being|30:until|33:that|32:day|.|34:And|35:in|36:that|38:day|40:all|41:the|42:people|39:will be exalted|43:who|45:may be found|46:registered|47:in|48:the|49:book|.",
+      "direct": "1:And|2:in|5:that|4:country|7:Michael|6:will pass by|,|8:the|11:great|9:angel|12:who|13:stands|14:over|15:the|16:sons|17:of|19:your|18:people|.|20:That|22:day|+:will be~Supplied for English syntax|+:a day~English requires a complement in the nominal clause|23:of distress|24:such as|26:has|25:not|26:occurred|27,28:since|29:they came into being|30:until|33:that|32:day|.|34:And|35:in|36:that|38:day|40:all|41:the|42:people|43:who|45:may be found|46:registered|47:in|48:the|49:book|39:will be exalted|.",
       "omit": {
         "3": "Article absorbed by demonstrative or attributive construction",
         "10": "Article absorbed by demonstrative or attributive construction",
@@ -140,7 +140,7 @@
         ],
         [
           "γίνομαι",
-          "V.AOR.PASS.IND.3PL"
+          "V.AOR.MID.IND.3PL"
         ],
         [
           "ἕως",
@@ -359,7 +359,8 @@
         null
       ],
       "notes": [
-        "The Greek has three contrasted groups: eternal life, reproach, and dispersion with eternal shame."
+        "The Greek has three contrasted groups: eternal life, reproach, and dispersion with eternal shame.",
+        "The first, second and third groups are represented by distinct οἱ clauses."
       ]
     },
     "mapping_relation": "partial",
@@ -369,13 +370,13 @@
     "mt": {
       "transliteration": "wə|ha|mmaśkîlîm|yazhîrû|kə|zōhar|hā|rāqîaʿ|û|maṣdîqê|hā|rabbîm|ka|kkôḵāḇîm|lə|ʿôlām|wā|ʿeḏ",
       "literal": "and|the|insightful ones|will shine|like|brightness of|the|expanse|and|those making righteous|the|many|like the|stars|for|eternity|and|perpetuity",
-      "direct": "1:And|2:the|3:insightful ones|4:will shine|5:like|6:the brightness of|7:the|8:expanse|,|9:and|10:those making righteous|11:the|12:many|+:will shine~Verb carried over from the preceding clause|13:like the|14:stars|15:for|16:eternity|17:and|18:perpetuity|.",
+      "direct": "1:And|2:the|3:insightful ones|4:will shine|5:like|6:the brightness of|7:the|8:expanse|,|9:and|10:those who make|11:the|12:many|10:righteous|+:will shine~Verb carried over from the preceding clause|13:like the|14:stars|15:for|16:eternity|17:and|18:perpetuity|.",
       "omit": {}
     },
     "lxx": {
       "transliteration": "kai|hoi|synientes|phanousin|hōs|phōstēres|tou|ouranou|kai|hoi|katischyontes|tous|logous|mou|hōsei|ta|astra|tou|ouranou|eis|ton|aiōna|tou|aiōnos",
       "literal": "and|the|understanding ones|will shine|like|luminaries|of the|heaven|and|the|ones upholding|the|words|my|like|the|stars|of the|heaven|for|the|age|of the|age",
-      "direct": "1:And|2:the|3:understanding ones|4:will shine|5:like|6:luminaries|7:of the|8:heaven|,|9:and|10:the|11:ones upholding|14:my|13:words|+:will shine~Verb carried over from the preceding clause|15:like|16:the|17:stars|18:of the|19:heaven|20:for|21:the|22:age|23:of the|24:age|.",
+      "direct": "1:And|2:the|3:understanding ones|4:will shine|5:like|6:luminaries|7:of the|8:heaven|,|9:and|10:the|11:ones upholding|14:my|13:words|+:will shine~Verb carried over from the preceding clause|15:like|16:the|17:stars|18:of the|19:heaven|20,21,22:forever|23,24:and ever|.",
       "omit": {
         "12": "Article absorbed by possessive"
       },

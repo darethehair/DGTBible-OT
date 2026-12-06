@@ -72,7 +72,8 @@ jobs:
           python tools/audit_pilot.py /tmp/after.json
           python tools/build_first_verse.py /tmp/dgt-sources /tmp/repeat.json --chapter-batch
           cmp /tmp/after.json /tmp/repeat.json
-          git worktree add --detach /tmp/before 9ff0ef159e35a124b0b6c45384723d2f3c2eba4b
+          git fetch origin main
+          git worktree add --detach /tmp/before 8e091b8fbcc3db37b1b92be99e3c2ba22f6341bc
           (cd /tmp/before && python tools/build_first_verse.py /tmp/dgt-sources /tmp/before.json --chapter-batch)
           python - <<'PY'
           import json
@@ -82,4 +83,30 @@ jobs:
               assert all(now[r[id]]==r for r in b[k]),k
               print(k,len(b[k]),'prior records unchanged;',len(a[k]),'total')
           assert a['language_fixture']==b['language_fixture']
+          PY
+      - name: Verify complete Daniel native coverage
+        run: |
+          python - <<'PY'
+          import json,sys
+          from pathlib import Path
+          from collections import Counter
+          sys.path.insert(0,'tools')
+          from chapter_sources import chapter_refs,source_manifest
+          cache=Path('/tmp/dgt-sources')
+          pins=source_manifest(cache,'Dan','swete-old-greek')
+          data=json.load(open('/tmp/after.json'))
+          for corpus,edition in [('mt','wlc'),('lxx','swete-old-greek')]:
+              expected=[]
+              for chapter in range(1,13):
+                  for ch,num,par in chapter_refs(cache,pins,'Dan',chapter,corpus):
+                      if corpus=='lxx' and ch==3 and isinstance(num,int) and 24<=num<=90:
+                          continue
+                      expected.append(f'{corpus}/{edition}/Dan/{ch}/{num}'+(f'/p{par}' if par is not None else ''))
+              prefix=f'{corpus}/{edition}/Dan/'
+              actual=Counter(v['id'] for v in data['verses'] if v['id'].startswith(prefix))
+              target=Counter(expected)
+              assert actual==target, (corpus,'missing',list((target-actual).elements()),'extra',list((actual-target).elements()))
+              mapped=Counter(v for m in data['correspondence'] for v in m[corpus] if v.startswith(prefix))
+              assert mapped==target,(corpus,'mapping coverage')
+              print(corpus,len(expected),'native Daniel records and mappings verified')
           PY

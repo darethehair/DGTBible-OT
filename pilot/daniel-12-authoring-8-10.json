@@ -3,7 +3,7 @@
     "mt": {
       "transliteration": "wa|ʾănî|šāmaʿtî|wə|lōʾ|ʾāḇîn|wā|ʾōmərā|h|ʾăḏōnî|y|māh|ʾaḥărîṯ|ʾēlleh",
       "literal": "and|I|heard|and|not|I understood|and|I said|~Cohortative ending conveyed by verb|lord|my|what|end of|these",
-      "direct": "1:And|2:I|3:heard|4:but|6:I did|5:not|6:understand|,|7:and|8:I said|,|11:my|10:lord|,|12:what|+:is~Supplied for English syntax|13:the end of|14:these|?",
+      "direct": "1:And|2:I|3:heard|4:but|6:did|5:not|6:understand|,|7:and|8:I said|,|11:My|10:lord|,|12:what|+:is~Supplied for English syntax|13:the end of|14:these|?",
       "omit": {
         "9": "Cohortative ending conveyed by verb"
       }
@@ -11,10 +11,9 @@
     "lxx": {
       "transliteration": "kai|egō|hēkousa|kai|ou|dienoēthēn|parʼ|auton|ton|kairon|kai|eipa|Kyrie|tis|hē|lysis|tou|logou|toutou|kai|tinos|hai|parabolai|hautai",
       "literal": "and|I|heard|and|not|I understood|at|that very|the|time|and|I said|Lord|what|the|solution|of the|word|this|and|of what|the|parables|these",
-      "direct": "1:And|2:I|3:heard|4:but|6:I did|5:not|6:understand|7:at|8:that very|10:time|,|11:and|12:I said|,|13:Lord|,|14:what|+:is~Supplied for English syntax|15:the|16:solution|19:this|18:word|,|20:and|21:of what|+:are~Supplied for English syntax|24:these|23:parables|?",
+      "direct": "1:And|2:I|3:heard|4:but|6:did|5:not|6:understand|7:at|8:that very|10:time|,|11:and|12:I said|,|13:Lord|,|14:what|+:is~Supplied for English syntax|15:the|16:solution|17:of|19:this|18:word|,|20:and|21:of what|+:are~Supplied for English syntax|24:these|23:parables|?",
       "omit": {
         "9": "Article absorbed by demonstrative construction",
-        "17": "Article absorbed by demonstrative construction",
         "22": "Article absorbed by demonstrative construction"
       },
       "morphology": [
@@ -128,13 +127,13 @@
     "mt": {
       "transliteration": "wa|yyōʾmer|lēḵ|dāniyyēʾl|kî|səṯumîm|wa|ḥăṯumîm|ha|ddəḇārîm|ʿaḏ|ʿēṯ|qēṣ",
       "literal": "and|he said|go|Daniel|because|closed|and|sealed|the|words|until|time of|end",
-      "direct": "1:And|2:he said|,|3:go|,|4:Daniel|,|5:because|9:the|10:words|+:are~Supplied for English syntax|6:closed|7:and|8:sealed|11:until|12:the time of|13:the end|.",
+      "direct": "1:And|2:he said|,|3:Go|,|4:Daniel|,|5:because|9:the|10:words|+:are~Supplied for English syntax|6:closed|7:and|8:sealed|11:until|12:the time of|13:the end|.",
       "omit": {}
     },
     "lxx": {
       "transliteration": "kai|eipen|moi|treche|Daniēl|hoti|katakekalymmena|kai|esphragismena|ta|prostagmata|heōs|an|peirasthōsi|kai|hagiasthōsi|polloi",
       "literal": "and|he said|to me|run|Daniel|because|covered|and|sealed|the|commands|until|~Modal particle|are tested|and|are sanctified|many",
-      "direct": "1:And|2:he said|3:to me|,|4:run|,|5:Daniel|,|6:because|10:the|11:commands|+:are~Supplied for English syntax|7:covered|8:and|9:sealed|12:until|17:many|14:are tested|15:and|16:are sanctified|.",
+      "direct": "1:And|2:he said|3:to me|,|4:Run|,|5:Daniel|,|6:because|10:the|11:commands|+:are~Supplied for English syntax|7:covered|8:and|9:sealed|12:until|17:many|14:are tested|15:and|16:are sanctified|.",
       "omit": {
         "13": "Modal particle"
       },

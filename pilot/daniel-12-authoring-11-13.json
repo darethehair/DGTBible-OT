@@ -3,7 +3,7 @@
     "mt": {
       "transliteration": "û|mē|ʿēṯ|hûsar|ha|tāmîḏ|wə|lā|ṯēṯ|šiqqûṣ|šōmēm|yāmîm|ʾelep̄|māʾṯayim|wə|tišʿîm",
       "literal": "and|from|the time|was removed|the|continual|and|to|set|abomination|desolating|days|a thousand|two hundred|and|ninety",
-      "direct": "1:And|2:from|3:the time|+:when~Supplied for English syntax|5:the|6:continual|4:was removed|7:and|8:to|9:set|10:abomination|11:desolating|,|+:there will be~Supplied for English syntax|13:a thousand|14:two hundred|15:and|16:ninety|12:days|.",
+      "direct": "1:And|2:from|3:the time|+:when~Supplied for English syntax|5:the|6:continual|4:was removed|7:and|8,9:is set|+:the~Supplied for English syntax|10:abomination|11:desolating|,|+:there will be~Supplied for English syntax|13:a thousand|14:two hundred|15:and|16:ninety|12:days|.",
       "omit": {},
       "notes": [
         "The continual refers to the regular offering; the MT leaves the noun implicit."
@@ -12,7 +12,7 @@
     "lxx": {
       "transliteration": "aphʼ|hou|an|apostathēi|hē|thysia|dia|pantos|kai|hetoimasthēi|dothēnai|to|bdelygma|tēs|erēmōseōs|hēmeras|chilias|diakosias|enenēkonta",
       "literal": "from|which|~Modal particle|is removed|the|sacrifice|through|all|and|is prepared|to be set|the|abomination|of the|desolation|days|a thousand|two hundred|ninety",
-      "direct": "1,2:From when|5:the|6:sacrifice|7,8:continual|4:is removed|9:and|10:is prepared|11:to be set|12:the|13:abomination|14:of the|15:desolation|,|+:there will be~Supplied for English syntax|17:a thousand|18:two hundred|+:and~English number coordination|19:ninety|16:days|.",
+      "direct": "1,2:From when|5:the|7,8:continual|6:sacrifice|4:is removed|9:and|12:the|13:abomination|14:of the|15:desolation|10:is prepared|11:to be set|,|+:there will be~Supplied for English syntax|17:a thousand|18:two hundred|+:and~English number coordination|19:ninety|16:days|.",
       "omit": {
         "3": "Modal particle"
       },
@@ -110,7 +110,7 @@
     "mt": {
       "transliteration": "ʾašrê|ha|məḥakkeh|wə|yaggîaʿ|lə|yāmîm|ʾelep̄|šəlōš|mēʾôṯ|šəlōšîm|wa|ḥămiššā",
       "literal": "blessedness of|the|one waiting|and|reaches|to|days|a thousand|three|hundreds|thirty|and|five",
-      "direct": "1:Blessed|+:is~Supplied for English syntax|2:the|3:one waiting|4:and|5:reaches|6:to|8:a thousand|9:three|10:hundreds|11:thirty|12:and|13:five|7:days|.",
+      "direct": "1:Blessed|+:is~Supplied for English syntax|2:the|3:one waiting|4:and|5:reaches|6:to|8:a thousand|9:three|10:hundred|11:thirty|12:and|13:five|7:days|.",
       "omit": {}
     },
     "lxx": {
