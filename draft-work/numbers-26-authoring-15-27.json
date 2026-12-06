@@ -1,0 +1,1032 @@
+{
+  "15": {
+    "mt": {
+      "literal": "sons of|Gad|by|clans|their|for|Zephon|clan of|the|Zephonite|for|Haggi|clan of|the|Haggite|for|Shuni|clan of|the|Shunite",
+      "direct": "+:The~Supplied for English syntax|1:sons of|2:Gad|3:by|5:their|4:clans|:|6:for|7:Zephon|,|+:the~Supplied for English syntax|8:clan of|9:the|10:Zephonites|;|11:for|12:Haggi|,|+:the~Supplied for English syntax|13:clan of|14:the|15:Haggites|;|16:for|17:Shuni|,|+:the~Supplied for English syntax|18:clan of|19:the|20:Shunites|;",
+      "omit": {},
+      "transliteration": "bənê|ḡāḏ|lə|mišpəḥōṯā|m|li|ṣəpôn|mišppaḥaṯ|ha|ṣṣəpônî|lə|ḥaggî|mišppaḥaṯ|ha|ḥaggî|lə|šûnî|mišppaḥaṯ|ha|ššûnî"
+    },
+    "lxx": {
+      "literal": "sons of|Gad|by|divisions|their|for the|Saphon|division of|the|Saphonei|for the|Haggei|division of|the|Haggei|for the|Sounei|division of|the|Sounei",
+      "direct": "+:The~Supplied for English syntax|1:sons of|2:Gad|3:by|5:their|4:divisions|:|6:for|7:Saphon|,|+:the~Supplied for English syntax|8:division of|9:the|10:Saphonei|;|11:for|12:Haggei|,|+:the~Supplied for English syntax|13:division of|15:Haggei|;|16:for|17:Sounei|,|+:the~Supplied for English syntax|18:division of|20:Sounei|;",
+      "omit": {
+        "14": "Articles absorbed by repeated proper names",
+        "19": "Articles absorbed by repeated proper names"
+      },
+      "transliteration": "Hyioi|Gad|kata|dēmous|autōn|tōi|Saphōn|dēmos|ho|Saphōnei|tōi|῾angei|dēmos|ho|῾angei|tō|Sounei|dēmos|ho|Sounei",
+      "morphology": [
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Γάδ",
+          "PROPN"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "δῆμος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Σαφῶν",
+          "PROPN"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Σαφωνεί",
+          "PN.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Ἁγγεί",
+          "PN.INDECL"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Ἁγγεί",
+          "PN.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Σουνεί",
+          "PN.INDECL"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Σουνεί",
+          "PN.INDECL"
+        ]
+      ],
+      "notes": [
+        "Gad appears here at Swete’s native 26:24, after Zebulun."
+      ],
+      "source_ref": [
+        26,
+        24,
+        null
+      ]
+    }
+  },
+  "16": {
+    "mt": {
+      "literal": "for|Ozni|clan of|the|Oznite|for|Eri|clan of|the|Erite",
+      "direct": "1:for|2:Ozni|,|+:the~Supplied for English syntax|3:clan of|4:the|5:Oznites|;|6:for|7:Eri|,|+:the~Supplied for English syntax|8:clan of|9:the|10:Erites|;",
+      "omit": {},
+      "transliteration": "lə|ʾāznî|mišppaḥaṯ|hā|ʾāznî|lə|ʿērî|mišppaḥaṯ|hā|ʿērî"
+    },
+    "lxx": {
+      "literal": "for the|Azenei|division of|the|Azebei|for the|Addei|division of|the|Addei",
+      "direct": "1:for|2:Azenei|,|+:the~Supplied for English syntax|3:division of|4:the|5:Azebei|;|6:for|7:Addei|,|+:the~Supplied for English syntax|8:division of|10:Addei|;",
+      "omit": {
+        "9": "Article absorbed by the repeated proper name"
+      },
+      "transliteration": "tōi|᾿azenei|dēmos|ho|᾿azebei|tōi|᾿addei|dēmos|ho|᾿addei",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Ἀζενεί",
+          "PN.INDECL"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Ἀζεβεί",
+          "PN.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Ἀδδεί",
+          "PN.INDECL"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Ἀδδεί",
+          "PN.INDECL"
+        ]
+      ],
+      "source_ref": [
+        26,
+        25,
+        null
+      ]
+    }
+  },
+  "17": {
+    "mt": {
+      "literal": "for|Arod|clan of|the|Arodite|for|Areli|clan of|the|Arelite",
+      "direct": "1:for|2:Arod|,|+:the~Supplied for English syntax|3:clan of|4:the|5:Arodites|;|6:for|7:Areli|,|+:the~Supplied for English syntax|8:clan of|9:the|10:Arelites|.",
+      "omit": {},
+      "transliteration": "la|ʾărôd|mišppaḥaṯ|hā|ʾărôḏî|lə|ʾarʾēlî|mišppaḥaṯ|hā|ʾarʾēlî"
+    },
+    "lxx": {
+      "literal": "for the|Arodei|division of|the|Arodei|for the|Ariel|division of|the|Arielei",
+      "direct": "1:for|2:Arodei|,|+:the~Supplied for English syntax|3:division of|5:Arodei|;|6:for|7:Ariel|,|+:the~Supplied for English syntax|8:division of|9:the|10:Arielei|.",
+      "omit": {
+        "4": "Article absorbed by the repeated proper name"
+      },
+      "transliteration": "tōi|᾿arodei|dēmos|ho|᾿arodei|tōi|᾿ariēl|dēmos|ho|᾿ariēlei",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Ἀροδεί",
+          "PN.INDECL"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Ἀροδεί",
+          "PN.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Ἀριήλ",
+          "PN.INDECL"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Ἀριηλεί",
+          "PN.INDECL"
+        ]
+      ],
+      "source_ref": [
+        26,
+        26,
+        null
+      ]
+    }
+  },
+  "18": {
+    "mt": {
+      "literal": "these|clans of|sons of|Gad|according to|mustered of|them|forty|thousand|and|five|hundreds",
+      "direct": "1:These are|+:the~Supplied for English syntax|2:clans of|+:the~Supplied for English syntax|3:sons of|4:Gad|,|5:according to|7:them|6:muster|:|8:forty|9:thousand|10:and|11:five|12:hundred|.",
+      "omit": {},
+      "transliteration": "ʾēlle|mišpəḥōṯ|bənê|ḡāḏ|li|p̄əquḏê|hem|ʾarbāʿîm|ʾelep̄|wa|ḥămēš|mēʾôṯ"
+    },
+    "lxx": {
+      "literal": "these|divisions of|sons of|Gad|from|muster of|them|four|and|forty|thousands|and|five hundred",
+      "direct": "1:These are|+:the~Supplied for English syntax|2:divisions of|+:the~Supplied for English syntax|3:sons of|4:Gad|,|5:from|7:them|6:muster of|:|8,9,10:forty-four|11:thousand|12:and|13:five hundred|.",
+      "omit": {},
+      "transliteration": "houtoi|dēmoi|hyiōn|Gad|ex|episkepseōs|autōn|tessares|kai|tesserakonta|chiliades|kai|pentakosioi",
+      "morphology": [
+        [
+          "οὗτος",
+          "DEM.NOM.PL.M"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Γάδ",
+          "PROPN"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ἐπίσκεψις",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "τέσσαρες",
+          "NUM.NOM.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "τεσσεράκοντα",
+          "NUM"
+        ],
+        [
+          "χιλιάς",
+          "N.NOM.PL.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πεντακόσιοι",
+          "ADJ.NOM.PL.M"
+        ]
+      ],
+      "notes": [
+        "Swete counts 44,500 in Gad; MT has 40,500."
+      ],
+      "source_ref": [
+        26,
+        27,
+        null
+      ]
+    }
+  },
+  "19": {
+    "mt": {
+      "literal": "sons of|Judah|Er|and|Onan|and|died|Er|and|Onan|in|land of|Canaan",
+      "direct": "+:The~Supplied for English syntax|1:sons of|2:Judah|+:were~Supplied for English syntax|3:Er|4:and|5:Onan|,|6:and|8:Er|9:and|10:Onan|7:died|11:in|+:the~Supplied for English syntax|12:land of|13:Canaan|.",
+      "omit": {},
+      "transliteration": "bənê|yəhûḏāh|ʿēr|wə|ʾônān|wa|yyāmāṯ|ʿēr|wə|ʾônān|bə|ʾereṣ|kənaʿan"
+    },
+    "lxx": {
+      "literal": "sons of|and|Iouda|Er|and|Aunan|and|+|Er|and|Aunan|in|land of|Chanaan",
+      "direct": "2:And|+:the~Supplied for English syntax|1:sons of|3:Iouda|+:were~Supplied for English syntax|4:Er|5:and|6:Aunan|.|7,8:And|9:Er|10:and|11:Aunan|+:died~The pinned Greek has no explicit verb in the second clause|12:in|+:the~Supplied for English syntax|13:land of|14:Chanaan|.",
+      "omit": {},
+      "transliteration": "Hyioi|de|Iouda|Ēr|kai|Aunan|koi|ha|Ēr|kai|Aunan|en|gēi|Chanaan",
+      "morphology": [
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "Ἰούδα",
+          "PROPN"
+        ],
+        [
+          "Ἢρ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Αὐνάν",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "FRAG"
+        ],
+        [
+          "καί",
+          "FRAG"
+        ],
+        [
+          "Ἢρ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Αὐνάν",
+          "PROPN"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "γῆ",
+          "N.DAT.SG.F"
+        ],
+        [
+          "Χανάαν",
+          "PROPN"
+        ]
+      ],
+      "notes": [
+        "The Greek second clause is defective; the death verb is supplied visibly."
+      ],
+      "source_ref": [
+        26,
+        15,
+        null
+      ]
+    }
+  },
+  "20": {
+    "mt": {
+      "literal": "and|were|sons of|Judah|by|clans|their|for|Shelah|clan of|the|Shelanite|for|Perez|clan of|the|Perezite|for|Zerah|clan of|the|Zerahite",
+      "direct": "1:And|+:the~Supplied for English syntax|3:sons of|4:Judah|5:by|7:their|6:clans|2:were|:|8:for|9:Shelah|,|+:the~Supplied for English syntax|10:clan of|11:the|12:Shelanites|;|13:for|14:Perez|,|+:the~Supplied for English syntax|15:clan of|16:the|17:Perezites|;|18:for|19:Zerah|,|+:the~Supplied for English syntax|20:clan of|21:the|22:Zerahites|.",
+      "omit": {},
+      "transliteration": "wa|yyihyû|ḇənê|yəhûḏāh|lə|mišpəḥōṯā|m|lə|šēlāh|mišppaḥaṯ|ha|ššēlānî|lə|p̄ereṣ|mišppaḥaṯ|ha|parṣî|lə|zeraḥ|mišppaḥaṯ|ha|zzarḥî"
+    },
+    "lxx": {
+      "literal": "were|and|the|sons of|Iouda|by|divisions|their|for the|Selon|division of|the|Selonei|for the|Phares|division of|the|Phares|for the|Sara|division of|the|Zaraei",
+      "direct": "2:And|3:the|4:sons of|5:Iouda|6:by|8:their|7:divisions|1:were|:|9:for|10:Selon|,|+:the~Supplied for English syntax|11:division of|12:the|13:Selonei|;|14:for|15:Phares|,|+:the~Supplied for English syntax|16:division of|18:Phares|;|19:for|20:Sara|,|+:the~Supplied for English syntax|21:division of|22:the|23:Zaraei|.",
+      "omit": {
+        "17": "Article absorbed by the repeated proper name"
+      },
+      "transliteration": "egenonto|de|hoi|hyioi|Iouda|kata|dēmous|autōn|tōi|Sēlōn|dēmos|ho|Sēlōnei|tōi|Phares|dēmos|ho|Phares|tōi|Sara|dēmos|ho|Zaraei",
+      "morphology": [
+        [
+          "γίνομαι",
+          "V.AOR.MID.IND.3PL"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ἰούδα",
+          "PROPN"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "δῆμος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Σηλών",
+          "PN.INDECL"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Σηλωνεί",
+          "PN.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Φάρες",
+          "PROPN"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Φάρες",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Σάρα",
+          "PROPN"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Ζαραεί",
+          "PN.INDECL"
+        ]
+      ],
+      "source_ref": [
+        26,
+        16,
+        null
+      ]
+    }
+  },
+  "21": {
+    "mt": {
+      "literal": "and|were|sons of|Perez|for|Hezron|clan of|the|Hezronite|for|Hamul|clan of|the|Hamulite",
+      "direct": "1:And|+:the~Supplied for English syntax|3:sons of|4:Perez|2:were|:|5:for|6:Hezron|,|+:the~Supplied for English syntax|7:clan of|8:the|9:Hezronites|;|10:for|11:Hamul|,|+:the~Supplied for English syntax|12:clan of|13:the|14:Hamulites|.",
+      "omit": {},
+      "transliteration": "wa|yyihyû|ḇənê|p̄ereṣ|lə|ḥeṣrōn|mišppaḥaṯ|ha|ḥeṣrōnî|lə|ḥāmûl|mišppaḥaṯ|he|ḥāmûlî"
+    },
+    "lxx": {
+      "literal": "and|were|sons of|Phares|for the|Hasron|division of|the|Hasronei|for the|Iamoun|division of|the|Iamounei",
+      "direct": "1:And|+:the~Supplied for English syntax|3:sons of|4:Phares|2:were|:|5:for|6:Hasron|,|+:the~Supplied for English syntax|7:division of|8:the|9:Hasronei|;|10:for|11:Iamoun|,|+:the~Supplied for English syntax|12:division of|13:the|14:Iamounei|.",
+      "omit": {},
+      "transliteration": "kai|egeneto|hyioi|Phares|tōi|῾asrōn|dēmos|ho|῾asrōnei|tōi|᾿iamoun|dēmos|ho|᾿iamounei",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Φάρες",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Ἁσρών",
+          "PN.INDECL"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Ἁσρωνεί",
+          "PN.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Ἰαμούν",
+          "PN.INDECL"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Ἰαμουνεί",
+          "PN.INDECL"
+        ]
+      ],
+      "source_ref": [
+        26,
+        17,
+        null
+      ]
+    }
+  },
+  "22": {
+    "mt": {
+      "literal": "these|clans of|Judah|according to|mustered of|them|six|and|seventy|thousand|and|five|hundreds",
+      "direct": "1:These are|+:the~Supplied for English syntax|2:clans of|3:Judah|,|4:according to|6:them|5:muster|:|7,8,9:seventy-six|10:thousand|11:and|12:five|13:hundred|.",
+      "omit": {},
+      "transliteration": "ʾēlle|mišpəḥōṯ|yəhûḏāh|li|p̄əquḏê|hem|šiššāh|wə|šiḇʿîm|ʾelep̄|wa|ḥămēš|mēʾôṯ"
+    },
+    "lxx": {
+      "literal": "these|divisions of|for|Iouda|according to|the|muster of|them|six|and|seventy|thou|+|and|five hundred",
+      "direct": "1:These are|+:the~Supplied for English syntax|2:divisions of|3:of|4:Iouda|,|5:according to|8:them|7:muster of|:|9,10,11:seventy-six|12,13:thousand|14:and|15:five hundred|.",
+      "omit": {
+        "6": "Article absorbed by the possessive"
+      },
+      "transliteration": "houtoi|dēmoi|tōi|Ioudai|kata|tēn|episkopēn|autōn|hex|kai|hebdomēkonta|chi|liades|kai|pentakosioi",
+      "morphology": [
+        [
+          "οὗτος",
+          "DEM.NOM.PL.M"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Ἰούδᾳ",
+          "PROPN"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ἐπισκοπή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἑβδομήκοντα",
+          "NUM"
+        ],
+        [
+          "χιλιάς",
+          "FRAG"
+        ],
+        [
+          "χιλιάς",
+          "FRAG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πεντακόσιοι",
+          "ADJ.NOM.PL.M"
+        ]
+      ],
+      "notes": [
+        "The number word thousands is split into two pinned source tokens."
+      ],
+      "source_ref": [
+        26,
+        18,
+        null
+      ]
+    }
+  },
+  "23": {
+    "mt": {
+      "literal": "sons of|Issachar|by|clans|their|Tola|clan of|the|Tolaite|for|Puvah|clan of|the|Punite",
+      "direct": "+:The~Supplied for English syntax|1:sons of|2:Issachar|3:by|5:their|4:clans|:|+:for~Supplied for English syntax|6:Tola|,|+:the~Supplied for English syntax|7:clan of|8:the|9:Tolaites|;|10:for|11:Puvah|,|+:the~Supplied for English syntax|12:clan of|13:the|14:Punites|;",
+      "omit": {},
+      "transliteration": "bənê|yiśśāśḵār|lə|mišpəḥōṯā|m|tôlāʿ|mišppaḥaṯ|ha|tôlāʿî|lə|puwāh|mišppaḥaṯ|ha|pûnî"
+    },
+    "lxx": {
+      "literal": "and|sons of|Issachar|by|divisions|their|for the|Thola|division of|the|Tholaei|for the|Phoua|division of|the|Phouaei",
+      "direct": "1:And|+:the~Supplied for English syntax|2:sons of|3:Issachar|4:by|6:their|5:divisions|:|7:for|8:Thola|,|+:the~Supplied for English syntax|9:division of|10:the|11:Tholaei|;|12:for|13:Phoua|,|+:the~Supplied for English syntax|14:division of|15:the|16:Phouaei|;",
+      "omit": {},
+      "transliteration": "Kai|hyioi|᾿issachar|kata|dēmous|autōn|tōi|Thōla|dēmos|ho|Thōlaei|tōi|Phoua|dēmos|ho|Phouaei",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ἰσσαχάρ",
+          "PN.INDECL"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "δῆμος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Θωλὰ",
+          "PROPN"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Θωλαεί",
+          "PN.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Φουὰ",
+          "PROPN"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Φουαεί",
+          "PN.INDECL"
+        ]
+      ],
+      "source_ref": [
+        26,
+        19,
+        null
+      ]
+    }
+  },
+  "24": {
+    "mt": {
+      "literal": "for|Jashub|clan of|the|Jashubite|for|Shimron|clan of|the|Shimronite",
+      "direct": "1:for|2:Jashub|,|+:the~Supplied for English syntax|3:clan of|4:the|5:Jashubites|;|6:for|7:Shimron|,|+:the~Supplied for English syntax|8:clan of|9:the|10:Shimronites|.",
+      "omit": {},
+      "transliteration": "lə|yāšûḇ|mišppaḥaṯ|ha|yyāšûvî|lə|šimrōn|mišppaḥaṯ|ha|ššimrōnî"
+    },
+    "lxx": {
+      "literal": "for the|Iasoub|division of|Iasoubei|for the|Samabam|division of|the|Samabranei",
+      "direct": "1:for|2:Iasoub|,|+:the~Supplied for English syntax|3:division of|4:Iasoubei|;|5:for|6:Samabam|,|+:the~Supplied for English syntax|7:division of|8:the|9:Samabranei|.",
+      "omit": {},
+      "transliteration": "tōi|᾿iasoub|dēmos|᾿iasoubei|tōi|Samabam|dēmos|ho|Samabranei",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Ἰασούβ",
+          "PN.INDECL"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Ἰασουβεί",
+          "PN.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Σαμαβάμ",
+          "PN.INDECL"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Σαμαβρανεί",
+          "PN.INDECL"
+        ]
+      ],
+      "source_ref": [
+        26,
+        20,
+        null
+      ]
+    }
+  },
+  "25": {
+    "mt": {
+      "literal": "these|clans of|Issachar|according to|mustered of|them|four|and|sixty|thousand|and|three|hundreds",
+      "direct": "1:These are|+:the~Supplied for English syntax|2:clans of|3:Issachar|,|4:according to|6:them|5:muster|:|7,8,9:sixty-four|10:thousand|11:and|12:three|13:hundred|.",
+      "omit": {},
+      "transliteration": "ʾēlle|mišpəḥōṯ|yiśśāśḵār|li|p̄əquḏê|hem|ʾarbāʿā|wə|šiššîm|ʾelep̄|û|šəlōš|mēʾôṯ"
+    },
+    "lxx": {
+      "literal": "these|divisions|their|four|and|sixty|and|three hundred",
+      "direct": "1:These are|3:their|2:divisions|:|4,5,6:sixty-four|+:thousand~The numeral is elliptical; the surrounding census gives numbers on the scale of thousands|7:and|8:three hundred|.",
+      "omit": {},
+      "transliteration": "houtoi|dēmoi|autōn|tessares|kai|exēkon|kai|triakosioi",
+      "morphology": [
+        [
+          "οὗτος",
+          "DEM.NOM.PL.M"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "τέσσαρες",
+          "NUM.NOM.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἑξήκοντα",
+          "FRAG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "τριακόσιοι",
+          "ADJ.NOM.PL.M"
+        ]
+      ],
+      "notes": [
+        "Swete does not express thousands and has the damaged numeral ἐξῆκον."
+      ],
+      "source_ref": [
+        26,
+        21,
+        null
+      ]
+    }
+  },
+  "26": {
+    "mt": {
+      "literal": "sons of|Zebulun|by|clans|their|for|Sered|clan of|the|Seredite|for|Elon|clan of|the|Elonite|for|Jahleel|clan of|the|Jahleelite",
+      "direct": "+:The~Supplied for English syntax|1:sons of|2:Zebulun|3:by|5:their|4:clans|:|6:for|7:Sered|,|+:the~Supplied for English syntax|8:clan of|9:the|10:Seredites|;|11:for|12:Elon|,|+:the~Supplied for English syntax|13:clan of|14:the|15:Elonites|;|16:for|17:Jahleel|,|+:the~Supplied for English syntax|18:clan of|19:the|20:Jahleelites|.",
+      "omit": {},
+      "transliteration": "bənê|zəḇûlun|lə|mišpəḥōṯā|m|lə|sereḏ|mišppaḥaṯ|ha|ssarddî|lə|ʾēlôn|mišppaḥaṯ|hā|ʾēlōnî|lə|yaḥləʾēl|mišppaḥaṯ|ha|yyaḥləʾēlî"
+    },
+    "lxx": {
+      "literal": "sons of|Zaboulon|by|divisions|their|for the|Aredei|for the|Allon|division of|the|Allonei|for the|Allel|Sared|division of|the|S|division of|Allelei",
+      "direct": "+:The~Supplied for English syntax|1:sons of|2:Zaboulon|3:by|5:their|4:divisions|:|6:for|7:Aredei|;|8:for|9:Allon|,|+:the~Supplied for English syntax|10:division of|11:the|12:Allonei|;|13:for|14:Allel|;|15:Sared|,|+:the~Supplied for English syntax|16:division of|17:the|18:S|;|+:the~Supplied for English syntax|19:division of|20:Allelei|.",
+      "omit": {},
+      "transliteration": "Hyioi|Zaboulōn|kata|dēmous|autōn|tōi|aredei|tōi|᾿allōn|dēmos|ho|᾿allōnei|tōi|᾿allēl|Sared|dēmos|ho|S|dēmos|᾿allēlei",
+      "morphology": [
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ζαβουλών",
+          "PROPN"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "δῆμος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Σαρεδεί",
+          "FRAG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Ἀλλών",
+          "PN.INDECL"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Ἀλλωνεί",
+          "PN.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Ἀλλήλ",
+          "PN.INDECL"
+        ],
+        [
+          "Σάρεδ",
+          "PN.INDECL"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Σ",
+          "FRAG"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Ἀλληλεί",
+          "PN.INDECL"
+        ]
+      ],
+      "notes": [
+        "Several clan entries in the pinned Greek are displaced or truncated. The rendering preserves their order and names without rebuilding them from Hebrew."
+      ],
+      "source_ref": [
+        26,
+        22,
+        null
+      ]
+    }
+  },
+  "27": {
+    "mt": {
+      "literal": "these|clans of|the|Zebulunite|according to|mustered of|them|sixty|thousand|and|five|hundreds",
+      "direct": "1:These are|+:the~Supplied for English syntax|2:clans of|3:the|4:Zebulunites|,|5:according to|7:them|6:muster|:|8:sixty|9:thousand|10:and|11:five|12:hundred|.",
+      "omit": {},
+      "transliteration": "ʾēlle|mišpəḥōṯ|ha|zzəvûlōnî|li|p̄əquḏê|hem|šiššîm|ʾelep̄|wa|ḥămēš|mēʾôṯ"
+    },
+    "lxx": {
+      "literal": "these|divisions of|Zaboulon|from|muster of|them|sixty|thousands|and|five hundred",
+      "direct": "1:These are|+:the~Supplied for English syntax|2:divisions of|3:Zaboulon|,|4:from|6:them|5:muster of|:|7:sixty|8:thousand|9:and|10:five hundred|.",
+      "omit": {},
+      "transliteration": "houtoi|dēmoi|Zaboulōn|ex|episkepseōs|autōn|hexēkonta|chiliades|kai|pentakosioi",
+      "morphology": [
+        [
+          "οὗτος",
+          "DEM.NOM.PL.M"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ζαβουλών",
+          "PROPN"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ἐπίσκεψις",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ἑξήκοντα",
+          "NUM"
+        ],
+        [
+          "χιλιάς",
+          "N.NOM.PL.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πεντακόσιοι",
+          "ADJ.NOM.PL.M"
+        ]
+      ],
+      "source_ref": [
+        26,
+        23,
+        null
+      ]
+    }
+  }
+}
