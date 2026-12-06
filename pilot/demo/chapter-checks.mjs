@@ -618,6 +618,19 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.equal(new Set(anchors.flat()).size, 3);
     }
 
+    const numbersEight = verses.find(v => v.id === "mt/wlc/Num/8/26");
+    if (numbersEight) {
+        const verse = (tradition, n) => verses.find(v => v.id === tradition + "/Num/8/" + n);
+        assert.match(numbersEight.layers.direct.text, /shall minister with his brothers/);
+        assert.match(verse("lxx/swete", 26).layers.direct.text, /his brother shall serve/);
+        assert.match(verse("mt/wlc", 19).layers.direct.text, /there shall not be a plague/);
+        assert.doesNotMatch(verse("lxx/swete", 19).layers.direct.text, /plague/);
+        const greek = verse("lxx/swete", 6);
+        const levites = greek.layers.direct.tokens.find(t => t.surface === "Levites");
+        assert.ok(levites);
+        assert.ok(!greek.edges.some(e => e.target_layer === "direct" && e.target_ids.includes(levites.id) && e.source_ids.length));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
