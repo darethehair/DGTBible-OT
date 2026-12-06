@@ -453,6 +453,18 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(!commands.source_tokens.flatMap(t => t.components).some(c => highlight(commands, supplied.id).has(c.id)));
     }
 
+    const levTwentyThree = verses.find(v => v.id === "mt/wlc/Lev/23/11");
+    if (levTwentyThree) {
+        const greek = verses.find(v => v.id === "lxx/swete/Lev/23/11");
+        assert.match(levTwentyThree.layers.direct.text, /after the Sabbath/);
+        assert.match(greek.layers.direct.text, /after the first day/);
+        const dateMt = verses.find(v => v.id === "mt/wlc/Lev/23/27");
+        const dateLxx = verses.find(v => v.id === "lxx/swete/Lev/23/27");
+        assert.match(dateMt.layers.direct.text, /tenth/);
+        assert.doesNotMatch(dateLxx.layers.direct.text, /tenth/);
+        assert.ok(dateLxx.source_tokens.some(t => t.surface === "ἄτῃ"));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
