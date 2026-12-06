@@ -660,6 +660,23 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    const numbersEleven = verses.find(v => v.id === "mt/wlc/Num/11/7");
+    if (numbersEleven) {
+        const verse = (tradition, n) => verses.find(v => v.id === tradition + "/Num/11/" + n);
+        assert.match(numbersEleven.layers.direct.text, /bdellium/);
+        assert.match(verse("lxx/swete", 7).layers.direct.text, /crystal/);
+        assert.match(verse("mt/wlc", 16).layers.direct.text, /seventy men/);
+        assert.doesNotMatch(verse("lxx/swete", 16).layers.direct.text, /seventy/);
+        assert.match(verse("mt/wlc", 25).layers.direct.text, /prophesied/);
+        assert.doesNotMatch(verse("lxx/swete", 25).layers.direct.text, /prophesied/);
+        const greek = verse("lxx/swete", 5);
+        const onions = greek.layers.direct.tokens.filter(t => t.surface === "onions");
+        const hits = onions.map(t => greek.edges.filter(e => e.target_layer === "direct" && e.target_ids.includes(t.id)).flatMap(e => e.source_ids));
+        assert.equal(onions.length, 2);
+        assert.ok(hits.every(ids => ids.length === 1));
+        assert.equal(new Set(hits.flat()).size, 2);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
