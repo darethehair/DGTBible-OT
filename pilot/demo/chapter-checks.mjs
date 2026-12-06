@@ -544,6 +544,18 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    const numbersThree = verses.find(v => v.id === "mt/wlc/Num/3/34");
+    if (numbersThree) {
+        const greek = verses.find(v => v.id === "lxx/swete/Num/3/34");
+        assert.match(numbersThree.layers.direct.text, /six thousand and two hundred/);
+        assert.match(greek.layers.direct.text, /six thousand and fifty/);
+        const fire = verses.find(v => v.id === "lxx/swete/Num/3/4");
+        assert.match(fire.layers.direct.text, /before the Tyrian/);
+        assert.match(fire.layers.direct.text, /before the Lord/);
+        const payment = verses.find(v => v.id === "lxx/swete/Num/3/47");
+        assert.match(payment.layers.direct.text, /twenty obols per shekel/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
