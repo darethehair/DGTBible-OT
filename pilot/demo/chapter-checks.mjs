@@ -709,6 +709,16 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(v("lxx/swete", "24/p2").layers.direct.text, /dwell in the valley/);
     }
 
+    const numbersFifteen = verses.find(v => v.id === "mt/wlc/Num/15/10");
+    if (numbersFifteen) {
+        const v = (edition, n) => verses.find(row => row.id === edition + "/Num/15/" + n);
+        assert.match(numbersFifteen.layers.direct.text, /half of a hin of wine/);
+        assert.doesNotMatch(v("lxx/swete", 10).layers.direct.text, /wine|half/);
+        assert.match(v("mt/wlc", 38).layers.direct.text, /blue cord on the tassel of the corner/);
+        assert.match(v("lxx/swete", 38).layers.direct.text, /blue-violet spun cord on the tassels of the corners/);
+        assert.doesNotMatch(v("lxx/swete", 28).layers.direct.text, /forgiven/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
