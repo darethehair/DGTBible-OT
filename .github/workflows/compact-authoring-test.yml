@@ -1,0 +1,30 @@
+name: Compact authoring partial preflight
+on:
+  push:
+    branches: [draft/leviticus-chatgpt]
+    paths: ['.github/workflows/compact-authoring-test.yml', 'pilot/leviticus-4-authoring-4-4.json']
+permissions:
+  contents: read
+jobs:
+  partial:
+    if: contains(github.event.head_commit.message, 'Test compact authoring')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/cache@v4
+        with:
+          path: /tmp/dgt-sources
+          key: dgt-source-xml-v1-${{ hashFiles('sources/pilot-lock.json') }}
+      - name: Verify pinned hashes and partial chapter
+        run: |
+          python tools/fetch_pilot_sources.py /tmp/dgt-sources
+          python tools/preflight_chapter.py /tmp/dgt-sources /tmp/work Lev 4 --greek 4:1 4:2 4:3 4:4 --output /tmp/lev4-partial.json
+          node pilot/demo/chapter-checks.mjs /tmp/lev4-partial.json
+          python tools/audit_pilot.py --chapter /tmp/lev4-partial.json
