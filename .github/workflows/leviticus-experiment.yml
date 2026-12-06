@@ -69,7 +69,7 @@ jobs:
       - name: Verify chapter and earlier corpus
         run: |
           python tools/fetch_pilot_sources.py /tmp/dgt-sources
-          for ch in $(seq 1 9); do
+          for ch in $(seq 1 10); do
             if ! compgen -G "pilot/leviticus-$ch-authoring-*.json" >/dev/null; then continue; fi
             if [ "$ch" = 5 ]; then
               refs="$(seq -f '5:%g' 1 19) $(seq -f '6:%g' 1 7)"
@@ -92,7 +92,7 @@ jobs:
           python tools/build_first_verse.py /tmp/dgt-sources /tmp/repeat.json --chapter-batch
           cmp /tmp/after.json /tmp/repeat.json
           git fetch origin main
-          git worktree add --detach /tmp/before 6c3877ae0276ee34ac9d2c5c8954e59309b7ba1a
+          git worktree add --detach /tmp/before dc5aead1847d10c70711c77df3d9194bdeb1af2e
           (cd /tmp/before && python tools/build_first_verse.py /tmp/dgt-sources /tmp/before.json --chapter-batch)
           python - <<'PY'
           import json

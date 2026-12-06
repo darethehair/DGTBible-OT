@@ -268,6 +268,19 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.ok(!active.has(source[1-i].id));
         }
     }
+    const levTen = verses.find(v => v.id === "mt/wlc/Lev/10/1");
+    if (levTen) {
+        const norm = s => s.normalize("NFD").replace(/\p{M}/gu, "");
+        const source = levTen.source_tokens.flatMap(t => t.components).filter(c => norm(c.surface) === "אש");
+        const words = levTen.layers.direct.tokens.filter(t => t.surface === "fire");
+        assert.equal(source.length, 2);
+        assert.equal(words.length, 2);
+        for (const [i, word] of words.entries()) {
+            const active = highlight(levTen, word.id);
+            assert.ok(active.has(source[i].id));
+            assert.ok(!active.has(source[1-i].id));
+        }
+    }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

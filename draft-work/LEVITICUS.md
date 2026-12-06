@@ -1,2 +1,2 @@
 # Leviticus experiment
-Main 6c3877a: chapters 1–8 verified and integrated. MT and native Swete 9:1–24 authored and separately reviewed; final verification pending. Next MT 10:1. Chapter 11 source preparation failed on WLC 11:42's large-letter note and inline x-large segment; preserve the letter and keep the annotation outside running text; fix narrowly and verify against pinned text before authoring chapter 11.
+Main dc5aead: chapters 1–9 verified and integrated. MT and native Swete 10:1–20 authored and separately reviewed; final verification pending. Next MT 11:1. Source preparation for chapter 11 passed run 47690473384 after narrowly handling WLC 11:42's inline enlarged waw and typography note. Importer change remains on draft branch until full verification.
