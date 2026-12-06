@@ -432,6 +432,16 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(lxx.layers.direct.text, /disgusted with you/);
     }
 
+    const levTwentyOne = verses.find(v => v.id === "mt/wlc/Lev/21/5");
+    if (levTwentyOne) {
+        assert.equal(levTwentyOne.readings[0].ketiv.surface, "יקרחה");
+        const nine = correspondence.find(r => r.mapping_id === "lev-21-9");
+        assert.deepEqual(nine.mt, ["mt/wlc/Lev/21/9", "mt/wlc/Lev/21/10"]);
+        assert.deepEqual(nine.lxx, ["lxx/swete/Lev/21/9", "lxx/swete/Lev/21/10"]);
+        const greek = verses.find(v => v.id === "lxx/swete/Lev/21/10");
+        assert.match(greek.layers.direct.text, /remove the turban/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
