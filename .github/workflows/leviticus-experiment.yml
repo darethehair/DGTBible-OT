@@ -1,0 +1,100 @@
+name: Leviticus pinned-source preparation and chapter verification
+on:
+  push:
+    branches: [draft/leviticus-chatgpt]
+    paths: ['.github/workflows/leviticus-experiment.yml', 'sources/pilot-lock.json', 'pilot/leviticus-*-authoring-*.json', 'pilot/demo/chapter-checks.mjs']
+permissions:
+  contents: read
+jobs:
+  prepare:
+    if: contains(github.event.head_commit.message, 'Prepare')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Confirm pinned sources and native references
+        run: |
+          python - <<'PY'
+          import hashlib,json
+          from urllib.request import urlopen
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          p=Path('sources/pilot-lock.json')
+          d=json.loads(p.read_text())
+          for name,template,old,new in [('wlc-leviticus.xml','wlc-exodus.xml','Exod.xml','Lev.xml'),('swete-leviticus.xml','swete-exodus.xml','tlg002','tlg003')]:
+              a=dict(d['artifacts'][template]);a['url']=a['url'].replace(old,new)
+              data=urlopen(a['url'],timeout=30).read()
+              root=ET.fromstring(data)
+              assert root is not None
+              a['sha256']=hashlib.sha256(data).hexdigest()
+              d['artifacts'][name]=a
+              print('PIN',name,json.dumps(a))
+          p.write_text(json.dumps(d,indent=2)+'\n')
+          PY
+          python tools/fetch_pilot_sources.py /tmp/dgt-sources
+          python tools/build_first_verse.py /tmp/dgt-sources /tmp/base.json --chapter-batch
+          for ch in $(seq 1 10); do python tools/chapter_sources.py /tmp/dgt-sources /tmp/work Lev "$ch" $(if [ "$ch" = 1 ]; then echo "--reviewed-build /tmp/base.json"; fi); done
+          python - <<'PY'
+          import json,glob,sys
+          sys.path.insert(0,'tools')
+          from chapter_sources import normalized_form
+          lookup=json.load(open(glob.glob('/tmp/work/lookup-*.json')[0]))
+          for p in sorted(glob.glob('/tmp/work/*slots*.json')):
+              d=json.load(open(p))
+              assert not d['source_errors'],d['source_errors']
+              print('COVERAGE',d['identity']['chapter'],d['identity']['mt'],d['identity']['lxx'])
+              for tr in ('mt','lxx'):
+                  for ref,slots in d[tr].items():
+                      out=[]
+                      for s in slots:
+                          candidates=lookup.get(s['language'],{}).get(normalized_form(s['language'],s['surface']),[])
+                          if tr=='mt':
+                              ts=sorted({c[3] for c in candidates if c[1]==s['lemma'] and c[2]==s['morphology'] and c[3]})
+                              out.append([s['surface'],s['morphology'],ts])
+                          else:
+                              out.append([s['surface'], sorted({(c[1],c[2]) for c in candidates if c[1] and c[2]})])
+                      print('SLOTS',tr,ref,json.dumps(out,ensure_ascii=False,separators=(',',':')))
+          PY
+  verify:
+    if: contains(github.event.head_commit.message, 'Verify completed')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify chapter and earlier corpus
+        run: |
+          python tools/fetch_pilot_sources.py /tmp/dgt-sources
+          for ch in $(seq 1 10); do
+            if ! compgen -G "pilot/leviticus-$ch-authoring-*.json" >/dev/null; then continue; fi
+            python tools/chapter_sources.py /tmp/dgt-sources /tmp/work Lev "$ch"
+            python tools/preflight_chapter.py /tmp/dgt-sources /tmp/work Lev "$ch" --complete --greek $(python -c "import json,glob;print(' '.join(json.load(open(glob.glob('/tmp/work/leviticus-$ch-slots*.json')[0]))['lxx']))") --output /tmp/chapter-$ch.json
+            node pilot/demo/chapter-checks.mjs /tmp/chapter-$ch.json
+            python tools/audit_pilot.py --chapter /tmp/chapter-$ch.json
+          done
+          python tools/build_first_verse.py /tmp/dgt-sources /tmp/after.json --chapter-batch
+          python tools/verify_genesis_baseline.py /tmp/after.json
+          node pilot/demo/highlight.test.mjs /tmp/after.json
+          python tools/audit_pilot.py /tmp/after.json
+          python tools/build_first_verse.py /tmp/dgt-sources /tmp/repeat.json --chapter-batch
+          cmp /tmp/after.json /tmp/repeat.json
+          git worktree add --detach /tmp/before e51f4b49aac979ac4763f9a865a2f18ae639783b
+          (cd /tmp/before && python tools/build_first_verse.py /tmp/dgt-sources /tmp/before.json --chapter-batch)
+          python - <<'PY'
+          import json
+          a=json.load(open('/tmp/after.json'));b=json.load(open('/tmp/before.json'))
+          for k,id in [('verses','id'),('correspondence','mapping_id')]:
+              now={r[id]:r for r in a[k]}
+              assert all(now[r[id]]==r for r in b[k]),k
+              print(k,len(b[k]),'prior records unchanged;',len(a[k]),'total')
+          assert a['language_fixture']==b['language_fixture']
+          PY
