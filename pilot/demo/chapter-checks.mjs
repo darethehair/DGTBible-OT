@@ -4,6 +4,27 @@ import { pathToFileURL } from "node:url";
 import { highlight } from "./highlight.mjs";
 
 export function checkChapterRegressions({ verses, correspondence }) {
+    const awakening = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/12/2");
+    if (awakening) {
+        const mt = verses.find(verse => verse.id === "mt/wlc/Dan/12/2");
+        assert.match(mt.layers.direct.text, /eternal life/);
+        assert.match(awakening.layers.direct.text, /others to reproach, others to dispersion and eternal shame/);
+        const clauses = awakening.source_tokens.filter(token => token.surface === "οἱ");
+        const others = awakening.layers.direct.tokens.filter(token => token.surface === "others");
+        assert.equal(clauses.length, 3);
+        assert.equal(others.length, 2);
+        for (const [index, token] of others.entries()) {
+            const active = highlight(awakening, token.id);
+            assert.ok(active.has(clauses[index + 1].components[0].id));
+            assert.ok(!active.has(clauses[2 - index].components[0].id));
+        }
+        for (const id of ["mt/wlc/Dan/12/", "lxx/swete-old-greek/Dan/12/"]) {
+            assert.match(verses.find(v => v.id === id + "11").layers.direct.text, /a thousand two hundred and ninety days/);
+            assert.match(verses.find(v => v.id === id + "12").layers.direct.text, /a thousand three hundred thirty and five days/);
+        }
+        assert.match(verses.find(v => v.id === "mt/wlc/Dan/12/13").layers.direct.text, /your lot/);
+        assert.match(verses.find(v => v.id === "lxx/swete-old-greek/Dan/12/13").layers.direct.text, /your glory/);
+    }
     const romans = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/11/30");
     if (romans) {
         const mt = verses.find(verse => verse.id === "mt/wlc/Dan/11/30");
