@@ -377,7 +377,7 @@
     "mt": {
       "transliteration": "wə|ḵî|ṯaqriḇ|qorbān|minḥā|maʾăp̄ēh|tannûr|sōleṯ|ḥallôṯ|maṣṣōṯ|bəlûlōṯ|ba|ššemen|û|rəqîqê|maṣṣôṯ|məšuḥîm|ba|ššāmen",
       "literal": "and|when|you bring near|offering of|grain offering|baked thing of|oven|fine flour|cakes|unleavened|mixed|in the|oil|and|wafers of|unleavened bread|anointed|in the|oil",
-      "direct": "1:And|2:when|3:you bring|4:an offering of|5:grain|6:baked in|7:oven|,|8:fine flour|9:cakes|10:unleavened|11:mixed|12:with|13:oil|14:and|15:wafers|16:of unleavened bread|17:anointed|18:with|19:oil|.",
+      "direct": "1:And|2:when|3:you bring|4:an offering of|5:grain|6:baked in|+:an~Supplied for English syntax|7:oven|,|+:it shall be~Supplied for English syntax|10:unleavened|9:cakes|+:of~Supplied for English syntax|8:fine flour|11:mixed|12:with|13:oil|14:and|15:wafers|16:of unleavened bread|17:anointed|18:with|19:oil|.",
       "omit": {}
     },
     "lxx": {

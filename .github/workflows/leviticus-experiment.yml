@@ -87,7 +87,8 @@ jobs:
           python tools/audit_pilot.py /tmp/after.json
           python tools/build_first_verse.py /tmp/dgt-sources /tmp/repeat.json --chapter-batch
           cmp /tmp/after.json /tmp/repeat.json
-          git worktree add --detach /tmp/before e51f4b49aac979ac4763f9a865a2f18ae639783b
+          git fetch origin main
+          git worktree add --detach /tmp/before fcbb2e2d6384f7eb16e493ae4fda7617fbd95a91
           (cd /tmp/before && python tools/build_first_verse.py /tmp/dgt-sources /tmp/before.json --chapter-batch)
           python - <<'PY'
           import json

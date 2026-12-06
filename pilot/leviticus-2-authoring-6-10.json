@@ -266,7 +266,7 @@
     "mt": {
       "transliteration": "wə|hērîm|ha|kōhēn|min|ha|mminḥāh|ʾeṯ|ʾazkārāṯā|h|wə|hiqṭîr|ha|mmizbēḥā|āh|ʾiššēh|rêaḥ|nîḥōaḥ|la|YHWH",
       "literal": "and|shall lift off|the|priest|from|the|grain offering|~Direct object marker|memorial portion|its|and|shall burn as smoke|the|altar|toward|a fire offering|aroma of|soothing|to|Yahweh",
-      "direct": "1:And|3:the|4:priest|2:shall remove|10:its|9:memorial portion|5:from|6:the|7:grain offering|11:and|12:shall burn as smoke|+:it~Supplied for English syntax|15:on|13:the|14:altar|,|16:a fire offering|,|17:an aroma of|18:soothing|19:to|20:Yahweh|.",
+      "direct": "1:And|3:the|4:priest|2:shall remove|10:its|9:memorial portion|5:from|6:the|7:grain offering|11:and|12:shall burn|+:it~Supplied for English syntax|12:as smoke|15:on|13:the|14:altar|,|16:a fire offering|,|17:an aroma of|18:soothing|19:to|20:Yahweh|.",
       "omit": {
         "8": "Direct object marker"
       }
@@ -274,7 +274,7 @@
     "lxx": {
       "transliteration": "aphelei|ho|hiereus|apo|tēs|thysias|to|mnēmosynon|autēs|kai|epithēsei|ho|hiereus|epi|to|thysiastērion|karpōma|osmē|euōdias|Kyriōi",
       "literal": "he will remove|the|priest|from|the|sacrifice|the|memorial|its|and|will put|the|priest|on|the|altar|an offering|an aroma|of fragrance|to the Lord",
-      "direct": "2:The|3:priest|1:he will remove|9:its|8:memorial|4:from|5:the|6:sacrifice|,|10:and|12:the|13:priest|11:will put|+:it~Supplied for English syntax|14:on|15:the|16:altar|,|17:an offering|,|18:an aroma|19:of fragrance|20:to the Lord|.",
+      "direct": "2:The|3:priest|1:will remove|9:its|8:memorial|4:from|5:the|6:sacrifice|,|10:and|12:the|13:priest|11:will put|+:it~Supplied for English syntax|14:on|15:the|16:altar|,|17:an offering|,|18:an aroma|19:of fragrance|20:to the Lord|.",
       "omit": {
         "7": "Article absorbed by possessive"
       },

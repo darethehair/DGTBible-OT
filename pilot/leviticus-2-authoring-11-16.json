@@ -3,7 +3,7 @@
     "mt": {
       "transliteration": "kol|ha|mminḥāh|ʾăšer|taqrîḇû|la|YHWH|lōʾ|ṯēʿāśeh|ḥāmēṣ|kî|ḵol|śəʾōr|wə|ḵol|dəḇaš|lōʾ|ṯaqṭîrû|mimme|nnû|ʾiššeh|la|YHWH",
       "literal": "all|the|grain offering|which|you bring near|to|Yahweh|not|shall be made|leavened|for|all|leaven|and|all|honey|not|you shall burn as smoke|from|it|a fire offering|to|Yahweh",
-      "direct": "1:Every|3:grain offering|4:which|5:you bring|6:to|7:Yahweh|9:shall|8:not|9:be made|10:leavened|,|11:for|18:you shall|17:not|18:burn as smoke|12:any|13:leaven|14:and|15:any|16:honey|19:from|20:it|+:as~Supplied for English syntax|21:a fire offering|22:to|23:Yahweh|.",
+      "direct": "1:Every|3:grain offering|4:which|5:you bring|6:to|7:Yahweh|9:shall|8:not|9:be made|10:leavened|,|11:for|18:you shall|17:not|18:burn as smoke|12:any|13:leaven|14:or|15:any|16:honey|19:from|20:it|+:as~Supplied for English syntax|21:a fire offering|22:to|23:Yahweh|.",
       "omit": {
         "2": "Article absorbed into every"
       },
@@ -213,14 +213,16 @@
     "mt": {
       "transliteration": "wə|ḵol|qorbān|minḥāṯə|ḵā|ba|mmelaḥ|timlāḥ|wə|lōʾ|ṯašbîṯ|melaḥ|bərîṯ|ʾĕlōhe|ḵā|mē|ʿal|minḥāṯe|ḵā|ʿal|kol|qorbānə|ḵā|taqrîḇ|melaḥ",
       "literal": "and|every|offering of|grain offering|your|with the|salt|you shall salt|and|not|you shall cause to cease|salt of|covenant of|God|your|from|upon|grain offering|your|upon|every|offering|your|you shall bring near|salt",
-      "direct": "1:And|8:you shall salt|2:every|3:offering of|5:your|4:grain offering|6:with|7:salt|,|9:and|11:you shall|10:not|11:omit|12:the salt of|13:the covenant of|15:your|14:God|16:from|17:upon|19:your|18:grain offering|.|20:On|21:every|23:your|22:offering|24:you shall bring|25:salt|.",
+      "direct": "1:And|8:you shall salt|2:every|3:offering of|5:your|4:grain offering|6:with|7:salt|,|9:and|11:you shall|10:not|11:omit|12:the salt of|13:the covenant of|15:your|14:God|16:from|17:upon|19:your|18:grain offering|.|20:On|21:every|22:offering|23:of yours|24:you shall bring|25:salt|.",
       "omit": {}
     },
     "lxx": {
       "transliteration": "kai|pan|dōron|thysias|hymōn|hali|olisthēsetai|ou|diapausete|hala|kyriou|apo|prosoisete|kyriōi|tōi|theōi|hymōn|halas",
       "literal": "and|every|gift|of sacrifice|your|with salt|will slip|not|you will cease|salt|of the Lord|from|you will bring|to the Lord|the|God|your|salt",
-      "direct": "1:And|2:every|3:gift|4:of sacrifice|5:your|7:will slip|6:with salt|;|9:you will|8:not|9:cease|10:salt|11:of the Lord|12:from|,|13:you will bring|18:salt|14:to the Lord|15:the|17:your|16:God|.",
-      "omit": {},
+      "direct": "1:And|2:every|3:gift|5:of your|4:sacrifice|7:will slip|6:with salt|;|9:you will|8:not|9:cease|10:salt|11:of the Lord|12:from|+:...~Incomplete prepositional phrase in pinned source|,|13:you will bring|18:salt|14:to the Lord|17:your|16:God|.",
+      "omit": {
+        "15": "Article absorbed by possessive"
+      },
       "morphology": [
         [
           "καί",
@@ -319,7 +321,7 @@
     "lxx": {
       "transliteration": "Ean|de|prospherēis|prōtogenēmatōn|tōi|kyriōi|hapalon|nea|pephrygmena|chidra|tōi|kyriōi|kai|p|rosoiseis|tēn|thysian|tōn|prōtogenēmatōn",
       "literal": "if|but|you bring|of first produce|to the|Lord|tender|new things|roasted|groats|to the|Lord|and|will bring|+|the|sacrifice|of the|first produce",
-      "direct": "2:But|1:if|3:you bring|+:some~Supplied for English syntax|4:of first produce|5:to the|6:Lord|,|7:tender|8:new things|9:roasted|10:groats|11:to the|12:Lord|,|13:and|14,15:you will bring|16:the|17:sacrifice|18:of the|19:first produce|.",
+      "direct": "2:But|1:if|3:you bring|+:some~Supplied for English syntax|4:of first produce|5:to the|6:Lord|,|7:tender|8:new things|,|9:roasted|10:groats|11:to the|12:Lord|,|13:and|14,15:you will bring|16:the|17:sacrifice|18:of the|19:first produce|.",
       "omit": {},
       "morphology": [
         [
