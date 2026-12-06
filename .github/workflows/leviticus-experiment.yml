@@ -16,26 +16,9 @@ jobs:
           python-version: '3.12'
       - name: Confirm pinned sources and native references
         run: |
-          python - <<'PY'
-          import hashlib,json
-          from urllib.request import urlopen
-          from pathlib import Path
-          import xml.etree.ElementTree as ET
-          p=Path('sources/pilot-lock.json')
-          d=json.loads(p.read_text())
-          for name,template,old,new in [('wlc-leviticus.xml','wlc-exodus.xml','Exod.xml','Lev.xml'),('swete-leviticus.xml','swete-exodus.xml','tlg002','tlg003')]:
-              a=dict(d['artifacts'][template]);a['url']=a['url'].replace(old,new)
-              data=urlopen(a['url'],timeout=30).read()
-              root=ET.fromstring(data)
-              assert root is not None
-              a['sha256']=hashlib.sha256(data).hexdigest()
-              d['artifacts'][name]=a
-              print('PIN',name,json.dumps(a))
-          p.write_text(json.dumps(d,indent=2)+'\n')
-          PY
           python tools/fetch_pilot_sources.py /tmp/dgt-sources
           python tools/build_first_verse.py /tmp/dgt-sources /tmp/base.json --chapter-batch
-          for ch in $(seq 1 10); do python tools/chapter_sources.py /tmp/dgt-sources /tmp/work Lev "$ch" $(if [ "$ch" = 1 ]; then echo "--reviewed-build /tmp/base.json"; fi); done
+          python tools/chapter_sources.py /tmp/dgt-sources /tmp/work Lev 11 --reviewed-build /tmp/base.json
           python - <<'PY'
           import json,glob,sys
           sys.path.insert(0,'tools')
