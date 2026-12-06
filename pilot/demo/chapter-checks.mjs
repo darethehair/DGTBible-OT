@@ -582,6 +582,26 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(oath.layers.direct.text, /make her swear/);
     }
 
+    const numbersSix = verses.find(v => v.id === "mt/wlc/Num/6/24");
+    if (numbersSix) {
+        const verse = (tradition, n) => verses.find(v => v.id === tradition + "/Num/6/" + n);
+        const direct = (v, word) => v.layers.direct.tokens.filter(t => t.surface === word);
+        const source = (v, token) => v.edges.filter(e => e.target_layer === "direct" && e.target_ids.includes(token.id)).flatMap(e => e.source_ids);
+        const mtYou = direct(numbersSix, "you");
+        assert.equal(mtYou.length, 2);
+        assert.equal(source(numbersSix, mtYou[0]).length, 1);
+        assert.equal(source(numbersSix, mtYou[1]).length, 1);
+        assert.notDeepEqual(source(numbersSix, mtYou[0]), source(numbersSix, mtYou[1]));
+        const greek = verse("lxx/swete", 24);
+        const greekYou = direct(greek, "you");
+        assert.equal(greekYou.length, 2);
+        assert.equal(source(greek, greekYou[0]).length, 1);
+        assert.equal(source(greek, greekYou[1]).length, 0);
+        assert.match(verse("mt/wlc", 4).layers.direct.text, /seeds as far as the skin/);
+        assert.match(verse("lxx/swete", 4).layers.direct.text, /pressed skins up to grape seed/);
+        assert.match(verse("lxx/swete", 16).layers.direct.text, /before the Tyrian/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
