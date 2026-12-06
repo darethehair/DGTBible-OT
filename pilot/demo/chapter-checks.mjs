@@ -513,6 +513,20 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(partial.layers.direct.text, /female|didrachma/);
     }
 
+    const numbersOne = verses.find(v => v.id === "mt/wlc/Num/1/35");
+    if (numbersOne) {
+        const greek = verses.find(v => v.id === "lxx/swete/Num/1/33");
+        assert.match(numbersOne.layers.direct.text, /thirty-two thousand and two hundred/);
+        assert.match(greek.layers.direct.text, /thirty-two thousand and three hundred/);
+        const cluster = correspondence.find(r => r.mapping_id === "num-1-24");
+        assert.deepEqual(cluster.mt, Array.from({length: 14}, (_, i) => `mt/wlc/Num/1/${24+i}`));
+        assert.deepEqual(cluster.lxx, Array.from({length: 14}, (_, i) => `lxx/swete/Num/1/${24+i}`));
+        const tent = verses.find(v => v.id === "lxx/swete/Num/1/1");
+        const supplied = tent.layers.direct.tokens.find(t => t.surface === "tent");
+        assert.ok(supplied);
+        assert.ok(!tent.source_tokens.flatMap(t => t.components).some(c => highlight(tent, supplied.id).has(c.id)));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

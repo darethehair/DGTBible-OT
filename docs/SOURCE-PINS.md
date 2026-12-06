@@ -38,3 +38,7 @@ The source lock covers the complete Old Greek TEI. The Protestant reading sequen
 Old Greek Daniel 4 retains the TEI order of native 4:7, 4:9, 4:8 and the lettered native references 4:14a, 4:30a–c, and 4:34a–c. The pinned 4:34c record includes the circular letter and a supplementary banquet account that crosses a marginal chapter marker. Its text remains in its pinned native record and is distinguished from the narrative in native chapter 5.
 
 Native Old Greek Daniel 5:31 records the transfer of the kingdom and corresponds to WLC Daniel 6:1. It belongs with the next MT chapter’s translation batch.
+
+## Numbers source lock — 2026-12-06
+
+Numbers retains the existing editions, immutable upstream revisions, and approved pilot license terms (no new source provider). WLC `wlc/Num.xml`, Git blob `15339e5a99c7900cf37810f8d6d7f18c59ad0aa0`, SHA-256 `02e4febfcc027d10b3e35e4f091eae67a40d26f37b6254faac6b4af053fe4896`; public-domain WLC text, OSHB CC BY 4.0 annotations with upstream attribution. First1KGreek Swete `data/tlg0527/tlg004/tlg0527.tlg004.1st1K-grc1.xml`, Git blob `6975f90aa51609e5c6870c6af1ddfff86dd45a50`, SHA-256 `78aa544fa5bdc31723404848adc637a795d2826a8941a2350137d21e2ef099b7`; its TEI identifies Swete (1901) and University of Leipzig CC BY-SA 4.0. Preserve native references and source wording. Raw digital inventory: 36 chapters in each, 1,289 MT and 1,285 Greek verse elements, before any required paragraph subdivision. Verify exact correspondence against the pinned digital inventories at book completion.
