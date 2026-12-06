@@ -71,6 +71,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/cache@v4
+        with:
+          path: /tmp/dgt-sources
+          key: dgt-source-xml-v1-${{ hashFiles('sources/pilot-lock.json') }}
       - name: Verify chapter and earlier corpus
         run: |
           python tools/fetch_pilot_sources.py /tmp/dgt-sources
@@ -88,7 +92,7 @@ jobs:
           python tools/build_first_verse.py /tmp/dgt-sources /tmp/repeat.json --chapter-batch
           cmp /tmp/after.json /tmp/repeat.json
           git fetch origin main
-          git worktree add --detach /tmp/before b937ee636863a37f94595ff9c52c70a576f328f1
+          git worktree add --detach /tmp/before a4a7e910b5559025eb6adad2e2ab7c3626c44579
           (cd /tmp/before && python tools/build_first_verse.py /tmp/dgt-sources /tmp/before.json --chapter-batch)
           python - <<'PY'
           import json

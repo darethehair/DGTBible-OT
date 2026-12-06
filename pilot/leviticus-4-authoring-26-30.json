@@ -148,10 +148,11 @@
     },
     "lxx": {
       "transliteration": "ean|de|psychē|mia|hamartē|akousiōs|ek|tou|laou|tēs|gēs|en|tōi|poiēsai|mian|apo|pasōn|tōn|entolōn|kyriou|hē|ou|poiēthēsetai|kai|lēsēi",
-      "literal": "if|but|a person|one|sins|unintentionally|from|the|people|of the|land|in|the|doing|one|from|all|the|commandments|of the Lord|which|not|shall be done|and|he loosens",
-      "direct": "2:But|1:if|4:one|3:person|5:sins|6:unintentionally|7:from|8:the|9:people|10:of the|11:land|,|12:by|14:doing|15:one|16:of|17:all|18:the|19:commandments|20:of the Lord|21:which|23:shall|22:not|23:be done|24:and|25:he loosens|,",
+      "literal": "if|but|a person|one|sins|unintentionally|from|the|people|of the|land|in|the|doing|one|from|all|the|commandments|of the Lord|which|not|shall be done|and|~Unresolved anomalous verb",
+      "direct": "2:But|1:if|4:one|3:person|5:sins|6:unintentionally|7:from|8:the|9:people|10:of the|11:land|,|12:by|14:doing|15:one|16:of|17:all|18:the|19:commandments|20:of the Lord|21:which|23:shall|22:not|23:be done|24:and|+:...~Unresolved final verb in pinned reading|,",
       "omit": {
-        "13": "Article of the articular infinitive not independently expressed"
+        "13": "Article of the articular infinitive not independently expressed",
+        "25": "The form λήσῃ cannot be securely identified in context"
       },
       "morphology": [
         [
@@ -251,8 +252,8 @@
           "CONJ"
         ],
         [
-          "λύω",
-          "V.AOR.ACT.SUBJ.3SG"
+          "λήσῃ",
+          "FRAGMENT"
         ]
       ],
       "source_ref": [
@@ -261,7 +262,7 @@
         null
       ],
       "notes": [
-        "The pinned λήσῃ is anomalous; the final verb is tentatively read as a form of λύω rather than replacing it with a different verb."
+        "The pinned λήσῃ is anomalous. Its grammatical and lexical identification is uncertain, so the translation leaves the verb unresolved instead of supplying a guilt verb from the Hebrew."
       ]
     },
     "mapping_relation": "partial",
@@ -271,13 +272,13 @@
     "mt": {
       "transliteration": "ʾô|hôḏaʿ|ʾēlāy|w|ḥaṭṭāʾṯ|ô|ʾăšer|ḥāṭāʾ|wə|hēḇîʾ|qorbān|ô|śəʿîraṯ|ʿizzîm|təmîmāh|nəqēḇā|ʿal|ḥaṭṭāʾṯ|ô|ʾăšer|ḥāṭāʾ",
       "literal": "or|is made known|to|him|sin|his|which|he sinned|and|he shall bring|offering|his|female goat of|goats|unblemished|a female|for|sin|his|which|he sinned",
-      "direct": "1:Or|6:his|5:sin|7:which|8:he sinned|2:is made known|3:to|4:him|,|9:and|10:he shall bring|12:his|11:offering|,|15:unblemished|16:a female|13:goat|14:of the goats|,|17:for|19:his|18:sin|20:which|21:he sinned|.",
+      "direct": "1:Or|6:his|5:sin|7:which|8:he sinned|2:is made known|3:to|4:him|,|9:and|10:he shall bring|12:his|11:offering|,|+:an~Supplied for English syntax|15:unblemished|16:female|13:goat|14:of the goats|,|17:for|19:his|18:sin|20:which|21:he sinned|.",
       "omit": {}
     },
     "lxx": {
       "transliteration": "kai|gnōsthēi|autōi|hē|hamartia|hēn|hēmarten|en|autēi|kai|chimairan|ex|aigōn|thēleian|amōmon|oisei|peri|tēs|hamartias|hēs|hēmarten",
       "literal": "and|becomes known|to him|the|sin|which|he sinned|in|it|and|a goat|from|goats|female|unblemished|he will bring|concerning|the|sin|which|he sinned",
-      "direct": "1:And|4:the|5:sin|6:which|7:he sinned|8:in|9:it|2:becomes known|3:to him|,|10:and|16:he will bring|15:unblemished|14:female|11:goat|12:from|13:goats|17:for|18:the|19:sin|20:which|21:he sinned|.",
+      "direct": "1:And|4:the|5:sin|6:which|7:he sinned|8:in|9:it|2:becomes known|3:to him|,|10:and|16:he will bring|+:an~Supplied for English syntax|15:unblemished|14:female|11:goat|12:from|13:goats|17:for|18:the|19:sin|20:which|21:he sinned|.",
       "omit": {},
       "morphology": [
         [
@@ -387,7 +388,7 @@
     "lxx": {
       "transliteration": "kai|epithēsei|tēn|cheira|epi|tēn|kephalēn|tou|hamartēmatos|autou|kai|sphaxousin|tēn|chimairan|tēn|tēs|hamartias|en|topōi|hou|sphazousin|ta|holokautōmata",
       "literal": "and|he will lay|the|hand|upon|the|head|of the|sin|his|and|they will slaughter|the|female goat|the|of the|sin|in|place|where|they slaughter|the|whole burnt offerings",
-      "direct": "1:And|2:he will lay|3:the|4:hand|5:upon|6:the|7:head|10:his|9:sin|11:and|12:they will slaughter|13:the|14:female goat|16:of the|17:sin|18:in|+:a~Supplied for English syntax|19:place|20:where|21:they slaughter|22:the|23:whole burnt offerings|.",
+      "direct": "1:And|2:he will lay|3:the|4:hand|5:upon|6:the|7:head|10:his|9:sin offering|11:and|12:they will slaughter|13:the|14:female goat|16:of the|17:sin offering|18:in|+:a~Supplied for English syntax|19:place|20:where|21:they slaughter|22:the|23:whole burnt offerings|.",
       "omit": {
         "8": "Article absorbed by possessive",
         "15": "Attributive article not repeated in English"
@@ -499,7 +500,7 @@
     "mt": {
       "transliteration": "wə|lāqaḥ|ha|kōhēn|mi|dāmā|h|bə|ʾeṣbāʿ|ô|wə|nāṯan|ʿal|qarnōṯ|mizbaḥ|hā|ʿōlāh|wə|ʾeṯ|kol|dāmā|h|yišpōḵ|ʾel|yəsôḏ|ha|mmizbēaḥ",
       "literal": "and|he shall take|the|priest|from|blood|its|with|finger|his|and|he shall put|upon|horns of|altar of|the|burnt offering|and|~Direct object marker|all|blood|its|he shall pour|to|base of|the|altar",
-      "direct": "1:And|3:the|4:priest|2:he shall take|5:from|7:its|6:blood|8:with|10:his|9:finger|11:and|12:he shall put|+:it~Supplied for English syntax|13:upon|14:the horns of|15:the altar of|16:the|17:burnt offering|18:and|23:he shall pour|20:all|22:its|21:blood|24:to|25:the base of|26:the|27:altar|.",
+      "direct": "1:And|3:the|4:priest|2:shall take|5:from|7:its|6:blood|8:with|10:his|9:finger|11:and|12:he shall put|+:it~Supplied for English syntax|13:upon|14:the horns of|15:the altar of|16:the|17:burnt offering|18:and|23:he shall pour|20:all|22:its|21:blood|24:to|25:the base of|26:the|27:altar|.",
       "omit": {
         "19": "Direct object marker"
       }
@@ -507,7 +508,7 @@
     "lxx": {
       "transliteration": "kai|lēmpsetai|ho|hiereus|apo|tou|haimatos|autēs|tōi|daktylōi|kai|epithēsei|epi|ta|kerata|tou|thysiastēriou|tōn|holokautōmatōn|kai|pan|to|haima|autēs|ekcheei|para|tēn|basin|tou|thysiastēriou",
       "literal": "and|he will take|the|priest|from|the|blood|its|with the|finger|and|he will put|upon|the|horns|of the|altar|of the|whole burnt offerings|and|all|the|blood|its|he will pour out|beside|the|base|of the|altar",
-      "direct": "1:And|3:the|4:priest|2:he will take|5:from|8:its|7:blood|9:with the|10:finger|11:and|12:he will put|+:it~Supplied for English syntax|13:upon|14:the|15:horns|16:of the|17:altar|18:of the|19:whole burnt offerings|20:and|25:he will pour out|21:all|24:its|23:blood|26:beside|27:the|28:base|29:of the|30:altar|.",
+      "direct": "1:And|3:the|4:priest|2:will take|5:from|8:its|7:blood|9:with the|10:finger|11:and|12:he will put|+:it~Supplied for English syntax|13:upon|14:the|15:horns|16:of the|17:altar|18:of the|19:whole burnt offerings|20:and|25:he will pour out|21:all|24:its|23:blood|26:beside|27:the|28:base|29:of the|30:altar|.",
       "omit": {
         "6": "Article absorbed by possessive",
         "22": "Article absorbed by possessive"
