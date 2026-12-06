@@ -761,6 +761,22 @@ export function checkChapterRegressions({ verses, correspondence }) {
             ["lxx/swete/Num/18/32/p1", "lxx/swete/Num/18/32/p2"]);
     }
 
+
+    const numbersNineteen = verses.find(v => v.id === "mt/wlc/Num/19/1");
+    if (numbersNineteen) {
+        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/19/" + ref);
+        const marker = v("lxx/swete", "1");
+        assert.equal(marker.source_text, "XIX");
+        assert.equal(marker.source_tokens[0].kind, "punctuation");
+        assert.deepEqual(Object.values(marker.layers).map(layer => layer.text), ["", "", ""]);
+        assert.doesNotMatch(v("mt/wlc", "3").layers.direct.text, /clean place/);
+        assert.match(v("lxx/swete", "3").layers.direct.text, /clean place/);
+        assert.match(v("mt/wlc", "14").layers.direct.text, /in a tent/);
+        assert.match(v("lxx/swete", "14").layers.direct.text, /in the house/);
+        assert.match(v("mt/wlc", "19").layers.direct.text, /become clean in the evening/);
+        assert.match(v("lxx/swete", "19").layers.direct.text, /unclean until evening/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
