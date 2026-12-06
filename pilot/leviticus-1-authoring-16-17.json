@@ -15,7 +15,7 @@
     "lxx": {
       "transliteration": "kai|aphelei|ton|prolobon|syn|tois|pterois|kai|ekbalei|auto|para|to|thysiastērion|kata|anatolas|eis|ton|topon|tēs|spodou",
       "literal": "and|he will remove|the|crop|with|the|feathers|and|will throw out|it|beside|the|altar|toward|east|into|the|place|of the|ashes",
-      "direct": "1:And|2:he will remove|3:the|4:crop|5:with|6:the|7:feathers|8:and|9:will throw out|10:it|11:beside|12:the|13:altar|14:toward|15:the east|16:into|17:the|18:place|19:of the|20:ashes|.",
+      "direct": "1:And|2:he will remove|3:the|4:crop|5:with|6:the|7:feathers|8:and|9:will throw|10:it|9:out|11:beside|12:the|13:altar|14:toward|15:the east|16:into|17:the|18:place|19:of the|20:ashes|.",
       "omit": {},
       "morphology": [
         [
@@ -110,7 +110,7 @@
     "mt": {
       "transliteration": "wə|šissaʿ|ʾōṯ|ô|ḇi|ḵənāp̄āy|w|lōʾ|yaḇdîl|wə|hiqṭîr|ʾōṯ|ô|ha|kōhēn|ha|mmizbēḥā|āh|ʿal|hā|ʿēṣîm|ʾăšer|ʿal|hā|ʾēš|ʿōlāh|hûʾ|ʾiššēh|rêaḥ|nîḥōaḥ|la|YHWH",
       "literal": "and|he shall tear open|~Direct object marker|it|by|wings|its|not|he shall divide|and|shall burn as smoke|~Direct object marker|it|the|priest|the|altar|toward|on|the|wood|which|on|the|fire|a burnt offering|it|a fire offering|aroma of|soothing|to|Yahweh",
-      "direct": "1:And|2:he shall tear open|4:it|5:by|7:its|6:wings|,|9:he shall|8:not|9:divide|+:it~Supplied for English syntax|,|10:and|14:the|15:priest|11:shall burn as smoke|13:it|18:on|16:the|17:altar|19:on|20:the|21:wood|22:which|+:is~Supplied for English syntax|23:on|24:the|25:fire|;|27:it|+:is~Supplied for English syntax|26:a burnt offering|,|28:a fire offering|,|29:an aroma of|30:soothing|31:to|32:Yahweh|.",
+      "direct": "1:And|2:he shall tear|4:it|2:open|5:by|7:its|6:wings|,|9:he shall|8:not|9:divide|+:it~Supplied for English syntax|,|10:and|14:the|15:priest|11:shall burn as smoke|13:it|18:on|16:the|17:altar|19:on|20:the|21:wood|22:which|+:is~Supplied for English syntax|23:on|24:the|25:fire|;|27:it|+:is~Supplied for English syntax|26:a burnt offering|,|28:a fire offering|,|29:an aroma of|30:soothing|31:to|32:Yahweh|.",
       "omit": {
         "3": "Direct object marker",
         "12": "Direct object marker"
@@ -119,7 +119,7 @@
     "lxx": {
       "transliteration": "kai|ekklasei|auto|ek|tōn|pterygōn|kai|ou|dielei|kai|epithēsei|auto|ho|hiereus|epi|to|thysiastērion|epi|ta|xyla|ta|epi|tou|pyros|karpōma|estin|thysia|osmē|euōdias|tōi|kyriōi|II",
       "literal": "and|he will break open|it|from|the|wings|and|not|he will divide|and|will put|it|the|priest|on|the|altar|on|the|wood|the|on|the|fire|an offering|it is|a sacrifice|an aroma|of fragrance|to the|Lord|~Chapter numeral",
-      "direct": "1:And|2:he will break open|3:it|4:by|5:the|6:wings|7:and|9:he will|8:not|9:divide|+:it~Supplied for English syntax|,|10:and|13:the|14:priest|11:will put|12:it|15:on|16:the|17:altar|18:on|19:the|20:wood|21:that is|22:on|23:the|24:fire|;|26:it is|25:an offering|,|27:a sacrifice|,|28:an aroma|29:of fragrance|30:to the|31:Lord|.",
+      "direct": "1:And|2:he will break|3:it|2:open|4:by|5:the|6:wings|7:and|9:he will|8:not|9:divide|+:it~Supplied for English syntax|,|10:and|13:the|14:priest|11:will put|12:it|15:on|16:the|17:altar|18:on|19:the|20:wood|21:that is|22:on|23:the|24:fire|;|26:it is|25:an offering|,|27:a sacrifice|,|28:an aroma|29:of fragrance|30:to the|31:Lord|.",
       "omit": {
         "32": "Chapter numeral"
       },

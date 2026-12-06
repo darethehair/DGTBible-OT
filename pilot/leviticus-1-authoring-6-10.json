@@ -3,7 +3,7 @@
     "mt": {
       "transliteration": "wə|hip̄šîṭ|ʾeṯ|hā|ʿōlāh|wə|nittaḥ|ʾōṯā|h|li|nəṯāḥê|hā",
       "literal": "and|he shall skin|~Direct object marker|the|burnt offering|and|he shall cut up|~Direct object marker|it|into|pieces|its",
-      "direct": "1:And|2:he shall skin|4:the|5:burnt offering|6:and|7:he shall cut up|9:it|10:into|12:its|11:pieces|.",
+      "direct": "1:And|2:he shall skin|4:the|5:burnt offering|6:and|7:he shall cut|9:it|7:up|10:into|12:its|11:pieces|.",
       "omit": {
         "3": "Direct object marker",
         "8": "Direct object marker"
@@ -12,7 +12,7 @@
     "lxx": {
       "transliteration": "ekdeirantes|ekdeirantes|to|holokautōma|meliousin|auto|kata|melē",
       "literal": "having skinned|having skinned|the|whole burnt offering|they will cut up|it|according to|pieces",
-      "direct": "1:Having skinned|3:the|4:whole burnt offering|,|2:having skinned|+:it~Supplied for English syntax|,|5:they will cut up|6:it|7:into|8:pieces|.",
+      "direct": "1:Having skinned|3:the|4:whole burnt offering|,|2:having skinned|+:it~Supplied for English syntax|,|5:they will cut|6:it|5:up|7:into|8:pieces|.",
       "omit": {},
       "morphology": [
         [
@@ -294,17 +294,19 @@
     "mt": {
       "transliteration": "wə|qirb|ô|û|ḵərāʿāy|w|yirḥaṣ|ba|mmāyim|wə|hiqṭîr|ha|kōhēn|ʾeṯ|ha|kkōl|ha|mmizbēḥā|āh|ʿōlāh|ʾiššēh|rêaḥ|nîḥôaḥ|la|YHWH",
       "literal": "and|inner parts|its|and|legs|its|he shall wash|in the|water|and|shall burn as smoke|the|priest|~Direct object marker|the|all|the|altar|toward|a burnt offering|a fire offering|aroma of|soothing|to|Yahweh",
-      "direct": "1:And|7:he shall wash|3:its|2:inner parts|4:and|6:its|5:legs|8:in|9:water|,|10:and|12:the|13:priest|11:shall burn as smoke|15:the|16:all|19:on|17:the|18:altar|,|20:a burnt offering|,|21:a fire offering|,|22:an aroma of|23:soothing|24:to|25:Yahweh|.",
+      "direct": "1:And|7:he shall wash|3:its|2:inner parts|4:and|6:its|5:legs|8:in|9:water|,|10:and|12:the|13:priest|11:shall burn as smoke|16:everything|19:on|17:the|18:altar|,|20:a burnt offering|,|21:a fire offering|,|22:an aroma of|23:soothing|24:to|25:Yahweh|.",
       "omit": {
-        "14": "Direct object marker"
+        "14": "Direct object marker",
+        "15": "Article absorbed into everything"
       }
     },
     "lxx": {
       "transliteration": "ta|de|ia|autou|kai|tous|podas|plynousin|hydati|kai|epithēsousin|hoi|ta|panta|epi|to|thysiastērion|karpōma|estin|thysia|osmē|euōdias|tōi|kyriōi",
       "literal": "the|but|~Unresolved fragment|its|and|the|feet|they will wash|with water|and|will put|the|the|all|on|the|altar|an offering|it is|a sacrifice|an aroma|of fragrance|to the|Lord",
-      "direct": "2:But|8:they will wash|1:the|+:inner parts~Supplied from the context of the damaged Greek clause|4:of it|5:and|6:the|7:feet|9:with water|,|10:and|12:the|+:ones~Supplied to express the incomplete subject|11:will put|13:the|14:all|15:on|16:the|17:altar|;|19:it is|18:an offering|,|20:a sacrifice|,|21:an aroma|22:of fragrance|23:to the|24:Lord|.",
+      "direct": "2:But|8:they will wash|1:the|+:thing~Supplied for incomplete nominal phrase|4:of it|5:and|6:the|7:feet|9:with water|,|10:and|12:the|+:ones~Supplied to express the incomplete subject|11:will put|14:everything|15:on|16:the|17:altar|;|19:it is|18:an offering|,|20:a sacrifice|,|21:an aroma|22:of fragrance|23:to the|24:Lord|.",
       "omit": {
-        "3": "Unresolved fragment"
+        "3": "Unresolved fragment",
+        "13": "Article absorbed into everything"
       },
       "morphology": [
         [
@@ -410,7 +412,7 @@
         null
       ],
       "notes": [
-        "The pinned ἴα fragment and incomplete subject οἱ are retained; inner parts and ones are contextual supplements, not source restorations."
+        "The pinned ἴα fragment and incomplete subject οἱ are retained. The English supplies only a generic noun to represent the incomplete clause; the Hebrew parallel suggests inner parts but that noun is not restored in Greek."
       ]
     },
     "mapping_relation": "partial",

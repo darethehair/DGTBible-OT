@@ -83,7 +83,7 @@
     "mt": {
       "transliteration": "dabbēr|ʾel|bənê|yiśrāʾēl|wə|ʾāmartā|ʾălē|hem|ʾāḏām|kî|yaqrîḇ|mi|kem|qorbān|la|YHWH|min|ha|bəhēmā|min|ha|bāqār|û|min|ha|ṣṣōʾn|taqrîḇû|ʾeṯ|qorbānə|ḵem",
       "literal": "speak|to|sons of|Israel|and|you shall say|to|them|a person|when|brings near|from|you|an offering|to the|Yahweh|from|the|livestock|from|the|herd|and|from|the|flock|you shall bring near|~Direct object marker|offering|your",
-      "direct": "1:Speak|2:to|3:the sons of|4:Israel|5:and|6:you shall say|7:to|8:them|:|10:When|9:a person|12:from|13:you|11:brings|14:an offering|15:to|16:Yahweh|,|17:from|18:the|19:livestock|,|20:from|21:the|22:herd|23:and|24:from|25:the|26:flock|27:you shall bring|30:your|29:offering|.",
+      "direct": "1:Speak|2:to|3:the sons of|4:Israel|5:and|6:you shall say|7:to|8:them|:|10:When|9:a person|12:from among|13:you|11:brings|14:an offering|15:to|16:Yahweh|,|17:from|18:the|19:livestock|,|20:from|21:the|22:herd|23:and|24:from|25:the|26:flock|27:you shall bring|30:your|29:offering|.",
       "omit": {
         "28": "Direct object marker"
       }
@@ -91,7 +91,7 @@
     "lxx": {
       "transliteration": "Lalēson|tois|hyiois|Israēl|kai|ereis|pros|autous|Hanthrōpos|ex|hymōn|ean|prosagagēi|dōra|tōi|kyriōi|apo|tōn|ktēnōn|kai|apo|tōn|boōn|kai|apo|tōn|probatōn|prosoisete|ta|dōra|hymōn",
       "literal": "speak|to the|sons|of Israel|and|you will say|to|them|a person|from|you|if|brings|gifts|to the|Lord|from|the|animals|and|from|the|cattle|and|from|the|sheep|you will bring|the|gifts|your",
-      "direct": "1:Speak|2:to the|3:sons|4:of Israel|5:and|6:you will say|7:to|8:them|:|12:If|9:a person|10:from|11:you|13:brings|14:gifts|15:to the|16:Lord|,|17:from|18:the|19:animals|20:and|21:from|22:the|23:cattle|24:and|25:from|26:the|27:sheep|28:you will bring|31:your|30:gifts|.",
+      "direct": "1:Speak|2:to the|3:sons|4:of Israel|5:and|6:you will say|7:to|8:them|:|12:If|9:a person|10:from among|11:you|13:brings|14:gifts|15:to the|16:Lord|,|17:from|18:the|19:animals|20:and|21:from|22:the|23:cattle|24:and|25:from|26:the|27:sheep|28:you will bring|31:your|30:gifts|.",
       "omit": {
         "29": "Article absorbed by possessive"
       },
@@ -401,7 +401,7 @@
     "mt": {
       "transliteration": "wə|šāḥaṭ|ʾeṯ|ben|ha|bāqār|li|p̄ənê|YHWH|wə|hiqrîḇû|bənê|ʾahărōn|ha|kōhănîm|ʾeṯ|ha|dām|wə|zārəqû|ʾeṯ|ha|dām|ʿal|ha|mmizbēaḥ|sāḇîḇ|ʾăšer|peṯaḥ|ʾōhel|môʿēḏ",
       "literal": "and|he shall slaughter|~Direct object marker|son of|the|herd|to|face of|Yahweh|and|shall bring near|sons of|Aaron|the|priests|~Direct object marker|the|blood|and|shall splash|~Direct object marker|the|blood|on|the|altar|all around|which|entrance of|tent of|meeting",
-      "direct": "1:And|2:he shall slaughter|4:the son of|5:the|6:herd|7,8:before|9:Yahweh|,|10:and|12:the sons of|13:Aaron|,|14:the|15:priests|,|11:shall bring|17:the|18:blood|19:and|20:shall splash|22:the|23:blood|24:on|25:the|26:altar|27:all around|28:which|+:is at~Supplied for English syntax|29:the entrance of|30:the tent of|31:meeting|.",
+      "direct": "1:And|2:he shall slaughter|5:the|4,6:young bull|7,8:before|9:Yahweh|,|10:and|12:the sons of|13:Aaron|,|14:the|15:priests|,|11:shall bring|17:the|18:blood|19:and|20:shall splash|22:the|23:blood|24:on|25:the|26:altar|28:which|+:is at~Supplied for English syntax|29:the entrance of|30:the tent of|31:meeting|27:all around|.",
       "omit": {
         "3": "Direct object marker",
         "16": "Direct object marker",
@@ -411,7 +411,7 @@
     "lxx": {
       "transliteration": "kai|sphaxousi|ton|moschon|enati|Kyriou|kai|pros|oisousin|hoi|hiereis|hoi|hyioi|Aarōn|to|haima|kai|proscheousin|to|haima|epi|to|thysiastērion|kyklōi|to|epi|tōn|thyrōn|tēs|skēnēs|tou|ma|tyriou",
       "literal": "and|they will slaughter|the|calf|before|the Lord|and|will bring|+|the|priests|the|sons|of Aaron|the|blood|and|will pour|the|blood|on|the|altar|around|the|at|the|doors|of the|tent|of the|testimony|+",
-      "direct": "1:And|2:they will slaughter|3:the|4:calf|5:before|6:the Lord|,|7:and|10:the|11:priests|,|12:the|13:sons|14:of Aaron|,|8,9:will bring|15:the|16:blood|17:and|18:will pour|19:the|20:blood|21:on|22:the|23:altar|24:around|25:the one|26:at|27:the|28:doors|29:of the|30:tent|31:of the|32,33:testimony|.",
+      "direct": "1:And|2:they will slaughter|3:the|4:calf|5:before|6:the Lord|,|7:and|10:the|11:priests|,|12:the|13:sons|14:of Aaron|,|8,9:will bring|15:the|16:blood|17:and|18:will pour|19:the|20:blood|21:on|22:the|23:altar|25:that is|26:at|27:the|28:doors|29:of the|30:tent|31:of the|32,33:testimony|24:all around|.",
       "omit": {},
       "morphology": [
         [
