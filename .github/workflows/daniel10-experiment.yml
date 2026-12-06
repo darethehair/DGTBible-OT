@@ -1,0 +1,53 @@
+name: Daniel 10 source slots and verification
+on:
+  push:
+    branches: [draft/daniel10-chatgpt]
+permissions:
+  contents: read
+jobs:
+  chapter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify pinned sources and prepare chapter slots
+        run: |
+          python tools/fetch_pilot_sources.py /tmp/dgt-sources
+          python tools/chapter_sources.py /tmp/dgt-sources /tmp/work Dan 10
+          python - <<'PY'
+          import json,glob
+          d=json.load(open(glob.glob('/tmp/work/*slots*.json')[0]))
+          for tr in ('mt','lxx'):
+              for ref,slots in d[tr].items():
+                  print(tr,ref,' '.join(str(s['slot'])+':'+s['surface']+(':'+str(s['morphology']) if tr=='mt' else '') for s in slots))
+          print('SOURCE_ERRORS',d['source_errors'])
+          PY
+      - name: Validate authoring if present
+        run: |
+          if ! compgen -G 'pilot/daniel-10-authoring-*.json' >/dev/null; then exit 0; fi
+          python tools/preflight_chapter.py /tmp/dgt-sources /tmp/work Dan 10 --complete --greek $(python -c "import json,glob;print(' '.join(json.load(open(glob.glob('/tmp/work/*slots*.json')[0]))['lxx']))") --output /tmp/chapter.json
+          node pilot/demo/chapter-checks.mjs /tmp/chapter.json
+          python tools/audit_pilot.py --chapter /tmp/chapter.json
+          python tools/build_first_verse.py /tmp/dgt-sources /tmp/after.json --chapter-batch
+          python tools/verify_genesis_baseline.py /tmp/after.json
+          node pilot/demo/highlight.test.mjs /tmp/after.json
+          python tools/audit_pilot.py /tmp/after.json
+          python tools/build_first_verse.py /tmp/dgt-sources /tmp/repeat.json --chapter-batch
+          cmp /tmp/after.json /tmp/repeat.json
+          git worktree add --detach /tmp/before afa37a2d4d753d4cec652fa1a38e4b48a25ecd81
+          (cd /tmp/before && python tools/build_first_verse.py /tmp/dgt-sources /tmp/before.json --chapter-batch)
+          python - <<'PY'
+          import json
+          a=json.load(open('/tmp/after.json'));b=json.load(open('/tmp/before.json'))
+          for k,id in [('verses','id'),('correspondence','mapping_id')]:
+              now={r[id]:r for r in a[k]}
+              assert all(now[r[id]]==r for r in b[k]),k
+              print(k,len(b[k]),'prior records unchanged;',len(a[k]),'total')
+          assert a['language_fixture']==b['language_fixture']
+          PY
