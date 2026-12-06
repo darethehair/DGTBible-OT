@@ -777,6 +777,22 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(v("lxx/swete", "19").layers.direct.text, /unclean until evening/);
     }
 
+
+    const numbersTwenty = verses.find(v => v.id === "mt/wlc/Num/20/1");
+    if (numbersTwenty) {
+        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/20/" + ref);
+        assert.match(numbersTwenty.layers.direct.text, /Miriam died there/);
+        assert.match(v("lxx/swete", "1").layers.direct.text, /Mariam died there/);
+        const fused = v("lxx/swete", "3").source_tokens.find(token => token.surface === "ἐλοιὁ");
+        assert.deepEqual(fused.components.map(component => component.surface), ["ἐλοι", "ὁ"]);
+        assert.match(v("mt/wlc", "4").layers.direct.text, /to die there/);
+        assert.match(v("lxx/swete", "4").layers.direct.text, /to kill us/);
+        assert.match(v("mt/wlc", "12").layers.direct.text, /trust in me/);
+        assert.doesNotMatch(v("lxx/swete", "12").layers.direct.text, /believe in me/);
+        assert.match(v("mt/wlc", "24").layers.direct.text, /he shall not enter/);
+        assert.match(v("lxx/swete", "24").layers.direct.text, /you certainly shall not enter/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
