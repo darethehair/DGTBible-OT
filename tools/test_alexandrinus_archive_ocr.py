@@ -1,7 +1,7 @@
 """Independent feasibility test of Internet Archive OCR against pinned Greek text.
 No Masoretica requests, page mappings, HTR anchors or production index writes.
 """
-import argparse, collections, gzip, hashlib, json, re, unicodedata, xml.etree.ElementTree as ET
+import argparse, collections, gzip, hashlib, json, re, random, unicodedata, xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import quote
 import requests
@@ -81,76 +81,134 @@ def reference(corpus):
             start=len(text);text+=s;refs.append((start,len(text),f'{book} {c}:{v}'))
         out[book]=(text,refs)
     return out
-def seeds(books,k=7):
-    index=collections.defaultdict(list)
-    for book,(text,refs) in books.items():
-        for i in range(len(text)-k+1):
-            g=text[i:i+k]
-            if len(index[g])<21:index[g].append((book,i))
-    return index
-def candidates(q,index,k=7):
+# Unicode characters must be converted to a one-byte alphabet for edit
+# distance. Edlib's Python interface is exercised by exact and noisy controls.
+# Confusion folding is symmetric: it is used for both OCR and reference text.
+ALPHABET='ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ'
+ASCII=dict(zip(ALPHABET,'ABCDEFGHIJKLMNOPQRSTUVWX'))
+FOLD=str.maketrans({'Η':'Ι','Υ':'Ι','Ο':'Ω','Ε':'Α','Ν':'Μ','Ρ':'Β','Δ':'Λ','Γ':'Τ'})
+def encode(s,fold=False):
+    return ''.join(ASCII[c] for c in (s.translate(FOLD) if fold else s) if c in ASCII)
+def build_index(books,k,fold):
+    idx=collections.defaultdict(list)
+    for b,(s,refs) in books.items():
+        t=encode(s,fold)
+        for i in range(len(t)-k+1):
+            g=t[i:i+k]
+            if len(idx[g])<81:idx[g].append((b,i))
+    return idx
+def candidate_windows(q,idx,k,limit=16):
     votes=collections.Counter()
+    # Use neighboring offset bins because inserts/deletions drift the offset.
     for i in range(len(q)-k+1):
-        hits=index.get(q[i:i+k],())
-        if len(hits)>20:continue
-        for b,p in hits:votes[b,round((p-i)/160)]+=1
-    return votes.most_common(10)
-def align(q,books,index):
+        hits=idx.get(q[i:i+k],())
+        if len(hits)>80:continue
+        for b,pos in hits:
+            bucket=round((pos-i)/120)
+            votes[b,bucket]+=1
+    result=[]
+    for (b,bucket),v in votes.most_common():
+        if v<2:break
+        if any(b==r[0] and abs(bucket-r[1])<=1 for r in result):continue
+        result.append((b,bucket,v))
+        if len(result)>=limit:break
+    return result
+def align(q,books,models):
     if len(q)<35:return None
-    scored=[]
-    for (book,bucket),votes in candidates(q,index):
-        if votes<2:continue
-        text,refs=books[book]
-        low=max(0,bucket*160-350);high=min(len(text),bucket*160+len(q)+350)
-        if high<=low:continue
-        a=edlib.align(q,text[low:high],mode='HW',task='locations',k=round(len(q)*.55))
-        if a['editDistance']<0:continue
-        if not a['locations']:continue
-        start,end=a['locations'][0]
-        if start is None:continue
-        scored.append({'book':book,'start':low+start,'end':low+end+1,'identity':1-a['editDistance']/len(q),'seeds':votes})
-    if not scored:return None
-    scored.sort(key=lambda x:(x['identity'],x['seeds']),reverse=True)
-    best=scored[0]
-    distinct=[a for a in scored[1:] if a['book']!=best['book'] or abs(a['start']-best['start'])>len(q)*.7]
-    best['margin']=best['identity']-(distinct[0]['identity'] if distinct else 0)
+    raw=encode(q);scores=[]
+    for name,k,fold,idx in models:
+        query=encode(q,fold)
+        for b,bucket,votes in candidate_windows(query,idx,k):
+            text,refs=books[b]
+            lo=max(0,bucket*120-240)
+            hi=min(len(text),bucket*120+len(q)+240)
+            if hi<=lo:continue
+            target=encode(text[lo:hi],fold)
+            a=edlib.align(query,target,mode='HW',task='locations',k=round(len(q)*.70))
+            if a['editDistance']<0 or not a['locations']:continue
+            start,end=a['locations'][0]
+            if start is None or end<start:continue
+            # Score all candidate locations in the original, unfolded alphabet.
+            # Folded matches must not masquerade as exact-text recognition.
+            t=encode(text[lo+start:lo+end+1])
+            e=edlib.align(raw,t,mode='NW',task='distance')['editDistance']
+            scores.append({'book':b,'start':lo+start,'end':lo+end+1,
+                'identity':1-e/max(len(raw),len(t)),
+                'foldedIdentity':1-a['editDistance']/max(len(q),len(t)),
+                'seeds':votes,'method':name})
+    if not scores:return None
+    scores.sort(key=lambda x:(x['identity'],x['seeds']),reverse=True)
+    best=scores[0]
+    alternatives=[x for x in scores[1:] if x['book']!=best['book'] or abs(x['start']-best['start'])>max(30,len(q)*.6)]
+    best['margin']=best['identity']-(alternatives[0]['identity'] if alternatives else 0)
     best['references']=[r for a,b,r in books[best['book']][1] if b>best['start'] and a<best['end']]
     return best
+def controls(books,models):
+    rng=random.Random(12345)
+    tests=[]
+    for b,(s,_) in books.items():
+        if len(s)<1000:continue
+        pos=len(s)//3;original=s[pos:pos+180]
+        for rate in (0,.20,.40):
+            noisy=''.join(rng.choice(ALPHABET) if rng.random()<rate else ch for ch in original)
+            a=align(noisy,books,models)
+            ok=bool(a and a['book']==b and abs(a['start']-pos)<20)
+            tests.append({'book':b,'noise':rate,'correct':ok,'identity':a['identity'] if a else None})
+    print('CONTROL SUMMARY',json.dumps(tests),flush=True)
+    if not all(t['correct'] for t in tests if t['noise']==0):raise ValueError('Exact-text alignment control failed')
+    return tests
 def main():
     p=argparse.ArgumentParser();p.add_argument('corpus',type=Path);p.add_argument('out',type=Path);a=p.parse_args()
     a.out.mkdir(parents=True,exist_ok=True)
     xml=acquire(a.out)
-    books=reference(a.corpus);index=seeds(books)
+    books=reference(a.corpus)
+    models=[(name,k,fold,build_index(books,k,fold)) for name,k,fold in [('exact5',5,False),('exact4',4,False),('folded5',5,True)]]
     print('REFERENCE',json.dumps({b:{'letters':len(t),'verses':len(r)} for b,(t,r) in books.items()}),flush=True)
+    tests=controls(books,models)
     report=[];n=0
+    # Positional OCR can contain accidental Latin characters and Greek
+    # recognition errors. Use long blocks to discourage random short matches.
     for event,obj in ET.iterparse(xml,events=('end',)):
         if local(obj)!='OBJECT':continue
         leaf=n;n+=1
         if leaf not in SAMPLE:obj.clear();continue
-        rows,size=page_lines(obj)
-        blocks=[]
-        # Independently match overlapping blocks of four OCR lines per column
-        # across all available Greek books, not a predetermined passage range.
+        rows,size=page_lines(obj);blocks=[]
         for col in (0,1):
             lines=[l for l in rows if l['column']==col]
-            for i in range(0,len(lines),3):
-                group=lines[i:i+4];q=''.join(l['text'] for l in group)
-                match=align(q,books,index)
+            for i in range(0,len(lines),5):
+                group=lines[i:i+8];q=''.join(l['text'] for l in group)
+                if len(q)<80:continue
+                match=align(q,books,models)
                 if match:
                     match.update({'column':col,'rows':len(group),'ocrLetters':len(q),
                         'box':[min(l['box'][0] for l in group),min(l['box'][1] for l in group),max(l['box'][2] for l in group),max(l['box'][3] for l in group)]})
-                    match['candidate']=match['identity']>=.65 and match['seeds']>=4 and match['margin']>=.08
+                    match['candidate']=match['identity']>=.65 and match['seeds']>=5 and match['margin']>=.08
                     blocks.append(match)
-        # Diagnostic only: never publish solely from these candidate thresholds.
         accepted=[b for b in blocks if b['candidate']]
-        rec={'leaf':leaf,'imageSize':size,'ocrLines':len(rows),'ocrLetters':sum(len(l['text']) for l in rows),'matchedBlocks':len(blocks),'candidateBlocks':len(accepted),'candidateReferences':sorted({r for b in accepted for r in b['references']}),'blocks':blocks}
+        # Independent continuity check: neighbors must agree in book and
+        # proceed forward at plausible manuscript-reading speed.
+        for j,b in enumerate(accepted):
+            b['continuity']=any(c is not b and c['book']==b['book'] and c['column']==b['column']
+                and 0<abs(c['start']-b['start'])<max(400,b['ocrLetters']*3)
+                and (c['start']-b['start'])*(c['box'][1]-b['box'][1])>0 for c in accepted)
+        rec={'leaf':leaf,'imageSize':size,'ocrLines':len(rows),'ocrLetters':sum(len(l['text']) for l in rows),
+            'matchedBlocks':len(blocks),'candidateBlocks':len(accepted),'continuityBlocks':sum(b['continuity'] for b in accepted),
+            'bestIdentity':max((b['identity'] for b in blocks),default=0),
+            'medianIdentity':sorted([b['identity'] for b in blocks])[len(blocks)//2] if blocks else 0,
+            'candidateReferences':sorted({r for b in accepted for r in b['references']}),'blocks':blocks}
         report.append(rec)
         print('PAGE RESULT',json.dumps({k:v for k,v in rec.items() if k!='blocks'}),flush=True)
-        if leaf==152:print('TARGET CANDIDATES',json.dumps(accepted),flush=True)
+        if leaf==152:
+            print('TARGET CANDIDATES',json.dumps(accepted),flush=True)
+            # Brief diagnostic excerpts only, not the full derived OCR text.
+            print('OCR SAMPLE',json.dumps([l['text'][:45] for l in rows[:5]],ensure_ascii=False),flush=True)
         obj.clear()
         if leaf>=max(SAMPLE):break
-    (a.out/'report.json').write_text(json.dumps(report,indent=2))
-    xml.unlink() # No redistribution of the raw OCR corpus.
-    print('PILOT SUMMARY',json.dumps({'samplePages':len(report),'candidatePages':sum(r['candidateBlocks']>0 for r in report),'candidateBlocks':sum(r['candidateBlocks'] for r in report),'targetFound':any(r['leaf']==152 and any(re.search(r'12:8$',s) for s in r['candidateReferences']) for r in report)}),flush=True)
+    (a.out/'report.json').write_text(json.dumps({'controls':tests,'pages':report},indent=2))
+    xml.unlink()
+    print('PILOT SUMMARY',json.dumps({'samplePages':len(report),'candidatePages':sum(r['candidateBlocks']>0 for r in report),
+        'candidateBlocks':sum(r['candidateBlocks'] for r in report),'continuityBlocks':sum(r['continuityBlocks'] for r in report),
+        'bestIdentity':max((r['bestIdentity'] for r in report),default=0),
+        'targetFound':any(r['leaf']==152 and any(re.search(r'12:8$',s) for s in r['candidateReferences']) for r in report)}),flush=True)
     if len(report)!=len(SAMPLE):raise SystemExit('Incomplete OCR page sample')
 if __name__=='__main__':main()
