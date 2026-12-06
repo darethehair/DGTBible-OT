@@ -475,7 +475,7 @@
     "mt": {
       "transliteration": "wə|hiqṭîr|ʾōṯā|m|ha|kōhēn|ha|mmizbēḥā|h|ʾiššeh|la|YHWH|ʾāšām|hûʾ",
       "literal": "and|he shall burn as smoke|~Direct object marker|them|the|priest|the|altar|toward|fire offering|to|Yahweh|guilt offering|it",
-      "direct": "1:And|5:the|6:priest|2:he shall burn as smoke|4:them|9:onto|7:the|8:altar|,|10:a fire offering|11:to|12:Yahweh|;|14:it|+:is a~Supplied for English syntax|13:guilt offering|.",
+      "direct": "1:And|5:the|6:priest|2:shall burn as smoke|4:them|9:onto|7:the|8:altar|,|10:a fire offering|11:to|12:Yahweh|;|14:it|+:is a~Supplied for English syntax|13:guilt offering|.",
       "omit": {
         "3": "Direct object marker"
       }
@@ -483,7 +483,7 @@
     "lxx": {
       "transliteration": "kai|anoisei|auta|ho|hiereus|epi|to|thysiastērion|karpōma|tōi|kyriōi|peri|plēmmelias|estin",
       "literal": "and|he will bring up|them|the|priest|upon|the|altar|an offering|to the|Lord|concerning|guilt offering|it is",
-      "direct": "1:And|4:the|5:priest|2:he will bring up|3:them|6:upon|7:the|8:altar|,|9:an offering|10:to the|11:Lord|;|14:it is|12:concerning|13:guilt offering|.",
+      "direct": "1:And|4:the|5:priest|2:will bring up|3:them|6:upon|7:the|8:altar|,|9:an offering|10:to the|11:Lord|;|14:it is|12:for|13:a guilt offering|.",
       "omit": {},
       "morphology": [
         [

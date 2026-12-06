@@ -3,7 +3,7 @@
     "mt": {
       "transliteration": "wə|nep̄eš|kî|ṯiggaʿ|bə|ḵol|ṭāmēʾ|bə|ṭumʾaṯ|ʾāḏām|ʾô|bi|ḇəhēmāh|ṭəmēʾāh|ʾô|bə|ḵol|šeqeṣ|ṭāmēʾ|wə|ʾāḵal|mi|bəśar|zeḇaḥ|ha|ššəlāmîm|ʾăšer|la|YHWH|wə|niḵrəṯā|ha|nnep̄eš|ha|hîʾ|mē|ʿammê|hā",
       "literal": "and|a person|when|touches|in|anything|unclean|in|uncleanness of|a person|or|in|an animal|unclean|or|in|any|detestable thing|unclean|and|eats|from|flesh of|a sacrifice of|the|peace offerings|which|to|Yahweh|and|shall be cut off|the|soul|the|that|from|peoples|her",
-      "direct": "1:And|3:when|2:a person|4:touches|5:in|6:anything|7:unclean|,|8:in|9:the uncleanness of|10:a person|,|11:or|12:in|14:unclean|13:an animal|,|15:or|16:in|17:any|19:unclean|18:detestable thing|,|20:and|21:eats|22:from|23:the flesh of|24:the sacrifice of|25:the|26:peace offerings|27:which|+:belongs~Supplied for English syntax|28:to|29:Yahweh|,|30:then|35:that|33:soul|31:shall be cut off|36:from|38:her|37:peoples|.",
+      "direct": "1:And|3:when|2:a person|4:comes into contact|5:with|6:anything|7:unclean|,|8:with|9:the uncleanness of|10:a person|,|11:or|12:with|13:an|14:unclean|13:animal|,|15:or|16:with|17:any|19:unclean|18:detestable thing|,|20:and|21:eats|22:from|23:the flesh of|24:the sacrifice of|25:the|26:peace offerings|27:which|+:belongs~Supplied for English syntax|28:to|29:Yahweh|,|30:then|35:that|33:soul|31:shall be cut off|36:from|38:her|37:peoples|.",
       "omit": {
         "32": "Article absorbed by demonstrative",
         "34": "Article absorbed by demonstrative"
@@ -242,7 +242,7 @@
     "mt": {
       "transliteration": "dabbēr|ʾel|bənê|yiśrāʾēl|lē|ʾmōr|kol|ḥēleḇ|šôr|wə|ḵeśeḇ|wā|ʿēz|lōʾ|ṯōʾḵēlû",
       "literal": "speak|to|sons of|Israel|to|say|any|fat of|ox|and|lamb|and|a goat|not|you shall eat",
-      "direct": "1:Speak|2:to|3:the sons of|4:Israel|6:saying|:|14,15:You shall not eat|7:any|8:fat of|9:ox|10:and|11:lamb|12:and|13:a goat|.",
+      "direct": "1:Speak|2:to|3:the sons of|4:Israel|6:saying|:|14,15:You shall not eat|7:any|8:fat of|9:an ox|10:and|11:a lamb|12:and|13:a goat|.",
       "omit": {
         "5": "Infinitive marker expressed by participle"
       }
@@ -325,7 +325,7 @@
     "lxx": {
       "transliteration": "kai|stear|thnēsimaiōn|kai|thērialōton|poiēthēsetai|eis|pan|ergon|kai|eis|brōsin|ou|brōthēsetai",
       "literal": "and|fat|of animals dead of themselves|and|caught by wild animals|it will be made|for|any|work|and|for|food|not|it will be eaten",
-      "direct": "1:And|2:fat|3:of animals dead of themselves|4:and|5:caught by wild animals|6:may be used|7:for|8:any|9:work|;|10:and|11:for|12:food|13,14:it will not be eaten|.",
+      "direct": "1:And|2:fat|3:of animals dead of themselves|4:and|5:that caught by wild animals|6:may be used|7:for|8:any|9:work|;|10:and|11:for|12:food|13,14:it will not be eaten|.",
       "omit": {},
       "morphology": [
         [

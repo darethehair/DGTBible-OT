@@ -1,2 +1,2 @@
 # Leviticus experiment
-Main 54fd62e: chapters 1–5 verified and integrated. MT 6:1–23 with native Swete Greek 6:8–30 fully drafted and separately reviewed. Final verification outstanding. Next MT 7:1, corresponding to Greek 6:31. Preserve concurrent manuscript changes. Explicit cross-chapter inventories required; no normalization of source references.
+Main 08bd9e1: chapters 1–6 verified and integrated. MT 7:1–38 and native Swete 6:31–40; 7:1–27 fully authored and focused wording/occurrence review performed. Native 7:27 maps to MT 7:37–38. Final verification outstanding. Next MT 8:1. Preserve concurrent manuscript changes. No production integration until checks pass.

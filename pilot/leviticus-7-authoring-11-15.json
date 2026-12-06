@@ -58,7 +58,7 @@
     "mt": {
       "transliteration": "ʾim|ʿal|tôḏāh|yaqrîḇe|nnû|wə|hiqrîḇ|ʿal|zeḇaḥ|ha|tôḏāh|ḥallôṯ|maṣṣôṯ|bəlûlōṯ|ba|ššemen|û|rəqîqê|maṣṣôṯ|məšuḥîm|ba|ššāmen|wə|sōleṯ|murbeḵeṯ|ḥallōṯ|bəlûlōṯ|ba|ššāmen",
       "literal": "if|for|thanksgiving|he shall bring|it|and|he shall bring|along with|a sacrifice of|the|thanksgiving|cakes|unleavened bread|mixed|in the|oil|and|wafers of|unleavened bread|anointed|in the|oil|and|fine flour|prepared|cakes|mixed|with|oil",
-      "direct": "1:If|4:he shall bring|5:it|2:for|3:thanksgiving|,|6:and|7:he shall bring|8:along with|9:the sacrifice of|10:the|11:thanksgiving|12:cakes|13:of unleavened bread|14:mixed|15:with|16:oil|17:and|18:wafers|19:of unleavened bread|20:anointed|21:with|22:oil|,|23:and|26:cakes|24:of fine flour|25:prepared|27:mixed|28:with|29:oil|.",
+      "direct": "1:If|4:he brings|5:it|2:for|3:thanksgiving|,|6:and|7:he shall bring|8:along with|9:the sacrifice of|10:the|11:thanksgiving|12:cakes|13:of unleavened bread|14:mixed|15:with|16:oil|17:and|18:wafers|19:of unleavened bread|20:anointed|21:with|22:oil|,|23:and|26:cakes|24:of fine flour|25:prepared|27:mixed|28:with|29:oil|.",
       "omit": {}
     },
     "lxx": {
@@ -273,7 +273,7 @@
     "mt": {
       "transliteration": "wə|hiqrîḇ|mimme|nnû|ʾeḥāḏ|mi|kol|qorbān|tərûmāh|la|YHWH|la|kōhēn|ha|zōrēq|ʾeṯ|dam|ha|ššəlāmîm|l|ô|yihyeh",
       "literal": "and|he shall bring near|from|it|one|from|every|an offering|a contribution|to|Yahweh|to the|priest|the|dashing|~Direct object marker|blood of|the|peace offerings|for|him|shall be",
-      "direct": "1:And|2:he shall bring near|5:one|3:from|4:it|6:from|7:every|8:offering|,|9:a contribution|10:to|11:Yahweh|;|12:to the|13:priest|14:who|15:dashes|17:the blood of|18:the|19:peace offerings|,|20:for|21:him|+:it~Supplied for English syntax|22:shall be|.",
+      "direct": "1:And|2:he shall bring near|5:one|3:from|4:it|6:from|7:every|8:offering|,|9:a contribution|10:to|11:Yahweh|;|12:to the|13:priest|14:who|15:dashes|17:the blood of|18:the|19:peace offerings|,|+:it~Supplied for English syntax|22:shall be|20:for|21:him|.",
       "omit": {
         "16": "Direct object marker"
       }
@@ -281,7 +281,7 @@
     "lxx": {
       "transliteration": "kai|prosaxei|hin|apo|pantōn|tōn|dōrōn|autou|aphairema|kyriōi|tōi|hierei|tōi|p|proscheonti|to|haima|tou|sōtēriou|autōi|estai",
       "literal": "and|he will bring|one|from|all|the|gifts|his|a contribution|to the Lord|to the|priest|the|~Duplicated fragment before complete participle|pouring|the|blood|of the|deliverance offering|to him|will be",
-      "direct": "1:And|2:he will bring|3:one|4:from|5:all|8:his|7:gifts|,|9:a contribution|10:to the Lord|;|11:to the|12:priest|13:who|15:pours|16:the|17:blood|18:of the|19:deliverance offering|,|20:to him|21:will be|+:it~Supplied for English syntax|.",
+      "direct": "1:And|2:he will bring|3:one|4:from|5:all|8:his|7:gifts|,|9:a contribution|10:to the Lord|;|11:to the|12:priest|13:who|15:pours|16:the|17:blood|18:of the|19:deliverance offering|,|+:it~Supplied for English syntax|21:will be|20:to him|.",
       "omit": {
         "6": "Article absorbed by possessive",
         "14": "Duplicated fragment before complete participle"
@@ -388,13 +388,13 @@
     "mt": {
       "transliteration": "û|ḇəśar|zeḇaḥ|tôḏaṯ|šəlāmāy|w|bə|yôm|qorbān|ô|yēʾāḵēl|lōʾ|yannîaḥ|mimme|nnû|ʿaḏ|bōqer",
       "literal": "and|flesh of|a sacrifice of|thanksgiving of|peace offerings|his|on|day of|offering|his|it shall be eaten|not|he shall leave|from|it|until|morning",
-      "direct": "1:And|2:the flesh of|3:the sacrifice of|4:thanksgiving of|6:his|5:peace offerings|11:shall be eaten|7:on|8:the day of|10:his|9:offering|;|12:not|13:he shall leave|14:from|15:it|16:until|17:morning|.",
+      "direct": "1:And|2:the flesh of|3:the sacrifice of|4:thanksgiving of|6:his|5:peace offerings|11:shall be eaten|7:on|8:the day of|10:his|9:offering|;|13:he shall leave|12:nothing|14:from|15:it|16:until|17:morning|.",
       "omit": {}
     },
     "lxx": {
       "transliteration": "kai|ta|krea|thysias|aineseōs|sōtēriou|autōi|estai|kai|en|hēi|hēmerai|dōreitai|brōthēsetai|ou|kataleipsousin|ap|autou|eis|to|prōi",
       "literal": "and|the|meats|of a sacrifice|of praise|of deliverance|to him|will be|and|in|which|day|it is given|it will be eaten|not|they will leave|from|it|until|the|morning",
-      "direct": "1:And|2:the|3:meats|4:of a sacrifice|5:of praise|6:of deliverance|7:to him|8:will be|;|9:and|10:in|+:the~Supplied for English syntax|12:day|11:on which|13:it is given|14:it will be eaten|;|15:not|16:they will leave|17:from|18:it|19:until|20:the|21:morning|.",
+      "direct": "1:And|2:the|3:meats|4:of a sacrifice|5:of praise|6:of deliverance|7:to him|8:will be|;|9:and|10:in|+:the~Supplied for English syntax|12:day|11:on which|13:it is given|14:it will be eaten|;|16:they will leave|15:nothing|17:from|18:it|19:until|20:the|21:morning|.",
       "omit": {},
       "morphology": [
         [
