@@ -1,0 +1,548 @@
+{
+  "28": {
+    "mt": {
+      "literal": "sons of|Joseph|by|clans|their|Manasseh|and|Ephraim",
+      "direct": "+:The~Supplied for English syntax|1:sons of|2:Joseph|3:by|5:their|4:clans|+:were~Supplied for English syntax|6:Manasseh|7:and|8:Ephraim|.",
+      "omit": {},
+      "transliteration": "bənê|yôsēp̄|lə|mišpəḥōṯā|m|mənaššeh|wə|ʾep̄rāyim"
+    },
+    "lxx": {
+      "literal": "sons of|Ioseph|by|divisions|their|Manasse|and|Ephraim",
+      "direct": "+:The~Supplied for English syntax|1:sons of|2:Ioseph|3:by|5:their|4:divisions|+:were~Supplied for English syntax|6:Manasse|7:and|8:Ephraim|.",
+      "omit": {},
+      "transliteration": "Hyioi|᾿iōsēph|kata|dēmous|autōn|Manassē|kai|᾿ephraim",
+      "morphology": [
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ἰωσήφ",
+          "PN.INDECL"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "δῆμος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "Μανασσή",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἐφράιμ",
+          "PN.INDECL"
+        ]
+      ],
+      "source_ref": [
+        26,
+        32,
+        null
+      ]
+    }
+  },
+  "29": {
+    "mt": {
+      "literal": "sons of|Manasseh|for|Machir|clan of|the|Machirite|and|Machir|fathered|~Direct-object marker|Gilead|for|Gilead|clan of|the|Gileadite",
+      "direct": "+:The~Supplied for English syntax|1:sons of|2:Manasseh|:|3:for|4:Machir|,|+:the~Supplied for English syntax|5:clan of|6:the|7:Machirites|,|8:and|9:Machir|10:fathered|12:Gilead|;|13:for|14:Gilead|,|+:the~Supplied for English syntax|15:clan of|16:the|17:Gileadites|.",
+      "omit": {
+        "11": "Direct-object marker"
+      },
+      "transliteration": "bənê|mənaššeh|lə|māḵîr|mišppaḥaṯ|ha|mmākîrî|û|māḵîr|hôlîḏ|ʾeṯ|gilʿāḏ|lə|gilʿād|mišppaḥaṯ|ha|gilʿādî"
+    },
+    "lxx": {
+      "literal": "sons of|Manasse|for the|Macheir|division of|the|Macheiri|and|Macheir|fathered|the|Galaad|for the|Galaad|division of|the|Galaasei",
+      "direct": "+:The~Supplied for English syntax|1:sons of|2:Manasse|:|3:for|4:Macheir|,|+:the~Supplied for English syntax|5:division of|6:the|7:Macheiri|,|8:and|9:Macheir|10:fathered|12:Galaad|;|13:for|14:Galaad|,|+:the~Supplied for English syntax|15:division of|16:the|17:Galaasei|.",
+      "omit": {
+        "11": "Article absorbed by the proper name"
+      },
+      "transliteration": "hyioi|Manassē|tōi|Macheir|dēmos|ho|Macheiri|kai|Macheir|egennēsen|ton|Galaad|tōi|Galaad|dēmos|ho|Galaasei",
+      "morphology": [
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Μανασσή",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Μαχεὶρ",
+          "PROPN"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Μαχειρί",
+          "PN.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Μαχεὶρ",
+          "PROPN"
+        ],
+        [
+          "γεννάω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "Γαλαάδ",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Γαλαάδ",
+          "PROPN"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Γαλαασεί",
+          "PN.INDECL"
+        ]
+      ],
+      "source_ref": [
+        26,
+        33,
+        null
+      ]
+    }
+  },
+  "30": {
+    "mt": {
+      "literal": "these|sons of|Gilead|Iezer|clan of|the|Iezerite|for|Helek|clan of|the|Helekite",
+      "direct": "1:These are|+:the~Supplied for English syntax|2:sons of|3:Gilead|:|4:Iezer|,|+:the~Supplied for English syntax|5:clan of|6:the|7:Iezerites|;|8:for|9:Helek|,|+:the~Supplied for English syntax|10:clan of|11:the|12:Helekites|;",
+      "omit": {},
+      "transliteration": "ʾēlle|bənê|gilʿād|ʾîʿezer|mišppaḥaṯ|hā|ʾîʿezrî|lə|ḥēleq|mišppaḥaṯ|ha|ḥelqî"
+    },
+    "lxx": {
+      "literal": "and|these|sons of|Galaad|Achiezer|division of|the|Achiezeirei|for the|Cheleg|division of|the|Chelegei",
+      "direct": "1:And|2:these|+:are the~Supplied for English syntax|3:sons of|4:Galaad|:|5:Achiezer|,|+:the~Supplied for English syntax|6:division of|7:the|8:Achiezeirei|;|9:for|10:Cheleg|,|+:the~Supplied for English syntax|11:division of|12:the|13:Chelegei|;",
+      "omit": {},
+      "transliteration": "kai|houtoi|hyioi|Galaad|᾿achiezer|dēmos|ho|᾿achiezeirei|tōi|Cheleg|dēmos|ho|Chelegei",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Γαλαάδ",
+          "PROPN"
+        ],
+        [
+          "Ἀχιέζερ",
+          "PN.INDECL"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Ἀχιεζειρεί",
+          "PN.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Χέλεγ",
+          "PN.INDECL"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Χελεγεί",
+          "PN.INDECL"
+        ]
+      ],
+      "source_ref": [
+        26,
+        34,
+        null
+      ]
+    }
+  },
+  "31": {
+    "mt": {
+      "literal": "and|Asriel|clan of|the|Asrielite|and|Shechem|clan of|the|Shechemite",
+      "direct": "1:and|2:Asriel|,|+:the~Supplied for English syntax|3:clan of|4:the|5:Asrielites|;|6:and|7:Shechem|,|+:the~Supplied for English syntax|8:clan of|9:the|10:Shechemites|;",
+      "omit": {},
+      "transliteration": "wə|ʾaśrîʾēl|mišppaḥaṯ|hā|ʾaśriʾēlî|wə|šekem|mišppaḥaṯ|ha|ššikmî"
+    },
+    "lxx": {
+      "literal": "for the|Esriel|the|Esrielei|for the|Sycheim|division of|the|Sychemeei",
+      "direct": "1:for|2:Esriel|,|3:the|4:Esrielei|;|5:for|6:Sycheim|,|+:the~Supplied for English syntax|7:division of|8:the|9:Sychemeei|;",
+      "omit": {},
+      "transliteration": "tōi|᾿esriēl|ho|᾿esriēlei|tōi|Sycheim|dēmos|ho|Sychemeei",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Ἐσριήλ",
+          "PN.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Ἐσριηλεί",
+          "PN.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Σύχειμ",
+          "PN.INDECL"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Συχεμεεί",
+          "PN.INDECL"
+        ]
+      ],
+      "notes": [
+        "The Greek does not express the first clan noun."
+      ],
+      "source_ref": [
+        26,
+        35,
+        null
+      ]
+    }
+  },
+  "32": {
+    "mt": {
+      "literal": "and|Shemida|clan of|the|Shemidaite|and|Hepher|clan of|the|Hepherite",
+      "direct": "1:and|2:Shemida|,|+:the~Supplied for English syntax|3:clan of|4:the|5:Shemidaites|;|6:and|7:Hepher|,|+:the~Supplied for English syntax|8:clan of|9:the|10:Hepherites|.",
+      "omit": {},
+      "transliteration": "û|šəmîdāʿ|mišppaḥaṯ|ha|ššəmîdāʿî|wə|ḥēper|mišppaḥaṯ|ha|ḥeprî"
+    },
+    "lxx": {
+      "literal": "for the|Symaer|the|Symaerei|and|Opher|division of|the|Opherei",
+      "direct": "1:for|2:Symaer|,|3:the|4:Symaerei|;|5:and|6:Opher|,|+:the~Supplied for English syntax|7:division of|8:the|9:Opherei|.",
+      "omit": {},
+      "transliteration": "tōi|Symaer|ho|Symaerei|kai|Hopher|dēmos|ho|῾opherei",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Συμαέρ",
+          "PN.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Συμαερεί",
+          "PN.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ὅφερ",
+          "PN.INDECL"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Ὁφερεί",
+          "PN.INDECL"
+        ]
+      ],
+      "notes": [
+        "The Greek again does not express the first clan noun."
+      ],
+      "source_ref": [
+        26,
+        36,
+        null
+      ]
+    }
+  },
+  "33": {
+    "mt": {
+      "literal": "and|Zelophehad|son of|Hepher|not|there were|to|him|sons|except|if|daughters|and|name of|daughters of|Zelophehad|Mahlah|and|Noah|Hoglah|Milcah|and|Tirzah",
+      "direct": "1:And|2:Zelophehad|,|+:the~Supplied for English syntax|3:son of|4:Hepher|,|5,6,7,8:had no|9:sons|10,11:but only|12:daughters|.|13:And|+:the~Supplied for English syntax|14:names of|+:the~Supplied for English syntax|15:daughters of|16:Zelophehad|+:were~Supplied for English syntax|17:Mahlah|18:and|19:Noah|,|20:Hoglah|,|21:Milcah|22:and|23:Tirzah|.",
+      "omit": {},
+      "transliteration": "û|ṣəlāpḥād|ben|ḥēper|lōʾ|hāyû|l|ô|bānîm|kî|ʾim|bānôṯ|wə|šēm|bənôṯ|ṣəlāpḥād|maḥlāh|wə|nōʿāh|ḥāglāh|milkāh|wə|tirṣāh"
+    },
+    "lxx": {
+      "literal": "and|to the|Salpaad|son of|Opher|not|there were|for him|sons|but|except|daughters|and|these|the|names|of the|daughters of|Salpaad|Mala|and|Noua|and|Egla|and|Melcha|and|Thersa",
+      "direct": "1:And|3:Salpaad|,|+:the~Supplied for English syntax|4:son of|5:Opher|,|6,7,8:had no|9:sons|10,11:but only|12:daughters|.|13:And|14:these are|15:the|16:names|17:of the|18:daughters of|19:Salpaad|:|20:Mala|21:and|22:Noua|23:and|24:Egla|25:and|26:Melcha|27:and|28:Thersa|.",
+      "omit": {
+        "2": "Dative article absorbed by the fronted personal name"
+      },
+      "transliteration": "kai|tōi|Salpaad|hyiōi|Hopher|ouk|egenonto|autōi|hyioi|all|ē|thygateres|kai|tauta|ta|onomata|tōn|thygaterōn|Salpaad|Mala|kai|Noua|kai|῾egla|kai|Melcha|kai|Thersa",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Σαλπαάδ",
+          "PN.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.DAT.SG.M"
+        ],
+        [
+          "Ὅφερ",
+          "PN.INDECL"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.IND.3PL"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ἀλλά",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "θυγάτηρ",
+          "N.NOM.PL.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ὄνομα",
+          "N.NOM.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "θυγάτηρ",
+          "N.GEN.PL.F"
+        ],
+        [
+          "Σαλπαάδ",
+          "PN.INDECL"
+        ],
+        [
+          "μάλα",
+          "ADV"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Νουά",
+          "PN.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἑγλά",
+          "PN.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Μελχὰ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Θερσά",
+          "PN.INDECL"
+        ]
+      ],
+      "notes": [
+        "The two printed forms of Zelophehad are transliterated to a consistent English Salpaad; source forms are unchanged."
+      ],
+      "source_ref": [
+        26,
+        37,
+        null
+      ]
+    }
+  },
+  "34": {
+    "mt": {
+      "literal": "these|clans of|Manasseh|and|mustered of|them|two|and|fifty|thousand|and|seven|hundreds",
+      "direct": "1:These are|+:the~Supplied for English syntax|2:clans of|3:Manasseh|,|4:and|6:them|5:mustered men|+:were~Supplied for English syntax|7,8,9:fifty-two|10:thousand|11:and|12:seven|13:hundred|.",
+      "omit": {},
+      "transliteration": "ʾēlle|mišpəḥōṯ|mənaššeh|û|p̄əquḏê|hem|šənayim|wa|ḥămiššîm|ʾelep̄|û|šəḇaʿ|mēʾôṯ"
+    },
+    "lxx": {
+      "literal": "these|divisions of|Manasse|from|muster of|them|two|and|fifty|thousands|and|seven hundred",
+      "direct": "1:These are|+:the~Supplied for English syntax|2:divisions of|3:Manasse|,|4:from|6:them|5:muster of|:|7,8,9:fifty-two|10:thousand|11:and|12:seven hundred|.",
+      "omit": {},
+      "transliteration": "houtoi|dēmoi|Manassē|ex|episkepseōs|autōn|dyo|kai|pentēkonta|chiliades|kai|heptakosioi",
+      "morphology": [
+        [
+          "οὗτος",
+          "DEM.NOM.PL.M"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Μανασσή",
+          "PROPN"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ἐπίσκεψις",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "δύο",
+          "NUM"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πεντήκοντα",
+          "NUM"
+        ],
+        [
+          "χιλιάς",
+          "N.NOM.PL.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἑπτακόσιοι",
+          "ADJ.NOM.PL.M"
+        ]
+      ],
+      "source_ref": [
+        26,
+        38,
+        null
+      ]
+    }
+  }
+}
