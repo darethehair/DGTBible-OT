@@ -128,3 +128,28 @@ assert.ok(cropVerseRegions(greekPage,greekBoxes[0].box).length>0);
 assert.ok(viewer.includes("mask-type"));
 assert.ok(viewer.includes("contextOverlay"));
 console.log('Inline manuscript verse-mask geometry checks passed');
+
+import {estimateRanges,prepareAlexandrinusEstimates} from './alexandrinus-estimates.mjs';
+const mock=Array.from({length:8},(_,i)=>({id:'lxx/swete/Lev/12/'+(i+1),native_reference:'Lev 12:'+(i+1),source_text:'Α'.repeat(100),source_tokens:[{language:'grc'}]}));
+const trial=estimateRanges(mock,[['n152',12,1,12,8]]);
+assert.equal(trial.size,8);
+assert.equal(trial.get('leviticus|12|8')[0].regions[0].column,2);
+assert.equal(trial.get('leviticus|12|8')[0].metadata.approximate,true);
+assert.equal(estimateRanges(mock.filter((v,i)=>i!==4),[['n152',12,1,12,8]]).size,0);
+assert.equal(lookup({book:'Leviticus',chapter:12,verse:8}).status,'unavailable');
+if(process.argv[2]){
+ const {verses}=JSON.parse(readFileSync(process.argv[2],'utf8'));
+ const n=prepareAlexandrinusEstimates(verses);
+ assert.ok(n>=8,'The actual pinned corpus must yield prototype estimates');
+ const lev=lookup({book:'Leviticus',chapter:12,verse:8});
+ assert.equal(lev.status,'ok');
+ assert.equal(lev.pages[0].id,'n152');
+ assert.equal(lev.pages[0].metadata.approximate,true);
+ assert.ok(lev.pages[0].regions.some(r=>r.column===2&&r.y<.4),'Expected upper right column');
+ const precise=lookup({book:'Leviticus',chapter:13,verse:3});
+ assert.equal(precise.status,'ok');
+ assert.ok(precise.pages.every(p=>!p.metadata.approximate));
+ assert.equal(lookup({book:'Daniel',chapter:1,verse:1,oldGreek:true}).status,'unavailable');
+ console.log('Alexandrinus pilot estimate coverage:',n,'Leviticus 12:8:',JSON.stringify(lev.pages.map(p=>({id:p.id,regions:p.regions}))));
+}
+console.log('Estimated geometry, missing source guard and precise HTR priority checks passed');

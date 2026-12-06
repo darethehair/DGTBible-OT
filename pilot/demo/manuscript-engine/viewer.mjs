@@ -20,7 +20,7 @@ function inlineOverlay(p,b){
 function photo(p,b,highlight=false,name='Manuscript',previewWidth=null){
  const wrap=document.createElement('div');wrap.className='ms-picture';wrap.style.aspectRatio=String(p.width*b.w)+' / '+String(p.height*b.h);
  const im=document.createElement('img');im.alt=name+' '+p.id;im.draggable=false;
- const contextOverlay=previewWidth===null?null:inlineOverlay(p,b);
+ const contextOverlay=previewWidth===null||p.metadata.approximate?null:inlineOverlay(p,b);
  if(contextOverlay)contextOverlay.style.visibility='hidden';
  const cssCrop='position:absolute;max-width:none;width:'+(100/b.w)+'%;height:'+(100/b.h)+'%;left:'+(-100*b.x/b.w)+'%;top:'+(-100*b.y/b.h)+'%;';
  const cropUrl=previewWidth===null?null:iiifCropUrl(p,b,previewWidth);
@@ -34,14 +34,14 @@ function photo(p,b,highlight=false,name='Manuscript',previewWidth=null){
  wrap.append(im);if(contextOverlay)wrap.append(contextOverlay);
  if(cropUrl)setPhoto(cropUrl,directCrop,()=>setPhoto(p.url,cssCrop,unavailable));
  else setPhoto(p.url,cssCrop,unavailable);
- if(highlight){const svg=el('svg',{viewBox:'0 0 1000 1000',preserveAspectRatio:'none','aria-hidden':'true'});svg.classList.add('ms-overlay');for(const r of p.regions)svg.append(el('rect',{x:r.x*1000,y:r.y*1000,width:r.w*1000,height:r.h*1000,fill:'#ffc000','fill-opacity':.25,stroke:'#ba8700','stroke-width':1.5}));wrap.append(svg)}
+ if(highlight){const svg=el('svg',{viewBox:'0 0 1000 1000',preserveAspectRatio:'none','aria-hidden':'true'});svg.classList.add('ms-overlay');for(const r of p.regions)svg.append(el('rect',{x:r.x*1000,y:r.y*1000,width:r.w*1000,height:r.h*1000,fill:'#ffc000','fill-opacity':p.metadata.approximate?.12:.25,stroke:'#ba8700','stroke-width':1.5,...(p.metadata.approximate?{'stroke-dasharray':'7 5'}:{})}));wrap.append(svg)}
  return wrap
 }
 function link(label,url){const a=document.createElement('a');a.textContent=label;a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
 export function mountViewer(root,{name='Manuscript',credits:sourceCredits=[]}={}){
  let current=null,index=0,zoom=100,highlight=true,dialog=null,viewport=null,stage=null,previousFocus=null;
  function close(){if(dialog?.open)dialog.close();dialog?.remove();dialog=null;viewport=null;stage=null;previousFocus?.focus?.({preventScroll:true});previousFocus=null}
- function credits(){const n=document.createElement('small');n.className='ms-note';n.append('Verse zones are approximate; neighboring text is dimmed. ');sourceCredits.forEach(([label,url],i)=>{if(i)n.append(' · ');n.append(link(label,url))});return n}
+ function credits(){const n=document.createElement('small');n.className='ms-note';n.append(current?.pages?.some(p=>p.metadata.approximate)?'Estimated area only; the selected verse may be near the crop. No word-level highlighting. ':'Verse zones are approximate; neighboring text is dimmed. ');sourceCredits.forEach(([label,url],i)=>{if(i)n.append(' · ');n.append(link(label,url))});return n}
  function notes(){const missing=current?.metadata?.missing||[];const n=document.createElement('small');n.className='ms-note';const messages=[];if(current?.metadata?.correctionOnly)messages.push('Correction-only reading; not original-hand text.');if(missing.length)messages.push('Photograph unavailable for '+missing.join(', ')+'.');n.textContent=messages.join(' ');return n}
  function draw(){
   close();root.replaceChildren();if(!current||current.status==='disabled'||current.status==='stale')return;
@@ -68,8 +68,8 @@ export function mountViewer(root,{name='Manuscript',credits:sourceCredits=[]}={}
   const output=document.createElement('span');output.textContent=zoom+'%';
   function scale(value){zoom=Math.max(100,Math.min(600,Number(value)));slider.value=String(zoom);output.textContent=zoom+'%';if(stage)stage.style.width=zoom+'%'}
   slider.oninput=()=>scale(slider.value);
-  const check=document.createElement('input');check.type='checkbox';check.checked=highlight;const hlabel=document.createElement('label');hlabel.append(check,' Highlight');check.onchange=()=>{highlight=check.checked;const x=viewport.scrollLeft,y=viewport.scrollTop;fullDraw();viewport.scrollLeft=x;viewport.scrollTop=y};
-  const focus=button('Focus verse',()=>{scale(250);const r=p.regions[0];if(r){viewport.scrollLeft=(r.x+r.w/2)*stage.offsetWidth-viewport.clientWidth/2;viewport.scrollTop=(r.y+r.h/2)*stage.offsetHeight-viewport.clientHeight/2}});
+  const check=document.createElement('input');check.type='checkbox';check.checked=highlight;const hlabel=document.createElement('label');hlabel.append(check,p.metadata.approximate?' Estimated area':' Highlight');check.onchange=()=>{highlight=check.checked;const x=viewport.scrollLeft,y=viewport.scrollTop;fullDraw();viewport.scrollLeft=x;viewport.scrollTop=y};
+  const focus=button(p.metadata.approximate?'Focus estimated area':'Focus verse',()=>{scale(250);const r=p.regions[0];if(r){viewport.scrollLeft=(r.x+r.w/2)*stage.offsetWidth-viewport.clientWidth/2;viewport.scrollTop=(r.y+r.h/2)*stage.offsetHeight-viewport.clientHeight/2}});
   bar.append(button('Close',close));if(current.pages.length>1)bar.append(prev,label,next);else bar.append(label);
   bar.append(button('−',()=>scale(zoom-25)),slider,output,button('+',()=>scale(zoom+25)),button('Fit',()=>{scale(100);viewport.scrollTo(0,0)}),focus,hlabel);
   viewport=document.createElement('div');viewport.className='ms-viewport';stage=document.createElement('div');stage.className='ms-stage';stage.style.width=zoom+'%';stage.append(photo(p,{x:0,y:0,w:1,h:1},highlight,name));viewport.append(stage);

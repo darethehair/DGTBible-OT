@@ -1,6 +1,7 @@
 import {page,result} from './engine.mjs';
 import {mountViewer} from './viewer.mjs';
 import bundledIndex from './alexandrinus-index.mjs';
+import {approximateLookup} from './alexandrinus-estimates.mjs';
 
 const active=new Map();
 const credits={name:'Codex Alexandrinus',credits:[
@@ -42,7 +43,8 @@ function makeLink(label,url){const a=document.createElement('a');a.textContent=l
 export function lookup(ref){
  if(ref.oldGreek)return result([]);
  const key=norm(ref.book)+'|'+ref.chapter+'|'+ref.verse;
- return result([...bundled.values()].map(s=>s.entries.get(key)).filter(Boolean).sort((a,b)=>Number(a.id.slice(1))-Number(b.id.slice(1))));
+ const precise=[...bundled.values()].map(s=>s.entries.get(key)).filter(Boolean).sort((a,b)=>Number(a.id.slice(1))-Number(b.id.slice(1)));
+ return result(precise.length?precise:approximateLookup(ref));
 }
 function draw(state){
  const {root,ref,viewer}=state;

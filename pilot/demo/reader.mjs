@@ -1,6 +1,7 @@
 import { highlight } from "./highlight.mjs";
 import { syncManuscripts } from "./manuscript-engine/leningrad.mjs";
 import { syncAlexandrinus } from "./manuscript-engine/alexandrinus.mjs";
+import { prepareAlexandrinusEstimates } from "./manuscript-engine/alexandrinus-estimates.mjs";
 
 const main = document.querySelector("main");
 const titles = ["Hebrew MT", "Greek LXX"];
@@ -594,6 +595,7 @@ try {
     const response = await fetch("./verse.json");
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const { verses, correspondence, language_fixture } = await response.json();
+    prepareAlexandrinusEstimates(verses);
     renderPassages(verses, correspondence, language_fixture);
     initExtras(language_fixture && !verses.some(verse => verse.id === language_fixture.id) ? [...verses, language_fixture] : verses);
     initNavigation();
