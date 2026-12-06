@@ -1,0 +1,7 @@
+# Numbers 12 resume checkpoint
+
+Base on main: `bbd3452ecd04879b054c0d49a2839003707747e4` (Numbers 11, locally verified and on main). This draft branch contains the actual expanded authoring for all 16 Hebrew records, Swete 12:1–15 plus 13:1, and the passage regressions. The whole chapter was drafted and given a separate focused source/linguistic and occurrence review. Complete 32-record/16-mapping preflight, passage regressions, and chapter structural audit passed with zero errors and no wide links. No further translation is needed for this chapter barring a verification finding.
+
+Remaining: required pinned source hashes, protected Genesis, full-corpus build/highlights/structural audit, deterministic repeat and exact preservation against Numbers 11; then update main CHECKPOINT/README, publish the two reviewed files to main without this status file, and verify GitHub audit and Pages deployment. Use `python tools/preflight_chapter.py SOURCE_CACHE WORK_DIR Num 12 --complete --greek 12:1 ... 12:15 13:1 --output CHAPTER.json` and the standard final suite. Swete 13:1 is already used here for Hebrew 12:16, so begin Greek authoring for the next chapter at native 13:2 and reconcile all subsequent native references against the sources. Do not duplicate Swete 13:1 or invent a Greek 12:16.
+
+After this chapter integrates, the first unfinished MT verse is Numbers 13:1. This is an interrupted pass checkpoint, not a pause request or a deployment.

@@ -677,6 +677,16 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.equal(new Set(hits.flat()).size, 2);
     }
 
+    const numbersTwelve = verses.find(v => v.id === "mt/wlc/Num/12/8");
+    if (numbersTwelve) {
+        const verse = (tradition, n) => verses.find(v => v.id === tradition + "/Num/12/" + n);
+        assert.match(numbersTwelve.layers.direct.text, /beholds the form of Yahweh/);
+        assert.match(verse("lxx/swete", 8).layers.direct.text, /saw the glory of the Lord/);
+        const travel = correspondence.find(row => row.mt.includes("mt/wlc/Num/12/16"));
+        assert.deepEqual(travel.lxx, ["lxx/swete/Num/13/1"]);
+        assert.ok(!verses.some(row => row.id === "lxx/swete/Num/12/16"));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
