@@ -837,6 +837,21 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(Object.values(marker.layers).map(layer => layer.text), ["", "", ""]);
     }
 
+
+    const numbersTwentyFour = verses.find(v => v.id === "mt/wlc/Num/24/7");
+    if (numbersTwentyFour) {
+        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/24/" + ref);
+        assert.match(numbersTwentyFour.layers.direct.text, /Agag/);
+        assert.match(v("lxx/swete", "7").layers.direct.text, /higher than Gog/);
+        assert.match(v("mt/wlc", "17").layers.direct.text, /a scepter rises/);
+        assert.match(v("lxx/swete", "17").layers.direct.text, /a man shall rise/);
+        const head = v("lxx/swete", "1");
+        assert.match(head.source_text, /^XXIVΒαλαὰμ/);
+        assert.equal(head.source_tokens[0].kind, "punctuation");
+        assert.equal(head.source_tokens[0].surface, "XXIV");
+        assert.doesNotMatch(head.layers.transliteration.text, /XXIV/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

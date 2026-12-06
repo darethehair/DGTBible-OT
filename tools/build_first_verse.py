@@ -139,6 +139,8 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     heading = {(9, 1): "IX", (28, 1): "XXVIII", (32, 1): "XXXII"}.get((chapter, number)) if book == "Gen" else EXODUS_ATTACHED_HEADINGS.get((chapter, number)) if book == "Exod" else None
     if book == "Dan":
         heading = DANIEL_ATTACHED_HEADINGS.get((chapter, number))
+    if book == "Num" and (chapter, number) == (24, 1):
+        heading = "XXIV"
     for chunk in text.split():
         if heading and chunk.startswith(heading):
             words.append((None, None, [(heading, None, None)], None))
@@ -201,6 +203,7 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
         surface = "".join(part[0] for part in parts)
         source_text, start = add_surface(
             source_text, surface, bool(language) and not source_text.endswith(("־", "IX", "XXVIII", "XXXII"))
+            and not (book == "Num" and (chapter, number) == (24, 1) and source_text == "XXIV")
             and not (corpus == "lxx" and book == "Exod"
                      and source_text == EXODUS_ATTACHED_HEADINGS.get((chapter, number))))
         if upstream is None:
