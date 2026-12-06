@@ -1,2 +1,2 @@
 # Leviticus experiment
-Main dc5aead: chapters 1–9 verified and integrated. MT and native Swete 10:1–20 authored and separately reviewed; final verification pending. Next MT 11:1. Source preparation for chapter 11 passed run 47690473384 after narrowly handling WLC 11:42's inline enlarged waw and typography note. Importer change remains on draft branch until full verification.
+Main 4f657b0: chapters 1–10 verified and integrated. MT and native Swete 11:1–47 authored and separately reviewed; full chapter verification pending. MT 11:15–16 jointly maps to Greek 11:15–16; animal names approximate, pinned irregular readings documented. MT 11:42 enlarged waw importer fix included on draft branch. Next translation MT 12:1 after chapter 11 verification and integration.

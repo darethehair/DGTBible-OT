@@ -355,8 +355,10 @@
     "mt": {
       "transliteration": "û|lə|ʾēlleh|tiṭṭammāʾû|kol|ha|nnōḡēaʿ|bə|niḇlāṯā|m|yiṭmāʾ|ʿaḏ|hā|ʿereḇ",
       "literal": "and|by|these|you shall make yourselves unclean|everyone|the|touching|in|carcass|their|shall be unclean|until|the|evening",
-      "direct": "1:and|2:by|3:these|4:you shall make yourselves unclean|:|5:everyone|6:who|7:touches|8:in|9:carcass|10:their|11:shall be unclean|12:until|13:the|14:evening|.",
-      "omit": {}
+      "direct": "1:and|2:by|3:these|4:you shall make yourselves unclean|:|5:everyone|6:who|7:touches|10:their|9:carcass|11:shall be unclean|12:until|13:the|14:evening|.",
+      "omit": {
+        "8": "Preposition absorbed by English touch"
+      }
     },
     "lxx": {
       "transliteration": "kai|en|toutois|mianthēsesthe|pas|tōn|thnēsimaiōn|autōn|akathartos|heōs|hesperas",

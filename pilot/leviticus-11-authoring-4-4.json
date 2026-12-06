@@ -3,7 +3,7 @@
     "mt": {
       "transliteration": "ʾaḵ|ʾeṯ|zeh|lōʾ|ṯōḵəlû|mi|mmaʿălê|ha|gērāh|û|mi|mmap̄rîsê|ha|parsāh|ʾeṯ|ha|gāmāl|kî|maʿălēh|ḡērāh|hûʾ|û|p̄arsāh|ʾêne|nnû|map̄rîs|ṭāmēʾ|hûʾ|lā|ḵem",
       "literal": "however|~Direct object marker|this|not|you shall eat|from|bringing up|the|cud|and|from|splitting|the|hoof|~Direct object marker|the|camel|because|bringing up|cud|it|and|hoof|not|it|splitting|unclean|it|to|you",
-      "direct": "1:however|4,5:you shall not eat|3:this|6:from|+:those~Supplied for English syntax|7:bringing up|8:the|9:cud|10:and|11:from|+:those~Supplied for English syntax|12:splitting|13:the|14:hoof|:|16:the|17:camel|,|18:because|21:it|19:bringing up|20:cud|,|22:but|25:it|24:not|26:splitting|+:a~Supplied for English syntax|23:hoof|;|28:it|+:is~Supplied for English syntax|27:unclean|29:to|30:you|.",
+      "direct": "1:however|4,5:you shall not eat|3:this|6:from|+:those~Supplied for English syntax|7:bringing up|8:the|9:cud|10:and|11:from|+:those~Supplied for English syntax|12:splitting|13:the|14:hoof|:|16:the|17:camel|,|18:because|21:it|19:brings up|20:cud|,|22:but|25:it|24,26:does not split|+:a~Supplied for English syntax|23:hoof|;|28:it|+:is~Supplied for English syntax|27:unclean|29:to|30:you|.",
       "omit": {
         "2": "Direct object marker",
         "15": "Direct object marker"

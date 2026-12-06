@@ -281,6 +281,16 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.ok(!active.has(source[1-i].id));
         }
     }
+    const levEleven = verses.find(v => v.id === "mt/wlc/Lev/11/42");
+    if (levEleven) {
+        const word = levEleven.source_tokens.find(t => t.surface === "גָּח֜וֹן");
+        assert.ok(word, "Enlarged waw must remain within the running Hebrew word");
+        const belly = levEleven.layers.direct.tokens.find(t => t.surface === "belly");
+        assert.ok(highlight(levEleven, belly.id).has(word.components[0].id));
+        const passage = correspondence.find(r => r.mapping_id === "lev-11-15");
+        assert.deepEqual(passage.mt, ["mt/wlc/Lev/11/15", "mt/wlc/Lev/11/16"]);
+        assert.deepEqual(passage.lxx, ["lxx/swete/Lev/11/15", "lxx/swete/Lev/11/16"]);
+    }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

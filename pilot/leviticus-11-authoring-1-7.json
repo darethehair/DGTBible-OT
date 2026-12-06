@@ -145,7 +145,7 @@
     "mt": {
       "transliteration": "kkōl|map̄reseṯ|parsāh|wə|šōsaʿaṯ|šesaʿ|pərāsōṯ|maʿălaṯ|gērāh|ba|bəhēmā|ʾōṯā|h|tōʾḵēlû",
       "literal": "all|splitting|hoof|and|cleaving|cleft of|hooves|bringing up|cud|in the|livestock|~Direct object marker|it|you shall eat",
-      "direct": "1:Every|+:animal~Supplied for English syntax|2:splitting|+:a~Supplied for English syntax|3:hoof|4:and|5:cleaving|+:a~Supplied for English syntax|6:cleft of|7:hooves|,|8:bringing up|9:cud|10:in the|11:livestock|,|13:it|14:you shall eat|.",
+      "direct": "1:Every|+:animal~Supplied for English syntax|2:splitting|+:a~Supplied for English syntax|3:hoof|4:and|5:cleaving|+:a~Supplied for English syntax|6:cleft of|7:hooves|,|8:bringing up|9:cud|10:among the|11:livestock|,|13:it|14:you shall eat|.",
       "omit": {
         "12": "Direct object marker"
       }
@@ -153,7 +153,7 @@
     "lxx": {
       "transliteration": "pan|ktēnos|dichēloun|hoplēn|kai|onychistēras|dyo|chēlōn|kai|anagon|mērykismon|en|tois|ktēnesin|tauta|phagesthe",
       "literal": "every|animal|splitting|hoof|and|claws|two|of hooves|and|bringing up|cud|in|the|animals|these|you shall eat",
-      "direct": "1:every|2:animal|3:splitting|+:a~Supplied for English syntax|4:hoof|5:and|+:having~Supplied for English syntax|7:two|6:claws|8:of hooves|9:and|10:bringing up|11:cud|12:in|13:the|14:animals|,|15:these|16:you shall eat|.",
+      "direct": "1:every|2:animal|3:splitting|+:a~Supplied for English syntax|4:hoof|5:and|+:having~Supplied for English syntax|7:two|6:claws|8:of hooves|9:and|10:bringing up|11:cud|12:among|13:the|14:animals|,|15:these|16:you shall eat|.",
       "omit": {},
       "morphology": [
         [
@@ -232,7 +232,7 @@
     "mt": {
       "transliteration": "wə|ʾeṯ|ha|ššāp̄ān|kî|maʿălēh|ḡērāh|hûʾ|û|p̄arsāh|lōʾ|yap̄rîs|ṭāmēʾ|hûʾ|lā|ḵem",
       "literal": "and|~Direct object marker|the|rock hyrax|because|bringing up|cud|it|and|hoof|not|it splits|unclean|it|to|you",
-      "direct": "1:and|3:the|4:rock hyrax|,|5:because|8:it|6:bringing up|7:cud|,|9:but|11,12:does not split|+:a~Supplied for English syntax|10:hoof|;|14:it|+:is~Supplied for English syntax|13:unclean|15:to|16:you|.",
+      "direct": "1:and|3:the|4:rock hyrax|,|5:because|8:it|6:brings up|7:cud|,|9:but|11,12:does not split|+:a~Supplied for English syntax|10:hoof|;|14:it|+:is~Supplied for English syntax|13:unclean|15:to|16:you|.",
       "omit": {
         "2": "Direct object marker"
       }
@@ -310,7 +310,7 @@
     "mt": {
       "transliteration": "wə|ʾeṯ|hā|ʾarneḇeṯ|kî|maʿălaṯ|ḡērāh|hîʾ|û|p̄arsāh|lōʾ|hip̄rîsāh|ṭəmēʾāh|hîʾ|lā|ḵem",
       "literal": "and|~Direct object marker|the|hare|because|bringing up|cud|it|and|hoof|not|it split|unclean|it|to|you",
-      "direct": "1:and|3:the|4:hare|,|5:because|8:it|6:bringing up|7:cud|,|9:but|11,12:has not split|+:a~Supplied for English syntax|10:hoof|;|14:it|+:is~Supplied for English syntax|13:unclean|15:to|16:you|.",
+      "direct": "1:and|3:the|4:hare|,|5:because|8:it|6:brings up|7:cud|,|9:but|11,12:has not split|+:a~Supplied for English syntax|10:hoof|;|14:it|+:is~Supplied for English syntax|13:unclean|15:to|16:you|.",
       "omit": {
         "2": "Direct object marker"
       }
@@ -389,7 +389,7 @@
     "mt": {
       "transliteration": "wə|ʾeṯ|ha|ḥăzîr|kî|map̄rîs|parsāh|hûʾ|wə|šōsēaʿ|šesaʿ|parsāh|wə|hûʾ|gērāh|lōʾ|yiggār|ṭāmēʾ|hûʾ|lā|ḵem",
       "literal": "and|~Direct object marker|the|pig|because|splitting|hoof|it|and|cleaving|cleft of|hoof|and|it|cud|not|chews|unclean|it|to|you",
-      "direct": "1:and|3:the|4:pig|,|5:because|8:it|6:splitting|+:a~Supplied for English syntax|7:hoof|9:and|10:cleaving|+:a~Supplied for English syntax|11:cleft of|12:hoof|,|13:but|14:it|16,17:does not chew|15:cud|;|19:it|+:is~Supplied for English syntax|18:unclean|20:to|21:you|.",
+      "direct": "1:and|3:the|4:pig|,|5:because|8:it|6:splits|+:a~Supplied for English syntax|7:hoof|9:and|10:cleaves|+:a~Supplied for English syntax|11:cleft in|+:the~Supplied for English syntax|12:hoof|,|13:but|14:it|16,17:does not chew|15:cud|;|19:it|+:is~Supplied for English syntax|18:unclean|20:to|21:you|.",
       "omit": {
         "2": "Direct object marker"
       }

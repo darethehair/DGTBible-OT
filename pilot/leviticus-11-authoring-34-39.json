@@ -3,7 +3,7 @@
     "mt": {
       "transliteration": "mi|kol|hā|ʾōḵel|ʾăšer|yēʾāḵēl|ʾăšer|yāḇôʾ|ʿālāy|w|mayim|yiṭmāʾ|wə|kol|mašqe|ʾăšer|yiššāṯeh|bə|kol|kəlî|yiṭmāʾ",
       "literal": "from|any|the|food|which|is eaten|which|comes|upon|it|water|shall be unclean|and|any|drink|which|is drunk|in|any|vessel|shall be unclean",
-      "direct": "1:from|2:any|3:the|4:food|5:which|6:is eaten|7:upon which|11:water|8:comes|12:shall be unclean|;|13:and|14:any|15:drink|16:which|17:is drunk|18:in|19:any|20:vessel|21:shall be unclean|.",
+      "direct": "1:from|2:any|3:of the|4:food|5:which|6:is eaten|7:upon which|11:water|8:comes|12:shall be unclean|;|13:and|14:any|15:drink|16:which|17:is drunk|18:in|19:any|20:vessel|21:shall be unclean|.",
       "omit": {
         "9": "Resumptive upon it represented by relative upon which",
         "10": "Resumptive upon it represented by relative upon which"
@@ -125,7 +125,7 @@
     "mt": {
       "transliteration": "wə|ḵol|ʾăšer|yippōl|mi|nniḇlāṯā|m|ʿālāy|w|yiṭmāʾ|tannûr|wə|ḵîrayim|yuttāṣ|ṭəmēʾîm|hēm|û|ṭəmēʾîm|yihyû|lā|ḵem",
       "literal": "and|anything|which|falls|from|carcass|their|upon|it|shall be unclean|oven|and|stove|shall be demolished|unclean|they|and|unclean|shall be|to|you",
-      "direct": "1:and|2:anything|3:upon which|5:from|7:their|6:carcass|4:falls|10:shall be unclean|;|11:oven|12:and|13:stove|14:shall be demolished|;|16:they|+:are~Supplied for English syntax|15:unclean|17:and|19:shall be|18:unclean|20:to|21:you|.",
+      "direct": "1:and|2:anything|3:upon which|+:some~Supplied for English syntax|5:of|7:their|6:carcass|4:falls|10:shall be unclean|;|11:oven|12:and|13:stove|14:shall be demolished|;|16:they|+:are~Supplied for English syntax|15:unclean|17:and|19:shall be|18:unclean|20:to|21:you|.",
       "omit": {
         "8": "Resumptive upon it represented by relative upon which",
         "9": "Resumptive upon it represented by relative upon which"
@@ -134,10 +134,11 @@
     "lxx": {
       "transliteration": "kai|pan|ho|ean|pesēi|apo|tōn|thnēsimaiōn|autōn|ep|auto|akatharton|estai|klibanoi|kai|kythropodes|kathairethēsontai|akatharta|tauta|estin|kai|akatharta|tauta|hymin|esontai",
       "literal": "and|anything|which|conditional|falls|from|the|carcasses|their|upon|it|unclean|shall be|ovens|and|pot stands|shall be demolished|unclean|these|are|and|unclean|these|to you|shall be",
-      "direct": "1:and|2:anything|3:which|6:from|9:their|8:carcasses|5:falls|10:upon|11:it|13:shall be|12:unclean|;|14:ovens|15:and|16:pot stands|17:shall be demolished|;|19:these|20:are|18:unclean|21:and|23:these|25:shall be|22:unclean|24:to you|.",
+      "direct": "1:and|2:anything|3,10:upon which|+:some~Supplied for English syntax|6:of|9:their|8:carcasses|5:falls|13:shall be|12:unclean|;|14:ovens|15:and|16:pot stands|17:shall be demolished|;|19:these|20:are|18:unclean|21:and|23:these|25:shall be|22:unclean|24:to you|.",
       "omit": {
         "4": "Conditional particle",
-        "7": "Article absorbed by possessive"
+        "7": "Article absorbed by possessive",
+        "11": "Resumptive pronoun represented by relative upon which"
       },
       "morphology": [
         [
@@ -349,7 +350,7 @@
     "mt": {
       "transliteration": "wə|ḵî|yippōl|mi|nniḇlāṯā|m|ʿal|kol|zeraʿ|zērûaʿ|ʾăšer|yizzārēaʿ|ṭāhôr|hûʾ",
       "literal": "and|when|falls|from|carcass|their|upon|any|seed|for sowing|which|is sown|clean|it",
-      "direct": "1:and|2:when|4:from|6:their|5:carcass|3:falls|7:upon|8:any|9:seed|10:for sowing|11:which|12:is sown|,|14:it|+:is~Supplied for English syntax|13:clean|.",
+      "direct": "1:and|2:when|+:some~Supplied for English syntax|4:of|6:their|5:carcass|3:falls|7:upon|8:any|9:seed|10:for sowing|11:which|12:is sown|,|14:it|+:is~Supplied for English syntax|13:clean|.",
       "omit": {}
     },
     "lxx": {
@@ -426,7 +427,7 @@
     "mt": {
       "transliteration": "wə|ḵî|yuttan|mayim|ʿal|zeraʿ|wə|nāp̄al|mi|nniḇlāṯā|m|ʿālāy|w|ṭāmēʾ|hûʾ|lā|ḵem",
       "literal": "and|when|is put|water|upon|seed|and|falls|from|carcass|their|upon|it|unclean|it|to|you",
-      "direct": "1:and|2:when|4:water|3:is put|5:upon|6:seed|7:and|9:from|11:their|10:carcass|8:falls|12:upon|13:it|,|15:it|+:is~Supplied for English syntax|14:unclean|16:to|17:you|.",
+      "direct": "1:and|2:when|4:water|3:is put|5:upon|6:seed|7:and|+:some~Supplied for English syntax|9:of|11:their|10:carcass|8:falls|12:upon|13:it|,|15:it|+:is~Supplied for English syntax|14:unclean|16:to|17:you|.",
       "omit": {}
     },
     "lxx": {
@@ -515,7 +516,7 @@
     "mt": {
       "transliteration": "wə|ḵî|yāmûṯ|min|ha|bəhēmā|ʾăšer|hîʾ|lā|ḵem|lə|ʾoḵlā|ha|nnōḡēaʿ|bə|niḇlāṯā|h|yiṭmāʾ|ʿaḏ|hā|ʿereḇ",
       "literal": "and|when|dies|from|the|livestock|which|it|to|you|for|food|the|touching|in|carcass|its|shall be unclean|until|the|evening",
-      "direct": "1:and|2:when|+:one~Supplied for English syntax|4:from|5:the|6:livestock|7:which|8:it|+:is~Supplied for English syntax|9:to|10:you|11:for|12:food|3:dies|,|13:the one|14:touching|17:its|16:carcass|18:shall be unclean|19:until|20:the|21:evening|.",
+      "direct": "1:and|2:when|+:one~Supplied for English syntax|4:from|5:the|6:livestock|7,8:which|+:is~Supplied for English syntax|9:to|10:you|11:for|12:food|3:dies|,|13:the one|14:touching|17:its|16:carcass|18:shall be unclean|19:until|20:the|21:evening|.",
       "omit": {
         "15": "Preposition absorbed by English touch"
       }
@@ -523,7 +524,7 @@
     "lxx": {
       "transliteration": "ean|de|apothanēi|tōn|ktēnōn|ho|estin|hymin|touto|phagein|ho|tōn|thnēsimaiōn|autōn|akathartos|estai|heōs|hesperas",
       "literal": "if|but|dies|the|animals|which|is|to you|this|to eat|the|the|carcasses|their|unclean|shall be|until|evening",
-      "direct": "2:but|1:if|4:one of|5:animals|6:which|7:is|8:to you|10:to eat|3:dies|,|11:the one|+:touching~Participle absent in pinned Greek|14:their|13:carcasses|16:shall be|15:unclean|17:until|18:evening|.",
+      "direct": "2:but|1:if|4:one of the|5:animals|6:which|7:is|8:to you|10:to eat|3:dies|,|11:the one|+:touching~Participle absent in pinned Greek|14:their|13:carcasses|16:shall be|15:unclean|17:until|18:evening|.",
       "omit": {
         "9": "Resumptive demonstrative",
         "12": "Article absorbed by possessive"
