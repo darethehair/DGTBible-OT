@@ -363,6 +363,23 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(lxx.layers.direct.text, /touching her/);
     }
 
+    const levSixteen = verses.find(v => v.id === "mt/wlc/Lev/16/8");
+    if (levSixteen) {
+        const norm = t => t.normalize("NFD").replace(/\p{M}/gu, "");
+        const sources = levSixteen.source_tokens.flatMap(t => t.components).filter(c => norm(c.surface) === "גורל");
+        const words = levSixteen.layers.direct.tokens.filter(t => t.surface === "lot");
+        assert.equal(sources.length, 2);
+        assert.equal(words.length, 2);
+        for (const [i, word] of words.entries()) {
+            const active = highlight(levSixteen, word.id);
+            assert.ok(active.has(sources[i].id));
+            assert.ok(!active.has(sources[1-i].id));
+        }
+        const hands = verses.find(v => v.id === "mt/wlc/Lev/16/21");
+        assert.equal(norm(hands.readings[0].ketiv.surface), "ידו");
+        assert.equal(norm(hands.readings[0].qere.surface), "ידיו");
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
