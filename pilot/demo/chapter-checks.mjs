@@ -569,6 +569,19 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(extra.layers.direct.text, /the basin and its stand/);
     }
 
+    const numbersFive = verses.find(v => v.id === "mt/wlc/Num/5/17");
+    if (numbersFive) {
+        const greek = verses.find(v => v.id === "lxx/swete/Num/5/17");
+        assert.match(numbersFive.layers.direct.text, /holy water/);
+        assert.match(greek.layers.direct.text, /clean living water/);
+        const mtWater = verses.find(v => v.id === "mt/wlc/Num/5/18");
+        const lxxWater = verses.find(v => v.id === "lxx/swete/Num/5/18");
+        assert.match(mtWater.layers.direct.text, /bitter water/);
+        assert.match(lxxWater.layers.direct.text, /water of the test/);
+        const oath = verses.find(v => v.id === "mt/wlc/Num/5/19");
+        assert.match(oath.layers.direct.text, /make her swear/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
