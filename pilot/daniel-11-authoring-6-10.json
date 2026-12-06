@@ -3,13 +3,13 @@
     "mt": {
       "transliteration": "û|lə|qēṣ|šānîm|yiṯḥabbārû|û|ḇaṯ|meleḵ|ha|nneḡeḇ|tāḇôʾ|ʾel|meleḵ|ha|ṣāp̄ôn|la|ʿăśôṯ|mêšārîm|wə|lōʾ|ṯaʿṣōr|kōaḥ|ha|zərôaʿ|wə|lōʾ|yaʿămōḏ|û|zərōʿ|ô|wə|tinnāṯēn|hîʾ|û|məḇîʾê|hā|wə|ha|yyōləḏā|h|û|maḥăziqā|h|bā|ʿittîm",
       "literal": "and|at|end of|years|they will join together|and|daughter of|king of|the|south|will come|to|king of|the|north|to|make|agreements|and|not|she will retain|power of|the|arm|and|not|he will stand|and|arm|his|and|will be given up|she|and|those bringing|her|and|the|one who begot|her|and|one supporting|her|in the|times",
-      "direct": "1:And|2:at|3:the end of|4:years|5:they will join together|,|6:and|7:the daughter of|8:king of|9:the|10:south|11:will come|12:to|13:the king of|14:the|15:north|16:to|17:make|18:agreements|.|19:But|21:she will|20:not|21:retain|22:the power of|23:the|24:arm|,|25:and|27:he will|26:not|27:stand|,|28:nor|30:his|29:arm|.|31:And|33:she|32:will be given up|,|34:and|35:those bringing|36:her|,|37:and|38:the|39:one who begot|40:her|,|41:and|42:the one supporting|43:her|44:in the|45:times|.",
+      "direct": "1:And|2:at|3:the end of|4:years|5:they will join together|,|6:and|7:the daughter of|8:the king of|9:the|10:south|11:will come|12:to|13:the king of|14:the|15:north|16:to|17:make|18:agreements|.|19:But|21:she will|20:not|21:retain|22:the power of|23:the|24:arm|,|25:and|27:he will|26:not|27:stand|,|28:nor|30:his|29:arm|.|31:And|33:she|32:will be given up|,|34:and|35:those bringing|36:her|,|37:and|38:the|39:one who begot|40:her|,|41:and|42:the one supporting|43:her|44:in the|45:times|.",
       "omit": {}
     },
     "lxx": {
       "transliteration": "kai|eis|synteleian|eniautōn|axei|autous|kai|eiseleusetai|basileus|Aigyptou|eis|tēn|basileian|tēn|borra|poiēsasthai|synthēkas|kai|ou|mē|katischysēi|hoti|ho|brachiōn|autou|ou|stēsei|ischyn|kai|ho|brachiōn|autou|narkēsei|kai|tōn|symporeuomenōn|metʼ|autou|kai|menei|eis|hōras",
       "literal": "and|at|completion|of years|he will bring|them|and|will enter|king|of Egypt|into|the|kingdom|the|of the north|to make|agreements|and|not|not|he will prevail|because|the|arm|his|not|will establish|strength|and|the|arm|his|will grow numb|and|of the|ones traveling together|with|him|and|he will remain|for|hours",
-      "direct": "1:And|2:at|3:the completion|4:of years|5:he will bring|6:them|,|7:and|9:the king|10:of Egypt|8:will enter|11:into|12:the|13:kingdom|15:of the north|16:to make|17:agreements|,|18:and|19,20:certainly not|21:will he prevail|,|22:because|25:his|24:arm|27:will|26:not|27:establish|28:strength|,|29:and|32:his|31:arm|33:will grow numb|,|34:and|+:that~Supplied for English syntax|35:of the|36:ones traveling together|37:with|38:him|,|39:and|40:he will remain|41:for|42:hours|.",
+      "direct": "1:And|2:at|3:the completion|4:of years|5:he will bring|6:them|,|7:and|9:the king|10:of Egypt|8:will enter|11:into|12:the|13:kingdom|15:of the north|16:to make|17:agreements|,|18:and|21:he will|19,20:certainly not|21:prevail|,|22:because|25:his|24:arm|27:will|26:not|27:establish|28:strength|,|29:and|32:his|31:arm|33:will grow numb|,|34:and|+:that~Supplied for English syntax|35:of the|36:ones traveling together|37:with|38:him|,|39:and|40:he will remain|41:for|42:hours|.",
       "omit": {
         "14": "Greek attributive article absorbed in English",
         "23": "Article absorbed by possessive",
@@ -330,13 +330,13 @@
     "mt": {
       "transliteration": "wə|ḡam|ʾĕlōhê|hem|ʿim|nəsîḵê|hem|ʿim|kəlê|ḥemdāṯā|m|kesep̄|wə|zāhāḇ|ba|šəḇî|yāḇîʾ|miṣrāyim|wə|hûʾ|šānîm|yaʿămōḏ|mi|mmeleḵ|ha|ṣāp̄ôn",
       "literal": "and|also|gods|their|with|cast images|their|with|vessels of|desire|their|silver|and|gold|in the|captivity|he will bring|to Egypt|and|he|years|will stand|away from|king of|the|north",
-      "direct": "1:And|2:also|4:their|3:gods|5:with|7:their|6:cast images|8:with|11:their|9:vessels|10:of desire|,|12:silver|13:and|14:gold|,|17:he will bring|15:in|16:captivity|18:to Egypt|.|19:and|20:he|22:will refrain|23:from|24:the king of|25:the|26:north|+:for~Supplied for English syntax|21:years|.",
+      "direct": "1:And|2:also|4:their|3:gods|5:with|7:their|6:cast images|8:with|11:their|9:vessels|10:of desire|,|12:silver|13:and|14:gold|,|17:he will bring|15:in|16:captivity|18:to Egypt|.|19:And|20:he|22:will refrain|23:from|24:the king of|25:the|26:north|+:for~Supplied for English syntax|21:years|.",
       "omit": {}
     },
     "lxx": {
       "transliteration": "kai|tous|theous|autōn|katastrepsei|meta|tōn|chōneutōn|autōn|kai|tous|ochlous|autōn|meta|tōn|skeuōn|tōn|epithymēmatōn|autōn|to|argyrion|kai|to|Chrysion|en|aichmalōsiai|apoisousin|eis|Aigypton|kai|estai|etos|basilei|borra",
       "literal": "and|the|gods|their|he will overthrow|with|the|cast images|their|and|the|crowds|their|with|the|vessels|of the|desires|their|the|silver|and|the|gold|in|captivity|they will carry away|to|Egypt|and|there will be|a year|for king|of north",
-      "direct": "1:And|5:he will overthrow|4:their|3:gods|6:with|9:their|8:cast images|,|10:and|13:their|12:crowds|14:with|15:the|16:vessels|17:of|19:their|18:desires|,|20:the|21:silver|22:and|23:the|24:gold|,|25:in|26:captivity|27:they will carry away|28:to|29:Egypt|.|30:and|31:there will be|32:a year|33:for the king|34:of the north|.",
+      "direct": "1:And|5:he will overthrow|4:their|3:gods|6:with|9:their|8:cast images|,|10:and|13:their|12:crowds|14:with|15:the|16:vessels|17:of|19:their|18:desires|,|20:the|21:silver|22:and|23:the|24:gold|,|25:in|26:captivity|27:they will carry away|28:to|29:Egypt|.|30:And|31:there will be|32:a year|33:for the king|34:of the north|.",
       "omit": {
         "2": "Article absorbed by possessive",
         "7": "Article absorbed by possessive",
@@ -573,7 +573,7 @@
     "mt": {
       "transliteration": "w|bn|w|yiṯgārû|wə|ʾāsp̄û|hămôn|ḥăyālîm|rabbîm|û|ḇāʾ|ḇôʾ|wə|šāṭap̄|wə|ʿāḇar|wə|yāšōḇ|w|ytgrw|ʿaḏ|mʿz|h",
       "literal": "and|son|his|will engage in conflict|and|they will gather|a multitude of|forces|many|and|he will come|coming|and|will flood|and|will pass through|and|will return|and|they will engage in conflict|as far as|stronghold|her",
-      "direct": "1:And|3:his|2:son|—|4:they will engage in conflict|5:and|6:they will gather|7:a multitude of|9:many|8:forces|.|10:and|11:he will come|12:indeed|13:and|14:will flood|15:and|16:will pass through|17:and|18:will return|,|19:and|20:they will engage in conflict|21:as far as|23:her|22:stronghold|.",
+      "direct": "1:And|3:his|2:son|—|4:they will engage in conflict|5:and|6:they will gather|7:a multitude of|9:many|8:forces|.|10:And|11:he will come|12:indeed|13:and|14:will flood|15:and|16:will pass through|17:and|18:will return|,|19:and|20:they will engage in conflict|21:as far as|23:her|22:stronghold|.",
       "omit": {},
       "notes": [
         "The written MT reads singular 'his son', plural 'they will engage in conflict', and feminine 'her stronghold'. The pinned reading tradition has 'his sons', later singular 'he will engage in conflict', and 'his stronghold'. The displayed written text and its separate occurrence links are retained."
@@ -582,7 +582,7 @@
     "lxx": {
       "transliteration": "kai|ho|hyios|autou|kai|erethisthēsetai|kai|synaxei|synagōgēn|ochlou|pollou|kai|eiseleusetai|katʼ|autēn|katasyrōn|pareleusetai|kai|epistrepsei|kai|paroxynthēsetai|epi|poly",
       "literal": "and|the|son|his|and|will be provoked|and|will gather|an assembly|of a crowd|great|and|will enter|against|it|sweeping away|will pass through|and|will return|and|will be provoked|to|much",
-      "direct": "1:And|4:his|3:son|6:will be provoked|7:and|8:will gather|9:an assembly|11:great|10:of a crowd|,|12:and|13:will enter|14:against|15:it|,|16:sweeping away|17:will pass through|,|18:and|19:will return|20:and|21:will be provoked|22:to a|23:great extent|.",
+      "direct": "1:And|4:his|3:son|6:will be provoked|7:and|8:will gather|9:an assembly|10:of a|11:great|10:crowd|,|12:and|13:will enter|14:against|15:it|,|16:sweeping away|17:will pass through|,|18:and|19:will return|20:and|21:will be provoked|22:to a|23:great extent|.",
       "omit": {
         "2": "Article absorbed by possessive",
         "5": "Greek resumptive conjunction absorbed in English"

@@ -3,8 +3,10 @@
     "mt": {
       "transliteration": "wə|yaʿaś|ha|bāʾ|ʾēlāy|w|ki|rəṣôn|ô|wə|ʾên|ʿômēḏ|lə|p̄ānāy|w|wə|yaʿămōḏ|bə|ʾereṣ|ha|ṣəḇî|wə|ḵālāh|ḇə|yāḏ|ô",
       "literal": "and|will do|the|one coming|to|him|according to|will|his|and|there is no|one standing|to|face|his|and|will stand|in|land of|the|beauty|and|destruction|in|hand|his",
-      "direct": "1:And|3:the|4:one coming|5:to|6:him|2:will do|7:according to|9:his|8:will|,|10:and|11:there is no|12:one standing|13,14:before|15:his|,|16:and|17:will stand|18:in|19:the land of|20:the|21:beauty|,|22:and|23:destruction|+:will be~Supplied for English syntax|24:in|26:his|25:hand|.",
-      "omit": {}
+      "direct": "1:And|3:the|4:one coming|5:to|6:him|2:will do|7:according to|9:his|8:will|,|10:and|11:there is no|12:one standing|13,14:before|15:him|,|16:and|17:will stand|18:in|19:the land of|21:beauty|,|22:and|23:destruction|+:will be~Supplied for English syntax|24:in|26:his|25:hand|.",
+      "omit": {
+        "20": "Article absorbed by English determiner or possessive"
+      }
     },
     "lxx": {
       "transliteration": "kai|poiēsei|ho|eisporeuomenos|epʼ|auton|kata|to|thelēma|autou|kai|ouk|estai|ho|anthestēkōs|enantion|autou|kai|stēsetai|en|tēi|chōrai|kai|epitelesthēsetai|panta|ta|en|tais|chersin|autou",
@@ -149,7 +151,7 @@
     "mt": {
       "transliteration": "wə|yāśēm|pānāy|w|lā|ḇôʾ|bə|ṯōqep̄|kol|malḵûṯ|ô|wi|yəšārîm|ʿimm|ô|wə|ʿāśā|û|ḇaṯ|ha|nnāšîm|yitten|l|ô|lə|hašḥîṯā|h|wə|lōʾ|ṯaʿămōḏ|wə|lōʾ|l|ô|ṯihyeh",
       "literal": "and|will set|face|his|to|come|with|strength of|all|kingdom|his|and|upright things|with|him|and|he will do|and|daughter of|the|women|he will give|to|him|to|destroy|her|and|not|she will stand|and|not|for|him|she will be",
-      "direct": "1:And|2:will set|4:his|3:face|5:to|6:come|7:with|8:the strength of|9:all|11:his|10:kingdom|,|12:and|13:agreements|14:with|15:him|,|16:and|17:he will carry out|+:the agreements~Object supplied by preceding clause|.|18:And|19:the daughter of|20:the|21:women|22:he will give|23:to|24:him|25:to|26:destroy|27:her|,|28:but|30:she will|29:not|30:stand|,|31:nor|35:she will be|33:for|34:him|.",
+      "direct": "1:And|2:he will set|4:his|3:face|5:to|6:come|7:with|8:the strength of|9:all|11:his|10:kingdom|,|12:and|13:agreements|14:with|15:him|,|16:and|17:he will carry out|+:the agreements~Object supplied by preceding clause|.|18:And|22:he will give|19:the daughter of|20:the|21:women|23:to|24:him|25:to|26:destroy|27:her|,|28:but|30:she will|29:not|30:stand|,|31:nor|35:will she be|33:for|34:him|.",
       "omit": {
         "32": "Negation incorporated into nor"
       },
@@ -160,7 +162,7 @@
     "lxx": {
       "transliteration": "kai|dōsei|to|prosōpon|autou|epelthein|bia|to|ergon|autou|kai|synthēkas|metʼ|autou|poiēsetai|kai|thygatera|anthrōpou|dōsei|autōi|eis|to|phtheirai|autēn|kai|ou|peisetai|kai|ouk|estai",
       "literal": "and|will set|the|face|his|to come upon|by force|the|work|his|and|agreements|with|him|he will make|and|daughter|of a human|will give|to him|for|the|to destroy|her|and|not|she will be persuaded|and|not|she will be",
-      "direct": "1:And|2:will set|5:his|4:face|6:to come upon|7:by force|10:his|9:work|,|11:and|15:he will make|12:agreements|13:with|14:him|,|16:and|19:will give|17:a daughter|18:of a human|20:to him|21:in order|23:to destroy|24:her|,|25:but|27:she will|26:not|27:be persuaded|,|28:and|30:she will|29:not|30:be|.",
+      "direct": "1:And|2:he will set|5:his|4:face|6:to come upon|7:by force|10:his|9:work|,|11:and|15:he will make|12:agreements|13:with|14:him|,|16:and|19:will give|17:a daughter|18:of a human|20:to him|21:in order|23:to destroy|24:her|,|25:but|27:she will|26:not|27:be persuaded|,|28:and|30:she will|29:not|30:be|.",
       "omit": {
         "3": "Article absorbed by possessive",
         "8": "Article absorbed by possessive",
@@ -313,7 +315,7 @@
     "lxx": {
       "transliteration": "kai|dōsei|to|prosōpon|autou|epi|tēn|thalassan|kai|lēpsetai|pollous|kai|epistrepsei|orgēn|oneidismou|autōn|en|horkōi|kata|ton|oneidismon|autou",
       "literal": "and|will set|the|face|his|toward|the|sea|and|will take|many|and|will turn back|anger|of reproach|their|with|an oath|according to|the|reproach|his",
-      "direct": "1:And|2:will set|5:his|4:face|6:toward|7:the|8:sea|9:and|10:will take|11:many|,|12:and|13:will turn back|14:anger|16:their|15:of reproach|17:with|18:an oath|19:according to|22:his|21:reproach|.",
+      "direct": "1:And|2:he will set|5:his|4:face|6:toward|7:the|8:sea|9:and|10:will take|11:many|,|12:and|13:will turn back|14:anger|15:of|16:their|15:reproach|17:with|18:an oath|19:according to|22:his|21:reproach|.",
       "omit": {
         "3": "Article absorbed by possessive",
         "20": "Article absorbed by possessive"
@@ -424,7 +426,7 @@
     "mt": {
       "transliteration": "wə|yāšēḇ|pānāy|w|lə|māʿuzzê|ʾarṣ|ô|wə|niḵšal|wə|nāp̄al|wə|lōʾ|yimmāṣē",
       "literal": "and|will turn|face|his|to|strongholds of|land|his|and|will stumble|and|will fall|and|not|will be found",
-      "direct": "1:And|2:will turn|4:his|3:face|5:to|6:the strongholds of|8:his|7:land|,|9:and|10:will stumble|11:and|12:will fall|,|13:and|15:he will|14:not|15:be found|.",
+      "direct": "1:And|2:he will turn|4:his|3:face|5:to|6:the strongholds of|8:his|7:land|,|9:and|10:will stumble|11:and|12:will fall|,|13:and|15:he will|14:not|15:be found|.",
       "omit": {}
     },
     "lxx": {
@@ -519,7 +521,7 @@
     "mt": {
       "transliteration": "wə|ʿāmaḏ|ʿal|kann|ô|maʿăḇîr|nôḡēś|heḏer|malḵûṯ|û|ḇə|yāmîm|ʾăḥāḏîm|yiššāḇēr|wə|lōʾ|ḇə|ʾappayim|wə|lōʾ|ḇə|milḥāmā",
       "literal": "and|will arise|upon|place|his|one sending through|an oppressor|splendor of|kingdom|and|in|days|few|he will be broken|and|not|in|anger|and|not|in|battle",
-      "direct": "1:And|+:one~Supplied for English syntax|6:one sending through|7:an oppressor|+:through~Supplied for English syntax|8:the splendor of|9:the kingdom|2:will arise|3:in|5:his|4:place|,|10:and|11:in|13:few|12:days|14:he will be broken|,|15:and|16:not|17:in|18:anger|,|19:and|20:not|21:in|22:battle|.",
+      "direct": "1:And|6:one sending|7:an oppressor|+:through~Supplied for English syntax|8:the splendor of|9:the kingdom|2:will arise|3:in|5:his|4:place|,|10:and|11:in|+:a~Supplied for English syntax|13:few|12:days|14:he will be broken|,|15:and|16:not|17:in|18:anger|,|19:and|20:not|21:in|22:battle|.",
       "omit": {},
       "notes": [
         "The oppressor may denote a tax collector or taskmaster."

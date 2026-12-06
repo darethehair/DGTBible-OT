@@ -87,7 +87,7 @@
     "mt": {
       "transliteration": "wə|ʿattāh|ʾĕmeṯ|ʾaggîḏ|lā|ḵ|hinnēh|ʿôḏ|šəlōšāh|məlāḵîm|ʿōməḏîm|lə|pāras|wə|hā|rəḇîʿî|yaʿăšîr|ʿōšer|gāḏôl|mi|kol|û|ḵə|ḥezqāṯ|ô|ḇə|ʿošr|ô|yāʿîr|ha|kkōl|ʾēṯ|malḵûṯ|yāwān",
       "literal": "and|now|truth|I will declare|to|you|behold|still|three|kings|standing|for|Persia|and|the|fourth|will become rich|riches|great|more than|all|and|as|strength|his|in|wealth|his|he will stir up|the|all|~Direct-object marker|kingdom of|Greece",
-      "direct": "1:And|2:now|4:I will declare|3:truth|5:to|6:you|.|7:Behold|,|8:more|9:three|10:kings|11:will arise|12:for|13:Persia|,|14:and|15:the|16:fourth|17:will become rich|+:with~Supplied for English syntax|19:great|18:riches|20:more than|21:all|.|22:And|23:when|25:he|24:becomes strong|26:through|28:his|27:wealth|,|29:he will stir up|30,31:everyone|+:against~English expresses the contextual relationship to Greece|33:the kingdom of|34:Greece|.",
+      "direct": "1:And|2:now|4:I will declare|3:truth|5:to|6:you|.|7:Behold|,|9:three|8:more|10:kings|11:will arise|12:for|13:Persia|,|14:and|15:the|16:fourth|17:will become rich|+:with~Supplied for English syntax|19:great|18:riches|20:more than|21:all|.|22:And|23:when|25:he|24:becomes strong|26:through|28:his|27:wealth|,|29:he will stir up|30,31:everyone|+:against~English expresses the contextual relationship to Greece|33:the kingdom of|34:Greece|.",
       "omit": {
         "32": "Direct-object marker"
       },
@@ -262,13 +262,13 @@
     "mt": {
       "transliteration": "wə|ʿāmaḏ|meleḵ|gibbôr|û|māšal|mimšāl|raḇ|wə|ʿāśā|ki|rəṣôn|ô",
       "literal": "and|will arise|a king|mighty|and|will rule|dominion|great|and|will do|according to|will|his",
-      "direct": "1:And|4:mighty|3:a king|2:will arise|,|5:and|6:will rule|+:with~Supplied for English syntax|8:great|7:dominion|,|9:and|10:will do|11:according to|13:his|12:will|.",
+      "direct": "1:And|+:a~Supplied for English syntax|4:mighty|3:king|2:will arise|,|5:and|6:will rule|+:with~Supplied for English syntax|8:great|7:dominion|,|9:and|10:will do|11:according to|13:his|12:will|.",
       "omit": {}
     },
     "lxx": {
       "transliteration": "kai|stēsetai|basileus|dynatos|kai|kyrieusei|kyreias|pollēs|kai|poiēsei|kathōs|an|boulētai",
       "literal": "and|will arise|a king|mighty|and|will rule|dominion|much|and|will do|as|~Modal particle accompanying subjunctive|he wishes",
-      "direct": "1:And|4:mighty|3:a king|2:will arise|,|5:and|6:will rule|+:with~Supplied for English syntax|8:great|7:dominion|,|9:and|10:will do|11:as|13:he wishes|.",
+      "direct": "1:And|+:a~Supplied for English syntax|4:mighty|3:king|2:will arise|,|5:and|6:will rule|+:with~Supplied for English syntax|8:great|7:dominion|,|9:and|10:will do|11:as|13:he wishes|.",
       "omit": {
         "12": "Modal particle accompanying subjunctive"
       },
@@ -532,9 +532,9 @@
     "lxx": {
       "transliteration": "kai|enischysei|basileian|Aigyptou|kai|eis|ek|tōn|dynastōn|katischysei|auton|kai|dynasteu|sei|dynasteiai|megalēi|hē|dynasteia|autou",
       "literal": "and|will strengthen|kingdom|of Egypt|and|one|from|the|rulers|will overpower|him|and|will rule|+|with dominion|great|the|dominion|his",
-      "direct": "1:And|+:he~Supplied for English syntax|2:will strengthen|3:the kingdom|4:of Egypt|,|5:and|6:one|7:of|8:the|9:rulers|10:will overpower|11:him|,|12:and|19:his|18:dominion|13,14:will rule|16:great|15:with dominion|.",
+      "direct": "1:And|+:he~Supplied for English syntax|2:will strengthen|3:the kingdom|4:of Egypt|,|5:and|6:one|7:of|8:the|9:rulers|10:will overpower|11:him|,|12:and|13,14:he will rule|+:with~Supplied for English syntax|16:great|15:dominion|,|19:his|18:dominion|.",
       "omit": {
-        "17": "Article absorbed by possessive"
+        "17": "Article absorbed by English determiner or possessive"
       },
       "morphology": [
         [
@@ -620,7 +620,8 @@
         null
       ],
       "notes": [
-        "The pinned split δυναστεύ / σει is linked as one verb. The first clause has an implicit subject and an accusative kingdom of Egypt."
+        "The pinned split δυναστεύ / σει is linked as one verb. The first clause has an implicit subject and an accusative kingdom of Egypt.",
+        "The last nominative phrase 'his dominion' is syntactically difficult; it is retained as an appended phrase."
       ]
     },
     "mapping_relation": "partial",

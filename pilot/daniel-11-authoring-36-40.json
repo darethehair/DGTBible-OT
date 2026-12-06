@@ -178,7 +178,7 @@
     "lxx": {
       "transliteration": "kai|epi|tous|theous|tōn|paterōn|autou|ou|mē|pronoēthēi|kai|en|epithymiai|gynaikos|ou|mē|pronoēthēi|hoti|en|panti|hypsōthēsetai|kai|hypotagēsetai|autōi|ethnē|ischyra",
       "literal": "and|for|the|gods|of the|fathers|his|not|not|he will have regard|and|in|desire|of a woman|not|not|he will have regard|because|in|everything|he will be exalted|and|will be subjected|to him|nations|strong",
-      "direct": "1:And|10:he will|8,9:certainly not|10:have regard|2:for|3:the|4:gods|5:of|7:his|6:fathers|,|11:and|17:he will|15,16:certainly not|17:have regard|12:in|13:desire|14:of a woman|,|18:because|21:he will be exalted|19:in|20:everything|,|22:and|26:strong|25:nations|23:will be subjected|24:to him|.",
+      "direct": "1:And|10:he will|8,9:certainly not|10:have regard|2:for|3:the|4:gods|5:of|7:his|6:fathers|,|11:and|17:he will|15,16:certainly not|17:have regard|12:for|13:the desire|14:of a woman|,|18:because|21:he will be exalted|19:in|20:everything|,|22:and|26:strong|25:nations|23:will be subjected|24:to him|.",
       "omit": {},
       "morphology": [
         [
@@ -299,8 +299,12 @@
     "mt": {
       "transliteration": "wə|le|ʾĕlōah|māʿuzzîm|ʿal|kann|ô|yəḵabbēḏ|wə|le|ʾĕlôah|ʾăšer|lōʾ|yəḏāʿu|hû|ʾăḇōṯāy|w|yəḵabbēḏ|bə|zāhāḇ|û|ḇə|ḵesep̄|û|ḇə|ʾeḇen|yəqārāh|û|ḇa|ḥămuḏôṯ",
       "literal": "and|for|god of|strongholds|upon|place|his|he will honor|and|a|god|whom|not|knew|him|fathers|his|he will honor|with|gold|and|with|silver|and|with|stone|precious|and|with the|desirable things",
-      "direct": "1:But|8:he will honor|2:for|3:the god of|4:strongholds|5:in|7:his|6:place|,|9:and|10:a|11:god|12:whom|17:his|16:fathers|13:not|14:knew|15:him|,|18:he will honor|19:with|20:gold|21:and|22:with|23:silver|24:and|25:with|27:precious|26:stone|28:and|29:with the|30:desirable things|.",
-      "omit": {},
+      "direct": "1:But|8:he will honor|3:the god of|4:strongholds|5:in|7:his|6:place|,|9:and|11:a god|12:whom|17:his|16:fathers|14:did|13:not|14:know|,|18:he will honor|19:with|20:gold|21:and|22:with|23:silver|24:and|25:with|27:precious|26:stone|28:and|29:with the|30:desirable things|.",
+      "omit": {
+        "2": "Object governed by honor",
+        "10": "Object governed by honor",
+        "15": "Resumptive object suffix expressed by the relative pronoun"
+      },
       "notes": [
         "The Hebrew construction of the opening clause is difficult; the god of strongholds is retained."
       ]
@@ -308,7 +312,7 @@
     "lxx": {
       "transliteration": "epi|ton|topon|autou|kinēsei|kai|theon|hon|ouk|egnōsan|hoi|pateres|autou|timēsei|en|chrysiōi|kai|argyriōi|kai|lithōi|polytelei|kai|en|epithymēmasi",
       "literal": "upon|the|place|his|he will move|and|a god|whom|not|knew|the|fathers|his|he will honor|with|gold|and|silver|and|stone|costly|and|with|desirable things",
-      "direct": "5:He will move|1:to|4:his|3:place|,|6:and|7:a god|8:whom|13:his|12:fathers|9:not|10:knew|,|14:he will honor|15:with|16:gold|17:and|18:silver|19:and|21:costly|20:stone|22:and|23:with|24:desirable things|.",
+      "direct": "5:He will move|1:to|4:his|3:place|,|6:and|7:a god|8:whom|13:his|12:fathers|10:did|9:not|10:know|,|14:he will honor|15:with|16:gold|17:and|18:silver|19:and|21:costly|20:stone|22:and|23:with|24:desirable things|.",
       "omit": {
         "2": "Article absorbed by possessive",
         "11": "Article absorbed by possessive"
@@ -424,7 +428,7 @@
     "mt": {
       "transliteration": "wə|ʿāśā|lə|miḇṣərê|māʿuzzîm|ʿim|ʾĕlôah|nēḵār|ʾăšer|hkyr|yarbeh|ḵāḇôḏ|wə|himšîlā|m|bā|rabbîm|wa|ʾăḏāmāh|yəḥallēq|bi|məḥîr",
       "literal": "and|he will act|against|fortresses of|strongholds|with|a god|foreign|whom|he recognized|he will increase|honor|and|he will cause to rule|them|over the|many|and|land|he will divide|for|a price",
-      "direct": "1:And|2:he will act|3:against|4:the fortresses of|5:strongholds|6:with|8:foreign|7:a god|;|9:whom|10:he recognized|11:he will increase|12:honor|,|13:and|14:he will cause to rule|15:them|16:over the|17:many|,|18:and|20:he will divide|19:land|21:for|22:a price|.",
+      "direct": "1:And|2:he will act|3:against|4:the fortresses of|5:strongholds|6:with|+:a~Supplied for English syntax|8:foreign|7:god|;|9:whom|10:he recognized|11:he will increase|12:honor|,|13:and|14:he will cause to rule|15:them|16:over the|17:many|,|18:and|20:he will divide|19:land|21:for|22:a price|.",
       "omit": {},
       "notes": [
         "The written unpointed הכיר and the difficult relative clause are retained; the referents of the relative and plural suffix are not specified."
@@ -433,7 +437,7 @@
     "lxx": {
       "transliteration": "poiēsei|poleōn|kai|eis|ochyrōma|ischyron|hēxei|meta|theou|allotriou|hou|ean|epignōi|plēthynei|doxan|kai|katakyrieusei|autou|epi|poly|kai|chōran|apomeriei|eis|dōrean",
       "literal": "he will act|of cities|and|into|a fortress|strong|he will come|with|a god|foreign|whom|~Conditional particle|he recognizes|he will increase|glory|and|will dominate|him|to|much|and|country|he will apportion|for|a gift",
-      "direct": "1:He will act|2:of cities|,|3:and|7:he will come|4:into|6:strong|5:a fortress|8:with|10:foreign|9:a god|;|11:whom|13:he recognizes|14:he will increase|15:glory|,|16:and|17:will dominate|18:him|19,20:greatly|,|21:and|23:he will apportion|22:country|24:for|25:a gift|.",
+      "direct": "1:He will act|2:of cities|,|3:and|7:he will come|4:into|+:a~Supplied for English syntax|6:strong|5:fortress|8:with|+:a~Supplied for English syntax|10:foreign|9:god|;|11:whom|13:he recognizes|14:he will increase|15:glory|,|16:and|17:will dominate|18:him|19,20:greatly|,|21:and|23:he will apportion|22:country|24:for|25:a gift|.",
       "omit": {
         "12": "Conditional particle"
       },
@@ -555,7 +559,7 @@
     "mt": {
       "transliteration": "û|ḇə|ʿēṯ|qēṣ|yiṯnaggaḥ|ʿimm|ô|meleḵ|ha|nneḡeḇ|wə|yiśtāʿēr|ʿālāy|w|meleḵ|ha|ṣāp̄ôn|bə|reḵeḇ|û|ḇə|p̄ārāšîm|û|ḇā|ʾŏniyyôṯ|rabbôṯ|û|ḇāʾ|ḇa|ʾărāṣôṯ|wə|šāṭap̄|wə|ʿāḇar",
       "literal": "and|in|time of|end|will butt against|with|him|king of|the|south|and|will storm|against|him|king of|the|north|with|chariots|and|with|horsemen|and|with the|ships|many|and|will come|into the|lands|and|will overflow|and|will pass through",
-      "direct": "1:And|2:in|3:the time of|4:the end|8:the king of|9:the|10:south|5:will butt against|6:with|7:him|,|11:and|15:the king of|16:the|17:north|12:will storm|13:against|14:him|18:with|19:chariots|20:and|21:with|22:horsemen|23:and|24:with|26:many|25:ships|,|27:and|28:will come|29:into the|30:lands|31:and|32:will overflow|33:and|34:will pass through|.",
+      "direct": "1:And|2:in|3:the time of|4:the end|8:the king of|9:the|10:south|5:will clash|6:with|7:him|,|11:and|15:the king of|16:the|17:north|12:will storm|13:against|14:him|18:with|19:chariots|20:and|21:with|22:horsemen|23:and|24:with|26:many|25:ships|,|27:and|28:will come|29:into the|30:lands|31:and|32:will overflow|33:and|34:will pass through|.",
       "omit": {}
     },
     "lxx": {

@@ -9,7 +9,7 @@
     "lxx": {
       "transliteration": "kai|katanalōsousin|auton|merimnai|autou|kai|apostrepsousin|auton|kai|pareleusontai|kai|katasyriei|kai|pesountai|traumatiai|polloi",
       "literal": "and|will consume|him|cares|his|and|will turn away|him|and|will pass through|and|will sweep away|and|will fall|wounded|many",
-      "direct": "1:And|5:his|4:cares|2:will consume|3:him|,|6:and|7:will turn away|8:him|9:and|10:will pass through|11:and|12:will sweep away|,|13:and|16:many|15:wounded|14:will fall|.",
+      "direct": "1:And|5:his|4:cares|2:will consume|3:him|,|6:and|7:will turn|8:him|7:away|9:and|10:will pass through|11:and|12:will sweep away|,|13:and|16:many|15:wounded|14:will fall|.",
       "omit": {},
       "morphology": [
         [
@@ -93,7 +93,7 @@
     "mt": {
       "transliteration": "û|šnê|hem|ha|mməlāḵîm|ləḇāḇā|m|lə|mērāʿ|wə|ʿal|šulḥān|ʾeḥāḏ|kāzāḇ|yəḏabbērû|wə|lōʾ|ṯiṣlāḥ|kî|ʿôḏ|qēṣ|la|mmôʿēḏ",
       "literal": "and|two of|them|the|kings|heart|their|to|evil|and|at|a table|one|a lie|they will speak|and|not|it will succeed|because|still|an end|for the|appointed time",
-      "direct": "1:And|2,3:both|4:the|5:kings|,|7:their|6:heart|+:will be~Supplied for English syntax|8:inclined to|9:evil|,|10:and|11:at|13:one|12:table|15:they will speak|14:a lie|,|16:but|18:it will|17:not|18:succeed|,|19:because|20:still|+:the~Supplied for English syntax|21:an end|+:is~Supplied for English syntax|22:for the|23:appointed time|.",
+      "direct": "1:And|2,3:both|4:the|5:kings|,|7:their|6:heart|+:will be~Supplied for English syntax|8:inclined to|9:evil|,|10:and|11:at|13:one|12:table|15:they will speak|14:a lie|,|16:but|18:it will|17:not|18:succeed|,|19:because|21:the end|+:is~Supplied for English syntax|20:still|22:for the|23:appointed time|.",
       "omit": {}
     },
     "lxx": {
@@ -208,13 +208,13 @@
     "mt": {
       "transliteration": "wə|yāšōḇ|ʾarṣ|ô|bi|rəḵûš|gāḏôl|û|ləḇāḇ|ô|ʿal|bərîṯ|qōḏeš|wə|ʿāśā|wə|šāḇ|lə|ʾarṣ|ô",
       "literal": "and|will return|land|his|with|possessions|great|and|heart|his|against|covenant of|holiness|and|he will act|and|will return|to|land|his",
-      "direct": "1:And|2:will return|+:to~Supplied for English syntax|4:his|3:land|5:with|7:great|6:possessions|,|8:and|10:his|9:heart|+:will be~Supplied for English syntax|11:against|12:the covenant of|13:holiness|,|14:and|15:he will act|16:and|17:will return|18:to|20:his|19:land|.",
+      "direct": "1:And|2:he will return|+:to~Supplied for English syntax|4:his|3:land|5:with|7:great|6:possessions|,|8:and|10:his|9:heart|+:will be~Supplied for English syntax|11:against|12:the covenant of|13:holiness|,|14:and|15:he will act|16:and|17:will return|18:to|20:his|19:land|.",
       "omit": {}
     },
     "lxx": {
       "transliteration": "kai|epistrepsei|epi|tēn|chōran|autou|en|chrēmasi|pollois|kai|hē|kardia|autou|epi|tēn|diathēkēn|tou|hagiou|poiēsei|kai|epistrepsei|epi|tēn|chōran|autou",
       "literal": "and|will return|to|the|country|his|with|possessions|many|and|the|heart|his|against|the|covenant|of the|holy one|will act|and|will return|to|the|country|his",
-      "direct": "1:And|2:will return|3:to|6:his|5:country|7:with|9:many|8:possessions|,|10:and|13:his|12:heart|+:will be~Supplied for English syntax|14:against|15:the|16:covenant|17:of the|18:holy one|,|19:he will act|20:and|21:will return|22:to|25:his|24:country|.",
+      "direct": "1:And|2:he will return|3:to|6:his|5:country|7:with|9:many|8:possessions|,|10:and|13:his|12:heart|+:will be~Supplied for English syntax|14:against|15:the|16:covenant|17:of the|18:holy one|,|19:he will act|20:and|21:will return|22:to|25:his|24:country|.",
       "omit": {
         "4": "Article absorbed by possessive",
         "11": "Article absorbed by possessive",
@@ -426,7 +426,7 @@
     "lxx": {
       "transliteration": "kai|hēxousi|Rhōmaioi|kai|exōsousin|auton|kai|embrimēsontai|autōi|kai|epistrepsei|kai|orgisthēsontai|epi|tēn|diathēkēn|tou|hagiou|kai|poiēsei|kai|epistrepsei|kai|dianoēthēsetai|epʼ|autous|anthʼ|ōn|enkatelipon|tēn|diathēkēn|tou|hagiou",
       "literal": "and|will come|Romans|and|will drive out|him|and|will be indignant|at him|and|will return|and|will become angry|against|the|covenant|of the|holy one|and|will act|and|will return|and|will consider|concerning|them|because|of which|they abandoned|the|covenant|of the|holy one",
-      "direct": "1:And|3:Romans|2:will come|4:and|5:will drive out|6:him|7:and|8:will be indignant|9:at him|,|10:and|11:will return|12:and|13:they will become angry|14:against|15:the|16:covenant|17:of the|18:holy one|19:and|20:will act|,|21:and|22:will return|23:and|24:will consider|25:concerning|26:them|27,28:because|29:they abandoned|30:the|31:covenant|32:of the|33:holy one|.",
+      "direct": "1:And|3:Romans|2:will come|4:and|5:will drive|6:him|5:out|7:and|8:will be indignant|9:at him|,|10:and|11:he will return|12:and|13:they will become angry|14:against|15:the|16:covenant|17:of the|18:holy one|19:and|20:will act|,|21:and|22:will return|23:and|24:will consider|25:concerning|26:them|27,28:because|29:they abandoned|30:the|31:covenant|32:of the|33:holy one|.",
       "omit": {},
       "morphology": [
         [

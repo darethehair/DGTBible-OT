@@ -3,13 +3,13 @@
     "mt": {
       "transliteration": "wə|yiṯmarmar|meleḵ|ha|nneḡeḇ|wə|yāṣāʾ|wə|nilḥam|ʿimm|ô|ʿim|meleḵ|ha|ṣāp̄ôn|wə|heʿĕmîḏ|hāmôn|rāḇ|wə|nittan|he|hāmôn|bə|yāḏ|ô",
       "literal": "and|will become enraged|king of|the|south|and|will go out|and|will fight|with|him|with|king of|the|north|and|he will raise|a multitude|great|and|will be given|the|multitude|into|hand|his",
-      "direct": "1:And|3:the king of|4:the|5:south|2:will become enraged|,|6:and|7:will go out|8:and|9:will fight|10:with|11:him|,|12:with|13:the king of|14:the|15:north|,|16:and|17:he will raise|19:great|18:a multitude|,|20:and|22:the|23:multitude|21:will be given|24:into|26:his|25:hand|.",
+      "direct": "1:And|3:the king of|4:the|5:south|2:will become enraged|,|6:and|7:will go out|8:and|9:will fight|10:with|11:him|,|12:with|13:the king of|14:the|15:north|,|16:and|17:he will raise|+:a~Supplied for English syntax|19:great|18:multitude|,|20:and|22:the|23:multitude|21:will be given|24:into|26:his|25:hand|.",
       "omit": {}
     },
     "lxx": {
       "transliteration": "kai|orgisthēsetai|basileus|Aigyptou|kai|exeleusetai|kai|polemēsei|meta|basileōs|borra|kai|stēsei|ochlon|polyn|kai|paradothēsetai|hē|synagōgē|eis|tas|cheiras|autou",
       "literal": "and|will become angry|king|of Egypt|and|will go out|and|will wage war|with|king|of north|and|will raise|a crowd|great|and|will be handed over|the|assembly|into|the|hands|his",
-      "direct": "1:And|3:the king|4:of Egypt|2:will become angry|5:and|6:will go out|7:and|8:will wage war|9:with|10:the king|11:of the north|,|12:and|13:will raise|15:great|14:a crowd|,|16:and|18:the|19:assembly|17:will be handed over|20:into|23:his|22:hands|.",
+      "direct": "1:And|3:the king|4:of Egypt|2:will become angry|5:and|6:will go out|7:and|8:will wage war|9:with|10:the king|11:of the north|,|12:and|13:will raise|+:a~Supplied for English syntax|15:great|14:crowd|,|16:and|18:the|19:assembly|17:will be handed over|20:into|23:his|22:hands|.",
       "omit": {
         "21": "Article absorbed by possessive"
       },
@@ -210,13 +210,13 @@
     "mt": {
       "transliteration": "wə|šāḇ|meleḵ|ha|ṣāp̄ôn|wə|heʿĕmîḏ|hāmôn|raḇ|min|hā|riʾšôn|û|lə|qēṣ|hā|ʿittîm|šānîm|yāḇôʾ|ḇôʾ|bə|ḥayil|gāḏôl|û|ḇi|rəḵûš|rāḇ",
       "literal": "and|will return|king of|the|north|and|will raise|a multitude|great|than|the|first|and|at|end of|the|times|years|he will come|coming|with|a force|great|and|with|possessions|many",
-      "direct": "1:And|3:the king of|4:the|5:north|2:will return|,|6:and|7:will raise|8:a multitude|9:greater|10:than|11:the|12:first|,|13:and|14:at|15:the end of|16:the|17:times|,|18:years|,|19:he will come|20:indeed|21:with|23:great|22:a force|24:and|25:with|27:many|26:possessions|.",
+      "direct": "1:And|3:the king of|4:the|5:north|2:will return|,|6:and|7:will raise|8:a multitude|9:greater|10:than|11:the|12:first|,|13:and|14:at|15:the end of|16:the|17:times|,|18:years|,|19:he will come|20:indeed|21:with|+:a~Supplied for English syntax|23:great|22:force|24:and|25:with|27:many|26:possessions|.",
       "omit": {}
     },
     "lxx": {
       "transliteration": "kai|epistrepsei|basileus|borra|kai|synaxei|poleōs|synagōgēn|meizona|para|tēn|prōtēn|kata|synteleian|kairou|eniautou|kai|eiseleusetai|eis|autēn|epʼ|auton|en|ochlōi|pollōi|kai|en|chrēmasi|pollois",
       "literal": "and|will return|king|of north|and|will gather|of a city|an assembly|greater|than|the|first|at|completion|of a time|of a year|and|will enter|into|it|against|him|with|a crowd|great|and|with|possessions|many",
-      "direct": "1:And|3:the king|4:of the north|2:will return|,|5:and|6:will gather|8:an assembly|7:of a city|9:greater|10:than|11:the|12:first|,|13:at|14:the completion|15:of a time|16:of a year|,|17:and|18:will enter|19:into|20:it|21:against|22:him|23:with|25:great|24:a crowd|26:and|27:with|29:many|28:possessions|.",
+      "direct": "1:And|3:the king|4:of the north|2:will return|,|5:and|6:will gather|8:an assembly|7:of a city|9:greater|10:than|11:the|12:first|,|13:at|14:the completion|15:of a time|16:of a year|,|17:and|18:will enter|19:into|20:it|21:against|22:him|23:with|+:a~Supplied for English syntax|25:great|24:crowd|26:and|27:with|29:many|28:possessions|.",
       "omit": {},
       "morphology": [
         [
@@ -491,7 +491,7 @@
     "lxx": {
       "transliteration": "kai|epeleusetai|basileus|borra|kai|epistrepsei|ta|dorata|autou|kai|lēpsetai|tēn|polin|tēn|ochyran|kai|hoi|brachiones|basileōs|Aigyptou|stēsontai|meta|tōn|dynastōn|autou|kai|ouk|estai|autōi|ischys|eis|to|antistēnai|autōi",
       "literal": "and|will come upon|king|of north|and|will turn back|the|spears|his|and|will take|the|city|the|strong|and|the|arms|of king|of Egypt|will stand|with|the|rulers|his|and|not|will be|to him|strength|for|the|to resist|him",
-      "direct": "1:And|3:the king|4:of the north|2:will come upon|,|5:and|6:will turn back|9:his|8:spears|,|10:and|11:will take|12:the|15:strong|13:city|,|16:and|17:the|18:arms|19:of the king|20:of Egypt|21:will stand|22:with|25:his|24:rulers|,|26:and|27:no|30:strength|28:will be|29:his|31:for|33:to resist|34:him|.",
+      "direct": "1:And|3:the king|4:of the north|2:will advance|,|5:and|6:will turn back|9:his|8:spears|,|10:and|11:will take|12:the|15:strong|13:city|,|16:and|17:the|18:arms|19:of the king|20:of Egypt|21:will stand|22:with|25:his|24:rulers|,|26:and|29:he|28:will have|27:no|30:strength|31:to|33:resist|34:him|.",
       "omit": {
         "7": "Article absorbed by possessive",
         "14": "Greek attributive article absorbed in English",

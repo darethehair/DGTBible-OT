@@ -3,13 +3,15 @@
     "mt": {
       "transliteration": "û|ḇāʾ|bə|ʾereṣ|ha|ṣəḇî|wə|rabbôṯ|yikkāšēlû|wə|ʾēlleh|yimmālṭû|mi|yāḏ|ô|ʾĕḏôm|û|môʾāḇ|wə|rēʾšîṯ|bənê|ʿammôn",
       "literal": "and|will come|into|land of|the|beauty|and|many|will stumble|and|these|will escape|from|hand|his|Edom|and|Moab|and|the first of|sons of|Ammon",
-      "direct": "1:And|2:will come|3:into|4:the land of|5:the|6:beauty|7:and|8:many|9:will stumble|,|10:but|11:these|12:will escape|13:from|15:his|14:hand|:|16:Edom|17:and|18:Moab|19:and|20:the foremost of|21:the sons of|22:Ammon|.",
-      "omit": {}
+      "direct": "1:And|2:he will come|3:into|4:the land of|6:beauty|,|7:and|8:many|9:will stumble|,|10:but|11:these|12:will escape|13:from|15:his|14:hand|:|16:Edom|17:and|18:Moab|19:and|20:the foremost of|21:the sons of|22:Ammon|.",
+      "omit": {
+        "5": "Article absorbed by English determiner or possessive"
+      }
     },
     "lxx": {
       "transliteration": "kai|epeleusetai|eis|tēn|chōran|mou|kai|pollai|skandalisthēsontai|kai|hautai|sōthēsontai|apo|cheiros|autou|Edōm|kai|Mōab|kai|kephalaion|hyiōn|Ammōn",
       "literal": "and|will come upon|into|the|country|my|and|many|will be caused to stumble|and|these|will be saved|from|hand|his|Edom|and|Moab|and|head|of sons|of Ammon",
-      "direct": "1:And|2:will come upon|3:into|6:my|5:country|,|7:and|8:many|9:will be caused to stumble|,|10:and|11:these|12:will be saved|13:from|15:his|14:hand|:|16:Edom|17:and|18:Moab|19:and|20:the head|21:of the sons|22:of Ammon|.",
+      "direct": "1:And|2:he will advance|3:into|6:my|5:country|,|7:and|8:many|9:will be caused to stumble|,|10:and|11:these|12:will be saved|13:from|15:his|14:hand|:|16:Edom|17:and|18:Moab|19:and|20:the head|21:of the sons|22:of Ammon|.",
       "omit": {
         "4": "Article absorbed by possessive"
       },
@@ -201,13 +203,13 @@
     "mt": {
       "transliteration": "û|māšal|bə|miḵmannê|ha|zzāhāḇ|wə|ha|kesep̄|û|ḇə|ḵol|ḥămuḏôṯ|miṣrāyim|wə|luḇîm|wə|ḵušîm|bə|miṣʿāḏāy|w",
       "literal": "and|will rule|over|treasures of|the|gold|and|the|silver|and|over|all|desirable things of|Egypt|and|Libyans|and|Cushites|in|steps|his",
-      "direct": "1:And|2:will rule|3:over|4:the treasures of|5:the|6:gold|7:and|8:the|9:silver|10:and|11:over|12:all|13:desirable things of|14:Egypt|,|15:and|16:Libyans|17:and|18:Cushites|+:will be~Supplied for English syntax|19:in|21:his|20:steps|.",
+      "direct": "1:And|2:he will rule|3:over|4:the treasures of|5:the|6:gold|7:and|8:the|9:silver|10:and|11:over|12:all|13:desirable things of|14:Egypt|,|15:and|16:Libyans|17:and|18:Cushites|+:will be~Supplied for English syntax|19:in|21:his|20:steps|.",
       "omit": {}
     },
     "lxx": {
       "transliteration": "kai|kratēsei|tou|topou|tou|chrysiou|kai|tou|topou|tou|argyriou|kai|pasēs|tēs|epithymias|Aigyptou|kai|Libyes|kai|Aithiopes|esontai|en|tōi|ochlōi|autou",
       "literal": "and|will control|the|place|of the|gold|and|the|place|of the|silver|and|all|the|desire|of Egypt|and|Libyans|and|Ethiopians|will be|in|the|crowd|his",
-      "direct": "1:And|2:will control|3:the|4:place|5:of the|6:gold|7:and|8:the|9:place|10:of the|11:silver|12:and|13:all|14:the|15:desire|16:of Egypt|,|17:and|18:Libyans|19:and|20:Ethiopians|21:will be|22:in|25:his|24:crowd|.",
+      "direct": "1:And|2:he will control|3:the|4:place|5:of the|6:gold|7:and|8:the|9:place|10:of the|11:silver|12:and|13:all|14:the|15:desire|16:of Egypt|,|17:and|18:Libyans|19:and|20:Ethiopians|21:will be|22:in|25:his|24:crowd|.",
       "omit": {
         "23": "Article absorbed by possessive"
       },
@@ -434,7 +436,7 @@
     "lxx": {
       "transliteration": "kai|stēsei|autou|tēn|skēnēn|tote|ana|meson|tōn|thalassōn|kai|tou|orous|tēs|thelēseōs|tou|hagiou|kai|hēxei|hōra|tēs|synteleias|autou|kai|ouk|estai|boēthōn|autōi",
       "literal": "and|will set|his|the|tent|then|between|midst|of the|seas|and|the|mountain|of the|will|of the|holy one|and|will come|hour|of the|completion|his|and|not|will be|one helping|him",
-      "direct": "1:And|6:then|2:will set|3:his|5:tent|7,8:between|9:of the|10:seas|11:and|12:the|13:mountain|14:of the|15:will|16:of the|17:holy one|,|18:and|20:the hour|21:of|23:his|22:completion|19:will come|,|24:and|26:there will|25:not|26:be|27:one helping|28:him|.",
+      "direct": "1:And|6:then|2:he will set|3:his|5:tent|7,8:between|9:the|10:seas|11:and|12:the|13:mountain|14:of the|15:will|16:of the|17:holy one|,|18:and|20:the hour|21:of|23:his|22:completion|19:will come|,|24:and|26:there will|25:not|26:be|27:one helping|28:him|.",
       "omit": {
         "4": "Article absorbed by possessive"
       },

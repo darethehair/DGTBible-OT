@@ -183,7 +183,7 @@
     "lxx": {
       "transliteration": "kai|meta|tēs|diathēkēs|kai|dēmou|syntagentos|metʼ|autou|poiēsei|pseudos|kai|epi|ethnos|ischyron|en|oligostōi|ethnei",
       "literal": "and|after|the|covenant|and|a people|having been organized|with|him|he will do|falsehood|and|against|a nation|strong|with|very small|a nation",
-      "direct": "1:And|2:after|3:the|4:covenant|5:and|6:a people|7:having been organized|8:with|9:him|,|10:he will practice|11:falsehood|,|12:and|13:against|15:strong|14:a nation|16:with|17:a very small|18:nation|.",
+      "direct": "1:And|2:after|3:the|4:covenant|5:and|6:a people|7:having been organized|8:with|9:him|,|10:he will practice|11:falsehood|,|12:and|13:against|+:a~Supplied for English syntax|15:strong|14:nation|16:with|17:a very small|18:nation|.",
       "omit": {},
       "morphology": [
         [
@@ -275,13 +275,13 @@
     "mt": {
       "transliteration": "bə|šalwāh|û|ḇə|mišmannê|məḏînāh|yāḇôʾ|wə|ʿāśā|ʾăšer|lōʾ|ʿāśû|ʾăḇōṯāy|w|wa|ʾăḇôṯ|ʾăḇōṯāy|w|bizzāh|wə|šālāl|û|rəḵûš|lā|hem|yiḇzôr|wə|ʿal|miḇṣārîm|yəḥaššēḇ|maḥšəḇōṯāy|w|wə|ʿaḏ|ʿēṯ",
       "literal": "in|security|and|in|richest parts of|a province|he will come|and|will do|what|not|did|fathers|his|and|fathers of|fathers|his|plunder|and|spoil|and|possessions|to|them|he will scatter|and|against|fortresses|he will devise|plans|his|and|until|a time",
-      "direct": "1:In|2:security|3:and|4:in|5:the richest parts of|6:a province|7:he will come|,|8:and|9:will do|10:what|14:his|13:fathers|11:not|12:did|,|15:nor|16:the fathers of|18:his|17:fathers|.|19:plunder|20:and|21:spoil|22:and|23:possessions|26:he will scatter|24:to|25:them|,|27:and|28:against|29:fortresses|30:he will devise|32:his|31:plans|,|33:and|34:until|35:a time|.",
+      "direct": "1:In|2:security|3:and|4:in|5:the richest parts of|6:a province|7:he will come|,|8:and|9:will do|10:what|14:his|13:fathers|12:did|11:not|+:do~Supplied for English syntax|,|15:nor|16:the fathers of|18:his|17:fathers|.|19:Plunder|20:and|21:spoil|22:and|23:possessions|26:he will scatter|24:to|25:them|,|27:and|28:against|29:fortresses|30:he will devise|32:his|31:plans|,|33:and|34:until|35:a time|.",
       "omit": {}
     },
     "lxx": {
       "transliteration": "exapina|erēmōsei|polin|kai|poiēsei|hosa|ouk|epoiēsan|hoi|pateres|autou|oude|hoi|pateres|tōn|paterōn|autou|pronomēn|kai|skyla|kai|chrēmata|autois|dōsei|kai|epi|tēn|polin|tēn|ischyran|dianoēthēsetai|kai|hoi|logismoi|autou|eis|matēn",
       "literal": "suddenly|he will devastate|a city|and|will do|whatever|not|did|the|fathers|his|nor|the|fathers|of the|fathers|his|booty|and|spoils|and|possessions|to them|he will give|and|against|the|city|the|strong|he will devise|and|the|plans|his|for|nothing",
-      "direct": "1:Suddenly|2:he will devastate|3:a city|,|4:and|5:will do|6:whatever|11:his|10:fathers|7:not|8:did|,|12:nor|13:the|14:fathers|15:of|17:his|16:fathers|.|18:booty|19:and|20:spoils|21:and|22:possessions|24:he will give|23:to them|,|25:and|26:against|27:the|30:strong|28:city|31:he will devise|,|32:and|35:his|34:plans|+:will be~Supplied for English syntax|36,37:in vain|.",
+      "direct": "1:Suddenly|2:he will devastate|3:a city|,|4:and|5:will do|6:whatever|11:his|10:fathers|8:did|7:not|+:do~Supplied for English syntax|,|12:nor|13:the|14:fathers|15:of|17:his|16:fathers|.|18:Booty|19:and|20:spoils|21:and|22:possessions|24:he will give|23:to them|,|25:and|26:against|27:the|30:strong|28:city|31:he will devise|,|32:and|35:his|34:plans|+:will be~Supplied for English syntax|36,37:in vain|.",
       "omit": {
         "9": "Article absorbed by possessive",
         "29": "Greek attributive article absorbed in English",
@@ -450,13 +450,13 @@
     "mt": {
       "transliteration": "wə|yāʿēr|kōaḥ|ô|û|ləḇāḇ|ô|ʿal|meleḵ|ha|nneḡeḇ|bə|ḥayil|gāḏôl|û|meleḵ|ha|nneḡeḇ|yiṯgāreh|la|mmilḥāmāh|bə|ḥayil|gāḏôl|wə|ʿāṣûm|ʿaḏ|məʾōḏ|wə|lōʾ|yaʿămōḏ|kî|yaḥšəḇû|ʿālāy|w|maḥăšāḇôṯ",
       "literal": "and|he will stir up|strength|his|and|heart|his|against|king of|the|south|with|a force|great|and|king of|the|south|will engage in conflict|for the|battle|with|a force|great|and|mighty|to|very much|and|not|he will stand|because|they will devise|against|him|plans",
-      "direct": "1:And|2:he will stir up|4:his|3:strength|5:and|7:his|6:heart|8:against|9:the king of|10:the|11:south|12:with|14:great|13:a force|,|15:and|16:the king of|17:the|18:south|19:will engage in conflict|20:for the|21:battle|22:with|24:great|23:a force|25:and|26:mighty|27,28:exceedingly|,|29:but|31:he will|30:not|31:stand|,|32:because|33:they will devise|36:plans|34:against|35:him|.",
+      "direct": "1:And|2:he will stir up|4:his|3:strength|5:and|7:his|6:heart|8:against|9:the king of|10:the|11:south|12:with|+:a~Supplied for English syntax|14:great|13:force|,|15:and|16:the king of|17:the|18:south|19:will engage in conflict|20:for the|21:battle|22:with|+:a~Supplied for English syntax|24:great|25:and|27,28:exceedingly|26:mighty|23:force|,|29:but|31:he will|30:not|31:stand|,|32:because|33:they will devise|36:plans|34:against|35:him|.",
       "omit": {}
     },
     "lxx": {
       "transliteration": "kai|egerthēsetai|hē|ischys|autou|kai|hē|kardia|autou|epi|ton|basilea|Aigyptou|en|ochlōi|pollōi|kai|ho|basileus|Aigyptou|erethisthēsetai|eis|polemon|en|ochlōi|ischyrōi|sphodra|lian|kai|ou|stēsetai|hoti|dianoēthēsetai|epʼ|auton|dianoia",
       "literal": "and|will be raised|the|strength|his|and|the|heart|his|against|the|king|of Egypt|with|a crowd|great|and|the|king|of Egypt|will be provoked|to|war|with|a crowd|strong|exceedingly|very|and|not|will stand|because|will devise|against|him|a thought",
-      "direct": "1:And|5:his|4:strength|6:and|9:his|8:heart|2:will be raised|10:against|11:the|12:king|13:of Egypt|14:with|16:great|15:a crowd|,|17:and|18:the|19:king|20:of Egypt|21:will be provoked|22:to|23:war|24:with|27,28:exceedingly|26:strong|25:a crowd|,|29:but|31:he will|30:not|31:stand|,|32:because|36:a plan|33:will be devised|34:against|35:him|.",
+      "direct": "1:And|5:his|4:strength|6:and|9:his|8:heart|2:will be raised|10:against|11:the|12:king|13:of Egypt|14:with|+:a~Supplied for English syntax|16:great|15:crowd|,|17:and|18:the|19:king|20:of Egypt|21:will be provoked|22:to|23:war|24:with|+:an~Supplied for English syntax|27,28:exceedingly|26:strong|25:crowd|,|29:but|31:he will|30:not|31:stand|,|32:because|36:a plan|33:will be devised|34:against|35:him|.",
       "omit": {
         "3": "Article absorbed by possessive",
         "7": "Article absorbed by possessive"
