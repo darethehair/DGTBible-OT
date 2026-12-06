@@ -698,6 +698,17 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(correspondence.find(row => row.mt.includes(numbersThirteen.id)).lxx, ["lxx/swete/Num/13/34"]);
     }
 
+    const numbersFourteen = verses.find(v => v.id === "mt/wlc/Num/14/23");
+    if (numbersFourteen) {
+        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/14/" + ref);
+        assert.doesNotMatch(numbersFourteen.layers.direct.text, /inexperienced young/);
+        assert.match(v("lxx/swete", 23).layers.direct.text, /inexperienced young/);
+        const span = correspondence.find(row => row.mt.includes("mt/wlc/Num/14/24"));
+        assert.deepEqual(span.mt, ["mt/wlc/Num/14/24", "mt/wlc/Num/14/25"]);
+        assert.deepEqual(span.lxx, ["lxx/swete/Num/14/24/p1", "lxx/swete/Num/14/24/p2", "lxx/swete/Num/14/25"]);
+        assert.match(v("lxx/swete", "24/p2").layers.direct.text, /dwell in the valley/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

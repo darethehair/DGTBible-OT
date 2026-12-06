@@ -432,5 +432,8 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--chapter-batch", action="store_true")
     arguments = parser.parse_args()
-    data = json.dumps(build(arguments.cache, arguments.chapter_batch), ensure_ascii=False, sort_keys=True, indent=2)
+    # Keep the full preview JSON within the JavaScript parser's string limit.
+    # This removes formatting only; keys, values, and deterministic order are unchanged.
+    formatting = {"separators": (",", ":")} if arguments.chapter_batch else {"indent": 2}
+    data = json.dumps(build(arguments.cache, arguments.chapter_batch), ensure_ascii=False, sort_keys=True, **formatting)
     arguments.output.write_text(data + "\n", encoding="utf-8")
