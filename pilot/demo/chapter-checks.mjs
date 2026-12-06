@@ -4,6 +4,18 @@ import { pathToFileURL } from "node:url";
 import { highlight } from "./highlight.mjs";
 
 export function checkChapterRegressions({ verses, correspondence }) {
+    const lev3 = verses.find(verse => verse.id === "lxx/swete/Lev/3/5");
+    if (lev3) {
+        const altars = lev3.source_tokens.filter(token => token.surface.normalize("NFD").replace(/\p{M}/gu, "").startsWith("θυσιαστηρι"));
+        const words = lev3.layers.direct.tokens.filter(token => token.surface === "altar");
+        assert.equal(altars.length, 2);
+        assert.equal(words.length, 2);
+        for (const [i,word] of words.entries()) {
+            const active = highlight(lev3, word.id);
+            assert.ok(active.has(altars[i].components[0].id));
+            assert.ok(!active.has(altars[1-i].components[0].id));
+        }
+    }
     const lev2 = verses.find(verse => verse.id === "lxx/swete/Lev/2/16");
     if (lev2) {
         const norm = text => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();

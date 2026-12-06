@@ -88,7 +88,7 @@ jobs:
           python tools/build_first_verse.py /tmp/dgt-sources /tmp/repeat.json --chapter-batch
           cmp /tmp/after.json /tmp/repeat.json
           git fetch origin main
-          git worktree add --detach /tmp/before fcbb2e2d6384f7eb16e493ae4fda7617fbd95a91
+          git worktree add --detach /tmp/before b937ee636863a37f94595ff9c52c70a576f328f1
           (cd /tmp/before && python tools/build_first_verse.py /tmp/dgt-sources /tmp/before.json --chapter-batch)
           python - <<'PY'
           import json

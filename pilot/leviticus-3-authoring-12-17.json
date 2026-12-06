@@ -343,11 +343,12 @@
     "mt": {
       "transliteration": "wə|ʾēṯ|šətê|ha|kəlāyōṯ|wə|ʾeṯ|ha|ḥēleḇ|ʾăšer|ʿălê|hen|ʾăšer|ʿal|ha|kəsālîm|wə|ʾeṯ|ha|yyōṯereṯ|ʿal|ha|kāḇēḏ|ʿal|ha|kəlāyōṯ|yəsîre|nnāh",
       "literal": "and|~Direct object marker|two|the|kidneys|and|~Direct object marker|the|fat|which|upon|them|which|upon|the|loins|and|~Direct object marker|the|appendage|upon|the|liver|upon|the|kidneys|he shall remove|it",
-      "direct": "1:And|4:the|3:two|5:kidneys|6:and|8:the|9:fat|10:which|+:is~Supplied for English syntax|11:upon|12:them|,|13:which|+:is~Supplied for English syntax|14:upon|15:the|16:loins|,|17:and|19:the|20:appendage|21:upon|22:the|23:liver|,|24:with|25:the|26:kidneys|27:he shall remove|28:it|.",
+      "direct": "1:And|27:he shall remove|4:the|3:two|5:kidneys|6:and|8:the|9:fat|10:which|+:is~Supplied for English syntax|11:upon|12:them|,|13:which|+:is~Supplied for English syntax|14:upon|15:the|16:loins|,|17:and|19:the|20:appendage|21:upon|22:the|23:liver|,|24:with|25:the|26:kidneys|.",
       "omit": {
         "2": "Direct object marker",
         "7": "Direct object marker",
-        "18": "Direct object marker"
+        "18": "Direct object marker",
+        "28": "Resumptive feminine object suffix refers to the preceding appendage"
       }
     },
     "lxx": {
@@ -464,13 +465,13 @@
     "mt": {
       "transliteration": "wə|hiqṭîrā|m|ha|kōhēn|ha|mmizbēḥā|āh|leḥem|ʾiššeh|lə|rêaḥ|nîḥōaḥ|kol|ḥēleḇ|la|YHWH",
       "literal": "and|shall burn as smoke|them|the|priest|the|altar|toward|food|a fire offering|for|an aroma of|soothing|all|fat|to|Yahweh",
-      "direct": "1:And|4:the|5:priest|2:shall burn as smoke|3:them|8:on|6:the|7:altar|,|9:food|,|10:a fire offering|11:for|12:an aroma of|13:soothing|.|14:All|15:fat|+:belongs~Supplied for English syntax|16:to|17:Yahweh|.",
+      "direct": "1:And|4:the|5:priest|2:shall burn|3:them|2:as smoke|8:on|6:the|7:altar|,|9:food|,|10:a fire offering|11:for|12:an aroma of|13:soothing|.|14:All|15:fat|+:belongs~Supplied for English syntax|16:to|17:Yahweh|.",
       "omit": {}
     },
     "lxx": {
       "transliteration": "kai|anoisei|ho|hiereus|epi|to|thysiastērion|karpōma|osmē|euōdias|tōi|kyriōi|pan|to|tōi|kyriōi",
       "literal": "and|will offer|the|priest|upon|the|altar|an offering|an aroma|of fragrance|to the|Lord|all|the|to the|Lord",
-      "direct": "1:And|3:the|4:priest|2:will offer|+:it~Supplied for English syntax|5:upon|6:the|7:altar|,|8:an offering|,|9:an aroma|10:of fragrance|11:to the|12:Lord|.|13:All|14:the|+:belongs~Supplied for English syntax|15:to the|16:Lord|.",
+      "direct": "1:And|3:the|4:priest|2:will offer|+:it~Supplied for English syntax|5:upon|6:the|7:altar|,|8:an offering|,|9:an aroma|10:of fragrance|11:to the|12:Lord|.|13:All|14:the|+:...~Incomplete nominal phrase in the pinned source|+:belongs~Supplied for English syntax|15:to the|16:Lord|.",
       "omit": {},
       "morphology": [
         [

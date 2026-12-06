@@ -1,2 +1,2 @@
 # Leviticus experiment
-Main fcbb2e2: Leviticus 1 verified and integrated. Lev 2:1–16 authored in both traditions and separately reviewed; verify before integrating. Pinned Greek has incomplete clauses, repeated ingredients and anomalous Tyrian wording; retained and documented. Source slots run 47658315666 job 146109811790. Next draft Lev 3:1. Owner scope Lev 1–10.
+Main b937ee6: Leviticus 1–2 verified and integrated. Lev 3:1–17 authored in both traditions and separately reviewed; final verification outstanding. Next draft Lev 4:1. Pinned Greek fragments retained and documented. Source slots run 47658315666 job 146109811790. Owner scope Lev 3–5 this turn.
