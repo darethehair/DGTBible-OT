@@ -291,6 +291,32 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(passage.mt, ["mt/wlc/Lev/11/15", "mt/wlc/Lev/11/16"]);
         assert.deepEqual(passage.lxx, ["lxx/swete/Lev/11/15", "lxx/swete/Lev/11/16"]);
     }
+
+    for (const [id, numeral] of [["mt/wlc/Lev/12/8", "אחד"], ["lxx/swete/Lev/12/8", "μιαν"]]) {
+        const verse = verses.find(v => v.id === id);
+        if (!verse) continue;
+        const norm = text => text.normalize("NFD").replace(/\p{M}/gu, "");
+        const sources = verse.source_tokens.flatMap(t => t.components).filter(c => norm(c.surface) === numeral);
+        const words = verse.layers.direct.tokens.filter(t => t.surface === "one");
+        assert.equal(sources.length, 2);
+        assert.equal(words.length, 2);
+        for (const [i, word] of words.entries()) {
+            assert.ok(highlight(verse, word.id).has(sources[i].id));
+            assert.ok(!highlight(verse, word.id).has(sources[1-i].id));
+            assert.ok(highlight(verse, sources[i].id).has(word.id));
+            assert.ok(!highlight(verse, sources[i].id).has(words[1-i].id));
+        }
+    }
+    for (const [number, restored] of [[2, ["of", "Israel"]], [8, ["shall", "make", "atonement", "for"]]]) {
+        const verse = verses.find(v => v.id === `lxx/swete/Lev/12/${number}`);
+        if (!verse) continue;
+        const tokens = new Map(verse.layers.direct.tokens.map(t => [t.id, t.surface]));
+        const edge = verse.edges.find(e => e.target_layer === "direct" && e.relation === "supplied"
+            && e.target_ids.map(id => tokens.get(id)).join(" ") === restored.join(" "));
+        assert.ok(edge, "Contextual Greek restoration must be marked supplied");
+        assert.deepEqual(edge.source_ids, []);
+        for (const id of edge.target_ids) assert.equal(highlight(verse, id).size, 0);
+    }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
