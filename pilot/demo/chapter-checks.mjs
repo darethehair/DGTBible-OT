@@ -823,6 +823,20 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(v("lxx/swete", "41").layers.direct.text, /pillar of Baal/);
     }
 
+
+    const numbersTwentyThree = verses.find(v => v.id === "mt/wlc/Num/23/1");
+    if (numbersTwentyThree) {
+        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/23/" + ref);
+        assert.match(numbersTwentyThree.layers.direct.text, /seven bulls/);
+        assert.match(v("lxx/swete", "1").layers.direct.text, /seven calves/);
+        assert.match(v("mt/wlc", "22").layers.direct.text, /wild ox/);
+        assert.match(v("lxx/swete", "22").layers.direct.text, /single-horned animal/);
+        const marker = v("lxx/swete", "30/p2");
+        assert.equal(marker.source_text, "XXIV");
+        assert.equal(marker.source_tokens[0].kind, "punctuation");
+        assert.deepEqual(Object.values(marker.layers).map(layer => layer.text), ["", "", ""]);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
