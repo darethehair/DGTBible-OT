@@ -20,7 +20,7 @@ export function mountViewer(root,{name='Manuscript',credits:sourceCredits=[]}={}
   close();root.replaceChildren();if(!current||current.status==='disabled'||current.status==='stale')return;
   if(current.status!=='ok'){const msg=document.createElement('p');msg.className='ms-note';msg.textContent=current.message||'Manuscript unavailable for this verse.';root.append(msg);return}
   for(const [i,p] of current.pages.entries()){
-   for(const {box,ratio} of cropLayout(p)){const b=button('',()=>open(i,b));b.className='ms-crop';b.style.width='min('+(100*ratio)+'%, '+(420*ratio)+'px)';b.setAttribute('aria-label','Explore full manuscript page '+p.id);b.title='Open full manuscript page '+p.id;b.append(photo(p,box,false,name));root.append(b)}
+   for(const {box,ratio,maxWidth} of cropLayout(p)){const b=button('',()=>open(i,b));b.className='ms-crop';b.style.width=(100*ratio)+'%';if(maxWidth!=null)b.style.maxWidth=maxWidth+'px';b.setAttribute('aria-label','Explore full manuscript page '+p.id);b.title='Open full manuscript page '+p.id;b.append(photo(p,box,false,name));root.append(b)}
    const note=document.createElement('small');note.className='ms-note';note.textContent=p.id+' · '+p.metadata.coordinateMethod;root.append(note)
   }
   const n=notes();if(n.textContent)root.append(n);root.append(credits());

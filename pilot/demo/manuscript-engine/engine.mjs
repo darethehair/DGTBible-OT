@@ -11,6 +11,10 @@ export function result(pages,metadata={}){return {status:pages.length?'ok':'unav
 // use the same scale, independent of their individual bounding boxes.
 export function cropLayout(p){
  const boxes=crops(p).map(r=>padded(r));
- const referenceWidth=Math.max(.32,...boxes.map(b=>b.w));
- return boxes.map(box=>({box,ratio:box.w/referenceWidth}));
+ const widest=Math.max(0,...boxes.map(b=>b.w));
+ // A substantial crop fills the column. Only small isolated crops need a
+ // stricter magnification limit; all fragments on the same page share scale.
+ const minimum=boxes.length===1?.20:.16;
+ const referenceWidth=Math.max(minimum,widest);
+ return boxes.map(box=>({box,ratio:box.w/referenceWidth,maxWidth:boxes.length===1&&widest<.20?160:null}));
 }

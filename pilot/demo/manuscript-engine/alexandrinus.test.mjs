@@ -39,10 +39,27 @@ const fragmented=page('test','https://example.invalid/page.jpg',4000,6000,[{x:.7
 const layout=cropLayout(fragmented);
 assert.equal(layout.length,2);
 assert.ok(layout[0].ratio < .25);
-assert.ok(layout[1].ratio > .9);
+assert.equal(layout[1].ratio,1);
 assert.ok(Math.abs(layout[0].ratio/layout[0].box.w-layout[1].ratio/layout[1].box.w)<1e-10);
 const single=cropLayout(page('test','https://example.invalid/page.jpg',4000,6000,[{x:.7,y:.1,w:.06,h:.025}]));
-assert.ok(single[0].ratio < .25);
+assert.ok(single[0].ratio < .35);
+assert.equal(single[0].maxWidth,160);
 const wide=cropLayout(page('test','https://example.invalid/page.jpg',4000,6000,[{x:.1,y:.1,w:.6,h:.025}]));
 assert.equal(wide[0].ratio,1);
 console.log('Manuscript proportional crop scaling checks passed');
+
+// A narrow manuscript column (as in the Leningrad Leviticus example)
+// should still use the entire reader width, with a common crop scale.
+const narrowColumn=cropLayout(page('test','https://example.invalid/page.jpg',4000,6000,[{x:.7,y:.1,w:.04,h:.025},{x:.1,y:.2,w:.17,h:.10}]));
+assert.equal(narrowColumn.length,2);
+assert.equal(narrowColumn[1].ratio,1);
+assert.equal(narrowColumn[1].maxWidth,null);
+assert.ok(narrowColumn[0].ratio<.3);
+assert.ok(Math.abs(narrowColumn[0].ratio/narrowColumn[0].box.w-narrowColumn[1].ratio/narrowColumn[1].box.w)<1e-10);
+const substantial=cropLayout(page('test','https://example.invalid/page.jpg',4000,6000,[{x:.1,y:.2,w:.24,h:.08}]));
+assert.equal(substantial[0].ratio,1);
+assert.equal(substantial[0].maxWidth,null);
+const viewer=readFileSync(new URL('./viewer.mjs',import.meta.url),'utf8');
+assert.ok(!viewer.includes('420*ratio'));
+assert.ok(!html.includes('width:min(100%,420px)'));
+console.log('Full-column manuscript scaling checks passed');
