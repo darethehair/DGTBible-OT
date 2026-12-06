@@ -4,6 +4,28 @@ import { pathToFileURL } from "node:url";
 import { highlight } from "./highlight.mjs";
 
 export function checkChapterRegressions({ verses, correspondence }) {
+    const dan10 = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/10/9");
+    if (dan10) {
+        const mt = verses.find(verse => verse.id === "mt/wlc/Dan/10/9");
+        assert.match(mt.layers.direct.text, /I heard the sound/);
+        assert.match(dan10.layers.direct.text, /I did not hear/);
+        const negation = dan10.source_tokens.find(token => token.surface === "οὐκ");
+        const not = dan10.layers.direct.tokens.find(token => token.surface === "not");
+        assert.ok(highlight(dan10, not.id).has(negation.components[0].id));
+        const sounds = mt.source_tokens.filter(token => /^ק[֣֥֖]*וֹ?ל/u.test(token.surface));
+        const english = mt.layers.direct.tokens.filter(token => token.surface === "sound");
+        assert.equal(sounds.length, 2);
+        assert.equal(english.length, 2);
+        for (const [i, token] of english.entries()) {
+            const active = highlight(mt, token.id);
+            assert.ok(active.has(sounds[i].components[0].id));
+            assert.ok(!active.has(sounds[1-i].components[0].id));
+        }
+        const mtDate = verses.find(verse => verse.id === "mt/wlc/Dan/10/1");
+        const greekDate = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/10/1");
+        assert.match(mtDate.layers.direct.text, /third year/);
+        assert.match(greekDate.layers.direct.text, /first year/);
+    }
     const danielDream = correspondence.find(row => row.mapping_id === "dan-4-7");
     if (danielDream) {
         const oldGreek = "lxx/swete-old-greek/Dan/4/";
