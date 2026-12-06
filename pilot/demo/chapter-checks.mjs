@@ -687,6 +687,17 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(!verses.some(row => row.id === "lxx/swete/Num/12/16"));
     }
 
+    const numbersThirteen = verses.find(v => v.id === "mt/wlc/Num/13/33");
+    if (numbersThirteen) {
+        const native = (tradition, n) => verses.find(v => v.id === tradition + "/Num/13/" + n);
+        assert.match(numbersThirteen.layers.direct.text, /Nephilim.*sons of Anak/);
+        assert.doesNotMatch(native("lxx/swete", 34).layers.direct.text, /sons of Anak/);
+        assert.match(native("mt/wlc", 23).layers.direct.text, /figs/);
+        assert.match(native("lxx/swete", 24).layers.direct.text, /cucumbers/);
+        assert.deepEqual(correspondence.find(row => row.mt.includes("mt/wlc/Num/13/1")).lxx, ["lxx/swete/Num/13/2"]);
+        assert.deepEqual(correspondence.find(row => row.mt.includes(numbersThirteen.id)).lxx, ["lxx/swete/Num/13/34"]);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
