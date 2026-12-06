@@ -1,0 +1,5 @@
+# Numbers 26 draft checkpoint
+
+Numbers 26:1–14 in both traditions is authored in standard JSON, with no placeholders. Partial preflight and independent structural audit passed (28 records; 14 mappings; no errors or wide alignment warnings). The full chapter and its separate linguistic review are not complete. This is a durable draft based on Numbers 23; main may have advanced through Numbers 24–25 after the draft was saved. Keep production work on the newest main. Recover this draft file rather than retranslating accepted verses.
+
+Resume Hebrew Numbers 26:15 after checking native Greek inventory. Hebrew 26:15–18 lists Gad; the pinned Swete begins Judah at its own 26:15, corresponding to Hebrew 26:19. Record these absences explicitly, retain all actual native records, and do not import substitutes. Greek 26:1 opens with the connective in Hebrew 25:19, preserved under native numbering; handle the stray (1 as a nonlexical marker in full review, and keep the duplicated conjunction accounted for. Verify additional reference offsets and gaps as they occur. Do not ship this status file on main.

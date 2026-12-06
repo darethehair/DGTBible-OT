@@ -1,0 +1,1191 @@
+{
+  "1": {
+    "mt": {
+      "literal": "and|said|Yahweh|to|Moses|and|to|Eleazar|son of|Aaron|the|priest|to|say",
+      "direct": "1:And|3:Yahweh|2:said|4:to|5:Moses|6:and|7:to|8:Eleazar|,|+:the~Supplied for English syntax|9:son of|10:Aaron|11:the|12:priest|,|13,14:saying|,",
+      "omit": {},
+      "transliteration": "wa|yyōʾmer|YHWH|ʾel|mōšeh|wə|ʾel|ʾelʿāzār|ben|ʾahărōn|ha|kōhēn|lē|ʾmōr",
+      "notes": [
+        "The narrative opener “after the plague” is in the preceding native Hebrew verse, 25:19."
+      ]
+    },
+    "lxx": {
+      "literal": "it happened|after|the|plague|~Nonlexical source reference|and|and|spoke|the Lord|to|Moses|and|to|Eleazar|the|priest|saying",
+      "direct": "1:It happened|2:after|3:the|4:plague|.|6,7:And|9:the Lord|8:spoke|10:to|11:Moses|12:and|13:to|14:Eleazar|15:the|16:priest|,|17:saying|,",
+      "omit": {
+        "5": "Nonlexical source reference"
+      },
+      "transliteration": "egeneto|meta|tēn|plēgēn|(1|kai|kai|elalēsen|Kyrios|pros|Mōysēn|kai|pros|᾿eleazar|ton|hierea|legōn",
+      "morphology": [
+        [
+          "γίνομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "μετά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "πληγή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "1",
+          "FRAG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λαλέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "Μωυσῆν",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "Ἐλεαζάρ",
+          "PN.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "ἱερεύς",
+          "N.ACC.SG.M"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ]
+      ],
+      "notes": [
+        "The opening clause corresponds to Hebrew 25:19. Pinned Swete includes the stray reference (1 and repeats the conjunction."
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "lift up|~Direct-object marker|head of|all|congregation of|sons of|Israel|from|son of|twenty|year|and|upward|~Directional ending|by|house of|fathers|their|everyone|going out|to war|in|Israel",
+      "direct": "“|1,3:Take a census of|4:all|+:the~Supplied for English syntax|5:congregation of|+:the~Supplied for English syntax|6:sons of|7:Israel|,|8,9:from the age of|10:twenty|11:years|12:and|13:upward|,|15:by|18:their|17:fathers’|16:houses|,|19:everyone|20:who goes out|21:to war|22:in|23:Israel|.”",
+      "omit": {
+        "2": "Direct-object marker",
+        "14": "Directional ending"
+      },
+      "transliteration": "śəʾû|ʾeṯ|rōš|kol|ʿăḏaṯ|bənê|yiśrāʾēl|mi|ben|ʿeśrîm|šānā|wā|maʿlā|h|lə|ḇêṯ|ʾăḇōṯā|m|kol|yōṣēʾ|ṣāḇāʾ|bə|yiśrāʾēl"
+    },
+    "lxx": {
+      "literal": "take|the|head|of all|congregation of|sons of|Israel|from|twenty years old|and|above|according to|houses of|ancestral lines|their|everyone|the|going out|to draw up for battle|in|Israel",
+      "direct": "“|1,2,3:Take a census|4:of all|+:the~Supplied for English syntax|5:congregation of|+:the~Supplied for English syntax|6:sons of|7:Israel|,|8:from|9:twenty years old|10:and|11:above|,|12:according to|15:their|14:ancestral|13:houses|,|16,17,18:everyone who goes out|19:to draw up for battle|20:in|21:Israel|.”",
+      "omit": {},
+      "transliteration": "Labe|tēn|archēn|pasēs|synagōgēs|yiōn|᾿israēl|apo|eikosaetous|kai|epanō|kat|oikous|patriōn|autōn|pas|ho|ekporeuomenos|parataxasthai|en|᾿israēl",
+      "morphology": [
+        [
+          "λαμβάνω",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ἀρχή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "πᾶς",
+          "ADJ.GEN.SG.F"
+        ],
+        [
+          "συναγωγή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ἰσραήλ",
+          "PN.INDECL"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "εἰκοσαετής",
+          "ADJ.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπάνω",
+          "PREP"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "πατριά",
+          "N.GEN.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἐκπορεύομαι",
+          "V.PRES.MID.PTCP.NOM.SG.M"
+        ],
+        [
+          "παρατάσσω",
+          "V.AOR.MID.INF"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "Ἰσραήλ",
+          "PN.INDECL"
+        ]
+      ],
+      "notes": [
+        "The Greek initial imperative is singular, whereas the Hebrew addresses both recipients."
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "and|spoke|Moses|and|Eleazar|the|priest|~Direct-object marker|them|in|plains of|Moab|by|Jordan of|Jericho|to|say",
+      "direct": "1:And|3:Moses|4:and|5:Eleazar|6:the|7:priest|2:spoke|+:to~Supplied for English syntax|9:them|10:in|+:the~Supplied for English syntax|11:plains of|12:Moab|13:by|+:the~Supplied for English syntax|14:Jordan|+:at~Supplied for English syntax|15:Jericho|,|16,17:saying|,",
+      "omit": {
+        "8": "Direct-object marker"
+      },
+      "transliteration": "wa|yəḏabbēr|mōšeh|wə|ʾelʿāzār|ha|kōhēn|ʾōṯā|m|bə|ʿarvōt|môʾāḇ|ʿal|yardēn|yərēḥô|lē|ʾmōr"
+    },
+    "lxx": {
+      "literal": "and|spoke|Moses|and|Eleazar|the|priest|in|Araboth of|Moab|by|the|Jordan|opposite|Jericho|saying",
+      "direct": "1:And|3:Moses|4:and|5:Eleazar|6:the|7:priest|2:spoke|8:in|9:Araboth of|10:Moab|11:by|12:the|13:Jordan|14:opposite|15:Jericho|,|16:saying|.",
+      "omit": {},
+      "transliteration": "kai|elalēsen|Mōysēs|kai|᾿eleazar|ho|hiereus|en|arabōth|Mōab|epi|tou|᾿iordanou|kata|᾿iereichō|legōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λαλέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Μωυσῆς",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἐλεαζάρ",
+          "PN.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἱερεύς",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "Ἀραβώθ",
+          "PN.INDECL"
+        ],
+        [
+          "Μωὰβ",
+          "PROPN"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "FRAGMENT"
+        ],
+        [
+          "Ἰορδάνης",
+          "N.GEN.SG.M"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "Ἰερειχώ",
+          "PN.INDECL"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ]
+      ],
+      "notes": [
+        "The Greek does not express “to them” and transcribes the descriptor Araboth as a place name."
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "literal": "from|son of|twenty|year|and|upward|~Directional ending|as|which|commanded|Yahweh|~Direct-object marker|Moses|and|sons of|Israel|the|ones coming out|from|land of|Egypt",
+      "direct": "“|1,2:From the age of|3:twenty|4:years|5:and|6:upward|,”|8,9:as|11:Yahweh|10:commanded|13:Moses|14:and|+:the~Supplied for English syntax|15:sons of|16:Israel|17,18:who came out|19:from|+:the~Supplied for English syntax|20:land of|21:Egypt|.",
+      "omit": {
+        "7": "Directional ending",
+        "12": "Direct-object marker"
+      },
+      "transliteration": "mi|ben|ʿeśrîm|šānā|wā|māʿlā|h|ka|ʾăšer|ṣiwwāh|YHWH|ʾeṯ|mōšeh|û|ḇənê|yiśrāʾēl|ha|yyōṣəʾîm|mē|ʾereṣ|miṣrāyim",
+      "notes": [
+        "The Hebrew census answer is elliptical and the direct layer retains its short opening."
+      ]
+    },
+    "lxx": {
+      "literal": "from|twenty years old|and|above|which|manner|commanded|the Lord|to the|Moses|you|and|the|sons of|Israel|the|ones having come out|from|Egypt",
+      "direct": "“|1:From|2:twenty years old|3:and|4:above|,”|5,6:in the way|8:the Lord|7:commanded|9:to|10:Moses|,|11:you|12:and|13:the|14:sons of|15:Israel|16,17:who came out|18:from|19:Egypt|.",
+      "omit": {},
+      "transliteration": "᾿apo|eikosaetous|kai|epanō|hon|tropon|synetaxen|kyrios|tōi|Mōysēi|sy|kai|ho|hyioi|᾿israēl|hoi|exelthontes|ex|Aigyptou",
+      "morphology": [
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "εἰκοσαετής",
+          "ADJ.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπάνω",
+          "PREP"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.SG.M"
+        ],
+        [
+          "τρόπος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "συντάσσω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Μωυσῇ",
+          "PROPN"
+        ],
+        [
+          "σύ",
+          "PRON.NOM.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ἰσραήλ",
+          "PN.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ἐξέρχομαι",
+          "V.AOR.ACT.PTCP.NOM.PL.M"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "Αἰγύπτου",
+          "PROPN"
+        ]
+      ],
+      "notes": [
+        "The Greek’s pronoun σὺ is retained visibly despite the rough construction and unemended article before “sons.”"
+      ]
+    }
+  },
+  "5": {
+    "mt": {
+      "literal": "Reuben|firstborn of|Israel|sons of|Reuben|Hanoch|clan of|the|Hanochite|for|Pallu|clan of|the|Palluite",
+      "direct": "1:Reuben|+:was~Supplied for English syntax|+:the~Supplied for English syntax|2:firstborn of|3:Israel|.|+:The~Supplied for English syntax|4:sons of|5:Reuben|:|+:for~Supplied for English syntax|6:Hanoch|,|+:the~Supplied for English syntax|7:clan of|8:the|9:Hanochites|;|10:for|11:Pallu|,|+:the~Supplied for English syntax|12:clan of|13:the|14:Palluites|;",
+      "omit": {},
+      "transliteration": "rəʾûḇēn|bəḵôr|yiśrāʾēl|bənê|rəʾûḇēn|ḥănôḵ|mišppaḥaṯ|ha|ḥănōkî|lə|pallûʾ|mišppaḥaṯ|ha|palluʾî"
+    },
+    "lxx": {
+      "literal": "Rouben|firstborn of|Israel|sons of|and|Rouben|Enoch|and|division of|the|Enoch|for the|Phallou|division of|the|Phallouei",
+      "direct": "1:Rouben|+:was~Supplied for English syntax|+:the~Supplied for English syntax|2:firstborn of|3:Israel|.|5:And|+:the~Supplied for English syntax|4:sons of|6:Rouben|:|7:Enoch|8:and|+:the~Supplied for English syntax|9:division of|11:Enoch|;|12:for|13:Phallou|,|+:the~Supplied for English syntax|14:division of|15:the|16:Phallouei|;",
+      "omit": {
+        "10": "Article absorbed by the proper name"
+      },
+      "transliteration": "῾roubēn|prōtotokos|᾿israēl|hyioi|de|῾roubēn|῾enōch|kai|dēmos|tou|῾enōch|tōi|Phallou|dēmos|tou|Phallouei",
+      "morphology": [
+        [
+          "Ῥουβήν",
+          "PN.INDECL"
+        ],
+        [
+          "πρωτότοκος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "Ἰσραήλ",
+          "PN.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "Ῥουβήν",
+          "PN.INDECL"
+        ],
+        [
+          "Ἑνώχ",
+          "PN.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "FRAGMENT"
+        ],
+        [
+          "Ἑνώχ",
+          "PN.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Φαλλοῦ",
+          "PN.INDECL"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "FRAGMENT"
+        ],
+        [
+          "Φαλλουεί",
+          "PN.INDECL"
+        ]
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "literal": "for|Hezron|clan of|the|Hezronite|for|Carmi|clan of|the|Carmite",
+      "direct": "1:for|2:Hezron|,|+:the~Supplied for English syntax|3:clan of|4:the|5:Hezronites|;|6:for|7:Carmi|,|+:the~Supplied for English syntax|8:clan of|9:the|10:Carmites|.",
+      "omit": {},
+      "transliteration": "lə|ḥeṣrōn|mišppaḥaṯ|ha|ḥeṣrônî|lə|karmî|mišppaḥaṯ|ha|karmî"
+    },
+    "lxx": {
+      "literal": "for the|Hasron|division of|the|Hasronei|for the|Charmei|division of|the|Charmei",
+      "direct": "1:for|2:Hasron|,|+:the~Supplied for English syntax|3:division of|4:the|5:Hasronei|;|6:for|7:Charmei|,|+:the~Supplied for English syntax|8:division of|10:Charmei|.",
+      "omit": {
+        "9": "Article absorbed by the repeated proper name"
+      },
+      "transliteration": "tōi|῾asrōn|dēmos|tou|῾asrōnei|tōi|Charmei|dēmos|tou|Charmei",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Ἁσρών",
+          "PN.INDECL"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "FRAGMENT"
+        ],
+        [
+          "Ἁσρωνεί",
+          "PN.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Χαρμεί",
+          "PROPN"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "αὐτός",
+          "FRAGMENT"
+        ],
+        [
+          "Χαρμεί",
+          "PROPN"
+        ]
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "literal": "these|clans of|the|Reubenite|and|they were|mustered of|them|three|and|forty|thousand|and|seven|hundreds|and|thirty",
+      "direct": "1:These are|+:the~Supplied for English syntax|2:clans of|3:the|4:Reubenites|,|5:and|8:them|7:mustered men|6:were|9,10,11:forty-three|12:thousand|13:and|14:seven|15:hundred|16:and|17:thirty|.",
+      "omit": {},
+      "transliteration": "ʾēlle|mišpəḥōṯ|hā|ruʾûvēnî|wa|yyihyû|p̄əquḏê|hem|šəlōšāh|wə|ʾarbāʿîm|ʾelep̄|û|šəḇaʿ|mēʾôṯ|û|šəlōšîm"
+    },
+    "lxx": {
+      "literal": "these|divisions of|Rouben|and|it was|the|muster|their|three|and|forty|thousands|and|seven hundred|and|thirty",
+      "direct": "1:These are|+:the~Supplied for English syntax|2:divisions of|3:Rouben|,|4:and|8:their|7:muster|5:was|9,10,11:forty-three|12:thousand|13:and|14:seven hundred|15:and|16:thirty|.",
+      "omit": {
+        "6": "Article absorbed by the possessive"
+      },
+      "transliteration": "houtoi|dēmoi|῾roubēn|kai|egeneto|ē|episkepsis|autōn|treis|kai|tesserakonta|chiliades|kai|heptakosioi|kai|triakonta",
+      "morphology": [
+        [
+          "οὗτος",
+          "DEM.NOM.PL.M"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ῥουβήν",
+          "PN.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "FRAG"
+        ],
+        [
+          "ἐπίσκεψις",
+          "N.NOM.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "τρεῖς",
+          "NUM.NOM.PL.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "τεσσεράκοντα",
+          "NUM"
+        ],
+        [
+          "χιλιάς",
+          "N.NOM.PL.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἑπτακόσιοι",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "τριάκοντα",
+          "NUM"
+        ]
+      ]
+    }
+  },
+  "8": {
+    "mt": {
+      "literal": "and|sons of|Pallu|Eliab",
+      "direct": "1:And|+:the~Supplied for English syntax|2:son of|3:Pallu|+:was~Supplied for English syntax|4:Eliab|.",
+      "omit": {},
+      "transliteration": "û|ḇənê|pallûʾ|ʾĕlîʾāḇ",
+      "notes": [
+        "Hebrew uses the plural heading “sons of” with only one son named; English uses singular in Direct."
+      ]
+    },
+    "lxx": {
+      "literal": "and|sons of|Phallou|Eliab",
+      "direct": "1:And|+:the~Supplied for English syntax|2:son of|3:Phallou|+:was~Supplied for English syntax|4:Eliab|.",
+      "omit": {},
+      "transliteration": "kai|hyioi|Phallou|᾿eliab",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Φαλλοῦ",
+          "PN.INDECL"
+        ],
+        [
+          "Ἐλιάβ",
+          "PN.INDECL"
+        ]
+      ],
+      "notes": [
+        "Greek has the same plural heading with only one son named."
+      ]
+    }
+  },
+  "9": {
+    "mt": {
+      "literal": "and|sons of|Eliab|Nemuel|and|Dathan|and|Abiram|he|Dathan|and|Abiram|summoned men of|the|congregation|who|contended|against|Moses|and|against|Aaron|in the|congregation of|Korah|in|their contending|they|against|Yahweh",
+      "direct": "1:And|+:the~Supplied for English syntax|2:sons of|3:Eliab|+:were~Supplied for English syntax|4:Nemuel|5:and|6:Dathan|7:and|8:Abiram|.|9:These were|10:Dathan|11:and|12:Abiram|,|+:the~Supplied for English syntax|13:summoned men of|14:the|15:congregation|,|16:who|17:contended|18:against|19:Moses|20:and|21:against|22:Aaron|23:in the|24:congregation of|25:Korah|26:when|28:they|27:contended|29:against|30:Yahweh|.",
+      "omit": {},
+      "transliteration": "û|ḇənê|ʾĕlîʾāḇ|nəmûʾēl|wə|dātān|wa|ʾăvîrām|hûʾ|dātān|wa|ʾăvîrām|qərûʾê|hā|ʿēḏāh|ʾăšer|hiṣṣû|ʿal|mōšeh|wə|ʿal|ʾahărōn|ba|ʿăḏaṯ|qōraḥ|bə|haṣṣōtā|m|ʿal|YHWH",
+      "notes": [
+        "The written consonantal slot קרואי is transliterated with the traditional vocalization."
+      ]
+    },
+    "lxx": {
+      "literal": "and|sons of|Eliab|Namouel|and|Dathan|and|Abeiron|these|summoned ones|of the|congregation|these|are|the ones|rising up|against|Moses|and|Aaron|in|the|congregation of|Kore|in|the|uprising|of the Lord",
+      "direct": "1:And|+:the~Supplied for English syntax|2:sons of|3:Eliab|+:were~Supplied for English syntax|4:Namouel|5:and|6:Dathan|7:and|8:Abeiron|.|9:These were|+:the~Supplied for English syntax|10:summoned ones|11:of the|12:congregation|;|13:these|14:are|15,16:the ones who rose up|17:against|18:Moses|19:and|20:Aaron|21:in|22:the|23:congregation of|24:Kore|25:in|26:the|27:uprising|28:of the Lord|.",
+      "omit": {},
+      "transliteration": "kai|hyioi|᾿eliab|Namouēl|kai|Dathan|kai|᾿abeirōn|houtoi|epiklētoi|tēs|synagōgēs|houtoi|eisin|hoi|episystantes|epi|Mōysēn|kai|᾿aarōn|en|tēi|synagōgēi|kore|en|tēi|episystasei|kyriou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ἐλιάβ",
+          "PN.INDECL"
+        ],
+        [
+          "Ναμουήλ",
+          "PN.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Δαθάν",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἀβειρών",
+          "PN.INDECL"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.PL.M"
+        ],
+        [
+          "ἐπίκλητος",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "συναγωγή",
+          "N.GEN.SG.F"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.PL.M"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ἐπισυνίστημι",
+          "PTCP.AOR.ACT.NOM.PL.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "Μωυσῆν",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἀαρών",
+          "PN.INDECL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "συναγωγή",
+          "N.DAT.SG.F"
+        ],
+        [
+          "κόρε",
+          "PROPN"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "ἐπισύστασις",
+          "N.DAT.SG.F"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "Greek gives a repeated demonstrative and “uprising of the Lord” at the end."
+      ]
+    }
+  },
+  "10": {
+    "mt": {
+      "literal": "and|opened|the|earth|~Direct-object marker|mouth|its|and|it swallowed|~Direct-object marker|them|and|~Direct-object marker|Korah|at|dying of|the|congregation|at the|consuming of|the|fire|~Direct-object marker|fifty|and|two hundred|men|and|they became|as|a sign",
+      "direct": "1:And|3:the|4:earth|2:opened|7:its|6:mouth|8:and|9:it swallowed|11:them|12:and|14:Korah|15:at|+:the~Supplied for English syntax|16:dying of|17:the|18:congregation|,|19:when|21:the|22:fire|20:consumed|26:two hundred|25:and|24:fifty|27:men|,|28:and|29:they became|30:as|31:a sign|.",
+      "omit": {
+        "5": "Direct-object marker",
+        "10": "Direct-object marker",
+        "13": "Direct-object marker",
+        "23": "Direct-object marker"
+      },
+      "transliteration": "wa|tip̄taḥ|hā|ʾāreṣ|ʾeṯ|pî|hā|wa|tivlaʿ|ʾōṯā|m|wə|ʾeṯ|qōraḥ|bə|môṯ|hā|ʿēḏāh|ba|ʾăkōl|hā|ʾēš|ʾēṯ|ḥămiššîm|û|māʾṯayim|ʾîš|wa|yyihyû|lə|nēs"
+    },
+    "lxx": {
+      "literal": "and|having opened|the|earth|the|mouth|its|swallowed|them|and|Kore|in|the|congregation|his|when|consumed|the|fire|the|fifty|and|two hundred|and|they became|in|a sign",
+      "direct": "1:And|3:the|4:earth|2:opened|7:its|6:mouth|+:and~Supplied for English syntax|8:swallowed|9:them|10:and|11:Kore|12:in|15:his|14:congregation|,|16:when|18:the|19:fire|17:consumed|20:the|23:two hundred|22:and|21:fifty|,|24:and|25:they became|26:as|27:a sign|.",
+      "omit": {
+        "5": "Articles absorbed by possessives",
+        "13": "Articles absorbed by possessives"
+      },
+      "transliteration": "kai|anoixasa|hē|gē|to|stoma|autēs|katepien|autous|kai|kore|en|tēi|synagōgēi|autou|hote|katephagen|to|pyr|tous|pentēkonta|kai|diakosious|kai|egenēthēsan|en|sēmeiōi",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀνοίγω",
+          "V.AOR.ACT.PTCP.NSF"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "στόμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.F"
+        ],
+        [
+          "καταπίνω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κόρε",
+          "PROPN"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "συναγωγή",
+          "N.DAT.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ὅτε",
+          "CONJ"
+        ],
+        [
+          "κατεσθίω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "πῦρ",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "πεντήκοντα",
+          "NUM"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "διακόσιοι",
+          "ADJ.ACC.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.PASS.IND.3PL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "σημεῖον",
+          "N.DAT.SG.N"
+        ]
+      ],
+      "notes": [
+        "Swete says “in his congregation,” where Hebrew mentions its death explicitly."
+      ]
+    }
+  },
+  "11": {
+    "mt": {
+      "literal": "and|sons of|Korah|not|died",
+      "direct": "1:But|+:the~Supplied for English syntax|2:sons of|3:Korah|4,5:did not die|.",
+      "omit": {},
+      "transliteration": "û|ḇənê|qōraḥ|lōʾ|mēṯû"
+    },
+    "lxx": {
+      "literal": "the|but|sons of|Kore|not|died|+",
+      "direct": "2:But|1:the|3:sons of|4:Kore|5,6,7:did not die|.",
+      "omit": {},
+      "transliteration": "hoi|de|hyioi|Kore|ouk|apethanon|non",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "κόρε",
+          "PROPN"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἀποθνῄσκω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ἀποθνῄσκω",
+          "FRAG"
+        ]
+      ],
+      "notes": [
+        "The end of ἀπέθανον is repeated in the pinned Greek."
+      ]
+    }
+  },
+  "12": {
+    "mt": {
+      "literal": "sons of|Simeon|by|clans|their|for|Nemuel|clan of|the|Nemuelite|for|Jamin|clan of|the|Jaminite|for|Jachin|clan of|the|Jachinite",
+      "direct": "+:The~Supplied for English syntax|1:sons of|2:Simeon|3:by|5:their|4:clans|:|6:for|7:Nemuel|,|+:the~Supplied for English syntax|8:clan of|9:the|10:Nemuelites|;|11:for|12:Jamin|,|+:the~Supplied for English syntax|13:clan of|14:the|15:Jaminites|;|16:for|17:Jachin|,|+:the~Supplied for English syntax|18:clan of|19:the|20:Jachinites|;",
+      "omit": {},
+      "transliteration": "bənê|šimʿôn|lə|mišpəḥōṯā|m|li|nəmûʾēl|mišppaḥaṯ|ha|nnəmûʾēlî|lə|yāmîn|mišppaḥaṯ|ha|yyāmînî|lə|yāḵîn|mišppaḥaṯ|ha|yyākînî"
+    },
+    "lxx": {
+      "literal": "and|the|sons of|Symeon|the|division of|the|sons of|Namouel|division of|the|Namouelei|for the|Iamein|division of|the|Iaminei|for the|division of|the|Iachinei",
+      "direct": "1:And|2:the|3:sons of|4:Symeon|:|5:the|6:division of|7:the|8:sons of|9:Namouel|,|+:the~Supplied for English syntax|10:division of|11:the|12:Namouelei|;|13:for|14:Iamein|,|+:the~Supplied for English syntax|15:division of|16:the|17:Iaminei|;|18:for|+:Jachin~The Greek has the dative article but not the clan ancestor name|,|+:the~Supplied for English syntax|19:division of|20:the|21:Iachinei|;",
+      "omit": {},
+      "transliteration": "Kai|hoi|hyioi|Symeōn|ho|dēmos|tōn|hyiōn|Namouēl|dēmos|ho|Namouēlei|tōi|᾿iamein|dēmos|ho|᾿iaminei|tōi|dēmos|ho|᾿iachinei",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Συμεὼν",
+          "PROPN"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ναμουήλ",
+          "PN.INDECL"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Ναμουηλεί",
+          "PN.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Ἰαμείν",
+          "PN.INDECL"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Ἰαμινεί",
+          "PN.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Ἰαχινεί",
+          "PN.INDECL"
+        ]
+      ],
+      "notes": [
+        "Before the Iachinei clan, pinned Swete retains the dative article but lacks the ancestor name."
+      ]
+    }
+  },
+  "13": {
+    "mt": {
+      "literal": "for|Zerah|clan of|the|Zerahite|for|Shaul|clan of|the|Shaulite",
+      "direct": "1:for|2:Zerah|,|+:the~Supplied for English syntax|3:clan of|4:the|5:Zerahites|;|6:for|7:Shaul|,|+:the~Supplied for English syntax|8:clan of|9:the|10:Shaulites|.",
+      "omit": {},
+      "transliteration": "lə|zeraḥ|mišppaḥaṯ|ha|zzarḥî|lə|šāʾûl|mišppaḥaṯ|ha|ššāʾûlî"
+    },
+    "lxx": {
+      "literal": "for the|Zara|division of|the|Zaraei|for the|Saoul|division of|the|Saoulei",
+      "direct": "1:for|2:Zara|,|+:the~Supplied for English syntax|3:division of|4:the|5:Zaraei|;|6:for|7:Saoul|,|+:the~Supplied for English syntax|8:division of|9:the|10:Saoulei|.",
+      "omit": {},
+      "transliteration": "tōi|Zara|dēmos|ho|Zaraei|tōi|Saoul|dēmos|ho|Saoulei",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Ζάρα",
+          "PN.INDECL"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Ζαραεί",
+          "PN.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Σαούλ",
+          "PN.INDECL"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "Σαουλεί",
+          "PN.INDECL"
+        ]
+      ]
+    }
+  },
+  "14": {
+    "mt": {
+      "literal": "these|clans of|the|Simeonite|two|and|twenty|thousand|and|two hundred",
+      "direct": "1:These are|+:the~Supplied for English syntax|2:clans of|3:the|4:Simeonites|:|5,6,7:twenty-two|8:thousand|9:and|10:two hundred|.",
+      "omit": {},
+      "transliteration": "ʾēlle|mišpəḥōṯ|ha|ššimʿōnî|šənayim|wə|ʿeśrîm|ʾelep̄|û|māʾṯayim"
+    },
+    "lxx": {
+      "literal": "these|divisions of|Symeon|from|the|muster of|them|two|and|twenty|thousands|and|two hundred",
+      "direct": "1:These are|+:the~Supplied for English syntax|2:divisions of|3:Symeon|,|4:from|7:them|6:muster of|:|8,9,10:twenty-two|11:thousand|12:and|13:two hundred|.",
+      "omit": {
+        "5": "Article absorbed by the possessive"
+      },
+      "transliteration": "houtoi|dēmoi|Symeōn|ek|tēs|episkepseōs|autōn|dyo|kai|eikosi|chiliades|kai|diakosioi",
+      "morphology": [
+        [
+          "οὗτος",
+          "DEM.NOM.PL.M"
+        ],
+        [
+          "δῆμος",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Συμεὼν",
+          "PROPN"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "ἐπίσκεψις",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "δύο",
+          "NUM"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἴκοσι",
+          "NUM"
+        ],
+        [
+          "χιλιάς",
+          "FRAG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "διακόσιοι",
+          "ADJ.NOM.PL.M"
+        ]
+      ]
+    }
+  }
+}
