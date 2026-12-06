@@ -527,6 +527,23 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(!tent.source_tokens.flatMap(t => t.components).some(c => highlight(tent, supplied.id).has(c.id)));
     }
 
+    const numbersTwo = verses.find(v => v.id === "mt/wlc/Num/2/21");
+    if (numbersTwo) {
+        const greek = verses.find(v => v.id === "lxx/swete/Num/2/21");
+        assert.match(numbersTwo.layers.direct.text, /thirty-two thousand and two hundred/);
+        assert.match(greek.layers.direct.text, /thirty-two thousand and four hundred/);
+        const tally = verses.find(v => v.id === "lxx/swete/Num/2/30");
+        const repetitions = tally.layers.direct.tokens.filter(t => t.surface === "hundred");
+        const originals = tally.source_tokens.filter(t => t.surface.startsWith("τετρακ"));
+        assert.equal(repetitions.length, 2);
+        assert.equal(originals.length, 2);
+        for (const [i, word] of repetitions.entries()) {
+            const hits = highlight(tally, word.id);
+            assert.ok(hits.has(originals[i].components[0].id));
+            assert.ok(!hits.has(originals[1-i].components[0].id));
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
