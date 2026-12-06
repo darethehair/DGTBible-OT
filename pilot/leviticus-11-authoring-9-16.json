@@ -3,7 +3,7 @@
     "mt": {
       "transliteration": "ʾeṯ|zeh|tōʾḵəlû|mi|kkōl|ʾăšer|ba|mmāyim|kkōl|ʾăšer|l|ô|sənappîr|wə|qaśqeśeṯ|ba|mmayim|ba|yyammîm|û|ḇa|nnəḥālîm|ʾōṯā|m|tōʾḵēlû",
       "literal": "~Direct object marker|this|you shall eat|from|all|which|in the|water|all|which|for|it|fin|and|scale|in the|waters|in the|seas|and|in the|streams|~Direct object marker|them|you shall eat",
-      "direct": "3:you shall eat|2:this|4:from|5:all|+:that~Supplied for English syntax|6:which|+:are~Supplied for English syntax|7:in the|8:water|:|9:all|10:that|11,12:has|13:fins|14:and|15:scales|16:in the|17:waters|18:in the|19:seas|20:and|21:in the|22:streams|,|24:them|25:you shall eat|.",
+      "direct": "3:you shall eat|2:this|4:from|5:all|6:that|+:are~Supplied for English syntax|7:in the|8:water|:|9:all|10:that|11,12:has|13:fins|14:and|15:scales|16:in the|17:waters|18:in the|19:seas|20:and|21:in the|22:streams|,|24:them|25:you shall eat|.",
       "omit": {
         "1": "Direct object marker",
         "23": "Direct object marker"

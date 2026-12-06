@@ -10,7 +10,7 @@
     },
     "lxx": {
       "transliteration": "kai|ho|he|apo|tōn|thnēsimaiōn|toutōn|plynei|ta|himatia|kai|akathartos|estai|heōs|hesperas|kai|ho|airōn|apo|thnēsimaiōn|autōn|plynei|ta|himatia|kai|lousetai|hydati|kai|akathartos|estai|heōs|hesperas",
-      "literal": "and|the|fragment|from|the|carcasses|these|shall wash|the|clothes|and|unclean|shall be|until|evening|and|the|carrying|from|carcasses|their|shall wash|the|clothes|and|shall bathe|with water|and|unclean|shall be|until|evening",
+      "literal": "and|the|~Incomplete pinned token|from|the|carcasses|these|shall wash|the|clothes|and|unclean|shall be|until|evening|and|the|carrying|from|carcasses|their|shall wash|the|clothes|and|shall bathe|with water|and|unclean|shall be|until|evening",
       "direct": "1:and|2:the one|+:eating~Incomplete pinned predicate|4:from|5,7:these|6:carcasses|8:shall wash|9:the|10:clothes|11:and|13:shall be|12:unclean|14:until|15:evening|;|16:and|17:the one|18:carrying|19:from|21:their|20:carcasses|22:shall wash|23:the|24:clothes|25:and|26:shall bathe|27:with water|28:and|30:shall be|29:unclean|31:until|32:evening|.",
       "omit": {
         "3": "Incomplete pinned token; predicate supplied"

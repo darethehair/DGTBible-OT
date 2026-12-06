@@ -8,7 +8,7 @@
     },
     "lxx": {
       "transliteration": "kai|ho|airōn|tōn|thnēsimaiōn|autōn|plynei|ta|himatia|kai|akathartos|i|heōs|hesperas",
-      "literal": "and|the|carrying|the|carcasses|their|shall wash|the|clothes|and|unclean|fragment|until|evening",
+      "literal": "and|the|carrying|the|carcasses|their|shall wash|the|clothes|and|unclean|~Incomplete pinned token|until|evening",
       "direct": "1:and|2:the one|3:carrying|4:some of|6:their|5:carcasses|7:shall wash|8:the|9:clothes|10:and|+:shall be~Supplied for English syntax|11:unclean|13:until|14:evening|.",
       "omit": {
         "12": "Incomplete pinned token; predicate supplied"
