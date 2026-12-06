@@ -4,6 +4,21 @@ import { pathToFileURL } from "node:url";
 import { highlight } from "./highlight.mjs";
 
 export function checkChapterRegressions({ verses, correspondence }) {
+    const romans = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/11/30");
+    if (romans) {
+        const mt = verses.find(verse => verse.id === "mt/wlc/Dan/11/30");
+        assert.match(mt.layers.direct.text, /ships of Kittim/);
+        assert.match(romans.layers.direct.text, /Romans/);
+        const name = romans.source_tokens.find(token => token.surface === "Ῥωμαῖοι");
+        const translation = romans.layers.direct.tokens.find(token => token.surface === "Romans");
+        assert.ok(highlight(romans, translation.id).has(name.components[0].id));
+        const king = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/11/5");
+        const parts = king.source_tokens.filter(token => ["δυναστεύ", "σει"].includes(token.surface));
+        assert.equal(parts.length, 2);
+        const rule = king.layers.direct.tokens.find(token => token.surface === "rule");
+        const active = highlight(king, rule.id);
+        for (const part of parts) assert.ok(active.has(part.components[0].id));
+    }
     const dan10 = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/10/9");
     if (dan10) {
         const mt = verses.find(verse => verse.id === "mt/wlc/Dan/10/9");
