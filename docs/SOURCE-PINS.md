@@ -103,3 +103,5 @@ Swete 1 Kingdoms 25:28 retains the standalone V as a nonlexical marker; the dist
 Swete 1 Kingdoms 26 retains the broken wording at 26:5, 26:10, 26:12 and 26:23 without borrowing from WLC. Both petitions and the doubled preposition in 26:24 remain separately addressable. The positive guarding phrase at 26:16 and the night raven at 26:20 are the readings of the pinned Greek.
 
 Swete 1 Kingdoms 27:8 retains a fragment between repeated prepositions before Gelampsour, with no supplied third people group. The garment form in 27:9 is shortened and notes explain its contextual reading. Greek 27:11 retains the first-person verb, distinct from the Hebrew third-person description.
+
+WLC 1 Samuel 28:8 retains written קסומי and its linked Qere קָסֳמִי; an exact OSHB Yathir note is editorial and does not contribute verse words. Swete 28 preserves incomplete forms in 28:3–4, 28:8, 28:10–11, 28:15, 28:19–20 and 28:23. Both damaged pieces of the word for dreams at 28:6 link to that single English word, and the Hebrew Urim and Greek clear signs stay distinct.

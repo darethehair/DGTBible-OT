@@ -976,3 +976,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 12 WLC and 12 native Swete records. Preserved the differences in David’s band (600 versus 400), the length of his stay, the names and places of the raids, the damaged phrases in Swete 27:8–9, and the first-person Greek wording of 27:11.
 - Next unfinished translation: **1 Samuel 28:1**.
+
+### 1 Samuel 28 integrated
+
+- Separately reviewed 25 WLC and 25 native Swete records. Preserved the divination terms, the written form and alternate reading in 28:8, the plural apparition description, the contrasting old and upright man, enemy versus neighbor, and the distinct prediction in 28:19. The Greek gaps in the burial, first encampment, means of response, and urging clauses remain visible.
+- Next unfinished translation: **1 Samuel 29:1**.

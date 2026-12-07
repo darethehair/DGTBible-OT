@@ -115,6 +115,11 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                   ("y", "Yathir readings in L which we have designated as Qeres when both Dothan and BHS list a Qere."),
               }):
             continue  # OSHB editorial metadata, separate from the pinned running text.
+        elif ((book, chapter, number) == ("1Sam", 28, 8) and element.tag.endswith("}note")
+              and not list(element) and element.get("n") == "y"
+              and (element.text or "").strip() ==
+              "Yathir readings in L which we have designated as Qeres when both Dothan and BHS list a Qere."):
+            continue  # OSHB editorial metadata; the written form and alternate reading remain.
         elif ((book, chapter, number) == ("Ruth", 3, 4) and element.tag.endswith("}note")
               and not list(element) and element.get("n") == "V"
               and (element.text or "").strip() == "We read one or more vowels in L differently from BHQ."):

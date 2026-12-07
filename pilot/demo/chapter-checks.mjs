@@ -2754,6 +2754,26 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",11).layers.direct.text,/I did not preserve alive/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Sam/28/1")) {
+        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/28/" + n);
+        assert.match(r("mt/wlc",8).source_text,/קסומי/);
+        assert.doesNotMatch(r("mt/wlc",8).source_text,/Yathir/);
+        assert.match(r("mt/wlc",6).layers.direct.text,/Urim/);
+        assert.match(r("lxx/swete",6).layers.direct.text,/clear signs/);
+        const gr=r("lxx/swete",6);
+        const dreams=gr.layers.direct.tokens.find(t=>t.surface==="dreams");
+        const linked=new Set(gr.edges.filter(e=>e.target_layer==="direct"&&e.target_ids.includes(dreams.id)).flatMap(e=>e.source_ids));
+        for(const word of ["ἐνυων","πνίοις"]){
+            assert.ok(gr.source_tokens.find(t=>t.surface===word).components.some(c=>linked.has(c.id)));
+        }
+        assert.match(r("mt/wlc",14).layers.direct.text,/old man/);
+        assert.match(r("lxx/swete",14).layers.direct.text,/upright man/);
+        assert.match(r("mt/wlc",16).layers.direct.text,/your enemy/);
+        assert.match(r("lxx/swete",16).layers.direct.text,/with your neighbor/);
+        assert.match(r("mt/wlc",19).layers.direct.text,/with me/);
+        assert.match(r("lxx/swete",19).layers.direct.text,/with you will fall/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
