@@ -1185,6 +1185,19 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(v("lxx/swete", 30).layers.direct.text, /high oak/);
     }
 
+    const deutTwelve = verses.find(v => v.id === "mt/wlc/Deut/12/5");
+    if (deutTwelve) {
+        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/12/" + n);
+        assert.match(deutTwelve.layers.direct.text, /all your tribes/);
+        assert.match(v("lxx/swete", 5).layers.direct.text, /one of your cities/);
+        assert.match(v("mt/wlc", 6).layers.direct.text, /freewill offerings/);
+        assert.doesNotMatch(v("lxx/swete", 6).layers.direct.text, /freewill offerings/);
+        assert.match(v("mt/wlc", 18).layers.direct.text, /the Levite/);
+        assert.match(v("lxx/swete", 18).layers.direct.text, /the resident alien/);
+        assert.match(v("mt/wlc", 27).layers.direct.text, /the blood.*altar/);
+        assert.doesNotMatch(v("lxx/swete", 27).layers.direct.text, /blood|altar/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
