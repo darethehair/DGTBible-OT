@@ -749,3 +749,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 25 native WLC MT and 25 Swete Alexandrinus records. The Greek gives Arad and Gabaathamora at 7:1, lacks the final ten in 7:3, gives the fifty at 7:11, explicitly names the Lord as recipient of worship and uses our hand at 7:15, and has different guard and jar verbs at 7:19. The damaged Greek count and incomplete closing clauses are represented from their own printed occurrences, not restored from Hebrew.
 - Next unfinished translation: **Judges 8:1**.
+
+### Judges 8 integrated
+
+- Separately reviewed all 35 WLC MT and 35 Swete Alexandrinus records. The flight of the kings is at the close of Greek 8:11 and the beginning of Hebrew 8:12, preserved in a native span. Swete omits Oreb at 8:3, says hungry at 8:4, lacks the grandson at 8:22, gives 1,500 gold pieces rather than the Hebrew 1,700 at 8:26, says Gideon died in his city rather than at a good old age at 8:32, and makes a covenant with Baal at 8:33 rather than naming Baal-berith.
+- Next unfinished translation: **Judges 9:1**.
