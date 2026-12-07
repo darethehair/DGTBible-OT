@@ -1017,3 +1017,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 12 WLC and 12 native Swete records. Preserved the distinct names and locations, the Hebrew injury and incomplete Greek clause, the two accounts of wheat at the house, the westward Greek route versus the Hebrew Arabah, and spring versus pool. The missing Greek noun at 4:7 is supplied only in Direct English, with no source link assigned to it.
 - Next unfinished translation: **2 Samuel 5:1**.
+
+### 2 Samuel 5 integrated
+
+- Separately reviewed 25 WLC and 25 native Swete records. Preserved the Hebrew written forms and linked Qere, the distinct wording at the taking of Zion, the longer Greek name list, the two battle accounts’ native place names, and the Greek fragments without harmonization. Kept separate links for the printed fragments of craftsmen.
+- Next unfinished translation: **2 Samuel 6:1**.
