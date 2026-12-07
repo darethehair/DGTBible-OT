@@ -1007,3 +1007,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 32 WLC and 33 native Swete records. Both native paragraphs of Greek 2:4 are represented separately. Kept the different names in Ish Bosheth’s realm, the pool versus spring and the two place-name readings, Swete’s split speech at 2:22–23, and the transition before the Greek heading at the close of 2:32.
 - Next unfinished translation: **2 Samuel 3:1**.
+
+### 2 Samuel 3 integrated
+
+- Separately reviewed 39 WLC and 39 native Swete records. Kept the Greek continuation of 2:32, the Greek speaker name at 3:7, the incomplete clauses at 3:14 and 3:18, the differences in the account of Abner’s death and lament, and the different closing wording. Two fused Greek surfaces retain distinct occurrence links.
+- Next unfinished translation: **2 Samuel 4:1**.

@@ -119,3 +119,5 @@ The [Open Scriptures Hebrew Bible WLC 2 Samuel](https://github.com/openscripture
 The printed Β. inside Swete 2 Kingdoms 1:1 is nonlexical. The running place name there is truncated at Σεκ. The two fused Greek surfaces in 1:19 and 1:23 retain separate occurrence components; uncertain wording and the repetitions in 1:16, 1:21 and 1:24 are not replaced with the Hebrew.
 
 Swete 2 Kingdoms 2:4 has two native paragraphs, both retained in the single correspondence span against Hebrew 2:4. The two fused surfaces in native 2:7 and 2:14 preserve separate components. Greek 2:22–23 divides the speech differently and contains gaps. Greek 2:32 includes the first part of the next sentence and retains the printed III as nonlexical, without moving any running words to 3:1.
+
+Swete 2 Kingdoms 3:1 continues the sentence begun in native 2:32, with its attached III excluded from lexical layers. The standalone IV in 3:39 is likewise nonlexical. Joined source surfaces in 3:32–33 retain separate occurrence components. The named Greek speaker in 3:7 and the incomplete Greek constructions in 3:14 and 3:18 are not replaced with Hebrew readings.
