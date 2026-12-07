@@ -927,6 +927,19 @@ export function checkChapterRegressions({ verses, correspondence }) {
             e.source_ids.length === 0 && e.target_ids.includes(lambs.id)));
     }
 
+    const numbersThirty = verses.find(v => v.id === "mt/wlc/Num/30/16");
+    if (numbersThirty) {
+        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/30/" + ref);
+        assert.match(numbersThirty.layers.direct.text, /bear her iniquity/);
+        assert.match(v("lxx/swete", "16").layers.direct.text, /bear his sin/);
+        assert.match(v("mt/wlc", "6").layers.direct.text, /Yahweh will forgive her/);
+        assert.match(v("lxx/swete", "6").layers.direct.text, /the Lord will cleanse her/);
+        const boundary = correspondence.find(row => row.mt.includes("mt/wlc/Num/30/3"));
+        assert.deepEqual(boundary.lxx, ["lxx/swete/Num/30/3", "lxx/swete/Num/30/4"]);
+        const final = correspondence.find(row => row.mt.includes("mt/wlc/Num/30/17"));
+        assert.deepEqual(final.lxx, ["lxx/swete/Num/30/16"]);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
