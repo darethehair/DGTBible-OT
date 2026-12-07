@@ -1031,6 +1031,17 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(og.components.map(c => c.surface), ["καὶ", "Ὢγ"]);
     }
 
+    const deuteronomyTwo = verses.find(v => v.id === "mt/wlc/Deut/2/9");
+    if (deuteronomyTwo) {
+        const v = (edition, ref) => verses.find(row => row.id === edition + "/Deut/2/" + ref);
+        assert.match(deuteronomyTwo.layers.direct.text, /given Ar/);
+        assert.match(v("lxx/swete", "9").layers.direct.text, /given Seeir/);
+        assert.match(v("mt/wlc", "23").layers.direct.text, /Caphtorites/);
+        assert.match(v("lxx/swete", "23").layers.direct.text, /Kappadokians/);
+        assert.match(v("mt/wlc", "33").layers.direct.text, /we struck him and his son and/);
+        assert.match(v("lxx/swete", "33").layers.direct.text, /he struck him and his sons/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
