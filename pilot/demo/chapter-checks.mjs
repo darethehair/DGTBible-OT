@@ -1155,6 +1155,20 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(v("lxx/swete", 28).layers.direct.text, /those who live in the land/);
     }
 
+    const deutTen = verses.find(v => v.id === "mt/wlc/Deut/10/2");
+    if (deutTen) {
+        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/10/" + n);
+        assert.match(deutTen.layers.direct.text, /I will write/);
+        assert.match(v("lxx/swete", 2).layers.direct.text, /you shall write/);
+        assert.match(v("mt/wlc", 3).layers.direct.text, /ark of acacia wood/);
+        assert.doesNotMatch(v("lxx/swete", 3).layers.direct.text, /ark/);
+        assert.match(v("mt/wlc", 12).layers.direct.text, /your soul/);
+        assert.match(v("lxx/swete", 12).layers.direct.text, /all the…$/);
+        assert.match(v("mt/wlc", 16).layers.direct.text, /foreskin of your heart/);
+        assert.match(v("lxx/swete", 16).layers.direct.text, /hardness of heart/);
+        assert.match(v("lxx/swete", 18).layers.direct.text, /justice for a resident alien/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
