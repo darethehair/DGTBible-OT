@@ -43,3 +43,12 @@ After editing the templates or either lexical table, regenerate the
 repeated rows with `python3 tools/build_genesis5_authoring.py /tmp/dgt-sources`.
 The six remaining pairs have individually authored rows. The reader pairs
 MT 5:32 with Swete 6:1 (paragraph 1), retaining both native references.
+
+The deployed reader uses bounded gzip JSON arrays under `corpus/`, indexed by
+`corpus/index.json`. They reconstruct the same compiled translation records, IDs
+and correspondence as the compact full build. The audit verifies exact reassembly;
+GitHub Pages ships only the parts, and offline setup caches the whole deployed set
+before announcing it is ready. For local preview, generate the parts using
+`python3 tools/split_preview_corpus.py FULL_JSON pilot/demo/corpus` with a
+`--chapter-batch` build and a fresh output directory. The small single-verse
+fixture above remains usable without the parts.

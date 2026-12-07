@@ -24,10 +24,13 @@ jobs:
         run: |
           python tools/build_first_verse.py /tmp/dgt-sources pilot/demo/verse.json --chapter-batch
           python tools/verify_genesis_baseline.py pilot/demo/verse.json
+          python tools/split_preview_corpus.py pilot/demo/verse.json preview/corpus
+          node --check pilot/demo/corpus.mjs
+          node pilot/demo/corpus.test.mjs
           node --check pilot/demo/reader.mjs
           node --check pilot/demo/sw.js
           node --check pilot/demo/offline.js
-          node pilot/demo/highlight.test.mjs pilot/demo/verse.json
+          node pilot/demo/highlight.test.mjs preview/corpus/index.json
           python tools/audit_pilot.py pilot/demo/verse.json
           python tools/build_first_verse.py /tmp/dgt-sources /tmp/repeat.json --chapter-batch
           cmp pilot/demo/verse.json /tmp/repeat.json
@@ -40,7 +43,7 @@ jobs:
           node --check preview/manuscript-engine/viewer.mjs
           node pilot/demo/manuscript-engine/alexandrinus.test.mjs pilot/demo/verse.json
           rm preview/manuscript-engine/alexandrinus.test.mjs preview/manuscript-engine/alexandrinus-estimates.mjs
-          cp pilot/demo/index.html pilot/demo/reader.mjs pilot/demo/highlight.mjs pilot/demo/version-check.js pilot/demo/offline.js pilot/demo/sw.js pilot/demo/manifest.webmanifest pilot/demo/icon.svg pilot/demo/verse.json preview/
+          cp pilot/demo/index.html pilot/demo/reader.mjs pilot/demo/highlight.mjs pilot/demo/version-check.js pilot/demo/offline.js pilot/demo/sw.js pilot/demo/manifest.webmanifest pilot/demo/icon.svg pilot/demo/corpus.mjs preview/
           python - <<'PY'
           import os, json
           from pathlib import Path
@@ -48,7 +51,12 @@ jobs:
           html = p.read_text(encoding="utf-8")
           sha = os.environ["GITHUB_SHA"]
           worker = Path("preview/sw.js")
-          worker.write_text(worker.read_text(encoding="utf-8").replace("__DGT_DEPLOYMENT__", sha), encoding="utf-8")
+          parts = json.loads(Path("preview/corpus/index.json").read_text(encoding="utf-8"))["parts"]
+          files = ["corpus/index.json", *["corpus/" + part["file"] for group in parts.values() for part in group]]
+          marker_files = "/* DGT_CORPUS_FILES */[]"
+          worker_code = worker.read_text(encoding="utf-8")
+          assert worker_code.count(marker_files) == 1
+          worker.write_text(worker_code.replace("__DGT_DEPLOYMENT__", sha).replace(marker_files, json.dumps(files)), encoding="utf-8")
           version = f"v0.{os.environ['GITHUB_RUN_NUMBER']} · {sha[:7]}"
           marker = "<h1>DGTBible-OT</h1>"
           assert marker in html, "Missing version header"

@@ -1,22 +1,16 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { gunzipSync } from "node:zlib";
+import { loadCorpusIndex } from "./corpus.mjs";
 import { highlight } from "./highlight.mjs";
 import { checkChapterRegressions } from "./chapter-checks.mjs";
 
-// Decode in bounded chunks. Some Node versions apply the JavaScript
-// string limit to input bytes before decoding, even with TextDecoder.
-function readCorpus(path) {
-    const bytes = readFileSync(path);
-    const utf8 = new TextDecoder("utf-8", { fatal: true });
-    const chunks = [];
-    const size = 4 * 1024 * 1024;
-    for (let start = 0; start < bytes.length; start += size) {
-        chunks.push(utf8.decode(bytes.subarray(start, start + size), { stream: true }));
-    }
-    chunks.push(utf8.decode());
-    return JSON.parse(chunks.join(""));
-}
-const { verses, correspondence, language_fixture } = readCorpus(process.argv[2]);
+const inputPath = process.argv[2];
+const input = JSON.parse(readFileSync(inputPath, "utf8"));
+const { verses, correspondence, language_fixture } = input.format === 1
+    ? await loadCorpusIndex(input, file => JSON.parse(gunzipSync(readFileSync(join(dirname(inputPath), file)))))
+    : input; // Small local fixture only.
 const [mt, lxx] = verses;
 function check(verse, selected, expected) {
     const qualify = suffix => `${verse.id}/${suffix}`;

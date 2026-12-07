@@ -1,4 +1,5 @@
 import { highlight } from "./highlight.mjs";
+import { loadScripture } from "./corpus.mjs";
 import { syncManuscripts } from "./manuscript-engine/leningrad.mjs";
 import { syncAlexandrinus } from "./manuscript-engine/alexandrinus.mjs";
 
@@ -591,9 +592,7 @@ function initExtras(verses){
 }
 
 try {
-    const response = await fetch("./verse.json");
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const { verses, correspondence, language_fixture } = await response.json();
+    const { verses, correspondence, language_fixture } = await loadScripture();
     renderPassages(verses, correspondence, language_fixture);
     initExtras(language_fixture && !verses.some(verse => verse.id === language_fixture.id) ? [...verses, language_fixture] : verses);
     initNavigation();
