@@ -3461,6 +3461,19 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.deepEqual(mt(n).readings.map(x=>x.qere.upstream_id),[id]);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/1Kgs/17/1")) {
+        const r=(ed,no)=>verses.find(x=>x.id===ed+"/1Kgs/17/"+no);
+        const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
+        assert.match(mt(6).layers.direct.text,/bread and meat in the morning and bread and meat in the evening/);
+        assert.match(gr(6).layers.direct.text,/loaves in the morning and meat in the evening/);
+        assert.deepEqual(mt(14).readings.map(x=>x.qere.upstream_id),["11TF6"]);
+        assert.deepEqual(mt(15).readings.map(x=>[x.ketiv.upstream_id,x.qere.upstream_id]),[["11fjn","11k9N"],["11CTb","111M5"]]);
+        assert.match(mt(21).layers.direct.text,/stretched himself over the child/);
+        assert.match(gr(21).layers.direct.text,/breathed into the child/);
+        assert.match(gr(22).layers.direct.text,/the child cried out/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

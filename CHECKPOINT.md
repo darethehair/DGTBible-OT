@@ -1202,3 +1202,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 34 Hebrew WLC and 41 native Swete records across 34 mappings. Greek 16:1 contains only the chapter heading already visible at Greek 15:34. Kept the distinct reign dates and lengths, names, references to the sins, and the eight native Iosaphath records at 16:28a–h without renumbering. The different Ahab genealogy and dating, the closing Jericho account and all three Hebrew written/oral pairs remain discrete.
 - Next unfinished translation: **1 Kings 17:1**.
+
+### 1 Kings 17 integrated
+
+- Separately reviewed 24 Hebrew WLC and 24 native Swete records. Preserved the distinct opening titles and places, the ravens' separate menus, the household and feeding narrative, the written/oral paired word order and giving form, and the difference between Elijah stretching out or breathing and between the child living or crying out.
+- Next unfinished translation: **1 Kings 18:1**.
