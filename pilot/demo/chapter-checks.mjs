@@ -1355,6 +1355,22 @@ export function checkChapterRegressions({ verses, correspondence }) {
         if (extra) assert.ok(extra.mt.includes("mt/wlc/Deut/23/1"));
     }
 
+    const deutTwentyThree = verses.find(v => v.id === "mt/wlc/Deut/23/1");
+    if (deutTwentyThree) {
+        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/23/" + n);
+        const anchor = n => correspondence.find(x => x.mt.includes("mt/wlc/Deut/23/" + n));
+        assert.deepEqual(anchor(1).lxx, ["lxx/swete/Deut/22/30"]);
+        assert.deepEqual(anchor(3).mt, ["mt/wlc/Deut/23/2", "mt/wlc/Deut/23/3"]);
+        assert.deepEqual(anchor(3).lxx, ["lxx/swete/Deut/23/1"]);
+        assert.deepEqual(anchor(13).mt, ["mt/wlc/Deut/23/13", "mt/wlc/Deut/23/14"]);
+        assert.deepEqual(anchor(13).lxx, ["lxx/swete/Deut/23/13"]);
+        assert.deepEqual(anchor(25).mt, ["mt/wlc/Deut/23/25", "mt/wlc/Deut/23/26"]);
+        assert.deepEqual(anchor(25).lxx, ["lxx/swete/Deut/23/24", "lxx/swete/Deut/23/25"]);
+        assert.match(v("mt/wlc", 25).layers.direct.text, /grapes/);
+        assert.match(v("lxx/swete", 24).layers.direct.text, /ears of grain/);
+        assert.match(v("lxx/swete", 25).layers.direct.text, /grapes/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
