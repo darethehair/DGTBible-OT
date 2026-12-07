@@ -871,3 +871,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 21 WLC and 21 Swete records. Kept each witness’s failing or complete phrases, the cows’ distinct descriptions and actions, the different names at the field and destination, Abel versus the great stone, the native order and wording of the two numbers, and the Greek’s interrupted close at 6:21. The repeated printed VII is a heading, not a lexical element.
 - Next unfinished translation: **1 Samuel 7:1**.
+
+### 1 Samuel 7 integrated
+
+- Separately reviewed 17 WLC and 17 native Swete records. Retained Greek omissions around the Mizpah gathering, the Ashtaroth versus the Greek sacred groves, the distinct locations and forms at the Ebenezer account, the explicit Greek gloss “Stone of the Helper,” and Askalon–Azob rather than the MT’s Ekron–Gath. Swete’s fused 7:10 confusion word and conjunction retain one exact source token with two separately aligned components.
+- Next unfinished translation: **1 Samuel 8:1**.

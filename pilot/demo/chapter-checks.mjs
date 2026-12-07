@@ -2426,6 +2426,19 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(r("lxx/swete",21).source_tokens.some(t=>t.surface.trim()==="VII" && t.kind==="punctuation"));
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Sam/7/1")) {
+        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/7/" + n);
+        assert.match(r("mt/wlc",4).layers.direct.text,/Baals and the Ashtaroth/);
+        assert.match(r("lxx/swete",4).layers.direct.text,/groves of Astaroth/);
+        const g10 = r("lxx/swete",10);
+        const fused = g10.source_tokens.find(t=>t.surface==="συνεχύκαὶ");
+        assert.deepEqual(fused.components.map(c=>c.surface),["συνεχύ","καὶ"]);
+        assert.match(r("mt/wlc",12).layers.direct.text,/Mizpah and Shen/);
+        assert.match(r("lxx/swete",12).layers.direct.text,/Stone of the helper/);
+        assert.match(r("mt/wlc",14).layers.direct.text,/Ekron and as far as Gath/);
+        assert.match(r("lxx/swete",14).layers.direct.text,/Askalon as far as Azob/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
