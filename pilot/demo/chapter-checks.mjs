@@ -940,6 +940,21 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(final.lxx, ["lxx/swete/Num/30/16"]);
     }
 
+    const numbersThirtyOne = verses.find(v => v.id === "mt/wlc/Num/31/36");
+    if (numbersThirtyOne) {
+        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/31/" + ref);
+        assert.match(numbersThirtyOne.layers.direct.text, /seven thousand/);
+        assert.match(v("lxx/swete", "36").layers.direct.text, /five thousand/);
+        assert.doesNotMatch(v("lxx/swete", "36").layers.direct.text, /seven thousand/);
+        assert.match(v("lxx/swete", "43").layers.direct.text, /seven thousand/);
+        assert.match(v("mt/wlc", "19").layers.direct.text, /for seven days/);
+        assert.doesNotMatch(v("lxx/swete", "19").layers.direct.text, /for seven days/);
+        const marker = v("lxx/swete", "54/p2");
+        assert.equal(marker.source_text, "XXXII");
+        assert.equal(marker.source_tokens[0].kind, "punctuation");
+        assert.deepEqual(Object.values(marker.layers).map(layer => layer.text), ["", "", ""]);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
