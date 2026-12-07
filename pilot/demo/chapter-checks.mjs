@@ -1230,6 +1230,20 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(carcass.source_tokens.find(t => t.surface === "φάἢ").components.map(c => c.surface), ["φά", "ἢ"]);
     }
 
+    const deutFifteen = verses.find(v => v.id === "mt/wlc/Deut/15/1");
+    if (deutFifteen) {
+        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/15/" + n);
+        assert.match(deutFifteen.layers.direct.text, /seven years.*a release/);
+        assert.match(v("mt/wlc", 7).layers.direct.text, /not harden your heart/);
+        assert.match(v("lxx/swete", 7).layers.direct.text, /not withhold your heart/);
+        assert.match(v("lxx/swete", 9).layers.direct.text, /great sin/);
+        assert.doesNotMatch(v("mt/wlc", 9).layers.direct.text, /great sin/);
+        assert.match(v("mt/wlc", 14).layers.direct.text, /threshing floor.*winepress/);
+        assert.match(v("lxx/swete", 14).layers.direct.text, /grain.*wine/);
+        assert.match(v("mt/wlc", 18).layers.direct.text, /twice the wage/);
+        assert.match(v("lxx/swete", 18).layers.direct.text, /annual wage/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
