@@ -67,10 +67,10 @@ def chapter_refs(source_cache, artifacts, book, chapter, corpus):
         if (book, label) == ("1Kgs", "3:1") and not "".join(verse.itertext()).strip():
             # Swete 3:1 has no running text; the marriage account is carried at 2:35c.
             continue
-        if (book, label) == ("1Kgs", "2:46j") and count == 2:
+        if book == "1Kgs" and label in {"2:46j", "4:30"} and count == 2:
             paragraphs = verse.findall("./{*}p")
             if not "".join(paragraphs[1].itertext()).strip():
-                # The trailing TEI paragraph is an empty element, not a verse record.
+                # The trailing TEI paragraph has no running text (empty or milestones only).
                 refs.append(native_ref(f"{label}:p1"))
                 continue
         if count <= 1 or (book, label) == ("Exod", "15:19"):
