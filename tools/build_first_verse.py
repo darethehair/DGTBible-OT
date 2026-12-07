@@ -171,6 +171,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             # Swete's standalone chapter number is a source marker, not Greek running text.
             words.append((None, None, [(" " + chunk if words else chunk, None, None)], None))
             continue
+        if (book, chapter, number, paragraph, chunk) == ("Josh", 3, 17, 2, "IV"):
+            # Pinned standalone heading for the next chapter, not a Greek word.
+            words.append((None, None, [(chunk, None, None)], None))
+            continue
         if chunk.startswith("§") and chunk[1:].isdigit():
             words.append((None, None, [(" " + chunk, None, None)], None))
             continue

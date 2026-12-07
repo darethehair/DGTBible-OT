@@ -1631,6 +1631,29 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(t("lxx/swete", 21), /\bcord\b/);
     }
 
+
+    const joshThree = verses.find(v => v.id === "mt/wlc/Josh/3/1");
+    if (joshThree) {
+        const v = (edition, n) => verses.find(x => x.id === edition + "/Josh/3/" + n);
+        const t = (edition, n) => v(edition, n).layers.direct.text;
+        assert.match(t("mt/wlc", 3), /your God.*priests the Levites/);
+        assert.match(t("lxx/swete", 3), /our God.*our priests and the Levites/);
+        assert.match(t("mt/wlc", 8), /edge of the waters/);
+        assert.match(t("lxx/swete", 8), /midst of the water/);
+        assert.match(t("mt/wlc", 16), /at Adam.*crossed over opposite/);
+        assert.match(t("lxx/swete", 16), /Kathiairein.*stood opposite/);
+        const m = correspondence.find(x => x.mt.includes("mt/wlc/Josh/3/17"));
+        assert.deepEqual(m.lxx, ["lxx/swete/Josh/3/17/p1", "lxx/swete/Josh/3/17/p2"]);
+        const marker = v("lxx/swete", "17/p2");
+        assert.equal(marker.source_text, "IV");
+        assert.equal(marker.source_tokens[0].kind, "punctuation");
+        assert.deepEqual(marker.source_tokens[0].components, []);
+        for (const layer of ["transliteration", "literal", "direct"]) {
+            assert.equal(marker.layers[layer].text, "");
+            assert.equal(marker.layers[layer].tokens.length, 0);
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
