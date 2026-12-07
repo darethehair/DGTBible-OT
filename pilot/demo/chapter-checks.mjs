@@ -2198,6 +2198,24 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(p.lxx,[10,11].map(n=>"lxx/swete/Judg/17/"+n));
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Judg/18/1")) {
+        const r = (ed,n) => verses.find(x => x.id === ed + "/Judg/18/" + n);
+        const g8 = r("lxx/swete",8);
+        const rec = g8.source_tokens.flatMap(t => t.components)
+            .filter(t => t.language === "grc").map(t => t.surface);
+        assert.deepEqual(rec.slice(-3), ["Tt","ὑμεῖς","κάθησθε"]);
+        assert.equal(rec.length,21);
+        assert.match(g8.layers.direct.text, /Why are you sitting/);
+        const p = correspondence.find(x => x.mt.includes("mt/wlc/Judg/18/17"));
+        assert.deepEqual(p.lxx,[17,18].map(n=>"lxx/swete/Judg/18/"+n));
+        assert.match(r("mt/wlc",24).layers.direct.text, /my gods/);
+        assert.match(r("lxx/swete",24).layers.direct.text, /my carved image/);
+        assert(r("mt/wlc",30).source_tokens.some(t => t.surface === "מְנַשֶּׁ֜ה"));
+        assert.match(r("mt/wlc",30).layers.direct.text, /Manasseh/);
+        assert.match(r("lxx/swete",31).layers.direct.text, /no king in Israel/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

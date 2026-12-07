@@ -799,3 +799,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 13 WLC MT and 13 native Swete Alexandrinus records. The departure of the Levite closes MT 17:10 but opens Greek 17:11, preserved in a span. Greek lacks the amount at 17:4 and the hand of the Levite at 17:12; its per day at 17:10 is explicit, while MT reads for the days. The idiom of filling the hand remains where written.
 - Next unfinished translation: **Judges 18:1**.
+
+### Judges 18 integrated
+
+- Separately reviewed 31 WLC MT and 31 native Swete Alexandrinus records. Greek 18:8 retains the speech around the page break while excluding the pinned apparatus from running text. The first taking of the objects begins in Greek 18:18 rather than 18:17. Greek has the cast image in 18:20, my carved image rather than my gods at 18:24, and Oulamais in place of Laish at 18:29. The WLC suspended nun at 18:30 is retained within Manasseh and not mixed with the editorial annotation. Greek starts the next narrative within native 18:31.
+- Next unfinished translation: **Judges 19:1**.

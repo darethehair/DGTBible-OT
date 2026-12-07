@@ -6,6 +6,7 @@ import re
 import unicodedata
 import xml.etree.ElementTree as ET
 from functools import lru_cache
+from hashlib import sha256
 from pathlib import Path
 
 from fetch_pilot_sources import LOCK, fetch
@@ -62,6 +63,12 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                 if len(children) != 1 or not children[0].tag.endswith("}seg") or children[0].get("type") != "x-large":
                     raise ValueError("Unexpected enlarged-letter source markup")
                 parts = "".join(element.itertext()).split("/")
+            elif (book, chapter, number, element.get("id")) == ("Judg", 18, 30, "07EnX"):
+                children = list(element)
+                if (len(children) != 1 or not children[0].tag.endswith("}seg")
+                        or children[0].get("type") != "x-suspended" or children[0].text != "נַ"):
+                    raise ValueError("Unexpected suspended-letter source markup")
+                parts = "".join(element.itertext()).split("/")
             else:
                 parts = element.text.split("/")
             morphology = element.attrib["morph"]
@@ -94,6 +101,11 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
               and element.tag.endswith("}note") and element.get("n") == "8"
               and (element.text or "").strip() == "Inverted nun in the text."):
             continue  # Retain the following inverted-nun segment, not its annotation.
+        elif ((book, chapter, number) == ("Judg", 18, 30) and element.tag.endswith("}note")
+              and element.get("n") == "7" and not list(element)
+              and (element.text or "").strip() ==
+              "Suspended letter(s). Shown as suspended letters without a superscript note number."):
+            continue  # Typography annotation; the suspended letter remains in the word above.
         elif (book in {"Deut", "Judg"} and element.tag.endswith("}note") and not list(element)
               and (element.get("n"), (element.text or "").strip()) in {
                   ("P", "We read the punctuation in L differently from BHQ."),
@@ -143,6 +155,14 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         raise ValueError(f"Unexpected {book} {chapter}:{number} TEI markup")
     fragments = [verse.text or ""]
     for child in verse:
+        if ((book, chapter, number, paragraph) == ("Judg", 18, 8, None)
+                and child.tag.endswith("}note") and child.get("type") == "footnote"
+                and (child.text or "").strip() == "Α"):
+            # The pinned TEI moved this apparatus into the note's tail, before the page break.
+            if sha256((child.tail or "").encode("utf-8")).hexdigest() != "21610098cc815eceb6d079300cebbe550700b18dd6d3c1accac5fcac4677a4ed":
+                raise ValueError("Unexpected Judges 18:8 apparatus boundary")
+            fragments.append(" ")
+            continue
         if child.tag.rsplit("}", 1)[-1] in text_elements:
             fragments.extend((" ", "".join(child.itertext()), " "))
         fragments.append(child.tail or "")
