@@ -1723,6 +1723,21 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(t("lxx/swete", 26), /Ozan from Baithel/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Josh/7/1")) {
+        const v = (edition, n) => verses.find(x => x.id === edition + "/Josh/7/" + n);
+        for (const ns of [[2, 3], [16, 17, 18]]) {
+            const m = correspondence.find(x => x.mt.includes("mt/wlc/Josh/7/" + ns[0]));
+            assert.deepEqual(m.mt, ns.map(n => "mt/wlc/Josh/7/" + n));
+            assert.deepEqual(m.lxx, ns.map(n => "lxx/swete/Josh/7/" + n));
+        }
+        assert.match(v("mt/wlc", 18).layers.direct.text, /Achan.*Carmi/);
+        assert.match(v("lxx/swete", 18).layers.direct.text, /Achar.*Zambrei/);
+        assert.match(v("mt/wlc", 21).layers.direct.text, /shekels/);
+        assert.match(v("lxx/swete", 21).layers.direct.text, /didrachms/);
+        const end = v("lxx/swete", 26);
+        assert.equal(highlight(end, end.layers.direct.tokens.find(x => x.surface === "raised").id).size, 0);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
