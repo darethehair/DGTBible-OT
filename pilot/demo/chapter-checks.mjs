@@ -3254,6 +3254,24 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.ok(r("lxx/swete",ch,no).source_tokens.some(t=>t.kind==="punctuation"&&t.surface.trim()===marker));
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Kgs/6/1")) {
+        const r=(ed,no)=>verses.find(x=>x.id===ed+"/1Kgs/6/"+no);
+        const m=n=>correspondence.find(x=>x.mapping_id==="1kgs-6-"+n);
+        const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
+        assert.deepEqual(m(1).lxx,[1,2,3,4,5].map(n=>"lxx/swete/1Kgs/6/"+n));
+        assert.match(mt(1).layers.direct.text,/four hundredth and eightieth year/);
+        assert.ok(gr(1).source_tokens.some(t=>t.kind==="punctuation"&&t.surface==="VI"));
+        assert.match(mt(2).layers.direct.text,/sixty cubits/);
+        assert.match(gr(6).layers.direct.text,/forty cubits/);
+        assert.deepEqual(m(11).mt,[11,12,13,14].map(n=>"mt/wlc/1Kgs/6/"+n));
+        assert.equal(m(11).relation,"unmatched");
+        assert.equal(m(37).relation,"unmatched");
+        assert.match(mt(36).layers.direct.text,/hewn stone/);
+        assert.match(gr(34).layers.direct.text,/unhewn stones.*curtain/);
+        for (const [r,id] of [[5,"11vHx"],[6,"11FvR"],[10,"11T8G"],[16,"11riL"],[21,"114Gd"],[38,"11edn"]])
+            assert.deepEqual(mt(r).readings.map(x=>x.qere.upstream_id),[id]);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

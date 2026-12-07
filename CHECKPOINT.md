@@ -1147,3 +1147,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 32 Hebrew WLC and 31 native Swete records across 24 mappings. Kept the order of the provisions and supplying officials, the Greek marriage and Gazer accounts at native 4:31–33, the separate Hiram/Cheiram correspondence, the written and oral Hebrew reading at 5:17, and the different song counts, oil measures and overseer totals. The Greek margin-only paragraph at 4:30 has no running-text record; division marks stay in the diplomatic original.
 - Next unfinished translation: **1 Kings 6:1 MT**. Native Swete 5:17 begins the temple date; its sentence continues in native 6:1.
+
+### 1 Kings 6 integrated
+
+- Separately reviewed 38 Hebrew WLC and 34 native Swete records across 29 mappings. Preserved the distinct dates and month names, room dimensions, door materials and wing measurements, the Hebrew divine address, and the Greek curtain notice and native order. Greek 5:17–6:1 has the 440-year count against Hebrew 480. Six Hebrew written/oral pairs and Greek 6:34's divided words remain discrete.
+- Next unfinished translation: **1 Kings 7:1**.
