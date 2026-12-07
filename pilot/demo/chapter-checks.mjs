@@ -1057,6 +1057,23 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    const deutFour = verses.find(v => v.id === "mt/wlc/Deut/4/1");
+    if (deutFour) {
+        const v = (book, n) => verses.find(x => x.id === book + "/Deut/4/" + n);
+        assert.doesNotMatch(deutFour.layers.direct.text, /multiplied/);
+        assert.match(v("lxx/swete", 1).layers.direct.text, /be multiplied.*fathers…$/);
+        const verb = v("lxx/swete", 22).source_tokens.find(t => t.surface === "διαβαίτὸν");
+        assert.deepEqual(verb.components.map(c => c.surface), ["διαβαί", "τὸν"]);
+        const span = correspondence.find(row => row.mt.includes("mt/wlc/Deut/4/29"));
+        assert.deepEqual(span.mt, ["mt/wlc/Deut/4/29", "mt/wlc/Deut/4/30"]);
+        assert.deepEqual(span.lxx, ["lxx/swete/Deut/4/29", "lxx/swete/Deut/4/30"]);
+        assert.match(v("lxx/swete", 33).layers.direct.text, /living God/);
+        const conjunction = v("lxx/swete", 46).source_tokens.find(t => t.surface === "καίοι");
+        assert.deepEqual(conjunction.components.map(c => c.surface), ["καί", "οι"]);
+        assert.match(v("lxx/swete", 34).layers.direct.text, /great visions/);
+        assert.match(v("mt/wlc", 34).layers.direct.text, /great terrors/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
