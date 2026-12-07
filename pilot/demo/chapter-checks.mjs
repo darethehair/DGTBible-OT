@@ -1770,6 +1770,20 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",33).layers.direct.text, /inhabitants of Gabaon/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Josh/10/1")) {
+        const r = (e,n) => verses.find(x => x.id === e + "/Josh/10/" + n);
+        const m = n => correspondence.find(x => x.mt.includes("mt/wlc/Josh/10/" + n));
+        assert.deepEqual(m(14).mt, ["mt/wlc/Josh/10/14","mt/wlc/Josh/10/15"]);
+        assert.deepEqual(m(14).lxx, ["lxx/swete/Josh/10/14","lxx/swete/Josh/10/15"]);
+        assert.deepEqual(m(42).mt, ["mt/wlc/Josh/10/42","mt/wlc/Josh/10/43"]);
+        assert.deepEqual(m(42).lxx, ["lxx/swete/Josh/10/42"]);
+        assert.equal(r("lxx/swete",43),undefined);
+        assert.match(r("mt/wlc",13).layers.direct.text, /Jashar/);
+        assert.doesNotMatch(r("lxx/swete",13).layers.direct.text, /Jashar/);
+        assert.match(r("mt/wlc",33).layers.direct.text, /Horam.*Gezer/);
+        assert.match(r("lxx/swete",33).layers.direct.text, /Ailam.*Gaza/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
