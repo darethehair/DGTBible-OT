@@ -3019,6 +3019,22 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(r("lxx/swete",37).source_tokens.some(t=>t.kind==="punctuation" && t.surface.trim()==="XVI"));
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Sam/16/1")) {
+        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Sam/16/"+n);
+        for (const [n,label] of [[1,"XVI"],[23,"XVII"]])
+            assert.ok(r("lxx/swete",n).source_tokens.some(t=>t.kind==="punctuation" && t.surface.trim()===label));
+        assert.deepEqual(r("mt/wlc",10).readings.map(x=>x.qere.upstream_id),["10Qq5","10Cyg"]);
+        assert.deepEqual(r("mt/wlc",18).readings.map(x=>x.qere.upstream_id),["10yrN"]);
+        assert.match(r("mt/wlc",1).layers.direct.text,/summer fruit/);
+        assert.match(r("lxx/swete",1).layers.direct.text,/dates/);
+        assert.match(r("mt/wlc",12).layers.direct.text,/my iniquity/);
+        assert.match(r("lxx/swete",12).layers.direct.text,/my humiliation/);
+        assert.equal(r("mt/wlc",16).layers.direct.text.match(/Long live/g)?.length,2);
+        assert.equal(r("lxx/swete",16).layers.direct.text.match(/Long live/g)?.length,1);
+        for (const [n,surface] of [[18,"μετ’αὐτοῦ"],[21,"οἶκον,λ"],[22,"κατ’ὀφθαλμοὺς"]])
+            assert.equal(r("lxx/swete",n).source_tokens.find(t=>t.surface===surface).components.map(c=>c.surface).join(""),surface);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
