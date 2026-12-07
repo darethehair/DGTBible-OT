@@ -809,3 +809,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed the 30 WLC MT and 30 Swete Alexandrinus records. Preserved the Greek departure in 19:2 instead of harmonizing it to Hebrew unfaithfulness, my house versus house of YHWH in 19:18, the distinct hosting clauses and the understood Greek feet in 19:21, and the explicit Greek statement in 19:28 where the Hebrew has no answer. The opening Greek clause of the subsequent narrative remains at native 19:30. The chapter introduces no changes to the source pins.
 - Next unfinished translation: **Judges 20:1**.
+
+### Judges 20 integrated
+
+- Separately reviewed the 48 WLC MT and 48 Swete Alexandrinus records. Preserved the Swete setup at its 19:30/20:1 boundary, the different force description and totals in 20:15–16, the respective singular and plural inquiries and replies, the absent verb in the Greek 20:36 room clause, and the incomplete Greek closing sentence at 20:48. Correspondence spans preserve both local 20:15–16 and 20:27–28 shifts without moving native text.
+- Next unfinished translation: **Judges 21:1**. Complete mandatory whole-book inventory and preview verification at that boundary.
