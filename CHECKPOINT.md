@@ -991,3 +991,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 31 WLC and 31 native Swete records. Kept Ziklag versus Keeila in the opening, six hundred versus four hundred at the first muster, the different provisions for the Egyptian, the contrasting details at Besor/Beana, and the two native lists of places receiving spoils. Split or truncated Greek words remain pinned and are marked where relevant.
 - Next unfinished translation: **1 Samuel 31:1**.
+
+### 1 Samuel complete
+
+- All 31 chapters are separately reviewed in WLC Hebrew and native Swete 1 Kingdoms. The boundary checks account for all 811 MT and 771 Greek records exactly once, including empty and heading-only records and cross-verse mapping spans.
+- Chapter 31 adds 13 records in each edition, preserving differences in the sons’ names, the battle wording and incomplete clauses, the burial location, and the Greek transition at the end of native 31:13.
+- Next unfinished translation: **2 Samuel 1:1**.

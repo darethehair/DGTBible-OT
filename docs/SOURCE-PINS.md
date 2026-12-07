@@ -109,3 +109,5 @@ WLC 1 Samuel 28:8 retains written קסומי and its linked Qere קָסֳמִי;
 Swete 1 Kingdoms 29:4 retains an incomplete possessive phrase and 29:8 an isolated ἑ before enemies. The Greek ending of 29:6 is positive, with no equivalent of the Hebrew negative. The descriptions in Greek 29:9–10 retain gaps and are not completed from WLC.
 
 Swete 1 Kingdoms 30:1 names Keeila for the arrival and Sekelak for the burning. Greek 30:5 retains its incomplete capture form; the paired pieces in 30:6 and 30:10 link to stoning and four hundred respectively. Greek 30:21 reads Beana rather than Bosor and reverses who asks about peace. The longer and differently named closing list is allowed to stand without substitution.
+
+In Swete 1 Kingdoms 31:8, the pinned surface ἐπαύριον,ἔρχονται has separately linked components. Greek 31:9 keeps the two printed pieces of the dispatch verb. The incomplete expressions in 31:3, 31:10–12 are not filled from Hebrew. Swete 31:13 includes the opening transition also present at 2 Kingdoms 1:1, retained here at its pinned native reference.
