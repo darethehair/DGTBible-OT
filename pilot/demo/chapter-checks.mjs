@@ -1609,6 +1609,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(t("lxx/swete", 17), /the Lord our God/);
     }
 
+
+    const joshTwo = verses.find(v => v.id === "mt/wlc/Josh/2/1");
+    if (joshTwo) {
+        const v = (edition, n) => verses.find(x => x.id === edition + "/Josh/2/" + n);
+        const t = (edition, n) => v(edition, n).layers.direct.text;
+        assert.match(t("mt/wlc", 1), /secretly.*Shittim/);
+        assert.doesNotMatch(t("lxx/swete", 1), /secretly/);
+        assert.match(t("mt/wlc", 4), /hid him/);
+        assert.match(t("lxx/swete", 4), /hid them/);
+        const m = correspondence.find(x => x.mt.includes("mt/wlc/Josh/2/7"));
+        assert.deepEqual(m.mt, ["mt/wlc/Josh/2/7", "mt/wlc/Josh/2/8"]);
+        assert.deepEqual(m.lxx, ["lxx/swete/Josh/2/7", "lxx/swete/Josh/2/8"]);
+        assert.match(t("mt/wlc", 10), /sea of Reeds.*you did/);
+        assert.match(t("lxx/swete", 10), /Red Sea.*he did/);
+        assert.match(t("mt/wlc", 14), /gives the land to us/);
+        assert.match(t("lxx/swete", 14), /she said.*hands over the city to you/);
+        assert.match(t("mt/wlc", 15), /rope.*city wall/);
+        assert.doesNotMatch(t("lxx/swete", 15), /rope|wall|\bF\b/);
+        assert.match(t("mt/wlc", 21), /scarlet cord/);
+        assert.doesNotMatch(t("lxx/swete", 21), /\bcord\b/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
