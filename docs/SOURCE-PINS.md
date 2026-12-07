@@ -79,3 +79,5 @@ The corrupt printed book title and VIII at the page break inside Swete 8:2, the 
 Swete 9:27 contains the start of the oil anointing after Samuel’s address; 10:1 continues it with the phrase “upon his head.” The printed X at the close of 9:27 and on 10:1 is not a lexical word. No running verse content is moved from its pinned native reference.
 
 In Swete 1 Kingdoms 11:11, the apparatus spilled into the Greek paragraph between the printed XI and page 566 is excluded by one exact hash of the affected paragraph suffix and four matching milestone tails. The printed XI remains a nonlexical source marker. The preceding Greek dispersal phrase and the words after the marginal B, including the fragment σαν, retain their native verse and are not reconstructed from the apparatus.
+
+Swete 13:1 is explicitly empty and remains a native record with no derived words. The Greek 13:21 record includes 13:22–23 material and a closing line repeated in 14:1. The split Greek components in native 13:10–11 preserve the exact fused original spellings and separate independently addressable meanings.

@@ -340,8 +340,8 @@ def expand_authoring(rows, words, edition):
     references = [f"{upstream}:{index}" for upstream, language, parts, _ in words
                   if language for index in range(1, len(parts) + 1)]
     draft = dict(edition=edition, omissions={}, notes=rows.get("notes", []))
-    if not references and words and all(rows[layer] == "" for layer in LAYERS):
-        # Pinned heading-only native record: no lexical material, so leave all derived layers blank.
+    if not references and not rows.get("omit") and all(rows[layer] == "" for layer in LAYERS):
+        # Pinned empty or heading-only native record: no lexical material to translate.
         return {**draft, **{layer: [] for layer in LAYERS}}
     for layer in ("transliteration", "literal"):
         fragments = rows[layer].split("|")

@@ -2511,6 +2511,20 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",25).layers.direct.text,/will be added/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Sam/13/1")) {
+        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/13/" + n);
+        assert.match(r("mt/wlc",1).layers.direct.text,/a year old/);
+        assert.equal(r("lxx/swete",1).layers.direct.text,"");
+        assert.equal(r("lxx/swete",1).source_tokens.length,0);
+        assert.deepEqual(r("lxx/swete",10).source_tokens.find(t=>t.surface==="συνετεἀναφέρων").components.map(c=>c.surface),["συνετε","ἀναφέρων"]);
+        assert.deepEqual(r("lxx/swete",11).source_tokens.find(t=>t.surface==="οἱἀλλόφυλοι").components.map(c=>c.surface),["οἱ","ἀλλόφυλοι"]);
+        assert.match(r("mt/wlc",21).layers.direct.text,/a pim/);
+        assert.match(r("lxx/swete",21).layers.direct.text,/three shekels/);
+        const end=correspondence.find(x=>x.mt.includes("mt/wlc/1Sam/13/23"));
+        assert.deepEqual(end.mt,[21,22,23].map(n=>"mt/wlc/1Sam/13/"+n));
+        assert.deepEqual(end.lxx,["lxx/swete/1Sam/13/21"]);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
