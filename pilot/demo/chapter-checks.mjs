@@ -1949,6 +1949,22 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(r("lxx/swete",16).layers.direct.text, /perish/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Josh/24/1")) {
+        const r = (ed,n) => verses.find(x => x.id === ed + "/Josh/24/" + n);
+        const m = correspondence.find(x => x.mt.includes("mt/wlc/Josh/24/29"));
+        assert.deepEqual(m.mt, [29,30,31].map(n => "mt/wlc/Josh/24/" + n));
+        assert.deepEqual(m.lxx, [31,29,30,"30a"].map(n => "lxx/swete/Josh/24/" + n));
+        const mc = correspondence.find(x => x.mt.includes("mt/wlc/Josh/24/33"));
+        assert.deepEqual(mc.lxx, [33,"33a","33b"].map(n => "lxx/swete/Josh/24/" + n));
+        assert.match(r("mt/wlc",1).layers.direct.text, /Shechem/);
+        assert.match(r("lxx/swete",1).layers.direct.text, /Selo/);
+        assert.match(r("mt/wlc",12).layers.direct.text, /two kings/);
+        assert.match(r("lxx/swete",12).layers.direct.text, /twelve kings/);
+        assert.match(r("lxx/swete","30a").layers.direct.text, /stone knives/);
+        assert.match(r("lxx/swete","33b").layers.direct.text, /Eglom.*eighteen years/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

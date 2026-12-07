@@ -708,3 +708,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 16 WLC MT records and 16 native Swete records. The Greek changes several pronouns and tenses, adds wild animals and kings at 23:5, lacks Moses at 23:6, contrasts nails in heels and darts in eyes with the Hebrew whip and thorns, and has a shorter and partly damaged closing warning. Missing Greek wording is not restored from MT.
 - Next unfinished translation: **Joshua 24:1**.
+
+### Joshua complete
+
+- Reviewed Joshua 24:1–33 independently in WLC MT and Swete LXX: 33 Hebrew and 36 native Greek records. Swete 24:5–6 continues across the native verse boundary. The reordered 31, 29, 30, 30a sequence and the 33a–b closing continuations remain under their native labels. The Shechem/Selo settings, differing historical clauses, twelve versus two Amorite kings, and separate burial accounts are not harmonized.
+- Whole-book exact inventory: 658 Hebrew MT and 662 Swete Greek records, all present and mapped exactly once with native references. Verified deterministic chapter-batch build, independent full-corpus audit and alignment regressions, preserved earlier records and protected Genesis. This is a reviewed pilot draft, not a certified edition.
+- Next unfinished translation: **Judges 1:1**.
