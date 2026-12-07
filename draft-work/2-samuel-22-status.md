@@ -1,0 +1,1 @@
+Partial authoring through native verse 18 in both witnesses. Targeted partial preflight passed; final separate review and all full chapter gates remain. Resume MT and Swete at verse 19. Base 061811ebd615add3ec721ba1e7846716a162c379. Recover the scripts and append new Hebrew overrides only if absent.

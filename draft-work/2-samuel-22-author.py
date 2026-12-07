@@ -1,0 +1,48 @@
+from sam2compact import make,forms,W
+import json
+for slug,n in (('num',36),('deut',34),('josh',24),('judg',21),('ruth',4),('sam',31),('sam2-',22)):
+ for i in range(1,n+1):
+  p=W/f'greek-{slug}{i}.tsv'
+  if p.exists():forms(p.read_text())
+R={}
+def h(n,*a,**k):R.setdefault(n,{})['mt']=make(22,'mt',n,*a,**k)
+def g(n,*a,**k):R.setdefault(n,{})['lxx']=make(22,'lxx',n,*a,**k)
+h(1,'and|spoke|David|to|Yahweh|~object marker|words of|the|song|the|this|on|day of|delivering|Yahweh|~object marker|him|from|palm of|all|enemies of|his|and|from|palm of|Saul','1:And|3|2|4|5|+the|7|11|9|12|+the|13|15|14:delivered|17|18|+the|19:hand of|20|22|21:enemies|23|24|+the|25:hand of|26|.',omit='8,10=Hebrew articles with demonstrative not repeated')
+h(2,'and|he said|Yahweh|crag of|my|and|fortress of|my|and|deliverer of|my|to|me','1:And|2|:|3:Yahweh|+is|5|4:crag|6|8|7:fortress|9|11|10:deliverer|12|13|.')
+h(3,'God of|rock of|my|I take refuge|in|him|shield of|my|and|horn of|salvation of|my|stronghold of|my|and|refuge of|my|savior of|my|from|violence|you save|me','1:My God|,|3|2:rock|,|4|5|6|;|8|7:shield|9|+the|10|12|11:salvation|,|14|13:stronghold|15|17|16:refuge|,|19|18:savior|;|22|23|20|21|.',notes='The Hebrew has my rock and two refuge images; Swete gives a guard and trust in the first clause.')
+h(4,'praised|I call on|Yahweh|and|from|enemies of|my|I am saved','2:I call on|3|,|1:worthy of praise|,|4|5|7|6:enemies|8|.')
+h(5,'for|surrounded|me|breakers of|death|torrents of|ruin|terrified|me','1:For|+the|4|5|2|3|;|+the|6|7|8|9|.')
+h(6,'cords of|Sheol|encircled|me|confronted|me|snares of|death','+The|1|2|3|4|;|+the|7|8|5|6|.')
+h(7,'in the|distress|to|me|I call|Yahweh|and|to|God of|my|I call|and|he heard|from|temple of|his|voice of|my|and|cry of|my|in|ears of|his','1:In|3,4:my|2|5|+to|6|7|8|10|9:God|11|.|12:And|13|18|17:voice|14|16|15:temple|,|19|21|20:cry|+was|22|24|23:ears|.')
+h(8,'and|shook|and|quaked|the|earth|foundations of|the|heavens|trembled|and|they shook|for|it burned|to|him','1:And|5|6|2|3|4|;|+the|7|8|9|10|11|12|,|13|15,16:his anger|14:burned|.',notes='The initial quake verb preserves the unpointed written form and its linked pointed oral reading.')
+R[8]['mt']['export_readings']=True
+h(9,'went up|smoke|in|nostrils of|his|and|fire|from|mouth of|his|consumed|coals|were kindled|from|him','2:Smoke|1|3|5|4:nostrils|,|6|7|8|10|9:mouth|11|;|12:Coals|13|14|15|.')
+h(10,'and|he bent|heavens|and|he came down|and|thick darkness|under|feet of|his','1:And|2|+the|3|4|5|,|6:with|7|8|10|9:feet|.')
+h(11,'and|he rode|upon|a cherub|and|he flew|and|he was seen|upon|wings of|wind','1:And|2|3|4|5|6|;|7|8|9|+the|10|+the|11|.')
+g(1,'and|spoke|Daueid|to the|Lord|the|words|of the|song|this|on|which|day|rescued|him|Lord|from|hand|of all|the|enemies|his|and|from|hand|of Saoul','1:And|3|2|4|5|6|7|8:of|10|9|11|+the|13|12:when|16:the Lord|14|15|17|+the|18|19|22|21|23|24|+the|25|26|.',omit='20=possessive replaces article')
+g(2,'and|he said|O Lord|rock|my|and|fortress|my|and|rescuing|me|for me','1:And|2|:|3:O Lord|,|5|4|6|8|7|9|10:the one rescuing|11|12|.',notes='Swete addresses the Lord in the vocative, unlike the introductory Hebrew nominative expression.')
+g(3,'the|God|my|guard|will be|my|trusting|I will be|upon|him|protector|my|and|horn|of salvation|my|helper|my|and|refuge|my|of salvation|my|from|injustice|you will save|me','3:My|2|5|6|4|;|8|7:trust|9:in|10|.|12:My|11|13|+the|14|16|15|,|18|17|19|21|20|+of|23|22:salvation|;|26|27|24|25|.',omit='1=possessive replaces article',notes='Greek introduces guard and trust, not the Hebrew rock image, and gives injustice instead of violence.')
+g(4,'praiseworthy|I will call upon|Lord|and|from|the|enemies|my|I will be saved','2:I will call upon|3:the Lord|,|1|,|4|5|8|7|9|.',omit='6=possessive replaces article')
+g(5,'for|surrounded|me|shatterings|of death|torrents|of lawlessness|dismayed|me','1:For|+the|4|5|2|3|;|+the|6|7|8|9|.',notes='The Greek says shatterings where the Hebrew has breakers.')
+g(6,'pangs|of death|encircled|me|anticipated|me|hardships|of death','+The|1|2|3|4|;|+the|7|8|5:came before|6|.',notes='The Greek’s two death phrases are not replaced by Hebrew Sheol and snares.')
+g(7,'in|the|being afflicted|me|I will call upon|Lord|and|to|the|God|my|I will cry|and|he will hear|from|temple|his|voice|my|and|the|cry|my|in|the|ears|his','1,2,3:When|4:I|3:am afflicted|,|5|6:the Lord|7|8|11|10|12|.|13:And|14|19|18|15|17|16|,|20|23|22|+is|24|27|26|.',omit='9,21,25=possessives replace articles',notes='Swete uses future call, cry and hear forms and an alternate expression for being in distress.')
+g(8,'and|was troubled|and|was shaken|the|earth|and|the|foundations|of the|heaven|were shaken together|and|were convulsed|because|was angry|Lord|with them','1:And|5|6|2|3|4|;|7|8|9|10|11|12|13|14|,|15|17:the Lord|16|18|.',notes='Swete explicitly says with them, unlike the bare burning expression in Hebrew.')
+g(9,'went up|smoke|in|the|anger|his|and|fire|from|mouth|his|devours|coals|were kindled|from|him','2:Smoke|1|3|6|5|,|7|8|9|11|10|12|;|13:Coals|14|15|16|.',omit='4=possessive replaces article',notes='Swete has anger, where the Hebrew denotes the nostrils.')
+g(10,'and|he bent|heavens|and|he came down|and|gloom|beneath|the|feet|his','1:And|2|+the|3|4|5|,|6:with|7|8|11|10|.',omit='9=possessive replaces article')
+g(11,'and|he sat upon|upon|cheroubin|and|he flew|and|he appeared|upon|wings|of wind','1:And|2:he sat|3|4|5|6|;|7|8|9|+the|10|+the|11|.')
+h(12,'and|he set|darkness|surroundings of|his|booths|gathering of|waters|clouds of|skies','1:And|2|3|4:around|5:him|+as|6|:|7|8|,|+the|9|+the|10|.',notes='The rare Hebrew water noun denotes a gathering or density; its wording is not conformed to Psalm 18 or to Swete.')
+h(13,'from|brightness|before|him|burned|coals of|fire','1:From|+the|2|3|4|,|6:coals of|7|5|.')
+h(14,'thundered|from|heavens|Yahweh|and|Most High|gave|voice of|his','4:Yahweh|1|2|+the|3|;|5|+the|6|7|9|8:voice|.')
+h(15,'and|he sent|arrows|and|he scattered|them|lightning|and|he discomfited|them','1:And|2|3|4|5|6|;|+with|7|8|9|10|.',notes='Direct keeps the parallel lightning clause and the linked written and oral confusion forms.')
+R[15]['mt']['export_readings']=True
+h(16,'and|were seen|channels of|sea|were uncovered|foundations of|world|at|rebuke of|Yahweh|from|breath of|wind of|nostrils of|his','1:And|+the|3|+the|4|2|;|+the|6|+the|7|5|8|+the|9|10|,|11|+the|12|+the|13|15|14:nostrils|.')
+h(17,'he sends|from|height|he takes|me|he draws out|me|from|waters|many','1:He sends|2|3:on high|,|4|5|;|6|7|8|10|9|.')
+h(18,'he delivers|me|from|enemy of|my|strong|from|haters of|my|for|were stronger|than|me','1:He delivers|2|3|5|6|4:enemy|,|7|9|8:haters|,|10|+they|11|12|13|.')
+g(12,'and|he made|darkness|of hiding|his|around|him|the|tent|his|darkness|of waters|he thickened|in|clouds|of air','1:And|2|3|5|4:hiding place|;|6|7|+was|10|9|.|13:He thickened|11|12|14|15|16|.',omit='8=possessive replaces article',notes='Swete adds an explicit hiding-place clause and the active thickened verb.')
+g(13,'from|the|brightness|before|him|were kindled|coals|of fire','1:From|2|3|4|5|,|7|8|6|.')
+g(14,'thundered|from|heaven|Lord|and|the|Most High|gave|voice|his','4:The Lord|1|2|3|;|5|6|7|8|10|9|.')
+g(15,'and|the|Most High|gave|voice|his|lightning|and|he confounded|them','1:And|2|3|4|6|5|,|7|,|8|9|10|.',notes='Swete repeats the Most High and voice from 22:14 and does not mention arrows in this verse.')
+g(16,'and|were seen|outflows|of the sea|and|was revealed|foundations|of the|inhabited world|at|the|rebuke|of the Lord|from|breath|of spirit|of wrath|his','1:And|+the|3|4|2|;|5|+the|7|8|9|6:were revealed|10|11|12|13|,|14|+the|15|16|18|17|.',notes='Swete has outflows and wrath rather than the Hebrew channels and nostrils.')
+g(17,'he sent|from|height|and|he took|me|he drew out|me|from|waters|many','1:He sent|2|3:on high|4|5|6|;|7|8|9|11|10|.')
+g(18,'he rescued|me|from|enemies|my|strength|from|the ones|hating|me|for|they were stronger|than|me','1:He rescued|2|3|+the|6|+of|5|4|,|7|8,9:those who hated|10|,|11|12|13|14|.',notes='The Greek construction names the enemies’ strength in the plural-enemies clause.')
+(W/'sam2-22-working.json').write_text(json.dumps(dict(sorted(R.items())),ensure_ascii=False,indent=2)+chr(10))
