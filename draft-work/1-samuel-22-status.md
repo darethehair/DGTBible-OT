@@ -1,0 +1,1 @@
+Separately reviewed both traditions, 46 native verse records. Chapter targeted checks 46/23 zero findings. Exact production staged tree d45a9ae89cf5e2f18a84d08c79423e85733e5f72; full QA pending. Save JSON under pilot/ and apply decoded patch on exact parent 33cd613. Do not publish before the complete raw, split and prior-record checks.
