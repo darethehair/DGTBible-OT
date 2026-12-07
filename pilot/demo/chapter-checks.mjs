@@ -1090,6 +1090,24 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(v("mt/wlc", 14).layers.direct.text, /in six days/);
     }
 
+    const deutSix = verses.find(v => v.id === "mt/wlc/Deut/6/4");
+    if (deutSix) {
+        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/6/" + n);
+        const tokens = deutSix.source_tokens.map(t => t.surface);
+        assert.match(tokens[0], /ע$/);
+        assert.match(tokens.at(-2), /ד$/);
+        assert.equal(tokens.filter(t => t.startsWith("יְהוָ")).length, 2);
+        assert.match(deutSix.layers.direct.text, /Hear, Israel: Yahweh our God, Yahweh is one/);
+        assert.match(v("lxx/swete", 4).layers.direct.text, /out from the land of Egypt\. Hear, Israel/);
+        assert.match(v("mt/wlc", 5).layers.direct.text, /all your heart/);
+        assert.match(v("lxx/swete", 5).layers.direct.text, /all your mind/);
+        assert.match(v("lxx/swete", 13).layers.direct.text, /cling to him/);
+        assert.match(v("mt/wlc", 25).layers.direct.text, /righteousness/);
+        assert.match(v("lxx/swete", 25).layers.direct.text, /mercy/);
+        assert.equal(v("lxx/swete", 25).source_tokens.at(-1).surface, "VII");
+        assert.doesNotMatch(v("lxx/swete", 25).layers.direct.text, /VII/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

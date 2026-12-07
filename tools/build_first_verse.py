@@ -53,8 +53,11 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
     words = []
     for element in verse:
         if element.tag.endswith("}w"):
-            # Lev 11:42 marks the enlarged waw within the running word.
-            if (book, chapter, number, element.get("id")) in {("Lev", 11, 42, "03tYz"), ("Num", 27, 5, "04DbS")}:
+            # Pinned enlarged letters remain part of their running words.
+            if (book, chapter, number, element.get("id")) in {
+                ("Lev", 11, 42, "03tYz"), ("Num", 27, 5, "04DbS"),
+                ("Deut", 6, 4, "05WH5"), ("Deut", 6, 4, "05vGY"),
+            }:
                 children = list(element)
                 if len(children) != 1 or not children[0].tag.endswith("}seg") or children[0].get("type") != "x-large":
                     raise ValueError("Unexpected enlarged-letter source markup")
@@ -81,7 +84,7 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                 for part, lemma, morph in zip(parts, lemmas, tags, strict=True)
             ]
             words.append((element.attrib["id"], language, components, morphology))
-        elif ((book, chapter, number) in {("Lev", 11, 42), ("Num", 27, 5)}
+        elif ((book, chapter, number) in {("Lev", 11, 42), ("Num", 27, 5), ("Deut", 6, 4)}
               and element.tag.endswith("}note") and element.get("n") == "5"
               and (element.text or "").startswith("Large letter(s).")):
             continue  # Typography annotation, not running Hebrew.
