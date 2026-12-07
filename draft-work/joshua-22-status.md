@@ -1,0 +1,5 @@
+# Joshua 22 reviewed draft, not main or deployed
+
+Base main: 21db1d926c0bd4d388d0fb0b042e07c578c029c9. Complete actual chapter bilingual authoring in joshua-22-authoring-1-34.json. Separate focused linguistic review completed. Original candidate cleared local chapter gates; the draft contains last review corrections and must be reverified on exact bytes. Do not retranslate or announce a second start.
+
+Recovery: copy this JSON to pilot/joshua-22-authoring-1-34.json and apply joshua-22-integration.patch with git apply --unidiff-zero to the base if changes are not already present. Run repository chapter preflight for Josh 22 with Swete 22:1–34, targeted chapter regressions and audit, then full gates and compare preservation against the full Joshua 21 build (13,491 verse records / 6,512 mappings unchanged, 13,559 / 6,545 expected totals). Integrate the exact verified tree, record timing/actual quota if visible, and confirm the audit and Pages deployment. Next unfinished translation after chapter 22 is integrated: Joshua 23:1.
