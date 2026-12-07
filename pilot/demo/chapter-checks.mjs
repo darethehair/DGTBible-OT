@@ -955,6 +955,21 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(Object.values(marker.layers).map(layer => layer.text), ["", "", ""]);
     }
 
+    const numbersThirtyTwo = verses.find(v => v.id === "mt/wlc/Num/32/23");
+    if (numbersThirtyTwo) {
+        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/32/" + ref);
+        assert.match(numbersThirtyTwo.layers.direct.text, /your sin will find you out/);
+        assert.match(v("lxx/swete", "23").layers.direct.text, /when the evils overtake you/);
+        assert.match(v("mt/wlc", "1").layers.direct.text, /sons of Reuben/);
+        const greek = v("lxx/swete", "1");
+        assert.doesNotMatch(greek.layers.direct.text, /Reuben|Rouben/);
+        assert.equal(greek.source_tokens[0].surface, "XXXII");
+        assert.equal(greek.source_tokens[0].kind, "punctuation");
+        const fused = v("lxx/swete", "16").source_tokens.find(t => t.surface === "ἔλεγον᾿Επαύλεις");
+        assert.deepEqual(fused.components.map(c => c.surface), ["ἔλεγον", "᾿Επαύλεις"]);
+        assert.match(v("lxx/swete", "32").layers.direct.text, /before Tyre/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
