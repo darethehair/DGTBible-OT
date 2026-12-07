@@ -1127,3 +1127,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 53 Hebrew WLC and 53 native Swete 3 Kingdoms records. Preserved Hebrew Abishag and Greek Abeisa, different witness details at the rival feasts and procession, the Greek fragment at 1:49, the two oath constructions, and three Hebrew written and oral reading pairs. The fused Greek components and the two parts of the Greek invitation at 1:13 are aligned to their own occurrences.
 - Next unfinished translation: **1 Kings 2:1**.
+
+### 1 Kings 2 integrated
+
+- Separately reviewed 46 Hebrew WLC and 71 native Swete records, with 46 correspondence mappings. Preserved the Greek speeches and Shimei reprise, the differing oath and kingdom details, the Hebrew written and oral forms at 2:24, and both Greek lettered continuations in source order. Greek 2:35I and 2:35i are distinct source labels; Greek 2:46j has one running paragraph and one empty TEI element. The leading marks at 2:46a and 2:46j are preserved in the original but not treated as lexical words.
+- Next unfinished translation: **1 Kings 3:1 MT**. The Swete 3:1 container is empty; verify the Greek 3:2 opening and the correspondence for the Hebrew account before authoring.
