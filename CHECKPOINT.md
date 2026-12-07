@@ -861,3 +861,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 22 WLC and 21 Swete records. Preserved the different opening, the incomplete Greek report and ark-arrival lines, the distinct age and tenure of Eli (98 and 40 years in MT, 90 and 20 in Swete), and the source-specific naming of Ichabod/Bar-Chaboth. The closing passage is mapped MT 4:21–22 to native Greek 4:21; no Greek 4:22 was invented.
 - Next unfinished translation: **1 Samuel 5:1**.
+
+### 1 Samuel 5 integrated
+
+- Separately reviewed 12 WLC and 12 native Swete records. Preserved the independent versions of Dagon’s fall, the Greek naming of the afflicted body part and mice, native spelling of the uncertain readings in 5:4 and 5:6, Ekron versus Askalon, and the Greek’s unfinished end in 5:12. The printed B and VI markers have no lexical links.
+- Next unfinished translation: **1 Samuel 6:1**.

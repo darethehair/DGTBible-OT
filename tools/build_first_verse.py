@@ -205,8 +205,9 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             # Pinned standalone heading for the next chapter, not a Greek word.
             words.append((None, None, [(chunk, None, None)], None))
             continue
-        if (book, chapter, number, chunk) in {("Josh", 5, 15, "VI"), ("Josh", 6, 1, "VI")}:
-            # Pinned chapter heading, separate from the running words.
+        if (book, chapter, number, chunk) in {("Josh", 5, 15, "VI"), ("Josh", 6, 1, "VI"),
+                                             ("1Sam", 5, 8, "B"), ("1Sam", 5, 12, "VI"), ("1Sam", 6, 1, "VI")}:
+            # Pinned print marker or chapter heading, separate from the running words.
             words.append((None, None, [(" " + chunk if words else chunk, None, None)], None))
             continue
         if chunk.startswith("§") and chunk[1:].isdigit():
