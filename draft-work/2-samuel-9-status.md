@@ -1,0 +1,1 @@
+Separately reviewed 13 MT and 13 Swete records; targeted 26/13, zero errors or wide candidates. Full QA running. Exact base 216ef696a92cdcebecb9de9153429d1066f0fe25; candidate tree 49607267e273bf95a6e0a61518ca8ca9c45d8a2e. Put the JSON under pilot/, apply the decoded non-JSON patch, and verify native Greek 9:1–13 before promotion.
