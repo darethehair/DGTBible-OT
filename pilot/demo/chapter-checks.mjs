@@ -2711,6 +2711,23 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",23).layers.direct.text,/narrow place Messara/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Sam/25/1")) {
+        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/25/" + n);
+        assert.match(r("mt/wlc",1).layers.direct.text,/wilderness of Paran/);
+        assert.match(r("lxx/swete",1).layers.direct.text,/wilderness of Maan/);
+        assert.match(r("mt/wlc",3).layers.direct.text,/Calebite/);
+        assert.match(r("lxx/swete",3).layers.direct.text,/doglike/);
+        assert.match(r("mt/wlc",7).layers.direct.text,/nothing was missing/);
+        assert.match(r("mt/wlc",21).layers.direct.text,/nothing was missing/);
+        assert.match(r("mt/wlc",18).layers.direct.text,/one hundred raisin cakes/);
+        assert.match(r("lxx/swete",18).layers.direct.text,/one gomer of raisins/);
+        assert.ok(r("lxx/swete",28).source_tokens.some(t=>t.kind==="punctuation" && t.surface.trim()==="V"));
+        assert.doesNotMatch(r("lxx/swete",28).layers.direct.text,/transgression/);
+        const row=correspondence.find(x=>x.mt.includes("mt/wlc/1Sam/25/43"));
+        assert.deepEqual(row.mt,["mt/wlc/1Sam/25/43","mt/wlc/1Sam/25/44"]);
+        assert.deepEqual(row.lxx,["lxx/swete/1Sam/25/43"]);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -961,3 +961,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 23 WLC and 23 native Swete records. Kept the contrasted descriptions of En Gedi and the cave, the cut robe and refusal to harm Saul, the distinct wording of the oath, and the absence of the wickedness proverb from Swete 24:14. The Greek leaves parts of 24:4–5 incomplete, without borrowing from Hebrew.
 - Next unfinished translation: **1 Samuel 25:1**.
+
+### 1 Samuel 25 integrated
+
+- Separately reviewed 44 WLC and 43 native Swete records. Preserved Paran versus Maan after Samuel’s burial, the written Hebrew form and Calebite reading against Greek doglike, the distinct gift quantities, the different wording of David’s oath, and incomplete Greek clauses. Native Swete 25:43 contains the material for MT 25:43–44; the field clause and the feet phrase also retain their native numbering.
+- Next unfinished translation: **1 Samuel 26:1**.
