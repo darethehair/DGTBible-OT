@@ -84,6 +84,18 @@
       "sha256": "2d74abf95ff9250dbdd00eba4b948c218bf68fd9a63e587a07747040025b9476",
       "license": "CC BY-SA 4.0",
       "attribution": "H. B. Swete (1901), digitized by First1KGreek/Open Greek and Latin and the University of Leipzig, corrected and encoded by Digital Divide Data; see TEI header for contributor credits"
+    },
+    "wlc-judges.xml": {
+      "url": "https://raw.githubusercontent.com/openscriptures/morphhb/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Judg.xml",
+      "sha256": "3b3a909f04041dbd52dc6b7293a96ce75d94db8a90fdeda878943db7b8fac57f",
+      "license": "Public domain text; CC BY 4.0 annotations",
+      "attribution": "Original work of the Open Scriptures Hebrew Bible available at https://github.com/openscriptures/morphhb"
+    },
+    "swete-judges.xml": {
+      "url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg008/tlg0527.tlg008.1st1K-grc1.xml",
+      "sha256": "3d9f8fb6efc66edda5014fa189271fab7fbde403b73f5aa6461958f77579ac24",
+      "license": "CC BY-SA 4.0",
+      "attribution": "H. B. Swete (1901), digitized by First1KGreek/Open Greek and Latin and the University of Leipzig, corrected and encoded by Digital Divide Data; see TEI header for contributor credits; Judges is the edition identified as Cod. Alexandrinus"
     }
   }
 }

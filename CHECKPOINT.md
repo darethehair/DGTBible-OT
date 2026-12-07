@@ -714,3 +714,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Reviewed Joshua 24:1–33 independently in WLC MT and Swete LXX: 33 Hebrew and 36 native Greek records. Swete 24:5–6 continues across the native verse boundary. The reordered 31, 29, 30, 30a sequence and the 33a–b closing continuations remain under their native labels. The Shechem/Selo settings, differing historical clauses, twelve versus two Amorite kings, and separate burial accounts are not harmonized.
 - Whole-book exact inventory: 658 Hebrew MT and 662 Swete Greek records, all present and mapped exactly once with native references. Verified deterministic chapter-batch build, independent full-corpus audit and alignment regressions, preserved earlier records and protected Genesis. This is a reviewed pilot draft, not a certified edition.
 - Next unfinished translation: **Judges 1:1**.
+
+### Judges 1 integrated
+
+- Separately reviewed 36 WLC MT records and 36 native Swete Greek records. The Greek pin is Swete's Codex Alexandrinus text, not a combined witness. The Hebrew and Greek report different numbers, geography, conquest results and details of the valley in 1:19, where Swete names Rhechab. Defective Greek clauses are retained and documented without filling them from Hebrew. The existing exact matcher for OSHB editorial notes excludes the BHQ punctuation annotation from running text at 1:19; the source words and order remain unchanged.
+- Next unfinished translation: **Judges 2:1**.

@@ -92,7 +92,7 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
               and element.tag.endswith("}note") and element.get("n") == "8"
               and (element.text or "").strip() == "Inverted nun in the text."):
             continue  # Retain the following inverted-nun segment, not its annotation.
-        elif (book == "Deut" and element.tag.endswith("}note") and not list(element)
+        elif (book in {"Deut", "Judg"} and element.tag.endswith("}note") and not list(element)
               and (element.get("n"), (element.text or "").strip()) in {
                   ("P", "We read the punctuation in L differently from BHQ."),
                   ("Q", "Marks a place where we agree with BHQ against BHS in reading L."),

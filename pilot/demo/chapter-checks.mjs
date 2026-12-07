@@ -1965,6 +1965,18 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete","33b").layers.direct.text, /Eglom.*eighteen years/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Judg/1/1")) {
+        const r = (ed,n) => verses.find(x => x.id === ed + "/Judg/1/" + n);
+        assert.match(r("mt/wlc",18).layers.direct.text, /Judah captured Gaza/);
+        assert.match(r("lxx/swete",18).layers.direct.text, /Ioudas did not take possession of Gaza/);
+        assert.match(r("lxx/swete",18).layers.direct.text, /Azotos/);
+        assert.match(r("mt/wlc",19).layers.direct.text, /iron chariots/);
+        assert.match(r("lxx/swete",19).layers.direct.text, /Rhechab/);
+        assert.doesNotMatch(r("lxx/swete",19).layers.direct.text, /iron chariots/);
+        assert.doesNotMatch(r("mt/wlc",19).layers.literal.text, /BHQ|punctuation/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
