@@ -1132,3 +1132,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 46 Hebrew WLC and 71 native Swete records, with 46 correspondence mappings. Preserved the Greek speeches and Shimei reprise, the differing oath and kingdom details, the Hebrew written and oral forms at 2:24, and both Greek lettered continuations in source order. Greek 2:35I and 2:35i are distinct source labels; Greek 2:46j has one running paragraph and one empty TEI element. The leading marks at 2:46a and 2:46j are preserved in the original but not treated as lexical words.
 - Next unfinished translation: **1 Kings 3:1 MT**. The Swete 3:1 container is empty; verify the Greek 3:2 opening and the correspondence for the Hebrew account before authoring.
+
+### 1 Kings 3 integrated
+
+- Separately reviewed all 28 Hebrew WLC records and all 27 nonempty native Swete records. Swete 3:1 has only an empty container; its marriage parallel is already represented at Greek 2:35c, and the Hebrew record is retained without a local Greek counterpart. Preserved the Greek fragment at 3:2, both requests for understanding, the distinct sacrifices and feast, and the two witnesses' wording in the judgment. The Greek source mark and two fused occurrences remain distinct from the running English.
+- Next unfinished translation: **1 Kings 4:1**.

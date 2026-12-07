@@ -3208,6 +3208,21 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("mt/wlc",38).layers.direct.text,/many days/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Kgs/3/1")) {
+        const r=(ed,no)=>verses.find(x=>x.id===ed+"/1Kgs/3/"+no);
+        const m=correspondence.find(x=>x.mapping_id==="1kgs-3-1");
+        assert.equal(m.relation,"unmatched");
+        assert.deepEqual(m.lxx,[]);
+        assert.equal(r("lxx/swete",1),undefined);
+        assert.match(r("lxx/swete",2).layers.direct.text,/^burning incense/);
+        assert.match(r("lxx/swete",9).layers.direct.text,/in righteousness/);
+        assert.ok(r("lxx/swete",6).source_tokens.some(t=>t.surface==="β"&&t.kind==="punctuation"));
+        for (const [n,s,parts] of [[19,"ὁυίὸς",["ὁ","υίὸς"]],[23,"ὁτευνηκώς",["ὁ","τευνηκώς"]]])
+            assert.deepEqual(r("lxx/swete",n).source_tokens.find(t=>t.surface===s).components.map(c=>c.surface),parts);
+        assert.match(r("lxx/swete",27).layers.direct.text,/one who said/);
+        assert.doesNotMatch(r("mt/wlc",27).layers.direct.text,/one who said/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
