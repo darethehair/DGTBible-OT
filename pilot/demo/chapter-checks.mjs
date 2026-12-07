@@ -3418,6 +3418,30 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.deepEqual(mt(n).readings.map(x=>x.qere.upstream_id),[id]);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/1Kgs/15/1")) {
+        const r=(ed,no)=>verses.find(x=>x.id===ed+"/1Kgs/15/"+no);
+        const m=n=>correspondence.find(x=>x.mapping_id==="1kgs-15-"+n);
+        const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
+        for (const n of [6,32]) {
+            assert.equal(m(n).relation,"unmatched");
+            assert.equal(gr(n),undefined);
+        }
+        assert.match(mt(2).layers.direct.text,/three years/);
+        assert.match(gr(2).layers.direct.text,/six years/);
+        assert.match(mt(5).layers.direct.text,/Uriah/);
+        assert.doesNotMatch(gr(5).layers.direct.text,/Uriah/);
+        assert.match(mt(9).layers.direct.text,/twentieth year/);
+        assert.match(gr(9).layers.direct.text,/twenty-fourth year/);
+        assert.ok(gr(1).source_tokens.some(t=>t.kind==="punctuation"&&t.surface.trim()==="XV"));
+        assert.ok(gr(1).source_tokens.some(t=>t.kind==="word"&&t.surface==="αβὰθ"));
+        assert.deepEqual(gr(30).source_tokens.find(t=>t.surface==="ᾧπαρώργισεν").components.map(c=>c.surface),["ᾧ","παρώργισεν"]);
+        assert.match(gr(34).layers.direct.text,/word of the Lord came through Ieou/);
+        assert.ok(gr(34).source_tokens.some(t=>t.kind==="punctuation"&&t.surface.trim()==="XVI"));
+        for (const [n,id] of [[15,"116yA"],[18,"11YA5"]])
+            assert.deepEqual(mt(n).readings.map(x=>x.qere.upstream_id),[id]);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
