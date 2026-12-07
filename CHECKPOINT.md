@@ -1092,3 +1092,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 44 WLC and 43 corresponding native Swete records. The lament is paired across WLC 19:1 and Swete 18:33, and WLC 19:43–44 corresponds to the single native Swete 19:42. Preserved the Greek's independent notice placement, grandson wording and additional nail care, different crossing account, and final firstborn claim. Four Qere readings remain distinct.
 - Next unfinished translation: **2 Samuel 20:1**.
+
+### 2 Samuel 20 integrated
+
+- Separately reviewed 26 WLC and 26 native Swete records. Preserved the Greek's truncated introduction of Sheba, repeated instruction to Amasa, fuller proverb at Abel, differing account of the woman's actions, and different names in the officers list. Five Hebrew written and oral reading pairs and the joined Greek name and following word remain distinct.
+- Next unfinished translation: **2 Samuel 21:1**.
