@@ -867,6 +867,26 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(bridge.lxx, ["lxx/swete/Num/25/18"]);
     }
 
+
+    const numbersTwentySix = verses.find(v => v.id === "mt/wlc/Num/26/18");
+    if (numbersTwentySix) {
+        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/26/" + ref);
+        const mapped = (mt, gr) => assert.deepEqual(
+            correspondence.find(row => row.mt.includes(v("mt/wlc", mt).id)).lxx,
+            [v("lxx/swete", gr).id]);
+        mapped("15", "24");
+        mapped("19", "15");
+        mapped("28", "32");
+        mapped("42", "46");
+        mapped("44", "28");
+        mapped("48", "48");
+        assert.match(numbersTwentySix.layers.direct.text, /forty thousand and five hundred/);
+        assert.match(v("lxx/swete", "27").layers.direct.text, /forty-four thousand and five hundred/);
+        assert.match(v("lxx/swete", "47").layers.direct.text, /sixty-four thousand and six hundred/);
+        assert.equal(v("lxx/swete", "1").source_tokens.find(t => t.surface.trim() === "(1)").kind, "punctuation");
+        assert.doesNotMatch(v("lxx/swete", "1").layers.transliteration.text, /\(1\)/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
