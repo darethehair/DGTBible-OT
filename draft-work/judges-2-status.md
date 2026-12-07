@@ -1,0 +1,3 @@
+# Judges 2 draft, not integrated
+
+Base main ee95f36da757e85e83c4cfb4922d71dae499a304. Both source editions' actual occurrence-specific rows for 2:1–9 are saved; a focused chapter review has not yet been done. The working draft needs Judges 2:10–23, then the full separate focused review, chapter preflight with exact native refs 2:1–23, passage regressions, targeted and full corpus audits, deterministic prior preservation, exact push and deployment. Do not restart verses 1–9 or reannounce this chapter. Swete 2:21 ends and he left; 2:22 continues with the purpose clause, so map native 2:21–22 together.
