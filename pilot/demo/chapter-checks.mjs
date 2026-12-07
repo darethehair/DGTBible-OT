@@ -1371,6 +1371,22 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(v("lxx/swete", 25).layers.direct.text, /grapes/);
     }
 
+    const deutTwentyFour = verses.find(v => v.id === "mt/wlc/Deut/24/1");
+    if (deutTwentyFour) {
+        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/24/" + n);
+        assert.match(deutTwentyFour.layers.direct.text, /marries her/);
+        assert.match(v("lxx/swete", 1).layers.direct.text, /lives with her/);
+        assert.match(v("mt/wlc", 7).layers.direct.text, /sells him/);
+        assert.doesNotMatch(v("lxx/swete", 7).layers.direct.text, /sells|shall die/);
+        assert.match(v("mt/wlc", 10).layers.direct.text, /shall not go into his house/);
+        assert.doesNotMatch(v("lxx/swete", 10).layers.direct.text, /shall not/);
+        assert.match(v("mt/wlc", 13).layers.direct.text, /righteousness/);
+        assert.match(v("lxx/swete", 13).layers.direct.text, /an act of mercy/);
+        assert.match(v("mt/wlc", 17).layers.direct.text, /garment of a widow/);
+        assert.doesNotMatch(v("lxx/swete", 17).layers.direct.text, /garment|pledge/);
+        assert.match(v("lxx/swete", 20).layers.direct.text, /remember.*household slave/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
