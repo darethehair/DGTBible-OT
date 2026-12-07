@@ -1977,6 +1977,17 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(r("mt/wlc",19).layers.literal.text, /BHQ|punctuation/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Judg/2/1")) {
+        const r = (ed,n) => verses.find(x => x.id === ed + "/Judg/2/" + n);
+        assert.match(r("mt/wlc",1).layers.direct.text, /Bochim/);
+        assert.match(r("lxx/swete",1).layers.direct.text, /weeping place.*Baithel/);
+        assert.match(r("mt/wlc",16).layers.direct.text, /judges and they rescued/);
+        assert.match(r("lxx/swete",16).layers.direct.text, /the Lord rescued/);
+        const p = correspondence.find(x => x.mt.includes("mt/wlc/Judg/2/21"));
+        assert.deepEqual(p.lxx,[21,22].map(n=>"lxx/swete/Judg/2/"+n));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

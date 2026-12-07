@@ -719,3 +719,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 36 WLC MT records and 36 native Swete Greek records. The Greek pin is Swete's Codex Alexandrinus text, not a combined witness. The Hebrew and Greek report different numbers, geography, conquest results and details of the valley in 1:19, where Swete names Rhechab. Defective Greek clauses are retained and documented without filling them from Hebrew. The existing exact matcher for OSHB editorial notes excludes the BHQ punctuation annotation from running text at 1:19; the source words and order remain unchanged.
 - Next unfinished translation: **Judges 2:1**.
+
+### Judges 2 integrated
+
+- Separately reviewed 23 WLC MT and 23 Swete Alexandrinus records. Greek 2:1 adds Bethel, the house of Israel and a speech opening; 2:2 has more explicit idol prohibitions; 2:16 names the Lord as rescuer where the Hebrew names the judges. Greek 2:21–22 forms an explicit purpose-clause span. Split words and incomplete or repeated printed clauses remain tied to their own edition and native occurrences.
+- Next unfinished translation: **Judges 3:1**.
