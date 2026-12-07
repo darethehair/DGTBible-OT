@@ -1,5 +1,5 @@
 import { highlight } from "./highlight.mjs";
-import { loadScripture } from "./corpus.mjs";
+import { loadReaderCorpus } from "./corpus.mjs";
 import { syncManuscripts } from "./manuscript-engine/leningrad.mjs";
 import { syncAlexandrinus } from "./manuscript-engine/alexandrinus.mjs";
 
@@ -212,7 +212,38 @@ function mountCard(card){
         }
 }
 
+let readerData, renderGeneration=0;
 function updateControls() {
+    const generation=++renderGeneration;
+    const neededCards=view==="compact"?chapterCards():allCards().filter(matchesNavigation);
+    const books=new Set(neededCards.flatMap(card=>{
+        const {hebrew,greek}=cardData.get(card);
+        return [...hebrew,...greek].filter(v=>!v.source_tokens).map(v=>v.id.split("/")[2]);
+    }));
+    const root=document.querySelector("#passages");
+    let loading=document.querySelector("#scripture-loading");
+    if(!books.size){
+        loading?.remove();
+        return renderControls();
+    }
+    // Remove stale passages while switching books. Existing navigation stays usable.
+    for(const card of root.querySelectorAll(".study-card")){card.remove();card.querySelector("main")?.remove();}
+    document.querySelector("#compact-prose").replaceChildren();
+    if(!loading){loading=document.createElement("p");loading.id="scripture-loading";loading.setAttribute("role","status");root.append(loading);}
+    loading.textContent="Loading "+[...books].map(b=>bookByCode.get(b)?.name||b).join(", ")+"…";
+    updateNavigationButtons();
+    // Coalesce startup restore/refresh and synchronous duplicate change handlers.
+    Promise.resolve().then(async()=>{
+        if(generation!==renderGeneration)return;
+        await readerData.loadBooks(books);
+        if(generation===renderGeneration)updateControls();
+    }).catch(error=>{
+        if(generation!==renderGeneration)return;
+        loading.textContent="Unable to load Scripture. "+error.message+" ";
+        const retry=document.createElement("button");retry.type="button";retry.textContent="Retry";retry.onclick=updateControls;loading.append(retry);
+    });
+}
+function renderControls() {
     const mode = document.querySelector("#reading-mode").value;
     const checked = new Set(Array.from(document.querySelectorAll("[data-toggle]:checked"),
         input => input.dataset.toggle));
@@ -458,10 +489,9 @@ function renderCompactProse(){
  root.hidden=view!=="compact";root.replaceChildren();
  if(view!=="compact")return;
  const mode=document.querySelector("#reading-mode").value,showNumbers=document.querySelector("#continuous-numbers").checked;
- const byId=new Map(corpus.map(v=>[v.id,v]));
  for(const tr of (mode==="parallel"?["mt","lxx"]:[mode])){
   const entries=chapterCards().flatMap(card=>(cardData.get(card)[tr==="mt"?"hebrew":"greek"]||[]).map(v=>({card,v})));
-  if(!entries.length)continue;
+  if(!entries.length||entries.some(({v})=>!v.layers))continue;
   const column=document.createElement("section"),h=document.createElement("h3");h.textContent=tr==="mt"?"Hebrew MT":"Greek LXX";column.append(h);
   let paragraph=null,previousChapter=null;
   for(const {card,v} of entries){
@@ -543,7 +573,18 @@ function phraseItems(v,k,parts){
  }
  return [...matches];
 }
+let searchGeneration=0;
 function search(){
+ const generation=++searchGeneration;
+ if(!readerData||readerData.allLoaded()||!$('word-query').value.trim())return searchLoaded();
+ $('word-results').replaceChildren();$('word-choices').replaceChildren();$('more-words').hidden=true;
+ hits=[];shown=0;
+ $('word-status').textContent='Loading remaining books for whole-OT search…';
+ return readerData.loadAll().then(()=>{
+  if(generation===searchGeneration)searchLoaded();
+ }).catch(error=>{if(generation===searchGeneration)$('word-status').textContent='Unable to search the complete draft: '+error.message;});
+}
+function searchLoaded(){
  const raw=$('word-query').value.trim(),q=norm(raw),mode=$('search-kind').value,tr=$('search-tradition').value;
  hits=[];shown=0;$('word-results').replaceChildren();$('word-choices').replaceChildren();$('more-words').hidden=true;if(!q){$('word-status').textContent='Enter a word or phrase.';return}
  const parts=words(raw);const phrase=parts.length>1&&/\s/.test(raw);if(phrase&&mode==='lemma'){$('word-status').textContent='Dictionary identity search accepts one word or ID. Choose an exact phrase mode.';return}
@@ -592,7 +633,8 @@ function initExtras(verses){
 }
 
 try {
-    const { verses, correspondence, language_fixture } = await loadScripture();
+    readerData = await loadReaderCorpus();
+    const { verses, correspondence, language_fixture } = readerData;
     renderPassages(verses, correspondence, language_fixture);
     initExtras(language_fixture && !verses.some(verse => verse.id === language_fixture.id) ? [...verses, language_fixture] : verses);
     initNavigation();

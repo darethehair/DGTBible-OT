@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import vm from "node:vm";
-import { loadScripture } from "./corpus.mjs";
+import { loadScripture, loadReaderCorpus } from "./corpus.mjs";
 
 const base = "https://fixture.example/reader/";
 const part = (kind, n) => `${kind}-${n.repeat(64)}.json.gz`;
@@ -67,3 +67,35 @@ const offline = async url => {
 };
 assert.deepEqual(await loadScripture(base,offline),good);
 console.log("Corpus decompression, record order, failure handling and offline cache passed.");
+
+const genId="mt/wlc/Gen/1/1", exId="mt/wlc/Exod/1/1";
+const verse=(id,ref)=>({id,native_reference:ref,source_tokens:[],layers:{direct:{text:ref}},edges:[]});
+const g=verse(genId,"Gen 1:1"), e=verse(exId,"Exod 1:1");
+const lazyIndex={format:1,metadata:{},navigation:[g,e].map(({id,native_reference})=>({id,native_reference})),
+ parts:{correspondence:[{file:c,count:1}],verses:[{file:a,count:1,book:"Gen"},{file:b,count:1,book:"Exod"}]}};
+const lazyResponses=new Map([[base+paths[0],JSON.stringify(lazyIndex)],
+ [base+"corpus/"+a,gzipSync(JSON.stringify([g]))],[base+"corpus/"+b,gzipSync(JSON.stringify([e]))],
+ [base+"corpus/"+c,gzipSync(JSON.stringify([{mt:[genId],lxx:[]}]))]]);
+const requests=[];
+let failExod=false;
+const lazyFetch=url=>{requests.push(String(url));return failExod&&String(url).endsWith(b)?new Response(null,{status:503}):from(lazyResponses,url)};
+const lazy=await loadReaderCorpus(base,lazyFetch);
+assert.equal(requests.length,2);
+assert.equal(lazy.verses.length,2);
+assert.equal(lazy.verses[0].layers,undefined);
+const stub=lazy.verses[0];
+await Promise.all([lazy.loadBooks(["Gen"]),lazy.loadBooks(["Gen"])]);
+assert.equal(requests.filter(u=>u.endsWith(a)).length,1);
+assert.equal(requests.filter(u=>u.endsWith(b)).length,0);
+assert.equal(lazy.verses[0],stub);
+assert.deepEqual(stub,g);
+assert.equal(lazy.allLoaded(),false);
+failExod=true;
+await assert.rejects(lazy.loadAll(),/Scripture data unavailable/);
+assert.equal(lazy.verses[1].layers,undefined);
+failExod=false;
+await lazy.loadAll();
+assert.equal(lazy.allLoaded(),true);
+assert.deepEqual(lazy.verses,[g,e]);
+assert.deepEqual((await loadScripture(base,u=>from(lazyResponses,u))).verses,[g,e]);
+console.log("Lazy book startup, concurrent request deduplication, identity, whole-corpus search loading, and retry passed.");

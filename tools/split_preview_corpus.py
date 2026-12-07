@@ -4,6 +4,7 @@ import argparse
 import gzip
 import hashlib
 import json
+from itertools import groupby
 from pathlib import Path
 
 FIELDS = ("correspondence", "verses")
@@ -94,8 +95,19 @@ def main():
     if any(dest.iterdir()):
         raise ValueError("Use a clean corpus output directory")
     data = json.loads(source.read_bytes())
-    index = dict(format=1, parts={key: write_parts(data.pop(key), dest, key) for key in FIELDS},
-                 metadata=data)
+    # Keep the original order (including edition order) for exact reassembly.
+    # A book may occupy multiple non-adjacent groups; all of its parts share a book key.
+    verses = data.pop("verses")
+    navigation = [{"id": v["id"], "native_reference": v["native_reference"]} for v in verses]
+    verse_parts = []
+    for book, group in groupby(verses, key=lambda v: v["id"].split("/")[2]):
+        for part in write_parts(group, dest, "verses"):
+            verse_parts.append({**part, "book": book})
+    del verses
+    index = dict(format=1, parts={
+        "correspondence": write_parts(data.pop("correspondence"), dest, "correspondence"),
+        "verses": verse_parts,
+    }, metadata=data, navigation=navigation)
     del data
     verify(index, dest, file_hash(source))
     (dest / "index.json").write_bytes(encode(index) + b"\n")
