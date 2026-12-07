@@ -1539,6 +1539,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.equal([...t("lxx/swete", 49).matchAll(/Chanaan/g)].length, 2);
     }
 
+
+    const deutThirtyThree = verses.find(v => v.id === "mt/wlc/Deut/33/1");
+    if (deutThirtyThree) {
+        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/33/" + n);
+        const t = (edition, n) => v(edition, n).layers.direct.text;
+        assert.match(t("mt/wlc", 2), /fiery law/);
+        assert.match(t("lxx/swete", 2), /were angels/);
+        const m = correspondence.find(x => x.mt.includes("mt/wlc/Deut/33/3"));
+        assert.deepEqual(m.mt, ["mt/wlc/Deut/33/3", "mt/wlc/Deut/33/4"]);
+        assert.deepEqual(m.lxx, ["lxx/swete/Deut/33/3", "lxx/swete/Deut/33/4"]);
+        assert.match(t("mt/wlc", 6), /few in number/);
+        assert.match(t("lxx/swete", 6), /many in number/);
+        assert.match(t("mt/wlc", 9), /did not know his son\./);
+        assert.match(t("lxx/swete", 9), /did not recognize his sons\./);
+        assert.match(t("mt/wlc", 19), /call peoples to the mountain/);
+        assert.match(t("lxx/swete", 19), /destroy nations/);
+        assert.match(t("mt/wlc", 25), /bars/);
+        assert.match(t("lxx/swete", 25), /footwear/);
+        assert.match(t("mt/wlc", 29), /high places/);
+        assert.match(t("lxx/swete", 29), /their neck/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
