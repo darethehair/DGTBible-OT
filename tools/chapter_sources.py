@@ -70,6 +70,9 @@ def chapter_refs(source_cache, artifacts, book, chapter, corpus):
         if (book, label) == ("1Kgs", "14:1") and "".join(verse.itertext()).strip() == "XIV":
             # The numbered Swete wrapper contains only the chapter heading, also visible at 13:34.
             continue
+        if (book, label) == ("1Kgs", "16:1") and "".join(verse.itertext()).strip() == "XVI":
+            # No running text; Jehu's opening formula and the heading are at native 15:34.
+            continue
         if book == "1Kgs" and label in {"2:46j", "4:30"} and count == 2:
             paragraphs = verse.findall("./{*}p")
             if not "".join(paragraphs[1].itertext()).strip():

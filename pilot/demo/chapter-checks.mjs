@@ -3442,6 +3442,25 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.deepEqual(mt(n).readings.map(x=>x.qere.upstream_id),[id]);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/1Kgs/16/1")) {
+        const r=(ed,no)=>verses.find(x=>x.id===ed+"/1Kgs/16/"+no);
+        const m=n=>correspondence.find(x=>x.mapping_id==="1kgs-16-"+n);
+        const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
+        assert.equal(m(1).relation,"unmatched");
+        assert.equal(gr(1),undefined);
+        assert.match(mt(15).layers.direct.text,/seven days/);
+        assert.match(gr(15).layers.direct.text,/seven years/);
+        assert.match(mt(16).layers.direct.text,/made Omri king/);
+        assert.match(gr(16).layers.direct.text,/made Zambrei king/);
+        assert.deepEqual(m(28).lxx,["28",...Array.from("abcdefgh",c=>"28"+c)].map(n=>"lxx/swete/1Kgs/16/"+n));
+        assert.match(gr("28a").layers.direct.text,/Iosaphath.*Gabouza/);
+        assert.match(mt(29).layers.direct.text,/thirty-eighth year of Asa/);
+        assert.match(gr(29).layers.direct.text,/second year of Iosaphath/);
+        for (const [n,id] of [[19,"11mi6"],[26,"11yiC"],[34,"11nHu"]])
+            assert.deepEqual(mt(n).readings.map(x=>x.qere.upstream_id),[id]);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
