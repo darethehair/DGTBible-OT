@@ -1,0 +1,1 @@
+Separately reviewed 16 MT and 15 Swete. Chapter targeted checks 31/16 no findings. Exact candidate tree 474f565b37d2adcc332f60d30e495c9f26dcfffe; full local checks pending. Reconstruct on parent 7db6487 with JSON in pilot/ and decoded patch. Preserve native verse shifts and do not publish before full verification.
