@@ -887,6 +887,19 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(v("lxx/swete", "1").layers.transliteration.text, /\(1\)/);
     }
 
+
+    const numbersTwentySeven = verses.find(v => v.id === "mt/wlc/Num/27/5");
+    if (numbersTwentySeven) {
+        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/27/" + ref);
+        assert.match(numbersTwentySeven.layers.direct.text, /their case/);
+        assert(numbersTwentySeven.source_tokens.some(word => word.components.some(c => c.surface === "ן")));
+        assert.match(v("mt/wlc", "9").layers.direct.text, /to his brothers/);
+        assert.match(v("lxx/swete", "9").layers.direct.text, /to his brother\./);
+        const last = correspondence.find(row => row.mt.includes(v("mt/wlc", "23").id));
+        assert.deepEqual(last.lxx, [v("lxx/swete", "22").id]);
+        assert.match(v("lxx/swete", "22").layers.direct.text, /laid his hands upon him/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
