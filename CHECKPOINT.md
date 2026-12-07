@@ -774,3 +774,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 15 WLC MT and 15 native Swete Alexandrinus records. Greek opens with northward, completing the preceding native 11:40 phrase without duplicating or moving it. Hebrew retains Shibboleth and Sibboleth at 12:6; Swete translates ear of grain and does not give a separate response spelling. Hebrew records six years for Jephthah and cities of Gilead; Swete records sixty years and his city in Galaad. The differing names and repeated judging clause remain edition-specific.
 - Next unfinished translation: **Judges 13:1**.
+
+### Judges 13 integrated
+
+- Separately reviewed 25 WLC MT and 25 native Swete Alexandrinus records. Swete has iron rather than razor, uses holy one rather than repeating Nazirite in the woman’s report, and reads commanded him in 13:14 where MT has commanded her. At that exact WLC occurrence the importer retains the unnumbered object suffix independently, without changing the source or its pin. Greek 13:25 has go out with him and begins the following narrative before native 14:1; the original numbering is retained.
+- Next unfinished translation: **Judges 14:1**.

@@ -73,6 +73,8 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                 unnumbered = [
                     tag.startswith("Sp") or tag in {"Sd", "Sh", "Sn"} or (language == "arc" and tag == "Td")
                     or (book == "Dan" and element.attrib["id"] == "27CqB" and tag == "To")
+                    or ((book, chapter, number, element.get("id"), element.get("lemma"), tag)
+                        == ("Judg", 13, 14, "07Jv1", "6680", "Pp3fs"))
                     for tag in tags
                 ]
                 if len(lemmas) != unnumbered.count(False):

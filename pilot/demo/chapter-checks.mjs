@@ -2128,6 +2128,23 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",7).layers.direct.text, /sixty years.*his city in Galaad/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Judg/13/1")) {
+        const r = (ed,n) => verses.find(x => x.id === ed + "/Judg/13/" + n);
+        assert.match(r("mt/wlc",5).layers.direct.text, /razor/);
+        assert.match(r("lxx/swete",5).layers.direct.text, /iron/);
+        assert.match(r("mt/wlc",7).layers.direct.text, /Nazirite/);
+        assert.match(r("lxx/swete",7).layers.direct.text, /holy one/);
+        const mt = r("mt/wlc",14);
+        const exact = mt.source_tokens.find(t => t.components.some(c => c.morphology === "Pp3fs"));
+        assert.deepEqual(exact.components.map(c => [c.surface,c.lemma_id,c.morphology]),
+            [["צִוִּיתִ֖י","oshb:6680","Vpp1cs"],["הָ",null,"Pp3fs"]]);
+        assert.match(mt.layers.direct.text, /commanded her/);
+        assert.match(r("lxx/swete",14).layers.direct.text, /commanded him/);
+        assert.match(r("lxx/swete",25).layers.direct.text, /Sampson went down/);
+        assert.doesNotMatch(r("mt/wlc",25).layers.direct.text, /went down/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
