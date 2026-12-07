@@ -64,6 +64,9 @@ def chapter_refs(source_cache, artifacts, book, chapter, corpus):
         if (book, label) == ("Deut", "25:19") and not count and not "".join(verse.itertext()).strip():
             # This numbered Swete container is empty: its running text is inside native 25:18.
             continue
+        if (book, label) == ("1Kgs", "3:1") and not "".join(verse.itertext()).strip():
+            # Swete 3:1 has no running text; the marriage account is carried at 2:35c.
+            continue
         if (book, label) == ("1Kgs", "2:46j") and count == 2:
             paragraphs = verse.findall("./{*}p")
             if not "".join(paragraphs[1].itertext()).strip():

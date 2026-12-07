@@ -247,6 +247,8 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         end = len(chunk)
         if (book, chapter, number, chunk) == ("2Sam", 19, 42, "ἡμῖν;43"):
             end -= len(";43")  # Preserve the printed verse label as a nonlexical suffix.
+        if (book, chapter, number, chunk) == ("1Kgs", 3, 6, "Σαλωμώνβ"):
+            end -= 1  # The attached β is a pinned source mark, not part of the name.
         while end and unicodedata.category(chunk[end - 1]).startswith("P"):
             end -= 1
         if end:
