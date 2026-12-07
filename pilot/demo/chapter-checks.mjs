@@ -1738,6 +1738,25 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.equal(highlight(end, end.layers.direct.tokens.find(x => x.surface === "raised").id).size, 0);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Josh/8/1")) {
+        const r = (e,c,n) => verses.find(x => x.id === e + "/Josh/" + c + "/" + n);
+        for (let n = 30; n <= 35; n++) {
+            const m = correspondence.find(x => x.mt.includes("mt/wlc/Josh/8/" + n));
+            assert.deepEqual(m.lxx, ["lxx/swete/Josh/9/" + (n-27)]);
+            assert.equal(r("lxx/swete",8,n), undefined);
+        }
+        for (const [a,b] of [[12,13],[25,26]]) {
+            const m = correspondence.find(x => x.mt.includes("mt/wlc/Josh/8/" + a));
+            assert.deepEqual(m.mt, [a,b].map(n => "mt/wlc/Josh/8/" + n));
+            assert.deepEqual(m.lxx, ["lxx/swete/Josh/8/" + a]);
+            assert.equal(r("lxx/swete",8,b), undefined);
+        }
+        assert.match(r("mt/wlc",8,25).layers.direct.text, /twelve thousand/);
+        assert.doesNotMatch(r("lxx/swete",8,25).layers.direct.text, /twelve/);
+        assert.match(r("mt/wlc",8,29).layers.direct.text, /gate/);
+        assert.match(r("lxx/swete",8,29).layers.direct.text, /pit/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
