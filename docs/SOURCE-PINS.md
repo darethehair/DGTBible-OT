@@ -91,3 +91,5 @@ Swete 1 Kingdoms 18:1 is an empty native verse element and remains a source reco
 Swete 1 Kingdoms 19:24 paragraph 2 preserves the standalone XX as a printed chapter heading without lexical layers. Both native paragraphs remain separate records. Greek 19:10's missing noun after the article and Greek 19:17's incomplete clause are not filled from WLC.
 
 Swete 1 Kingdoms 20:1 retains the attached printed chapter number XX as nonlexical before the name Ioanthan. Swete 20:25 retains the fused ἐπὶτὴν with distinct components. Native Swete 20:43 has no same-number MT record and is kept as a closing correspondence continuation to represent the native boundary; its wording corresponds to the opening narrative of MT 21:1, not an extra verse in chapter 21.
+
+Swete 1 Kingdoms 22:23 retains the standalone XXIII as nonlexical at the end of its native verse. The opening of the Keilah report appears immediately before that heading and continues in Greek 23:1; the separate source references are not renumbered. The broken wording in Greek 22:8, 22:18 and 22:20 remains documented but is not filled from Hebrew.

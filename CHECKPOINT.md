@@ -946,3 +946,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 16 WLC and 15 native Swete records. MT 21:1 is shown alone in this chapter because its parallel is already preserved at native Swete 20:43. MT 21:2–16 correspond to native Swete 21:1–15. Kept the different names of the town and priest, Doeg the Edomite and the shepherds versus Doek the Syrian and the mules, and Swete’s additional details at Gath.
 - Next unfinished translation: **1 Samuel 22:1**.
+
+### 1 Samuel 22 integrated
+
+- Separately reviewed 23 WLC and 23 Swete records. Kept the different place names and the two descriptions of Doeg, the difference in Saul’s accusation, the incomplete Greek count and patronymic, and the contrasting final promise of protection. The report beginning in native Swete 22:23 and the heading XXIII remain at the end of that verse.
+- Next unfinished translation: **1 Samuel 23:1**.
