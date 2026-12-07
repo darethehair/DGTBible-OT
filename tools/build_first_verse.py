@@ -211,6 +211,8 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number) in {("1Kgs", 2, "46a"), ("1Kgs", 2, "46j")}:
         # Keep the leading pinned marks in the original, not in lexical English links.
         heading = {"46a": "K", "46j": "κ"}[number]
+    if (book, chapter, number) == ("1Kgs", 5, 1):
+        heading = "V"
     for chunk in text.split():
         if heading and chunk.startswith(heading):
             words.append((None, None, [(heading, None, None)], None))
@@ -236,6 +238,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
                                              ("1Sam", 8, 2, "ΑΣ1ΛΕmΝ"), ("1Sam", 8, 2, "Α"), ("1Sam", 8, 2, "VIII"),
                                              ("1Sam", 8, 3, "Β"), ("1Sam", 8, 21, "IX"), ("1Sam", 9, 27, "X"), ("1Sam", 11, 11, "XI"), ("1Sam", 16, 5, "B"), ("1Sam", 19, 24, "XX"), ("1Sam", 22, 23, "XXIII"), ("1Sam", 24, 2, "B"), ("1Sam", 25, 28, "V"), ("2Sam", 1, 1, "Β."), ("2Sam", 2, 32, "III"), ("2Sam", 3, 39, "IV"), ("2Sam", 11, 27, "XII"), ("2Sam", 15, 37, "XVI"), ("2Sam", 16, 23, "XVII"), ("2Sam", 17, 25, "β"), ("2Sam", 19, 42, "XX")}:
             # Pinned print marker or chapter heading, separate from the running words.
+            words.append((None, None, [(" " + chunk if words else chunk, None, None)], None))
+            continue
+        if (book, chapter, number, chunk) in {("1Kgs", 4, 33, "V"), ("1Kgs", 5, 17, "VI")}:
+            # Pinned chapter markers remain visible in the source but unlinked.
             words.append((None, None, [(" " + chunk if words else chunk, None, None)], None))
             continue
         if chunk.startswith("§") and chunk[1:].isdigit():

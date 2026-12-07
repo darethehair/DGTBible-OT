@@ -3237,6 +3237,23 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(m(20).lxx,[]);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Kgs/5/1")) {
+        const r=(ed,ch,no)=>verses.find(x=>x.id===ed+"/1Kgs/"+ch+"/"+no);
+        const m=n=>correspondence.find(x=>x.mapping_id==="1kgs-5-"+n);
+        const g=(ch,no)=>"lxx/swete/1Kgs/"+ch+"/"+no;
+        assert.deepEqual(m(1).lxx,[20,21,22,23,24].map(n=>g(4,n)));
+        assert.deepEqual(m(1).mt,[1,2,3,4,5,6,7,8].map(n=>"mt/wlc/1Kgs/5/"+n));
+        assert.deepEqual(m(14).lxx,["30/p1",31,32,33].map(n=>g(4,n)));
+        assert.equal(r("lxx/swete",4,"30/p2"),undefined);
+        assert.match(r("lxx/swete",4,28).layers.direct.text,/songs numbered five thousand/);
+        assert.match(r("mt/wlc",5,12).layers.direct.text,/songs numbered a thousand and five/);
+        assert.match(r("lxx/swete",5,11).layers.direct.text,/twenty thousand baths/);
+        assert.match(r("mt/wlc",5,25).layers.direct.text,/twenty cors/);
+        assert.deepEqual(r("mt/wlc",5,17).readings.map(x=>x.qere.upstream_id),["11vkx"]);
+        for (const [ch,no,marker] of [[4,33,"V"],[5,1,"V"],[5,17,"VI"]])
+            assert.ok(r("lxx/swete",ch,no).source_tokens.some(t=>t.kind==="punctuation"&&t.surface.trim()===marker));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
