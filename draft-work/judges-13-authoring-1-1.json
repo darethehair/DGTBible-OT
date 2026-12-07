@@ -1,0 +1,94 @@
+{
+  "1": {
+    "mt": {
+      "literal": "and|again|sons of|Israel|to|do|the|evil|in|eyes of|Yahweh|and|gave|them|Yahweh|into|hand of|Philistines|forty|years",
+      "direct": "1:And|+:the~Supplied for English syntax|3:sons of|4:Israel|2:again|5,6:did|7:the|8:evil|9,10:in the eyes of|11:Yahweh|,|12:and|15:Yahweh|13:gave|14:them|16:into|+:the~Supplied for English syntax|17:hand of|+:the~Supplied for English syntax|18:Philistines|+:for~Supplied for English syntax|19:forty|20:years|.",
+      "omit": {},
+      "transliteration": "wa|yyōsip̄û|bənê|yiśrāʾēl|la|ʿăśôṯ|hā|raʿ|bə|ʿênê|YHWH|wa|yyittənē|m|YHWH|bə|yaḏ|pəlištîm|ʾarbāʿîm|šānā"
+    },
+    "lxx": {
+      "literal": "and|did again|the|sons|of Israel|to do|the|evil|before|of Lord|and|handed over|them|Lord|into|hand|of Phylistieim|forty|years",
+      "direct": "1:And|3:the|4:sons|5:of Israel|2:again|6:did|7:the|8:evil|9:before|10:the Lord|,|11:and|+:the~Supplied for English syntax|14:Lord|12:handed|13:them|12:over|15:into|+:the~Supplied for English syntax|16:hand|17:of Phylistieim|+:for~Supplied for English syntax|18:forty|19:years|.",
+      "omit": {},
+      "transliteration": "kai|prosethēkan|hoi|hyioi|Israēl|poiēsai|to|ponēron|enōpion|Kyriou|kai|paredōken|autous|Kyrios|en|cheiri|Phylistieim|tesserakonta|etē",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "προστίθημι",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "πονηρός",
+          "ADJ.NOM.SG.N"
+        ],
+        [
+          "ἐνώπιον",
+          "PREP"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "παραδίδωμι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "χείρ",
+          "N.DAT.SG.F"
+        ],
+        [
+          "Φυλιστιείμ",
+          "PROPN"
+        ],
+        [
+          "τεσσεράκοντα",
+          "NUM"
+        ],
+        [
+          "ἔτος",
+          "N.ACC.PL.N"
+        ]
+      ]
+    }
+  }
+}
