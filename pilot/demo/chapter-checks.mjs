@@ -2812,6 +2812,18 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",13).layers.direct.text,/field.*Sekelak two days/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Sam/1/1")) {
+        const r = (ed,n) => verses.find(x => x.id === ed + "/2Sam/1/" + n);
+        assert.ok(r("lxx/swete",1).source_tokens.some(t=>t.kind==="punctuation" && t.surface.trim()==="Β."));
+        assert.match(r("mt/wlc",12).layers.direct.text,/people of YHWH/);
+        assert.match(r("lxx/swete",12).layers.direct.text,/people of Jouda/);
+        assert.match(r("mt/wlc",18).layers.direct.text,/the bow/);
+        assert.doesNotMatch(r("lxx/swete",18).layers.direct.text,/the bow/);
+        assert.deepEqual(r("lxx/swete",19).source_tokens.find(t=>t.surface==="τῶντιθνηκότων").components.map(c=>c.surface),["τῶν","τιθνηκότων"]);
+        assert.deepEqual(r("lxx/swete",23).source_tokens.find(t=>t.surface==="θανάτωοὕτων").components.map(c=>c.surface),["θανάτω","οὕτων"]);
+        assert.match(r("lxx/swete",24).layers.direct.text,/weep, weep/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

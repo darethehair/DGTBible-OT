@@ -997,3 +997,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - All 31 chapters are separately reviewed in WLC Hebrew and native Swete 1 Kingdoms. The boundary checks account for all 811 MT and 771 Greek records exactly once, including empty and heading-only records and cross-verse mapping spans.
 - Chapter 31 adds 13 records in each edition, preserving differences in the sons’ names, the battle wording and incomplete clauses, the burial location, and the Greek transition at the end of native 31:13.
 - Next unfinished translation: **2 Samuel 1:1**.
+
+### 2 Samuel 1 integrated
+
+- Separately reviewed 27 WLC and 27 native Swete 2 Kingdoms records. The Greek transition overlaps the end of 1 Kingdoms but is not combined across books. Preserved the truncated opening name, both versions of the messenger’s report, the separate Greek lament variants and repetitions, and the Hebrew word bow, which is not present in Greek 1:18.
+- Next unfinished translation: **2 Samuel 2:1**.
