@@ -966,3 +966,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 44 WLC and 43 native Swete records. Preserved Paran versus Maan after Samuel’s burial, the written Hebrew form and Calebite reading against Greek doglike, the distinct gift quantities, the different wording of David’s oath, and incomplete Greek clauses. Native Swete 25:43 contains the material for MT 25:43–44; the field clause and the feet phrase also retain their native numbering.
 - Next unfinished translation: **1 Samuel 26:1**.
+
+### 1 Samuel 26 integrated
+
+- Separately reviewed 25 WLC and 25 native Swete records. Kept Chelmath and Echela, the carriage versus camp circle, the gaps in the Greek sleep description, the flea and partridge versus the life and night raven, the repeated Greek petition, and the reverse ordering of the closing destinations.
+- Next unfinished translation: **1 Samuel 27:1**.

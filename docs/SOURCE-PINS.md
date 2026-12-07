@@ -99,3 +99,5 @@ Swete 1 Kingdoms 23:1 retains the attached XXIII as a nonlexical marker before �
 Swete 1 Kingdoms 24:2 retains the printed B as a nonlexical marker. The source keeps mixed-script place-name spellings, the incomplete cave description at 24:4 and the missing addressee and noun at 24:5, and the two adjacent Greek killing infinitives at 24:11. Greek 24:14 introduces a saying but contains no proverb about wickedness.
 
 Swete 1 Kingdoms 25:28 retains the standalone V as a nonlexical marker; the distinct Greek fragment ια remains in the running source without a guessed English noun. Incomplete forms at 25:29, 25:34 and 25:40 are noted. The one native Swete 25:43 includes the material of WLC 25:44. WLC 25:3 retains the three components of the written form; the direct layer uses the pinned Calebite reading, while the literal layer preserves what the written components say.
+
+Swete 1 Kingdoms 26 retains the broken wording at 26:5, 26:10, 26:12 and 26:23 without borrowing from WLC. Both petitions and the doubled preposition in 26:24 remain separately addressable. The positive guarding phrase at 26:16 and the night raven at 26:20 are the readings of the pinned Greek.
