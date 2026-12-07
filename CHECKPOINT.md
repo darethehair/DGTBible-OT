@@ -1087,3 +1087,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 32 WLC records and their 32 Swete peers. Preserved the Hebrew field versus the Greek forest, terebinth versus oak, distinct monument accounts and messenger designations, and seven separate written/oral reading pairs.
 - Next unfinished translation: **2 Samuel 19:1 MT**, paired with **Swete 18:33**. The king's lament begins there in both witnesses; their native chapter boundaries differ.
+
+### 2 Samuel 19 integrated
+
+- Separately reviewed all 44 WLC and 43 corresponding native Swete records. The lament is paired across WLC 19:1 and Swete 18:33, and WLC 19:43–44 corresponds to the single native Swete 19:42. Preserved the Greek's independent notice placement, grandson wording and additional nail care, different crossing account, and final firstborn claim. Four Qere readings remain distinct.
+- Next unfinished translation: **2 Samuel 20:1**.
