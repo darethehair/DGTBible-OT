@@ -165,6 +165,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             # Retain pinned chapter headings as source markers, not lexical words.
             words.append((None, None, [(" " + chunk if words else chunk, None, None)], None))
             continue
+        if book == "Deut" and (chapter, number, chunk) == (18, 19, "XIX"):
+            # Swete's standalone chapter number is a source marker, not Greek running text.
+            words.append((None, None, [(" " + chunk if words else chunk, None, None)], None))
+            continue
         if chunk.startswith("§") and chunk[1:].isdigit():
             words.append((None, None, [(" " + chunk, None, None)], None))
             continue

@@ -1273,6 +1273,22 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(v("lxx/swete", 18).layers.direct.text, /this second law/);
     }
 
+    const deutEighteen = verses.find(v => v.id === "mt/wlc/Deut/18/1");
+    if (deutEighteen) {
+        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/18/" + n);
+        assert.match(deutEighteen.layers.direct.text, /fire offerings of Yahweh/);
+        assert.match(v("lxx/swete", 1).layers.direct.text, /offerings of the Lord, their allotment/);
+        assert.match(v("lxx/swete", 5).layers.direct.text, /to bless in his name/);
+        const span = correspondence.find(x => x.mt.includes("mt/wlc/Deut/18/22"));
+        assert.deepEqual(span.mt, [19, 20, 21, 22].map(n => "mt/wlc/Deut/18/" + n));
+        assert.deepEqual(span.lxx, ["lxx/swete/Deut/18/19/p1", "lxx/swete/Deut/18/19/p2"]);
+        assert.match(v("lxx/swete", "19/p1").layers.direct.text, /not hold back from him/);
+        const heading = v("lxx/swete", "19/p2");
+        assert.deepEqual(heading.source_tokens.map(t => [t.surface, t.language]), [["XIX", null]]);
+        assert.ok(Object.values(heading.layers).every(layer => layer.text === "" && !layer.tokens.length));
+        assert.deepEqual(heading.edges, []);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
