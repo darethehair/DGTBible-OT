@@ -1107,3 +1107,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 51 WLC and 51 native Swete records of David's song without harmonizing it to Psalm 18. Preserved the distinct images of Sheol and death, smoke and anger, the Greek repetition in 22:15, the different wording for the creator and rock, and the Greek and Hebrew shifts in person and tense.
 - Next unfinished translation: **2 Samuel 23:1**.
+
+### 2 Samuel 23 integrated
+
+- Separately reviewed 39 WLC and 41 native Swete records. The Greek's two paragraphs at 23:5 and its late lettered roster additions 23:30a and 23:31a retain their original native labels. The two witnesses' poetry and individual roster names, titles and reports remain distinct.
+- Next unfinished translation: **2 Samuel 24:1**.

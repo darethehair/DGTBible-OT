@@ -3139,6 +3139,21 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",36).layers.direct.text,/your obedience/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Sam/23/1")) {
+        const r=(ed,no)=>verses.find(x=>x.id===ed+"/2Sam/23/"+no);
+        const pair=n=>correspondence.find(x=>x.mapping_id==="2sam-23-"+n);
+        assert.deepEqual(pair(5).lxx,["lxx/swete/2Sam/23/5/p1","lxx/swete/2Sam/23/5/p2"]);
+        assert.deepEqual(pair(30).lxx,["lxx/swete/2Sam/23/30a"]);
+        assert.deepEqual(pair(31).lxx,["lxx/swete/2Sam/23/31","lxx/swete/2Sam/23/31a"]);
+        for (const [no,ids] of [[8,["10PsY","10koV"]],[9,["10BuR","10J1k","10J7S"]],[13,["10saZ"]],[18,["10aPi"]],[20,["10KNk","10zyS"]],[21,["10ycr"]],[35,["10Rhi"]],[37,["10Ucz"]]])
+            assert.deepEqual(r("mt/wlc",no).readings.map(x=>x.qere.upstream_id),ids);
+        assert.deepEqual(r("lxx/swete",9).source_tokens.find(t=>t.surface==="μετ’αὐτὸν").components.map(c=>c.surface),["μετ’","αὐτὸν"]);
+        assert.match(r("lxx/swete",13).layers.direct.text,/Kadon/);
+        assert.match(r("mt/wlc",13).layers.direct.text,/at harvest/);
+        assert.match(r("lxx/swete",23).layers.direct.text,/names of the mighty ones/);
+        assert.doesNotMatch(r("mt/wlc",23).layers.direct.text,/names of the mighty ones/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
