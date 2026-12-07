@@ -1042,3 +1042,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 13 WLC and 13 native Swete records. Preserved the separate name forms, the Greek variation between 9:4 and 9:5, its doubled introduction at 9:11 and incomplete ending at 9:12, and the Hebrew first-person table versus the Greek David’s table. Two joined Greek surfaces retain separate occurrence components.
 - Next unfinished translation: **2 Samuel 10:1**.
+
+### 2 Samuel 10 integrated
+
+- Separately reviewed 19 WLC and 19 native Swete records. Preserved the beard wording, the written and oral Hebrew readings at 10:9, the Greek’s repeated shame clause and different names, the distinct subject of the arraying at 10:17, and the peace versus defection at 10:19. Joined Greek words have separate occurrence components.
+- Next unfinished translation: **2 Samuel 11:1**.
