@@ -769,3 +769,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 40 WLC MT and 40 native Swete Alexandrinus records. Greek syntax and speech continuations are kept in spans 4–5, 17–18 and 21–22. Swete names Hamos rather than Chemosh and gives the Jordan rather than Arnon at 11:26. At 11:29 it lacks the separate spirit noun, and at 11:34 its only-child wording is kept with the remaining defective article. Greek 11:40 makes mourning explicit and begins the next narrative, ending midphrase before native 12:1; that editorial boundary is not moved or repaired.
 - Next unfinished translation: **Judges 12:1**.
+
+### Judges 12 integrated
+
+- Separately reviewed 15 WLC MT and 15 native Swete Alexandrinus records. Greek opens with northward, completing the preceding native 11:40 phrase without duplicating or moving it. Hebrew retains Shibboleth and Sibboleth at 12:6; Swete translates ear of grain and does not give a separate response spelling. Hebrew records six years for Jephthah and cities of Gilead; Swete records sixty years and his city in Galaad. The differing names and repeated judging clause remain edition-specific.
+- Next unfinished translation: **Judges 13:1**.

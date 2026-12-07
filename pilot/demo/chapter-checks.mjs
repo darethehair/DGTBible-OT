@@ -2117,6 +2117,17 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Judg/12/1")) {
+        const r = (ed,n) => verses.find(x => x.id === ed + "/Judg/12/" + n);
+        assert.match(r("lxx/swete",1).layers.direct.text, /^northward/);
+        assert.match(r("mt/wlc",6).layers.direct.text, /Shibboleth.*Sibboleth/);
+        assert.match(r("lxx/swete",6).layers.direct.text, /ear of grain/);
+        assert.doesNotMatch(r("lxx/swete",6).layers.direct.text, /Sibboleth/);
+        assert.match(r("mt/wlc",7).layers.direct.text, /six years.*cities of Gilead/);
+        assert.match(r("lxx/swete",7).layers.direct.text, /sixty years.*his city in Galaad/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
