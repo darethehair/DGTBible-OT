@@ -1207,3 +1207,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 24 Hebrew WLC and 24 native Swete records. Preserved the distinct opening titles and places, the ravens' separate menus, the household and feeding narrative, the written/oral paired word order and giving form, and the difference between Elijah stretching out or breathing and between the child living or crying out.
 - Next unfinished translation: **1 Kings 18:1**.
+
+### 1 Kings 18 integrated
+
+- Separately reviewed 46 Hebrew WLC and 46 native Swete records. Preserved the abbreviated Greek fragments at 18:9 and 18:11, the different groups of prophets and two branches versus both knees, the extra Greek departure dialogue, the differences in the answer by fire, and hand versus footprint. Preserved the Greek repeated sequence in 18:45 and both native fused-token subword sets. The WLC word/words and knee/knees written and oral readings are exported separately. The Hebrew “in the meantime” in 18:45 is one reviewed idiom spanning the paired expressions, not a verse-wide link.
+- Next unfinished translation: **1 Kings 19:1**.
