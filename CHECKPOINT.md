@@ -851,3 +851,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 36 MT and 36 Swete records. Preserved the independent witnesses of Hannah’s prayer, including the repeated Greek line at 2:7 and the longer Greek passage at 2:10, native custom span 2:12–13, distinct and incomplete sacrifice instructions, and the differences in Eli’s warning and the prophet’s address. The attached II is a heading, not a word.
 - Next unfinished translation: **1 Samuel 3:1**.
+
+### 1 Samuel 3 integrated
+
+- Separately reviewed 21 WLC and 21 native Swete records. Kept the two Greek name calls at 3:4 and 3:6 distinct by occurrence, the different conditions of the lamp, Eli’s instruction and Samuel’s reply, the Greek text gaps at 3:9 and 3:13, and each witness’s independent ending at 3:21. Inferred completions are marked as supplied in direct English, not linked to a neighboring source token.
+- Next unfinished translation: **1 Samuel 4:1**.

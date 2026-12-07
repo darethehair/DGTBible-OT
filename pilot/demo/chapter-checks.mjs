@@ -2370,6 +2370,19 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",32).layers.direct.text,/my house/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Sam/3/1")) {
+        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/3/" + n);
+        assert.match(r("mt/wlc",3).layers.direct.text,/not yet gone out/);
+        assert.match(r("lxx/swete",3).layers.direct.text,/lamp of God was tended/);
+        const g4 = r("lxx/swete",4);
+        assert.match(g4.layers.direct.text,/Samouel, Samouel/);
+        assert.match(r("mt/wlc",9).layers.direct.text,/Speak, YHWH/);
+        assert.doesNotMatch(r("lxx/swete",9).layers.direct.text,/Speak, (?:YHWH|Lord)/);
+        assert.match(r("lxx/swete",9).layers.direct.text,/is listening/);
+        assert.match(r("mt/wlc",21).layers.direct.text,/by the word of YHWH/);
+        assert.match(r("lxx/swete",21).layers.direct.text,/their way was evil/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
