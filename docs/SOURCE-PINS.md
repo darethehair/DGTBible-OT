@@ -107,3 +107,5 @@ Swete 1 Kingdoms 27:8 retains a fragment between repeated prepositions before Ge
 WLC 1 Samuel 28:8 retains written קסומי and its linked Qere קָסֳמִי; an exact OSHB Yathir note is editorial and does not contribute verse words. Swete 28 preserves incomplete forms in 28:3–4, 28:8, 28:10–11, 28:15, 28:19–20 and 28:23. Both damaged pieces of the word for dreams at 28:6 link to that single English word, and the Hebrew Urim and Greek clear signs stay distinct.
 
 Swete 1 Kingdoms 29:4 retains an incomplete possessive phrase and 29:8 an isolated ἑ before enemies. The Greek ending of 29:6 is positive, with no equivalent of the Hebrew negative. The descriptions in Greek 29:9–10 retain gaps and are not completed from WLC.
+
+Swete 1 Kingdoms 30:1 names Keeila for the arrival and Sekelak for the burning. Greek 30:5 retains its incomplete capture form; the paired pieces in 30:6 and 30:10 link to stoning and four hundred respectively. Greek 30:21 reads Beana rather than Bosor and reverses who asks about peace. The longer and differently named closing list is allowed to stand without substitution.

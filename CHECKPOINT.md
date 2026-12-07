@@ -986,3 +986,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 11 WLC and 11 native Swete records. Preserved the spring in Jezreel versus Aeddon, the contrasts in Achish’s defense and the leaders’ objection, the incomplete clauses at 29:4, 29:9 and 29:10, and the different closing destinations and stated purposes.
 - Next unfinished translation: **1 Samuel 30:1**.
+
+### 1 Samuel 30 integrated
+
+- Separately reviewed 31 WLC and 31 native Swete records. Kept Ziklag versus Keeila in the opening, six hundred versus four hundred at the first muster, the different provisions for the Egyptian, the contrasting details at Besor/Beana, and the two native lists of places receiving spoils. Split or truncated Greek words remain pinned and are marked where relevant.
+- Next unfinished translation: **1 Samuel 31:1**.
