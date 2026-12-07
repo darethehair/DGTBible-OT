@@ -2850,6 +2850,20 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(r("lxx/swete",39).layers.direct.text,/repay/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Sam/4/1")) {
+        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Sam/4/"+n);
+        assert.ok(r("lxx/swete",1).source_tokens.some(t=>t.kind==="punctuation" && t.surface.trim()==="IV"));
+        assert.match(r("lxx/swete",1).layers.direct.text,/Memphibosthe/);
+        assert.doesNotMatch(r("mt/wlc",1).layers.direct.text,/Memphibosheth/);
+        assert.match(r("lxx/swete",6).layers.direct.text,/doorwoman/);
+        assert.match(r("mt/wlc",6).layers.direct.text,/taking wheat/);
+        const v=r("lxx/swete",7), bed=v.layers.direct.tokens.find(t=>t.surface==="bed");
+        assert.ok(bed);
+        assert.deepEqual(v.edges.filter(e=>e.target_layer==="direct" && e.target_ids.includes(bed.id)).map(e=>[e.relation,e.source_ids]),[["supplied",[]]]);
+        assert.match(r("lxx/swete",12).layers.direct.text,/spring/);
+        assert.match(r("mt/wlc",12).layers.direct.text,/pool/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
