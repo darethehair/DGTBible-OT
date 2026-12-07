@@ -754,3 +754,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 35 WLC MT and 35 Swete Alexandrinus records. The flight of the kings is at the close of Greek 8:11 and the beginning of Hebrew 8:12, preserved in a native span. Swete omits Oreb at 8:3, says hungry at 8:4, lacks the grandson at 8:22, gives 1,500 gold pieces rather than the Hebrew 1,700 at 8:26, says Gideon died in his city rather than at a good old age at 8:32, and makes a covenant with Baal at 8:33 rather than naming Baal-berith.
 - Next unfinished translation: **Judges 9:1**.
+
+### Judges 9 integrated
+
+- Separately reviewed all 57 WLC MT and 57 native Swete Alexandrinus records. The silver payment stands at the close of Greek 9:3 and the beginning of Hebrew 9:4, kept as a correspondence span. Both editions preserve Jotham’s fable. The Greek has wept where Hebrew has called out, names Galaad son of Iobel, and has Hermon instead of Zalmon. Its different place names, incomplete clauses and omissions, including missing speech at 9:54, are not restored from Hebrew.
+- Next unfinished translation: **Judges 10:1**.
