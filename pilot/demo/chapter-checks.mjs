@@ -2383,6 +2383,21 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",21).layers.direct.text,/their way was evil/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Sam/4/1")) {
+        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/4/" + n);
+        assert.match(r("mt/wlc",1).layers.direct.text,/word of Samuel/);
+        assert.doesNotMatch(r("lxx/swete",1).layers.direct.text,/word of Samouel/);
+        assert.match(r("mt/wlc",15).layers.direct.text,/ninety and eight years old/);
+        assert.match(r("lxx/swete",15).layers.direct.text,/ninety years old/);
+        assert.match(r("mt/wlc",18).layers.direct.text,/his neck broke.*forty years/);
+        assert.match(r("lxx/swete",18).layers.direct.text,/his back broke.*twenty years/);
+        assert.match(r("mt/wlc",21).layers.direct.text,/Ichabod/);
+        assert.match(r("lxx/swete",21).layers.direct.text,/Bar-Chaboth/);
+        const end = correspondence.find(x => x.mt.includes("mt/wlc/1Sam/4/22"));
+        assert.deepEqual(end.mt, [21,22].map(n=>"mt/wlc/1Sam/4/"+n));
+        assert.deepEqual(end.lxx, ["lxx/swete/1Sam/4/21"]);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
