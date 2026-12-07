@@ -1212,3 +1212,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 46 Hebrew WLC and 46 native Swete records. Preserved the abbreviated Greek fragments at 18:9 and 18:11, the different groups of prophets and two branches versus both knees, the extra Greek departure dialogue, the differences in the answer by fire, and hand versus footprint. Preserved the Greek repeated sequence in 18:45 and both native fused-token subword sets. The WLC word/words and knee/knees written and oral readings are exported separately. The Hebrew “in the meantime” in 18:45 is one reviewed idiom spanning the paired expressions, not a verse-wide link.
 - Next unfinished translation: **1 Kings 19:1**.
+
+### 1 Kings 19 integrated
+
+- Separately reviewed 21 Hebrew WLC and 21 native Swete records. Preserved “he saw” versus “became afraid,” the broom shrub and its oral numeral reading, the two accounts of the food and the wind, “thin silence” versus “gentle breeze,” the two Greek covenant reports, and the differing name forms and actions in the call of Elisha. Kept the Greek second person and worship language in 19:18 and its father-only wording and abrupt reply in 19:20.
+- Next unfinished translation: **1 Kings 20:1**. The Aramean wars are in native Greek chapter 21 and Naboth’s vineyard is in native Greek chapter 20; align by narrative and keep all native chapter and verse labels.

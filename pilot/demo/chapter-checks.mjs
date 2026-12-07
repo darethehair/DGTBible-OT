@@ -3492,6 +3492,25 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.equal((gr(45).layers.direct.text.match(/the rain became heavy/g)||[]).length,2);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/1Kgs/19/1")) {
+        const r=(ed,no)=>verses.find(x=>x.id===ed+"/1Kgs/19/"+no);
+        const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
+        assert.match(mt(3).layers.direct.text,/he saw/);
+        assert.match(gr(3).layers.direct.text,/became afraid/);
+        assert.deepEqual(mt(4).readings.map(x=>[x.ketiv.upstream_id,x.qere.upstream_id]),[["11PMM","11a6j"]]);
+        assert.match(mt(11).layers.direct.text,/Yahweh was not in the wind/);
+        assert.match(gr(11).layers.direct.text,/tomorrow.*in the wind of the Lord/);
+        assert.match(mt(12).layers.direct.text,/sound of thin silence/);
+        assert.match(gr(12).layers.direct.text,/sound of a gentle breeze/);
+        assert.doesNotMatch(gr(10).layers.direct.text,/covenant/);
+        assert.match(gr(14).layers.direct.text,/abandoned you, your covenant/);
+        assert.match(mt(18).layers.direct.text,/I will leave.*kiss him/);
+        assert.match(gr(18).layers.direct.text,/you leave.*bow in worship to him/);
+        assert.match(mt(20).layers.direct.text,/my father and my mother/);
+        assert.doesNotMatch(gr(20).layers.direct.text,/mother/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
