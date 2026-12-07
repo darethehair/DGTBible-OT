@@ -1,0 +1,29 @@
+diff --git a/pilot/demo/chapter-checks.mjs b/pilot/demo/chapter-checks.mjs
+index 084c646..7345a0d 100644
+--- a/pilot/demo/chapter-checks.mjs
++++ b/pilot/demo/chapter-checks.mjs
+@@ -1389,0 +1390,16 @@ export function checkChapterRegressions({ verses, correspondence }) {
++    const deutTwentyFive = verses.find(v => v.id === "mt/wlc/Deut/25/1");
++    if (deutTwentyFive) {
++        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/25/" + n);
++        assert.match(v("mt/wlc", 6).layers.direct.text, /the firstborn/);
++        assert.match(v("lxx/swete", 6).layers.direct.text, /the child/);
++        const weight = correspondence.find(x => x.mt.includes("mt/wlc/Deut/25/16"));
++        assert.deepEqual(weight.mt, ["mt/wlc/Deut/25/15", "mt/wlc/Deut/25/16"]);
++        assert.deepEqual(weight.lxx, ["lxx/swete/Deut/25/15"]);
++        const final = correspondence.find(x => x.mt.includes("mt/wlc/Deut/25/19"));
++        assert.deepEqual(final.mt, ["mt/wlc/Deut/25/18", "mt/wlc/Deut/25/19"]);
++        assert.deepEqual(final.lxx, ["lxx/swete/Deut/25/18"]);
++        assert.match(v("mt/wlc", 19).layers.direct.text, /memory of Amalek/);
++        assert.match(v("lxx/swete", 18).layers.direct.text, /name of Amalek/);
++        assert.ok(!v("lxx/swete", 19));
++    }
++
+diff --git a/tools/chapter_sources.py b/tools/chapter_sources.py
+index 3303085..15adf2c 100644
+--- a/tools/chapter_sources.py
++++ b/tools/chapter_sources.py
+@@ -63,0 +64,3 @@ def chapter_refs(source_cache, artifacts, book, chapter, corpus):
++        if (book, label) == ("Deut", "25:19") and not count and not "".join(verse.itertext()).strip():
++            # This numbered Swete container is empty: its running text is inside native 25:18.
++            continue
