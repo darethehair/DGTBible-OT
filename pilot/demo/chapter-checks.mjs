@@ -2332,6 +2332,26 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(g22.layers.direct.text, /Daueid|David/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Sam/1/1")) {
+        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/1/" + n);
+        assert.match(r("mt/wlc",11).layers.direct.text, /razor/);
+        assert.doesNotMatch(r("mt/wlc",11).layers.direct.text, /strong drink/);
+        assert.match(r("lxx/swete",11).layers.direct.text, /wine and strong drink/);
+        assert.match(r("lxx/swete",11).layers.direct.text, /iron/);
+        assert.match(r("mt/wlc",24).layers.direct.text, /three bulls/);
+        assert.match(r("lxx/swete",24).layers.direct.text, /three-year-old calf/);
+        const f = r("lxx/swete",21).source_tokens.find(t => t.surface === "Σηλὼμτὴν");
+        assert(f);
+        assert.deepEqual(f.components.map(t => t.surface),["Σηλὼμ","τὴν"]);
+        assert.notEqual(f.components[0].id,f.components[1].id);
+        const heading = r("lxx/swete","28/p2");
+        assert.equal(heading.source_text,"II");
+        assert.equal(heading.layers.direct.text,"");
+        assert.equal(heading.layers.literal.text,"");
+        const pair = correspondence.find(x => x.mt.includes("mt/wlc/1Sam/1/26"));
+        assert.deepEqual(pair.lxx,[26,27].map(n=>"lxx/swete/1Sam/1/"+n));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

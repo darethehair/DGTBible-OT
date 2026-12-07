@@ -841,3 +841,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed 22 WLC and 22 Swete records in Ruth 4. Preserved the written and read form of the Hebrew acquisition verb in 4:5, the separate Greek purchase clause, the distinctive blessing and family-obligation language, and both editions’ native genealogical wording. The pinned Greek running text of 4:22 breaks off after “and Iessai”; the following apparatus is not a substitute for the absent running clause.
 - Whole-book verification covers all 85 Hebrew and 85 Greek verse records exactly once in the correspondence mappings without changing earlier texts.
 - Next unfinished translation: **1 Samuel 1:1**. Lock the WLC and Swete 1 Kingdoms source files and preserve independent numbering and paragraph divisions.
+
+### 1 Samuel 1 integrated
+
+- Locked and attributed both 1 Samuel source files. Separately reviewed 28 WLC records and 29 native Swete records, including the second paragraph of 1:28, which is only the heading II. Kept the distinct genealogies, the Greek abstinence clause in Hannah’s vow, the respective offerings at 1:24, and the Greek lexical and supplied-word gaps. Greek 1:21 links Selom and the article independently within their fused original token; a native span preserves the Greek prayer wording over 1:26–27.
+- Next unfinished translation: **1 Samuel 2:1**.
