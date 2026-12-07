@@ -3170,6 +3170,21 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(r("mt/wlc",25).layers.direct.text,/Solomon|Salomon/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Kgs/1/1")) {
+        const r=(ed,no)=>verses.find(x=>x.id===ed+"/1Kgs/1/"+no);
+        for (const [no,k,q] of [[27,"11XMu","11mrn"],[37,"11Ta6","11ER2"],[47,"112oH","11H3W"]])
+            assert.deepEqual(r("mt/wlc",no).readings.map(x=>[x.ketiv.upstream_id,x.qere.upstream_id]),[[k,q]]);
+        assert.match(r("mt/wlc",3).layers.direct.text,/Abishag the Shunammite/);
+        assert.match(r("lxx/swete",3).layers.direct.text,/Abeisa the Somaneitis/);
+        assert.match(r("lxx/swete",17).layers.direct.text,/Dalomon/);
+        assert.match(r("mt/wlc",40).layers.direct.text,/playing on the flutes/);
+        assert.match(r("lxx/swete",40).layers.direct.text,/danced in dances/);
+        assert.equal(r("lxx/swete",49).layers.direct.text,"and his way");
+        assert.equal(correspondence.find(m=>m.mapping_id==="1kgs-1-49").relation,"partial");
+        assert.match(r("lxx/swete",13).layers.direct.text,/O king: you swore/);
+        assert.deepEqual(r("lxx/swete",30).source_tokens.find(t=>t.surface==="ἀντ’ἐμοῦ,ὅτι").components.map(c=>c.surface),["ἀντ’","ἐμοῦ,","ὅτι"]);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

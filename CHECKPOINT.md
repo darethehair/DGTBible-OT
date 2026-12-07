@@ -1118,3 +1118,12 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed 25 WLC and 25 native Swete records, preserving each witness's itinerary, the seven versus three years, the Greek's expanded plague narrative, the floor owner's names and Hebrew oral readings, and the separate Greek notice about Solomon at 24:25.
 - This completes the authoring of all 24 chapters of 2 Samuel in both witnesses. Verify the whole-book inventory, correspondence, official audit and live deployment before beginning the next book.
 - Next unfinished translation: **1 Kings 1:1**.
+
+### 2 Samuel whole-book verification
+
+- The inventory confirmed 695 WLC and 697 native Swete records, each represented exactly once across 693 correspondence mappings. The exact integrated 2 Samuel revision `15fbdf5962507115acd3512a914a9af86ed9e151` passed the official audit and Pages deployment (run `47906251527`); live metadata confirmed v0.350 at the same revision.
+
+### 1 Kings 1 integrated
+
+- Separately reviewed all 53 Hebrew WLC and 53 native Swete 3 Kingdoms records. Preserved Hebrew Abishag and Greek Abeisa, different witness details at the rival feasts and procession, the Greek fragment at 1:49, the two oath constructions, and three Hebrew written and oral reading pairs. The fused Greek components and the two parts of the Greek invitation at 1:13 are aligned to their own occurrences.
+- Next unfinished translation: **1 Kings 2:1**.
