@@ -1491,6 +1491,32 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(v("lxx/swete", 15).layers.direct.text, /life and the death.*good and the evil/);
     }
 
+
+    const deutThirtyOne = verses.find(v => v.id === "mt/wlc/Deut/31/1");
+    if (deutThirtyOne) {
+        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/31/" + n);
+        const pair = n => correspondence.find(x => x.mt.includes("mt/wlc/Deut/31/" + n));
+        assert.match(v("mt/wlc", 1).layers.direct.text, /went and spoke/);
+        assert.match(v("lxx/swete", 1).layers.direct.text, /finished speaking/);
+        assert.match(v("mt/wlc", 7).layers.direct.text, /with this people.*their fathers/);
+        assert.match(v("lxx/swete", 7).layers.direct.text, /in front of this people.*our fathers/);
+        assert.match(v("mt/wlc", 9).layers.direct.text, /sons of Levi/);
+        assert.doesNotMatch(v("lxx/swete", 9).layers.direct.text, /sons of Levi/);
+        assert.deepEqual(pair(17).mt, ["mt/wlc/Deut/31/17", "mt/wlc/Deut/31/18"]);
+        assert.deepEqual(pair(17).lxx, ["lxx/swete/Deut/31/17", "lxx/swete/Deut/31/18"]);
+        assert.match(v("lxx/swete", 17).layers.direct.text, /Because$/);
+        assert.match(v("lxx/swete", 18).layers.direct.text, /^the Lord my God is not in me/);
+        const teach = v("lxx/swete", 19);
+        assert.equal(highlight(teach, teach.layers.direct.tokens.find(t => t.surface === "teach").id).size, 0);
+        assert.match(v("mt/wlc", 23).layers.direct.text, /I will be with you/);
+        assert.match(v("lxx/swete", 23).layers.direct.text, /he himself will be with you/);
+        assert.deepEqual(pair(29).lxx, ["lxx/swete/Deut/31/29/p1"]);
+        assert.deepEqual(pair(30).lxx, ["lxx/swete/Deut/31/29/p2"]);
+        const ending = v("lxx/swete", "29/p2");
+        assert.deepEqual(ending.source_tokens.filter(t => t.surface === "*30" || t.surface === "XXXII").map(t => t.surface), ["*30", "XXXII"]);
+        assert.doesNotMatch(ending.layers.direct.text, /\*30|XXXII/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
