@@ -2641,6 +2641,19 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(heading.source_tokens.some(t=>t.kind==="punctuation" && t.surface.trim()==="XX"));
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Sam/20/1")) {
+        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/20/" + n);
+        assert.ok(r("lxx/swete",1).source_tokens.some(t=>t.kind==="punctuation" && t.surface.trim()==="XX"));
+        assert.match(r("mt/wlc",5).layers.direct.text,/sit with the king/);
+        assert.match(r("lxx/swete",5).layers.direct.text,/will not sit/);
+        assert.match(r("mt/wlc",19).layers.direct.text,/stone Ezel/);
+        assert.match(r("lxx/swete",19).layers.direct.text,/Ergab/);
+        assert.deepEqual(r("lxx/swete",25).source_tokens.find(t=>t.surface==="ἐπὶτὴν").components.map(c=>c.surface),["ἐπὶ","τὴν"]);
+        assert.match(r("lxx/swete",42).layers.direct.text,/a witness/);
+        const ending=correspondence.find(x=>x.mt.includes("mt/wlc/1Sam/20/42"));
+        assert.deepEqual(ending.lxx,[42,43].map(n=>"lxx/swete/1Sam/20/"+n));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

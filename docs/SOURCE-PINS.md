@@ -89,3 +89,5 @@ Swete 1 Kingdoms 17 has 33 native Greek verses: 1–11, 32–49, and 51–54. Th
 Swete 1 Kingdoms 18:1 is an empty native verse element and remains a source record without running words. The pinned Greek omits 18:2–5, 10–11, 17–19, and 30. Swete 18:28 ends with the fear clause corresponding to the start of Hebrew 18:29. Greek 18:25 retains the fused εκδικῆτοῦ with distinct source components.
 
 Swete 1 Kingdoms 19:24 paragraph 2 preserves the standalone XX as a printed chapter heading without lexical layers. Both native paragraphs remain separate records. Greek 19:10's missing noun after the article and Greek 19:17's incomplete clause are not filled from WLC.
+
+Swete 1 Kingdoms 20:1 retains the attached printed chapter number XX as nonlexical before the name Ioanthan. Swete 20:25 retains the fused ἐπὶτὴν with distinct components. Native Swete 20:43 has no same-number MT record and is kept as a closing correspondence continuation to represent the native boundary; its wording corresponds to the opening narrative of MT 21:1, not an extra verse in chapter 21.

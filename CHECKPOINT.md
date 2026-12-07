@@ -936,3 +936,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 24 WLC and 25 native Swete records, including the heading-only second native paragraph of Greek 19:24. Preserved Hebrew teraphim and woven goat material versus Greek cenotaphs and goat liver, the contrasting descriptions of Saul, and the Greek incomplete clauses. Swete 19:1–2 and 19:10–11 use spans at the differently divided Jonathan and night clauses.
 - Next unfinished translation: **1 Samuel 20:1**.
+
+### 1 Samuel 20 integrated
+
+- Separately reviewed 42 WLC and 43 native Swete records. Preserved the different meal plans, oath language, references to the stone or Ergab, and the wording of the covenant. Native Swete 20:43 is retained with the closing correspondence; it corresponds to the transition in MT 21:1. The compound correspondence groups for 20:14–16, 20:25–26, and 20:37–38 retain both traditions’ native records.
+- Next unfinished translation: **1 Samuel 21:1**.
