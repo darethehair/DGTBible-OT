@@ -1446,6 +1446,23 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(verses.find(x => x.id === "lxx/swete/Deut/29/1").layers.direct.text, /words of the covenant/);
     }
 
+
+    const deutTwentyNine = verses.find(v => v.id === "mt/wlc/Deut/29/1");
+    if (deutTwentyNine) {
+        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/29/" + n);
+        const pair = n => correspondence.find(x => x.mt.includes("mt/wlc/Deut/29/" + n)).lxx;
+        assert.deepEqual(pair(1), ["lxx/swete/Deut/29/2"]);
+        assert.deepEqual(pair(28), ["lxx/swete/Deut/29/29"]);
+        assert.match(v("mt/wlc", 4).layers.direct.text, /I led you/);
+        assert.match(v("lxx/swete", 5).layers.direct.text, /he led you/);
+        assert.match(v("mt/wlc", 18).layers.direct.text, /the saturated together with the thirsty/);
+        assert.match(v("lxx/swete", 19).layers.direct.text, /the sinner.*the sinless one/);
+        assert.match(v("mt/wlc", 25).layers.direct.text, /bowed down/);
+        assert.doesNotMatch(v("lxx/swete", 26).layers.direct.text, /bowed down/);
+        assert.match(v("mt/wlc", 28).layers.direct.text, /our God.*to us and to our children/);
+        assert.match(v("lxx/swete", 29).layers.direct.text, /your God.*to you and to your children/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
