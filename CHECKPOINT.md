@@ -1172,3 +1172,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 29 Hebrew WLC and 33 native Swete records across 29 mappings. Preserved the distinct reports, clothing, goldwork, cargo, chariot stock and prices, the single Hebrew written/oral pair, and the Greek levies in 10:23–25 and dominion notice in 10:30 at their own native references. The numeric parenthetical marks in Greek 10:23–24 remain visible in the diplomatic layer without lexical links. The Greek form at 10:9 is split at its two source components.
 - Next unfinished translation: **1 Kings 11:1**.
+
+### 1 Kings 11 integrated
+
+- Separately reviewed 43 Hebrew WLC and 43 native Swete records across 33 mappings. Preserved the different ordering of the opening accounts and adversaries, the explicit Greek return by Ader, the distinct divine speeches and one-tribe/two-scepter wording, the native allocation of the lasting-house promise, and the Greek repetition and longer succession notice. The irregular Greek at 11:2 and 11:27–28 is preserved and explained, not filled in from Hebrew.
+- Next unfinished translation: **1 Kings 12:1**.
