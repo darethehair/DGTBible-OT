@@ -2204,7 +2204,7 @@
     },
     "lxx": {
       "literal": "not surely|small|for us|the|sin|of Phogor|because|not|we were cleansed|from|it|until|the|day|this|and|there was|plague|in|the|assembly|of Lord",
-      "direct": "1,2:Is it really a small thing|3:for us|,|4:the|5:sin|6:of Phogor|,|7:because|+:we~Supplied for English syntax|8,9:were not cleansed|10:from|11:it|12:until|15:this|14:day|,|16:and|17:there was|+:a~Supplied for English syntax|18:plague|19:in|20:the|21:assembly|22:of the Lord|?",
+      "direct": "1:Is it really|2:a small thing|3:for us|,|4:the|5:sin|6:of Phogor|,|7:because|+:we~Supplied for English syntax|8,9:were not cleansed|10:from|11:it|12:until|15:this|14:day|,|16:and|17:there was|+:a~Supplied for English syntax|18:plague|19:in|20:the|21:assembly|22:of the Lord|?",
       "omit": {
         "13": "Article absorbed by this"
       },
