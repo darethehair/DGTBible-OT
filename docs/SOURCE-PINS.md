@@ -77,3 +77,5 @@ Swete 1 Kingdoms 6:21 and 7:1 retain the repeated printed chapter heading VII as
 The corrupt printed book title and VIII at the page break inside Swete 8:2, the printed Β at 8:3, and the duplicated IX at 8:21/9:1 remain in the source layer only. Swete 8:21 includes the Keis genealogy opening; 9:1 begins inside it. The native record boundaries and all running words remain intact.
 
 Swete 9:27 contains the start of the oil anointing after Samuel’s address; 10:1 continues it with the phrase “upon his head.” The printed X at the close of 9:27 and on 10:1 is not a lexical word. No running verse content is moved from its pinned native reference.
+
+In Swete 1 Kingdoms 11:11, the apparatus spilled into the Greek paragraph between the printed XI and page 566 is excluded by one exact hash of the affected paragraph suffix and four matching milestone tails. The printed XI remains a nonlexical source marker. The preceding Greek dispersal phrase and the words after the marginal B, including the fragment σαν, retain their native verse and are not reconstructed from the apparatus.

@@ -158,7 +158,17 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if any(child.tag.rsplit("}", 1)[-1] not in text_elements | {"lb", "pb", "note", "milestone"} for child in verse):
         raise ValueError(f"Unexpected {book} {chapter}:{number} TEI markup")
     fragments = [verse.text or ""]
+    clipped_sam_apparatus = (book, chapter, number, paragraph) == ("1Sam", 11, 11, None)
+    if clipped_sam_apparatus:
+        running, printed, stray = fragments[0].partition("XI")
+        apparatus = stray + "".join(child.tail or "" for child in verse
+                                    if child.tag.endswith("}milestone") and child.get("unit") == "altpage1")
+        if not printed or sha256(apparatus.encode("utf-8")).hexdigest() != "abc9dc29a626d846e048f61e62a8cb40a7724abe0ed5b0860fda46035c390b73":
+            raise ValueError("Unexpected 1 Samuel 11:11 apparatus boundary")
+        fragments = [running, " XI "]
     for child in verse:
+        if clipped_sam_apparatus and child.tag.endswith("}milestone") and child.get("unit") == "altpage1":
+            continue
         if ((book, chapter, number, paragraph) == ("Judg", 18, 8, None)
                 and child.tag.endswith("}note") and child.get("type") == "footnote"
                 and (child.text or "").strip() == "Α"):
@@ -210,7 +220,7 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         if (book, chapter, number, chunk) in {("Josh", 5, 15, "VI"), ("Josh", 6, 1, "VI"),
                                              ("1Sam", 5, 8, "B"), ("1Sam", 5, 12, "VI"), ("1Sam", 6, 1, "VI"), ("1Sam", 6, 21, "VII"),
                                              ("1Sam", 8, 2, "ΑΣ1ΛΕmΝ"), ("1Sam", 8, 2, "Α"), ("1Sam", 8, 2, "VIII"),
-                                             ("1Sam", 8, 3, "Β"), ("1Sam", 8, 21, "IX"), ("1Sam", 9, 27, "X")}:
+                                             ("1Sam", 8, 3, "Β"), ("1Sam", 8, 21, "IX"), ("1Sam", 9, 27, "X"), ("1Sam", 11, 11, "XI")}:
             # Pinned print marker or chapter heading, separate from the running words.
             words.append((None, None, [(" " + chunk if words else chunk, None, None)], None))
             continue

@@ -891,3 +891,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 27 WLC and 27 Swete records. Preserved the Greek continuation from 9:27 and longer address and signs, its different wording for the men near Rachel’s tombs, the distinctive kinship and choosing clauses, and the Greek clipped acclaim and shorter ending. The Greek Mattarei selection explicitly includes an additional step. Printed X at 10:1 remains nonlexical.
 - Next unfinished translation: **1 Samuel 11:1**.
+
+### 1 Samuel 11 integrated
+
+- Separately reviewed 15 WLC and 15 Swete records. Preserved the Greek month interval and its distinct assembly totals, the disputed speech and appointment in native 11:12–15, and the damaged dispersal line before and after the page break at 11:11. The fingerprinted notes at the break are not Greek verse words.
+- Next unfinished translation: **1 Samuel 12:1**.
