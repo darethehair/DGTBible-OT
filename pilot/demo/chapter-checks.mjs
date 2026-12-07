@@ -1015,6 +1015,22 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(v("lxx/swete", "11").layers.direct.text, /Thersa.*Maala/);
     }
 
+    const deuteronomyOne = verses.find(v => v.id === "mt/wlc/Deut/1/1");
+    if (deuteronomyOne) {
+        const v = (edition, ref) => verses.find(row => row.id === edition + "/Deut/1/" + ref);
+        assert.match(deuteronomyOne.layers.direct.text, /Arabah opposite Suph/);
+        assert.match(v("lxx/swete", "1").layers.direct.text, /west near the Red Sea/);
+        assert.equal(v("lxx/swete", "1").source_tokens[0].surface, "OYTOI");
+        assert.match(v("mt/wlc", "8").layers.direct.text, /I have set.*Yahweh swore/);
+        assert.match(v("lxx/swete", "8").layers.direct.text, /he has handed over.*I swore/);
+        assert.match(v("mt/wlc", "31").layers.direct.text, /Yahweh your God carried you/);
+        assert.doesNotMatch(v("mt/wlc", "31").source_text, /BHQ/);
+        assert.match(v("mt/wlc", "39").layers.direct.text, /your little ones/);
+        assert.doesNotMatch(v("lxx/swete", "39").layers.direct.text, /plunder/);
+        const og = v("lxx/swete", "4").source_tokens.find(t => t.surface === "καὶὪγ");
+        assert.deepEqual(og.components.map(c => c.surface), ["καὶ", "Ὢγ"]);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
