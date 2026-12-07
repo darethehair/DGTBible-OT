@@ -1257,6 +1257,22 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(span.lxx, ["lxx/swete/Deut/16/21"]);
     }
 
+    const deutSeventeen = verses.find(v => v.id === "mt/wlc/Deut/17/1");
+    if (deutSeventeen) {
+        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/17/" + n);
+        assert.match(deutSeventeen.layers.direct.text, /an ox or a sheep/);
+        assert.match(v("lxx/swete", 1).layers.direct.text, /a calf or a sheep/);
+        assert.match(v("mt/wlc", 9).layers.direct.text, /Levitical priests/);
+        assert.doesNotMatch(v("lxx/swete", 9).layers.direct.text, /priests/);
+        const span = correspondence.find(x => x.mt.includes("mt/wlc/Deut/17/15"));
+        assert.deepEqual(span.mt, ["mt/wlc/Deut/17/15", "mt/wlc/Deut/17/16"]);
+        assert.deepEqual(span.lxx, ["lxx/swete/Deut/17/15", "lxx/swete/Deut/17/16"]);
+        assert.match(v("lxx/swete", 15).layers.direct.text, /because$/);
+        assert.match(v("lxx/swete", 16).layers.direct.text, /^he is not your brother\./);
+        assert.match(v("mt/wlc", 18).layers.direct.text, /copy of this instruction/);
+        assert.match(v("lxx/swete", 18).layers.direct.text, /this second law/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
