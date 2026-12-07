@@ -1430,6 +1430,22 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.equal([...v("lxx/swete", 23).layers.direct.text.matchAll(/So be it/g)].length, 2);
     }
 
+    const deutTwentyEight = verses.find(v => v.id === "mt/wlc/Deut/28/1");
+    if (deutTwentyEight) {
+        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/28/" + n);
+        assert.match(v("mt/wlc", 5).layers.direct.text, /basket and your kneading bowl/);
+        assert.match(v("lxx/swete", 5).layers.direct.text, /storehouses and your reserves/);
+        assert.match(v("mt/wlc", 19).layers.direct.text, /come in.*go out/);
+        assert.match(v("lxx/swete", 19).layers.direct.text, /go out.*come in/);
+        assert.match(v("mt/wlc", 22).layers.direct.text, /the sword/);
+        assert.doesNotMatch(v("lxx/swete", 22).layers.direct.text, /sword/);
+        assert.match(v("mt/wlc", 55).layers.direct.text, /withholding.*nothing is left/);
+        assert.match(v("lxx/swete", 55).layers.direct.text, /^so as to give/);
+        const boundary = correspondence.find(x => x.mt.includes("mt/wlc/Deut/28/69"));
+        assert.deepEqual(boundary.lxx, ["lxx/swete/Deut/29/1"]);
+        assert.match(verses.find(x => x.id === "lxx/swete/Deut/29/1").layers.direct.text, /words of the covenant/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
