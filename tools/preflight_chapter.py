@@ -171,6 +171,10 @@ def collect_rows(rows, chapter, max_verse, edition, error):
                 error(location, f"overlapping MT continuation {chapter}:{following}")
         claimed.update(group)
         groups.append(group)
+        if "lxx" not in entry and entry.get("mapping_relation") == "unmatched":
+            if "lxx_continuations" in entry or not entry.get("mapping_provenance"):
+                error(location, "MT-only mapping needs provenance and must declare no Greek records")
+            continue
         if not isinstance(entry.get("lxx"), dict):
             error(location, "missing Greek translation object")
         continuations = entry.get("lxx_continuations", [])

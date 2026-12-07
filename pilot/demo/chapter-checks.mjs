@@ -2581,6 +2581,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         for (const component of bits) assert.ok(g10.edges.some(e=>e.target_layer==="direct" && e.source_ids.includes(component.id)));
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Sam/17/1")) {
+        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/17/" + n);
+        assert.match(r("mt/wlc",4).layers.direct.text,/six cubits/);
+        assert.match(r("lxx/swete",4).layers.direct.text,/four cubits/);
+        for (const n of [...Array.from({length:20},(_,i)=>12+i),50,55,56,57,58]) {
+            assert.ok(r("mt/wlc",n));
+            assert.equal(r("lxx/swete",n),undefined);
+            const m=correspondence.find(x=>x.mt.includes("mt/wlc/1Sam/17/"+n));
+            assert.equal(m.relation,"unmatched");
+            assert.deepEqual(m.lxx,[]);
+        }
+        for (const [a,b] of [[5,6],[40,41]]) {
+            const m=correspondence.find(x=>x.mt.includes("mt/wlc/1Sam/17/"+a));
+            assert.deepEqual(m.mt,[a,b].map(n=>"mt/wlc/1Sam/17/"+n));
+            assert.deepEqual(m.lxx,[a,b].map(n=>"lxx/swete/1Sam/17/"+n));
+        }
+        assert.deepEqual(r("lxx/swete",7).source_tokens.find(t=>t.surface==="καὶἡ").components.map(c=>c.surface),["καὶ","ἡ"]);
+        assert.match(r("lxx/swete",43).layers.direct.text,/worse than a dog/);
+        assert.doesNotMatch(r("mt/wlc",43).layers.direct.text,/worse than a dog/);
+        assert.match(r("lxx/swete",52).layers.direct.text,/gate of Askalon/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

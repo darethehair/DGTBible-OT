@@ -450,7 +450,11 @@ def append_book(cache, manifest, book, drafts, verses, correspondence):
             for verse_number, row in enumerate(mt_drafts, number)
         ]
         lxx_passage = []
-        for lxx_draft in [entry["lxx"], *entry.get("lxx_continuations", [])]:
+        mt_only = "lxx" not in entry and entry.get("mapping_relation") == "unmatched"
+        if mt_only and ("lxx_continuations" in entry or not entry.get("mapping_provenance")):
+            raise ValueError(f"Invalid MT-only mapping at {chapter}:{number}")
+        lxx_drafts = [] if mt_only else [entry["lxx"], *entry.get("lxx_continuations", [])]
+        for lxx_draft in lxx_drafts:
             greek_chapter, greek_number, paragraph = lxx_draft.get("source_ref", [chapter, number, None])
             edition = lxx_draft.get("edition", GREEK_PRIMARY.get(book, "swete"))
             lxx_words = import_lxx(cache, lxx_draft["morphology"], greek_number, greek_chapter, paragraph, book, edition)

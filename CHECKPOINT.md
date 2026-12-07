@@ -921,3 +921,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 23 WLC and 23 native Swete records. Kept Hebrew eyes and Greek face in 16:7, the explicit Greek naming of David in 16:12 before Hebrew does, the Greek measure of bread versus the Hebrew donkey in 16:20, and the distinct spirit clauses. Greek 16:5 retains the printed B outside the lexical layers; the three Greek verb fragments in 16:10 link to the same English action without replacing their pinned surfaces.
 - Next unfinished translation: **1 Samuel 17:1**.
+
+### 1 Samuel 17 integrated
+
+- Separately reviewed 58 WLC and 33 native Swete records. Preserved the different heights, the shorter Greek narrative, and the Greek/Hebrew differences in speech and place names. Swete 17:5–6 and 17:40–41 are represented with their native boundaries in two spans. Hebrew 17:12–31, 17:50, and 17:55–58 are explicit unmatched MT-only records; no new Greek records were invented.
+- Next unfinished translation: **1 Samuel 18:1**.
