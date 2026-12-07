@@ -1167,3 +1167,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 28 Hebrew WLC and 17 native Swete records across 18 mappings. Kept the differing instructions and speakers, Cabul and Horion, and the native Greek placement of the palace notice within 9:9. Swete has no running-text entries at 9:15–25. Preserved two Hebrew written/oral pairs, the split Greek form at 9:3 and the 420 versus 120 talents from Ophir/Sophera.
 - Next unfinished translation: **1 Kings 10:1**.
+
+### 1 Kings 10 integrated
+
+- Separately reviewed 29 Hebrew WLC and 33 native Swete records across 29 mappings. Preserved the distinct reports, clothing, goldwork, cargo, chariot stock and prices, the single Hebrew written/oral pair, and the Greek levies in 10:23–25 and dominion notice in 10:30 at their own native references. The numeric parenthetical marks in Greek 10:23–24 remain visible in the diplomatic layer without lexical links. The Greek form at 10:9 is split at its two source components.
+- Next unfinished translation: **1 Kings 11:1**.

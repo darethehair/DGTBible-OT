@@ -3326,6 +3326,26 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.deepEqual(mt(n).readings.map(x=>x.qere.upstream_id),[id]);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/1Kgs/10/1")) {
+        const r=(ed,no)=>verses.find(x=>x.id===ed+"/1Kgs/10/"+no);
+        const m=n=>correspondence.find(x=>x.mapping_id==="1kgs-10-"+n);
+        const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
+        assert.deepEqual(mt(5).readings.map(x=>x.qere.upstream_id),["11jg4"]);
+        assert.match(mt(8).layers.direct.text,/your men/);
+        assert.match(gr(8).layers.direct.text,/your women/);
+        assert.deepEqual(gr(9).source_tokens.find(t=>t.surface==="ἐπ’αὐτοὺς").components.map(c=>c.surface),["ἐπ’","αὐτοὺς"]);
+        assert.match(mt(16).layers.direct.text,/two hundred large shields/);
+        assert.match(gr(16).layers.direct.text,/three hundred spears/);
+        assert.equal(m(22).relation,"partial");
+        assert.deepEqual(m(22).lxx,[22,23,24,25].map(n=>"lxx/swete/1Kgs/10/"+n));
+        assert.deepEqual(m(26).lxx,[29,30].map(n=>"lxx/swete/1Kgs/10/"+n));
+        for (const [n,mark] of [[23,"(17b-19)"],[24,"(21)"]])
+            assert.ok(gr(n).source_tokens.some(t=>t.kind==="punctuation"&&t.surface.trim()===mark));
+        assert.match(mt(29).layers.direct.text,/six hundred of silver/);
+        assert.match(gr(33).layers.direct.text,/for a hundred of silver.*for fifty of silver/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
