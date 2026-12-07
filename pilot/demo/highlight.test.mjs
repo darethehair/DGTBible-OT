@@ -3,7 +3,10 @@ import { readFileSync } from "node:fs";
 import { highlight } from "./highlight.mjs";
 import { checkChapterRegressions } from "./chapter-checks.mjs";
 
-const { verses, correspondence, language_fixture } = JSON.parse(readFileSync(process.argv[2], "utf8"));
+// Decode bytes first: readFileSync's UTF-8 string path checks the byte
+// length against V8's character limit, which can reject Hebrew/Greek JSON early.
+const input = new TextDecoder("utf-8", { fatal: true }).decode(readFileSync(process.argv[2]));
+const { verses, correspondence, language_fixture } = JSON.parse(input);
 const [mt, lxx] = verses;
 function check(verse, selected, expected) {
     const qualify = suffix => `${verse.id}/${suffix}`;

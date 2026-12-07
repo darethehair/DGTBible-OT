@@ -2541,6 +2541,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(end.lxx,["lxx/swete/1Sam/14/51"]);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Sam/15/1")) {
+        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/15/" + n);
+        assert.match(r("mt/wlc",4).layers.direct.text,/two hundred thousand/);
+        assert.match(r("lxx/swete",4).layers.direct.text,/four hundred thousand/);
+        assert.match(r("mt/wlc",20).layers.direct.text,/voice of YHWH/);
+        assert.match(r("lxx/swete",20).layers.direct.text,/voice of the people/);
+        assert.match(r("lxx/swete",22).layers.direct.text,/surpasses a good sacrifice/);
+        assert.match(r("mt/wlc",29).layers.direct.text,/enduring glory of Israel/);
+        assert.match(r("lxx/swete",29).layers.direct.text,/Israel will be divided into two/);
+        assert.match(r("mt/wlc",35).layers.direct.text,/YHWH regretted/);
+        assert.doesNotMatch(r("lxx/swete",35).layers.direct.text,/regret/);
+        const bridge=correspondence.find(x=>x.mt.includes("mt/wlc/1Sam/15/12"));
+        assert.deepEqual(bridge.mt,[12,13].map(n=>"mt/wlc/1Sam/15/"+n));
+        assert.deepEqual(bridge.lxx,[12,13].map(n=>"lxx/swete/1Sam/15/"+n));
+        const repeated=r("lxx/swete",24);
+        const conjunctions=repeated.source_tokens.flatMap(t=>t.components).filter(c=>c.surface==="ὅτι");
+        assert.equal(conjunctions.length,2);
+        const targets=conjunctions.map(c=>repeated.edges.filter(e=>e.target_layer==="direct" && e.source_ids.includes(c.id)).flatMap(e=>e.target_ids));
+        assert.ok(targets.every(ids=>ids.length===1));
+        assert.notEqual(targets[0][0],targets[1][0]);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

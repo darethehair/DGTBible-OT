@@ -911,3 +911,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 52 WLC and 51 Swete records. Preserved the variants in names, wording about the ephod versus the ark, the separate account of Saul's oath and the longer Greek prayer and lot, and the different wording about Jonathan’s release. Kept native 14:51 as a span for MT 14:51–52 and separately linked the fused source pieces at 14:4 and 14:48.
 - Next unfinished translation: **1 Samuel 15:1**.
+
+### 1 Samuel 15 integrated
+
+- Separately reviewed 35 WLC and 35 native Swete records. Kept the different troop counts, Saul’s first-person claims in the Greek, the distinct formulations of Samuel’s rebuke, and the Greek division of Israel. Greek 15:12–13 spans MT 15:12–13 at the monument clause; the four source records retain their native references. No Hebrew verb was added to complete the final Greek clause.
+- Next unfinished translation: **1 Samuel 16:1**.
