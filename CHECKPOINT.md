@@ -804,3 +804,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 31 WLC MT and 31 native Swete Alexandrinus records. Greek 18:8 retains the speech around the page break while excluding the pinned apparatus from running text. The first taking of the objects begins in Greek 18:18 rather than 18:17. Greek has the cast image in 18:20, my carved image rather than my gods at 18:24, and Oulamais in place of Laish at 18:29. The WLC suspended nun at 18:30 is retained within Manasseh and not mixed with the editorial annotation. Greek starts the next narrative within native 18:31.
 - Next unfinished translation: **Judges 19:1**.
+
+### Judges 19 integrated
+
+- Separately reviewed the 30 WLC MT and 30 Swete Alexandrinus records. Preserved the Greek departure in 19:2 instead of harmonizing it to Hebrew unfaithfulness, my house versus house of YHWH in 19:18, the distinct hosting clauses and the understood Greek feet in 19:21, and the explicit Greek statement in 19:28 where the Hebrew has no answer. The opening Greek clause of the subsequent narrative remains at native 19:30. The chapter introduces no changes to the source pins.
+- Next unfinished translation: **Judges 20:1**.

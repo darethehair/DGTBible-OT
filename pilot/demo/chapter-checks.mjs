@@ -2216,6 +2216,27 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",31).layers.direct.text, /no king in Israel/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Judg/19/1")) {
+        const r = (ed,n) => verses.find(x => x.id === ed + "/Judg/19/" + n);
+        assert.match(r("mt/wlc",2).layers.direct.text, /unfaithful/);
+        const g2 = r("lxx/swete",2);
+        assert.doesNotMatch(g2.layers.direct.text, /unfaithful/);
+        const him = g2.layers.direct.tokens.filter(t => t.surface === "him");
+        const anchors = him.map(t => g2.edges.filter(e => e.target_layer === "direct" && e.target_ids.includes(t.id)).flatMap(e => e.source_ids));
+        assert.equal(anchors.length,2);
+        assert(anchors.every(a => a.length === 1));
+        assert.notEqual(anchors[0][0],anchors[1][0]);
+        assert.match(r("mt/wlc",18).layers.direct.text, /house of YHWH/);
+        assert.match(r("lxx/swete",18).layers.direct.text, /my house/);
+        const g21 = r("lxx/swete",21);
+        const feet = g21.layers.direct.tokens.find(t => t.surface === "feet");
+        assert(feet);
+        assert.ok(!g21.edges.some(e => e.target_layer === "direct" && e.target_ids.includes(feet.id) && e.source_ids.length));
+        assert.match(r("mt/wlc",28).layers.direct.text, /no answer/);
+        assert.match(r("lxx/swete",28).layers.direct.text, /she was dead/);
+        assert.match(r("lxx/swete",30).layers.direct.text, /sons of Israel came out/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
