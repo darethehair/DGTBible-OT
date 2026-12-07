@@ -825,3 +825,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Locked and attributed both Ruth source files. Separately reviewed all 22 WLC and 22 Swete records. Kept Greek’s defective second son’s name and missing wife’s name at 1:2, the singular and plural differences in return and hearing at 1:6, Orpha’s explicit Greek return at 1:14, the different appellations at 1:20, and both Greek fragments at 1:21–22.
 - Next unfinished translation: **Ruth 2:1**.
+
+### Ruth 2 integrated
+
+- Separately reviewed 23 verses in each pinned edition. Kept the Swete omissions in 2:2 and 2:20, the contrasting field and house clauses in 2:7, affirmative Greek versus negative Hebrew in 2:13, Hebrew roasted grain versus Greek barley meal, and the distinction between young men and young women in the closing exchanges.
+- Next unfinished translation: **Ruth 3:1**.
