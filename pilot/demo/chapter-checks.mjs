@@ -1561,6 +1561,30 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(t("lxx/swete", 29), /their neck/);
     }
 
+
+    const deutThirtyFour = verses.find(v => v.id === "mt/wlc/Deut/34/1");
+    if (deutThirtyFour) {
+        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/34/" + n);
+        const t = (edition, n) => v(edition, n).layers.direct.text;
+        assert.match(t("mt/wlc", 2), /Naphtali.*western sea/);
+        assert.doesNotMatch(t("lxx/swete", 2), /Naphtali/);
+        assert.match(t("lxx/swete", 2), /furthest sea/);
+        assert.match(t("mt/wlc", 6), /he buried him/);
+        assert.match(t("lxx/swete", 6), /they buried him/);
+        assert.match(t("mt/wlc", 7), /his vigor had not fled/);
+        assert.doesNotMatch(t("lxx/swete", 7), /vigor/);
+        const lxx = v("lxx/swete", 9);
+        assert.match(t("mt/wlc", 9), /spirit of wisdom/);
+        assert.match(lxx.layers.direct.text, /spirit of understanding/);
+        assert.equal(highlight(lxx, lxx.layers.direct.tokens.find(x => x.surface === "hands").id).size, 0);
+        const m = correspondence.find(x => x.mt.includes("mt/wlc/Deut/34/11"));
+        assert.deepEqual(m.mt, ["mt/wlc/Deut/34/11", "mt/wlc/Deut/34/12"]);
+        assert.deepEqual(m.lxx, ["lxx/swete/Deut/34/11", "lxx/swete/Deut/34/12"]);
+        assert.match(t("lxx/swete", 11), /wonders$/);
+        assert.match(t("lxx/swete", 12), /^great and the mighty hand/);
+        assert.match(t("mt/wlc", 12), /great terror/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
