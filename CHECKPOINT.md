@@ -759,3 +759,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 57 WLC MT and 57 native Swete Alexandrinus records. The silver payment stands at the close of Greek 9:3 and the beginning of Hebrew 9:4, kept as a correspondence span. Both editions preserve Jotham’s fable. The Greek has wept where Hebrew has called out, names Galaad son of Iobel, and has Hermon instead of Zalmon. Its different place names, incomplete clauses and omissions, including missing speech at 9:54, are not restored from Hebrew.
 - Next unfinished translation: **Judges 10:1**.
+
+### Judges 10 integrated
+
+- Separately reviewed 18 WLC MT and 18 native Swete Alexandrinus records. Greek says paternal uncle where MT names Dodo, has thirty-two sons, colts and towns rather than thirty, gives Rhamnon for Kamon and Madiam for Maon, and adds alone to Israel’s service of the Lord. Swete closes with a damaged clause lacking the Hebrew term head; the Greek gap was not filled.
+- Next unfinished translation: **Judges 11:1**.
