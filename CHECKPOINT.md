@@ -1192,3 +1192,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 31 Hebrew WLC and 11 native Swete records across 12 mappings. Greek 14:1 contains only the XIV heading already visible at Greek 13:34; Greek has no running text at native 14:2–20. The related Greek account stays in 12:24g–n. Kept the distinct names, subjects, cultic wording and account of the captured goldwork, two Hebrew written/oral pairs, and the Greek regnal transition and XV marker as printed.
 - Next unfinished translation: **1 Kings 15:1**.
+
+### 1 Kings 15 integrated
+
+- Separately reviewed 34 Hebrew WLC and 32 native Swete records across 34 mappings. Kept the distinct reign dates, relationships, names, rites and objects, the Hebrew Uriah exception, the distinct military narratives, and two Hebrew written/oral pairs. Native Greek 15:6 and 15:32 are absent and Hebrew remains intact. The Greek carries the opening of the Ieou oracle at 15:34 and preserves both chapter marks separately from the running words.
+- Next unfinished translation: **1 Kings 16:1**.
