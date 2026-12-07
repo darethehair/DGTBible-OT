@@ -7,7 +7,7 @@ const active=new Map();
 const credits={name:'Codex Alexandrinus',credits:[
  ['British Library · Codex Alexandrinus','https://searcharchives.bl.uk/catalog/040-001614686'],
  ['Public-domain British Museum facsimile · Internet Archive','https://archive.org/details/codex-alexandrinus'],
- ['Masoretica HTR · Idan Dershowitz','https://www.masoretica.org/']
+ ['Masoretica HTR','https://www.masoretica.org/']
 ]};
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
 export function parsePage(data, coordinateMethod='Masoretica HTR zones'){
