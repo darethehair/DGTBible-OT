@@ -881,3 +881,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 22 WLC and 21 Swete records. Preserved the incomplete Greek list of Samuel’s sons, differences in the king’s claimed rights, fifties versus hundreds, and the distinct account of what the king takes. Native Greek 8:21 parallels MT 8:21–22 and also begins Keis’s genealogy, which continues across the printed IX heading. No Greek 8:22 was invented.
 - Next unfinished translation: **1 Samuel 9:1**.
+
+### 1 Samuel 9 integrated
+
+- Separately reviewed 27 WLC and 27 Swete records. Preserved the native Greek opening mid-genealogy, the differing travel names and descriptions of Saul, the separate meal sizes and rooftop accounts, and the start of the oil anointing already present in Greek 9:27. The duplicated printed X is retained only in the source layer.
+- Next unfinished translation: **1 Samuel 10:1**.
