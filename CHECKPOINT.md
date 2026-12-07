@@ -896,3 +896,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 15 WLC and 15 Swete records. Preserved the Greek month interval and its distinct assembly totals, the disputed speech and appointment in native 11:12–15, and the damaged dispersal line before and after the page break at 11:11. The fingerprinted notes at the break are not Greek verse words.
 - Next unfinished translation: **1 Samuel 12:1**.
+
+### 1 Samuel 12 integrated
+
+- Separately reviewed 25 WLC and 25 Swete records. Preserved Samuel’s differing self-defense, the Greek sandal, the different names in the deliverers list, and the different outcome clauses. Grouped MT/Swete 12:7–8 and 12:10–11 as native spans where the Greek begins or continues a clause across a different boundary; each source record remains separate and mapped once.
+- Next unfinished translation: **1 Samuel 13:1**.

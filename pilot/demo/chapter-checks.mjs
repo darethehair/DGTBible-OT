@@ -2496,6 +2496,21 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",15).layers.direct.text,/Samouel anointed Saoul/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Sam/12/1")) {
+        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/12/" + n);
+        assert.match(r("mt/wlc",3).layers.direct.text,/shut my eyes/);
+        assert.match(r("lxx/swete",3).layers.direct.text,/a sandal/);
+        for (const ns of [[7,8],[10,11]]) {
+            const span=correspondence.find(x=>x.mt.includes("mt/wlc/1Sam/12/"+ns[0]));
+            assert.deepEqual(span.mt,ns.map(n=>"mt/wlc/1Sam/12/"+n));
+            assert.deepEqual(span.lxx,ns.map(n=>"lxx/swete/1Sam/12/"+n));
+        }
+        assert.match(r("mt/wlc",11).layers.direct.text,/Jerubbaal and Bedan/);
+        assert.match(r("lxx/swete",11).layers.direct.text,/Ieroboam and Barak/);
+        assert.match(r("mt/wlc",25).layers.direct.text,/swept away/);
+        assert.match(r("lxx/swete",25).layers.direct.text,/will be added/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
