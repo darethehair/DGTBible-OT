@@ -1887,6 +1887,19 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",28).layers.direct.text,/thirteen cities/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Josh/19/1")) {
+        const r = (e,n) => verses.find(x => x.id === e + "/Josh/19/" + n);
+        const m = correspondence.find(x => x.mt.includes("mt/wlc/Josh/19/47"));
+        assert.deepEqual(m.mt, [47,48].map(n => "mt/wlc/Josh/19/" + n));
+        assert.deepEqual(m.lxx, [48,"48a",47,"47a"].map(n => "lxx/swete/Josh/19/" + n));
+        assert.match(r("mt/wlc",47).layers.direct.text, /Leshem/);
+        assert.match(r("lxx/swete",47).layers.direct.text, /Iouda.*Lacheis/);
+        assert.match(r("lxx/swete","47a").layers.direct.text, /tribute/);
+        assert.match(r("mt/wlc",38).layers.direct.text, /nineteen cities/);
+        assert.doesNotMatch(r("lxx/swete",38).layers.direct.text, /nineteen cities/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
