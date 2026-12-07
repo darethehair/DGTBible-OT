@@ -724,3 +724,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 23 WLC MT and 23 Swete Alexandrinus records. Greek 2:1 adds Bethel, the house of Israel and a speech opening; 2:2 has more explicit idol prohibitions; 2:16 names the Lord as rescuer where the Hebrew names the judges. Greek 2:21–22 forms an explicit purpose-clause span. Split words and incomplete or repeated printed clauses remain tied to their own edition and native occurrences.
 - Next unfinished translation: **Judges 3:1**.
+
+### Judges 3 integrated
+
+- Separately reviewed 31 WLC MT and 31 Swete Alexandrinus records. The forty years of rest span MT 3:10–11 and native Swete 3:10–11 in their distinct positions. Swete has the rivers of Syria, calls Aod ambidextrous and Eglom distinguished, and adds the final Aod judgeship notice. The incomplete Greek narrative clauses are not restored from Hebrew, and uncertainty about the Hebrew gomed and the 3:22 ending is documented without converting the unit or harmonizing traditions.
+- Next unfinished translation: **Judges 4:1**.
