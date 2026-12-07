@@ -1077,3 +1077,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 23 WLC and 23 native Swete records. Preserved the different fruit in Ziba’s supplies, the Hebrew written and oral readings in Shimei’s episode, the distinct Hebrew and Greek descriptions of David’s distress, the double Hebrew acclamation versus the single Greek acclamation, and the opening of Ahithophel’s next speech at Greek 16:23.
 - Next unfinished translation: **2 Samuel 17:1**.
+
+### 2 Samuel 17 integrated
+
+- Separately reviewed 29 WLC and 29 native Swete records. Preserved the shorter Greek proposal at 17:2, the Greek bride comparison and second animal image, the distinct water expressions and kinship wording, the unpointed Hebrew written form and corresponding oral reading, and the distinct closing provisions. Joined and divided Greek forms remain linked by occurrence.
+- Next unfinished translation: **2 Samuel 18:1**.

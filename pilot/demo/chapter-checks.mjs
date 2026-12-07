@@ -3035,6 +3035,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.equal(r("lxx/swete",n).source_tokens.find(t=>t.surface===surface).components.map(c=>c.surface).join(""),surface);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Sam/17/1")) {
+        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Sam/17/"+n);
+        assert.deepEqual(r("mt/wlc",12).readings.map(x=>[x.display,x.qere.upstream_id]),[["ketiv","10DE1"]]);
+        for (const [n,mark] of [[1,"XVII"],[25,"β"]])
+            assert.ok(r("lxx/swete",n).source_tokens.some(t=>t.kind==="punctuation" && t.surface.trim()===mark));
+        assert.match(r("mt/wlc",2).layers.direct.text,/terrify him/);
+        assert.doesNotMatch(r("lxx/swete",2).layers.direct.text,/terrify|strike/);
+        assert.match(r("lxx/swete",3).layers.direct.text,/bride returns to her husband/);
+        assert.doesNotMatch(r("mt/wlc",3).layers.direct.text,/bride/);
+        assert.match(r("lxx/swete",8).layers.direct.text,/fierce sow in the plain/);
+        assert.match(r("mt/wlc",20).layers.direct.text,/course of the water/);
+        assert.match(r("lxx/swete",20).layers.direct.text,/a little of the water/);
+        assert.match(r("mt/wlc",25).layers.direct.text,/sister of Zeruiah/);
+        assert.match(r("lxx/swete",25).layers.direct.text,/brother of Sarouia/);
+        assert.match(r("lxx/swete",28).layers.direct.text,/ten beds.*ten cauldrons/);
+        for (const [n,surface] of [[2,"ἐπ’αὐτόν"],[2,"τὸνλ"],[8,"σφόδρακαὶ"],[17,"ἐντῇ"],[18,"Ἀβεσσαλώμ»καὶ"]]) {
+            const c=r("lxx/swete",n).source_tokens.find(t=>t.surface===surface).components;
+            assert.equal(c.length,2);
+            assert.equal(c.map(x=>x.surface).join(""),surface);
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
