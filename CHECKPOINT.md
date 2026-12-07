@@ -1082,3 +1082,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 29 WLC and 29 native Swete records. Preserved the shorter Greek proposal at 17:2, the Greek bride comparison and second animal image, the distinct water expressions and kinship wording, the unpointed Hebrew written form and corresponding oral reading, and the distinct closing provisions. Joined and divided Greek forms remain linked by occurrence.
 - Next unfinished translation: **2 Samuel 18:1**.
+
+### 2 Samuel 18 integrated
+
+- Separately reviewed all 32 WLC records and their 32 Swete peers. Preserved the Hebrew field versus the Greek forest, terebinth versus oak, distinct monument accounts and messenger designations, and seven separate written/oral reading pairs.
+- Next unfinished translation: **2 Samuel 19:1 MT**, paired with **Swete 18:33**. The king's lament begins there in both witnesses; their native chapter boundaries differ.

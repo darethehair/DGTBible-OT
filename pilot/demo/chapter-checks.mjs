@@ -3057,6 +3057,23 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Sam/18/1")) {
+        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Sam/18/"+n);
+        for (const [n,id] of [[3,"10FQw"],[8,"10YV4"],[12,"10uD3"],[13,"10NhT"],[17,"10S4c"],[18,"10zkp"],[20,"10HX9"]])
+            assert.deepEqual(r("mt/wlc",n).readings.map(x=>[x.display,x.qere.upstream_id]),[["ketiv",id]]);
+        assert.match(r("mt/wlc",6).layers.direct.text,/into the field/);
+        assert.match(r("lxx/swete",6).layers.direct.text,/into the forest/);
+        assert.match(r("mt/wlc",9).layers.direct.text,/great terebinth/);
+        assert.match(r("lxx/swete",9).layers.direct.text,/great oak/);
+        assert.match(r("mt/wlc",14).layers.direct.text,/three staffs.*he thrust/);
+        assert.match(r("lxx/swete",14).layers.direct.text,/three darts.*they thrust/);
+        assert.match(r("mt/wlc",21).layers.direct.text,/Cushite/);
+        assert.match(r("lxx/swete",21).layers.direct.text,/Chousei/);
+        assert.match(r("mt/wlc",26).layers.direct.text,/gatekeeper/);
+        assert.match(r("lxx/swete",26).layers.direct.text,/toward the gate/);
+        assert.deepEqual(r("lxx/swete",31).source_tokens.find(t=>t.surface==="χειρὸςν").components.map(c=>c.surface),["χειρὸς","ν"]);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
