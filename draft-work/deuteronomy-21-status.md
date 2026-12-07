@@ -1,0 +1,9 @@
+# Deuteronomy 21 recovery checkpoint
+
+Base: e4d0c2fe698921524d8ebbb2a1e7b2095158536a, main through verified Deuteronomy 20. In-progress draft branch only; do not deploy.
+
+Both MT and Swete 21:1–9 are independently authored and occurrence-aligned. Their joint targeted preflight and independent chapter-extract audit pass: 18 records, 9 mappings, zero errors or wide-review candidates. The first paragraph was reread for wording and alignment; a focused linguistic review of the completed chapter is still mandatory. Resume authoring at MT and Greek 21:10. Use the actual completed rows in this folder (merge with new chapters rows or recover the private compact script if present), not retranslations.
+
+Pinned caches: `python tools/chapter_sources.py ../sources .. Deut 21` gives 23 Hebrew and 21 Greek records. MT 21:21–23 correspond to one composite native Swete 21:21 (68 slots, no paragraphs). Preserve the composite as a single native record and make that explicit span. The Greek final section starts at slot 26 and has bare fragments where the MT specifies putting to death and hanging; the final Greek has “cursed by God,” plus plural verbs. Other known damaged Greek wording in verses 16–20 should remain diplomatic. 21:7 Hebrew ketiv is feminine singular שפכה while qere is plural, documented in the authored note; do not normalize the pinned form.
+
+After authoring 21:10–23, do focused complete linguistic review and targeted regressions, then run `bash verify-chapter.sh Deut 21 ../full-Deut-20.json $(seq -f '21:%g' 1 21)` from the private work area if available; confirm previously accepted 11,538 records and 5,583 mappings. Add regression coverage for the span and distinctive legitimate differences; integrate after full checks and verify separate deployment. Chapter 21 start notice sent already.

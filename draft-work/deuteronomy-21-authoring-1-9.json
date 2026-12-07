@@ -1,0 +1,1044 @@
+{
+  "1": {
+    "mt": {
+      "literal": "if|is found|one slain|in the|land|which|Yahweh|God|your|is giving|to|you|to|possess|it|fallen|in the|field|not|is known|who|struck|him",
+      "direct": "1:If|3:one slain|2:is found|4:in the|5:land|6:which|7:Yahweh|9:your|8:God|10:is giving|11:to|12:you|13:to|14:possess|,|16:fallen|17:in the|18:field|,|+:and~Supplied for English syntax|+:it~Supplied for English syntax|19,20:is not known|21:who|22:struck|23:him|,",
+      "omit": {
+        "15": "Resumptive pronoun represented by relative"
+      },
+      "transliteration": "kî|yimmāṣē|ḥālāl|bā|ʾăḏāmā|ʾăšer|YHWH|ʾĕlōhe|ḵā|nōṯēn|lə|ḵā|lə|rištā|h|nōpēl|ba|śśāḏeh|lōʾ|nôḏaʿ|mî|hikkāh|û"
+    },
+    "lxx": {
+      "literal": "if|but|is found|a wounded man|in|the|land|which|Lord|the|God|your|gives to you|~Inline editorial witness mark|to inherit|fallen|in|the|plain|and|not|they know|the one|who struck",
+      "direct": "2:But|1:if|4:a wounded man|3:is found|5:in|6:the|7:land|8:which|9:the Lord|12:your|11:God|13:gives to you|15:to inherit|,|16:fallen|17:in|18:the|19:plain|,|20:and|21,22:people do not know|23,24:who struck|+:him~The object of striking is implicit|,",
+      "omit": {
+        "10": "Article absorbed by possessive",
+        "14": "Inline editorial witness mark"
+      },
+      "transliteration": "Ean|de|heurethēi|traumatias|en|tēi|gēi|hēi|kyrios|ho|theos|sou|disoi|X|klēronomēsai|peptōkōs|en|tōi|pediōi|kai|ouk|oidasin|ton|pataxanta",
+      "morphology": [
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "εὑρίσκω",
+          "V.AOR.PASS.SUBJ.3SG"
+        ],
+        [
+          "τραυματίας",
+          "N.ACC.PL.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ὅς",
+          "REL.DAT.SG.F"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "δίδωμι",
+          "FRAG"
+        ],
+        [
+          "X",
+          "FRAG"
+        ],
+        [
+          "κληρονομέω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "πίπτω",
+          "V.PERF.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "πεδίον",
+          "N.DAT.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "οἶδα",
+          "V.PERF.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "πατάσσω",
+          "V.AOR.ACT.PTCP.ACC.SG.M"
+        ]
+      ],
+      "notes": [
+        "Greek calls the person wounded, rather than using the Hebrew word for someone slain. The pin has defective δίσοι and an inline X witness marker."
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "and|shall go out|elders|your|and|judges|your|and|they shall measure|to|the|cities|which|around|the|one slain",
+      "direct": "1:then|4:your|3:elders|5:and|7:your|6:judges|2:shall go out|8:and|9:they shall measure|10:to|11:the|12:cities|13:which|+:are~Supplied for English syntax|14:around|15:the|16:one slain|.",
+      "omit": {},
+      "transliteration": "wə|yāṣəʾû|zəqēnê|ḵā|wə|šōp̄əṭê|ḵā|û|māḏəḏû|ʾel|he|ʿārîm|ʾăšer|səḇîḇōṯ|he|ḥālāl"
+    },
+    "lxx": {
+      "literal": "shall go out|the|council of elders|your|and|the|judges|your|and|they shall measure out|to|the|cities|the ones|around|the|wounded man",
+      "direct": "4:your|3:council of elders|5:and|8:your|7:judges|1:shall go out|9:and|10:they shall measure out|11:to|12:the|13:cities|14:that are|15:around|16:the|17:wounded man|.",
+      "omit": {
+        "2": "Articles absorbed by possessives",
+        "6": "Articles absorbed by possessives"
+      },
+      "transliteration": "exeleusetai|hē|gerousia|sou|kai|hoi|kritai|sou|ka|ekmetrēsousin|epi|tas|poleis|tas|kyklōi|tou|traumatiou",
+      "morphology": [
+        [
+          "ἐξέρχομαι",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "γερουσία",
+          "N.NOM.SG.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "κριτής",
+          "N.NOM.PL.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "καί",
+          "FRAG"
+        ],
+        [
+          "ἐκμετρέω",
+          "V.FUT.ACT.IND.3PL"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "πόλις",
+          "N.ACC.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "κύκλῳ",
+          "ADV"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "τραυματίας",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "The pinned Greek has a defective κα. A collective council stands beside plural judges."
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "and|it shall be|the|city|the one|nearest|to|the|one slain|and|shall take|elders of|the|city|the|that|a heifer of|cattle|which|not|work has been done|with|her|which|not|has pulled|under|a yoke",
+      "direct": "1:And|2:it shall be that|+:in~Supplied for English syntax|3:the|4:city|5,6:nearest|7:to|8:the|9:one slain|,|+:the~Supplied for English syntax|12:elders of|16:that|14:city|11:shall take|17,18:a heifer|22,19:with which|20,21:no work has been done|,|24:which|25,26:has not pulled|27:under|28:a yoke|.",
+      "omit": {
+        "10": "Resumptive coordination represented by main clause",
+        "13": "Articles absorbed by demonstrative",
+        "15": "Articles absorbed by demonstrative",
+        "23": "Resumptive object represented by relative"
+      },
+      "transliteration": "wə|hāyā|hā|ʿîr|ha|qqərōḇāh|ʾel|he|ḥālāl|wə|lāqəḥû|ziqnê|hā|ʿîr|ha|hîʾ|ʿeḡlaṯ|bāqār|ʾăšer|lōʾ|ʿubbaḏ|bā|h|ʾăšer|lōʾ|māšəḵāh|bə|ʿōl",
+      "notes": [
+        "Hebrew has the impersonal “work has not been done with her”; “heifer” incorporates the cattle-class qualifier."
+      ]
+    },
+    "lxx": {
+      "literal": "and|it shall be|the|city|the one|approaching|to the|wounded man|and|shall take|the|council of elders|of the|city|that|a heifer|from|cattle|which|not|has worked|and|which|not|has pulled|a yoke",
+      "direct": "1:And|2:it shall be that|+:in~Supplied for English syntax|3:the|4:city|5,6:nearest|7:to the|8:wounded man|,|11:the|12:council of elders|13:of|15:that|14:city|10:shall take|16:a heifer|17:from|18:cattle|19:which|20,21:has not worked|22:and|23:which|24,25:has not pulled|26:a yoke|.",
+      "omit": {
+        "9": "Resumptive coordination represented by main clause"
+      },
+      "transliteration": "kai|estai|hē|polis|hē|engizousa|tōi|traumatiai|kai|lēmpsetai|hē|gerousia|tēs|poleōs|ekeinēs|damalin|ek|boōn|hētis|ouk|eirgastai|kai|hētis|ouch|heilkysen|zygon",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "πόλις",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ἐγγίζω",
+          "V.PRES.ACT.PTCP.NOM.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "τραυματίας",
+          "N.NOM.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λαμβάνω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "γερουσία",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "πόλις",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ἐκεῖνος",
+          "DEM.GEN.SG.F"
+        ],
+        [
+          "δάμαλις",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "βοῦς",
+          "N.GEN.PL.M"
+        ],
+        [
+          "ὅστις",
+          "REL.NOM.SG.F"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἐργάζομαι",
+          "V.PERF.MID.IND.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὅστις",
+          "REL.NOM.SG.F"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἕλκω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ζυγός",
+          "N.ACC.SG.M"
+        ]
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "literal": "and|shall bring down|elders of|the|city|the|that|~Direct-object marker|the|heifer|to|a wadi|perennial|which|not|is worked|in|it|and|not|is sown|and|they shall break the neck of|there|~Direct-object marker|the|heifer|in the|wadi",
+      "direct": "1:And|+:the~Supplied for English syntax|3:elders of|7:that|5:city|2:shall bring down|9:the|10:heifer|11:to|12:a|13:perennial|12:wadi|14:which|15,16:is not worked|19:and|20,21:is not sown|,|22:and|24:there|23:they shall break|26:the|27:heifer’s|23:neck|28:in the|29:wadi|.",
+      "omit": {
+        "4": "Articles absorbed by demonstrative",
+        "6": "Articles absorbed by demonstrative",
+        "17": "Resumptive phrase represented by relative",
+        "18": "Resumptive phrase represented by relative",
+        "8": "Direct-object marker",
+        "25": "Direct-object marker"
+      },
+      "transliteration": "wə|hôrîḏû|ziqnê|hā|ʿîr|ha|hîʾ|ʾeṯ|hā|ʿeḡlā|ʾel|naḥal|ʾêṯān|ʾăšer|lōʾ|yēʿāḇēḏ|b|ô|wə|lōʾ|yizzārēaʿ|wə|ʿārəp̄û|šām|ʾeṯ|hā|ʿeḡlā|ba|nnāḥal",
+      "notes": [
+        "The Hebrew adjective can describe a perennial or enduring wadi; its precise nuance is uncertain."
+      ]
+    },
+    "lxx": {
+      "literal": "and|will bring down|the|council of elders|of the|city|that|a heifer|to|a ravine|rugged|which|not|has been worked|nor|is sown|and|they shall cut the sinews of|the|heifer|in|the|ravine",
+      "direct": "1:And|3:the|4:council of elders|5:of|7:that|6:city|2:will bring down|8:a heifer|9:to|10:a|11:rugged|10:ravine|12:which|13,14:has not been worked|15:nor|16:is sown|17:and|18:they shall cut|19:the|20:heifer’s|18:sinews|21:in|22:the|23:ravine|.",
+      "omit": {},
+      "transliteration": "kai|katabibasousin|hē|gerousia|tēs|poleōs|ekeinēs|damalin|eis|pharanga|tracheian|hētis|ouk|eirgastai|oude|speiretai|kai|neurokopēsousin|tēn|damalin|en|tēi|pharangi",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "καταβιβάζω",
+          "V.FUT.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "γερουσία",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "πόλις",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ἐκεῖνος",
+          "DEM.GEN.SG.F"
+        ],
+        [
+          "δάμαλις",
+          "N.ACC.SG.F"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "φάραγξ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "τραχύς",
+          "ADJ.ACC.SG.F"
+        ],
+        [
+          "ὅστις",
+          "REL.NOM.SG.F"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἐργάζομαι",
+          "V.PERF.MID.IND.3SG"
+        ],
+        [
+          "οὐδέ",
+          "CONJ"
+        ],
+        [
+          "σπείρω",
+          "V.PRES.PASS.IND.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "νευροκοπέω",
+          "V.FUT.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "δάμαλις",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "φάραγξ",
+          "N.DAT.SG.F"
+        ]
+      ],
+      "notes": [
+        "Greek uses a rugged ravine and a verb for severing sinews, where MT describes a perennial wadi and explicitly breaking the neck."
+      ]
+    }
+  },
+  "5": {
+    "mt": {
+      "literal": "and|shall draw near|the|priests|sons of|Levi|for|in|them|has chosen|Yahweh|God|your|to|minister to|him|and|to|bless|in|name of|Yahweh|and|on|mouth of|their|shall be|every|dispute|and|every|affliction",
+      "direct": "1:And|3:the|4:priests|,|5:sons of|6:Levi|,|2:shall draw near|,|7:for|11:Yahweh|13:your|12:God|10:has chosen|8,9:them|14:to|15:minister to|16:him|17:and|18:to|19:bless|20:in|+:the~Supplied for English syntax|21:name of|22:Yahweh|;|23:and|28:every|29:dispute|30:and|31:every|32:affliction|27:shall be decided|24:by|26:their|25:word|.",
+      "omit": {},
+      "transliteration": "wə|niggəšû|ha|kōhănîm|bənê|lēwî|kî|ḇā|m|bāḥar|YHWH|ʾĕlōhe|ḵā|lə|šārəṯ|ô|û|lə|ḇārēḵ|bə|šēm|YHWH|wə|ʿal|pî|hem|yihye|kol|rîḇ|wə|ḵol|nāḡaʿ"
+    },
+    "lxx": {
+      "literal": "and|the|priests|the|Levites|for|them|has chosen|Lord|the|God|to stand beside|him|and|to bless|in|the|name|his|and|on|the|mouth|their|shall be|every|dispute|and|every|contact",
+      "direct": "1:And|2,4:the|5:Levitical|3:priests|+:shall draw near~The Greek lacks the main verb here|,|6:for|9:the Lord|10,11:God|8:has chosen|7:them|12:to stand beside|13:him|14:and|15:to bless|16:in|19:his|18:name|;|20:and|26:every|27:dispute|28:and|29:every|30:contact|25:shall be decided|21:by|24:their|23:word|.",
+      "omit": {
+        "17": "Articles absorbed by possessives",
+        "22": "Articles absorbed by possessives"
+      },
+      "transliteration": "kai|hoi|hiereis|hoi|Leueitai|hoti|autous|epelexen|Kyrios|ho|theos|parestēkenai|autōi|kai|eulogein|epi|tōi|onomati|autou|kai|epi|tōi|stomati|autōn|estai|pasa|antilogia|kai|pasa|haphē",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ἱερεύς",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "Λευίτης",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "ἐπιλέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "παρίστημι",
+          "V.PERF.ACT.INF"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εὐλογέω",
+          "V.PRES.ACT.INF"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "ὄνομα",
+          "N.DAT.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "στόμα",
+          "N.DAT.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "ἀντιλογία",
+          "N.NOM.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "ἁφή",
+          "N.DAT.SG.F"
+        ]
+      ],
+      "notes": [
+        "The Greek lacks the approaching verb, specifies standing beside God and uses “contact,” the same term as in the disputed-case categories in 17:8."
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "literal": "and|all|elders of|the|city|the|that|the ones|nearest|to|the|one slain|shall wash|~Direct-object marker|hands|their|over|the|heifer|the one|with broken neck|in the|wadi",
+      "direct": "1:And|2:all|+:the~Supplied for English syntax|3:elders of|7:that|5:city|8,9:nearest|10:to|11:the|12:one slain|13:shall wash|16:their|15:hands|17:over|18:the|19:heifer|20,21:whose neck was broken|22:in the|23:wadi|.",
+      "omit": {
+        "4": "Articles absorbed by demonstrative",
+        "6": "Articles absorbed by demonstrative",
+        "14": "Direct-object marker"
+      },
+      "transliteration": "wə|ḵol|ziqnê|hā|ʿîr|ha|hîʾ|ha|qərōḇîm|ʾel|he|ḥālāl|yirḥăṣû|ʾeṯ|yəḏê|hem|ʿal|hā|ʿeḡlā|hā|ʿărûp̄āh|ḇa|nnāḥal"
+    },
+    "lxx": {
+      "literal": "and|all|the|council of elders|of the|city|that|the ones|approaching|to the|wounded man|~Repeated wounded man|the|hands|over|the|head|of the|heifer|the one|with sinews severed|in|the|ravine",
+      "direct": "1:And|2:all|3:the|4:council of elders|5:of|7:that|6:city|8,9:nearest|10:to the|11:wounded man|+:shall wash~The Greek lacks the washing verb|13:the|14:hands|15:over|16:the|17:head|18:of the|19:heifer|20,21:whose sinews were severed|22:in|23:the|24:ravine|.",
+      "omit": {
+        "12": "Repeated wounded man"
+      },
+      "transliteration": "kai|pasa|hē|gerousia|tēs|poleōs|ekeinēs|hoi|engizontes|tōi|traumatiai|traumatiai|tas|cheiras|epi|tēn|kephalēn|tēs|damaleōs|tēs|neneurokopēmenēs|en|tēi|pharangi",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "γερουσία",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "πόλις",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ἐκεῖνος",
+          "DEM.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ἐγγίζω",
+          "V.PRES.ACT.PTCP.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "τραυματίας",
+          "N.NOM.PL.M"
+        ],
+        [
+          "τραυματίας",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "χείρ",
+          "N.ACC.PL.F"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "κεφαλή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "δάμαλις",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "νευροκοπέω",
+          "V.PERF.PASS.PTCP.GEN.SG.F"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "φάραγξ",
+          "N.DAT.SG.F"
+        ]
+      ],
+      "notes": [
+        "Greek repeats the injured person and lacks a washing verb. It specifies washing over the head; the Hebrew says over the heifer."
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "literal": "and|they shall answer|and|say|hands|our|not|shed|~Direct-object marker|the|blood|the|this|and|eyes|our|not|saw",
+      "direct": "1:And|2:they shall answer|3:and|4:say|,|“|6:Our|5:hands|7,8:did not shed|13:this|11:blood|14:and|16:our|15:eyes|17,18:did not see|.",
+      "omit": {
+        "10": "Articles absorbed by demonstrative",
+        "12": "Articles absorbed by demonstrative",
+        "9": "Direct-object marker"
+      },
+      "transliteration": "wə|ʿānû|wə|ʾāmərû|yāḏê|nū|lōʾ|šāp̄əḵāh|ʾeṯ|ha|dām|ha|zzeh|wə|ʿênê|nū|lōʾ|rāʾû",
+      "notes": [
+        "The pinned consonantal ketiv שפכה is tagged feminine singular; the qere שָֽׁפְכוּ֙ is plural, agreeing overtly with “our hands.” English past “shed” is number-neutral."
+      ]
+    },
+    "lxx": {
+      "literal": "and|having answered|they shall say|the|hands|our|not|shed|the|blood|this|and|the|eyes|our|not|have seen",
+      "direct": "1:And|2:in response|3:they shall say|,|“|6:Our|5:hands|7,8:did not shed|11:this|10:blood|12:and|15:our|14:eyes|16,17:have not seen|.",
+      "omit": {
+        "4": "Articles absorbed by possessives",
+        "13": "Articles absorbed by possessives",
+        "9": "Article absorbed by demonstrative"
+      },
+      "transliteration": "kai|apokrithentes|erousin|Hai|Cheires|hēmōn|ouk|exechean|to|haima|touto|kai|hoi|ophthalmoi|hēmōn|ouch|heōrakasin",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀποκρίνομαι",
+          "V.AOR.PASS.PTCP.NOM.PL.M"
+        ],
+        [
+          "λέγω",
+          "V.FUT.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.F"
+        ],
+        [
+          "χείρ",
+          "N.NOM.PL.F"
+        ],
+        [
+          "ἡμεῖς",
+          "PRON.GEN.PL.1"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἐκχέω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "αἷμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "οὗτος",
+          "DEM.ACC.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ὀφθαλμός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ἡμεῖς",
+          "PRON.GEN.PL.1"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ὁράω",
+          "V.PERF.ACT.IND.3PL"
+        ]
+      ]
+    }
+  },
+  "8": {
+    "mt": {
+      "literal": "make atonement|for|people|your|Israel|whom|you redeemed|Yahweh|and|do not|put|blood|innocent|in|midst of|people|your|Israel|and|shall be atoned for|for|them|the|blood",
+      "direct": "1:Make atonement|2:for|4:your|3:people|5:Israel|,|6:whom|7:you redeemed|,|8:Yahweh|,|9:and|10:do not|11:put|13:innocent|12:blood|14:in|+:the~Supplied for English syntax|15:midst of|17:your|16:people|18:Israel|.|”|19:And|20:atonement shall be made|+:for~Supplied for English syntax|23:the|24:blood|21:on behalf of|22:them|.",
+      "omit": {},
+      "transliteration": "kappēr|lə|ʿamm|ḵā|yiśrāʾēl|ʾăšer|pāḏîṯā|YHWH|wə|ʾal|ttittēn|dām|nāqî|bə|qereḇ|ʿamm|ḵā|yiśrāʾēl|wə|nikkappēr|lā|hem|ha|dām"
+    },
+    "lxx": {
+      "literal": "merciful|become|to the|people|your|Israel|whom|you redeemed|O Lord|so that|not|may come to be|blood|innocent|in|the|people|your|Israel|and|shall be atoned for|for them|the|blood",
+      "direct": "2:Be|1:merciful|3:to|5:your|4:people|6:Israel|,|7:whom|8:you redeemed|,|9:O Lord|,|10:so that|11,12:there may not be|14:innocent|13:blood|15:in|18:your|17:people|19:Israel|.|”|20:And|21:atonement shall be made|+:for~Supplied for English syntax|23:the|24:blood|22:on their behalf|.",
+      "omit": {
+        "16": "Article absorbed by possessive"
+      },
+      "transliteration": "hileōs|genou|tōi|laōi|sou|Israēl|hous|elytrōsō|kyrie|hina|mē|genētai|haima|anaition|en|tōi|laōi|sou|Israēl|kai|exilasthēsetai|autois|to|haima",
+      "morphology": [
+        [
+          "ἵλεως",
+          "FRAGMENT"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.IMP.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "λαός",
+          "N.DAT.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "ὅς",
+          "REL.ACC.PL.M"
+        ],
+        [
+          "λυτρόω",
+          "V.AOR.MID.IND.2SG"
+        ],
+        [
+          "κύριος",
+          "N.VOC.SG.M"
+        ],
+        [
+          "ἵνα",
+          "CONJ"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.SUBJ.3SG"
+        ],
+        [
+          "αἷμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ἀναίτιος",
+          "ADJ.NOM.SG.N"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "λαός",
+          "N.DAT.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐξιλάσκομαι",
+          "V.FUT.PASS.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "αἷμα",
+          "N.ACC.SG.N"
+        ]
+      ]
+    }
+  },
+  "9": {
+    "mt": {
+      "literal": "and|you|shall purge|the|blood|the|innocent|from|midst of|your|for|you shall do|the|right|in|eyes of|Yahweh",
+      "direct": "1:And|2:you|3:shall purge|4:the|7:innocent|5:blood|8:from|10:your|9:midst|,|11:when|12:you do|13,14:what is right|15:in|+:the~Supplied for English syntax|16:eyes of|17:Yahweh|.",
+      "omit": {
+        "6": "Repeated attributive article absorbed in English"
+      },
+      "transliteration": "wə|ʾattā|təḇaʿēr|ha|dām|ha|nnāqî|mi|qirbe|ḵā|kî|ṯaʿăśeh|ha|yāšār|bə|ʿênê|YHWH"
+    },
+    "lxx": {
+      "literal": "you|but|shall remove|the|blood|the|innocent|from|you|yourselves|if|you do|the|good|and|the|pleasing|before|Lord|the|God|your",
+      "direct": "2:But|1:you|3:shall remove|4:the|7:innocent|5:blood|8:from|9,10:among yourselves|,|11:if|12:you do|13,14:what is good|15:and|16,17:what is pleasing|18:before|19:the Lord|22:your|21:God|.",
+      "omit": {
+        "6": "Repeated attributive article absorbed in English",
+        "20": "Article absorbed by possessive"
+      },
+      "transliteration": "sy|de|exareis|to|haima|to|anaition|ex|hymōn|autōn|ean|poiēsēis|to|kalon|kai|to|areston|enanti|kyriou|tou|theou|sou",
+      "morphology": [
+        [
+          "σύ",
+          "PRON.NOM.SG.2"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "ἐξαίρω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "αἷμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ἀναίτιος",
+          "ADJ.NOM.SG.N"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.GEN.PL.2"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "ποιέω",
+          "V.AOR.ACT.SUBJ.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "καλός",
+          "ADJ.NOM.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ἀρεστός",
+          "ADJ.NOM.SG.N"
+        ],
+        [
+          "ἔναντι",
+          "PREP"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "θεός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ]
+      ]
+    }
+  }
+}
