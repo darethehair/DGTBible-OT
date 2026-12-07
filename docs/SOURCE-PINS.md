@@ -81,3 +81,5 @@ Swete 9:27 contains the start of the oil anointing after Samuel’s address; 10:
 In Swete 1 Kingdoms 11:11, the apparatus spilled into the Greek paragraph between the printed XI and page 566 is excluded by one exact hash of the affected paragraph suffix and four matching milestone tails. The printed XI remains a nonlexical source marker. The preceding Greek dispersal phrase and the words after the marginal B, including the fragment σαν, retain their native verse and are not reconstructed from the apparatus.
 
 Swete 13:1 is explicitly empty and remains a native record with no derived words. The Greek 13:21 record includes 13:22–23 material and a closing line repeated in 14:1. The split Greek components in native 13:10–11 preserve the exact fused original spellings and separate independently addressable meanings.
+
+Swete 1 Kingdoms 16:5 retains the standalone printed B as a nonlexical source marker. The three pieces of the verb in 16:10 retain their pinned surfaces and point to the same English action. The incomplete readings in 16:1 and 16:19 and Τυρίου in 16:14–15 are noted without replacing the pinned Greek.

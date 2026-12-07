@@ -916,3 +916,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 35 WLC and 35 native Swete records. Kept the different troop counts, Saul’s first-person claims in the Greek, the distinct formulations of Samuel’s rebuke, and the Greek division of Israel. Greek 15:12–13 spans MT 15:12–13 at the monument clause; the four source records retain their native references. No Hebrew verb was added to complete the final Greek clause.
 - Next unfinished translation: **1 Samuel 16:1**.
+
+### 1 Samuel 16 integrated
+
+- Separately reviewed 23 WLC and 23 native Swete records. Kept Hebrew eyes and Greek face in 16:7, the explicit Greek naming of David in 16:12 before Hebrew does, the Greek measure of bread versus the Hebrew donkey in 16:20, and the distinct spirit clauses. Greek 16:5 retains the printed B outside the lexical layers; the three Greek verb fragments in 16:10 link to the same English action without replacing their pinned surfaces.
+- Next unfinished translation: **1 Samuel 17:1**.

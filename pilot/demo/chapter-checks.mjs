@@ -2563,6 +2563,24 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.notEqual(targets[0][0],targets[1][0]);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Sam/16/1")) {
+        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/16/" + n);
+        const g5=r("lxx/swete",5);
+        assert.ok(g5.source_tokens.some(t=>t.kind==="punctuation" && t.surface.trim()==="B"));
+        assert.match(g5.layers.direct.text,/rejoice with me today/);
+        assert.match(r("mt/wlc",7).layers.direct.text,/at the eyes/);
+        assert.match(r("lxx/swete",7).layers.direct.text,/at the face/);
+        assert.doesNotMatch(r("mt/wlc",12).layers.direct.text,/David/);
+        assert.match(r("lxx/swete",12).layers.direct.text,/anoint Daueid/);
+        assert.match(r("lxx/swete",14).layers.direct.text,/Tyriou/);
+        assert.match(r("mt/wlc",20).layers.direct.text,/a donkey loaded with bread/);
+        assert.match(r("lxx/swete",20).layers.direct.text,/a gomor of loaves/);
+        const g10=r("lxx/swete",10);
+        const bits=g10.source_tokens.flatMap(t=>t.components).slice(1,4);
+        assert.deepEqual(bits.map(c=>c.surface),["παρῆγ","ἂγ","ἐν"]);
+        for (const component of bits) assert.ok(g10.edges.some(e=>e.target_layer==="direct" && e.source_ids.includes(component.id)));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
