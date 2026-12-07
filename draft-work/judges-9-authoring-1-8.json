@@ -1,0 +1,1021 @@
+{
+  "1": {
+    "mt": {
+      "literal": "and|went|Abimelech|son of|Jerubbaal|Shechem|toward|to|brothers of|mother of|him|and|he spoke|to|them|and|to|all|family of|house of|father of|mother of|him|to|say",
+      "direct": "1:And|3:Abimelech|,|4:son of|5:Jerubbaal|,|2:went|7:to|6:Shechem|8:to|+:the~Supplied for English syntax|9:brothers of|11:his|10:mother|12:and|13:he spoke|14:to|15:them|16:and|17:to|18:all|+:the~Supplied for English syntax|19:family of|+:the~Supplied for English syntax|20:household of|23:his|22:mother’s|21:father|,|24,25:saying|:",
+      "omit": {},
+      "transliteration": "wa|yyēleḵ|ʾăḇîmeleḵ|ben|yərubbaʿal|šəḵemā|h|ʾel|ʾăḥê|ʾimm|ô|wa|yəḏabbēr|ʾălēy|hem|wə|ʾel|kol|mišppaḥaṯ|bêṯ|ʾăḇî|ʾimm|ô|lē|ʾmōr"
+    },
+    "lxx": {
+      "literal": "and|went|Abeimelech|son|of Ierobaal|to|Sychem|to|brothers|of mother|his|and|spoke|to|them|and|to|all|kindred|of household|of father|of mother|his|saying",
+      "direct": "1:And|3:Abeimelech|,|4:son|5:of Ierobaal|,|2:went|6:to|7:Sychem|8:to|+:the~Supplied for English syntax|9:brothers|10:of|11:his|10:mother|12:and|13:spoke|14:to|15:them|16:and|17:to|18:all|+:the~Supplied for English syntax|19:kindred|20:of the household|21:of|23:his|22:mother’s|21:father|,|24:saying|:",
+      "omit": {},
+      "transliteration": "Kai|eporeuthē|Abeimelech|hyios|Ierobaal|eis|Sychem|pros|adelphous|mētros|autou|kai|elalēsen|pros|autous|kai|pros|pasan|syngenian|oikou|patros|mētros|autou|legōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πορεύομαι",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "Ἀβειμέλεχ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Ἰεροβάαλ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "Συχὲμ",
+          "PROPN"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "ἀδελφός",
+          "N.ACC.PL.M"
+        ],
+        [
+          "μήτηρ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λαλέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.SG.F"
+        ],
+        [
+          "συγγένεια",
+          "N.ACC.SG.F"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "πατήρ",
+          "N.GEN.SG.M"
+        ],
+        [
+          "μήτηρ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ]
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "speak|please|in|ears of|all|lords of|Shechem|what|good|for|you|question|to rule|over|you|seventy|men|all|sons of|Jerubbaal|or|to rule|over|you|man|one|and|remember|that|bone of|you|and|flesh of|you|I",
+      "direct": "2:Please|1:speak|3:in|+:the~Supplied for English syntax|4:ears of|5:all|+:the~Supplied for English syntax|6:lords of|7:Shechem|:|8:What|+:is~Supplied for English syntax|9:better|10:for|11:you|,|+:for~Supplied for English syntax|16:seventy|17:men|,|18:all|+:the~Supplied for English syntax|19:sons of|20:Jerubbaal|,|13:to rule|14:over|15:you|,|21:or|+:for~Supplied for English syntax|26:one|25:man|22:to rule|23:over|24:you|?|27:And|28:remember|29:that|35:I|+:am~Supplied for English syntax|31:your|30:bone|32:and|34:your|33:flesh|.",
+      "omit": {
+        "12": "interrogative particle represented by the paired what and or question"
+      },
+      "transliteration": "dabbərû|nāʾ|bə|ʾoznê|ḵol|baʿălê|šəḵem|mah|ṭṭôḇ|lā|ḵem|ha|məšōl|bā|ḵem|šiḇʿîm|ʾîš|kol|bənê|yərubbaʿal|ʾim|məšōl|bā|ḵem|ʾîš|ʾeḥāḏ|û|zəkartem|kî|ʿaṣmê|ḵem|û|ḇəśarə|ḵem|ʾānî"
+    },
+    "lxx": {
+      "literal": "speak|please|in|the|ears|of all|the|men|of Sychem|what|the|good|for you|to rule|seventy|men|all|sons|of Ierobaal|or|to rule|over you|man|and|because|bone|your|and|flesh|your|I am",
+      "direct": "2:Please|1:speak|3:in|4:the|5:ears|6:of all|7:the|8:men|9:of Sychem|:|10:What|+:is~Supplied for English syntax|12:better|13:for you|,|+:for~Supplied for English syntax|15:seventy|16:men|,|17:all|+:the~Supplied for English syntax|18:sons|19:of Ierobaal|,|14:to rule|,|20:or|+:for a~Supplied for English syntax|23:man|21:to rule|22:over you|?|24:And|25:since|31:I am|27:your|26:bone|28:and|30:your|29:flesh|…",
+      "omit": {
+        "11": "article of the abstract idea not repeated"
+      },
+      "transliteration": "Lalēsate|dē|en|tois|ōsin|pontōn|tōn|andrōn|Sychem|Tt|to|agathon|hymin|kyreusai|hebdomēkonta|andras|pantas|hyious|Ierobaal|ē|kyrieuein|hymōn|andra|te|hoti|ostoun|hymōn|kai|sarx|hymōn|eimi",
+      "morphology": [
+        [
+          "λαλέω",
+          "V.AOR.ACT.IMP.2PL"
+        ],
+        [
+          "δή",
+          "PARTICLE"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.SBJV.3PL"
+        ],
+        [
+          "πᾶς",
+          "ADJ.GEN.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἀνήρ",
+          "N.GEN.PL.M"
+        ],
+        [
+          "Συχὲμ",
+          "PROPN"
+        ],
+        [
+          "τίς",
+          "PRON.INT.NOM.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ἀγαθός",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.DAT.PL.2"
+        ],
+        [
+          "κυριεύω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "ἑβδομήκοντα",
+          "NUM"
+        ],
+        [
+          "ἀνήρ",
+          "N.ACC.PL.M"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.ACC.PL.M"
+        ],
+        [
+          "Ἰεροβάαλ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "κυριεύω",
+          "V.PRES.ACT.INF"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.GEN.PL.2"
+        ],
+        [
+          "ἀνήρ",
+          "N.ACC.SG.M"
+        ],
+        [
+          "τε",
+          "PTCL"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ὀστοῦν",
+          "N.NOM.SG.N"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.GEN.PL.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "σάρξ",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.GEN.PL.2"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.1SG"
+        ]
+      ],
+      "notes": [
+        "The damaged Tt is construed as what; Swete does not write one or the injunction remember. Its final since clause breaks off."
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "and|spoke|brothers of|mother of|him|about|him|in|ears of|all|lords of|Shechem|∅|all|the|words|the|these|and|was inclined|heart of|them|after|Abimelech|because|they said|brother of|us|he",
+      "direct": "1:And|+:the~Supplied for English syntax|3:brothers of|5:his|4:mother|2:spoke|6:about|7:him|8:in|+:the~Supplied for English syntax|9:ears of|10:all|+:the~Supplied for English syntax|11:lords of|12:Shechem|,|+:recounting~Supplied for English syntax|14:all|18:these|16:words|.|19:And|22:their|21:heart|20:was inclined|23:toward|24:Abimelech|,|25:because|26:they said|:|29:He|+:is~Supplied for English syntax|28:our|27:brother|.",
+      "omit": {
+        "15": "definiteness expressed by these",
+        "17": "demonstrative article not repeated",
+        "13": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "wa|yəḏabbərû|ʾăḥê|ʾimm|ô|ʿālāy|w|bə|ʾoznê|kol|baʿălê|šəḵem|ʾēṯ|kol|ha|ddəḇārîm|hā|ʾēlle|wa|yyēṭ|libbā|m|ʾaḥărê|ʾăḇîmeleḵ|kî|ʾāmərû|ʾāḥî|nū|hûʾ"
+    },
+    "lxx": {
+      "literal": "and|spoke|about|him|the|brothers|of the|mother|his|in|the|ears|of all|the|men|of Sychem|all|the|words|these|and|turned|the|heart|their|after|Abeimelech|because|they said|brother|our|he is|and|they gave|to him|seventy|of silver|from|house|of Baalberith",
+      "direct": "1:And|5:the|6:brothers|7:of|9:his|8:mother|2:spoke|3:about|4:him|10:in|11:the|12:ears|13:of all|14:the|15:men|16:of Sychem|,|+:recounting~Supplied for English syntax|17:all|20:these|19:words|.|21:And|25:their|24:heart|22:turned|26:toward|27:Abeimelech|,|28:because|29:they said|:|32:He is|31:our|30:brother|.|33:And|34:they gave|35:to him|36:seventy|+:pieces~Supplied for English syntax|37:of silver|38:from|+:the~Supplied for English syntax|39:house|40:of Baalberith|.",
+      "omit": {
+        "18": "definiteness expressed by these",
+        "23": "article replaced by their"
+      },
+      "transliteration": "kai|elaēsan|mperi|autou|hoi|adelphoi|tēs|mētros|autou|en|tois|ōsin|pontōn|tōn|andrōn|Sychem|pantas|tous|logous|toutous|kai|ekanen|hē|kardia|autōn|opisō|Abeimelech|hoti|eipan|Adelphos|hēmōn|estin|kai|edōkan|autō|hebdomēkonta|argyriou|ex|oikou|Baalberith",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λαλέω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "περί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ἀδελφός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "μήτηρ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.SBJV.3PL"
+        ],
+        [
+          "πᾶς",
+          "ADJ.GEN.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἀνήρ",
+          "N.GEN.PL.M"
+        ],
+        [
+          "Συχὲμ",
+          "PROPN"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "λόγος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "οὗτος",
+          "DEM.ACC.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κλίνω",
+          "FRAG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "καρδία",
+          "N.NOM.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ὀπίσω",
+          "ADV"
+        ],
+        [
+          "Ἀβειμέλεχ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ἀδελφός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἡμεῖς",
+          "PRON.GEN.PL.1"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "δίδωμι",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "ἑβδομήκοντα",
+          "NUM"
+        ],
+        [
+          "ἀργύριον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "Βααλβερίθ",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "notes": [
+        "Printed verbal forms are defective; turned is tentative. Swete places the silver payment at the end of this verse."
+      ]
+    },
+    "mt_through": 4,
+    "mapping_relation": "span",
+    "mapping_provenance": "The payment of seventy silver pieces closes native Swete 9:3 but begins MT 9:4; the hiring then follows in both.",
+    "lxx_continuations": [
+      {
+        "literal": "and|hired|for himself|Abeimelech|men|empty|and|cowardly|and|they went|after|him",
+        "direct": "1:And|4:Abeimelech|2:hired|5:men|6:worthless|7:and|8:cowardly|3:for himself|,|9:and|10:they went|11:after|12:him|.",
+        "omit": {},
+        "transliteration": "kai|emisthōsato|heautōi|Habeimelech|andras|kenous|kai|deilous|ka|eporeuthēsan|opisō|autou",
+        "morphology": [
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "μισθόω",
+            "V.AOR.MID.IND.3SG"
+          ],
+          [
+            "ἑαυτοῦ",
+            "PRON.DAT.SG.M"
+          ],
+          [
+            "Ἀβειμέλεχ",
+            "N.PROPER.INDECL"
+          ],
+          [
+            "ἀνήρ",
+            "N.ACC.PL.M"
+          ],
+          [
+            "κενός",
+            "ADJ.ACC.PL.M"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "δειλός",
+            "ADJ.ACC.PL.M"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "πορεύομαι",
+            "V.AOR.PASS.IND.3PL"
+          ],
+          [
+            "ὀπίσω",
+            "ADV"
+          ],
+          [
+            "αὐτός",
+            "PRON.GEN.SG.M"
+          ]
+        ],
+        "source_ref": [
+          9,
+          4,
+          null
+        ]
+      }
+    ]
+  },
+  "4": {
+    "mt": {
+      "literal": "and|they gave|to|him|seventy|silver|from|house of|Baal|Berith|and|hired|with|them|Abimelech|men|empty|and|reckless|and|they went|after|him",
+      "direct": "1:And|2:they gave|3:to|4:him|5:seventy|+:pieces of~Supplied for English syntax|6:silver|7:from|+:the~Supplied for English syntax|8:house of|9,10:Baal-berith|,|11:and|15:Abimelech|12:hired|16:men|17:worthless|18:and|19:reckless|13:with|14:them|,|20:and|21:they went|22:after|23:him|.",
+      "omit": {},
+      "transliteration": "wa|yyittənû|l|ô|šiḇʿîm|kesep̄|mi|bêṯ|ḇaʿal|bərîṯ|wa|yiśkōr|bā|hem|ʾăḇîmeleḵ|ʾănāšîm|rêqîm|û|p̄ōḥăzîm|wa|yyēləḵū|ʾaḥărāy|w"
+    }
+  },
+  "5": {
+    "mt": {
+      "literal": "and|came|house of|father of|him|Ophrah|toward|and|he killed|∅|brothers of|him|sons of|Jerubbaal|seventy|men|on|stone|one|and|was left|Jotham|son of|Jerubbaal|the|youngest|because|he hid",
+      "direct": "1:And|2:he came|+:to the~Supplied for English syntax|3:house of|5:his|4:father|,|7:to|6:Ophrah|,|8:and|9:he killed|12:his|11:brothers|,|+:the~Supplied for English syntax|13:sons of|14:Jerubbaal|,|15:seventy|16:men|17:on|19:one|18:stone|.|20:But|22:Jotham|,|23:son of|24:Jerubbaal|,|25:the|26:youngest|,|21:was left|27:because|28:he hid|.",
+      "omit": {
+        "10": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "wa|yyāḇōʾ|ḇêṯ|ʾāḇî|w|ʿāp̄ərāṯā|h|wa|yaharōḡ|ʾeṯ|ʾeḥāy|w|bənê|yərubbaʿal|šibʿîm|ʾîš|ʿal|ʾeḇen|ʾeḥāṯ|wa|yyiwwāṯēr|yôṯām|ben|yərubbaʿal|ha|qāṭōn|kî|neḥbāʾ"
+    },
+    "lxx": {
+      "literal": "and|entered|into|the|house|of the|father|his|to|Ephratha|and|he killed|the|brothers|his|sons|of Ierobaal|seventy|men|on|stone|one|and|was left|Ioathan|son|of Ierobaal|the|youngest|because|he hid",
+      "direct": "1:And|2:he went|3:into|4:the|5:house|6:of|8:his|7:father|,|9:to|10:Ephratha|,|11:and|12:he killed|15:his|14:brothers|,|+:the~Supplied for English syntax|16:sons|17:of Ierobaal|,|18:seventy|19:men|20:on|22:one|21:stone|.|23:But|25:Ioathan|,|26:son|27:of Ierobaal|,|28:the|29:youngest|,|24:was left|30:because|31:he hid|.",
+      "omit": {
+        "13": "article replaced by his"
+      },
+      "transliteration": "kai|eisēlthen|eis|ton|oikon|tou|patros|autou|eis|Ephratha|kai|apekteinen|tous|adelphous|autou|hyious|Ierobaal|hebdomēkonta|andras|epi|lithon|hena|kai|kateleiphthē|Iōathan|hyios|Ierobaal|ho|neōteros|hoti|ekrybē",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰσέρχομαι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "πατήρ",
+          "N.GEN.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "Ἐφράθα",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀποκτείνω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "ἀδελφός",
+          "N.ACC.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "υἱός",
+          "N.ACC.PL.M"
+        ],
+        [
+          "Ἰεροβάαλ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ἑβδομήκοντα",
+          "NUM"
+        ],
+        [
+          "ἀνήρ",
+          "N.ACC.PL.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "λίθος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "εἷς",
+          "ADJ.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "καταλείπω",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "Ἰωαθάν",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Ἰεροβάαλ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "νεώτερος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "κρύπτω",
+          "V.AOR.PASS.IND.3SG"
+        ]
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "literal": "and|gathered|all|lords of|Shechem|and|all|house of|Millo|and|they went|and|they made king|∅|Abimelech|as|king|beside|oak of|standing thing|which|in|Shechem",
+      "direct": "1:And|3:all|+:the~Supplied for English syntax|4:lords of|5:Shechem|6:and|7:all|+:the~Supplied for English syntax|8:house of|9:Millo|2:gathered|10:and|11:they went|12:and|13:made|15:Abimelech|16,17:king|18:beside|+:the~Supplied for English syntax|19:oak of|+:the~Supplied for English syntax|20:pillar|21:which|+:was~Supplied for English syntax|22:in|23:Shechem|.",
+      "omit": {
+        "14": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "wa|yēʾāsəp̄û|kol|baʿălê|šəḵem|wə|ḵol|bêṯ|millôʾ|wa|yyēləḵū|wa|yamlîḵû|ʾeṯ|ʾăḇîmeleḵ|lə|meleḵ|ʿim|ʾēlôn|muṣṣāḇ|ʾăšer|bi|šəḵem",
+      "notes": [
+        "Oak of the pillar is a possible reading of the Hebrew site name."
+      ]
+    },
+    "lxx": {
+      "literal": "and|gathered|all|men|of Sikimon|and|all|house|of Bethmaalon|and|they went|and|they made king|the|Abeimelech|by|the|oak|the|found|of standing|of the station|the one|in|Sikimoi",
+      "direct": "1:And|3:all|+:the~Supplied for English syntax|4:men|5:of Sikimon|6:and|7:all|+:the~Supplied for English syntax|8:house|9:of Bethmaalon|2:gathered|10:and|11:they went|12:and|13:made|15:Abeimelech|13:king|16:by|17:the|18:oak|19:that was|20:found|21:at|22:the station|23:that was|24:in|25:Sikimoi|.",
+      "omit": {
+        "14": "proper name does not take English article"
+      },
+      "transliteration": "Kai|synēchthēsan|pantes|andres|Sikimōn|kai|pas|oikos|Bēthmaalōn|kai|eporeuthēsan|kai|ebasileusan|ton|Abeimelech|pros|tēi|balanōi|tēi|heuretēi|tēs|staseōs|tēs|en|Sikimois",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "συνάγω",
+          "V.AOR.PASS.IND.3PL"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "ἀνήρ",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Σικίμων",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Βηθμααλών",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πορεύομαι",
+          "V.AOR.PASS.IND.3PL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "βασιλεύω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "Ἀβειμέλεχ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "βάλανος",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "εὑρετός",
+          "ADJ.DAT.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "στάσις",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "Σικίμοις",
+          "PROPN"
+        ]
+      ],
+      "notes": [
+        "The Greek site phrase is difficult; found at the station is tentative and not assimilated to the MT pillar."
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "literal": "and|they told|to|Jotham|and|he went|and|he stood|on|top of|mountain|Gerizim|and|he lifted|voice of|him|and|he called|and|he said|to|them|listen|to|me|lords of|Shechem|and|may listen|to|you|God",
+      "direct": "1:And|2:they told|3:to|4:Jotham|,|5:and|6:he went|7:and|8:he stood|9:on|+:the~Supplied for English syntax|10:top of|11:Mount|12:Gerizim|13:and|14:he lifted|16:his|15:voice|17:and|18:he called|19:and|20:he said|21:to|22:them|:|23:Listen|24:to|25:me|,|26:lords of|27:Shechem|,|28:so that|32:God|29:may listen|30:to|31:you|.",
+      "omit": {},
+      "transliteration": "wa|yyaggîḏū|lə|yôṯām|wa|yyēleḵ|wa|yaʿămōḏ|bə|rōš|har|gərizîm|wa|yyiśśā|qōl|ô|wa|yyiqrāʾ|wa|yyōʾmer|lā|hem|šimʿû|ʾēla|y|baʿălê|šəḵem|wə|yišmaʿ|ʾălēy|ḵem|ʾĕlōhîm"
+    },
+    "lxx": {
+      "literal": "and|it was reported|to|Ioathan|and|he went|and|he stood|on|summit|of mountain|Gareizein|and|he lifted|the|voice|his|and|he wept|and|said|to them|listen|to me|men|of Sikimon|and|will listen|to you|the|God",
+      "direct": "1:And|2:it was reported|3:to|4:Ioathan|,|5:and|6:he went|7:and|8:he stood|9:on|+:the~Supplied for English syntax|10:summit|11:of Mount|12:Gareizein|13:and|14:he lifted|17:his|16:voice|18:and|19:he wept|20:and|21:he said|22:to them|:|23:Listen|24:to me|,|25:men|26:of Sikimon|,|27:and|31:God|28:will listen|29:to you|.",
+      "omit": {
+        "15": "article replaced by his",
+        "30": "God treated as a name in English"
+      },
+      "transliteration": "kai|anēngelē|tōi|Iōathan|kai|eporeuthē|kai|estē|epi|koryphēn|orous|Gareizein|kai|epēren|tēn|phōnēn|autou|ka|eklausen|kai|eipen|autois|Akousate|mou|andres|Sikimōn|kai|akousetai|hymōn|ho|theos",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀναγγέλλω",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Ἰωαθάν",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πορεύομαι",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἵστημι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "κορυφή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὄρος",
+          "N.GEN.SG.N"
+        ],
+        [
+          "Γαρειζείν",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπαίρω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "φωνή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κλαίω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.PL.M"
+        ],
+        [
+          "ἀκούω",
+          "V.AOR.ACT.IMP.2PL"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ἀνήρ",
+          "N.NOM.PL.M"
+        ],
+        [
+          "Σικίμων",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀκούω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.GEN.PL.2"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ]
+      ],
+      "notes": [
+        "Swete says he wept instead of Hebrew he called out."
+      ]
+    }
+  },
+  "8": {
+    "mt": {
+      "literal": "going|they went|the|trees|to|anoint|over|them|king|and|they said|to the|olive tree|reign|command|over|us",
+      "direct": "3:The|4:trees|1,2:went out|5:to|6:anoint|+:a~Supplied for English syntax|9:king|7:over|8:themselves|,|10:and|11:they said|12:to the|13:olive tree|:|14:Reign|16:over|17:us|.",
+      "omit": {
+        "15": "imperative ending not expressed separately"
+      },
+      "transliteration": "hālôḵ|hāləḵû|hā|ʿēṣîm|li|məšōaḥ|ʿălê|hem|meleḵ|wa|yyōʾmərū|la|zayiṯ|mlwk|h|ʿāley|nū"
+    },
+    "lxx": {
+      "literal": "going|they went|the|trees|the|to anoint|over|themselves|king|and|they said|to the|olive tree|be king|over|us",
+      "direct": "3:The|4:trees|1,2:went out|6:to anoint|+:a~Supplied for English syntax|9:king|7:over|8:themselves|,|10:and|11:they said|12:to the|13:olive tree|:|14:Be king|15:over|16:us|.",
+      "omit": {
+        "5": "articular infinitive expressed by to anoint"
+      },
+      "transliteration": "poreuomena|eporeuthē|ta|xyla|tou|chrisai|eph|heauta|basilea|kai|eipon|tē|elaiai|basileuson|eph|hēmōn",
+      "morphology": [
+        [
+          "πορεύομαι",
+          "V.PRES.MID.PTCP.NOM.PL.N"
+        ],
+        [
+          "πορεύομαι",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ξύλον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "χρίω",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ἑαυτοῦ",
+          "PRON.REFL.ACC.PL.N"
+        ],
+        [
+          "βασιλεύς",
+          "N.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "ἐλαία",
+          "N.NOM.PL.F"
+        ],
+        [
+          "βασιλεύω",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ἡμεῖς",
+          "PRON.GEN.PL.1"
+        ]
+      ]
+    }
+  }
+}
