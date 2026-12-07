@@ -789,3 +789,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 20 WLC MT and 20 native Swete Alexandrinus records. Swete opens where its preceding native verse leaves off, has ordinary cords instead of new ropes, and describes the jawbone as cast aside rather than fresh. Hebrew’s donkey/heap wordplay is retained and Greek’s doubled wipe-out wording stands on its own. Greek’s different place names and missing verb in 15:20 are not repaired from Hebrew.
 - Next unfinished translation: **Judges 16:1**.
+
+### Judges 16 integrated
+
+- Separately reviewed 31 WLC MT and 31 native Swete Alexandrinus records. Greek includes an explicit announcement to the Gazaites, fuller weaving dialogue in 16:13–14, and the missing razor and strength nouns at 16:17. It says wounded rather than slain in 16:24, adds that the captors struck him in 16:25, and gives about seven hundred on the roof rather than Hebrew about three thousand. The two accounts retain their separate wording and native references.
+- Next unfinished translation: **Judges 17:1**.
