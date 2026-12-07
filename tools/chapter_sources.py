@@ -61,6 +61,9 @@ def chapter_refs(source_cache, artifacts, book, chapter, corpus):
     for verse in node.findall("./{*}div[@subtype='verse']"):
         label = f"{chapter}:{verse.get('n')}"
         count = len(verse.findall("./{*}p"))
+        if (book, label) == ("Deut", "25:19") and not count and not "".join(verse.itertext()).strip():
+            # This numbered Swete container is empty: its running text is inside native 25:18.
+            continue
         if count <= 1 or (book, label) == ("Exod", "15:19"):
             refs.append(native_ref(label))
         else:
