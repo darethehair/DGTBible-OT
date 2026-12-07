@@ -1162,3 +1162,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 66 Hebrew WLC and 65 native Swete records across 65 correspondence mappings. The related Temple poem at Hebrew 8:12–13 appears after the Greek prayer at native 8:53a with its distinct sun and Song reference; neither witness was renumbered. Preserved the separate animal quantities and feast lengths, both Hebrew written/oral pairs, and the Greek subword boundaries at 8:54, 57 and 58.
 - Next unfinished translation: **1 Kings 9:1**.
+
+### 1 Kings 9 integrated
+
+- Separately reviewed 28 Hebrew WLC and 17 native Swete records across 18 mappings. Kept the differing instructions and speakers, Cabul and Horion, and the native Greek placement of the palace notice within 9:9. Swete has no running-text entries at 9:15–25. Preserved two Hebrew written/oral pairs, the split Greek form at 9:3 and the 420 versus 120 talents from Ophir/Sophera.
+- Next unfinished translation: **1 Kings 10:1**.
