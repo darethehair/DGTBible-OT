@@ -3185,6 +3185,29 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(r("lxx/swete",30).source_tokens.find(t=>t.surface==="ἀντ’ἐμοῦ,ὅτι").components.map(c=>c.surface),["ἀντ’","ἐμοῦ,","ὅτι"]);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Kgs/2/1")) {
+        const r=(ed,no)=>verses.find(x=>x.id===ed+"/1Kgs/2/"+no);
+        const pair=n=>correspondence.find(x=>x.mapping_id==="1kgs-2-"+n);
+        const greekId=no=>"lxx/swete/1Kgs/2/"+no;
+        assert.deepEqual(pair(35).lxx,["35","35a","35b","35c","35d","35e","35f","35g","35h","35I","35k","35i","35m","35n","35o"].map(greekId));
+        assert.deepEqual(pair(46).lxx,["46","46a","46b","46c","46d","46e","46f","46g","46n","46i","46j/p1","46l"].map(greekId));
+        assert.equal(pair(35).relation,"partial");
+        assert.equal(pair(46).relation,"partial");
+        assert.equal(r("lxx/swete","46j/p2"),undefined);
+        assert.deepEqual(r("mt/wlc",24).readings.map(x=>x.qere.upstream_id),["11QNk"]);
+        for (const [no,marker] of [["46a","K"],["46j/p1","κ"]]) {
+            const first=r("lxx/swete",no).source_tokens[0];
+            assert.equal(first.surface,marker);
+            assert.equal(first.kind,"punctuation");
+        }
+        assert.match(r("lxx/swete","35I").layers.direct.text,/upper Baithoron/);
+        assert.match(r("lxx/swete","35i").layers.direct.text,/from Chebron/);
+        assert.match(r("lxx/swete",19).layers.direct.text,/kissed her/);
+        assert.match(r("mt/wlc",19).layers.direct.text,/paid homage to her/);
+        assert.match(r("lxx/swete",38).layers.direct.text,/three years/);
+        assert.match(r("mt/wlc",38).layers.direct.text,/many days/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

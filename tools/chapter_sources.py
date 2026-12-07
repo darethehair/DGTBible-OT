@@ -13,7 +13,7 @@ from build_first_verse import (
 )
 from fetch_pilot_sources import LOCK, verify
 
-REF = re.compile(r"([1-9]\d*):([1-9]\d*[a-z]?)(?::p([1-9]\d*))?")
+REF = re.compile(r"([1-9]\d*):([1-9]\d*[a-zA-Z]?)(?::p([1-9]\d*))?")
 
 
 def native_ref(value):
@@ -64,6 +64,12 @@ def chapter_refs(source_cache, artifacts, book, chapter, corpus):
         if (book, label) == ("Deut", "25:19") and not count and not "".join(verse.itertext()).strip():
             # This numbered Swete container is empty: its running text is inside native 25:18.
             continue
+        if (book, label) == ("1Kgs", "2:46j") and count == 2:
+            paragraphs = verse.findall("./{*}p")
+            if not "".join(paragraphs[1].itertext()).strip():
+                # The trailing TEI paragraph is an empty element, not a verse record.
+                refs.append(native_ref(f"{label}:p1"))
+                continue
         if count <= 1 or (book, label) == ("Exod", "15:19"):
             refs.append(native_ref(label))
         else:
