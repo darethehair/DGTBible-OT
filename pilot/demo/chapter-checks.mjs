@@ -1212,6 +1212,24 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(v("lxx/swete", 15).layers.direct.text, /livestock/);
     }
 
+    const deutFourteen = verses.find(v => v.id === "mt/wlc/Deut/14/1");
+    if (deutFourteen) {
+        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/14/" + n);
+        assert.match(deutFourteen.layers.direct.text, /not cut yourselves/);
+        assert.doesNotMatch(v("lxx/swete", 1).layers.direct.text, /cut yourselves/);
+        const birds = correspondence.find(x => x.mt.includes("mt/wlc/Deut/14/14"));
+        assert.equal(birds.mt.length, 6);
+        assert.equal(birds.lxx.length, 5);
+        assert.equal(birds.lxx.at(-1), "lxx/swete/Deut/14/17");
+        const tithe = correspondence.find(x => x.mt.includes("mt/wlc/Deut/14/22"));
+        assert.deepEqual(tithe.lxx, ["lxx/swete/Deut/14/21"]);
+        assert.match(v("mt/wlc", 21).layers.direct.text, /boil a kid/);
+        const carcass = v("lxx/swete", 20);
+        assert.match(carcass.layers.direct.text, /boil a lamb/);
+        assert.deepEqual(carcass.source_tokens.find(t => t.surface === "φάτῷ").components.map(c => c.surface), ["φά", "τῷ"]);
+        assert.deepEqual(carcass.source_tokens.find(t => t.surface === "φάἢ").components.map(c => c.surface), ["φά", "ἢ"]);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
