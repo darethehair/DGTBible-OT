@@ -3587,6 +3587,24 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(54).layers.direct.text,/Moab rebelled against Israel after Achaab died/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/2Kgs/1/1")) {
+        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/1/"+n);
+        const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
+        const m=n=>correspondence.find(x=>x.mapping_id==="2kgs-1-"+n);
+        assert.match(mt(2).layers.direct.text,/Baal-zebub/);
+        assert.match(gr(2).layers.direct.text,/Baal Fly/);
+        assert.match(mt(12).layers.direct.text,/fire of God came down/);
+        assert.doesNotMatch(gr(12).layers.direct.text,/fire of God came down/);
+        assert.match(mt(15).layers.direct.text,/do not fear him/);
+        assert.match(gr(15).layers.direct.text,/do not fear them/);
+        assert.equal(m(17).relation,"partial");
+        assert.equal(m(18).relation,"partial");
+        assert.deepEqual(m(18).lxx,[18,"18a","18b","18c","18d"].map(n=>gr(n).id));
+        assert.match(gr("18a").layers.direct.text,/eighteenth year/);
+        assert.match(gr("18b").layers.direct.text,/his brothers.*his mother/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

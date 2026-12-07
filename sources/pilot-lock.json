@@ -144,6 +144,18 @@
       "sha256": "3bd50974a1da62204f3bc617b546511b538634dceeabaf58122f053eabcde1b7",
       "license": "CC BY-SA 4.0",
       "attribution": "H. B. Swete (1901), digitized by First1KGreek/Open Greek and Latin and the University of Leipzig, corrected and encoded by Digital Divide Data; see TEI header for contributor credits"
+    },
+    "wlc-2-kings.xml": {
+      "url": "https://raw.githubusercontent.com/openscriptures/morphhb/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/2Kgs.xml",
+      "sha256": "056db5393beaef0a1159d9bcaac7dfd865df9bab2eb240ea90e9fa3f0c0e7449",
+      "license": "Public domain text; CC BY 4.0 annotations",
+      "attribution": "Original work of the Open Scriptures Hebrew Bible available at https://github.com/openscriptures/morphhb"
+    },
+    "swete-2-kings.xml": {
+      "url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg014/tlg0527.tlg014.1st1K-grc1.xml",
+      "sha256": "3eec1a02a061f9a6d9ec4311d355ef40866b5d710caf2d10152267babd53a3d5",
+      "license": "CC BY-SA 4.0",
+      "attribution": "H. B. Swete (1901), digitized by First1KGreek/Open Greek and Latin and the University of Leipzig, corrected and encoded by Digital Divide Data; see TEI header for contributor credits"
     }
   }
 }
