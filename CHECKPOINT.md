@@ -744,3 +744,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 40 WLC MT and 40 native Swete Alexandrinus records. The encampment, the cry to the Lord, and the sending declaration occur at different verse breaks and remain mapped in spans 3–4, 6–7, and 14–15. Swete has the messenger as speaker in places where MT names Yahweh; it omits the sign at 6:17, names Gideon son of Ioas instead of Joash at 6:31, and describes the spirit empowering rather than clothing Gideon at 6:34. The Greek 6:40 ends without the ground-dew clause. Defective printed forms and the non-narrative chapter marker are preserved without importing Hebrew readings.
 - Next unfinished translation: **Judges 7:1**.
+
+### Judges 7 integrated
+
+- Separately reviewed all 25 native WLC MT and 25 Swete Alexandrinus records. The Greek gives Arad and Gabaathamora at 7:1, lacks the final ten in 7:3, gives the fifty at 7:11, explicitly names the Lord as recipient of worship and uses our hand at 7:15, and has different guard and jar verbs at 7:19. The damaged Greek count and incomplete closing clauses are represented from their own printed occurrences, not restored from Hebrew.
+- Next unfinished translation: **Judges 8:1**.
