@@ -2603,6 +2603,26 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",52).layers.direct.text,/gate of Askalon/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Sam/18/1")) {
+        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/18/" + n);
+        assert.equal(r("lxx/swete",1).layers.direct.text,"");
+        assert.equal(r("lxx/swete",1).source_tokens.length,0);
+        for (const n of [2,3,4,5,10,11,17,18,19,30]) {
+            assert.ok(r("mt/wlc",n));
+            assert.equal(r("lxx/swete",n),undefined);
+            const m=correspondence.find(x=>x.mt.includes("mt/wlc/1Sam/18/"+n));
+            assert.equal(m.relation,"unmatched"); assert.deepEqual(m.lxx,[]);
+        }
+        assert.match(r("mt/wlc",6).layers.direct.text,/meet Saul the king/);
+        assert.match(r("lxx/swete",6).layers.direct.text,/meet Daueid/);
+        assert.deepEqual(r("lxx/swete",25).source_tokens.find(t=>t.surface==="εκδικῆτοῦ").components.map(c=>c.surface),["εκδικῆ","τοῦ"]);
+        assert.match(r("mt/wlc",27).layers.direct.text,/two hundred men/);
+        assert.match(r("lxx/swete",27).layers.direct.text,/a hundred men/);
+        const bridge=correspondence.find(x=>x.mt.includes("mt/wlc/1Sam/18/28"));
+        assert.deepEqual(bridge.mt,["mt/wlc/1Sam/18/28","mt/wlc/1Sam/18/29"]);
+        assert.deepEqual(bridge.lxx,["lxx/swete/1Sam/18/28"]);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

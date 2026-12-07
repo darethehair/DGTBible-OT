@@ -926,3 +926,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 58 WLC and 33 native Swete records. Preserved the different heights, the shorter Greek narrative, and the Greek/Hebrew differences in speech and place names. Swete 17:5–6 and 17:40–41 are represented with their native boundaries in two spans. Hebrew 17:12–31, 17:50, and 17:55–58 are explicit unmatched MT-only records; no new Greek records were invented.
 - Next unfinished translation: **1 Samuel 18:1**.
+
+### 1 Samuel 18 integrated
+
+- Separately reviewed 30 WLC and 19 Swete records, including the empty native Greek 18:1. Preserved the different greeting, Saul's fear, the numerical difference in 18:27, and the closing contrast between Michal and all Israel. Ten absent Greek verses remain unmatched; native Swete 18:28 spans MT 18:28–29, and its text is not extended to cover the entire Hebrew ending.
+- Next unfinished translation: **1 Samuel 19:1**.
