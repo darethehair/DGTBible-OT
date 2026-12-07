@@ -1198,6 +1198,20 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(v("lxx/swete", 27).layers.direct.text, /blood|altar/);
     }
 
+    const deutThirteen = verses.find(v => v.id === "mt/wlc/Deut/13/1");
+    if (deutThirteen) {
+        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/13/" + n);
+        const mapping = correspondence.find(x => x.mt.includes(deutThirteen.id));
+        assert.deepEqual(mapping.lxx, ["lxx/swete/Deut/12/32"]);
+        const end = verses.find(x => x.id === "lxx/swete/Deut/12/32");
+        assert.match(end.layers.direct.text, /not add.*nor take away/);
+        assert.match(v("lxx/swete", 1).layers.direct.text, /a prophet/);
+        assert.match(v("lxx/swete", 9).layers.direct.text, /surely report/);
+        assert.match(v("mt/wlc", 10).layers.direct.text, /surely kill/);
+        assert.match(v("mt/wlc", 16).layers.direct.text, /livestock/);
+        assert.doesNotMatch(v("lxx/swete", 15).layers.direct.text, /livestock/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
