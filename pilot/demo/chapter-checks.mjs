@@ -2099,6 +2099,24 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(r("lxx/swete",18).layers.direct.text, /head/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Judg/11/1")) {
+        const r = (ed,n) => verses.find(x => x.id === ed + "/Judg/11/" + n);
+        assert.match(r("mt/wlc",24).layers.direct.text, /Chemosh/);
+        assert.match(r("lxx/swete",24).layers.direct.text, /Hamos/);
+        assert.match(r("mt/wlc",26).layers.direct.text, /Arnon/);
+        assert.match(r("lxx/swete",26).layers.direct.text, /Jordan/);
+        assert.match(r("mt/wlc",29).layers.direct.text, /spirit of Yahweh/);
+        assert.doesNotMatch(r("lxx/swete",29).layers.direct.text, /spirit/);
+        assert.match(r("lxx/swete",34).layers.direct.text, /only child/);
+        assert.match(r("lxx/swete",40).layers.direct.text, /men of Ephraim/);
+        assert.doesNotMatch(r("mt/wlc",40).layers.direct.text, /men of Ephraim/);
+        for (const n of [4,17,21]) {
+            const p = correspondence.find(x => x.mt.includes("mt/wlc/Judg/11/"+n));
+            assert.deepEqual(p.lxx,[n,n+1].map(k=>"lxx/swete/Judg/11/"+k));
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

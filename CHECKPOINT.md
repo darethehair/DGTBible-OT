@@ -764,3 +764,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 18 WLC MT and 18 native Swete Alexandrinus records. Greek says paternal uncle where MT names Dodo, has thirty-two sons, colts and towns rather than thirty, gives Rhamnon for Kamon and Madiam for Maon, and adds alone to Israel’s service of the Lord. Swete closes with a damaged clause lacking the Hebrew term head; the Greek gap was not filled.
 - Next unfinished translation: **Judges 11:1**.
+
+### Judges 11 integrated
+
+- Separately reviewed 40 WLC MT and 40 native Swete Alexandrinus records. Greek syntax and speech continuations are kept in spans 4–5, 17–18 and 21–22. Swete names Hamos rather than Chemosh and gives the Jordan rather than Arnon at 11:26. At 11:29 it lacks the separate spirit noun, and at 11:34 its only-child wording is kept with the remaining defective article. Greek 11:40 makes mourning explicit and begins the next narrative, ending midphrase before native 12:1; that editorial boundary is not moved or repaired.
+- Next unfinished translation: **Judges 12:1**.
