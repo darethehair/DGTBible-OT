@@ -1233,3 +1233,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Chapter 22 was separately reviewed in both witnesses: 54 Hebrew WLC and 50 native Swete records. Preserved the prophecy and disputed speech’s independent Greek boundaries, the differing description of the wounded king, the washing and bathing details, the Hebrew written/oral pairs at 22:13 and 22:49, the unmatched WLC 22:47–50, and Swete’s closing Moab sentence. The narrow importer guard excludes the WLC 22:44 KJV reference note from running text, not an original word.
 - Whole-book coverage: 817 WLC and 827 Swete running-text records, with every native occurrence represented exactly once in the correspondence. The Greek order around Naboth and the war chapters stays independent, and the Hebrew and Greek chapter and verse labels are not changed. Pilot drafts only, not formal certification.
 - Next unfinished translation: **2 Kings 1:1**, after verifying the live Pages deployment for the final 1 Kings commit and recording the 2 Kings source pins.
+
+### 2 Kings 1 integrated
+
+- Confirmed the final 1 Kings audit and deployment and verified that the Pages metadata serves the same exact commit in v0.373. Locked the next book’s WLC and Swete 4 Kingdoms sources using the same revisions and licensing as 1 Kings; see [source pins](docs/SOURCE-PINS.md).
+- Separately reviewed 18 Hebrew WLC and 22 Swete records. Preserved the repeated Greek Moab transition, Baal-zebub versus Baal Fly, the distinct descriptions and repeated speeches, singular versus plural fear, and the independent succession notices. Greek 1:18a–d are native lettered records with later parallels, not substitutions for Hebrew 1:17.
+- Next unfinished translation: **2 Kings 2:1**.
