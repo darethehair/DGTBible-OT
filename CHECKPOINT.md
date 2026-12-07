@@ -830,3 +830,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 23 verses in each pinned edition. Kept the Swete omissions in 2:2 and 2:20, the contrasting field and house clauses in 2:7, affirmative Greek versus negative Hebrew in 2:13, Hebrew roasted grain versus Greek barley meal, and the distinction between young men and young women in the closing exchanges.
 - Next unfinished translation: **Ruth 3:1**.
+
+### Ruth 3 integrated
+
+- Separately reviewed all 18 WLC and 18 Swete records. Preserved the WLC written and read distinctions and Greek’s damaged clauses, the respective directions and order of the meal at 3:3, the wing and family terminology at 3:9, the extra Greek address at 3:13, and the unit left unstated in both sources at 3:15 and 3:17.
+- Next unfinished translation: **Ruth 4:1**, followed by mandatory whole-book verification.
