@@ -3511,6 +3511,27 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(gr(20).layers.direct.text,/mother/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/1Kgs/20/1")) {
+        const r=(ed,ch,no)=>verses.find(x=>x.id===ed+"/1Kgs/"+ch+"/"+no);
+        const mt=n=>r("mt/wlc",20,n),gr=n=>r("lxx/swete",21,n);
+        for (let n=1; n<=43; n++) {
+            const m=correspondence.find(x=>x.mapping_id==="1kgs-20-"+n);
+            assert.deepEqual(m.mt,[mt(n).id]);
+            assert.deepEqual(m.lxx,[gr(n).id]);
+        }
+        assert.match(mt(11).layers.direct.text,/girding on.*taking off/);
+        assert.match(gr(11).layers.direct.text,/the bent.*the upright/);
+        assert.match(mt(15).layers.direct.text,/thirty-two.*seven thousand/);
+        assert.match(gr(15).layers.direct.text,/two hundred and thirty.*sixty/);
+        assert.match(mt(31).layers.direct.text,/his servants said to him.*your life/);
+        assert.match(gr(31).layers.direct.text,/he said to his servants.*our lives/);
+        assert.deepEqual(mt(41).readings.map(x=>[x.ketiv.upstream_id,x.qere.upstream_id]),[["11oSY","119gC"]]);
+        const joins=[[1,"ἐπ’αὐτήν","ἐπ’","αὐτήν"],[6,"σουκαὶ","σου","καὶ"],[9,"δυνήσομαιποιῆσαι","δυνήσομαι","ποιῆσαι"],[23,"δὲπολεμήσωμεν","δὲ","πολεμήσωμεν"],[30,"πόλιν,καὶ","πόλιν,","καὶ"],[31,"Οἶδαὅτι","Οἶδα","ὅτι"],[33,"εἶπονἈδελφός","εἶπον","Ἀδελφός"]];
+        for (const [n,joined,...pieces] of joins)
+            assert.deepEqual(gr(n).source_tokens.find(t=>t.surface===joined).components.map(c=>c.surface),pieces);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
