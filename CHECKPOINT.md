@@ -1239,3 +1239,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Confirmed the final 1 Kings audit and deployment and verified that the Pages metadata serves the same exact commit in v0.373. Locked the next book’s WLC and Swete 4 Kingdoms sources using the same revisions and licensing as 1 Kings; see [source pins](docs/SOURCE-PINS.md).
 - Separately reviewed 18 Hebrew WLC and 22 Swete records. Preserved the repeated Greek Moab transition, Baal-zebub versus Baal Fly, the distinct descriptions and repeated speeches, singular versus plural fear, and the independent succession notices. Greek 1:18a–d are native lettered records with later parallels, not substitutions for Hebrew 1:17.
 - Next unfinished translation: **2 Kings 2:1**.
+
+### 2 Kings 2 integrated
+
+- Separately reviewed 25 Hebrew WLC and 25 Swete records. Preserved the Gilgal versus Iereeicho opening, the different wording of Elijah’s ascent, the abbreviated Greek fragment in 2:5, the two joined Greek source tokens, and the written/oral reading in Hebrew 2:16. Kept Hebrew valleys versus Greek Jordan/mountains/hills, the two distinct witnesses to the healing of water and the repeated calls with their own source positions.
+- Next unfinished translation: **2 Kings 3:1**.

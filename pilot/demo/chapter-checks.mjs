@@ -3605,6 +3605,25 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr("18b").layers.direct.text,/his brothers.*his mother/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/2Kgs/2/1")) {
+        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/2/"+n);
+        const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
+        assert.match(mt(1).layers.direct.text,/from Gilgal/);
+        assert.match(gr(1).layers.direct.text,/from Iereeicho/);
+        assert.match(gr(5).layers.direct.text,/of your head/);
+        assert.doesNotMatch(gr(5).layers.direct.text,/takes your lord/);
+        for (const [n,s,...pieces] of [[4,"Ἠλειοὺπρὸς","Ἠλειοὺ","πρὸς"],[5,"Ἰερειχὼπρὸς","Ἰερειχὼ","πρὸς"]])
+            assert.deepEqual(gr(n).source_tokens.find(t=>t.surface===s).components.map(c=>c.surface),pieces);
+        assert.match(mt(11).layers.direct.text,/Elijah went up in the whirlwind/);
+        assert.match(gr(11).layers.direct.text,/Eleiou was taken up as into the heaven/);
+        assert.deepEqual(mt(16).readings.map(x=>x.qere.upstream_id),["12Wyn"]);
+        assert.match(mt(16).layers.direct.text,/one of the valleys/);
+        assert.match(gr(16).layers.direct.text,/in the Iordanes.*one of the hills/);
+        assert.equal((mt(23).layers.direct.text.match(/bald one/g)||[]).length,2);
+        assert.equal((gr(23).layers.direct.text.match(/bald one/g)||[]).length,1);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
