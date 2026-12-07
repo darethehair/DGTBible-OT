@@ -1222,3 +1222,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 43 Hebrew WLC records in native chapter 20 and 43 corresponding Swete records in native chapter 21. Preserved the repeated Greek siege formula, the different proverbs, muster totals, valley and God formulations, who requests mercy and whose life is at stake, the different ruling, and the Hebrew written/oral prepositions at 20:41. Retained the Greek joined words as independent alignment components and kept all native chapter labels.
 - Next unfinished translation: **1 Kings 21:1** (Naboth; Greek native chapter 20 with no running records labeled 20:11 or 20:12).
+
+### 1 Kings 21 integrated
+
+- Separately reviewed 29 Hebrew WLC records in native chapter 21 and 27 Swete records in native chapter 20. WLC 21:11–12 remain unmatched and Swete 20:10 preserves its abbreviated instruction. Kept the palace versus threshing floor, Naboth’s identity, the euphemistic “blessed” behind the accusation, the Greek additions and different placement of Ahab’s fasting, the Jezreel versus Israel location, and the three Hebrew written/oral readings.
+- Next unfinished translation: **1 Kings 22:1**.

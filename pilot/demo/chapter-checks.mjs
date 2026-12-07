@@ -3532,6 +3532,32 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.deepEqual(gr(n).source_tokens.find(t=>t.surface===joined).components.map(c=>c.surface),pieces);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/1Kgs/21/1")) {
+        const r=(ed,ch,no)=>verses.find(x=>x.id===ed+"/1Kgs/"+ch+"/"+no);
+        const mt=n=>r("mt/wlc",21,n),gr=n=>r("lxx/swete",20,n);
+        for (let n=1; n<=29; n++) {
+            const m=correspondence.find(x=>x.mapping_id==="1kgs-21-"+n);
+            assert.deepEqual(m.mt,[mt(n).id]);
+            if ([11,12].includes(n)) {
+                assert.equal(m.relation,"unmatched");
+                assert.deepEqual(m.lxx,[]);
+                assert.equal(gr(n),undefined);
+            } else {
+                assert.deepEqual(m.lxx,[gr(n).id]);
+                if (n===10) assert.equal(m.relation,"partial");
+            }
+        }
+        assert.match(mt(1).layers.direct.text,/palace of Ahab/);
+        assert.match(gr(1).layers.direct.text,/threshing floor of Achaab/);
+        assert.deepEqual(gr(5).source_tokens.find(t=>t.surface==="γυνὴαὐτοὺ").components.map(c=>c.surface),["γυνὴ","αὐτοὺ"]);
+        assert.match(gr(16).layers.direct.text,/tore his garments and put on sackcloth/);
+        assert.doesNotMatch(mt(16).layers.direct.text,/sackcloth/);
+        assert.match(gr(19).layers.direct.text,/pigs and the dogs.*prostitutes/);
+        for (const [n,id] of [[8,"11r2a"],[21,"11a57"],[29,"118VB"]])
+            assert.deepEqual(mt(n).readings.map(x=>x.qere.upstream_id),[id]);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
