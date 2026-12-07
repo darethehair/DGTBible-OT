@@ -814,3 +814,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed the 48 WLC MT and 48 Swete Alexandrinus records. Preserved the Swete setup at its 19:30/20:1 boundary, the different force description and totals in 20:15–16, the respective singular and plural inquiries and replies, the absent verb in the Greek 20:36 room clause, and the incomplete Greek closing sentence at 20:48. Correspondence spans preserve both local 20:15–16 and 20:27–28 shifts without moving native text.
 - Next unfinished translation: **Judges 21:1**. Complete mandatory whole-book inventory and preview verification at that boundary.
+
+### Judges complete
+
+- Separately reviewed the 25 WLC MT and 25 Swete Alexandrinus records in Judges 21. Preserved the Greek opening participle without supplying the missing oath narrative, the distinct wording of the mourning and assembly, the additional Swete clause at 21:11, the opposite conclusions in 21:14, and the different parties addressed in 21:22. Both editions retain their own concluding refrain in 21:25.
+- Whole-book verification includes all 618 pinned Hebrew MT and 618 native Swete verse records with unique correspondence coverage. No earlier translations or source pins changed.
+- Next unfinished translation: **Ruth 1:1**. Establish the locked WLC and Swete Ruth source inputs before authoring.
