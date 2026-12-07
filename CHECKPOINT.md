@@ -688,3 +688,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Reviewed Joshua 19:1–51 separately in WLC MT and Swete LXX: 51 Hebrew records and 53 native Greek records, retained in exact source order. Explicit correspondence spans cover 7–8, 10–11, and MT 47–48 with Swete 48, 48a, 47, 47a. The Greek Dan allotment and Amorite notices, the sons of Iouda at Lacheis, MT Dan at Leshem, distinct place lists, and the Hebrew city totals are not harmonized.
 - Next unfinished translation: **Joshua 20:1**.
+
+### Joshua 20 integrated
+
+- Separately reviewed WLC MT 20:1–9 and six native Swete records (20:1–3, 7–9). MT 20:3–6 explicitly spans Greek 20:3, which has a shorter hearing provision and no independent Greek records 4–6. Swete 20:9 retains the fused printed occurrence ἀκουκαταστῇ, with the damaged wording noted rather than reconstructed from another verse or edition.
+- Next unfinished translation: **Joshua 21:1**.
