@@ -876,3 +876,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 17 WLC and 17 native Swete records. Retained Greek omissions around the Mizpah gathering, the Ashtaroth versus the Greek sacred groves, the distinct locations and forms at the Ebenezer account, the explicit Greek gloss “Stone of the Helper,” and Askalon–Azob rather than the MT’s Ekron–Gath. Swete’s fused 7:10 confusion word and conjunction retain one exact source token with two separately aligned components.
 - Next unfinished translation: **1 Samuel 8:1**.
+
+### 1 Samuel 8 integrated
+
+- Separately reviewed 22 WLC and 21 Swete records. Preserved the incomplete Greek list of Samuel’s sons, differences in the king’s claimed rights, fifties versus hundreds, and the distinct account of what the king takes. Native Greek 8:21 parallels MT 8:21–22 and also begins Keis’s genealogy, which continues across the printed IX heading. No Greek 8:22 was invented.
+- Next unfinished translation: **1 Samuel 9:1**.

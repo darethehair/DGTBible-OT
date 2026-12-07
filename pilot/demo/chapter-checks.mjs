@@ -2439,6 +2439,21 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",14).layers.direct.text,/Askalon as far as Azob/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Sam/8/1")) {
+        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/8/" + n);
+        assert.match(r("mt/wlc",2).layers.direct.text,/was Abijah/);
+        assert.doesNotMatch(r("lxx/swete",2).layers.direct.text,/Abijah|ΑΣ1ΛΕmΝ|VIII/);
+        assert.ok(r("lxx/swete",2).source_tokens.some(t=>t.surface.trim()==="VIII" && t.kind==="punctuation"));
+        assert.match(r("mt/wlc",12).layers.direct.text,/commanders of fifties/);
+        assert.match(r("lxx/swete",12).layers.direct.text,/commanders of hundreds/);
+        assert.match(r("mt/wlc",16).layers.direct.text,/young men/);
+        assert.match(r("lxx/swete",16).layers.direct.text,/herds/);
+        assert.match(r("lxx/swete",21).layers.direct.text,/his name was Keis/);
+        const end=correspondence.find(x=>x.mt.includes("mt/wlc/1Sam/8/22"));
+        assert.deepEqual(end.mt,[21,22].map(n=>"mt/wlc/1Sam/8/"+n));
+        assert.deepEqual(end.lxx,["lxx/swete/1Sam/8/21"]);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

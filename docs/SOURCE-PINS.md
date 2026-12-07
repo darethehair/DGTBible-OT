@@ -73,3 +73,5 @@ The duplicated chapter numeral II at the start of Swete 1 Kingdoms 2:1 is retain
 Swete 1 Kingdoms 5:8 retains the printed B marker outside the lexical layers. The VI at the close of 5:12 and repeated at 6:1 is the chapter heading, not a counted or translated word. The pinned Greek stops after the article in 5:12 and begins 6:1 with “months”; neither missing expression is reconstructed from the apparatus.
 
 Swete 1 Kingdoms 6:21 and 7:1 retain the repeated printed chapter heading VII as nonlexical. Greek 6:21 ends with the fragment ἀνα- before the marker; the missing end of the request is not taken from the other edition.
+
+The corrupt printed book title and VIII at the page break inside Swete 8:2, the printed Β at 8:3, and the duplicated IX at 8:21/9:1 remain in the source layer only. Swete 8:21 includes the Keis genealogy opening; 9:1 begins inside it. The native record boundaries and all running words remain intact.
