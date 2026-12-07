@@ -1057,3 +1057,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 31 WLC and 31 native Swete records. Kept the native Greek opening continuation, the fourfold versus sevenfold repayment, the different verbs applied to Yahweh’s enemies, and five Hebrew written and oral pairs. The Greek’s naming and crown details, and the separate treatment descriptions at Rabbah, are retained without harmonization.
 - Next unfinished translation: **2 Samuel 13:1**.
+
+### 2 Samuel 13 integrated
+
+- Separately reviewed 39 WLC and 39 native Swete records. Preserved the incomplete Greek opening and duplicated phrase, the two witnesses’ different descriptions of Tamar’s garment, the additional Greek clauses about David, the feast and the watchman, and the closing difference between longing and ceasing. Three Hebrew written and oral reading pairs, the joined Greek conditional and split lexical forms remain distinct.
+- Next unfinished translation: **2 Samuel 14:1**.

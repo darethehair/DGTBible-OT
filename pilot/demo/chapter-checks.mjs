@@ -2979,6 +2979,21 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",30).layers.direct.text,/Melchol/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Sam/13/1")) {
+        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Sam/13/"+n);
+        const g=r("lxx/swete",2);
+        const sister=g.layers.direct.tokens.find(t=>t.surface==="sister");
+        const ids=g.source_tokens.filter(t=>["ἀδε","λφὴν"].includes(t.surface)).flatMap(t=>t.components.map(c=>c.id));
+        assert.equal(ids.length,2);
+        assert.ok(g.edges.some(e=>e.target_layer==="direct" && e.target_ids.includes(sister.id) && ids.every(id=>e.source_ids.includes(id))));
+        assert.match(r("lxx/swete",21).layers.direct.text,/firstborn/);
+        assert.doesNotMatch(r("mt/wlc",21).layers.direct.text,/firstborn/);
+        assert.match(r("lxx/swete",34).layers.direct.text,/Oronen/);
+        assert.deepEqual(r("mt/wlc",37).readings.map(x=>x.qere.upstream_id),["109ZJ"]);
+        assert.match(r("mt/wlc",39).layers.direct.text,/longed/);
+        assert.match(r("lxx/swete",39).layers.direct.text,/ceased/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
