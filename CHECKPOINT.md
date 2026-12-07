@@ -1157,3 +1157,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 51 Hebrew WLC and 50 native Swete records across 28 mappings. The Hebrew palace account stays first and the parallel Greek account stays last. Preserved the different pillar names and measurements, the basin and stand measurements, the furnishings and metals inventories, four written/oral reading pairs, and the split source components in Greek 7:3.
 - Next unfinished translation: **1 Kings 8:1**.
+
+### 1 Kings 8 integrated
+
+- Separately reviewed 66 Hebrew WLC and 65 native Swete records across 65 correspondence mappings. The related Temple poem at Hebrew 8:12–13 appears after the Greek prayer at native 8:53a with its distinct sun and Song reference; neither witness was renumbered. Preserved the separate animal quantities and feast lengths, both Hebrew written/oral pairs, and the Greek subword boundaries at 8:54, 57 and 58.
+- Next unfinished translation: **1 Kings 9:1**.
