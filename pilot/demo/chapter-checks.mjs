@@ -1463,6 +1463,34 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(v("lxx/swete", 29).layers.direct.text, /your God.*to you and to your children/);
     }
 
+
+    const deutThirty = verses.find(v => v.id === "mt/wlc/Deut/30/1");
+    if (deutThirty) {
+        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/30/" + n);
+        assert.match(v("mt/wlc", 3).layers.direct.text, /restore your fortunes/);
+        assert.match(v("lxx/swete", 3).layers.direct.text, /heal your sins and you/);
+        assert.match(v("mt/wlc", 6).layers.direct.text, /circumcise your heart/);
+        const greek = v("lxx/swete", 6);
+        assert.match(greek.layers.direct.text, /cleanse your heart/);
+        const hearts = greek.layers.direct.tokens.filter(t => t.surface === "heart");
+        const sourceHearts = greek.source_tokens.flatMap(t => t.components)
+            .filter(t => t.surface.normalize("NFD").replace(/\p{M}/gu, "").startsWith("καρδια"));
+        assert.equal(hearts.length, 3);
+        assert.equal(sourceHearts.length, 2);
+        assert.equal(highlight(greek, hearts[0].id).size, 0);
+        for (let i = 0; i < 2; i++) {
+            const active = highlight(greek, hearts[i + 1].id);
+            assert.ok(active.has(sourceHearts[i].id));
+            assert.ok(!active.has(sourceHearts[1 - i].id));
+        }
+        assert.match(v("mt/wlc", 11).layers.direct.text, /not too difficult/);
+        assert.match(v("lxx/swete", 11).layers.direct.text, /is excessive/);
+        assert.doesNotMatch(v("mt/wlc", 14).layers.direct.text, /your hands/);
+        assert.match(v("lxx/swete", 14).layers.direct.text, /in your hands/);
+        assert.match(v("mt/wlc", 15).layers.direct.text, /life and the good.*death and the evil/);
+        assert.match(v("lxx/swete", 15).layers.direct.text, /life and the death.*good and the evil/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
