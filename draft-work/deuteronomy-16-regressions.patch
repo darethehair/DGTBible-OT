@@ -1,0 +1,18 @@
+diff --git a/pilot/demo/chapter-checks.mjs b/pilot/demo/chapter-checks.mjs
+index 12fb01c..ff2f20e 100644
+--- a/pilot/demo/chapter-checks.mjs
++++ b/pilot/demo/chapter-checks.mjs
+@@ -1246,0 +1247,13 @@ export function checkChapterRegressions({ verses, correspondence }) {
++    const deutSixteen = verses.find(v => v.id === "mt/wlc/Deut/16/1");
++    if (deutSixteen) {
++        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/16/" + n);
++        assert.match(deutSixteen.layers.direct.text, /month of Abib/);
++        assert.match(v("lxx/swete", 1).layers.direct.text, /month of the new crops/);
++        assert.match(v("lxx/swete", 7).layers.direct.text, /boil.*roast/);
++        assert.match(v("lxx/swete", 8).layers.direct.text, /except/);
++        assert.doesNotMatch(v("mt/wlc", 8).layers.direct.text, /except/);
++        const span = correspondence.find(x => x.mt.includes("mt/wlc/Deut/16/22"));
++        assert.deepEqual(span.mt, ["mt/wlc/Deut/16/21", "mt/wlc/Deut/16/22"]);
++        assert.deepEqual(span.lxx, ["lxx/swete/Deut/16/21"]);
++    }
++
