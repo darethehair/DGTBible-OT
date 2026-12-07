@@ -981,3 +981,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 25 WLC and 25 native Swete records. Preserved the divination terms, the written form and alternate reading in 28:8, the plural apparition description, the contrasting old and upright man, enemy versus neighbor, and the distinct prediction in 28:19. The Greek gaps in the burial, first encampment, means of response, and urging clauses remain visible.
 - Next unfinished translation: **1 Samuel 29:1**.
+
+### 1 Samuel 29 integrated
+
+- Separately reviewed 11 WLC and 11 native Swete records. Preserved the spring in Jezreel versus Aeddon, the contrasts in Achish’s defense and the leaders’ objection, the incomplete clauses at 29:4, 29:9 and 29:10, and the different closing destinations and stated purposes.
+- Next unfinished translation: **1 Samuel 30:1**.

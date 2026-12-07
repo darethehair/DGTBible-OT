@@ -105,3 +105,5 @@ Swete 1 Kingdoms 26 retains the broken wording at 26:5, 26:10, 26:12 and 26:23 w
 Swete 1 Kingdoms 27:8 retains a fragment between repeated prepositions before Gelampsour, with no supplied third people group. The garment form in 27:9 is shortened and notes explain its contextual reading. Greek 27:11 retains the first-person verb, distinct from the Hebrew third-person description.
 
 WLC 1 Samuel 28:8 retains written קסומי and its linked Qere קָסֳמִי; an exact OSHB Yathir note is editorial and does not contribute verse words. Swete 28 preserves incomplete forms in 28:3–4, 28:8, 28:10–11, 28:15, 28:19–20 and 28:23. Both damaged pieces of the word for dreams at 28:6 link to that single English word, and the Hebrew Urim and Greek clear signs stay distinct.
+
+Swete 1 Kingdoms 29:4 retains an incomplete possessive phrase and 29:8 an isolated ἑ before enemies. The Greek ending of 29:6 is positive, with no equivalent of the Hebrew negative. The descriptions in Greek 29:9–10 retain gaps and are not completed from WLC.
