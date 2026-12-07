@@ -1924,6 +1924,20 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",12).layers.direct.text, /to the sons of Chaleb/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Josh/22/1")) {
+        const r = (e,n) => verses.find(x => x.id === e + "/Josh/22/" + n);
+        const m = correspondence.find(x => x.mt.includes("mt/wlc/Josh/22/7"));
+        assert.deepEqual(m.mt, [7,8].map(n => "mt/wlc/Josh/22/" + n));
+        assert.deepEqual(m.lxx, [7,8].map(n => "lxx/swete/Josh/22/" + n));
+        assert.match(r("mt/wlc",8).layers.direct.text, /bronze/);
+        assert.doesNotMatch(r("lxx/swete",8).layers.direct.text, /bronze/);
+        assert.match(r("mt/wlc",20).layers.direct.text, /did not perish alone/);
+        assert.match(r("lxx/swete",20).layers.direct.text, /died alone/);
+        assert.match(r("mt/wlc",34).layers.direct.text, /sons of Reuben.*called the altar/);
+        assert.match(r("lxx/swete",34).layers.direct.text, /Iesous named the altar/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

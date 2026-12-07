@@ -698,3 +698,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 45 WLC MT records and 49 native Swete records. The qualification of the Aaron allocation spans 9–10. Swete 42a–d follows the Levite-city summary and preserves the separate inheritance, town-building and stone-knives notices under their native labels. The distinct lists, names, counts, fragmentary clauses, and divergent descriptions of Hebron and Caleb's grant are not harmonized.
 - Next unfinished translation: **Joshua 22:1**.
+
+### Joshua 22 integrated
+
+- Separately reviewed 34 WLC MT records and 34 native Swete records. The different form of the farewell and plunder notice is mapped as 7–8, and the distinct tribal ordering, geography, theological wording, Achan/Achar statement, and altar naming are retained. Swete names Iesous as the one who named the altar; MT names the sons of Reuben and Gad.
+- Next unfinished translation: **Joshua 23:1**.
