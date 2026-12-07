@@ -2947,6 +2947,22 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",19).layers.direct.text,/defected/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Sam/11/1")) {
+        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Sam/11/"+n);
+        assert.match(r("mt/wlc",1).layers.literal.text,/messengers/);
+        assert.match(r("mt/wlc",1).layers.direct.text,/kings/);
+        assert.deepEqual(r("mt/wlc",24).readings.map(r=>r.qere.upstream_id),["109RY","10aqQ"]);
+        assert.match(r("mt/wlc",21).layers.direct.text,/Jerubbesheth/);
+        assert.match(r("lxx/swete",21).layers.direct.text,/Ieroboam.*Ner/);
+        assert.match(r("lxx/swete",22).layers.direct.text,/became angry at Ioab.*Who struck Abeimelech/);
+        const v=r("lxx/swete",22);
+        for (const [surface,parts] of [["τείχους;τίς",["τείχους;","τίς"]],["θαμασί;ἵνα",["θαμασί;","ἵνα"]]])
+            assert.deepEqual(v.source_tokens.find(t=>t.surface===surface).components.map(c=>c.surface),parts);
+        const last=r("lxx/swete",27);
+        assert.ok(last.source_tokens.some(t=>t.kind==="punctuation" && t.surface.trim()==="XII"));
+        assert.match(last.layers.direct.text,/the Lord sent Nathan the prophet to[…]/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

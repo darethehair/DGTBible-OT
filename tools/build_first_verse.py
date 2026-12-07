@@ -231,7 +231,7 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         if (book, chapter, number, chunk) in {("Josh", 5, 15, "VI"), ("Josh", 6, 1, "VI"),
                                              ("1Sam", 5, 8, "B"), ("1Sam", 5, 12, "VI"), ("1Sam", 6, 1, "VI"), ("1Sam", 6, 21, "VII"),
                                              ("1Sam", 8, 2, "ΑΣ1ΛΕmΝ"), ("1Sam", 8, 2, "Α"), ("1Sam", 8, 2, "VIII"),
-                                             ("1Sam", 8, 3, "Β"), ("1Sam", 8, 21, "IX"), ("1Sam", 9, 27, "X"), ("1Sam", 11, 11, "XI"), ("1Sam", 16, 5, "B"), ("1Sam", 19, 24, "XX"), ("1Sam", 22, 23, "XXIII"), ("1Sam", 24, 2, "B"), ("1Sam", 25, 28, "V"), ("2Sam", 1, 1, "Β."), ("2Sam", 2, 32, "III"), ("2Sam", 3, 39, "IV")}:
+                                             ("1Sam", 8, 3, "Β"), ("1Sam", 8, 21, "IX"), ("1Sam", 9, 27, "X"), ("1Sam", 11, 11, "XI"), ("1Sam", 16, 5, "B"), ("1Sam", 19, 24, "XX"), ("1Sam", 22, 23, "XXIII"), ("1Sam", 24, 2, "B"), ("1Sam", 25, 28, "V"), ("2Sam", 1, 1, "Β."), ("2Sam", 2, 32, "III"), ("2Sam", 3, 39, "IV"), ("2Sam", 11, 27, "XII")}:
             # Pinned print marker or chapter heading, separate from the running words.
             words.append((None, None, [(" " + chunk if words else chunk, None, None)], None))
             continue
