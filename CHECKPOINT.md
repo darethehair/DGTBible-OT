@@ -971,3 +971,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 25 WLC and 25 native Swete records. Kept Chelmath and Echela, the carriage versus camp circle, the gaps in the Greek sleep description, the flea and partridge versus the life and night raven, the repeated Greek petition, and the reverse ordering of the closing destinations.
 - Next unfinished translation: **1 Samuel 27:1**.
+
+### 1 Samuel 27 integrated
+
+- Separately reviewed 12 WLC and 12 native Swete records. Preserved the differences in David’s band (600 versus 400), the length of his stay, the names and places of the raids, the damaged phrases in Swete 27:8–9, and the first-person Greek wording of 27:11.
+- Next unfinished translation: **1 Samuel 28:1**.

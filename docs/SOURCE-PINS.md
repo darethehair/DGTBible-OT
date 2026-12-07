@@ -101,3 +101,5 @@ Swete 1 Kingdoms 24:2 retains the printed B as a nonlexical marker. The source k
 Swete 1 Kingdoms 25:28 retains the standalone V as a nonlexical marker; the distinct Greek fragment ια remains in the running source without a guessed English noun. Incomplete forms at 25:29, 25:34 and 25:40 are noted. The one native Swete 25:43 includes the material of WLC 25:44. WLC 25:3 retains the three components of the written form; the direct layer uses the pinned Calebite reading, while the literal layer preserves what the written components say.
 
 Swete 1 Kingdoms 26 retains the broken wording at 26:5, 26:10, 26:12 and 26:23 without borrowing from WLC. Both petitions and the doubled preposition in 26:24 remain separately addressable. The positive guarding phrase at 26:16 and the night raven at 26:20 are the readings of the pinned Greek.
+
+Swete 1 Kingdoms 27:8 retains a fragment between repeated prepositions before Gelampsour, with no supplied third people group. The garment form in 27:9 is shortened and notes explain its contextual reading. Greek 27:11 retains the first-person verb, distinct from the Hebrew third-person description.
