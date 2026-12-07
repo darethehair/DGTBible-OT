@@ -1585,6 +1585,30 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(t("mt/wlc", 12), /great terror/);
     }
 
+
+    const joshOne = verses.find(v => v.id === "mt/wlc/Josh/1/1");
+    if (joshOne) {
+        const v = (edition, n) => verses.find(x => x.id === edition + "/Josh/1/" + n);
+        const t = (edition, n) => v(edition, n).layers.direct.text;
+        assert.match(t("mt/wlc", 1), /servant of Yahweh/);
+        assert.doesNotMatch(t("lxx/swete", 1), /servant of the Lord/);
+        assert.match(t("mt/wlc", 3), /I have given it/);
+        assert.match(t("lxx/swete", 3), /I will give it/);
+        assert.match(t("mt/wlc", 4), /this Lebanon.*Hittites/);
+        assert.match(t("lxx/swete", 4), /Antilebanon/);
+        assert.doesNotMatch(t("lxx/swete", 4), /Hittites/);
+        const bounds = v("lxx/swete", 4);
+        for (const word of bounds.layers.direct.tokens.filter(x => x.surface === "will" || x.surface === "be")) {
+            assert.equal(highlight(bounds, word.id).size, 0);
+        }
+        assert.match(t("mt/wlc", 10), /officers/);
+        assert.match(t("lxx/swete", 10), /scribes/);
+        assert.match(t("mt/wlc", 14), /Moses.*far side of the Jordan/);
+        assert.doesNotMatch(t("lxx/swete", 14), /Moses|Jordan/);
+        assert.match(t("mt/wlc", 17), /Yahweh your God/);
+        assert.match(t("lxx/swete", 17), /the Lord our God/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
