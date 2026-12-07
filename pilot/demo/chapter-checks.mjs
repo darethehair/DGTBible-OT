@@ -3346,6 +3346,23 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(33).layers.direct.text,/for a hundred of silver.*for fifty of silver/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/1Kgs/11/1")) {
+        const r=(ed,no)=>verses.find(x=>x.id===ed+"/1Kgs/11/"+no);
+        const m=n=>correspondence.find(x=>x.mapping_id==="1kgs-11-"+n);
+        const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
+        assert.deepEqual(m(1).mt,[1,2,3].map(n=>"mt/wlc/1Kgs/11/"+n));
+        assert.deepEqual(m(4).lxx,[3,4,5,6,7,8].map(n=>"lxx/swete/1Kgs/11/"+n));
+        assert.match(gr(14).layers.direct.text,/Esrom.*Damasek/);
+        assert.match(mt(23).layers.direct.text,/Rezon/);
+        assert.deepEqual(gr(28).source_tokens.find(t=>t.surface==="ἄνθρωφραγμὸν").components.map(c=>c.surface),["ἄνθρω","φραγμὸν"]);
+        assert.match(mt(32).layers.direct.text,/one tribe/);
+        assert.match(gr(32).layers.direct.text,/two scepters/);
+        assert.match(mt(39).layers.direct.text,/afflict the offspring/);
+        assert.match(gr(39).layers.direct.text,/lasting house/);
+        assert.match(gr(43).layers.direct.text,/father[s].*Ieroboam.*father[s].*Roboam/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
