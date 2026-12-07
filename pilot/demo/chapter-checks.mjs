@@ -1042,6 +1042,21 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(v("lxx/swete", "33").layers.direct.text, /he struck him and his sons/);
     }
 
+    const deuteronomyThree = verses.find(v => v.id === "mt/wlc/Deut/3/1");
+    if (deuteronomyThree) {
+        const v = (edition, ref) => verses.find(row => row.id === edition + "/Deut/3/" + ref);
+        assert.match(deuteronomyThree.layers.direct.text, /Og, the king of Bashan/);
+        assert.match(v("lxx/swete", "1").layers.direct.text, /Gog, the king of Basan/);
+        assert.match(v("mt/wlc", "25").layers.direct.text, /and Lebanon/);
+        assert.match(v("lxx/swete", "25").layers.direct.text, /and Antilibanon/);
+        const fused = v("lxx/swete", "13").source_tokens.find(t => t.surface === "λογιπερίχωρον");
+        assert.deepEqual(fused.components.map(c => c.surface), ["λογι", "περίχωρον"]);
+        for (const n of [8, 16]) {
+            const row = correspondence.find(x => x.mt.includes(v("mt/wlc", String(n)).id));
+            assert.deepEqual(row.lxx, [v("lxx/swete", String(n)).id, v("lxx/swete", String(n + 1)).id]);
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
