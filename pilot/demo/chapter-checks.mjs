@@ -1517,6 +1517,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(ending.layers.direct.text, /\*30|XXXII/);
     }
 
+
+    const deutThirtyTwo = verses.find(v => v.id === "mt/wlc/Deut/32/1");
+    if (deutThirtyTwo) {
+        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/32/" + n);
+        const t = (edition, n) => v(edition, n).layers.direct.text;
+        assert.match(t("mt/wlc", 1), /O heavens/);
+        assert.doesNotMatch(t("lxx/swete", 1), /heavens|XXXII/);
+        assert.match(t("mt/wlc", 8), /sons of Israel/);
+        assert.match(t("lxx/swete", 8), /angels of God/);
+        const m = correspondence.find(x => x.mt.includes("mt/wlc/Deut/32/12"));
+        assert.deepEqual(m.mt, ["mt/wlc/Deut/32/12", "mt/wlc/Deut/32/13"]);
+        assert.deepEqual(m.lxx, ["lxx/swete/Deut/32/12", "lxx/swete/Deut/32/13"]);
+        assert.match(t("mt/wlc", 39), /wounded.*heal/);
+        assert.doesNotMatch(t("lxx/swete", 39), /wounded|heal/);
+        assert.match(t("mt/wlc", 43), /blood of his servants/);
+        assert.match(t("lxx/swete", 43), /heavens.*sons bow down.*blood of his sons/);
+        assert.match(t("mt/wlc", 44), /this song.*Hoshea/);
+        assert.match(t("lxx/swete", 44), /this law.*Iesous/);
+        assert.match(t("mt/wlc", 49), /land of Moab/);
+        assert.equal([...t("lxx/swete", 49).matchAll(/Chanaan/g)].length, 2);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
