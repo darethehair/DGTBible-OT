@@ -1701,6 +1701,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.equal(highlight(last, last.layers.direct.tokens.find(x => x.surface === "sandal").id).size, 0);
     }
 
+
+    const joshSix = verses.find(v => v.id === "mt/wlc/Josh/6/1");
+    if (joshSix) {
+        const v = (edition, n) => verses.find(x => x.id === edition + "/Josh/6/" + n);
+        const t = (edition, n) => v(edition, n).layers.direct.text;
+        assert.equal(v("lxx/swete", 1).source_tokens[0].surface, "VI");
+        assert.deepEqual(v("lxx/swete", 1).source_tokens[0].components, []);
+        assert.doesNotMatch(t("lxx/swete", 1), /Jericho|VI/);
+        for (const ns of [[3, 4, 5], [6, 7, 8, 9]]) {
+            const m = correspondence.find(x => x.mt.includes("mt/wlc/Josh/6/" + ns[0]));
+            assert.deepEqual(m.mt, ns.map(n => "mt/wlc/Josh/6/" + n));
+            assert.deepEqual(m.lxx, ns.map(n => "lxx/swete/Josh/6/" + n));
+        }
+        assert.match(t("mt/wlc", 15), /seven times/);
+        assert.match(t("lxx/swete", 15), /six times/);
+        assert.match(t("lxx/swete", 16), /seventh circuit/);
+        assert.match(t("mt/wlc", 17), /because she hid the messengers/);
+        assert.doesNotMatch(t("lxx/swete", 17), /messengers/);
+        assert.match(t("mt/wlc", 26), /Cursed be the man/);
+        assert.match(t("lxx/swete", 26), /Ozan from Baithel/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
