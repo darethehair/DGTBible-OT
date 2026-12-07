@@ -1938,6 +1938,17 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",34).layers.direct.text, /Iesous named the altar/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Josh/23/1")) {
+        const r = (e,n) => verses.find(x => x.id === e + "/Josh/23/" + n);
+        assert.match(r("lxx/swete",5).layers.direct.text, /wild animals/);
+        assert.doesNotMatch(r("mt/wlc",5).layers.direct.text, /wild animals/);
+        assert.match(r("mt/wlc",13).layers.direct.text, /whip in your sides/);
+        assert.match(r("lxx/swete",13).layers.direct.text, /nails in your heels/);
+        assert.match(r("mt/wlc",16).layers.direct.text, /perish quickly/);
+        assert.doesNotMatch(r("lxx/swete",16).layers.direct.text, /perish/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

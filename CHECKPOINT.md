@@ -703,3 +703,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 34 WLC MT records and 34 native Swete records. The different form of the farewell and plunder notice is mapped as 7–8, and the distinct tribal ordering, geography, theological wording, Achan/Achar statement, and altar naming are retained. Swete names Iesous as the one who named the altar; MT names the sons of Reuben and Gad.
 - Next unfinished translation: **Joshua 23:1**.
+
+### Joshua 23 integrated
+
+- Separately reviewed 16 WLC MT records and 16 native Swete records. The Greek changes several pronouns and tenses, adds wild animals and kings at 23:5, lacks Moses at 23:6, contrasts nails in heels and darts in eyes with the Hebrew whip and thorns, and has a shorter and partly damaged closing warning. Missing Greek wording is not restored from MT.
+- Next unfinished translation: **Joshua 24:1**.
