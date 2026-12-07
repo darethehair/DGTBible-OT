@@ -1,0 +1,16 @@
+diff --git a/pilot/demo/chapter-checks.mjs b/pilot/demo/chapter-checks.mjs
+index 3998402..db1b2d2 100644
+--- a/pilot/demo/chapter-checks.mjs
++++ b/pilot/demo/chapter-checks.mjs
+@@ -995,0 +996,11 @@ export function checkChapterRegressions({ verses, correspondence }) {
++    const numbersThirtyFive = verses.find(v => v.id === "mt/wlc/Num/35/4");
++    if (numbersThirtyFive) {
++        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/35/" + ref);
++        assert.match(numbersThirtyFive.layers.direct.text, /a thousand cubits/);
++        assert.match(v("lxx/swete", "4").layers.direct.text, /two thousand cubits/);
++        assert.match(v("mt/wlc", "32").layers.direct.text, /death of the priest/);
++        assert.match(v("lxx/swete", "32").layers.direct.text, /the high priest dies/);
++        const border = correspondence.find(row => row.mt.includes("mt/wlc/Num/35/10"));
++        assert.deepEqual(border.lxx, ["lxx/swete/Num/35/10", "lxx/swete/Num/35/11"]);
++    }
++
