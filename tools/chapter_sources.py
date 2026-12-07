@@ -67,6 +67,9 @@ def chapter_refs(source_cache, artifacts, book, chapter, corpus):
         if (book, label) == ("1Kgs", "3:1") and not "".join(verse.itertext()).strip():
             # Swete 3:1 has no running text; the marriage account is carried at 2:35c.
             continue
+        if (book, label) == ("1Kgs", "14:1") and "".join(verse.itertext()).strip() == "XIV":
+            # The numbered Swete wrapper contains only the chapter heading, also visible at 13:34.
+            continue
         if book == "1Kgs" and label in {"2:46j", "4:30"} and count == 2:
             paragraphs = verse.findall("./{*}p")
             if not "".join(paragraphs[1].itertext()).strip():

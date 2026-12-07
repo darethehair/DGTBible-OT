@@ -3401,6 +3401,23 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(34).source_tokens.some(t=>t.kind==="punctuation"&&t.surface.trim()==="XIV"));
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/1Kgs/14/1")) {
+        const r=(ed,no)=>verses.find(x=>x.id===ed+"/1Kgs/14/"+no);
+        const m=n=>correspondence.find(x=>x.mapping_id==="1kgs-14-"+n);
+        const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
+        assert.equal(m(1).relation,"unmatched");
+        assert.deepEqual(m(1).mt,Array.from({length:20},(_,i)=>"mt/wlc/1Kgs/14/"+(i+1)));
+        assert.equal(gr(1),undefined);
+        assert.match(mt(21).layers.direct.text,/Naamah/);
+        assert.match(gr(21).layers.direct.text,/Maacham/);
+        assert.match(mt(26).layers.direct.text,/gold shields which Solomon made/);
+        assert.match(gr(26).layers.direct.text,/golden spears which Daueid took/);
+        assert.ok(gr(31).source_tokens.some(t=>t.kind==="punctuation"&&t.surface.trim()==="XV"));
+        for (const [n,id] of [[2,"11PBZ"],[25,"11HBS"]])
+            assert.deepEqual(mt(n).readings.map(x=>x.qere.upstream_id),[id]);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
