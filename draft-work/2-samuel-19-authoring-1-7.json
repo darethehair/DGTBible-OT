@@ -1,0 +1,999 @@
+{
+  "1": {
+    "mt": {
+      "literal": "and|was shaken|the|king|and|he went up|to|upper chamber of|the|gate|and|he wept|and|thus|he said|in|going of|his|son of|my|Absalom|son of|my|son of|my|Absalom|who|would give|dying of|my|I|instead of|you|Absalom|son of|my|son of|my",
+      "direct": "1:And|3:the|4:king|2:was shaken|,|5:and|6:he went up|7:to|+:the~Supplied for English syntax|8:upper chamber of|9:the|10:gate|11:and|12:he wept|.|13:And|16:in|18:he|17:went|,|14:thus|15:he said|:|20:My|19:son|,|21:Absalom|,|23:my|22:son|,|25:my|24:son|,|26:Absalom|!|27,28:If only|31:I|29,30:had died|32:instead of|33:you|!|34:Absalom|,|36:my|35:son|,|38:my|37:son|!",
+      "omit": {},
+      "transliteration": "wa|yirgaz|ha|mmeleḵ|wa|yyaʿal|ʿal|ʿăliyyaṯ|ha|ššaʿar|wa|yyēḇk|wə|ḵōh|ʾāmar|bə|leḵt|ô|bənî|y|ʾavšālôm|bənî|y|ḇənî|y|ʾavšālôm|mî|yittēn|mûṯi|y|ʾănî|ṯaḥtê|ḵā|ʾavšālôm|bənî|y|ḇənî|y"
+    },
+    "lxx": {
+      "literal": "and|was disturbed|the|king|and|he went up|into|the|upper chamber|of the|gate|and|he wept|and|thus|he said|in|the|going|him|son|my|son|my|Abessalom|who|would grant|the|death|my|instead of|you|I|instead of|you|Abessalom|son|my|son|my",
+      "direct": "1:And|3:the|4:king|2:was disturbed|,|5:and|6:he went up|7:into|8:the|9:upper chamber|10:of the|11:gate|12:and|13:he wept|.|14:And|17,18:as|20:he|19:went|,|15:thus|16:he said|:|22:My|21:son|,|24:my|23:son|,|25:Abessalom|!|26:Who|27:would grant|30:my|29:death|31:instead of|32:you|,|33:I|34:instead of|35:you|?|36:Abessalom|,|38:my|37:son|,|40:my|39:son|!",
+      "omit": {
+        "28": "possessive replaces article"
+      },
+      "transliteration": "kai|etarachthē|ho|basileus|kai|anebē|eis|to|hyperōion|tēs|pylēs|kai|eklausen|kai|houtōs|eipen|en|tōi|poreuesthai|auton|Hyie|mou|hyie|mou|Abessalōm|tis|dōiē|ton|thanaton|mou|anti|sou|egō|anti|sou|Abessalōm|hyie|mou|hyie|mou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ταράσσω",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "βασιλεύς",
+          "N.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀναβαίνω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ὑπερῷον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "πύλη",
+          "N.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κλαίω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὕτως",
+          "ADV"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "πορεύομαι",
+          "V.PRES.MID.INF"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "υἱός",
+          "N.VOC.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "υἱός",
+          "N.VOC.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "Ἀβεσσαλώμ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "τις",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "δίδωμι",
+          "V.AOR.ACT.OPT.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "θάνατος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ἀντί",
+          "PREP"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἐγώ",
+          "PRON.NOM.SG.1"
+        ],
+        [
+          "ἀντί",
+          "PREP"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "Ἀβεσσαλώμ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.VOC.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "υἱός",
+          "N.VOC.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ]
+      ],
+      "notes": [
+        "Swete’s native reference is 18:33, paired with WLC 19:1. The Greek lament has its own repetitions, including instead of you twice."
+      ],
+      "source_ref": [
+        18,
+        33,
+        null
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "and|it was told|to|Joab|look|the|king|is weeping|and|mourning|over|Absalom",
+      "direct": "1:And|2:it was told|3:to|4:Joab|:|5:Look|,|6:the|7:king|8:is weeping|9:and|10:mourning|11:over|12:Absalom|.",
+      "omit": {},
+      "transliteration": "wa|yyuggaḏ|lə|yôʾāv|hinnēh|ha|mmeleḵ|bōḵeh|wa|yyiṯʾabbēl|ʿal|ʾaḇšālōm"
+    },
+    "lxx": {
+      "literal": "and|it was reported|to the|Ioab|saying|look|the|king|weeps|and|mourns|over|Abessalom",
+      "direct": "1:And|2:it was reported|3:to|4:Ioab|,|5:saying|:|6:Look|,|7:the|8:king|9:weeps|10:and|11:mourns|12:over|13:Abessalom|.",
+      "omit": {},
+      "transliteration": "Kai|anēngelē|tōi|iōab|legontes|Idou|ho|basileus|klaiei|kai|penthei|epi|Abessalōm",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀναγγέλλω",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Ἰωάβ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.PTCP.NPM"
+        ],
+        [
+          "ἰδού",
+          "FRAGMENT"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "βασιλεύς",
+          "N.NOM.SG.M"
+        ],
+        [
+          "κλαίω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πενθέω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "Ἀβεσσαλώμ",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "source_ref": [
+        19,
+        1,
+        null
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "and|became|the|deliverance|on the|day|the|that|into|mourning|for|all|the|people|for|heard|the|people|on the|day|the|that|to|say|is grieved|the|king|over|son of|his",
+      "direct": "1:And|3:the|4:deliverance|5:on|8:that|6:day|2:became|9:into|10:mourning|11:for|12:all|13:the|14:people|,|15:for|17:the|18:people|16:heard|19:on|22:that|20:day|,|23,24:saying|:|26:The|27:king|25:is grieved|28:over|30:his|29:son|.",
+      "omit": {
+        "7": "Hebrew articles with demonstratives not repeated",
+        "21": "Hebrew articles with demonstratives not repeated"
+      },
+      "transliteration": "wa|təhî|ha|təšuʿā|ba|yyôm|ha|hûʾ|lə|ʾēḇel|lə|ḵol|hā|ʿām|kî|šāmaʿ|hā|ʿām|ba|yyôm|ha|hûʾ|lē|ʾmōr|neʿĕṣaḇ|ha|mmeleḵ|ʿal|bən|ô"
+    },
+    "lxx": {
+      "literal": "and|became|the|deliverance|on|the|day|that|saying|that|is grieving|the|king|over|the|son|his",
+      "direct": "1:And|3:the|4:deliverance|2:came to be|5:on|8:that|7:day|,|9:saying|10:that|:|12:The|13:king|11:is grieving|14:over|17:his|16:son|.",
+      "omit": {
+        "6": "article with demonstrative not repeated",
+        "15": "possessor replaces article"
+      },
+      "transliteration": "kai|egeneto|hē|sōtēria|en|tēi|hēmerai|ekeinēi|legōn|hoti|Lypeitai|ho|basileus|epi|tōi|hyiōi|autou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "σωτήριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "ἡμέρα",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ἐκεῖνος",
+          "DEM.DAT.SG.F"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "λυπέω",
+          "V.PRES.MID-PASS.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "βασιλεύς",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "υἱός",
+          "N.DAT.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "Greek lacks the Hebrew transformation into mourning and the people hearing; it runs from the deliverance clause directly into saying."
+      ],
+      "source_ref": [
+        19,
+        2,
+        null
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "literal": "and|stole away|the|people|on the|day|the|that|to|enter|the|city|as|which|steal away|the|people|the ones|being ashamed|in|fleeing of|them|in the|battle",
+      "direct": "1:And|3:the|4:people|2:stole away|5:on|8:that|6:day|9:to|10:enter|11:the|12:city|13,14:as|16:the|17:people|15:steal away|18:when|+:they are~Supplied for English syntax|19:being ashamed|20:at|22:them|21:fleeing|23:in the|24:battle|.",
+      "omit": {
+        "7": "Hebrew article with demonstrative not repeated"
+      },
+      "transliteration": "wa|yiṯgannēḇ|hā|ʿām|ba|yyôm|ha|hûʾ|lā|ḇôʾ|hā|ʿîr|ka|ʾăšer|yiṯgannēḇ|hā|ʿām|ha|niḵlāmîm|bə|nûsā|m|ba|mmilḥāmāh"
+    },
+    "lxx": {
+      "literal": "and|was slipping away|the|people|on|the|day|that|to the|to enter|into|the|city|just as|they were passing through|steals away|the|people|the ones|being ashamed|in|the|them|fleeing|in|the|battle",
+      "direct": "1:And|3:the|4:people|2:was slipping away|5:on|8:that|7:day|9,10:to enter|11:into|12:the|13:city|,|14:just as|17:the|18:people|19:who are|20:ashamed|21,22:at|23:their|24:fleeing|25:in|26:the|27:battle|15:pass through|16:and steal away|.",
+      "omit": {
+        "6": "article with demonstrative not repeated"
+      },
+      "transliteration": "kai|dieklepteto|ho|laos|en|tēi|hēmerai|ekeinēi|tou|eiselthein|eis|tēn|polin|kathōs|diaeporeueto|kleptetai|ho|laos|hoi|aischynomenoi|en|tōi|autous|pheugein|en|tōi|polemōi",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "διακλέπτω",
+          "V.IMPF.MID-PASS.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "λαός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "ἡμέρα",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ἐκεῖνος",
+          "DEM.DAT.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "εἰσέρχομαι",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "πόλις",
+          "N.ACC.SG.F"
+        ],
+        [
+          "καθώς",
+          "CONJ"
+        ],
+        [
+          "διαπορεύομαι",
+          "V.IMPF.MID-PASS.IND.3SG"
+        ],
+        [
+          "κλέπτω",
+          "V.PRES.MID-PASS.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "λαός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "αἰσχύνομαι",
+          "V.PRES.MID-PASS.PTCP.NOM.PL.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "φεύγω",
+          "V.PRES.ACT.INF"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "πόλεμος",
+          "N.DAT.SG.M"
+        ]
+      ],
+      "notes": [
+        "The Greek comparison contains both passing through and stealing away. Both verbs are preserved."
+      ],
+      "source_ref": [
+        19,
+        3,
+        null
+      ]
+    }
+  },
+  "5": {
+    "mt": {
+      "literal": "and|the|king|covered|~object marker|face of|his|and|cried out|the|king|voice|great|son of|my|Absalom|Absalom|son of|my|son of|my",
+      "direct": "1:And|2:the|3:king|4:covered|7:his|6:face|,|8:and|10:the|11:king|9:cried out|+:with a~Supplied for English syntax|13:loud|12:voice|:|15:My|14:son|,|16:Absalom|!|17:Absalom|,|19:my|18:son|,|21:my|20:son|!",
+      "omit": {
+        "5": "object marker"
+      },
+      "transliteration": "wə|ha|mmeleḵ|lāʾaṭ|ʾeṯ|pānāy|w|wa|yizʿaq|ha|mmeleḵ|qōl|gāḏôl|bənî|y|ʾavšālôm|ʾavšālôm|bənî|y|ḇənî|y"
+    },
+    "lxx": {
+      "literal": "and|the|king|hid|the|face|his|and|cried out|the|king|with voice|loud|saying|son|my|Abessalom|Abessalom|son|my",
+      "direct": "1:And|2:the|3:king|4:hid|7:his|6:face|,|8:and|10:the|11:king|9:cried out|12:with a|13:loud|12:voice|14:saying|:|16:My|15:son|,|17:Abessalom|!|18:Abessalom|,|20:my|19:son|!",
+      "omit": {
+        "5": "possessive replaces article"
+      },
+      "transliteration": "kai|ho|basileus|ekrypsen|to|prosōpon|autou|kai|ekraxen|ho|basileus|phōnēi|megalēi|legōn|Hyie|mou|Abessalōm|Abessalōm|hyie|mou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "βασιλεύς",
+          "N.NOM.SG.M"
+        ],
+        [
+          "κρύπτω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "πρόσωπον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κράζω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "βασιλεύς",
+          "N.NOM.SG.M"
+        ],
+        [
+          "φωνή",
+          "N.DAT.SG.F"
+        ],
+        [
+          "μέγας",
+          "ADJ.DAT.SG.F"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "υἱός",
+          "N.VOC.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "Ἀβεσσαλώμ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "Ἀβεσσαλώμ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.VOC.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ]
+      ],
+      "notes": [
+        "Greek has one my son after the final Abessalom, unlike the two in Hebrew."
+      ],
+      "source_ref": [
+        19,
+        4,
+        null
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "literal": "and|came|Joab|to|the|king|the|house|and|he said|you have shamed|the|day|~object marker|faces of|all|servants of|your|the ones|saving|~object marker|life of|your|the|day|and|~object marker|life of|sons of|your|and|daughters of|your|and|life of|wives of|your|and|life of|concubines of|your",
+      "direct": "1:And|3:Joab|2:came|4:to|5:the|6:king|+:in~Supplied for English syntax|7:the|8:house|,|9:and|10:he said|:|11:You have shamed|12,13:today|+:the~Supplied for English syntax|15:faces of|16:all|18:your|17:servants|,|19:who|20:saved|23:your|22:life|24,25:today|,|26:and|+:the~Supplied for English syntax|28:lives of|30:your|29:sons|31:and|33:your|32:daughters|,|34:and|+:the~Supplied for English syntax|35:lives of|37:your|36:wives|38:and|+:the~Supplied for English syntax|39:lives of|41:your|40:concubines|.",
+      "omit": {
+        "14": "object marker",
+        "21": "object marker",
+        "27": "object marker"
+      },
+      "transliteration": "wa|yyāḇōʾ|yôʾāv|ʾel|ha|mmeleḵ|ha|bāyiṯ|wa|yyōʾmer|hōḇaštā|ha|yyôm|ʾeṯ|pənê|ḵol|ʿăḇāḏe|ḵā|ha|məmalləṭîm|ʾeṯ|nap̄šə|ḵā|ha|yyôm|wə|ʾēṯ|nep̄eš|bāney|ḵā|û|ḇənōṯey|ḵā|wə|nep̄eš|nāšê|ḵā|wə|nep̄eš|pilaḡšê|ḵā"
+    },
+    "lxx": {
+      "literal": "and|went in|Ioar|to|the|king|into|the|house|and|he said|you shamed|today|the|face|of all|the|servants|your|the ones|rescuing|you|today|and|the|life|of the|sons|your|and|of the|daughters|your|and|the|life|of the|wives|your|and|of the|concubines|your",
+      "direct": "1:And|3:Ioar|2:went in|4:to|5:the|6:king|7:into|8:the|9:house|,|10:and|11:he said|:|12:You shamed|13:today|14:the|15:face|16:of all|19:your|18:servants|,|20:who|21:rescued|22:you|23:today|,|24:and|25:the|26:lives|+:of~Supplied for English syntax|29:your|28:sons|30:and|33:your|32:daughters|,|34:and|35:the|36:lives|+:of~Supplied for English syntax|39:your|38:wives|40:and|43:your|42:concubines|.",
+      "omit": {
+        "17": "possessives replace articles",
+        "27": "possessives replace articles",
+        "31": "possessives replace articles",
+        "37": "possessives replace articles",
+        "41": "possessives replace articles"
+      },
+      "transliteration": "kai|eisēlthen|Iōar|pros|ton|basilea|eis|ton|oikon|kai|eipen|Kat´gschynas|sēmeron|to|prosōpon|pantōn|tōn|doulōn|sou|tōn|exairoumenōn|se|sēmeron|kai|tēn|psychēn|tōn|hyiōn|sou|kai|tōn|thygaterōn|sou|kai|tēn|psychēn|tōn|gynakiōn|sou|kai|tōn|pallakōn|sou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰσέρχομαι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "Ἰωάρ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "βασιλεύς",
+          "N.ACC.SG.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "καταισχύνω",
+          "V.AOR.ACT.IND.2SG"
+        ],
+        [
+          "σήμερον",
+          "ADV"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "πρόσωπον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "πᾶς",
+          "ADJ.GEN.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "δοῦλος",
+          "N.GEN.PL.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἐξαιρέω",
+          "V.PRES.MID-PASS.PTCP.GEN.PL.M"
+        ],
+        [
+          "σύ",
+          "PRON.ACC.SG.2"
+        ],
+        [
+          "σήμερον",
+          "ADV"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ψυχή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "υἱός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "θυγάτηρ",
+          "N.GEN.PL.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ψυχή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "γυνή",
+          "N.GEN.PL.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "παλλακή",
+          "N.GEN.PL.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ]
+      ],
+      "notes": [
+        "Ioar retains the pinned form. The Hebrew enumerates a separate life for the concubines; Greek coordinates them under the wives’ life expression."
+      ],
+      "source_ref": [
+        19,
+        5,
+        null
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "literal": "to|love|~object marker|those hating|you|and|to|hate|~object marker|those loving|you|for|you have declared|the|day|that|there are not|to|you|commanders|and|servants|for|I know|the|day|that|not|Absalom|alive|and|all of|us|the|day|dead|that|then|was acceptable|in|eyes of|your",
+      "direct": "1,2:By loving|4:those hating|5:you|6:and|7,8:hating|10:those loving|11:you|,|12:for|13:you have declared|14,15:today|16:that|17,18,19:you have no regard for|20:commanders|21:and|22:servants|.|23:For|24:I know|25,26:today|27:that|28:if|29:Absalom|+:were~Supplied for English syntax|30:alive|31:and|32:all of|33:us|+:were~Supplied for English syntax|34,35:today|36:dead|,|37:that|38:then|39:would be acceptable|40:in|42:your|41:eyes|.",
+      "omit": {
+        "3": "object marker",
+        "9": "object marker"
+      },
+      "transliteration": "lə|ʾahăḇāh|ʾeṯ|śōnəʾê|ḵā|wə|li|śənōʾ|ʾeṯ|ʾōhăḇê|ḵā|kî|higgaḏtā|ha|yyôm|kî|ʾên|lə|ḵā|śārîm|wa|ʿăḇāḏîm|kî|yāḏaʿtî|ha|yyôm|kî|lōʾ|ʾavšālôm|ḥay|wə|ḵullā|nū|ha|yyôm|mēṯîm|kî|ʾāz|yāšār|bə|ʿênê|ḵā",
+      "notes": [
+        "The written negative and the separate oral conditional remain distinct; Direct follows the oral conditional."
+      ],
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "for the|to love|the ones|hating|you|and|to hate|the ones|loving|you|and|you reported|today|that|not|there are|the|leaders|your|nor|servants|for|I know|today|that|if|Abessalom|was alive|all|we|today|dead|that|then|the|right|was|in|eyes|your",
+      "direct": "1,2:By loving|3,4:those who hate|5:you|6:and|7:hating|8,9:those who love|10:you|,|11:and|12:you declared|13:today|14:that|15,16:there are no|19:your|18:leaders|20:nor|21:servants|.|22:For|23:I know|24:today|25:that|26:if|27:Abessalom|28:was alive|+:and~Supplied for English syntax|29:all|30:we|+:were~Supplied for English syntax|31:today|32:dead|,|33:that|34:then|37:would be|35,36:right|38:in|40:your|39:eyes|.",
+      "omit": {
+        "17": "possessive replaces article"
+      },
+      "transliteration": "tou|agapain|tous|misountas|se|kai|misein|tous|agapōntas|se|kai|anēngeilas|sēmeron|hoti|ouk|eisin|hoi|archontes|sou|oude|paides|hoti|egnōka|sēmeron|hoti|ei|Abessalōm|ezē|pantes|hēmeis|sēmeron|nekroi|hoti|tote|to|euthes|ēn|en|ophthalmois|sou",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ἀγαπάω",
+          "V.PRES.ACT.INF"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "μισέω",
+          "V.PRES.ACT.PTCP.ACC.PL.M"
+        ],
+        [
+          "σύ",
+          "PRON.ACC.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "μισέω",
+          "V.PRES.ACT.INF"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "ἀγαπάω",
+          "V.PRES.ACT.PTCP.ACC.PL.M"
+        ],
+        [
+          "σύ",
+          "PRON.ACC.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀναγγέλλω",
+          "V.AOR.ACT.IND.2SG"
+        ],
+        [
+          "σήμερον",
+          "ADV"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ἄρχων",
+          "N.NOM.PL.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "οὐδέ",
+          "CONJ"
+        ],
+        [
+          "παῖς",
+          "N.NOM.PL.M"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "γινώσκω",
+          "V.PERF.ACT.IND.1SG"
+        ],
+        [
+          "σήμερον",
+          "ADV"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "εἰ",
+          "CONJ"
+        ],
+        [
+          "Ἀβεσσαλώμ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ζάω",
+          "V.IMPF.ACT.IND.3SG"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "ἡμεῖς",
+          "PRON.NOM.PL.1"
+        ],
+        [
+          "σήμερον",
+          "ADV"
+        ],
+        [
+          "νεκρός",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "τότε",
+          "ADV"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "εὐθύς",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "εἰμί",
+          "V.IMPF.ACT.IND.3SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὀφθαλμός",
+          "N.DAT.PL.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ]
+      ],
+      "source_ref": [
+        19,
+        6,
+        null
+      ]
+    }
+  }
+}
