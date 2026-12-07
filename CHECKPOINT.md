@@ -1002,3 +1002,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 27 WLC and 27 native Swete 2 Kingdoms records. The Greek transition overlaps the end of 1 Kingdoms but is not combined across books. Preserved the truncated opening name, both versions of the messenger’s report, the separate Greek lament variants and repetitions, and the Hebrew word bow, which is not present in Greek 1:18.
 - Next unfinished translation: **2 Samuel 2:1**.
+
+### 2 Samuel 2 integrated
+
+- Separately reviewed 32 WLC and 33 native Swete records. Both native paragraphs of Greek 2:4 are represented separately. Kept the different names in Ish Bosheth’s realm, the pool versus spring and the two place-name readings, Swete’s split speech at 2:22–23, and the transition before the Greek heading at the close of 2:32.
+- Next unfinished translation: **2 Samuel 3:1**.

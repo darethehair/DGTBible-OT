@@ -2824,6 +2824,20 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",24).layers.direct.text,/weep, weep/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Sam/2/1")) {
+        const r = (ed,n) => verses.find(x => x.id === ed + "/2Sam/2/" + n);
+        const p4=correspondence.find(x=>x.mt.includes("mt/wlc/2Sam/2/4"));
+        assert.deepEqual(p4.lxx,["lxx/swete/2Sam/2/4/p1","lxx/swete/2Sam/2/4/p2"]);
+        assert.match(r("lxx/swete","4/p1").layers.direct.text,/reign over the house/);
+        assert.match(r("lxx/swete","4/p2").layers.direct.text,/buried Saoul/);
+        assert.deepEqual(r("lxx/swete",7).source_tokens.find(t=>t.surface==="κραταιουαἱ").components.map(c=>c.surface),["κραταιου","αἱ"]);
+        assert.deepEqual(r("lxx/swete",14).source_tokens.find(t=>t.surface==="παιξάἡμῶν").components.map(c=>c.surface),["παιξά","ἡμῶν"]);
+        assert.match(r("mt/wlc",16).layers.direct.text,/Field of the flints/);
+        assert.match(r("lxx/swete",16).layers.direct.text,/Portion of the plotters/);
+        assert.match(r("lxx/swete",32).layers.direct.text,/for a long time between/);
+        assert.ok(r("lxx/swete",32).source_tokens.some(t=>t.kind==="punctuation" && t.surface.trim()==="III"));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
