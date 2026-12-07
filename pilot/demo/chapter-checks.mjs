@@ -2525,6 +2525,22 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(end.lxx,["lxx/swete/1Sam/13/21"]);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Sam/14/1")) {
+        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/14/" + n);
+        assert.match(r("mt/wlc",18).layers.direct.text,/ark of God/);
+        assert.match(r("lxx/swete",18).layers.direct.text,/ephoud/);
+        assert.match(r("mt/wlc",41).layers.direct.text,/Give wholeness/);
+        assert.match(r("lxx/swete",41).layers.direct.text,/give clear signs/);
+        assert.match(r("lxx/swete",41).layers.direct.text,/give indeed holiness/);
+        assert.match(r("mt/wlc",45).layers.direct.text,/redeemed Jonathan/);
+        assert.match(r("lxx/swete",45).layers.direct.text,/prayed for Ionathan/);
+        assert.deepEqual(r("lxx/swete",4).source_tokens.find(t=>t.surface==="καὶὄνοματ").components.map(c=>c.surface),["καὶ","ὄνομα","τ"]);
+        assert.deepEqual(r("lxx/swete",48).source_tokens.find(t=>t.surface==="ἐπάταξεντὸν").components.map(c=>c.surface),["ἐπάταξεν","τὸν"]);
+        const end=correspondence.find(x=>x.mt.includes("mt/wlc/1Sam/14/52"));
+        assert.deepEqual(end.mt,[51,52].map(n=>"mt/wlc/1Sam/14/"+n));
+        assert.deepEqual(end.lxx,["lxx/swete/1Sam/14/51"]);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
