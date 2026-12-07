@@ -3383,6 +3383,24 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.deepEqual(mt(n).readings.map(x=>x.qere.upstream_id),[id]);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/1Kgs/13/1")) {
+        const r=(ed,no)=>verses.find(x=>x.id===ed+"/1Kgs/13/"+no);
+        const m=n=>correspondence.find(x=>x.mapping_id==="1kgs-13-"+n);
+        const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
+        assert.match(mt(2).layers.direct.text,/Altar, altar.*Josiah/);
+        assert.match(gr(2).layers.direct.text,/Altar, altar.*Ioseias/);
+        assert.deepEqual(gr(16).source_tokens.find(t=>t.surface==="ἐπιτῷ").components.map(c=>c.surface),["ἐπι","τῷ"]);
+        assert.equal((gr(17).layers.direct.text.match(/drink water/g)||[]).length,2);
+        assert.match(gr(23).layers.direct.text,/a lion found him/);
+        assert.match(mt(23).layers.direct.text,/saddled the donkey/);
+        assert.deepEqual(m(26).mt,[26,27].map(n=>"mt/wlc/1Kgs/13/"+n));
+        assert.equal(m(26).relation,"partial");
+        assert.equal(gr(27),undefined);
+        assert.match(gr(31).layers.direct.text,/my bones may be preserved/);
+        assert.ok(gr(34).source_tokens.some(t=>t.kind==="punctuation"&&t.surface.trim()==="XIV"));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
