@@ -1027,3 +1027,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 23 WLC and 23 native Swete records. Preserved the different assembly totals, the wording of the ark procession and Uzza’s death, the Greek reading Tyre, the six Hebrew steps versus seven Greek dancing groups, and the differences in the garment, food and closing speech. The missing Greek noun at 6:15 is marked supplied in Direct English and is unhighlighted.
 - Next unfinished translation: **2 Samuel 7:1**.
+
+### 2 Samuel 7 integrated
+
+- Separately reviewed 29 WLC and 29 native Swete records. Kept the distinct statements about house-building at 7:5 and 7:11, the spoken promise, the different pronouns and gaps, and the Greek’s shorter name petition at 7:26. Two joined Greek source surfaces retain separate lexical components.
+- Next unfinished translation: **2 Samuel 8:1**.
