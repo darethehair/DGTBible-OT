@@ -242,7 +242,7 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             # Pinned print marker or chapter heading, separate from the running words.
             words.append((None, None, [(" " + chunk if words else chunk, None, None)], None))
             continue
-        if (book, chapter, number, chunk) in {("1Kgs", 4, 33, "V"), ("1Kgs", 5, 17, "VI"), ("1Kgs", 7, 20, "Β"), ("1Kgs", 10, 23, "(17b-19)"), ("1Kgs", 10, 24, "(21)")}:
+        if (book, chapter, number, chunk) in {("1Kgs", 4, 33, "V"), ("1Kgs", 5, 17, "VI"), ("1Kgs", 7, 20, "Β"), ("1Kgs", 10, 23, "(17b-19)"), ("1Kgs", 10, 24, "(21)"), ("1Kgs", 13, 34, "XIV")}:
             # Pinned chapter markers remain visible in the source but unlinked.
             words.append((None, None, [(" " + chunk if words else chunk, None, None)], None))
             continue
