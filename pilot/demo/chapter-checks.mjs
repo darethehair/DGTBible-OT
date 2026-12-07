@@ -2654,6 +2654,23 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(ending.lxx,[42,43].map(n=>"lxx/swete/1Sam/20/"+n));
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Sam/21/1")) {
+        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/21/" + n);
+        const first=correspondence.find(x=>x.mt.includes("mt/wlc/1Sam/21/1"));
+        assert.equal(first.relation,"unmatched");
+        assert.deepEqual(first.lxx,[]);
+        assert.match(first.provenance,/20:43/);
+        for (let n=2; n<=16; n++) {
+            const row=correspondence.find(x=>x.mt.includes("mt/wlc/1Sam/21/"+n));
+            assert.deepEqual(row.lxx,["lxx/swete/1Sam/21/"+(n-1)]);
+        }
+        assert.match(r("mt/wlc",2).layers.direct.text,/Nob.*Ahimelech/);
+        assert.match(r("lxx/swete",1).layers.direct.text,/Noma.*Abimelech/);
+        assert.match(r("mt/wlc",8).layers.direct.text,/Doeg the Edomite/);
+        assert.match(r("lxx/swete",7).layers.direct.text,/Doek the Syrian.*mules/);
+        assert.match(r("lxx/swete",13).layers.direct.text,/drumming/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

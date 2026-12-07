@@ -941,3 +941,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 42 WLC and 43 native Swete records. Preserved the different meal plans, oath language, references to the stone or Ergab, and the wording of the covenant. Native Swete 20:43 is retained with the closing correspondence; it corresponds to the transition in MT 21:1. The compound correspondence groups for 20:14–16, 20:25–26, and 20:37–38 retain both traditions’ native records.
 - Next unfinished translation: **1 Samuel 21:1**.
+
+### 1 Samuel 21 integrated
+
+- Separately reviewed 16 WLC and 15 native Swete records. MT 21:1 is shown alone in this chapter because its parallel is already preserved at native Swete 20:43. MT 21:2–16 correspond to native Swete 21:1–15. Kept the different names of the town and priest, Doeg the Edomite and the shepherds versus Doek the Syrian and the mules, and Swete’s additional details at Gath.
+- Next unfinished translation: **1 Samuel 22:1**.
