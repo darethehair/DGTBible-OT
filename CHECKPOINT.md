@@ -779,3 +779,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 25 WLC MT and 25 native Swete Alexandrinus records. Swete has iron rather than razor, uses holy one rather than repeating Nazirite in the woman’s report, and reads commanded him in 13:14 where MT has commanded her. At that exact WLC occurrence the importer retains the unnumbered object suffix independently, without changing the source or its pin. Greek 13:25 has go out with him and begins the following narrative before native 14:1; the original numbering is retained.
 - Next unfinished translation: **Judges 14:1**.
+
+### Judges 14 integrated
+
+- Separately reviewed 20 WLC MT and 20 native Swete Alexandrinus records. The Greek opens with the destination completing native 13:25, and its riddle introduction is at the end of 14:11 rather than the start of Hebrew 14:12. Swete gives the lion’s mouth rather than body, the fourth rather than seventh day of the demand, and before sunrise rather than before sunset. Its incomplete and repeated riddle lines remain as printed. Greek 14:20 begins the following narrative before the native chapter marker.
+- Next unfinished translation: **Judges 15:1**.
