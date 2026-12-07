@@ -794,3 +794,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 31 WLC MT and 31 native Swete Alexandrinus records. Greek includes an explicit announcement to the Gazaites, fuller weaving dialogue in 16:13–14, and the missing razor and strength nouns at 16:17. It says wounded rather than slain in 16:24, adds that the captors struck him in 16:25, and gives about seven hundred on the roof rather than Hebrew about three thousand. The two accounts retain their separate wording and native references.
 - Next unfinished translation: **Judges 17:1**.
+
+### Judges 17 integrated
+
+- Separately reviewed 13 WLC MT and 13 native Swete Alexandrinus records. The departure of the Levite closes MT 17:10 but opens Greek 17:11, preserved in a span. Greek lacks the amount at 17:4 and the hand of the Levite at 17:12; its per day at 17:10 is explicit, while MT reads for the days. The idiom of filling the hand remains where written.
+- Next unfinished translation: **Judges 18:1**.
