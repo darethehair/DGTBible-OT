@@ -2883,6 +2883,20 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",25).layers.direct.text,/Gabaon.*Gazera/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Sam/6/1")) {
+        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Sam/6/"+n);
+        assert.match(r("mt/wlc",1).layers.direct.text,/thirty thousand/);
+        assert.match(r("lxx/swete",1).layers.direct.text,/about seventy thousand/);
+        assert.match(r("lxx/swete",9).layers.direct.text,/ark of Tyre/);
+        assert.match(r("mt/wlc",13).layers.direct.text,/six steps/);
+        assert.match(r("lxx/swete",13).layers.direct.text,/seven bands of dancers/);
+        const v=r("lxx/swete",15), ark=v.layers.direct.tokens.find(t=>t.surface==="ark");
+        assert.ok(ark);
+        assert.deepEqual(v.edges.filter(e=>e.target_layer==="direct" && e.target_ids.includes(ark.id)).map(e=>[e.relation,e.source_ids]),[["supplied",[]]]);
+        assert.match(r("mt/wlc",22).layers.direct.text,/in my eyes/);
+        assert.match(r("lxx/swete",22).layers.direct.text,/in your eyes/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

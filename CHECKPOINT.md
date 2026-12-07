@@ -1022,3 +1022,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 25 WLC and 25 native Swete records. Preserved the Hebrew written forms and linked Qere, the distinct wording at the taking of Zion, the longer Greek name list, the two battle accounts’ native place names, and the Greek fragments without harmonization. Kept separate links for the printed fragments of craftsmen.
 - Next unfinished translation: **2 Samuel 6:1**.
+
+### 2 Samuel 6 integrated
+
+- Separately reviewed 23 WLC and 23 native Swete records. Preserved the different assembly totals, the wording of the ark procession and Uzza’s death, the Greek reading Tyre, the six Hebrew steps versus seven Greek dancing groups, and the differences in the garment, food and closing speech. The missing Greek noun at 6:15 is marked supplied in Direct English and is unhighlighted.
+- Next unfinished translation: **2 Samuel 7:1**.
