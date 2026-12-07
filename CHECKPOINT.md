@@ -784,3 +784,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 20 WLC MT and 20 native Swete Alexandrinus records. The Greek opens with the destination completing native 13:25, and its riddle introduction is at the end of 14:11 rather than the start of Hebrew 14:12. Swete gives the lion’s mouth rather than body, the fourth rather than seventh day of the demand, and before sunrise rather than before sunset. Its incomplete and repeated riddle lines remain as printed. Greek 14:20 begins the following narrative before the native chapter marker.
 - Next unfinished translation: **Judges 15:1**.
+
+### Judges 15 integrated
+
+- Separately reviewed 20 WLC MT and 20 native Swete Alexandrinus records. Swete opens where its preceding native verse leaves off, has ordinary cords instead of new ropes, and describes the jawbone as cast aside rather than fresh. Hebrew’s donkey/heap wordplay is retained and Greek’s doubled wipe-out wording stands on its own. Greek’s different place names and missing verb in 15:20 are not repaired from Hebrew.
+- Next unfinished translation: **Judges 16:1**.
