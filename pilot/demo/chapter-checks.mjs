@@ -2413,6 +2413,19 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(g12.layers.direct.text,/heaven|VI/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Sam/6/1")) {
+        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/6/" + n);
+        assert.match(r("mt/wlc",1).layers.direct.text,/seven months/);
+        assert.doesNotMatch(r("lxx/swete",1).layers.direct.text,/seven/);
+        assert.match(r("lxx/swete",1).layers.direct.text,/swarmed with mice/);
+        assert.match(r("lxx/swete",7).layers.direct.text,/first calves/);
+        assert.match(r("mt/wlc",12).layers.direct.text,/lowed/);
+        assert.match(r("lxx/swete",12).layers.direct.text,/grew tired/);
+        assert.match(r("mt/wlc",19).layers.direct.text,/seventy men, fifty thousand men/);
+        assert.match(r("lxx/swete",19).layers.direct.text,/seventy men and thousands of men/);
+        assert.ok(r("lxx/swete",21).source_tokens.some(t=>t.surface.trim()==="VII" && t.kind==="punctuation"));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -866,3 +866,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 12 WLC and 12 native Swete records. Preserved the independent versions of Dagon’s fall, the Greek naming of the afflicted body part and mice, native spelling of the uncertain readings in 5:4 and 5:6, Ekron versus Askalon, and the Greek’s unfinished end in 5:12. The printed B and VI markers have no lexical links.
 - Next unfinished translation: **1 Samuel 6:1**.
+
+### 1 Samuel 6 integrated
+
+- Separately reviewed 21 WLC and 21 Swete records. Kept each witness’s failing or complete phrases, the cows’ distinct descriptions and actions, the different names at the field and destination, Abel versus the great stone, the native order and wording of the two numbers, and the Greek’s interrupted close at 6:21. The repeated printed VII is a heading, not a lexical element.
+- Next unfinished translation: **1 Samuel 7:1**.

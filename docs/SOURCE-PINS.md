@@ -71,3 +71,5 @@ The WLC source is `wlc/1Sam.xml` from the existing immutable OSHB revision `db6c
 The duplicated chapter numeral II at the start of Swete 1 Kingdoms 2:1 is retained as a source heading, never an English word. Its distinct counterpart in native 1:28 paragraph 2 remains preserved there.
 
 Swete 1 Kingdoms 5:8 retains the printed B marker outside the lexical layers. The VI at the close of 5:12 and repeated at 6:1 is the chapter heading, not a counted or translated word. The pinned Greek stops after the article in 5:12 and begins 6:1 with “months”; neither missing expression is reconstructed from the apparatus.
+
+Swete 1 Kingdoms 6:21 and 7:1 retain the repeated printed chapter heading VII as nonlexical. Greek 6:21 ends with the fragment ἀνα- before the marker; the missing end of the request is not taken from the other edition.

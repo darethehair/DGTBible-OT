@@ -185,6 +185,8 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         heading = "IV"
     if book == "1Sam" and (chapter, number) == (2, 1):
         heading = "II"
+    if book == "1Sam" and (chapter, number) == (7, 1):
+        heading = "VII"
     for chunk in text.split():
         if heading and chunk.startswith(heading):
             words.append((None, None, [(heading, None, None)], None))
@@ -206,7 +208,7 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             words.append((None, None, [(chunk, None, None)], None))
             continue
         if (book, chapter, number, chunk) in {("Josh", 5, 15, "VI"), ("Josh", 6, 1, "VI"),
-                                             ("1Sam", 5, 8, "B"), ("1Sam", 5, 12, "VI"), ("1Sam", 6, 1, "VI")}:
+                                             ("1Sam", 5, 8, "B"), ("1Sam", 5, 12, "VI"), ("1Sam", 6, 1, "VI"), ("1Sam", 6, 21, "VII")}:
             # Pinned print marker or chapter heading, separate from the running words.
             words.append((None, None, [(" " + chunk if words else chunk, None, None)], None))
             continue
