@@ -213,6 +213,8 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         heading = {"46a": "K", "46j": "κ"}[number]
     if (book, chapter, number) == ("1Kgs", 5, 1):
         heading = "V"
+    if (book, chapter, number) == ("1Kgs", 6, 1):
+        heading = "VI"
     for chunk in text.split():
         if heading and chunk.startswith(heading):
             words.append((None, None, [(heading, None, None)], None))
