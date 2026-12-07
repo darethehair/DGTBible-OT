@@ -106,7 +106,7 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
               and (element.text or "").strip() ==
               "Suspended letter(s). Shown as suspended letters without a superscript note number."):
             continue  # Typography annotation; the suspended letter remains in the word above.
-        elif (book in {"Deut", "Judg"} and element.tag.endswith("}note") and not list(element)
+        elif (book in {"Deut", "Judg", "Ruth"} and element.tag.endswith("}note") and not list(element)
               and (element.get("n"), (element.text or "").strip()) in {
                   ("P", "We read the punctuation in L differently from BHQ."),
                   ("Q", "Marks a place where we agree with BHQ against BHS in reading L."),
@@ -115,6 +115,10 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                   ("y", "Yathir readings in L which we have designated as Qeres when both Dothan and BHS list a Qere."),
               }):
             continue  # OSHB editorial metadata, separate from the pinned running text.
+        elif ((book, chapter, number) == ("Ruth", 3, 4) and element.tag.endswith("}note")
+              and not list(element) and element.get("n") == "V"
+              and (element.text or "").strip() == "We read one or more vowels in L differently from BHQ."):
+            continue  # OSHB editorial vowel annotation, not part of the running verse.
         elif element.tag.endswith("}note") and element.get("n") in {"1", "4", "a", "c", "k", "n", "p", "q", "v"}:
             continue
         elif element.tag.endswith("}note") and re.fullmatch(r"KJV:" + re.escape(book) + r"\.\d+\.\d+", element.text or ""):
