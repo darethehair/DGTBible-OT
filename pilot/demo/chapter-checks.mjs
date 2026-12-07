@@ -993,6 +993,17 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(fused.components.map(c => c.surface), ["κατακληρονο", "ὑμῖν"]);
     }
 
+    const numbersThirtyFive = verses.find(v => v.id === "mt/wlc/Num/35/4");
+    if (numbersThirtyFive) {
+        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/35/" + ref);
+        assert.match(numbersThirtyFive.layers.direct.text, /a thousand cubits/);
+        assert.match(v("lxx/swete", "4").layers.direct.text, /two thousand cubits/);
+        assert.match(v("mt/wlc", "32").layers.direct.text, /death of the priest/);
+        assert.match(v("lxx/swete", "32").layers.direct.text, /the high priest dies/);
+        const border = correspondence.find(row => row.mt.includes("mt/wlc/Num/35/10"));
+        assert.deepEqual(border.lxx, ["lxx/swete/Num/35/10", "lxx/swete/Num/35/11"]);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
