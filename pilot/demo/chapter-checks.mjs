@@ -2352,6 +2352,24 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(pair.lxx,[26,27].map(n=>"lxx/swete/1Sam/1/"+n));
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Sam/2/1")) {
+        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/2/" + n);
+        const g1 = r("lxx/swete",1);
+        assert.match(g1.source_text,/^II/);
+        assert.doesNotMatch(g1.layers.direct.text,/Hannah prayed/);
+        assert.match(r("mt/wlc",7).layers.direct.text,/makes poor and makes rich/);
+        assert.match(r("lxx/swete",7).layers.direct.text,/puts to death and makes alive/);
+        assert.match(r("lxx/swete",10).layers.direct.text,/wise one boast/);
+        assert.match(r("lxx/swete",10).layers.direct.text,/our kings/);
+        assert.match(r("mt/wlc",10).layers.direct.text,/his king/);
+        const pair = correspondence.find(x => x.mt.includes("mt/wlc/1Sam/2/12"));
+        assert.deepEqual(pair.lxx,[12,13].map(n=>"lxx/swete/1Sam/2/"+n));
+        assert.match(r("mt/wlc",16).layers.direct.text,/by force/);
+        assert.doesNotMatch(r("lxx/swete",16).layers.direct.text,/by force/);
+        assert.match(r("mt/wlc",32).layers.direct.text,/your house/);
+        assert.match(r("lxx/swete",32).layers.direct.text,/my house/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -846,3 +846,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Locked and attributed both 1 Samuel source files. Separately reviewed 28 WLC records and 29 native Swete records, including the second paragraph of 1:28, which is only the heading II. Kept the distinct genealogies, the Greek abstinence clause in Hannah’s vow, the respective offerings at 1:24, and the Greek lexical and supplied-word gaps. Greek 1:21 links Selom and the article independently within their fused original token; a native span preserves the Greek prayer wording over 1:26–27.
 - Next unfinished translation: **1 Samuel 2:1**.
+
+### 1 Samuel 2 integrated
+
+- Separately reviewed all 36 MT and 36 Swete records. Preserved the independent witnesses of Hannah’s prayer, including the repeated Greek line at 2:7 and the longer Greek passage at 2:10, native custom span 2:12–13, distinct and incomplete sacrifice instructions, and the differences in Eli’s warning and the prophet’s address. The attached II is a heading, not a word.
+- Next unfinished translation: **1 Samuel 3:1**.
