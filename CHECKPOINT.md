@@ -1227,3 +1227,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 29 Hebrew WLC records in native chapter 21 and 27 Swete records in native chapter 20. WLC 21:11–12 remain unmatched and Swete 20:10 preserves its abbreviated instruction. Kept the palace versus threshing floor, Naboth’s identity, the euphemistic “blessed” behind the accusation, the Greek additions and different placement of Ahab’s fasting, the Jezreel versus Israel location, and the three Hebrew written/oral readings.
 - Next unfinished translation: **1 Kings 22:1**.
+
+### 1 Kings complete as reviewed pilot drafts
+
+- Chapter 22 was separately reviewed in both witnesses: 54 Hebrew WLC and 50 native Swete records. Preserved the prophecy and disputed speech’s independent Greek boundaries, the differing description of the wounded king, the washing and bathing details, the Hebrew written/oral pairs at 22:13 and 22:49, the unmatched WLC 22:47–50, and Swete’s closing Moab sentence. The narrow importer guard excludes the WLC 22:44 KJV reference note from running text, not an original word.
+- Whole-book coverage: 817 WLC and 827 Swete running-text records, with every native occurrence represented exactly once in the correspondence. The Greek order around Naboth and the war chapters stays independent, and the Hebrew and Greek chapter and verse labels are not changed. Pilot drafts only, not formal certification.
+- Next unfinished translation: **2 Kings 1:1**, after verifying the live Pages deployment for the final 1 Kings commit and recording the 2 Kings source pins.
