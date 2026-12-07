@@ -20,9 +20,10 @@ async function lookup(ref){
  return result(pages);
 }
 const options={name:'Leningrad Codex',credits:[
- ['Charles W. Loder · Leningrad Codex TEI (MIT)','https://github.com/charlesLoder/leningrad-codex-tei'],
- ['Masoretica HTR · Idan Dershowitz','https://www.masoretica.org/htr/leningrad/'],
- ['Photographs: Bruce and Kenneth Zuckerman, West Semitic Research / ABMC · Internet Archive','https://archive.org/details/Leningrad_Codex_Color_Images']
+ ['Leningrad Codex TEI (MIT)','https://github.com/charlesLoder/leningrad-codex-tei'],
+ ['Masoretica HTR','https://www.masoretica.org/htr/leningrad/'],
+ ['Photographs: West Semitic Research / ABMC · Internet Archive','https://archive.org/details/Leningrad_Codex_Color_Images'],
+ ['Full credits','https://github.com/darethehair/DGTBible-OT/blob/main/docs/OT-MANUSCRIPTS.md']
 ]};
 const active=new Map();
 export function syncManuscripts(sections,enabled,refFor){
