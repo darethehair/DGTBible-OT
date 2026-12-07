@@ -3272,6 +3272,23 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.deepEqual(mt(r).readings.map(x=>x.qere.upstream_id),[id]);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Kgs/7/1")) {
+        const r=(ed,no)=>verses.find(x=>x.id===ed+"/1Kgs/7/"+no);
+        const m=n=>correspondence.find(x=>x.mapping_id==="1kgs-7-"+n);
+        const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
+        assert.equal(m(1).relation,"unmatched");
+        assert.deepEqual(m(1).mt,Array.from({length:12},(_,i)=>"mt/wlc/1Kgs/7/"+(i+1)));
+        assert.deepEqual(m(51).lxx,Array.from({length:14},(_,i)=>"lxx/swete/1Kgs/7/"+(i+37)));
+        assert.match(mt(21).layers.direct.text,/Jachin.*Boaz/);
+        assert.match(gr(7).layers.direct.text,/Iachoum.*Balaz/);
+        assert.match(gr(10).layers.direct.text,/thirty and three cubits/);
+        assert.match(mt(23).layers.direct.text,/line of thirty cubits/);
+        assert.deepEqual(gr(3).source_tokens.find(t=>t.surface==="αὐτόν,τὸ").components.map(c=>c.surface),["αὐτόν,","τὸ"]);
+        assert.ok(gr(20).source_tokens.some(t=>t.kind==="punctuation"&&t.surface.trim()==="Β"));
+        for (const [r,id] of [[20,"11wu9"],[23,"11kSN"],[36,"11GoM"],[45,"114qA"]])
+            assert.deepEqual(mt(r).readings.map(x=>x.qere.upstream_id),[id]);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
