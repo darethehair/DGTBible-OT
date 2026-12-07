@@ -739,3 +739,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed the Song of Deborah in all 31 WLC MT and 31 native Swete Alexandrinus records. The exhortation to recount spans 5:10–11 across edition-specific verse breaks. Greek alone has mighty ones at 5:7, the tribunal at 5:10, messengers at 5:16, and the mercy expression at 5:30. Both editions' repetitions, divergent images, and uncertainties remain explicit rather than being harmonized.
 - Next unfinished translation: **Judges 6:1**.
+
+### Judges 6 integrated
+
+- Separately reviewed 40 WLC MT and 40 native Swete Alexandrinus records. The encampment, the cry to the Lord, and the sending declaration occur at different verse breaks and remain mapped in spans 3–4, 6–7, and 14–15. Swete has the messenger as speaker in places where MT names Yahweh; it omits the sign at 6:17, names Gideon son of Ioas instead of Joash at 6:31, and describes the spirit empowering rather than clothing Gideon at 6:34. The Greek 6:40 ends without the ground-dew clause. Defective printed forms and the non-narrative chapter marker are preserved without importing Hebrew readings.
+- Next unfinished translation: **Judges 7:1**.
