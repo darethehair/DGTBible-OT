@@ -1139,6 +1139,22 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(v("lxx/swete", 19).layers.direct.text, /bow down/);
     }
 
+    const deutNine = verses.find(v => v.id === "mt/wlc/Deut/9/4");
+    if (deutNine) {
+        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/9/" + n);
+        assert.match(deutNine.layers.direct.text, /wickedness/);
+        assert.doesNotMatch(v("lxx/swete", 4).layers.direct.text, /wickedness/);
+        assert.match(v("lxx/swete", 5).layers.direct.text, /his covenant/);
+        assert.match(v("lxx/swete", 13).layers.direct.text, /once and twice/);
+        assert.match(v("lxx/swete", 15).layers.direct.text, /as far as the heaven/);
+        const fused = v("lxx/swete", 15).source_tokens.find(t => t.surface === "καὶτὸ");
+        assert.deepEqual(fused.components.map(c => c.surface), ["καὶ", "τὸ"]);
+        assert.match(v("mt/wlc", 22).layers.direct.text, /Taberah/);
+        assert.match(v("lxx/swete", 22).layers.direct.text, /the Burning/);
+        assert.match(v("lxx/swete", 26).layers.direct.text, /King of gods/);
+        assert.match(v("lxx/swete", 28).layers.direct.text, /those who live in the land/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
