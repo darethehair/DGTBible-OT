@@ -951,3 +951,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 23 WLC and 23 Swete records. Kept the different place names and the two descriptions of Doeg, the difference in Saul’s accusation, the incomplete Greek count and patronymic, and the contrasting final promise of protection. The report beginning in native Swete 22:23 and the heading XXIII remain at the end of that verse.
 - Next unfinished translation: **1 Samuel 23:1**.
+
+### 1 Samuel 23 integrated
+
+- Separately reviewed 28 WLC and 28 native Swete records. Preserved the two Greek actions at the threshing floors, the different questions and answers, about six hundred in Hebrew against four hundred in Greek, the different place names, and the two names of the rock. Native numbering is retained in the 23:11–12 and 23:17–18 correspondence spans; the Greek Keilah report still begins at 22:23.
+- Next unfinished translation: **1 Samuel 24:1**.

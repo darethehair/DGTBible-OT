@@ -2683,6 +2683,22 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(r("lxx/swete",23).source_tokens.some(t=>t.kind==="punctuation" && t.surface.trim()==="XXIII"));
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Sam/23/1")) {
+        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/23/" + n);
+        assert.ok(r("lxx/swete",1).source_tokens.some(t=>t.kind==="punctuation" && t.surface.trim()==="XXIII"));
+        assert.match(r("lxx/swete",1).layers.direct.text,/plundering and trampling/);
+        assert.match(r("mt/wlc",13).layers.direct.text,/about six hundred/);
+        assert.match(r("lxx/swete",13).layers.direct.text,/about four hundred/);
+        assert.match(r("lxx/swete",12).layers.direct.text,/He will be shut in/);
+        for (const n of [11,17]) {
+            const row=correspondence.find(x=>x.mt.includes("mt/wlc/1Sam/23/"+n));
+            assert.deepEqual(row.mt,[n,n+1].map(k=>"mt/wlc/1Sam/23/"+k));
+            assert.deepEqual(row.lxx,[n,n+1].map(k=>"lxx/swete/1Sam/23/"+k));
+        }
+        assert.match(r("mt/wlc",28).layers.direct.text,/Rock of Divisions/);
+        assert.match(r("lxx/swete",28).layers.direct.text,/Divided Rock/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
