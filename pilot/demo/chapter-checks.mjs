@@ -2963,6 +2963,22 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(last.layers.direct.text,/the Lord sent Nathan the prophet to[…]/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Sam/12/1")) {
+        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Sam/12/"+n);
+        assert.ok(r("lxx/swete",1).source_tokens.some(t=>t.kind==="punctuation" && t.surface.trim()==="XII"));
+        assert.match(r("lxx/swete",1).layers.direct.text,/^Daueid\./);
+        assert.match(r("mt/wlc",6).layers.direct.text,/fourfold/);
+        assert.match(r("lxx/swete",6).layers.direct.text,/sevenfold/);
+        for (const [n,id] of [[9,"10ttW"],[20,"10rXs"],[22,"10cdx"],[24,"10Yoz"],[31,"10NgL"]]) {
+            const [variant]=r("mt/wlc",n).readings;
+            assert.equal(variant.display,"ketiv");
+            assert.equal(variant.qere.upstream_id,id);
+        }
+        assert.match(r("mt/wlc",14).layers.direct.text,/despised.*enemies/);
+        assert.match(r("lxx/swete",14).layers.direct.text,/provoked.*enemies/);
+        assert.match(r("lxx/swete",30).layers.direct.text,/Melchol/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
