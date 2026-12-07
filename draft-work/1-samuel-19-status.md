@@ -1,0 +1,1 @@
+Separately reviewed 24 MT and 25 native Swete records. Chapter checks and audit 49/22 zero flags. Exact production candidate tree 4b9922403583db4b550ff855ed82af97dc3e9fef. Save JSON in pilot/ and apply decoded patch to exact parent 19b3505. Do not publish until full checks, then verify official deployment.
