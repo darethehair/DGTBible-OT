@@ -693,3 +693,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed WLC MT 20:1–9 and six native Swete records (20:1–3, 7–9). MT 20:3–6 explicitly spans Greek 20:3, which has a shorter hearing provision and no independent Greek records 4–6. Swete 20:9 retains the fused printed occurrence ἀκουκαταστῇ, with the damaged wording noted rather than reconstructed from another verse or edition.
 - Next unfinished translation: **Joshua 21:1**.
+
+### Joshua 21 integrated
+
+- Separately reviewed 45 WLC MT records and 49 native Swete records. The qualification of the Aaron allocation spans 9–10. Swete 42a–d follows the Levite-city summary and preserves the separate inheritance, town-building and stone-knives notices under their native labels. The distinct lists, names, counts, fragmentary clauses, and divergent descriptions of Hebron and Caleb's grant are not harmonized.
+- Next unfinished translation: **Joshua 22:1**.
