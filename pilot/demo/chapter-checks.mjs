@@ -1169,6 +1169,22 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(v("lxx/swete", 18).layers.direct.text, /justice for a resident alien/);
     }
 
+    const deutEleven = verses.find(v => v.id === "mt/wlc/Deut/11/14");
+    if (deutEleven) {
+        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/11/" + n);
+        assert.match(deutEleven.layers.direct.text, /I will give/);
+        assert.match(v("lxx/swete", 14).layers.direct.text, /he will give/);
+        assert.match(v("mt/wlc", 4).layers.direct.text, /sea of Reeds/);
+        assert.match(v("lxx/swete", 4).layers.direct.text, /Red Sea/);
+        assert.match(v("lxx/swete", 11).layers.direct.text, /a land both mountainous and level/);
+        const span = correspondence.find(x => x.mt.includes("mt/wlc/Deut/11/15"));
+        assert.deepEqual(span.mt, ["mt/wlc/Deut/11/15", "mt/wlc/Deut/11/16"]);
+        assert.deepEqual(span.lxx, ["lxx/swete/Deut/11/15", "lxx/swete/Deut/11/16"]);
+        assert.match(v("mt/wlc", 24).layers.direct.text, /Lebanon/);
+        assert.match(v("lxx/swete", 24).layers.direct.text, /Antilibanon/);
+        assert.match(v("lxx/swete", 30).layers.direct.text, /high oak/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
