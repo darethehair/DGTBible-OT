@@ -956,3 +956,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 28 WLC and 28 native Swete records. Preserved the two Greek actions at the threshing floors, the different questions and answers, about six hundred in Hebrew against four hundred in Greek, the different place names, and the two names of the rock. Native numbering is retained in the 23:11–12 and 23:17–18 correspondence spans; the Greek Keilah report still begins at 22:23.
 - Next unfinished translation: **1 Samuel 24:1**.
+
+### 1 Samuel 24 integrated
+
+- Separately reviewed 23 WLC and 23 native Swete records. Kept the contrasted descriptions of En Gedi and the cave, the cut robe and refusal to harm Saul, the distinct wording of the oath, and the absence of the wickedness proverb from Swete 24:14. The Greek leaves parts of 24:4–5 incomplete, without borrowing from Hebrew.
+- Next unfinished translation: **1 Samuel 25:1**.
