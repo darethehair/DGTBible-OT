@@ -126,6 +126,10 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
             continue  # OSHB editorial vowel annotation, not part of the running verse.
         elif element.tag.endswith("}note") and element.get("n") in {"1", "4", "a", "c", "k", "n", "p", "q", "v"}:
             continue
+        elif ((book, chapter, number) == ("1Kgs", 22, 44) and element.tag.endswith("}note")
+              and not list(element) and not element.attrib
+              and (element.text or "").strip() == "KJV:1Kgs.22.43!b"):
+            continue  # OSHB cross-reference to part of KJV 22:43, not running text.
         elif element.tag.endswith("}note") and re.fullmatch(r"KJV:" + re.escape(book) + r"\.\d+\.\d+", element.text or ""):
             continue  # A cross-reference, separate from the pinned running text.
         elif (element.tag.endswith("}note") and element.get("type") == "alternative"

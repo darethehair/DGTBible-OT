@@ -3558,6 +3558,35 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.deepEqual(mt(n).readings.map(x=>x.qere.upstream_id),[id]);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/1Kgs/22/1")) {
+        const r=(ed,n)=>verses.find(x=>x.id===ed+"/1Kgs/22/"+n);
+        const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
+        const m=n=>correspondence.find(x=>x.mapping_id==="1kgs-22-"+n);
+        assert.deepEqual(mt(13).readings.map(x=>x.qere.upstream_id),["11yBS"]);
+        assert.deepEqual(mt(49).readings.map(x=>x.qere.upstream_id),["113AH","11cyX"]);
+        assert.match(mt(49).layers.literal.text,/ten/);
+        assert.match(mt(49).layers.direct.text,/made ships of Tarshish/);
+        assert.match(gr(16).layers.direct.text,/Five times/);
+        assert.match(mt(16).layers.direct.text,/How many times/);
+        for (const [n,k] of [[21,22],[36,37]]) {
+            assert.equal(m(n).relation,"span");
+            assert.deepEqual(m(n).mt,[n,k].map(x=>mt(x).id));
+            assert.deepEqual(m(n).lxx,[n,k].map(x=>gr(x).id));
+        }
+        assert.match(gr(30).layers.direct.text,/my garment/);
+        assert.match(mt(30).layers.direct.text,/your garments/);
+        assert.match(gr(38).layers.direct.text,/pigs and the dogs.*bathed in the blood/);
+        assert.doesNotMatch(mt(38).layers.direct.text,/pigs|bathed in the blood/);
+        assert.doesNotMatch(mt(44).source_text,/KJV|22.43/);
+        for (let n=47; n<=50; n++) {
+            assert.equal(m(n).relation,"unmatched");
+            assert.deepEqual(m(n).lxx,[]);
+            assert.equal(gr(n),undefined);
+        }
+        assert.match(gr(54).layers.direct.text,/Moab rebelled against Israel after Achaab died/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
