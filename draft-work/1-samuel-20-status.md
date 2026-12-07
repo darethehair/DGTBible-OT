@@ -1,0 +1,1 @@
+Separately reviewed 42 MT and 43 native Swete records. Chapter checks 85/38 zero findings; exact production candidate tree 4cb40a3d31f6fe977fe5041786796c358e214dfd. Full raw and packaged verification pending. Save JSON in pilot/ and apply decoded patch on exact main df7bd6b. No publication before full verification.
