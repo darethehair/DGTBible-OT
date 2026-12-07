@@ -1337,6 +1337,24 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(v("lxx/swete", 21).layers.direct.text, /cursed by God/);
     }
 
+    const deutTwentyTwo = verses.find(v => v.id === "mt/wlc/Deut/22/1");
+    if (deutTwentyTwo) {
+        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/22/" + n);
+        assert.match(deutTwentyTwo.layers.direct.text, /ox of your brother/);
+        assert.match(v("lxx/swete", 1).layers.direct.text, /calf of your brother/);
+        assert.match(v("mt/wlc", 3).layers.direct.text, /his garment/);
+        assert.doesNotMatch(v("lxx/swete", 3).layers.direct.text, /garment/);
+        assert.match(v("mt/wlc", 8).layers.direct.text, /bloodguilt/);
+        assert.match(v("lxx/swete", 8).layers.direct.text, /bloodshed/);
+        const joined = v("lxx/swete", 23).source_tokens.find(t => t.surface === "μετ’αὐτῆς");
+        assert.deepEqual(joined.components.map(c => c.surface), ["μετ’", "αὐτῆς"]);
+        assert.match(v("mt/wlc", 29).layers.direct.text, /fifty pieces of silver/);
+        assert.match(v("lxx/swete", 29).layers.direct.text, /fifty didrachms of silver/);
+        // Swete 22:30 belongs to the next chapter's correspondence and may be present in a full build.
+        const extra = correspondence.find(x => x.lxx.includes("lxx/swete/Deut/22/30"));
+        if (extra) assert.ok(extra.mt.includes("mt/wlc/Deut/23/1"));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
