@@ -3154,6 +3154,22 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(r("mt/wlc",23).layers.direct.text,/names of the mighty ones/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Sam/24/1")) {
+        const r=(ed,no)=>verses.find(x=>x.id===ed+"/2Sam/24/"+no);
+        for (const [no,id] of [[14,"10MWL"],[16,"10dix"],[18,"10TEw"],[22,"10pLt"]])
+            assert.deepEqual(r("mt/wlc",no).readings.map(x=>x.qere.upstream_id),[id]);
+        assert.match(r("mt/wlc",6).layers.direct.text,/Tahtim-hodshi/);
+        assert.match(r("lxx/swete",6).layers.direct.text,/Phabason.*Nadasai/);
+        assert.match(r("mt/wlc",13).layers.direct.text,/seven years of famine/);
+        assert.match(r("lxx/swete",13).layers.direct.text,/three years of famine/);
+        assert.match(r("lxx/swete",15).layers.direct.text,/harvest of wheat/);
+        assert.match(r("mt/wlc",16).layers.direct.text,/Aronah/);
+        assert.match(r("mt/wlc",18).layers.direct.text,/Aranyah/);
+        assert.match(r("lxx/swete",16).layers.direct.text,/Orna/);
+        assert.match(r("lxx/swete",25).layers.direct.text,/Salomon added to the altar/);
+        assert.doesNotMatch(r("mt/wlc",25).layers.direct.text,/Solomon|Salomon/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

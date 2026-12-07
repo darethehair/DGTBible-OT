@@ -1112,3 +1112,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 39 WLC and 41 native Swete records. The Greek's two paragraphs at 23:5 and its late lettered roster additions 23:30a and 23:31a retain their original native labels. The two witnesses' poetry and individual roster names, titles and reports remain distinct.
 - Next unfinished translation: **2 Samuel 24:1**.
+
+### 2 Samuel 24 integrated
+
+- Separately reviewed 25 WLC and 25 native Swete records, preserving each witness's itinerary, the seven versus three years, the Greek's expanded plague narrative, the floor owner's names and Hebrew oral readings, and the separate Greek notice about Solomon at 24:25.
+- This completes the authoring of all 24 chapters of 2 Samuel in both witnesses. Verify the whole-book inventory, correspondence, official audit and live deployment before beginning the next book.
+- Next unfinished translation: **1 Kings 1:1**.
