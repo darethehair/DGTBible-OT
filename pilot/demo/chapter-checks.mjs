@@ -1654,6 +1654,30 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+
+    const joshFour = verses.find(v => v.id === "mt/wlc/Josh/4/1");
+    if (joshFour) {
+        const v = (edition, n) => verses.find(x => x.id === edition + "/Josh/4/" + n);
+        const t = (edition, n) => v(edition, n).layers.direct.text;
+        const beginning = v("lxx/swete", 1);
+        assert.equal(beginning.source_tokens[0].surface, "IV");
+        assert.deepEqual(beginning.source_tokens[0].components, []);
+        assert.equal(beginning.source_tokens[1].surface, "συνετέλεσεν");
+        assert.doesNotMatch(t("lxx/swete", 1), /\bIV\b/);
+        for (const [first, last] of [[2, 3], [4, 5], [20, 21]]) {
+            const m = correspondence.find(x => x.mt.includes("mt/wlc/Josh/4/" + first));
+            assert.deepEqual(m.mt, [first, last].map(n => "mt/wlc/Josh/4/" + n));
+            assert.deepEqual(m.lxx, [first, last].map(n => "lxx/swete/Josh/4/" + n));
+        }
+        assert.match(t("mt/wlc", 5), /before the ark/);
+        assert.match(t("lxx/swete", 5), /before me before the Lord/);
+        assert.match(t("lxx/swete", 9), /twelve other stones/);
+        assert.match(t("mt/wlc", 11), /the priests crossed/);
+        assert.match(t("lxx/swete", 11), /the stones crossed/);
+        assert.match(t("mt/wlc", 24), /all the days/);
+        assert.match(t("lxx/swete", 24), /in every work/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
