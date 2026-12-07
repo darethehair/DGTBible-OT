@@ -1177,3 +1177,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 43 Hebrew WLC and 43 native Swete records across 33 mappings. Preserved the different ordering of the opening accounts and adversaries, the explicit Greek return by Ader, the distinct divine speeches and one-tribe/two-scepter wording, the native allocation of the lasting-house promise, and the Greek repetition and longer succession notice. The irregular Greek at 11:2 and 11:27–28 is preserved and explained, not filled in from Hebrew.
 - Next unfinished translation: **1 Kings 12:1**.
+
+### 1 Kings 12 integrated
+
+- Separately reviewed 33 Hebrew WLC and 56 native Swete records across 31 mappings. Kept the absent native Greek 12:2, the different distribution of the secession speech, the Greek name and assembly discrepancies, the military totals, the native wording of the calf offerings and feast, and five Hebrew written/oral pairs. The independent Greek account at 12:24a–u and 12:24x–z retains all of its native references and content, without inserting missing letter labels or harmonizing it to chapters 11–14.
+- Next unfinished translation: **1 Kings 13:1**.

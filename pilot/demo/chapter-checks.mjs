@@ -3363,6 +3363,26 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(43).layers.direct.text,/father[s].*Ieroboam.*father[s].*Roboam/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/1Kgs/12/1")) {
+        const r=(ed,no)=>verses.find(x=>x.id===ed+"/1Kgs/12/"+no);
+        const m=n=>correspondence.find(x=>x.mapping_id==="1kgs-12-"+n);
+        const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
+        assert.equal(gr(2),undefined);
+        assert.deepEqual(m(2).mt,[2,3].map(n=>"mt/wlc/1Kgs/12/"+n));
+        assert.deepEqual(m(16).lxx,[16,17].map(n=>"lxx/swete/1Kgs/12/"+n));
+        const ids=["24",...Array.from("abcdefghijklmnopqrstu"+"xyz",c=>"24"+c)];
+        assert.deepEqual(m(24).lxx,ids.map(n=>"lxx/swete/1Kgs/12/"+n));
+        assert.equal(m(24).relation,"partial");
+        assert.match(gr("24a").layers.direct.text,/sixteen years old.*twelve years/);
+        assert.match(mt(20).layers.direct.text,/Jeroboam had returned/);
+        assert.match(gr(20).layers.direct.text,/Roboam returned.*Beniamein/);
+        assert.match(mt(21).layers.direct.text,/a hundred and eighty thousand/);
+        assert.match(gr(21).layers.direct.text,/a hundred and twenty thousand/);
+        for (const [n,id] of [[3,"11nqN"],[7,"11b8z"],[12,"113cA"],[21,"11Gfh"],[33,"11H54"]])
+            assert.deepEqual(mt(n).readings.map(x=>x.qere.upstream_id),[id]);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
