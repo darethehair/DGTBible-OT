@@ -886,3 +886,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 27 WLC and 27 Swete records. Preserved the native Greek opening mid-genealogy, the differing travel names and descriptions of Saul, the separate meal sizes and rooftop accounts, and the start of the oil anointing already present in Greek 9:27. The duplicated printed X is retained only in the source layer.
 - Next unfinished translation: **1 Samuel 10:1**.
+
+### 1 Samuel 10 integrated
+
+- Separately reviewed 27 WLC and 27 Swete records. Preserved the Greek continuation from 9:27 and longer address and signs, its different wording for the men near Rachel’s tombs, the distinctive kinship and choosing clauses, and the Greek clipped acclaim and shorter ending. The Greek Mattarei selection explicitly includes an additional step. Printed X at 10:1 remains nonlexical.
+- Next unfinished translation: **1 Samuel 11:1**.
