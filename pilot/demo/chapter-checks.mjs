@@ -900,6 +900,18 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(v("lxx/swete", "22").layers.direct.text, /laid his hands upon him/);
     }
 
+    const numbersTwentyEight = verses.find(v => v.id === "mt/wlc/Num/28/4");
+    if (numbersTwentyEight) {
+        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/28/" + ref);
+        assert.match(numbersTwentyEight.layers.direct.text, /between the evenings/);
+        assert.match(v("lxx/swete", "4").layers.direct.text, /toward evening/);
+        assert.match(v("mt/wlc", "11").layers.direct.text, /beginnings of your months/);
+        assert.match(v("lxx/swete", "11").layers.direct.text, /new moons/);
+        assert.match(v("mt/wlc", "26").layers.direct.text, /day of the firstfruits/);
+        assert.match(v("lxx/swete", "26").layers.direct.text, /day of the new things/);
+        assert.doesNotMatch(v("mt/wlc", "5").layers.direct.text, /of of/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
