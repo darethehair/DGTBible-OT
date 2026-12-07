@@ -3,10 +3,20 @@ import { readFileSync } from "node:fs";
 import { highlight } from "./highlight.mjs";
 import { checkChapterRegressions } from "./chapter-checks.mjs";
 
-// Decode bytes first: readFileSync's UTF-8 string path checks the byte
-// length against V8's character limit, which can reject Hebrew/Greek JSON early.
-const input = new TextDecoder("utf-8", { fatal: true }).decode(readFileSync(process.argv[2]));
-const { verses, correspondence, language_fixture } = JSON.parse(input);
+// Decode in bounded chunks. Some Node versions apply the JavaScript
+// string limit to input bytes before decoding, even with TextDecoder.
+function readCorpus(path) {
+    const bytes = readFileSync(path);
+    const utf8 = new TextDecoder("utf-8", { fatal: true });
+    const chunks = [];
+    const size = 4 * 1024 * 1024;
+    for (let start = 0; start < bytes.length; start += size) {
+        chunks.push(utf8.decode(bytes.subarray(start, start + size), { stream: true }));
+    }
+    chunks.push(utf8.decode());
+    return JSON.parse(chunks.join(""));
+}
+const { verses, correspondence, language_fixture } = readCorpus(process.argv[2]);
 const [mt, lxx] = verses;
 function check(verse, selected, expected) {
     const qualify = suffix => `${verse.id}/${suffix}`;
