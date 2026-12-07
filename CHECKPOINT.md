@@ -1152,3 +1152,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 38 Hebrew WLC and 34 native Swete records across 29 mappings. Preserved the distinct dates and month names, room dimensions, door materials and wing measurements, the Hebrew divine address, and the Greek curtain notice and native order. Greek 5:17–6:1 has the 440-year count against Hebrew 480. Six Hebrew written/oral pairs and Greek 6:34's divided words remain discrete.
 - Next unfinished translation: **1 Kings 7:1**.
+
+### 1 Kings 7 integrated
+
+- Separately reviewed 51 Hebrew WLC and 50 native Swete records across 28 mappings. The Hebrew palace account stays first and the parallel Greek account stays last. Preserved the different pillar names and measurements, the basin and stand measurements, the furnishings and metals inventories, four written/oral reading pairs, and the split source components in Greek 7:3.
+- Next unfinished translation: **1 Kings 8:1**.
