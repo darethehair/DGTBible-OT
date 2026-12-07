@@ -433,6 +433,13 @@ def import_mt_readings(cache, book, chapter, number):
             if [w.get("id") for w in oral] != ["10gnL", "10u2Q"]:
                 raise ValueError("Unexpected WLC 2 Samuel 21:12 paired reading")
             alternate = oral[{"10nn6": 0, "10srQ": 1}[original.get("id")]]
+        elif note is None and (book, chapter, number) == ("1Kgs", 17, 15):
+            # The two adjacent written words and two oral words share one source note.
+            shared = next(n for n in notes if n.findtext("./{*}catchWord") == "הוא־ו/היא")
+            oral = shared.findall("./{*}rdg[@type='x-qere']/{*}w")
+            if [w.get("id") for w in oral] != ["11k9N", "111M5"]:
+                raise ValueError("Unexpected WLC 1 Kings 17:15 paired reading")
+            alternate = oral[{"11fjn": 0, "11CTb": 1}[original.get("id")]]
         elif note is None:
             raise ValueError(f"Missing WLC reading for {book} {chapter}:{number} {original.get('id')}")
         else:
