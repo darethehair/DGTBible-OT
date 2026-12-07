@@ -87,3 +87,5 @@ Swete 1 Kingdoms 16:5 retains the standalone printed B as a nonlexical source ma
 Swete 1 Kingdoms 17 has 33 native Greek verses: 1–11, 32–49, and 51–54. The absent 12–31, 50, and 55–58 remain unmatched, not filled from another witness. Swete 17:7 retains the fused καὶἡ with distinct linked/omitted components; its broken forehead expression at 17:49 is read from two pinned source pieces. Unfinished clauses and unidentified fragments remain documented in the verse notes.
 
 Swete 1 Kingdoms 18:1 is an empty native verse element and remains a source record without running words. The pinned Greek omits 18:2–5, 10–11, 17–19, and 30. Swete 18:28 ends with the fear clause corresponding to the start of Hebrew 18:29. Greek 18:25 retains the fused εκδικῆτοῦ with distinct source components.
+
+Swete 1 Kingdoms 19:24 paragraph 2 preserves the standalone XX as a printed chapter heading without lexical layers. Both native paragraphs remain separate records. Greek 19:10's missing noun after the article and Greek 19:17's incomplete clause are not filled from WLC.

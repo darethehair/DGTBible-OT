@@ -2623,6 +2623,24 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(bridge.lxx,["lxx/swete/1Sam/18/28"]);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Sam/19/1")) {
+        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/19/" + n);
+        for (const [a,b] of [[1,2],[10,11]]) {
+            const span=correspondence.find(x=>x.mt.includes("mt/wlc/1Sam/19/"+a));
+            assert.deepEqual(span.mt,[a,b].map(n=>"mt/wlc/1Sam/19/"+n));
+            assert.deepEqual(span.lxx,[a,b].map(n=>"lxx/swete/1Sam/19/"+n));
+        }
+        assert.match(r("mt/wlc",9).layers.direct.text,/sitting/);
+        assert.match(r("lxx/swete",9).layers.direct.text,/sleeping/);
+        assert.match(r("mt/wlc",13).layers.direct.text,/teraphim.*woven piece/);
+        assert.match(r("lxx/swete",13).layers.direct.text,/cenotaphs.*liver/);
+        assert.doesNotMatch(r("lxx/swete",10).layers.direct.text,/wall/);
+        const heading=verses.find(v=>v.id.startsWith("lxx/swete/1Sam/19/24") && v.source_text.trim()==="XX");
+        assert.ok(heading);
+        assert.equal(heading.layers.direct.text,"");
+        assert.ok(heading.source_tokens.some(t=>t.kind==="punctuation" && t.surface.trim()==="XX"));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
