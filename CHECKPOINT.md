@@ -729,3 +729,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 31 WLC MT and 31 Swete Alexandrinus records. The forty years of rest span MT 3:10–11 and native Swete 3:10–11 in their distinct positions. Swete has the rivers of Syria, calls Aod ambidextrous and Eglom distinguished, and adds the final Aod judgeship notice. The incomplete Greek narrative clauses are not restored from Hebrew, and uncertainty about the Hebrew gomed and the 3:22 ending is documented without converting the unit or harmonizing traditions.
 - Next unfinished translation: **Judges 4:1**.
+
+### Judges 4 integrated
+
+- Separately reviewed 24 WLC MT and 24 Swete Alexandrinus records. The Greek preserves Bama, Barak's additional statement about the messenger, the fused speech occurrence at 4:6, the split word at 4:15, and several visibly damaged place-name and ending clauses. No absent Greek names, numbers, or concluding actions are restored from Hebrew.
+- Next unfinished translation: **Judges 5:1**.
