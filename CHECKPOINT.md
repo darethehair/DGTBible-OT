@@ -1137,3 +1137,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 28 Hebrew WLC records and all 27 nonempty native Swete records. Swete 3:1 has only an empty container; its marriage parallel is already represented at Greek 2:35c, and the Hebrew record is retained without a local Greek counterpart. Preserved the Greek fragment at 3:2, both requests for understanding, the distinct sacrifices and feast, and the two witnesses' wording in the judgment. The Greek source mark and two fused occurrences remain distinct from the running English.
 - Next unfinished translation: **1 Kings 4:1**.
+
+### 1 Kings 4 integrated
+
+- Separately reviewed 20 Hebrew WLC and 19 native Swete records across 15 mappings. Kept the offices, place names and rosters distinct, including the Hebrew written and oral reading at 4:7 and the order of the Issachar, Benjamin and Gilead/Gad entries. Hebrew 4:20 is locally unmatched; its related Greek population notice is already present at native Swete 2:46a.
+- Next unfinished translation: **1 Kings 5:1 MT**. Swete 4:20 begins a group of related records with a different order from Hebrew 5:1–8. Preserve native 4:20–33 while advancing into Greek chapter 5.
