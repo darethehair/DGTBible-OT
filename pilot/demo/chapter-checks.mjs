@@ -1863,6 +1863,19 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.equal(highlight(a,a.layers.direct.tokens.find(t=>t.surface==="burned").id).size,0);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Josh/17/1")) {
+        const r = (e,n) => verses.find(x => x.id === e + "/Josh/17/" + n);
+        const m = correspondence.find(x => x.mt.includes("mt/wlc/Josh/17/7"));
+        assert.deepEqual(m.mt,["mt/wlc/Josh/17/7","mt/wlc/Josh/17/8"]);
+        assert.deepEqual(m.lxx,["lxx/swete/Josh/17/7","lxx/swete/Josh/17/8"]);
+        assert.match(r("mt/wlc",3).layers.direct.text,/Zelophehad/);
+        assert.match(r("lxx/swete",3).layers.direct.text,/Salpaad/);
+        assert.match(r("mt/wlc",5).layers.direct.text,/ten portions/);
+        assert.doesNotMatch(r("lxx/swete",5).layers.direct.text,/ten/);
+        assert.match(r("mt/wlc",16).layers.direct.text,/iron chariots/);
+        assert.match(r("lxx/swete",16).layers.direct.text,/choice horse and iron/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
