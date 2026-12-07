@@ -1102,3 +1102,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 22 WLC and 22 native Swete records. Preserved the differing famine explanation, Gibeah versus Gabaon, the Greek additions to Rizpah's vigil and burial, and the distinct battle locations and names. The Hebrew Goliath wording has not been harmonized. All written and oral forms remain separate, including the two corresponding words in WLC's shared note at 21:12.
 - Next unfinished translation: **2 Samuel 22:1**.
+
+### 2 Samuel 22 integrated
+
+- Separately reviewed 51 WLC and 51 native Swete records of David's song without harmonizing it to Psalm 18. Preserved the distinct images of Sheol and death, smoke and anger, the Greek repetition in 22:15, the different wording for the creator and rock, and the Greek and Hebrew shifts in person and tense.
+- Next unfinished translation: **2 Samuel 23:1**.

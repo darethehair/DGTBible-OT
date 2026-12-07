@@ -3123,6 +3123,22 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",19).layers.direct.text,/struck Godolias the Chettaian/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Sam/22/1")) {
+        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Sam/22/"+n);
+        for (const [n,id] of [[8,"10acR"],[15,"10DVe"],[23,"10K9C"],[33,"109MF"],[34,"10LH8"],[51,"10BX2"]])
+            assert.deepEqual(r("mt/wlc",n).readings.map(x=>x.qere.upstream_id),[id]);
+        assert.match(r("mt/wlc",6).layers.direct.text,/cords of Sheol/);
+        assert.match(r("lxx/swete",6).layers.direct.text,/pangs of death/);
+        assert.match(r("mt/wlc",9).layers.direct.text,/nostrils/);
+        assert.match(r("lxx/swete",9).layers.direct.text,/anger/);
+        assert.match(r("mt/wlc",15).layers.direct.text,/sent arrows/);
+        assert.match(r("lxx/swete",15).layers.direct.text,/Most High gave his voice/);
+        assert.doesNotMatch(r("lxx/swete",15).layers.direct.text,/arrows/);
+        assert.match(r("mt/wlc",32).layers.direct.text,/rock/);
+        assert.match(r("lxx/swete",32).layers.direct.text,/creator/);
+        assert.match(r("lxx/swete",36).layers.direct.text,/your obedience/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
