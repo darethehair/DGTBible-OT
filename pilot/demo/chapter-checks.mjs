@@ -1108,6 +1108,22 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(v("lxx/swete", 25).layers.direct.text, /VII/);
     }
 
+    const deutSeven = verses.find(v => v.id === "mt/wlc/Deut/7/1");
+    if (deutSeven) {
+        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/7/" + n);
+        const start = v("lxx/swete", 1);
+        assert.deepEqual(start.source_tokens[0].components.map(c => c.surface), ["VII", "ἐκεῖ"]);
+        assert.doesNotMatch(start.layers.direct.text, /VII/);
+        assert.equal(correspondence.find(row => row.mt.includes(deutSeven.id)).relation, "partial");
+        assert.match(deutSeven.layers.direct.text, /Girgashites.*Amorites/);
+        assert.match(start.layers.direct.text, /Amorites.*Gergesites/);
+        assert.match(v("mt/wlc", 16).layers.direct.text, /consume all the peoples/);
+        assert.match(v("lxx/swete", 16).layers.direct.text, /eat all the spoils/);
+        assert.match(v("lxx/swete", 22).layers.direct.text, /earth become desolate/);
+        assert.match(v("mt/wlc", 23).layers.direct.text, /confusion/);
+        assert.match(v("lxx/swete", 23).layers.direct.text, /with a great destruction/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
