@@ -1,0 +1,1 @@
+Separately reviewed and targeted gates passed. Full QA pending. Base 061811ebd615add3ec721ba1e7846716a162c379; exact candidate d5f36616c7ba60711fbccbf2e5568dfb94b3cfc7. Restore JSON under pilot/ and apply decoded patch before full verification.
