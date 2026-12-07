@@ -734,3 +734,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 24 WLC MT and 24 Swete Alexandrinus records. The Greek preserves Bama, Barak's additional statement about the messenger, the fused speech occurrence at 4:6, the split word at 4:15, and several visibly damaged place-name and ending clauses. No absent Greek names, numbers, or concluding actions are restored from Hebrew.
 - Next unfinished translation: **Judges 5:1**.
+
+### Judges 5 integrated
+
+- Separately reviewed the Song of Deborah in all 31 WLC MT and 31 native Swete Alexandrinus records. The exhortation to recount spans 5:10–11 across edition-specific verse breaks. Greek alone has mighty ones at 5:7, the tribunal at 5:10, messengers at 5:16, and the mercy expression at 5:30. Both editions' repetitions, divergent images, and uncertainties remain explicit rather than being harmonized.
+- Next unfinished translation: **Judges 6:1**.
