@@ -2908,6 +2908,20 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.deepEqual(v.source_tokens.find(t=>t.surface===surface).components.map(c=>c.surface),components);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Sam/8/1")) {
+        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Sam/8/"+n);
+        assert.match(r("mt/wlc",2).layers.direct.text,/one full length/);
+        assert.match(r("lxx/swete",2).layers.direct.text,/two cord lengths.*two cord lengths/);
+        assert.match(r("mt/wlc",4).layers.direct.text,/a thousand and seven hundred horsemen/);
+        assert.match(r("lxx/swete",4).layers.direct.text,/a thousand chariots and seven thousand horsemen/);
+        assert.match(r("lxx/swete",7).layers.direct.text,/Sousakeim/);
+        assert.match(r("lxx/swete",8).layers.direct.text,/bronze sea/);
+        const fused=r("lxx/swete",13).source_tokens.find(t=>t.surface==="ὀκτὼκαὶ");
+        assert.deepEqual(fused.components.map(c=>c.surface),["ὀκτὼ","καὶ"]);
+        assert.match(r("mt/wlc",18).layers.direct.text,/priests/);
+        assert.match(r("lxx/swete",18).layers.direct.text,/court chiefs/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

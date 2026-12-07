@@ -129,3 +129,5 @@ WLC 2 Samuel 5:2, 5:8 and 5:24 preserve written forms and the linked OSHB Qere r
 Swete 2 Kingdoms 6 retains the incomplete expressions in 6:2, 6:4–6, 6:10, 6:14–15, 6:17 and 6:19–20, including the article without an ark noun at 6:15. Swete 6:9 actually has Τυρίου, of Tyre. The Greek assembly count, dancing groups, garment, foods and wording of the exchange with Melchol remain distinct from WLC.
 
 Swete 2 Kingdoms 7 retains the broken expressions in 7:10–12, 7:16 and 7:25, the distinct direction of the house-building claim at 7:11, and its shorter native 7:26. At 7:27 the two pieces of Almighty remain tied to one English term. The two joined surfaces at 7:28 retain identifiable occurrence components without changing the pinned source.
+
+Swete 2 Kingdoms 8 has the second two-cord measure at 8:2, the explicit Euphrates at 8:3, the different chariot and horsemen totals, the added notices at 8:7–8, and Idoumaia and Gebelem rather than Aram and the Valley of Salt at 8:13. The printed parts of verbs in 8:2–3 and 8:5 are linked by occurrence, and ὀκτὼκαὶ at 8:13 has two components. Swete 8:18 distinguishes court chiefs from the Hebrew priests.

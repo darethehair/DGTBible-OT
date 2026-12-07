@@ -1032,3 +1032,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 29 WLC and 29 native Swete records. Kept the distinct statements about house-building at 7:5 and 7:11, the spoken promise, the different pronouns and gaps, and the Greek’s shorter name petition at 7:26. Two joined Greek source surfaces retain separate lexical components.
 - Next unfinished translation: **2 Samuel 8:1**.
+
+### 2 Samuel 8 integrated
+
+- Separately reviewed 18 WLC and 18 native Swete records. Kept the different cord measures and chariot/horsemen counts, Hebrew shields versus Greek bracelets, the additional Greek notices about the spoils, the distinct names and places, and priests versus court chiefs. Printed split forms and the joined Greek number retain occurrence-specific links.
+- Next unfinished translation: **2 Samuel 9:1**.
