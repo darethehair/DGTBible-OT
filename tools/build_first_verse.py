@@ -409,9 +409,19 @@ def import_mt_readings(cache, book, chapter, number):
     entry = root.find(f".//{{*}}verse[@osisID='{book}.{chapter}.{number}']")
     readings = []
     for original in entry.findall("./{*}w[@type='x-ketiv']"):
-        note = next(note for note in entry.findall("./{*}note[@type='variant']")
-                    if note.findtext("./{*}catchWord") == original.text)
-        alternate = note.find("./{*}rdg[@type='x-qere']/{*}w")
+        notes = entry.findall("./{*}note[@type='variant']")
+        note = next((note for note in notes if note.findtext("./{*}catchWord") == original.text), None)
+        if note is None and (book, chapter, number) == ("2Sam", 21, 12):
+            # This one source note spans two adjacent written words and two oral words.
+            shared = next(n for n in notes if n.findtext("./{*}catchWord") == "שם ה/פלשתים")
+            oral = shared.findall("./{*}rdg[@type='x-qere']/{*}w")
+            if [w.get("id") for w in oral] != ["10gnL", "10u2Q"]:
+                raise ValueError("Unexpected WLC 2 Samuel 21:12 paired reading")
+            alternate = oral[{"10nn6": 0, "10srQ": 1}[original.get("id")]]
+        elif note is None:
+            raise ValueError(f"Missing WLC reading for {book} {chapter}:{number} {original.get('id')}")
+        else:
+            alternate = note.find("./{*}rdg[@type='x-qere']/{*}w")
         readings.append(dict(display="ketiv", ketiv=reading_form(original), qere=reading_form(alternate)))
     return readings
 

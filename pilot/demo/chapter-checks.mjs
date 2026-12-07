@@ -3108,6 +3108,21 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("mt/wlc",23).layers.direct.text,/Benaiah.*Jehoiada/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Sam/21/1")) {
+        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Sam/21/"+n);
+        for (const [n,ids] of [[4,["10njs"]],[6,["10YGC"]],[9,["10o59","10ZbA","10zBH"]],[16,["1079S"]],[20,["10FaA"]],[21,["103y6"]]])
+            assert.deepEqual(r("mt/wlc",n).readings.map(x=>x.qere.upstream_id),ids);
+        assert.deepEqual(r("mt/wlc",12).readings.map(x=>[x.ketiv.upstream_id,x.qere.upstream_id]),[["104P3","102PP"],["10nn6","10gnL"],["10srQ","10u2Q"]]);
+        assert.match(r("mt/wlc",6).layers.direct.text,/Gibeah of Saul/);
+        assert.match(r("lxx/swete",6).layers.direct.text,/Gabaon of Saoul/);
+        assert.match(r("lxx/swete",11).layers.direct.text,/Dan, the son of Ioa/);
+        assert.doesNotMatch(r("mt/wlc",11).layers.direct.text,/Dan/);
+        assert.match(r("mt/wlc",14).layers.direct.text,/in Zela/);
+        assert.match(r("lxx/swete",14).layers.direct.text,/at the side/);
+        assert.match(r("mt/wlc",19).layers.direct.text,/struck Goliath the Gittite/);
+        assert.match(r("lxx/swete",19).layers.direct.text,/struck Godolias the Chettaian/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

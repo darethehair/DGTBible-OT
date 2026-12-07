@@ -1097,3 +1097,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 26 WLC and 26 native Swete records. Preserved the Greek's truncated introduction of Sheba, repeated instruction to Amasa, fuller proverb at Abel, differing account of the woman's actions, and different names in the officers list. Five Hebrew written and oral reading pairs and the joined Greek name and following word remain distinct.
 - Next unfinished translation: **2 Samuel 21:1**.
+
+### 2 Samuel 21 integrated
+
+- Separately reviewed 22 WLC and 22 native Swete records. Preserved the differing famine explanation, Gibeah versus Gabaon, the Greek additions to Rizpah's vigil and burial, and the distinct battle locations and names. The Hebrew Goliath wording has not been harmonized. All written and oral forms remain separate, including the two corresponding words in WLC's shared note at 21:12.
+- Next unfinished translation: **2 Samuel 22:1**.
