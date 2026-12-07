@@ -1062,3 +1062,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 39 WLC and 39 native Swete records. Preserved the incomplete Greek opening and duplicated phrase, the two witnesses’ different descriptions of Tamar’s garment, the additional Greek clauses about David, the feast and the watchman, and the closing difference between longing and ceasing. Three Hebrew written and oral reading pairs, the joined Greek conditional and split lexical forms remain distinct.
 - Next unfinished translation: **2 Samuel 14:1**.
+
+### 2 Samuel 14 integrated
+
+- Separately reviewed 33 WLC and 33 native Swete records. Preserved the Tekoite woman’s distinct sayings about life and banishment, rest versus sacrifices, the difficult Greek description of Absalom’s daughter, two years versus two days, and the additional Greek report about the field. Four Hebrew written and oral reading pairs remain separately identified.
+- Next unfinished translation: **2 Samuel 15:1**.
