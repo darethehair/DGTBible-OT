@@ -1398,3 +1398,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 40 Hebrew MT and 40 native Swete Greek records. Preserved the five Hebrew written/oral readings, the two genealogy spans across 7:16–17 and 7:20–21, and the distinct wording about the deaths, the name of Beriah/Bargaa, and the building of the Beth Horon towns. Kept Greek’s additional town at 7:29 and both written parts of Greek “east” separately linked in 7:28.
 - Next unfinished translation: **1 Chronicles 8:1**.
+
+### 1 Chronicles 8 integrated
+
+- Separately reviewed 40 Hebrew MT and 40 native Swete Greek records. Retained the written/oral Paniel/Penuel pair, different details in the Benjaminite and Saul genealogies, the Greek absence of a second deportation notice in 8:7 and of Lod in 8:12, and the stated count of six with five named in Greek 8:38. Preserved the two fused word forms, the punctuation with no added space at Greek 8:32, and the unlinked attached superscript at Greek 8:35.
+- Next unfinished translation: **1 Chronicles 9:1**.

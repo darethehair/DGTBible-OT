@@ -244,7 +244,15 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ("1Chr", 1, 54, None):
         # Split lexical tokens at the source middle dot without normalizing their display spacing.
         text = text.replace("Ζαφωείν·οὗτοι", "Ζαφωείν· οὗτοι")
+    if (book, chapter, number, paragraph) == ("1Chr", 8, 32, None):
+        # Split at the source full stop without adding a display space.
+        text = text.replace("Σεμαά.καὶ", "Σεμαά. καὶ")
     for chunk in text.split():
+        if ((book, chapter, number, paragraph) == ("1Chr", 8, 35, None)
+                and chunk.startswith("ᵇερέε")):
+            # Retain the attached Latin superscript as a nonlexical source mark.
+            words.append((None, None, [(" ᵇ", None, None)], None))
+            chunk = chunk[1:]
         if (book, chapter, number, paragraph, chunk) == ("1Chr", 4, 9, None, "|"):
             # Preserve the Swete divider without counting it as a Greek word.
             words.append((None, None, [(" |", None, None)], None))
@@ -356,6 +364,10 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith("Ζαφωείν·"))
             and not ((book, chapter, number, surface) == ("1Chr", 3, 24, "Οδολιὰ")
                      and source_text.endswith(" ¹"))
+            and not ((book, chapter, number, surface) == ("1Chr", 8, 32, "καὶ")
+                     and source_text.endswith("Σεμαά."))
+            and not ((book, chapter, number, surface) == ("1Chr", 8, 35, "ερέε")
+                     and source_text.endswith(" ᵇ"))
             and not (corpus == "lxx" and book == "Exod"
                      and source_text == EXODUS_ATTACHED_HEADINGS.get((chapter, number))))
         if upstream is None:
