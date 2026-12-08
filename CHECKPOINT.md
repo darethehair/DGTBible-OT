@@ -1758,3 +1758,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 38 Hebrew WLC and 37 native Swete Esdras B records. The Hebrew repair list maps to Greek chapter 13 in native numbering; the following confrontation and prayer map to native 14:1–6. Hebrew 3:36 spans Greek 14:4–5. Hebrew 3:7 and 3:38 have no Greek counterpart in the pinned running text. Preserved the four written/oral pairs and the independently attested names, gate details and roster omissions.
 - Next unfinished translation: **Nehemiah 4:1** (Swete Esdras B resumes at native 14:7).
+
+### Nehemiah 4 integrated
+
+- Separately reviewed 17 Hebrew WLC and 16 native Swete Esdras B records, using Greek 14:7–23 in its native numbering. Greek 14:10 contains the speech of Hebrew 4:4–5 under one native reference with an attached nonlexical printed 11. Preserved the distinct lists and descriptions, the two Hebrew written/oral pairs, Greek's shorter closing line, and the uncertain Hebrew weapon-and-water statement with its interpretive English supplies unlinked.
+- Next unfinished translation: **Nehemiah 5:1** (Swete Esdras B native 15:1).
