@@ -1264,3 +1264,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 33 Hebrew WLC and 33 native Swete records. Preserved the borrowed versus hidden iron, the Greek word order and clipped clauses, the differing prices during the siege, and the written and oral Hebrew readings. The WLC 6:25 grouped reading retains both written lexical records and their single oral replacement; the importer excludes only the editorial note, not either source word. Swete’s chapter VII mark remains visible but nonlexical, and the joined word and preposition at Greek 6:22 have separate alignment components.
 - Next unfinished translation: **2 Kings 7:1**.
+
+### 2 Kings 7 integrated
+
+- Separately reviewed 20 Hebrew WLC and 20 native Swete records. Greek 7:1 starts mid-speech and retains the attached, nonlexical VII heading; no Hebrew words supplied to the Greek. Kept the separate joined Greek occurrences at 7:4, the twilight versus darkness and edge versus middle of the camp, the differing accounts of who called at the gate, the horse riders versus chariots, the king versus messenger, and all three WLC written/oral pairs.
+- Next unfinished translation: **2 Kings 8:1**.

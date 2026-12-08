@@ -3702,6 +3702,29 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.equal(gr(33).source_tokens.filter(x=>x.surface.trim()==="VII")[0].language,null);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/2Kgs/7/1")) {
+        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/7/"+n);
+        const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
+        assert.match(gr(1).source_text,/^VIIἡ /);
+        assert.equal(gr(1).source_tokens[0].language,null);
+        assert.match(gr(1).layers.direct.text,/^This time tomorrow/);
+        assert.doesNotMatch(gr(1).layers.direct.text,/barley|Yahweh/);
+        assert.match(mt(1).layers.direct.text,/barley/);
+        for (const [surface,...pieces] of [["ἐὰνκαθίσωμεν","ἐὰν","καθίσωμεν"],["ἐμπέσωμενεἰς","ἐμπέσωμεν","εἰς"]])
+            assert.deepEqual(gr(4).source_tokens.find(x=>x.surface===surface).components.map(x=>x.surface),pieces);
+        assert.match(mt(5).layers.direct.text,/at twilight.*edge of the camp/);
+        assert.match(gr(5).layers.direct.text,/in the darkness.*midst of the camp/);
+        assert.match(mt(9).layers.direct.text,/guilt will find us/);
+        assert.match(gr(9).layers.direct.text,/we shall find lawlessness/);
+        for (const [n,id] of [[12,"12huk"],[13,"12T6a"],[15,"12dMH"]])
+            assert.deepEqual(mt(n).readings.map(x=>x.qere.upstream_id),[id]);
+        assert.match(mt(14).layers.direct.text,/two horse-drawn chariots/);
+        assert.match(gr(14).layers.direct.text,/two riders on horses/);
+        assert.match(mt(17).layers.direct.text,/the king came down/);
+        assert.match(gr(17).layers.direct.text,/the messenger came down/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
