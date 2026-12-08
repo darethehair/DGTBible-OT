@@ -170,6 +170,12 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     text_elements = {"l", "p"} if mixed_verse else {"l"}
     if (book, chapter, number) == ("Dan", 4, "34c"):
         text_elements.add("lg")
+    if (book, chapter, number, paragraph) == ("1Chr", 12, 18, None):
+        # The pinned Oath of Amasai has one line group with exactly five source lines.
+        groups = verse.findall("./{*}lg")
+        if len(groups) != 1 or [c.tag.rsplit("}", 1)[-1] for c in groups[0]] != ["l"] * 5:
+            raise ValueError("Unexpected Swete 1 Chronicles 12:18 line group")
+        text_elements.add("lg")
     if any(child.tag.rsplit("}", 1)[-1] not in text_elements | {"lb", "pb", "note", "milestone"} for child in verse):
         raise ValueError(f"Unexpected {book} {chapter}:{number} TEI markup")
     fragments = [verse.text or ""]
@@ -250,6 +256,11 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         # Split at the source full stop without adding a display space.
         text = text.replace("Σεμαά.καὶ", "Σεμαά. καὶ")
     for chunk in text.split():
+        if ((book, chapter, number, paragraph) == ("1Chr", 12, 7, None)
+                and chunk.startswith("⁸καὶ")):
+            # The printed 8 is retained without a new Greek reference or lexical component.
+            words.append((None, None, [(" ⁸", None, None)], None))
+            chunk = chunk[1:]
         if ((book, chapter, number, paragraph) == ("1Chr", 8, 35, None)
                 and chunk.startswith("ᵇερέε")):
             # Retain the attached Latin superscript as a nonlexical source mark.
@@ -370,6 +381,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith("Σεμαά."))
             and not ((book, chapter, number, surface) == ("1Chr", 8, 35, "ερέε")
                      and source_text.endswith(" ᵇ"))
+            and not ((book, chapter, number, surface) == ("1Chr", 12, 7, "καὶ")
+                     and source_text.endswith(" ⁸"))
             and not (corpus == "lxx" and book == "Exod"
                      and source_text == EXODUS_ATTACHED_HEADINGS.get((chapter, number))))
         if upstream is None:
