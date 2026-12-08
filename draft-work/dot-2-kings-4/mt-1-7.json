@@ -1,0 +1,91 @@
+{
+  "1": {
+    "mt": {
+      "literal": "and|woman|one|from|wives of|sons of|the|prophets|cried out|to|Elisha|to|say|servant of|your|husband of|my|is dead|and|you|know|that|servant of|your|was|fearing|~object marker|Yahweh|and|the|creditor|came|to|take|~object marker|two|children of|my|for|himself|as the|servants",
+      "direct": "1:And|3:one|2:woman|4:from|+:the~Supplied for English syntax|5:wives of|+:the~Supplied for English syntax|6:sons of|7:the|8:prophets|9:cried out|10:to|11:Elisha|,|12,13:saying|:|15:Your|14:servant|,|17:my|16:husband|,|18:is dead|,|19:and|20:you|21:know|22:that|24:your|23:servant|25:was|26:fearing|28:Yahweh|,|29:and|30:the|31:creditor|32:came|33:to|34:take|38:my|36:two|37:children|39:for|40:himself|41:as|42:servants|.",
+      "omit": {
+        "27": "object marker",
+        "35": "object marker"
+      },
+      "transliteration": "wə|ʾiššāh|ʾaḥaṯ|mi|nəšê|ḇənê|ha|nəḇîʾîm|ṣāʿăqāh|ʾel|ʾĕlîšāʿ|lē|ʾmōr|ʿaḇdə|ḵā|ʾîšî|y|mēṯ|wə|ʾattā|yāḏaʿtā|kî|ʿaḇdə|ḵā|hāyā|yārēʾ|ʾeṯ|YHWH|wə|ha|nnōše|bāʾ|lā|qaḥaṯ|ʾeṯ|šənê|yəlāḏa|y|l|ô|la|ʿăḇāḏîm"
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "and|said|to|her|Elisha|what|shall I do|for|you|tell|to|me|what|there is|for|you|in the|house|and|she said|there is not|to|maidservant of|your|anything|in the|house|but|except|a flask of|oil",
+      "direct": "1:And|5:Elisha|2:said|3:to|4:her|:|6:What|7:shall I do|8:for|9:you|?|10:Tell|11:to|12:me|13:what|14:you have|17:in the|18:house|.|19:And|20:she said|:|24:Your|23:maidservant|21,22,25:has nothing|26:in the|27:house|28,29:except|30:a flask of|31:oil|.",
+      "omit": {
+        "15": "second possessive encoded in “you have”",
+        "16": "second possessive encoded in “you have”"
+      },
+      "transliteration": "wa|yyōʾmer|ʾēley|hā|ʾĕlîšāʿ|māh|ʾeʿĕśe|llā|ḵ|haggîḏî|li|y|mah|yeš|lā|ḵî|ba|bāyiṯ|wa|tōʾmer|ʾên|lə|šip̄ḥāṯə|ḵā|ḵol|ba|bayiṯ|kî|ʾim|ʾāsûḵ|šāmen",
+      "notes": [
+        "The written second-person feminine suffix and oral alternate are retained."
+      ],
+      "export_readings": true
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "and|he said|go|ask|for|yourself|vessels|from|the|outside|from|with|all|neighbors of|your|vessels|empty|not|you shall make few",
+      "direct": "1:And|2:he said|:|3:Go|,|4:ask|5:for|6:yourself|7:vessels|8:from|+:people~Supplied for English syntax|10:outside|11,12:from|13:all|15:your|14:neighbors|,|17:empty|16:vessels|;|18:do not|19:get only a few|.",
+      "omit": {
+        "9": "article not used before adverbial exterior"
+      },
+      "transliteration": "wa|yyōʾmer|ləḵî|šaʾălî|lā|ḵ|kēlîm|min|ha|ḥûṣ|mē|ʾēṯ|kol|šəḵēnā|ḵî|kēlîm|rêqîm|ʾal|tamʿîṭî",
+      "notes": [
+        "The WLC oral reading here retains its own form of “your neighbors.”"
+      ],
+      "export_readings": true
+    }
+  },
+  "4": {
+    "mt": {
+      "literal": "and|you shall go in|and|you shall shut|the|door|behind|you|and|behind|sons of|your|and|you shall pour|into|all|the|vessels|the|these|and|the|full one|you shall move aside",
+      "direct": "1:And|2:you shall go in|3:and|4:you shall shut|5:the|6:door|7:behind|8:you|9:and|10:behind|12:your|11:sons|,|13:and|14:you shall pour|15:into|16:all|20:these|18:vessels|,|21:and|24:you shall move aside|22:the|23:full one|.",
+      "omit": {
+        "17": "articles not repeated with demonstrative",
+        "19": "articles not repeated with demonstrative"
+      },
+      "transliteration": "û|ḇāʾṯ|wə|sāḡart|ha|deleṯ|baʿăḏē|ḵ|û|ḇəʿaḏ|bānayi|ḵ|wə|yāṣaqt|ʿal|kol|ha|kēlîm|hā|ʾēlle|wə|ha|mmālēʾ|tassîʿî"
+    }
+  },
+  "5": {
+    "mt": {
+      "literal": "and|she went|from|with|him|and|she shut|the|door|behind|her|and|behind|sons of|her|they|were bringing|to|her|and|she|was pouring",
+      "direct": "1:And|2:she went|3,4:away from|5:him|6:and|7:she shut|8:the|9:door|10:behind|11:her|12:and|13:behind|15:her|14:sons|.|16:They|17:were bringing|+:the vessels~Supplied for English syntax|18:to|19:her|,|20:and|21:she|22:was pouring|.",
+      "omit": {},
+      "transliteration": "wa|tēleḵ|mē|ʾitt|ô|wa|tisgōr|ha|deleṯ|baʿăḏā|h|û|ḇəʿaḏ|bāney|hā|hēm|maggîšîm|ʾēley|hā|wə|hîʾ|mêṣeqeṯ",
+      "notes": [
+        "The written and oral forms of the pouring verb remain distinguished."
+      ],
+      "export_readings": true
+    }
+  },
+  "6": {
+    "mt": {
+      "literal": "and|it happened|when|filling of|the|vessels|and|she said|to|son of|her|bring|-ah|to|me|another|vessel|and|he said|to|her|there is not|still|a vessel|and|stopped|the|oil",
+      "direct": "1:And|2:it happened|3:when|5:the|6:vessels|4:were filled|,|7:then|8:she said|9:to|11:her|10:son|:|12:Bring|14:to|15:me|16:another|17:vessel|.|18:And|19:he said|20:to|21:her|:|22:There is no|23:other|24:vessel|.|25:And|27:the|28:oil|26:stopped|.",
+      "omit": {
+        "13": "imperative ending not separately expressed"
+      },
+      "transliteration": "wa|yəhî|ki|məlōʾṯ|ha|kēlîm|wa|tōʾmer|ʾel|bənā|h|haggîšā|h|ʾēla|y|ʿôḏ|kelî|wa|yyōʾmer|ʾēley|hā|ʾên|ʿôḏ|kelî|wa|yaʿămōḏ|ha|ššāmen"
+    }
+  },
+  "7": {
+    "mt": {
+      "literal": "and|she came|and|she told|to|man of|the|God|and|he said|go|sell|~object marker|the|oil|and|pay|~object marker|debts of|your|and|you|sons of|your|you shall live|on the|remainder",
+      "direct": "1:And|2:she came|3:and|4:she told|5:to|+:the~Supplied for English syntax|6:man of|8:God|9:and|10:he said|:|11:Go|,|12:sell|14:the|15:oil|16:and|17:pay|20:your|19:debts|,|21:and|22:you|+:and~Supplied for English syntax|24:your|23:sons|25:shall live|26:on the|27:remainder|.",
+      "omit": {
+        "7": "article with divine title not repeated",
+        "13": "object marker",
+        "18": "object marker"
+      },
+      "transliteration": "wa|ttāḇōʾ|wa|taggēḏ|lə|ʾîš|hā|ʾĕlōhîm|wa|yyōʾmer|ləḵî|miḵrî|ʾeṯ|ha|ššemen|wə|šalləmî|ʾeṯ|nišyê|ḵî|wə|ʾat|bānê|ḵî|ṯiḥyî|ba|nnôṯār",
+      "notes": [
+        "The two written and oral expressions for debts and sons are retained, with the oral conjunction rendered in Direct."
+      ],
+      "export_readings": true
+    }
+  }
+}
