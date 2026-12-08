@@ -3744,6 +3744,26 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.equal((gr(29).layers.direct.text.match(/in Israel/g)||[]).length,2);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/2Kgs/9/1")) {
+        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/9/"+n);
+        const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
+        for (const [n,id] of [[15,"12JFe"],[25,"12xcf"],[33,"12x2S"],[37,"126sJ"]])
+            assert.deepEqual(mt(n).readings.map(x=>x.qere.upstream_id),[id]);
+        assert.match(mt(7).layers.direct.text,/I will avenge/);
+        assert.match(gr(7).layers.direct.text,/you will avenge/);
+        assert.match(mt(10).layers.direct.text,/plot of Jezreel/);
+        assert.match(gr(10).layers.direct.text,/portion of Israel/);
+        assert.match(mt(17).layers.direct.text,/I see a company/);
+        assert.match(gr(17).layers.direct.text,/I see a dust cloud/);
+        assert.match(mt(29).layers.direct.text,/eleventh year/);
+        assert.match(gr(29).layers.direct.text,/eleventh year/);
+        assert.match(mt(32).layers.direct.text,/Who is with me.*two or three court officers/);
+        assert.match(gr(32).layers.direct.text,/Who are you.*two eunuchs/);
+        assert.match(mt(37).layers.direct.text,/This is Jezebel/);
+        assert.doesNotMatch(gr(37).layers.direct.text,/This is Jezebel/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
