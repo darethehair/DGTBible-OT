@@ -3864,6 +3864,25 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(28).layers.direct.text,/Azariah/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/2Kgs/15/1")) {
+        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/15/"+n);
+        const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
+        assert.match(mt(5).layers.direct.text,/separate house and Jotham/);
+        assert.match(gr(5).layers.direct.text,/Haffousoth and Jonathan/);
+        assert.match(mt(13).layers.direct.text,/for a month/);
+        assert.match(gr(13).layers.direct.text,/for days/);
+        assert.deepEqual(gr(17).source_tokens.find(x=>x.surface==="ἐβασίΜαναὴμ").components.map(x=>x.surface),["ἐβασί","Μαναὴμ"]);
+        assert.deepEqual(mt(25).readings.map(x=>x.qere.upstream_id),["12jPZ"]);
+        assert.match(mt(25).layers.direct.text,/from the Gileadites/);
+        assert.match(gr(25).layers.direct.text,/from the four hundred/);
+        assert.match(mt(27).layers.direct.text,/fifty-second year/);
+        assert.match(gr(27).layers.direct.text,/fiftieth, fifty-second year/);
+        assert.match(mt(30).layers.direct.text,/Jotham, son of Uzziah/);
+        assert.match(gr(30).layers.direct.text,/Ioatham, son of Achaz/);
+        assert.match(gr(35).layers.direct.text,/upper gate of the Lord, the upper/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
