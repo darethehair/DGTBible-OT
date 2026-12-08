@@ -5130,6 +5130,30 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(18).layers.direct.text,/he went.*he took.*four hundred and fifty.*they came/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Chr/9/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/9/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.match(mt(4).layers.direct.text,/his ascent.*no spirit remained/);
+        assert.match(gr(4).layers.direct.text,/the burnt offerings.*she was beside herself/);
+        assert.deepEqual(mt(10).readings.map(q=>q.qere.upstream_id),["14VEv"]);
+        assert.match(mt(10).layers.direct.text,/Huram.*Ophir.*algum wood/);
+        assert.match(gr(10).layers.direct.text,/Keiram.*Soupheir.*pine wood/);
+        assert.equal((gr(15).layers.direct.text.match(/six hundred/g)||[]).length,2);
+        assert.match(mt(16).layers.direct.text,/three hundred of gold went on each shield/);
+        assert.doesNotMatch(gr(16).layers.direct.text,/went on each shield/);
+        assert.match(mt(18).layers.direct.text,/a gold footstool/);
+        assert.doesNotMatch(gr(18).layers.direct.text,/footstool/);
+        assert.match(mt(21).layers.direct.text,/exotic birds/);
+        assert.match(gr(21).layers.direct.text,/elephant tusks.*apes/);
+        assert.doesNotMatch(gr(21).layers.direct.text,/birds/);
+        assert.match(mt(25).layers.direct.text,/four thousand stalls/);
+        assert.match(gr(25).layers.direct.text,/four thousand mares/);
+        assert.ok(gr(28).source_text.includes("?ἵππων"));
+        assert.deepEqual(mt(29).readings.map(q=>q.qere.upstream_id),["14KEV"]);
+        assert.match(mt(29).layers.direct.text,/Iddo the seer/);
+        assert.match(gr(29).layers.direct.text,/Ioel, the seer/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

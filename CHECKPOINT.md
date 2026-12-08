@@ -1548,3 +1548,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 18 Hebrew WLC and 18 native Swete records. Preserved the names Tadmor/Oedomor, the distinct clauses about the surviving peoples, David’s house versus his city, the written/oral overseer and ships forms, and the time and actor distinctions. Both witnesses record 450 talents. The Hebrew source’s nonlexical note at 8:10 stays out of the token stream.
 - Next unfinished translation: **2 Chronicles 9:1**.
+
+### 2 Chronicles 9 integrated
+
+- Separately reviewed 31 Hebrew WLC and 31 native Swete records. Kept the two oral readings, the separate descriptions of the queen’s visit and throne, the differing tribute and cargo lists and the alternate names and claims in the accounts of Solomon’s reign. Noted unusual Greek forms without replacing the pinned text.
+- Next unfinished translation: **2 Chronicles 10:1**.
