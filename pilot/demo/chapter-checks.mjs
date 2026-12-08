@@ -4614,6 +4614,27 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.ok(active.has(gr(12).source_tokens.find(t=>t.surface===surf).components[0].id));
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Chr/18/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/18/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.deepEqual(mt(10).readings.map(q=>q.qere.upstream_id),["13Qnx"]);
+        assert.match(mt(1).layers.direct.text,/Gath and its dependent towns/);
+        assert.match(gr(1).layers.direct.text,/Teth and its villages/);
+        assert.match(mt(7).layers.direct.text,/gold shields/);
+        assert.match(gr(7).layers.direct.text,/gold collars/);
+        assert.match(mt(8).layers.direct.text,/from Tibhath and from Cun/);
+        assert.match(gr(8).layers.direct.text,/from Metabechas and from the selected wars/);
+        assert.match(mt(10).layers.direct.text,/gold and silver and bronze/);
+        assert.match(gr(10).layers.direct.text,/silver and gold utensils/);
+        assert.doesNotMatch(gr(10).layers.direct.text,/bronze/);
+        assert.match(mt(13).layers.direct.text,/garrisons in Edom/);
+        assert.match(gr(13).layers.direct.text,/garrisons in the valley/);
+        assert.match(mt(16).layers.direct.text,/Shavsha was the scribe/);
+        assert.match(gr(16).layers.direct.text,/Iesous was the scribe/);
+        assert.match(mt(17).layers.direct.text,/the Cherethites and the Pelethites/);
+        assert.match(gr(17).layers.direct.text,/the priests and Phalteia/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
