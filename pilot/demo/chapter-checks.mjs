@@ -4477,6 +4477,35 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Chr/13/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/13/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.match(mt(2).layers.direct.text,/our brothers/);
+        assert.match(gr(2).layers.direct.text,/your brothers/);
+        assert.match(mt(3).layers.direct.text,/we did not seek it/);
+        assert.match(gr(3).layers.direct.text,/they did not seek it/);
+        assert.match(mt(6).layers.direct.text,/to Baalah, to Kiriath Jearim/);
+        assert.match(gr(6).layers.direct.text,/to the city of David/);
+        assert.match(mt(7).layers.direct.text,/Uzza and Ahio/);
+        assert.match(gr(7).layers.direct.text,/Oza and his brothers/);
+        assert.match(mt(9).layers.direct.text,/threshing floor of Kidon/);
+        assert.match(gr(9).layers.direct.text,/the calf tipped it/);
+        assert.match(mt(11).layers.direct.text,/David was angry/);
+        assert.match(gr(11).layers.direct.text,/David was disheartened/);
+        assert.match(mt(14).layers.direct.text,/blessed the household of Obed Edom/);
+        assert.match(gr(14).layers.direct.text,/blessed Adeddaram/);
+        const send=gr(2).layers.direct.tokens.find(t=>t.surface==="send");
+        const active=highlight(gr(2),send.id);
+        for(const surface of ["ἀποστεί","λωμεν"]) assert.ok(active.has(gr(2).source_tokens.find(t=>t.surface===surface).components[0].id));
+        const there=gr(10).layers.direct.tokens.filter(t=>t.surface==="there");
+        const src=gr(10).source_tokens.filter(t=>["ἐκεῖ","εκει"].includes(t.surface)).map(t=>t.components[0].id);
+        for(const [i,t] of there.entries()) {
+            const picked=highlight(gr(10),t.id);
+            assert.ok(picked.has(src[i]));
+            assert.ok(!picked.has(src[1-i]));
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
