@@ -4893,6 +4893,43 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(!highlight(v,y.id).has(a.id));
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/1Chr/29/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/29/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.deepEqual(mt(16).readings.map(q=>q.qere.upstream_id),["139Vh"]);
+        assert.match(mt(1).layers.direct.text,/the palace is not for a man/);
+        assert.doesNotMatch(gr(1).layers.direct.text,/palace/);
+        assert.match(mt(5).layers.direct.text,/fill his hand today/);
+        assert.match(gr(5).layers.direct.text,/fill his hands today/);
+        assert.match(mt(7).layers.direct.text,/ten thousand darics/);
+        assert.match(gr(7).layers.direct.text,/ten thousand gold coins/);
+        assert.match(mt(8).layers.direct.text,/Jehiel/);
+        assert.match(gr(8).layers.direct.text,/Besiel/);
+        assert.match(mt(11).layers.direct.text,/belongs the kingdom/);
+        assert.match(gr(11).layers.direct.text,/every king and nation are troubled/);
+        assert.match(mt(16).layers.direct.text,/that we prepared to build/);
+        assert.match(gr(16).layers.direct.text,/which I have prepared.*to be built/);
+        const v=gr(16);
+        const fused=v.source_tokens.find(t=>t.surface==="τοῦτοὅ");
+        assert.deepEqual(fused.components.map(t=>t.surface),["τοῦτο","ὅ"]);
+        const [a,b]=fused.components;
+        for (const [word,wanted,other] of [["this",a,b],["which",b,a]]) {
+            const t=v.layers.direct.tokens.find(t=>t.surface===word);
+            const hits=highlight(v,t.id);
+            assert.ok(hits.has(wanted.id));
+            assert.ok(!hits.has(other.id));
+        }
+        assert.match(mt(20).layers.direct.text,/your God/);
+        assert.match(gr(20).layers.direct.text,/our God/);
+        assert.match(mt(22).layers.direct.text,/a second time/);
+        assert.doesNotMatch(gr(22).layers.direct.text,/a second time/);
+        assert.match(mt(23).layers.direct.text,/throne of Yahweh/);
+        assert.match(gr(23).layers.direct.text,/throne of Daueid/);
+        assert.doesNotMatch(mt(30).layers.direct.text,/Solomon/);
+        assert.match(gr(30).layers.direct.text,/Salomon.*grew strong in his reign.*made him exceedingly great/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
