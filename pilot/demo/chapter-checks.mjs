@@ -5112,6 +5112,24 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(20).layers.direct.text,/remove you from the land/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Chr/8/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/8/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.match(mt(4).layers.direct.text,/Tadmor.*storage cities/);
+        assert.match(gr(4).layers.direct.text,/Oedomor.*fortified cities/);
+        assert.match(mt(8).layers.direct.text,/had not wiped out/);
+        assert.match(gr(8).layers.direct.text,/sons of Israel destroyed utterly/);
+        assert.deepEqual(mt(10).readings.map(q=>q.qere.upstream_id),["14q1J"]);
+        assert.match(mt(11).layers.direct.text,/house of David.*places.*are holy/);
+        assert.match(gr(11).layers.direct.text,/city of Daueid.*it is holy/);
+        assert.match(gr(14).layers.direct.text,/An Bardotou of God/);
+        assert.match(mt(16).layers.direct.text,/up to the day of the foundation/);
+        assert.match(gr(16).layers.direct.text,/from the day when it was founded/);
+        assert.deepEqual(mt(18).readings.map(q=>q.qere.upstream_id),["14fnp"]);
+        assert.match(mt(18).layers.direct.text,/they took.*four hundred and fifty/);
+        assert.match(gr(18).layers.direct.text,/he went.*he took.*four hundred and fifty.*they came/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
