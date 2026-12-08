@@ -6096,6 +6096,33 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(20),/his pure servants/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Neh/3/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Neh/3/"+n);
+        const gr=(c,n)=>verses.find(v=>v.id==="lxx/swete/Neh/"+c+"/"+n);
+        const mapping=n=>correspondence.find(x=>x.mt.includes(mt(n).id));
+        assert.equal(gr(13,7),undefined);
+        assert.deepEqual(mapping(7).lxx,[]);
+        assert.equal(mapping(7).relation,"unmatched");
+        assert.match(mt(7).layers.direct.text,/Melatiah.*Jadon/);
+        assert.match(mt(4).layers.direct.text,/Meshullam/);
+        assert.ok(!gr(13,4).layers.direct.text.includes("Mesoulam"));
+        assert.match(mt(8).layers.direct.text,/Uzziel/);
+        assert.match(gr(13,8).layers.direct.text,/Hananias.*Ioakeim/);
+        assert.match(mt(15).layers.direct.text,/Shallun.*Spring Gate.*Shelah/);
+        assert.match(gr(13,15).layers.direct.text,/pool of the fleeces/);
+        assert.match(mt(30).layers.direct.text,/After me/);
+        assert.match(gr(13,30).layers.direct.text,/After him/);
+        for(const [n,q] of [[15,"16BYi"],[20,"16fZA"],[30,"16Y6k"],[31,"166R1"]])
+            assert.equal(mt(n).readings[0].qere.upstream_id,q);
+        assert.deepEqual(mapping(33).lxx,[gr(14,1).id]);
+        assert.deepEqual(mapping(36).lxx,[gr(14,4).id,gr(14,5).id]);
+        assert.equal(mapping(36).relation,"span");
+        assert.deepEqual(mapping(37).lxx,[gr(14,6).id]);
+        assert.deepEqual(mapping(38).lxx,[]);
+        assert.equal(mapping(38).relation,"unmatched");
+        assert.ok(!verses.some(v=>v.id==="lxx/swete/Neh/13/33"));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -1753,3 +1753,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 20 Hebrew WLC and 20 native Swete Esdras B records (Greek chapter 12). Preserved the independently narrated wine service, petition, consort, travel permissions and wall inspection, including the Greek absence of Tobiah at 12:10 and its different spring name and breaking verb. Kept the written form and both oral components with their original paseq at Hebrew 2:13; kept the exact accent annotation outside the running text.
 - Next unfinished translation: **Nehemiah 3:1** (Swete Esdras B native chapter 13).
+
+### Nehemiah 3 integrated
+
+- Separately reviewed 38 Hebrew WLC and 37 native Swete Esdras B records. The Hebrew repair list maps to Greek chapter 13 in native numbering; the following confrontation and prayer map to native 14:1–6. Hebrew 3:36 spans Greek 14:4–5. Hebrew 3:7 and 3:38 have no Greek counterpart in the pinned running text. Preserved the four written/oral pairs and the independently attested names, gate details and roster omissions.
+- Next unfinished translation: **Nehemiah 4:1** (Swete Esdras B resumes at native 14:7).
