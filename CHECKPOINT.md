@@ -1457,3 +1457,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 19 WLC Hebrew and 19 native Swete Greek records. Preserved distinct names and pronouns, the difference in who was ashamed or had become objectionable, the very short Greek 19:13, and different agents in the later battle notices. Aligned the exact Greek fragment in 19:3 without adding letters to the source.
 - Next unfinished translation: **1 Chronicles 20:1**.
+
+### 1 Chronicles 20 integrated
+
+- Separately reviewed eight WLC Hebrew and seven native Swete Greek records. Preserved Hebrew 20:2–3 / Greek 20:2 as one native correspondence, with the printed superscript 3 unlinked and independent source spans for both pieces of the fused Greek form. Retained the written/oral reading at Hebrew 20:5 and the distinct native names, kinship wording and grammatical subjects.
+- Next unfinished translation: **1 Chronicles 21:1**.

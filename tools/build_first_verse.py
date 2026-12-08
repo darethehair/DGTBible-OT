@@ -137,7 +137,7 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
         elif (element.tag.endswith("}note") and element.get("type") == "alternative"
               and element.find("./{*}rdg[@type='x-accent']") is not None):
             continue  # Alternate accents do not replace the pinned running text.
-        elif ((book, chapter, number) in {("2Kgs", 6, 25), ("1Chr", 15, 13)}
+        elif ((book, chapter, number) in {("2Kgs", 6, 25), ("1Chr", 15, 13), ("1Chr", 20, 4)}
               and element.tag.endswith("}note")
               and element.attrib == {"type": "exegesis"} and not list(element)
               and (element.text or "").strip() == "A single word in the text has been divided for exegesis."):
@@ -280,6 +280,11 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         if not text.lstrip().startswith(heading):
             raise ValueError(f"Missing printed Swete 1 Chronicles 16:{number} label")
     for chunk in text.split():
+        if ((book, chapter, number, paragraph) == ("1Chr", 20, 2, None)
+                and chunk.startswith("³καὶ")):
+            # Preserve the printed verse marker in the native record, not a lexical component.
+            words.append((None, None, [(" ³", None, None)], None))
+            chunk = chunk[1:]
         if ((book, chapter, number, paragraph) == ("1Chr", 12, 7, None)
                 and chunk.startswith("⁸καὶ")):
             # The printed 8 is retained without a new Greek reference or lexical component.
@@ -405,6 +410,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith("Σεμαά."))
             and not ((book, chapter, number, surface) == ("1Chr", 8, 35, "ερέε")
                      and source_text.endswith(" ᵇ"))
+            and not ((book, chapter, number, surface) == ("1Chr", 20, 2, "καὶ")
+                     and source_text.endswith(" ³"))
             and not ((book, chapter, number, surface) == ("1Chr", 12, 7, "καὶ")
                      and source_text.endswith(" ⁸"))
             and not (corpus == "lxx" and (book, chapter) == ("1Chr", 16) and number != 10
