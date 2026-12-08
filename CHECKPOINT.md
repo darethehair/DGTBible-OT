@@ -1492,3 +1492,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 32 Hebrew WLC and 32 native Swete records. Retained the two names adjoining the pinned Greek comma with exact distinct links, the Hebrew written/oral Shelomoth/Shelomith reading, the distinct gate assignments and repeated Greek roster, and the Greek cities and building clause against the Hebrew battles and strengthening clause.
 - Next unfinished translation: **1 Chronicles 27:1**.
+
+### 1 Chronicles 27 integrated
+
+- Separately reviewed 34 Hebrew WLC and 33 native Swete records. Preserved native Swete 27:6 for Hebrew 27:6–7, with the printed 7 visible but unlinked, and retained the complete grouped WLC oral reading in 27:12 and the proper-name oral reading in 27:29. Kept the differences in the military roster, tribal governors, treasury assignments and royal counselors with occurrence-specific links.
+- Next unfinished translation: **1 Chronicles 28:1**.
