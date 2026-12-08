@@ -1354,3 +1354,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 20 Hebrew WLC and 20 native Swete records. Retained the differing royal names and kinship, Greek omissions and clipped phrases, four Hebrew written/oral pairs, and the fragment of the following regnal date in native Swete 24:20. The date is not moved into 25:1; the chapter markers XXIV and XXV stay visible without lexical links.
 - Next unfinished translation: **2 Kings 25:1**.
+
+### 2 Kings complete as reviewed pilot drafts
+
+- Separately reviewed 30 Hebrew WLC and 29 native Swete records in chapter 25. Kept the native Greek gaps and shifts around 24:20 and 25:1–5, the absent Greek 25:10, the alternate inventory vocabulary and the written/oral cubit form at 25:17. Preserved the two joined Greek words in 25:27 with distinct alignment spans.
+- Whole-book coverage: 719 Hebrew WLC and 721 native Swete 4 Kingdoms records, each represented exactly once across the correspondence. The four lettered Greek continuations and native divisions are retained. Reviewed pilot drafts only, not formal certification.
+- Next unfinished translation: **1 Chronicles 1:1**, after verifying the live Pages deployment of the completed 2 Kings and recording the approved source pins for 1 Chronicles.
