@@ -5537,6 +5537,30 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.equal(only.relation,"unmatched");
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Chr/28/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/28/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.match(mt(4).layers.direct.text,/on the hills/);
+        assert.match(gr(4).layers.direct.text,/on the rooftops/);
+        assert.match(mt(5).layers.direct.text,/to Damascus/);
+        assert.doesNotMatch(gr(5).layers.direct.text,/Damaskos/);
+        assert.match(mt(6).layers.direct.text,/killed one hundred twenty thousand/);
+        assert.match(gr(6).layers.direct.text,/sent one hundred twenty thousand/);
+        assert.ok(gr(6).source_text.includes("'ἰσχύι"));
+        assert.equal(gr(6).source_tokens.find(t=>t.surface.trim()==="'").components.length,0);
+        assert.match(mt(8).layers.direct.text,/two hundred thousand/);
+        assert.match(gr(8).layers.direct.text,/three hundred thousand/);
+        assert.match(mt(15).layers.direct.text,/gave drink.*donkeys/);
+        assert.match(gr(15).layers.direct.text,/beasts of burden/);
+        assert.match(mt(19).layers.direct.text,/king of Israel/);
+        assert.match(gr(19).layers.direct.text,/king of Iouda/);
+        assert.ok(gr(19).source_tokens.some(t=>t.surface==="ἐταπείνωσεν" && t.components.length===1));
+        assert.ok(gr(23).source_text.includes("Fεοὶ"));
+        assert.ok(gr(23).source_text.includes("ἀντιλήμψονπαί"));
+        assert.match(mt(27).layers.direct.text,/in Jerusalem/);
+        assert.match(gr(27).layers.direct.text,/city of Daueid/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

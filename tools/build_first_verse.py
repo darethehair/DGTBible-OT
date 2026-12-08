@@ -365,7 +365,13 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ("2Chr", 27, 3, None):
         # Rejoin the exact divided name in this verse without changing its letters.
         text = text.replace("αὐτοῦ Ὄπ λα", "αὐτοῦ Ὄπλα")
+    if (book, chapter, number, paragraph) == ("2Chr", 28, 19, None):
+        # Rejoin the exact printed line break within the verb of humbling.
+        text = re.sub(r"ἐταπεί\s+νωσεν", "ἐταπείνωσεν", text)
     for chunk in text.split():
+        if (book, chapter, number, paragraph, chunk) == ("2Chr", 28, 6, None, "'ἰσχύι,"):
+            words.append((None, None, [(" '", None, None)], None))
+            chunk = chunk[1:]
         if (book, chapter, number, paragraph, chunk) == ("2Chr", 24, 25, None, "²⁶καὶ"):
             words.append((None, None, [(" ²⁶", None, None)], None))
             chunk = chunk[2:]
@@ -529,6 +535,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith("Σεμαά."))
             and not ((book, chapter, number, surface) == ("1Chr", 8, 35, "ερέε")
                      and source_text.endswith(" ᵇ"))
+            and not ((book, chapter, number, surface) == ("2Chr", 28, 6, "ἰσχύι")
+                     and source_text.endswith(" '"))
             and not ((book, chapter, number, surface) == ("2Chr", 22, 10, "Οχοζεία")
                      and source_text.endswith(" ³"))
             and not ((book, chapter, number, surface) == ("2Chr", 24, 25, "καὶ")

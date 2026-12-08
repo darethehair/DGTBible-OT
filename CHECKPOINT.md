@@ -1643,3 +1643,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed nine Hebrew WLC and eight native Swete records. Preserved the city-building clause across native Greek 27:3–4, the native Greek jump to 27:6, differences in the tribute account, and the unmatched Hebrew 27:8 regnal repetition. Joined only the pinned division within the Greek name Op(h)la; retained the spelling εοῦ without importing a different text.
 - Next unfinished translation: **2 Chronicles 28:1**.
+
+### 2 Chronicles 28 integrated
+
+- Separately reviewed 27 Hebrew WLC and 27 native Swete records. Preserved different descriptions of offerings, the kings and verbs of the war account, captive counts, return provisions, Ahaz’s title at 28:19, and burial details. Greek diplomatic anomalies at 28:6, 28:19 and 28:23 are kept or joined only at the exact word break, with contextual readings recorded separately.
+- Next unfinished translation: **2 Chronicles 29:1**.
