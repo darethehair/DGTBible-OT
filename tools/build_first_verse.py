@@ -225,6 +225,8 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             raise ValueError("Unexpected Swete 2 Chronicles 20:21 hymn markup")
         text_elements.add("lg")
     chronicles_gap_openings = {
+            (36, 5): 'Ὼν εἴκοσι καὶ πέντε',
+            (36, 22): 'Ἔτους πρώτου βασιλέως Περσῶν',
             (34, 1): 'Ὢυ ὀκτὼ ἐτῶν',
             (33, 1): 'Ων δέκα δύο ἐτῶν',
             (24, 1): 'Ων ἑπτὰ ἐτῶν',
@@ -314,6 +316,12 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         heading = "XXIV"
     if (book, chapter, number, paragraph) == ("2Kgs", 25, 1, None) and text.lstrip().startswith("XXVπᾶσα"):
         heading = "XXV"
+    if (book, chapter, number, paragraph) in {("2Chr", 36, "4a", None), ("2Chr", 36, "5a", None)}:
+        # Exact pinned Latin/Greek opening labels are printed, not lexical.
+        heading = {"4a": "a", "5a": "α"}[number]
+        prefix = {"4a": "a καὶτὸ", "5a": "α ἐν"}[number]
+        if not text.lstrip().startswith(prefix):
+            raise ValueError(f"Missing pinned Swete 2 Chronicles 36:{number} opening label")
     if (book, chapter, number, paragraph) == ("1Chr", 1, 54, None):
         # Split lexical tokens at the source middle dot without normalizing their display spacing.
         text = text.replace("Ζαφωείν·οὗτοι", "Ζαφωείν· οὗτοι")

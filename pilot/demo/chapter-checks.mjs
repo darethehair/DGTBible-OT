@@ -5717,6 +5717,37 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(25).layers.direct.text,/female rulers/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/2Chr/36/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/36/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.match(gr(1).layers.direct.text,/anointed him/);
+        assert.ok(!mt(1).layers.direct.text.includes("anointed"));
+        for(const [n,seq] of [[2,[2,"2a","2b","2c"]],[4,[4,"4a"]],[5,[5,"5a","5b","5c","5d"]]]){
+            const group=correspondence.find(m=>m.mt.includes(mt(n).id));
+            assert.deepEqual(group.mt,[mt(n).id]);
+            assert.deepEqual(group.lxx,seq.map(x=>gr(x).id));
+            assert.equal(group.relation,"partial");
+        }
+        for(const [n,label] of [["4a","a"],["5a","α"]]){
+            assert.ok(gr(n).source_text.startsWith(label+" "));
+            assert.equal(gr(n).source_tokens[0].components.length,0);
+        }
+        assert.deepEqual(gr("4a").source_tokens.find(t=>t.surface==="καὶτὸ").components.map(c=>c.surface),["καὶ","τὸ"]);
+        assert.deepEqual(gr(16).source_tokens.find(t=>t.surface==="καὶἐξουδενοῦντες").components.map(c=>c.surface),["καὶ","ἐξουδενοῦντες"]);
+        assert.match(mt(10).layers.direct.text,/Zedekiah, his brother/);
+        assert.match(gr(10).layers.direct.text,/Sedekias, the brother of his father/);
+        assert.equal(mt(17).readings[0].qere.upstream_id,"14UwH");
+        assert.match(gr(17).layers.direct.text,/did not spare Sedekias/);
+        assert.match(mt(20).layers.direct.text,/kingdom of Persia/);
+        assert.match(gr(20).layers.direct.text,/kingdom of the Medes/);
+        assert.match(mt(21).layers.direct.text,/the days of its desolation/);
+        assert.ok(!gr(21).layers.direct.text.includes("desolation"));
+        assert.match(mt(22).layers.direct.text,/first year of Cyrus/);
+        assert.match(gr(22).layers.direct.text,/first year of the king of the Persians/);
+        assert.match(gr(23).layers.direct.text,/His God will be with him/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

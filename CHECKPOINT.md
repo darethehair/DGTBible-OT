@@ -1683,3 +1683,12 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 27 Hebrew WLC and 31 native Swete records. Preserved the independent Passover commands, donations, priests’ and Levites’ roles, the “cattle” versus “morning” reading, and Josiah's encounter, death and lament. Both Hebrew qeres remain separate; the fused Greek name and kinship term are separately aligned. Native Greek 35:19a–d remain at their original location with no invented Hebrew counterpart; two damaged readings are noted without altering the pin.
 - Next unfinished translation: **2 Chronicles 36:1**.
+
+### 2 Chronicles 36 integrated
+
+- Separately reviewed 23 Hebrew WLC and 31 native Swete records. Kept the added Greek notices at 36:2a–c, 4a and 5a–d, distinct royal kinship, the Chaldeans qere, the different subjects and objects in the ruin account, Persia versus the Medes, and the wording and syntax of the two proclamations. The exact Greek gap and printed subverse markers remain nonlexical, and both fused tokens retain distinct word links.
+
+### 2 Chronicles complete as reviewed pilot drafts
+
+- Whole-book scope: 36 chapters, 822 Hebrew WLC and 827 native Swete records. The native source inventory and correspondence must agree exactly before promotion. Reviewed pilot drafts only, not formal certification.
+- Next unfinished translation: **Ezra 1:1**, after confirming live Pages deployment for completed 2 Chronicles and recording the same edition's pinned Ezra sources.
