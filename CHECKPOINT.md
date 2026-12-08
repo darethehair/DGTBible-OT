@@ -1387,3 +1387,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed all 41 Hebrew MT and 41 native Swete Greek records. Kept the distinct account of Reuben’s birthright in 5:1, the Bela genealogy mapped across the native 5:7–8 placements, the different stated total at 5:13, and the five thousand or fifty thousand camels in 5:21. Preserved the distinct names and details of the exile.
 - The Levite genealogy at Hebrew 5:27–41 corresponds to Swete's native 6:1–15. All verses retain their original chapter and verse numbers and are each represented once.
 - Next unfinished translation: **1 Chronicles 6:1**, corresponding to Swete 6:16.
+
+### 1 Chronicles 6 integrated
+
+- Separately reviewed 66 Hebrew MT and 65 native Swete Greek records. Swete’s portion begins at native 6:16, preserving the boundaries already established in chapter 5. Retained two Hebrew written/oral readings, the joined Greek name/kinship form and conjunction/article with independent source spans, the distinct singer genealogies and song/instrument wording, and the differing towns and tribal assignments.
+- Preserved the exact Hebrew 6:42–43 / Greek 6:57–58 span for Jattir’s shifted placement. Hebrew 6:58 remains unmatched because native Swete 6:73 is absent; Dabor remains in Greek 6:72. Kept the different east/west descriptions for the Jordan.
+- Next unfinished translation: **1 Chronicles 7:1**.
