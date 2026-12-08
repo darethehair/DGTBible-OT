@@ -1658,3 +1658,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 27 Hebrew WLC and 27 native Swete records. Retained the divergent invitation wording, neck versus hearts and hand versus glory, the Greek switch to “if we return,” the priests’ handling of the blood, and the two distinct prayer boundaries at 30:18–19. Rejoined only the exact Greek divisions at 30:14 and 30:24 and excluded the exact non-running WLC word-division note at 30:3.
 - Next unfinished translation: **2 Chronicles 31:1**.
+
+### 2 Chronicles 31 integrated
+
+- Separately reviewed 21 Hebrew WLC and 20 native Swete records. Preserved the king’s contribution within native Swete 31:2, source-specific lists and ritual provisions, the Hebrew qere/ketiv distinctions, and heart versus soul at 31:21. The fused conjunction and name in 31:13 keep distinct links, and the punctuation at 31:14 remains visible and nonlexical.
+- Next unfinished translation: **2 Chronicles 32:1**.

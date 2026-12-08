@@ -5601,6 +5601,30 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(24).layers.direct.text,/holy gifts of the priests were in abundance/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Chr/31/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/31/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.match(mt(2).layers.direct.text,/camps of Yahweh/);
+        assert.match(gr(2).layers.direct.text,/courts of the house of the Lord.*portion of the king/);
+        assert.equal(gr(3),undefined);
+        const group = correspondence.find(m=>m.mt.includes(mt(2).id));
+        assert.deepEqual(group.mt,[mt(2).id,mt(3).id]);
+        assert.deepEqual(group.lxx,[gr(2).id]);
+        assert.match(mt(4).layers.direct.text,/law of Yahweh/);
+        assert.match(gr(4).layers.direct.text,/service of the house of the Lord/);
+        assert.match(gr(6).layers.direct.text,/tithes of goats/);
+        assert.match(mt(10).layers.direct.text,/had enough/);
+        assert.match(gr(10).layers.direct.text,/we have drunk/);
+        assert.equal(mt(12).readings[0].qere.upstream_id,"14YHd");
+        assert.equal(mt(13).readings[0].qere.upstream_id,"14kR1");
+        const token=gr(13).source_tokens.find(t=>t.surface==="καὶἈσαὴλ");
+        assert.deepEqual(token.components.map(x=>x.surface),["καὶ","Ἀσαὴλ"]);
+        assert.ok(gr(14).source_text.includes("Κωρὴ ,ὁ"));
+        assert.equal(gr(14).source_tokens.find(t=>t.surface.trim()===",").components.length,0);
+        assert.match(mt(21).layers.direct.text,/with all his heart/);
+        assert.match(gr(21).layers.direct.text,/with all his soul/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
