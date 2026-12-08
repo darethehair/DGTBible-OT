@@ -117,7 +117,7 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                   ("y", "Yathir readings in L which we have designated as Qeres when both Dothan and BHS list a Qere."),
               }):
             continue  # OSHB editorial metadata, separate from the pinned running text.
-        elif ((book, chapter, number) in {("1Sam", 28, 8), ("1Chr", 25, 1), ("2Chr", 8, 10), ("2Chr", 29, 28), ("2Chr", 31, 12)} and element.tag.endswith("}note")
+        elif ((book, chapter, number) in {("1Sam", 28, 8), ("1Chr", 25, 1), ("2Chr", 8, 10), ("2Chr", 29, 28), ("2Chr", 31, 12), ("2Chr", 34, 25)} and element.tag.endswith("}note")
               and not list(element) and element.get("n") == "y"
               and (element.text or "").strip() ==
               "Yathir readings in L which we have designated as Qeres when both Dothan and BHS list a Qere."):
@@ -225,6 +225,7 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             raise ValueError("Unexpected Swete 2 Chronicles 20:21 hymn markup")
         text_elements.add("lg")
     chronicles_gap_openings = {
+            (34, 1): 'Ὢυ ὀκτὼ ἐτῶν',
             (33, 1): 'Ων δέκα δύο ἐτῶν',
             (24, 1): 'Ων ἑπτὰ ἐτῶν',
     }
@@ -782,6 +783,25 @@ def import_mt_readings(cache, book, chapter, number):
                          upstream_id="13mHz", morphology=None, language="hbo",
                          components=components)
             readings.append(dict(display="ketiv", ketiv=reading_form(original), qere=group))
+            continue
+        elif note is None and (book, chapter, number) == ("2Chr", 34, 6):
+            # This pinned variant note replaces two adjacent written words with one oral form.
+            ketiv_ids = ["14iDc", "14rFV"]
+            shared = next((n for n in notes if n.findtext("./{*}catchWord") == "ב/הר בתי/הם"), None)
+            pieces = [w for w in entry.findall("./{*}w[@type='x-ketiv']") if w.get("id") in ketiv_ids]
+            oral = shared.findall("./{*}rdg[@type='x-qere']/{*}w") if shared is not None else []
+            if ([w.get("id") for w in pieces] != ketiv_ids
+                    or [w.get("id") for w in oral] != ["14CXE"]
+                    or " ".join(w.text for w in pieces) != shared.findtext("./{*}catchWord")):
+                raise ValueError("Unexpected WLC 2 Chronicles 34:6 grouped reading")
+            if original.get("id") == ketiv_ids[0]:
+                components = [reading_form(w) for w in pieces]
+                group = dict(surface=" ".join(w["surface"] for w in components),
+                             upstream_id=ketiv_ids[0], morphology=None, language="hbo",
+                             components=components)
+                readings.append(dict(display="ketiv", ketiv=group, qere=reading_form(oral[0])))
+            elif original.get("id") != ketiv_ids[1]:
+                raise ValueError("Unexpected additional WLC 2 Chronicles 34:6 ketiv")
             continue
         elif note is None:
             raise ValueError(f"Missing WLC reading for {book} {chapter}:{number} {original.get('id')}")
