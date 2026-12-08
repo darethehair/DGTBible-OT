@@ -17,7 +17,7 @@ The owner approved [Swete](docs/SWETE-EVALUATION.md) for the Greek pilot. The pi
 - 39 Protestant Old Testament books; exclude Apocrypha and additional Greek Esther/Daniel passages from the standard reading sequence.
 - Four layers per corpus: original text, transliteration, source-order literal English, readable direct English.
 - Precise word/subword alignment, language-aware concordance, visible Aramaic transitions, native RTL display and native-reference passage correspondence.
-- Freely redistributable source components and independently downloadable datasets are goals; exact licenses and versions are not yet approved.
+- The active MT and LXX source editions are pinned; Hebrew annotations retain CC BY 4.0 attribution and adapted Greek data is CC BY-SA 4.0. See [source pins](docs/SOURCE-PINS.md) for edition-specific terms. Independently downloadable datasets remain a future goal.
 
 ## Reader features
 
@@ -26,10 +26,10 @@ The owner approved [Swete](docs/SWETE-EVALUATION.md) for the Greek pilot. The pi
 - Continuous Compact English reading, optional inline verse numbers under Appearance for clean copying, and remembered display preference. Native chapter boundaries are retained; editorial paragraph metadata is not yet available for the OT.
 - Scripture reference lookup (e.g. Genesis 1:1–5), using MT numbering in parallel/MT mode and native Swete numbering in LXX-only mode. Parallel mode includes mapped counterparts, not guessed equivalent verse numbers.
 - Independent Hebrew/Aramaic, Greek and English typography, reader width, and light/dark themes.
-- Optional Leningrad and Alexandrinus manuscript crops in Study mode. Alexandrinus uses an initially limited bundled Masoretica HTR index with project-specific permission; see [manuscript sources and attribution](docs/OT-MANUSCRIPTS.md).
+- Optional Leningrad and Alexandrinus manuscript crops in Study mode. Alexandrinus combines the authorized Masoretica HTR index with 14,154 independently aligned DGTBible candidate verse references, with source labels and experimental contextual crops. Across 34 mapped books, the indexes contain 15,711 distinct nominal reference keys in combination; this is coverage, not independently verified verse accuracy. See [manuscript sources, comparison and attribution](docs/OT-MANUSCRIPTS.md).
 - Shareable passage links preserve reading view and tradition, including native-reference ranges.
 - Installable offline reader caches the available translated Scripture and linguistic study assets after initial loading. External manuscript photographs require a connection; updates use the version checker.
-- OT chronological sequence, reading plans and recorded audio remain future work; they require native-reference-aware data and recordings, not merely UI changes.
+- OT chronological sequence, reading plans and recorded/offline audio remain future work. Completion of the MT/LXX translations and incremental audio generation are the main priorities. NT–OT quotation and computational parallel discovery is a proposed later research feature; see the [roadmap](ROADMAP.md).
 
 ## Specifications
 
