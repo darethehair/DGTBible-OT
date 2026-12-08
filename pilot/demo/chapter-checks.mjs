@@ -4803,6 +4803,34 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/1Chr/26/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/26/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.deepEqual(mt(25).readings.map(q=>q.qere.upstream_id),["13F7i"]);
+        assert.match(mt(1).layers.direct.text,/sons of Asaph/);
+        assert.match(gr(1).layers.direct.text,/sons of Abia, Saphar/);
+        assert.ok(gr(3).source_text.includes("δ)δομος"));
+        assert.match(gr(3).layers.direct.text,/Elionais the seventh/);
+        const v=gr(4);
+        assert.ok(v.source_text.includes("Ἰωάθ,Σωχάρ"));
+        const [a,b]=["Ἰωάθ","Σωχάρ"].map(s=>v.source_tokens.find(t=>t.surface===s).components[0]);
+        for (const [word,wanted,other] of [["Ioath",a,b],["Sochar",b,a]]) {
+            const t=v.layers.direct.tokens.find(t=>t.surface===word);
+            const hits=highlight(v,t.id);
+            assert.ok(hits.has(wanted.id));
+            assert.ok(!hits.has(other.id));
+        }
+        assert.match(mt(18).layers.direct.text,/four for the highway, two for the Parbar/);
+        assert.match(gr(18).layers.direct.text,/three;.*east, six per day;.*west, four/);
+        assert.match(mt(20).layers.direct.text,/Ahijah/);
+        assert.match(gr(20).layers.direct.text,/their brothers/);
+        assert.match(mt(27).layers.direct.text,/From the battles/);
+        assert.match(gr(27).layers.direct.text,/from cities.*not to delay the building/);
+        assert.match(mt(31).layers.direct.text,/mighty men of valor were found/);
+        assert.match(gr(31).layers.direct.text,/a capable man was found/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
