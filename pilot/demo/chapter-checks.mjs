@@ -5625,6 +5625,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(21).layers.direct.text,/with all his soul/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Chr/32/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/32/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.match(mt(3).layers.direct.text,/his officials/);
+        assert.match(gr(3).layers.direct.text,/his elders/);
+        assert.match(mt(6).layers.direct.text,/gate of the city/);
+        assert.match(gr(6).layers.direct.text,/gate of the ravine/);
+        assert.match(mt(8).layers.direct.text,/an arm of flesh/);
+        assert.match(gr(8).layers.direct.text,/arms of flesh/);
+        assert.match(mt(11).layers.direct.text,/will deliver us/);
+        assert.match(gr(11).layers.direct.text,/will save you/);
+        assert.equal(mt(21).readings[0].qere.upstream_id,"14mZJ");
+        assert.ok(gr(21).source_text.endsWith("ῥομφαία.\u008d"));
+        assert.equal(gr(21).source_tokens.at(-1).components.length,0);
+        assert.match(mt(22).layers.direct.text,/he guided them/);
+        assert.match(gr(22).layers.direct.text,/he gave rest to them/);
+        assert.match(mt(30).layers.direct.text,/Gihon.*westward/);
+        assert.match(gr(30).layers.direct.text,/Seion.*southwest/);
+        assert.match(mt(32).layers.direct.text,/vision of Isaiah/);
+        assert.match(gr(32).layers.direct.text,/prophecy of Isaias/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
