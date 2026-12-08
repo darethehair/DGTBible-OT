@@ -1573,3 +1573,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 23 Hebrew WLC and 23 native Swete records. Preserved the witnesses’ different descriptions of Abijah’s realm, mother and speech, the two oral forms, and the distinct final notice. Swete 14:1 is paired with Hebrew 13:23 for the succession and the ten years of quiet.
 - Next unfinished translation: **2 Chronicles 14:1**, corresponding to native Swete 14:2. Do not duplicate Swete 14:1.
+
+### 2 Chronicles 14 integrated
+
+- Separately reviewed 14 Hebrew WLC and 14 native Swete records. Mapped Hebrew 14:1–14 to native Swete 14:2–15 without repeating 14:1. Preserved the different cultic terms, force descriptions, prayer and place names, as well as Swete’s Amazoneis. Rejoined only the pinned line-break split in the Greek verb of trusting at native 14:11.
+- Next unfinished translation: **2 Chronicles 15:1**.

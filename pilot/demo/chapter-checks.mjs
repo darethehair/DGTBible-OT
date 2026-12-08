@@ -5245,6 +5245,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(successor.layers.direct.text,/In the days of Aka, the land of Iouda was quiet ten years/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Chr/14/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/2Chr/14/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/2Chr/14/"+(n+1));
+        for (let n=1;n<=14;n++) {
+            const m=correspondence.find(m=>m.mapping_id==="2chr-14-"+n);
+            assert.deepEqual(m.mt,[mt(n).id]); assert.deepEqual(m.lxx,[gr(n).id]);
+        }
+        assert.match(mt(4).layers.direct.text,/high places and the incense altars/);
+        assert.match(gr(4).layers.direct.text,/altars and the idols/);
+        assert.match(mt(6).layers.direct.text,/We sought him/);
+        assert.match(gr(6).layers.direct.text,/he sought us/);
+        assert.match(mt(9).layers.direct.text,/valley of Zephathah at Mareshah/);
+        assert.match(gr(9).layers.direct.text,/valley north of Mareise/);
+        assert.ok(gr(10).source_tokens.some(t=>t.surface==="πεποίθαμεν"));
+        assert.match(mt(10).layers.direct.text,/Help us, Yahweh/);
+        assert.match(gr(10).layers.direct.text,/Strengthen us, Lord/);
+        assert.match(mt(12).layers.direct.text,/Gerar/);
+        assert.match(gr(12).layers.direct.text,/Gedor/);
+        assert.doesNotMatch(mt(14).layers.direct.text,/Amazoneis/);
+        assert.match(gr(14).layers.direct.text,/Amazoneis/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
