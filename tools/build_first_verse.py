@@ -205,6 +205,16 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         if (children[0].attrib, children[0].text) != ({"type": "marginal"}, "P"):
             raise ValueError("Unexpected Swete 2 Chronicles 5:13 hymn siglum")
         text_elements.add("lg")
+    chronicles_dedication_hymn = (book, chapter, number, paragraph) == ("2Chr", 7, 3, None)
+    if chronicles_dedication_hymn:
+        # Before wrapping the liturgy within its native verse, verify the two exact hymn lines.
+        groups = verse.findall("./{*}lg")
+        expected = ["Ὅτι ἀγαθόν,", "ὅτι εἰς τὸν αἰῶνα τὸ ἔλεος αὐτοῦ."]
+        if (len(groups) != 1 or len(groups[0]) != 2
+                or any(not line.tag.endswith("}l") or list(line) for line in groups[0])
+                or [line.text for line in groups[0]] != expected):
+            raise ValueError("Unexpected Swete 2 Chronicles 7:3 hymn markup")
+        text_elements.add("lg")
     if any(child.tag.rsplit("}", 1)[-1] not in text_elements | {"lb", "pb", "note", "milestone"} for child in verse):
         raise ValueError(f"Unexpected {book} {chapter}:{number} TEI markup")
     fragments = [verse.text or ""]
@@ -227,7 +237,7 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
                 raise ValueError("Unexpected Judges 18:8 apparatus boundary")
             fragments.append(" ")
             continue
-        if (chronicler_song or chronicles_temple_hymn) and child.tag.endswith("}lg"):
+        if (chronicler_song or chronicles_temple_hymn or chronicles_dedication_hymn) and child.tag.endswith("}lg"):
             fragments.extend((" ", " ".join(line.text for line in child if line.tag.endswith("}l")), " "))
         elif child.tag.rsplit("}", 1)[-1] in text_elements:
             fragments.extend((" ", "".join(child.itertext()), " "))
@@ -312,6 +322,12 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ("2Chr", 6, 32, None):
         # Rejoin the pinned split after the line-end punctuation within this one verbal form.
         text = re.sub(r"ἔλ\.\s+θωσιν", "ἔλθωσιν", text)
+    if (book, chapter, number, paragraph) == ("2Chr", 7, 3, None):
+        # Rejoin only the pinned broken word for the pavement at this line boundary.
+        text = re.sub(r"λιθό\.\s+στρατπον", "λιθόστρατπον", text)
+    if (book, chapter, number, paragraph) == ("2Chr", 7, 19, None):
+        # Rejoin the one verb divided at the pinned print line break.
+        text = re.sub(r"προσ-\s+κυνήσητε", "προσκυνήσητε", text)
     for chunk in text.split():
         if (book, chapter, number, paragraph, chunk) == ("2Chr", 4, 22, None, "¹καὶ"):
             words.append((None, None, [("¹", None, None)], None))
