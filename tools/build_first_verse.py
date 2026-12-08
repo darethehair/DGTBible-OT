@@ -344,7 +344,17 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ("2Chr", 14, 11, None):
         # Rejoin only the pinned line break within the verb of trusting.
         text = text.replace("σοὶ πεποί\nθαμεν", "σοὶ πεποίθαμεν")
+    if (book, chapter, number, paragraph) == ("2Chr", 23, 11, None):
+        # Rejoin the exact printed line break within "royal diadem."
+        text = re.sub(r"βασί\s+λειον", "βασίλειον", text)
+    if (book, chapter, number, paragraph) == ("2Chr", 23, 18, None):
+        # Rejoin the exact line-break division in this one aorist verb.
+        text = re.sub(r"διέ\.\s+στειλεν", "διέστειλεν", text)
     for chunk in text.split():
+        if (book, chapter, number, paragraph, chunk) == ("2Chr", 23, 20, None, "ὺς") and not words:
+            # Keep the surviving word ending visible, without inventing a complete lexical reading.
+            words.append((None, None, [("ὺς", None, None)], None))
+            continue
         if (book, chapter, number, paragraph, chunk) == ("2Chr", 22, 10, None, "³Οχοζεία"):
             words.append((None, None, [(" ³", None, None)], None))
             chunk = chunk[1:]

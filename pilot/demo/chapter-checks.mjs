@@ -5424,6 +5424,25 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(12).layers.direct.text,/hidden with him/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Chr/23/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/23/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.match(mt(1).layers.direct.text,/seventh year.*in a covenant/);
+        assert.match(gr(1).layers.direct.text,/eighth year.*into a house/);
+        assert.match(mt(5).layers.direct.text,/Foundation Gate/);
+        assert.match(gr(5).layers.direct.text,/middle gate/);
+        assert.match(mt(8).layers.direct.text,/coming on duty.*going off duty/);
+        assert.match(gr(8).layers.direct.text,/beginning of the Sabbath until the close/);
+        assert.match(mt(9).layers.direct.text,/spears.*small shields/);
+        assert.match(gr(9).layers.direct.text,/swords.*large shields.*arms/);
+        assert.ok(gr(11).source_tokens.some(t=>t.surface==="βασίλειον" && t.components.length===1));
+        assert.ok(gr(18).source_tokens.some(t=>t.surface==="διέστειλεν" && t.components.length===1));
+        assert.equal(gr(20).source_tokens[0].surface,"ὺς");
+        assert.equal(gr(20).source_tokens[0].components.length,0);
+        assert.match(gr(20).layers.direct.text,/^… and the rulers.*inner gate/);
+        assert.match(mt(20).layers.direct.text,/upper gate/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
