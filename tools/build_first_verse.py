@@ -194,6 +194,12 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             fragments.extend((" ", "".join(child.itertext()), " "))
         fragments.append(child.tail or "")
     text = "".join(fragments)
+    if (book, chapter, number, paragraph) == ("2Kgs", 23, 31, None):
+        # The TEI begins this verse with displaced apparatus to an earlier verse.
+        apparatus, opening, running = text.partition("καὶ τρίμηνον")
+        if not opening or sha256(apparatus.encode("utf-8")).hexdigest() != "279bfe6da874e2499c172cd8b221134bc4504cbb5251ae914ee6539165c1f9d0":
+            raise ValueError("Unexpected 2 Kings 23:31 apparatus boundary")
+        text = opening + running
     parses = None if morphology is None else iter(morphology)
     words = []
     index = 0
@@ -231,6 +237,8 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         heading = "XIX"
     if (book, chapter, number, paragraph) == ("2Kgs", 23, 1, None) and text.lstrip().startswith("XXIIIἐπέστρεψαν"):
         heading = "XXIII"
+    if (book, chapter, number, paragraph) == ("2Kgs", 24, 1, None) and text.lstrip().startswith("XXIVκαὶ"):
+        heading = "XXIV"
     for chunk in text.split():
         if heading and chunk.startswith(heading):
             words.append((None, None, [(heading, None, None)], None))
@@ -262,7 +270,7 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             # Pinned chapter markers remain visible in the source but unlinked.
             words.append((None, None, [(" " + chunk if words else chunk, None, None)], None))
             continue
-        if (book, chapter, number, chunk) in {("2Kgs", 6, 33, "VII"), ("2Kgs", 18, 37, "XIX"), ("2Kgs", 22, 20, "XXIII")}:
+        if (book, chapter, number, chunk) in {("2Kgs", 6, 33, "VII"), ("2Kgs", 18, 37, "XIX"), ("2Kgs", 22, 20, "XXIII"), ("2Kgs", 23, 37, "XXIV")}:
             # The pinned next-chapter label is not Greek running text.
             words.append((None, None, [(" " + chunk, None, None)], None))
             continue
@@ -326,6 +334,7 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
             source_text, surface, bool(language) and not source_text.endswith(("־", "IX", "XXVIII", "XXXII"))
             and not (book == "Num" and (chapter, number) == (24, 1) and source_text == "XXIV")
             and not ((book, chapter, number) == ("2Kgs", 7, 1) and source_text == "VII")
+            and not ((book, chapter, number, source_text) == ("2Kgs", 23, 1, "XXIII"))
             and not (corpus == "lxx" and book == "Exod"
                      and source_text == EXODUS_ATTACHED_HEADINGS.get((chapter, number))))
         if upstream is None:
