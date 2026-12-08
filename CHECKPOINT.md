@@ -1254,3 +1254,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 44 Hebrew WLC and 44 native Swete records. Retained the widow’s debt versus interest, the Greek fragments in the accounts of the oil and the child, all nine WLC written/oral pairs, the contrast between the boy’s sneezing and the Greek repeated count at the prophet’s action, and the distinct Greek plant, place and food wording in the last episodes.
 - Next unfinished translation: **2 Kings 5:1**.
+
+### 2 Kings 5 integrated
+
+- Separately reviewed all 27 Hebrew WLC and 27 native Swete records. Preserved the different reports to Naaman’s lord, horse versus horses, the river names and all three Hebrew written/oral pairs, the differing request for a load in the two witnesses, and the clipped Greek text without replacing it from the Hebrew. Kept the Hebrew question about taking gifts and the Greek repeated “now you took.”
+- Next unfinished translation: **2 Kings 6:1**.
