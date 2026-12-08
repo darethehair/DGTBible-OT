@@ -117,7 +117,7 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                   ("y", "Yathir readings in L which we have designated as Qeres when both Dothan and BHS list a Qere."),
               }):
             continue  # OSHB editorial metadata, separate from the pinned running text.
-        elif ((book, chapter, number) in {("1Sam", 28, 8), ("1Chr", 25, 1), ("2Chr", 8, 10), ("2Chr", 29, 28)} and element.tag.endswith("}note")
+        elif ((book, chapter, number) in {("1Sam", 28, 8), ("1Chr", 25, 1), ("2Chr", 8, 10), ("2Chr", 29, 28), ("2Chr", 31, 12)} and element.tag.endswith("}note")
               and not list(element) and element.get("n") == "y"
               and (element.text or "").strip() ==
               "Yathir readings in L which we have designated as Qeres when both Dothan and BHS list a Qere."):
@@ -378,6 +378,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         # Rejoin the exact divided accusative for bulls.
         text = text.replace("μόσ χους χιλίους", "μόσχους χιλίους", 1)
     for chunk in text.split():
+        if (book, chapter, number, paragraph, chunk) == ("2Chr", 31, 14, None, ",ὁ"):
+            # Keep the pinned space before the comma and the article adjacent to it.
+            words.append((None, None, [(" ,", None, None)], None))
+            chunk = chunk[1:]
         if (book, chapter, number, paragraph, chunk) == ("2Chr", 28, 6, None, "'ἰσχύι,"):
             words.append((None, None, [(" '", None, None)], None))
             chunk = chunk[1:]
@@ -546,6 +550,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith(" ᵇ"))
             and not ((book, chapter, number, surface) == ("2Chr", 28, 6, "ἰσχύι")
                      and source_text.endswith(" '"))
+            and not ((book, chapter, number, surface) == ("2Chr", 31, 14, "ὁ")
+                     and source_text.endswith(" ,"))
             and not ((book, chapter, number, surface) == ("2Chr", 22, 10, "Οχοζεία")
                      and source_text.endswith(" ³"))
             and not ((book, chapter, number, surface) == ("2Chr", 24, 25, "καὶ")
