@@ -4863,6 +4863,36 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(!hits.has(c.id));
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/1Chr/28/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/28/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.equal(gr(3),undefined);
+        const merged=correspondence.find(m=>m.mapping_id==="1chr-28-2");
+        assert.deepEqual(merged.mt,[mt(2).id,mt(3).id]);
+        assert.deepEqual(merged.lxx,[gr(2).id]);
+        assert.ok(gr(2).source_text.includes("³καὶ"));
+        assert.ok(gr(2).source_text.includes("ἡτοίμασα"));
+        assert.equal(gr(2).source_tokens.find(t=>t.surface.trim()==="³").components.length,0);
+        assert.match(mt(3).layers.direct.text,/build a house for my name/);
+        assert.match(gr(2).layers.direct.text,/build for me a house to call my name upon it/);
+        assert.match(mt(6).layers.direct.text,/shall build my house and my courts/);
+        assert.match(gr(6).layers.direct.text,/shall inherit my house and my court/);
+        assert.match(mt(8).layers.direct.text,/your God.*your sons/);
+        assert.match(gr(8).layers.direct.text,/our God.*our sons/);
+        assert.doesNotMatch(mt(18).layers.direct.text,/wings/);
+        assert.match(gr(18).layers.direct.text,/spread out with the wings/);
+        assert.match(gr(19).layers.direct.text,/Daueid gave all things to Salomon/);
+        const v=gr(20);
+        assert.match(v.layers.direct.text,/pattern of the temple.*inner storerooms.*pattern of the house of the Lord/);
+        const [a,b]=v.source_tokens.filter(t=>t.surface==="παράδειγμα").map(t=>t.components[0]);
+        const [x,y]=v.layers.direct.tokens.filter(t=>t.surface==="pattern");
+        assert.ok(highlight(v,x.id).has(a.id));
+        assert.ok(!highlight(v,x.id).has(b.id));
+        assert.ok(highlight(v,y.id).has(b.id));
+        assert.ok(!highlight(v,y.id).has(a.id));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
