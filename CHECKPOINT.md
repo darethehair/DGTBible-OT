@@ -1294,3 +1294,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 22 WLC records and 22 native Swete counterparts. Hebrew 12:1 maps partially to the clipped Swete 11:21; Hebrew 12:2–22 maps to Swete 12:1–21 with native labels. Preserved both witnesses’ wording for the mother’s name, the donation and repair terms, the different inventory, the affirmative versus negative account of offering silver, and all three Hebrew written/oral pairs.
 - Next unfinished translation: **2 Kings 13:1**.
+
+### 2 Kings 13 integrated
+
+- Separately reviewed all 25 Hebrew WLC and 25 native Swete records. Preserved seven-and-ten versus seventeen, deliverance versus a deliverer, the written/oral verb at Hebrew 13:6, the Greek omissions and repeated negative, the independent account of the royal succession, and the distinct wording of Elisha’s final prophecy and burial scene.
+- Next unfinished translation: **2 Kings 14:1**.
