@@ -1319,3 +1319,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 41 Hebrew WLC and 41 native Swete records and retained the four verses with written/oral pairs. The tribute and Egyptian king's name, Greek gaps and repeated words, the joined idol fragment and article at 17:30, and the different wording of 17:34–36 are not harmonized. A dangling markup fragment in the pinned Greek at 17:34 remains visible in the source without lexical links.
 - Next unfinished translation: **2 Kings 18:1**.
+
+### 2 Kings 18 integrated
+
+- Separately reviewed all 37 Hebrew WLC and 37 native Swete records. Preserved the different names of Hezekiah's mother and the bronze serpent, the Greek deportation wording and shortened silver notice, the split Greek words and distinct forms of the dialogue, and both Hebrew written/oral pairs at 18:27 (three oral source tokens). The printed Greek XIX is visible without lexical links at the end of 18:37; the attached printing at 19:1 has a separate source-marker guard.
+- Next unfinished translation: **2 Kings 19:1**.
