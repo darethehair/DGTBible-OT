@@ -137,7 +137,8 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
         elif (element.tag.endswith("}note") and element.get("type") == "alternative"
               and element.find("./{*}rdg[@type='x-accent']") is not None):
             continue  # Alternate accents do not replace the pinned running text.
-        elif ((book, chapter, number) == ("2Kgs", 6, 25) and element.tag.endswith("}note")
+        elif ((book, chapter, number) in {("2Kgs", 6, 25), ("1Chr", 15, 13)}
+              and element.tag.endswith("}note")
               and element.attrib == {"type": "exegesis"} and not list(element)
               and (element.text or "").strip() == "A single word in the text has been divided for exegesis."):
             continue  # Bare OSHB word-division metadata; the separate qere remains.
