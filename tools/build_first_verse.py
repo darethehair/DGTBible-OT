@@ -345,6 +345,9 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         # Rejoin only the pinned line break within the verb of trusting.
         text = text.replace("σοὶ πεποί\nθαμεν", "σοὶ πεποίθαμεν")
     for chunk in text.split():
+        if (book, chapter, number, paragraph, chunk) == ("2Chr", 22, 10, None, "³Οχοζεία"):
+            words.append((None, None, [(" ³", None, None)], None))
+            chunk = chunk[1:]
         if (book, chapter, number, paragraph, chunk) == ("2Chr", 11, 2, None, "3Εἰπὸν"):
             # Printed section marker is not a separate native Greek record or a lexical word.
             words.append((None, None, [(" 3", None, None)], None))
@@ -498,6 +501,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith("Σεμαά."))
             and not ((book, chapter, number, surface) == ("1Chr", 8, 35, "ερέε")
                      and source_text.endswith(" ᵇ"))
+            and not ((book, chapter, number, surface) == ("2Chr", 22, 10, "Οχοζεία")
+                     and source_text.endswith(" ³"))
             and not ((book, chapter, number, surface) == ("2Chr", 11, 2, "Εἰπὸν")
                      and source_text.endswith(" 3"))
             and not ((book, chapter, number, surface) == ("2Chr", 11, 15, "καὶ")
