@@ -1284,3 +1284,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 36 Hebrew WLC and 36 native Swete records. Preserved the distinct addressees and place references, the clips and repetitions in Swete’s notices, the assembly versus sacrificial victim, Hebrew pillars versus Greek robe, the 10:27 written/oral pair, the clipped tribal list, and Swete’s repeated “twenty” before the reign figure. The Hebrew and Greek occurrence links remain separate.
 - Next unfinished translation: **2 Kings 11:1**.
+
+### 2 Kings 11 integrated
+
+- Separately reviewed the 20 WLC records and their 20 native Swete counterparts. Preserved all eight WLC written/oral pairs, the repeated and clipped Greek passages in 11:2, the distinct royal ceremony wording, and the incomplete Greek final report. The exact standalone Swete Β mark in 11:2 is visible but not a lexical occurrence.
+- Next unfinished translation: **2 Kings 12:1**. Swete 11:21 is deliberately reserved to pair with WLC 12:1; WLC 12:2–22 then pairs with Swete 12:1–21. Neither witness’s native numbering is changed.
