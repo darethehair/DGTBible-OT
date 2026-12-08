@@ -1633,3 +1633,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 28 Hebrew WLC and 28 native Swete records. Retained the difference between the law in Moses’s book and the Greek covenant of the law, the divergent military accounts and prophetic speakers, the shortened native Swete 25:17, and the final Judah/Daueid contrast. The Hebrew qere and ketiv remain distinct. The fused Greek verb and pronoun in 25:9 are shown as in the source and aligned separately.
 - Next unfinished translation: **2 Chronicles 26:1**.
+
+### 2 Chronicles 26 integrated
+
+- Separately reviewed 23 Hebrew WLC and 23 native Swete records. Kept all four qere/ketiv distinctions, the Greek shift from Ochozeias to Ozeias, the differing peoples and place names, visions versus fear, the referent of the spreading report, the wording of the sanctuary incident, and Isaiah son of Amoz versus Iesseios.
+- Next unfinished translation: **2 Chronicles 27:1**.
