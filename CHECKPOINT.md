@@ -1513,3 +1513,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Verified the pinned WLC and Swete editions for this book. Separately reviewed 18 Hebrew WLC and 18 native Swete records, including Greek 2:1 for the Hebrew building announcement at 1:18. Preserved both native verse identifiers, the respective names and terms for the sanctuary and Solomon’s request, and the differing horse trade clauses.
 - Next unfinished translation: **2 Chronicles 2:1**. Its first Hebrew verse corresponds to native Swete 2:2. Do not duplicate the Greek 2:1 already translated with Hebrew 1:18.
+
+### 2 Chronicles 2 integrated
+
+- Separately reviewed 17 Hebrew WLC and 17 native Swete records. Mapped the Hebrew chapter 2 records to native Swete 2:2–18 without duplicating Greek 2:1, which is already paired with Hebrew 1:18. Preserved the distinct labor lists, the letter’s unusually phrased requests, the Greek weaving terminology and its absence of the Hebrew oil allotment.
+- Next unfinished translation: **2 Chronicles 3:1**.

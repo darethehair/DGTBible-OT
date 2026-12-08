@@ -4955,6 +4955,32 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(bridge.layers.direct.text,/said to build a house for the name of the Lord/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/2Chr/2/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/2/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        for (let n=1;n<=17;n++) {
+            const m=correspondence.find(m=>m.mapping_id==="2chr-2-"+n);
+            assert.deepEqual(m.mt,[mt(n).id]);
+            assert.deepEqual(m.lxx,[gr(n+1).id]);
+        }
+        assert.match(mt(1).layers.direct.text,/counted seventy thousand men as burden bearers/);
+        assert.match(gr(2).layers.direct.text,/gathered seventy thousand men and eighty thousand quarrymen/);
+        assert.match(mt(5).layers.direct.text,/contain him/);
+        assert.match(gr(6).layers.direct.text,/bear his glory/);
+        assert.match(mt(6).layers.direct.text,/crimson and blue/);
+        assert.doesNotMatch(gr(7).layers.direct.text,/blue/);
+        assert.match(gr(14).layers.direct.text,/weave in purple and in blue/);
+        assert.match(mt(7).layers.direct.text,/my servants will be with your servants/);
+        assert.match(gr(8).layers.direct.text,/your servants with my servants/);
+        assert.match(mt(9).layers.direct.text,/twenty thousand baths of oil/);
+        assert.doesNotMatch(gr(10).layers.direct.text,/oil/);
+        assert.match(mt(11).layers.direct.text,/who will build/);
+        assert.match(gr(12).layers.direct.text,/who had built/);
+        assert.match(mt(17).layers.direct.text,/stonecutters in the hill country/);
+        assert.doesNotMatch(gr(18).layers.direct.text,/hill country/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
