@@ -5933,6 +5933,38 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(26).layers.direct.text,/discipline.*handing over/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ezra/8/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/Ezra/8/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.equal(gr(5),undefined);
+        const only=correspondence.find(m=>m.mt.includes(mt(5).id));
+        assert.deepEqual(only.mt,[mt(5).id]);
+        assert.deepEqual(only.lxx,[]);
+        assert.equal(only.relation,"unmatched");
+        assert.match(mt(5).layers.direct.text,/Jahaziel.*three hundred/);
+        assert.match(mt(11).layers.direct.text,/twenty-eight/);
+        assert.match(gr(11).layers.direct.text,/seventy-eight/);
+        assert.equal(mt(14).readings[0].qere.upstream_id,"15mUy");
+        assert.match(mt(14).layers.direct.text,/Zabbud.*seventy/);
+        assert.match(gr(14).layers.direct.text,/Outhi.*eighty/);
+        assert.deepEqual(mt(17).readings.map(x=>x.qere.upstream_id),["15D5E","15x1h"]);
+        assert.match(mt(17).layers.direct.text,/Iddo.*Casiphia.*ministers/);
+        assert.match(gr(17).layers.direct.text,/silver of the place.*singers/);
+        assert.match(gr(20).layers.direct.text,/two hundred and twenty/);
+        assert.match(mt(24).layers.direct.text,/and ten from their brothers/);
+        assert.match(gr(24).layers.direct.text,/and twelve from their brothers/);
+        assert.equal(mt(25).readings[0].qere.upstream_id,"15cZW");
+        assert.match(mt(26).layers.direct.text,/vessels of silver weighing a hundred talents/);
+        assert.match(gr(26).layers.direct.text,/a hundred silver vessels/);
+        assert.match(gr(27).source_text,/καφουδὴθ.*τὴυ.*χαμανεὶμ/);
+        assert.match(mt(28).layers.direct.text,/your ancestors/);
+        assert.match(gr(28).layers.direct.text,/our ancestors/);
+        assert.match(mt(29).layers.direct.text,/until you weigh/);
+        assert.match(gr(29).layers.direct.text,/until you stand/);
+        assert.match(gr(35).source_text,/ὁλοκαυτωμάτααον/);
+        assert.ok(!gr(35).layers.direct.text.includes("Lord"));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
