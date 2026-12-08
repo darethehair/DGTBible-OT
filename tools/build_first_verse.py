@@ -177,6 +177,22 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         if len(groups) != 1 or [c.tag.rsplit("}", 1)[-1] for c in groups[0]] != ["l"] * 5:
             raise ValueError("Unexpected Swete 1 Chronicles 12:18 line group")
         text_elements.add("lg")
+    chronicler_song = book == "1Chr" and chapter == 16 and paragraph is None and number in (
+        set(range(7, 24)) | set(range(25, 37))
+    )
+    if chronicler_song:
+        # Preserve the pinned psalm's lines as running text and exclude its one marginal siglum.
+        groups = verse.findall("./{*}lg")
+        if len(groups) != 1:
+            raise ValueError(f"Unexpected Swete 1 Chronicles 16:{number} line groups")
+        line_count = {7: 1, 35: 4, 36: 3}.get(number, 2)
+        children = list(groups[0])
+        expected = ["l", "note", "l"] if number == 28 else ["l"] * line_count
+        if [c.tag.rsplit("}", 1)[-1] for c in children] != expected or any(list(c) for c in children):
+            raise ValueError(f"Unexpected Swete 1 Chronicles 16:{number} line structure")
+        if number == 28 and (children[1].attrib, children[1].text) != ({"type": "marginal"}, "B"):
+            raise ValueError("Unexpected Swete 1 Chronicles 16:28 marginal note")
+        text_elements.add("lg")
     if any(child.tag.rsplit("}", 1)[-1] not in text_elements | {"lb", "pb", "note", "milestone"} for child in verse):
         raise ValueError(f"Unexpected {book} {chapter}:{number} TEI markup")
     fragments = [verse.text or ""]
@@ -199,7 +215,9 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
                 raise ValueError("Unexpected Judges 18:8 apparatus boundary")
             fragments.append(" ")
             continue
-        if child.tag.rsplit("}", 1)[-1] in text_elements:
+        if chronicler_song and child.tag.endswith("}lg"):
+            fragments.extend((" ", " ".join(line.text for line in child if line.tag.endswith("}l")), " "))
+        elif child.tag.rsplit("}", 1)[-1] in text_elements:
             fragments.extend((" ", "".join(child.itertext()), " "))
         fragments.append(child.tail or "")
     text = "".join(fragments)
@@ -256,6 +274,11 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ("1Chr", 8, 32, None):
         # Split at the source full stop without adding a display space.
         text = text.replace("Σεμαά.καὶ", "Σεμαά. καὶ")
+    if chronicler_song and number != 7:
+        # Preserve a pinned printed verse label in the source, without any lexical link.
+        heading = {11: "¹¹", 21: "²¹", 23: "²³", 31: "³¹", 32: "³²", 33: "³³"}.get(number, str(number))
+        if not text.lstrip().startswith(heading):
+            raise ValueError(f"Missing printed Swete 1 Chronicles 16:{number} label")
     for chunk in text.split():
         if ((book, chapter, number, paragraph) == ("1Chr", 12, 7, None)
                 and chunk.startswith("⁸καὶ")):
@@ -384,6 +407,9 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith(" ᵇ"))
             and not ((book, chapter, number, surface) == ("1Chr", 12, 7, "καὶ")
                      and source_text.endswith(" ⁸"))
+            and not (corpus == "lxx" and (book, chapter) == ("1Chr", 16) and number != 10
+                     and number in (set(range(8, 24)) | set(range(25, 37)))
+                     and source_text and source_text.isdigit())
             and not (corpus == "lxx" and book == "Exod"
                      and source_text == EXODUS_ATTACHED_HEADINGS.get((chapter, number))))
         if upstream is None:
