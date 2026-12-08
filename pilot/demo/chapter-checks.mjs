@@ -5803,6 +5803,25 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(69).layers.direct.text,/minas of pure gold.*drinking vessels of the priests/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Ezra/3/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/Ezra/3/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.match(mt(2).layers.direct.text,/Zerubbabel/);
+        assert.ok(!gr(2).layers.direct.text.includes("Zorobabel"));
+        assert.equal(mt(3).readings[0].qere.upstream_id,"156Tj");
+        assert.match(mt(3).layers.direct.text,/terror was upon them.*he offered up/);
+        assert.match(gr(3).layers.direct.text,/a burnt offering went up/);
+        assert.match(mt(7).layers.direct.text,/Sidonians.*Tyrians/);
+        assert.match(gr(7).layers.direct.text,/Sedamein.*Sorein/);
+        assert.match(mt(10).layers.direct.text,/trumpets.*cymbals/);
+        assert.ok(!gr(10).layers.direct.text.includes("cymbals"));
+        assert.ok(gr(11).source_text.includes("Ὅτι ἀγαθόν, ὅτι εἰς τὸν αἰῶνα τὸ ἔλεος αὐτοῦ ἐπὶ Ἰσραήλ."));
+        assert.match(mt(11).layers.direct.text,/his steadfast love toward Israel/);
+        assert.match(gr(11).layers.direct.text,/his mercy toward Israel/);
+        assert.match(gr(12).layers.direct.text,/raise a song/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

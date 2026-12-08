@@ -1702,3 +1702,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 70 Hebrew WLC and 67 native Swete records. Preserved both Greek roster lines in their native 2:13 and 2:21 and kept their attached printed numbers nonlexical. The WLC priestly Harim line (2:39) remains unmatched. Kept independently the personal names, alphabetic Greek numerals, differing counts and inventory units, four Hebrew written/oral pairs, and the Greek rendering corresponding to Urim and Thummim.
 - Next unfinished translation: **Ezra 3:1**.
+
+### Ezra 3 integrated
+
+- Separately reviewed 13 Hebrew WLC and 13 native Swete records. Retained the Hebrew terror clause and written/oral forms at 3:3, the independent builder and musician details, both pinned Greek hymn lines at 3:11, and the distinct sounds and sequence of the foundation celebration. Two exact WLC annotations were kept out of the running text.
+- Next unfinished translation: **Ezra 4:1**.
