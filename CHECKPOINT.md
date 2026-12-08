@@ -1487,3 +1487,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 31 Hebrew WLC and 31 native Swete records. Preserved the Hebrew written/oral reading about the musicians, the five Hebrew names against six Greek names, the additional Greek line for the first lot, and the singular Greek “son” in the third lot. Kept the fused Greek tokens diplomatic with separate links for their constituent words.
 - Next unfinished translation: **1 Chronicles 26:1**.
+
+### 1 Chronicles 26 integrated
+
+- Separately reviewed 32 Hebrew WLC and 32 native Swete records. Retained the two names adjoining the pinned Greek comma with exact distinct links, the Hebrew written/oral Shelomoth/Shelomith reading, the distinct gate assignments and repeated Greek roster, and the Greek cities and building clause against the Hebrew battles and strengthening clause.
+- Next unfinished translation: **1 Chronicles 27:1**.

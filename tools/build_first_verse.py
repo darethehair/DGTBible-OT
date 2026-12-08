@@ -282,6 +282,9 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ("1Chr", 24, 23, None):
         # Preserve the attached printed number; the entire passage is native verse 23.
         text = text.replace("τέταρτος.²⁴Οζειὴλ", "τέταρτος. ²⁴Οζειὴλ")
+    if (book, chapter, number, paragraph) == ("1Chr", 26, 4, None):
+        # Split the two names at the pinned comma while retaining the displayed adjacency.
+        text = text.replace("Ἰωάθ,Σωχάρ", "Ἰωάθ, Σωχάρ")
     for chunk in text.split():
         if (book, chapter, number, paragraph, chunk) == ("1Chr", 24, 23, None, "²⁴Οζειὴλ"):
             words.append((None, None, [("²⁴", None, None)], None))
@@ -422,6 +425,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith(" ³"))
             and not ((book, chapter, number, surface) == ("1Chr", 12, 7, "καὶ")
                      and source_text.endswith(" ⁸"))
+            and not ((book, chapter, number, surface) == ("1Chr", 26, 4, "Σωχάρ")
+                     and source_text.endswith("Ἰωάθ,"))
             and not (corpus == "lxx" and (book, chapter) == ("1Chr", 16) and number != 10
                      and number in (set(range(8, 24)) | set(range(25, 37)))
                      and source_text and source_text.isdigit())
