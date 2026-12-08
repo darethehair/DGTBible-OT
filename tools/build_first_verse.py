@@ -137,7 +137,7 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
         elif (element.tag.endswith("}note") and element.get("type") == "alternative"
               and element.find("./{*}rdg[@type='x-accent']") is not None):
             continue  # Alternate accents do not replace the pinned running text.
-        elif ((book, chapter, number) in {("2Kgs", 6, 25), ("1Chr", 15, 13), ("1Chr", 20, 4), ("2Chr", 20, 1), ("2Chr", 20, 35)}
+        elif ((book, chapter, number) in {("2Kgs", 6, 25), ("1Chr", 15, 13), ("1Chr", 20, 4), ("2Chr", 20, 1), ("2Chr", 20, 35), ("2Chr", 24, 4)}
               and element.tag.endswith("}note")
               and element.attrib == {"type": "exegesis"} and not list(element)
               and (element.text or "").strip() == "A single word in the text has been divided for exegesis."):
@@ -224,6 +224,18 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
                 or [line.text for line in groups[0]] != expected):
             raise ValueError("Unexpected Swete 2 Chronicles 20:21 hymn markup")
         text_elements.add("lg")
+    chronicles_gap_openings = {
+            (24, 1): 'Ων ἑπτὰ ἐτῶν',
+    }
+    chronicles_gap_prefix = chronicles_gap_openings.get((chapter, number)) if book == "2Chr" and paragraph is None else None
+    if chronicles_gap_prefix is not None:
+        # A nonlexical TEI gap precedes the first attested Greek word. Keep its tail unchanged.
+        gaps = verse.findall("./{*}gap")
+        if (len(gaps) != 1 or list(verse)[0] is not gaps[0] or (verse.text or "").strip()
+                or gaps[0].attrib != {"reason": "omitted"} or list(gaps[0]) or gaps[0].text
+                or not (gaps[0].tail or "").startswith(chronicles_gap_prefix)):
+            raise ValueError(f"Unexpected Swete 2 Chronicles {chapter}:{number} opening gap")
+        text_elements.add("gap")
     if any(child.tag.rsplit("}", 1)[-1] not in text_elements | {"lb", "pb", "note", "milestone"} for child in verse):
         raise ValueError(f"Unexpected {book} {chapter}:{number} TEI markup")
     fragments = [verse.text or ""]
@@ -351,6 +363,9 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         # Rejoin the exact line-break division in this one aorist verb.
         text = re.sub(r"διέ\.\s+στειλεν", "διέστειλεν", text)
     for chunk in text.split():
+        if (book, chapter, number, paragraph, chunk) == ("2Chr", 24, 25, None, "²⁶καὶ"):
+            words.append((None, None, [(" ²⁶", None, None)], None))
+            chunk = chunk[2:]
         if (book, chapter, number, paragraph, chunk) == ("2Chr", 23, 20, None, "ὺς") and not words:
             # Keep the surviving word ending visible, without inventing a complete lexical reading.
             words.append((None, None, [("ὺς", None, None)], None))
@@ -513,6 +528,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith(" ᵇ"))
             and not ((book, chapter, number, surface) == ("2Chr", 22, 10, "Οχοζεία")
                      and source_text.endswith(" ³"))
+            and not ((book, chapter, number, surface) == ("2Chr", 24, 25, "καὶ")
+                     and source_text.endswith(" ²⁶"))
             and not ((book, chapter, number, surface) == ("2Chr", 11, 2, "Εἰπὸν")
                      and source_text.endswith(" 3"))
             and not ((book, chapter, number, surface) == ("2Chr", 11, 15, "καὶ")

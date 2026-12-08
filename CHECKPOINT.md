@@ -1623,3 +1623,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 21 Hebrew WLC and 21 native Swete records. Preserved differences in the year, names and covenant opening, gate names, Sabbath duty and ceremonial details. The exact Greek line splits at 23:11 and 23:18 are joined lexically. Swete 23:20 begins with an incomplete word ending: it remains visible without inventing its missing lexical content.
 - Next unfinished translation: **2 Chronicles 24:1**.
+
+### 2 Chronicles 24 integrated
+
+- Separately reviewed 27 Hebrew WLC and 26 native Swete records. Preserved the different names and reactions, the temple repair and collection details, Zechariah/Azarias, and the divergent closing notices. Qere and ketiv remain distinct at 24:25 and 24:27. Swete 24:25 extends through the Hebrew 24:26 material; the attached printed ²⁶ remains nonlexical and the next native Greek verse is 24:26.
+- Next unfinished translation: **2 Chronicles 25:1**.
