@@ -5515,6 +5515,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Chr/27/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/27/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.match(mt(1).layers.direct.text,/Jerushah, daughter of Zadok/);
+        assert.match(gr(1).layers.direct.text,/Ieroussa, daughter of Sador/);
+        assert.ok(gr(3).source_tokens.some(t=>t.surface==="Ὄπλα" && t.components.length===1));
+        assert.match(gr(3).layers.direct.text,/he built cities$/);
+        assert.match(gr(4).layers.direct.text,/^in the hill country/);
+        assert.equal(gr(5),undefined);
+        assert.match(mt(5).layers.direct.text,/prevailed over them/);
+        assert.match(gr(6).layers.direct.text,/prevailed over him.*king of Ammon brought/);
+        assert.ok(gr(7).source_text.includes("εοῦ"));
+        assert.match(gr(8).layers.direct.text,/kings of Iouda and Israel/);
+        assert.match(mt(7).layers.direct.text,/kings of Israel and Judah/);
+        const group = correspondence.find(m=>m.mt.includes(mt(3).id));
+        assert.deepEqual(group.mt,[mt(3).id,mt(4).id]);
+        assert.deepEqual(group.lxx,[gr(3).id,gr(4).id]);
+        const only = correspondence.find(m=>m.mt.includes(mt(8).id));
+        assert.deepEqual(only.lxx,[]);
+        assert.equal(only.relation,"unmatched");
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

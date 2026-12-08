@@ -1638,3 +1638,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 23 Hebrew WLC and 23 native Swete records. Kept all four qere/ketiv distinctions, the Greek shift from Ochozeias to Ozeias, the differing peoples and place names, visions versus fear, the referent of the spreading report, the wording of the sanctuary incident, and Isaiah son of Amoz versus Iesseios.
 - Next unfinished translation: **2 Chronicles 27:1**.
+
+### 2 Chronicles 27 integrated
+
+- Separately reviewed nine Hebrew WLC and eight native Swete records. Preserved the city-building clause across native Greek 27:3–4, the native Greek jump to 27:6, differences in the tribute account, and the unmatched Hebrew 27:8 regnal repetition. Joined only the pinned division within the Greek name Op(h)la; retained the spelling εοῦ without importing a different text.
+- Next unfinished translation: **2 Chronicles 28:1**.
