@@ -4655,6 +4655,34 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(highlight(gr(3),comforters.id).has(gr(3).source_tokens.find(t=>t.surface==="παρακα").components[0].id));
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Chr/20/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/20/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        const map=n=>correspondence.find(m=>m.mapping_id==="1chr-20-"+n);
+        assert.equal(gr(3),undefined);
+        assert.deepEqual(map(2).mt,[mt(2).id,mt(3).id]);
+        assert.deepEqual(map(2).lxx,[gr(2).id]);
+        assert.deepEqual(mt(5).readings.map(q=>q.qere.upstream_id),["13oQN"]);
+        assert.match(mt(2).layers.direct.text,/crown of their king/);
+        assert.match(gr(2).layers.direct.text,/crown of Molchol, their king/);
+        assert.ok(gr(2).source_text.includes("³καὶ"));
+        assert.equal(gr(2).source_tokens.find(t=>t.surface.trim()==="³").components.length,0);
+        const fused=gr(2).source_tokens.find(t=>t.surface==="Δαυείδκαὶ");
+        assert.deepEqual(fused.components.map(t=>t.surface),["Δαυείδ","καὶ"]);
+        for(const [i,c] of fused.components.entries()) {
+            const selection=highlight(gr(2),c.id);
+            assert.ok(!selection.has(fused.components[1-i].id));
+        }
+        assert.match(mt(4).layers.direct.text,/at Gezer/);
+        assert.match(gr(4).layers.direct.text,/at Gazer/);
+        assert.match(mt(4).layers.direct.text,/they were subdued/);
+        assert.match(gr(4).layers.direct.text,/he humbled him/);
+        assert.match(mt(7).layers.direct.text,/Shimea, brother of David/);
+        assert.match(gr(7).layers.direct.text,/Samaa, son of the brother of David/);
+        assert.doesNotMatch(mt(8).layers.direct.text,/four giants/);
+        assert.match(gr(8).layers.direct.text,/four giants/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
