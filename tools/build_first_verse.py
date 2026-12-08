@@ -245,6 +245,11 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         # Split lexical tokens at the source middle dot without normalizing their display spacing.
         text = text.replace("Ζαφωείν·οὗτοι", "Ζαφωείν· οὗτοι")
     for chunk in text.split():
+        if ((book, chapter, number, paragraph) == ("1Chr", 3, 24, None)
+                and chunk.startswith("¹Οδολιὰ")):
+            # Keep the attached Swete reference mark as nonlexical source punctuation.
+            words.append((None, None, [(" ¹", None, None)], None))
+            chunk = chunk[1:]
         if heading and chunk.startswith(heading):
             words.append((None, None, [(heading, None, None)], None))
             chunk = chunk[len(heading):]
@@ -345,6 +350,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
             and not ((book, chapter, number, source_text) in {("2Kgs", 24, 1, "XXIV"), ("2Kgs", 25, 1, "XXV")})
             and not ((book, chapter, number, surface) == ("1Chr", 1, 54, "οὗτοι")
                      and source_text.endswith("Ζαφωείν·"))
+            and not ((book, chapter, number, surface) == ("1Chr", 3, 24, "Οδολιὰ")
+                     and source_text.endswith(" ¹"))
             and not (corpus == "lxx" and book == "Exod"
                      and source_text == EXODUS_ATTACHED_HEADINGS.get((chapter, number))))
         if upstream is None:

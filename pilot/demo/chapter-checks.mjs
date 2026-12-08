@@ -4197,6 +4197,37 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/1Chr/3/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/3/"+n);
+        const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
+        for (const n of [1,4,19,21])
+            assert.equal(correspondence.find(m=>m.mapping_id==="1chr-3-"+n).relation,"partial");
+        assert.match(mt(1).layers.direct.text,/Jezreelite woman/);
+        assert.match(gr(1).layers.direct.text,/Israelite woman/);
+        assert.match(mt(4).layers.direct.text,/seven years and six months/);
+        assert.doesNotMatch(gr(4).layers.direct.text,/seven years|six months/);
+        assert.match(mt(19).layers.direct.text,/sons of Pedaiah: Zerubbabel/);
+        assert.match(gr(19).layers.direct.text,/sons of Salathel: Zorobabel/);
+        assert.match(mt(21).layers.direct.text,/sons of Rephaiah/);
+        assert.match(gr(21).layers.direct.text,/Raphal, his son/);
+        assert.deepEqual(mt(24).readings.map(x=>x.qere.upstream_id),["13Gjw"]);
+        const mark=gr(24).source_tokens.find(t=>t.surface===" ¹");
+        const odolia=gr(24).source_tokens.find(t=>t.surface==="Οδολιὰ");
+        assert.deepEqual(mark.components,[]);
+        assert.equal(mark.end,odolia.start);
+        assert.match(gr(24).source_text,/¹Οδολιὰ/);
+        assert.ok(!gr(24).edges.some(e=>e.source_ids.includes(mark.id)));
+        const source=gr(11).source_tokens.filter(t=>t.surface==="υἱὸς");
+        const son=gr(11).layers.direct.tokens.filter(t=>t.surface==="son");
+        assert.equal(source.length,3);
+        assert.equal(son.length,3);
+        for(const [i,t] of son.entries()) {
+            const active=highlight(gr(11),t.id);
+            for(const [j,v] of source.entries()) assert.equal(active.has(v.components[0].id),i===j);
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

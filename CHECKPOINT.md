@@ -1371,3 +1371,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 55 Hebrew MT and 55 native Swete Greek records. Retained both Hebrew written/oral forms, the fused Greek opening in 2:9 with two occurrence links, and the independent contents of the genealogies. Preserved Hebrew's two sisters versus Greek's singular sister in 2:16, the locative or motion wording at 2:24, Jehu versus Jesous in 2:38, and the distinct son/sons break at 2:50.
 - Next unfinished translation: **1 Chronicles 3:1**.
+
+### 1 Chronicles 3 integrated
+
+- Separately reviewed 24 Hebrew MT and 24 native Swete Greek records. Preserved the difference between Jezreelite and Israelite in the account of Amnon’s mother, the absence of David’s Hebron regnal duration from Greek 3:4, the two names given for Zerubbabel’s father, and the distinct genealogy syntax at 3:21. Preserved the Hebrew written name and oral reading in 3:24 and the Greek attached reference mark as visible, unlinked punctuation.
+- Next unfinished translation: **1 Chronicles 4:1**.
