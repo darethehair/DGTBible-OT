@@ -279,7 +279,13 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         heading = {11: "¹¹", 21: "²¹", 23: "²³", 31: "³¹", 32: "³²", 33: "³³"}.get(number, str(number))
         if not text.lstrip().startswith(heading):
             raise ValueError(f"Missing printed Swete 1 Chronicles 16:{number} label")
+    if (book, chapter, number, paragraph) == ("1Chr", 24, 23, None):
+        # Preserve the attached printed number; the entire passage is native verse 23.
+        text = text.replace("τέταρτος.²⁴Οζειὴλ", "τέταρτος. ²⁴Οζειὴλ")
     for chunk in text.split():
+        if (book, chapter, number, paragraph, chunk) == ("1Chr", 24, 23, None, "²⁴Οζειὴλ"):
+            words.append((None, None, [("²⁴", None, None)], None))
+            chunk = chunk[2:]
         if ((book, chapter, number, paragraph) == ("1Chr", 20, 2, None)
                 and chunk.startswith("³καὶ")):
             # Preserve the printed verse marker in the native record, not a lexical component.
@@ -410,6 +416,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith("Σεμαά."))
             and not ((book, chapter, number, surface) == ("1Chr", 8, 35, "ερέε")
                      and source_text.endswith(" ᵇ"))
+            and not ((book, chapter, number, surface) == ("1Chr", 24, 23, "Οζειὴλ")
+                     and source_text.endswith(".²⁴"))
             and not ((book, chapter, number, surface) == ("1Chr", 20, 2, "καὶ")
                      and source_text.endswith(" ³"))
             and not ((book, chapter, number, surface) == ("1Chr", 12, 7, "καὶ")
