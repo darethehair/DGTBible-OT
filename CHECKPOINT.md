@@ -1299,3 +1299,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 25 Hebrew WLC and 25 native Swete records. Preserved seven-and-ten versus seventeen, deliverance versus a deliverer, the written/oral verb at Hebrew 13:6, the Greek omissions and repeated negative, the independent account of the royal succession, and the distinct wording of Elisha’s final prophecy and burial scene.
 - Next unfinished translation: **2 Kings 14:1**.
+
+### 2 Kings 14 integrated
+
+- Separately reviewed 29 WLC and 28 native Swete records. Preserved all five Hebrew written/oral pairs, the age and name differences, the singular versus plural field creatures, the genealogy and burial differences, and the clipped quotation around Jonah’s father. Hebrew 14:28–29 corresponds partially to native Greek 14:28, which contains both notices and names Azariah rather than Zechariah in its succession wording.
+- Next unfinished translation: **2 Kings 15:1**.
