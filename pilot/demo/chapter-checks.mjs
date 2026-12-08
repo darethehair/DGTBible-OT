@@ -5177,6 +5177,29 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(18).layers.direct.text,/Roboam sent Adoneiram.*Ieroboam hastened/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Chr/11/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/11/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.match(mt(1).layers.direct.text,/to fight against Israel/);
+        assert.match(gr(1).layers.direct.text,/was fighting against Israel/);
+        for (const [first,last,mark,joined] of [[2,3,"3","3Εἰπὸν"],[15,16,"¹⁶","¹⁶καὶ"]]) {
+            const m=correspondence.find(m=>m.mapping_id==="2chr-11-"+first);
+            assert.deepEqual(m.mt,[mt(first).id,mt(last).id]);
+            assert.deepEqual(m.lxx,[gr(first).id]);
+            assert.equal(gr(last),undefined);
+            assert.ok(gr(first).source_text.includes(joined));
+            assert.equal(gr(first).source_tokens.find(t=>t.surface.trim()===mark).components.length,0);
+        }
+        assert.match(mt(13).layers.direct.text,/priests and the Levites/);
+        assert.match(gr(13).layers.direct.text,/Levites and the priests/);
+        assert.match(mt(15).layers.direct.text,/goat spirits/);
+        assert.match(gr(15).layers.direct.text,/idols and for the vain things/);
+        assert.deepEqual(mt(18).readings.map(q=>q.qere.upstream_id),["14jsc"]);
+        assert.match(gr(18).layers.direct.text,/Mollath, daughter of Ierimouth/);
+        assert.match(mt(21).layers.direct.text,/sixty concubines/);
+        assert.match(gr(21).layers.direct.text,/thirty concubines/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
