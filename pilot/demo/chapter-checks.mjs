@@ -5669,6 +5669,29 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(20).layers.direct.text,/garden of his house.*Amos/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/2Chr/34/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/34/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.ok(gr(1).source_text.startsWith("Ὢυ ὀκτὼ ἐτῶν"));
+        assert.match(mt(3).layers.direct.text,/Asherim, the carved images/);
+        assert.match(gr(3).layers.direct.text,/the groves and from the cast images/);
+        assert.match(mt(6).layers.direct.text,/hill of their houses/);
+        assert.deepEqual(mt(6).readings[0].ketiv.components.map(c=>c.upstream_id),["14iDc","14rFV"]);
+        assert.equal(mt(6).readings[0].qere.upstream_id,"14CXE");
+        assert.equal(mt(9).readings[0].qere.upstream_id,"14d7c");
+        assert.match(gr(9).layers.direct.text,/and the rulers/);
+        assert.match(mt(13).layers.direct.text,/scribes, officers/);
+        assert.match(gr(13).layers.direct.text,/scribes, judges/);
+        assert.match(mt(22).layers.direct.text,/the keeper of the garments/);
+        assert.match(gr(22).layers.direct.text,/She kept the commandments/);
+        assert.equal(mt(25).readings[0].qere.upstream_id,"14LnE");
+        assert.match(mt(32).layers.direct.text,/acted according to the covenant/);
+        assert.match(gr(32).layers.direct.text,/made a covenant in the house/);
+        assert.match(mt(33).layers.direct.text,/they did not turn aside/);
+        assert.match(gr(33).layers.direct.text,/he did not turn aside/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
