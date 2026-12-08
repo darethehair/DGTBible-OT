@@ -3804,6 +3804,27 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(14).layers.direct.text,/the singers and the trumpets/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/2Kgs/12/1")) {
+        const mt=n=>verses.find(x=>x.id==="mt/wlc/2Kgs/12/"+n);
+        const gr=n=>verses.find(x=>x.id==="lxx/swete/2Kgs/12/"+n);
+        const opening=verses.find(x=>x.id==="lxx/swete/2Kgs/11/21");
+        const m=n=>correspondence.find(x=>x.mapping_id==="2kgs-12-"+n);
+        assert.deepEqual(m(1).lxx,[opening.id]);
+        assert.equal(m(1).relation,"partial");
+        assert.deepEqual(m(2).lxx,[gr(1).id]);
+        assert.deepEqual(m(22).lxx,[gr(21).id]);
+        assert.match(mt(1).layers.direct.text,/seven years old/);
+        assert.doesNotMatch(opening.layers.direct.text,/seven/);
+        assert.match(mt(2).layers.direct.text,/Zibiah/);
+        assert.match(gr(1).layers.direct.text,/Abia/);
+        assert.deepEqual(mt(10).readings.map(x=>x.qere.upstream_id),["12GsM"]);
+        assert.deepEqual(mt(12).readings.map(x=>x.qere.upstream_id),["12L8L","124Hh"]);
+        assert.match(mt(17).layers.direct.text,/were not brought/);
+        assert.match(gr(16).layers.direct.text,/whatever was brought/);
+        assert.match(gr(8).layers.direct.text,/abomination of the house/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

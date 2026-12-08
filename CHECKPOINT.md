@@ -1289,3 +1289,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed the 20 WLC records and their 20 native Swete counterparts. Preserved all eight WLC written/oral pairs, the repeated and clipped Greek passages in 11:2, the distinct royal ceremony wording, and the incomplete Greek final report. The exact standalone Swete Β mark in 11:2 is visible but not a lexical occurrence.
 - Next unfinished translation: **2 Kings 12:1**. Swete 11:21 is deliberately reserved to pair with WLC 12:1; WLC 12:2–22 then pairs with Swete 12:1–21. Neither witness’s native numbering is changed.
+
+### 2 Kings 12 integrated
+
+- Separately reviewed 22 WLC records and 22 native Swete counterparts. Hebrew 12:1 maps partially to the clipped Swete 11:21; Hebrew 12:2–22 maps to Swete 12:1–21 with native labels. Preserved both witnesses’ wording for the mother’s name, the donation and repair terms, the different inventory, the affirmative versus negative account of offering silver, and all three Hebrew written/oral pairs.
+- Next unfinished translation: **2 Kings 13:1**.
