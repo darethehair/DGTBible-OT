@@ -1324,3 +1324,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 37 Hebrew WLC and 37 native Swete records. Preserved the different names of Hezekiah's mother and the bronze serpent, the Greek deportation wording and shortened silver notice, the split Greek words and distinct forms of the dialogue, and both Hebrew written/oral pairs at 18:27 (three oral source tokens). The printed Greek XIX is visible without lexical links at the end of 18:37; the attached printing at 19:1 has a separate source-marker guard.
 - Next unfinished translation: **2 Kings 19:1**.
+
+### 2 Kings 19 integrated
+
+- Separately reviewed all 37 Hebrew WLC and 37 native Swete records. Retained the written/oral chariot expression and documented the two oral-only forms where the written verse supplies no corresponding word. Kept the distinct prayer and reply wording, Swete's clipped passages, and its independent number and names. The attached XIX at 19:1 and the printed B at 19:37 are visible but have no lexical links.
+- Next unfinished translation: **2 Kings 20:1**.
