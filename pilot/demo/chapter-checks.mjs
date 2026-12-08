@@ -4048,6 +4048,32 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(!gr(20).edges.some(e=>e.source_ids.includes(marker.id)));
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/2Kgs/23/1")) {
+        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/23/"+n);
+        const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
+        const [heading,word]=gr(1).source_tokens;
+        assert.equal(heading.surface,"XXIII");
+        assert.deepEqual(heading.components,[]);
+        assert.equal(heading.end,word.start);
+        assert.equal(word.surface,"ἐπέστρεψαν");
+        assert.match(gr(1).layers.direct.text,/The kings brought back the report/);
+        const q=(n)=>mt(n).readings.map(x=>x.qere.upstream_id);
+        assert.deepEqual(q(10),["12X2W"]); assert.deepEqual(q(33),["12QiP"]); assert.deepEqual(q(36),["12aJ7"]);
+        assert.match(mt(10).layers.direct.text,/so that no one/);
+        assert.doesNotMatch(gr(10).layers.direct.text,/no one/);
+        assert.match(mt(21).layers.direct.text,/your God/);
+        assert.match(gr(21).layers.direct.text,/our God/);
+        assert.match(mt(31).layers.direct.text,/twenty-three years old/);
+        assert.match(gr(31).layers.direct.text,/^And he reigned in Jerusalem for three months/);
+        assert.ok(!gr(31).source_tokens.some(t=>["om","pr","γνωριστας"].includes(t.surface)));
+        assert.match(mt(33).layers.direct.text,/a talent of gold/);
+        assert.match(gr(33).layers.direct.text,/one hundred talents of gold/);
+        const finalMarker=gr(37).source_tokens.find(t=>t.surface.trim()==="XXIV");
+        assert.deepEqual(finalMarker.components,[]);
+        assert.match(gr(37).layers.direct.text,/Nebuchadnezzar/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

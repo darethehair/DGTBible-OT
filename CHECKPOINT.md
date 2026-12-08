@@ -1344,3 +1344,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 20 Hebrew WLC and 20 native Swete records. Preserved both Hebrew oral readings in 22:5, the Greek eighth-month date, the differing instructions for the money, and Huldah shown as wife or mother in the independent witnesses. Greek gaps and its printed XXIII heading remain distinct from the reading text.
 - Next unfinished translation: **2 Kings 23:1**.
+
+### 2 Kings 23 integrated
+
+- Separately reviewed all 37 Hebrew WLC and 37 native Swete records. Preserved the independent reform and Passover wording, the three Hebrew written/oral readings, the Greek shift of the returned report and ensuing Babylonian notice across chapter boundaries, and the differences in accession and tribute. The exact displaced digital apparatus before Greek 23:31 is excluded from running text; its accession age was not supplied. The two printed chapter markers are unlinked.
+- Next unfinished translation: **2 Kings 24:1**.
