@@ -1502,3 +1502,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 21 Hebrew WLC and 20 native Swete records. Kept native Swete 28:2 spanning Hebrew 28:2–3, with its printed 3 nonlexical and the page-divided Greek verb rejoined. Retained the Greek inheritance clause, the distinctive forms of the temple inventories, explicit wings, the transfer named in 28:19 and the repeated plans in 28:20.
 - Next unfinished translation: **1 Chronicles 29:1**.
+
+### 1 Chronicles 29 and book boundary
+
+- Separately reviewed 30 Hebrew WLC and 30 native Swete Greek records. Preserved the different offering clauses, the Hebrew written/oral pronoun in 29:16, the separate links in the fused Greek word there, the throne of Yahweh versus the throne of David, and the additional Greek notice on Solomon in 29:30.
+- Full book coverage: 29 chapters, 943 Hebrew WLC records and 922 native Swete Greek records. Native references and correspondence spans are preserved without creating verses for printed numerals.
+- Next unfinished translation: **2 Chronicles 1:1**. Do not repeat 1 Chronicles. Before crossing the boundary, confirm the exact final deployment and that both complete source inventories are represented exactly once.
