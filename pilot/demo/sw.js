@@ -5,7 +5,7 @@ const PREFIX='dgt-ot-core-';
 const CACHE=PREFIX+VERSION;
 const BASE=self.registration.scope;
 const DATA_FILES=/* DGT_CORPUS_FILES */[];
-const CORE=['index.html','reader.mjs','highlight.mjs','version-check.js','offline.js','manifest.webmanifest','icon.svg','corpus.mjs',...DATA_FILES,'manuscript-engine/engine.mjs','manuscript-engine/viewer.mjs','manuscript-engine/leningrad.mjs','manuscript-engine/alexandrinus.mjs','manuscript-engine/alexandrinus-index.mjs','manuscript-engine/alexandrinus-pages.mjs'].map(p=>new URL(p,BASE).href);
+const CORE=['index.html','reader.mjs','highlight.mjs','version-check.js','offline.js','manifest.webmanifest','icon.svg','corpus.mjs',...DATA_FILES,'manuscript-engine/engine.mjs','manuscript-engine/viewer.mjs','manuscript-engine/leningrad.mjs','manuscript-engine/alexandrinus.mjs','manuscript-engine/alexandrinus-index.mjs','manuscript-engine/alexandrinus-dgt-index.mjs','manuscript-engine/alexandrinus-pages.mjs'].map(p=>new URL(p,BASE).href);
 const SHELL=CORE[0];
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{const cache=await caches.open(CACHE);try{await cache.addAll(CORE.map(url=>new Request(url,{cache:'reload'})))}catch(e){await caches.delete(CACHE);throw e}})());

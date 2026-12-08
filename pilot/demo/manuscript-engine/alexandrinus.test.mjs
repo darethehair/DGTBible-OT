@@ -156,3 +156,34 @@ assert.ok(!readFileSync(new URL('../sw.js',import.meta.url),'utf8').includes('al
 assert.ok(viewer.includes('if(highlight&&!p.metadata.pageOnly)'));
 assert.ok(viewer.includes('if(!p.metadata.pageOnly)bar.append(focus,hlabel)'));
 console.log('Alexandrinus whole-page fallback, suspect-zone quarantine, unverified HTR attribution and offline cache checks passed');
+
+ // Independent v3 index is lazy-loaded by Study mode and preserves HTR preference.
+import independent from './alexandrinus-dgt-index.mjs';
+import {independentLookup} from './alexandrinus.mjs';
+assert.equal(independent.schema,1);
+assert.equal(independent.referencePin,'eb81494731fd632f582c4b94634127bdbd596b43');
+assert.equal(Object.keys(independent.verses).length,14154);
+const ids=new Set();
+for(const [key,items] of Object.entries(independent.verses)){
+ const [book,chapter,verse]=key.split('|');
+ assert.ok(Object.hasOwn(independent.referenceIds,book));
+ assert.ok(Number(chapter)>0&&Number(verse)>0);
+ const ps=independentLookup({book,chapter:+chapter,verse:+verse,dgtEligible:true},independent);
+ assert.equal(ps.length,items.length);
+ for(const p of ps){assert.ok(/^n\d+$/.test(p.id));assert.ok(p.metadata.approximate);assert.equal(p.metadata.coordinateSource,'dgt');ids.add(p.id);}
+}
+assert.equal(ids.size,800);
+const recovered=lookup({book:'Leviticus',chapter:12,verse:8,dgtEligible:true},independent);
+assert.equal(recovered.pages[0].id,'n152');
+assert.equal(recovered.pages[0].metadata.coordinateSource,'dgt');
+assert.equal(recovered.pages[0].metadata.approximate,true);
+assert.equal(lookup({book:'Genesis',chapter:1,verse:1,dgtEligible:true},independent).pages[0].metadata.coordinateSource,undefined);
+assert.equal(lookup({book:'Daniel',chapter:1,verse:1,oldGreek:true,dgtEligible:true},independent).status,'unavailable');
+assert.equal(independentLookup({book:'Leviticus',chapter:12,verse:8,dgtEligible:false},independent).length,0);
+assert.ok(readFileSync(new URL('../sw.js',import.meta.url),'utf8').includes('alexandrinus-dgt-index.mjs'));
+const lock=JSON.parse(readFileSync(new URL('../../../sources/pilot-lock.json',import.meta.url),'utf8'));
+for(const book of ['Genesis','Exodus','Leviticus','Numbers','Deuteronomy','Joshua','Judges','Ruth','1 Samuel','2 Samuel','1 Kings','2 Kings','1 Chronicles','2 Chronicles']){
+ const pin=lock.artifacts['swete-'+book.toLowerCase().replaceAll(' ','-')+'.xml'];
+ assert.ok(pin?.url.includes(independent.referencePin)&&pin.url.endsWith(independent.referenceIds[book]+'.xml'),'Independent source pin mismatch: '+book);
+}
+console.log('Independent Alexandrinus index, provenance, contextual crop and fallback checks passed');

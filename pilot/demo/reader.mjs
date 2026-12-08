@@ -291,7 +291,7 @@ function renderControls() {
         const v=cardData.get(section.closest('.study-card'))?.greek.find(v=>v.id===section.dataset.verseId);
         const m=v?.native_reference.match(/^(.*?)\s+(\d+):(\d+)/);
         if(!m)return null;
-        return {book:bookByCode.get(m[1])?.name||m[1],chapter:+m[2],verse:+m[3],oldGreek:v.id.split('/')[1]==='swete-old-greek'||m[1]==='Dan'||m[1]==='Daniel'};
+        return {book:bookByCode.get(m[1])?.name||m[1],chapter:+m[2],verse:+m[3],dgtEligible:v.id.split('/')[1]==='swete'&&/^(.*?)\s+\d+:\d+$/.test(v.native_reference),oldGreek:v.id.split('/')[1]==='swete-old-greek'||m[1]==='Dan'||m[1]==='Daniel'};
     });
     const toggle=document.querySelector('#show-leningrad');
     toggle.closest('label').hidden=view!=='study'||mode==='lxx';
