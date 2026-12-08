@@ -5822,6 +5822,33 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(12).layers.direct.text,/raise a song/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Ezra/4/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/Ezra/4/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        const langs=v=>[...new Set(v.source_tokens.flatMap(t=>t.components.map(c=>c.language)))];
+        for(let n=1;n<=7;n++) assert.deepEqual(langs(mt(n)),["hbo"]);
+        for(let n=8;n<=24;n++) assert.deepEqual(langs(mt(n)),["arc"]);
+        assert.equal(mt(2).readings[0].qere.upstream_id,"15ozy");
+        assert.match(mt(2).layers.direct.text,/we have not sacrificed/);
+        assert.match(gr(2).layers.direct.text,/our God.*we have sacrificed to him/);
+        assert.deepEqual(mt(7).readings.map(x=>x.qere.upstream_id),["15to2","15dPn"]);
+        assert.deepEqual(mt(9).readings.map(x=>x.qere.upstream_id),["15mQU","15QHV"]);
+        assert.deepEqual(mt(12).readings.map(x=>x.qere.upstream_id),["15DK9","15Zzg","15Q2N"]);
+        assert.match(mt(12).layers.direct.text,/from your presence/);
+        assert.match(gr(12).layers.direct.text,/from Cyrus/);
+        assert.match(mt(14).layers.direct.text,/eat the salt of the palace/);
+        assert.ok(!gr(14).layers.direct.text.includes("salt"));
+        assert.match(mt(16).layers.direct.text,/will not have a portion/);
+        assert.match(gr(16).layers.direct.text,/no peace for you/);
+        assert.match(mt(18).layers.direct.text,/document.*was read/);
+        assert.match(gr(18).layers.direct.text,/tax collector.*was summoned/);
+        assert.ok(gr(19).source_text.includes("ἐπαίρεται,καὶ"));
+        assert.deepEqual(gr(22).source_tokens.find(t=>t.surface==="περὶτούτου").components.map(c=>c.surface),["περὶ","τούτου"]);
+        assert.equal(mt(23).readings[0].qere.upstream_id,"155hr");
+        assert.match(gr(23).layers.direct.text,/with horses and force/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
