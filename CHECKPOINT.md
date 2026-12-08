@@ -1712,3 +1712,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 24 MT and 24 native Swete records. Preserved the Hebrew to Aramaic transition at 4:8, the exact unnumbered Aramaic source component and attached Greek punctuation, and all ten written/oral variants. Kept the accusations, fiscal terms, records, royal responses and means of stopping the work independent in each witness, including the Aramaic written negative at 4:2 and the Greek use of Cyrus, the tax collector and horses.
 - Next unfinished translation: **Ezra 5:1**.
+
+### Ezra 5 integrated
+
+- Separately reviewed 17 Aramaic WLC and 16 native Swete records. Kept the native Greek span at 5:4 with the exact nonlexical printed 5, including the different speaker, people and response. Preserved the five Aramaic written/oral variants, the two types of stone description and work, the different accounts of the temple vessels, and the different Greek names Bagasar and Sarbagar. The exact WLC punctuation annotations remain outside the running text.
+- Next unfinished translation: **Ezra 6:1**.
