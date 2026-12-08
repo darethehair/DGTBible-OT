@@ -137,7 +137,7 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
         elif (element.tag.endswith("}note") and element.get("type") == "alternative"
               and element.find("./{*}rdg[@type='x-accent']") is not None):
             continue  # Alternate accents do not replace the pinned running text.
-        elif ((book, chapter, number) in {("2Kgs", 6, 25), ("1Chr", 15, 13), ("1Chr", 20, 4)}
+        elif ((book, chapter, number) in {("2Kgs", 6, 25), ("1Chr", 15, 13), ("1Chr", 20, 4), ("2Chr", 20, 1), ("2Chr", 20, 35)}
               and element.tag.endswith("}note")
               and element.attrib == {"type": "exegesis"} and not list(element)
               and (element.text or "").strip() == "A single word in the text has been divided for exegesis."):
@@ -215,6 +215,15 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
                 or [line.text for line in groups[0]] != expected):
             raise ValueError("Unexpected Swete 2 Chronicles 7:3 hymn markup")
         text_elements.add("lg")
+    chronicles_jehoshaphat_hymn = (book, chapter, number, paragraph) == ("2Chr", 20, 21, None)
+    if chronicles_jehoshaphat_hymn:
+        groups = verse.findall("./{*}lg")
+        expected = ["Ἐξομολογεῖσθε τῷ κυρίῳ.", "ὅτι εἰς τὸν αἰῶνα τὸ ἔλεος αὐτοῦ."]
+        if (len(groups) != 1 or len(groups[0]) != 2
+                or any(not line.tag.endswith("}l") or list(line) for line in groups[0])
+                or [line.text for line in groups[0]] != expected):
+            raise ValueError("Unexpected Swete 2 Chronicles 20:21 hymn markup")
+        text_elements.add("lg")
     if any(child.tag.rsplit("}", 1)[-1] not in text_elements | {"lb", "pb", "note", "milestone"} for child in verse):
         raise ValueError(f"Unexpected {book} {chapter}:{number} TEI markup")
     fragments = [verse.text or ""]
@@ -237,7 +246,8 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
                 raise ValueError("Unexpected Judges 18:8 apparatus boundary")
             fragments.append(" ")
             continue
-        if (chronicler_song or chronicles_temple_hymn or chronicles_dedication_hymn) and child.tag.endswith("}lg"):
+        if (chronicler_song or chronicles_temple_hymn or chronicles_dedication_hymn
+                or chronicles_jehoshaphat_hymn) and child.tag.endswith("}lg"):
             fragments.extend((" ", " ".join(line.text for line in child if line.tag.endswith("}l")), " "))
         elif child.tag.rsplit("}", 1)[-1] in text_elements:
             fragments.extend((" ", "".join(child.itertext()), " "))

@@ -1603,3 +1603,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 11 Hebrew WLC and 11 native Swete records. Kept the differing description of Jehu’s rebuke, the appointments and charges to judges, the wording of the blood cases and wrath clause, the officials’ titles, and the separate closing prayer and assurance.
 - Next unfinished translation: **2 Chronicles 20:1**.
+
+### 2 Chronicles 20 integrated
+
+- Separately reviewed 37 Hebrew WLC and 37 native Swete records. Preserved distinct peoples, the prayer and hymn, the differing descriptions of the defeat and spoils, the blessing valley, and the separate accounts of the shipping venture. The two Greek hymn lines are retained in native 20:21; nonlexical WLC word-division notes at 20:1 and 20:35 remain outside the running text.
+- Next unfinished translation: **2 Chronicles 21:1**.
