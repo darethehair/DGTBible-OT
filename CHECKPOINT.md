@@ -1366,3 +1366,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed 54 Hebrew MT and 41 native Swete Greek records. Preserved the three written/oral Hebrew forms, the two Greek gaps and the different names, ordering and notices in the two genealogies. Mapped the Edomite succession in 1:47–51 as a span without inserting a native Greek 1:48 or moving the material at Greek 1:51. The attached nonlexical numeral in 1:10 and lack of a space at 1:54 remain visible in the Greek source.
 - Pinned and verified the WLC and Swete sources for 1 Chronicles; existing source records and mappings remain unchanged.
 - Next unfinished translation: **1 Chronicles 2:1**.
+
+### 1 Chronicles 2 integrated
+
+- Separately reviewed all 55 Hebrew MT and 55 native Swete Greek records. Retained both Hebrew written/oral forms, the fused Greek opening in 2:9 with two occurrence links, and the independent contents of the genealogies. Preserved Hebrew's two sisters versus Greek's singular sister in 2:16, the locative or motion wording at 2:24, Jehu versus Jesous in 2:38, and the distinct son/sons break at 2:50.
+- Next unfinished translation: **1 Chronicles 3:1**.
