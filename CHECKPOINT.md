@@ -1447,3 +1447,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 27 WLC Hebrew and 27 native Swete Greek records. Preserved the different wording in Nathan’s message and David’s reply, including the judges or tribe, the promise to build a house or build David up, the kingdom possessive, and the final blessing. Kept both exact Greek parts of the split building verb and annotated irregular source forms without normalizing the source.
 - Next unfinished translation: **1 Chronicles 18:1**.
+
+### 1 Chronicles 18 integrated
+
+- Separately reviewed all 17 WLC Hebrew and 17 native Swete Greek records. Kept the Hebrew written/oral reading at 18:10, native place and personal names, gold shields or collars, the distinct gift lists and garrison notices, and the independent names and assignments in the closing register.
+- Next unfinished translation: **1 Chronicles 19:1**.
