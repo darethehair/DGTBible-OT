@@ -5090,6 +5090,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(42).layers.direct.text,/do not turn away your face/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/2Chr/7/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/7/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.doesNotMatch(mt(2).layers.direct.text,/at that time/);
+        assert.match(gr(2).layers.direct.text,/at that time/);
+        assert.ok(gr(3).source_text.includes("λιθόστρατπον"));
+        assert.ok(gr(3).source_text.includes("Ὅτι ἀγαθόν, ὅτι εἰς τὸν αἰῶνα τὸ ἔλεος αὐτοῦ"));
+        assert.match(mt(3).layers.direct.text,/For he is good/);
+        assert.match(gr(3).layers.direct.text,/For it is good/);
+        assert.match(mt(5).layers.direct.text,/a hundred and twenty thousand/);
+        assert.doesNotMatch(gr(5).layers.direct.text,/a hundred and twenty thousand/);
+        assert.deepEqual(mt(6).readings.map(q=>q.qere.upstream_id),["14sYk"]);
+        assert.match(mt(13).layers.direct.text,/eat the land/);
+        assert.match(gr(13).layers.direct.text,/consume the wood/);
+        assert.match(mt(14).layers.direct.text,/forgive their sin/);
+        assert.match(gr(14).layers.direct.text,/gracious to their sins/);
+        assert.ok(gr(19).source_text.includes("προσκυνήσητε"));
+        assert.match(mt(20).layers.direct.text,/uproot them from my land/);
+        assert.match(gr(20).layers.direct.text,/remove you from the land/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
