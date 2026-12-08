@@ -141,7 +141,7 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                   ("p", "We read punctuation in L differently from BHS."),
               }):
             continue  # Exact punctuation annotations are outside the running Aramaic.
-        elif ((book, chapter, number) in {("Ezra", 1, 8), ("Ezra", 4, 7), ("Ezra", 6, 6), ("Ezra", 9, 9), ("Ezra", 10, 1), ("Ezra", 10, 18)} and element.tag.endswith("}note")
+        elif ((book, chapter, number) in {("Ezra", 1, 8), ("Ezra", 4, 7), ("Ezra", 6, 6), ("Ezra", 9, 9), ("Ezra", 10, 1), ("Ezra", 10, 18), ("Neh", 2, 9)} and element.tag.endswith("}note")
               and element.attrib == {"n": "C"} and not list(element)
               and (element.text or "").strip() == "We read one or more accents in L differently from BHQ."):
             continue  # Exact upstream accent annotation, not running Hebrew.
@@ -839,16 +839,18 @@ def import_mt_readings(cache, book, chapter, number):
                          components=components)
             readings.append(dict(display="ketiv", ketiv=reading_form(original), qere=group))
             continue
-        elif (book, chapter, number, original.get("id")) == ("1Chr", 27, 12, "13kL7"):
+        elif (book, chapter, number, original.get("id")) in {
+                ("1Chr", 27, 12, "13kL7"), ("Neh", 2, 13, "16pXi")}:
             # The single written form has two oral forms, bounded by an explicit paseq.
             reading = note.find("./{*}rdg[@type='x-qere']") if note is not None else None
             oral = reading.findall("./{*}w") if reading is not None else []
-            if ([w.get("id") for w in oral] != ["13mHz", "13Eb6"]
+            expected_ids = ["13mHz", "13Eb6"] if book == "1Chr" else ["16Nq4", "16rZH"]
+            if ([w.get("id") for w in oral] != expected_ids
                     or reading.findtext("./{*}seg[@type='x-paseq']") != "׀"):
-                raise ValueError("Unexpected WLC 1 Chronicles 27:12 grouped qere")
+                raise ValueError(f"Unexpected WLC grouped qere: {book} {chapter}:{number}")
             components = [reading_form(w) for w in oral]
             group = dict(surface=" ׀ ".join(w["surface"] for w in components),
-                         upstream_id="13mHz", morphology=None, language="hbo",
+                         upstream_id=expected_ids[0], morphology=None, language="hbo",
                          components=components)
             readings.append(dict(display="ketiv", ketiv=reading_form(original), qere=group))
             continue
