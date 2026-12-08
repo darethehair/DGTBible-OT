@@ -4683,6 +4683,30 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(8).layers.direct.text,/four giants/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Chr/21/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/21/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.match(mt(1).layers.direct.text,/against Israel/);
+        assert.match(gr(1).layers.direct.text,/in Israel/);
+        assert.match(mt(4).layers.direct.text,/word of the king prevailed over Joab/);
+        assert.equal(gr(4).layers.direct.text,"And he came to Jerusalem.");
+        assert.match(mt(5).layers.direct.text,/in Judah/);
+        assert.doesNotMatch(gr(5).layers.direct.text,/Judah/);
+        assert.match(mt(6).layers.direct.text,/detestable to Joab/);
+        assert.match(gr(6).layers.direct.text,/prevailed over Ioab/);
+        assert.match(mt(13).layers.direct.text,/the hand of Yahweh/);
+        assert.match(gr(13).layers.direct.text,/the hands of the Lord/);
+        assert.match(mt(20).layers.direct.text,/saw the angel/);
+        assert.match(gr(20).layers.direct.text,/saw the king/);
+        assert.match(mt(23).layers.direct.text,/the threshing sledges/);
+        assert.match(gr(23).layers.direct.text,/the plow/);
+        assert.ok(gr(23).source_tokens.some(t=>t.surface==="δ"));
+        assert.doesNotMatch(mt(26).layers.direct.text,/consumed/);
+        assert.match(gr(26).layers.direct.text,/consumed the whole burnt offering/);
+        assert.match(mt(30).layers.direct.text,/terror-stricken/);
+        assert.match(gr(30).layers.direct.text,/did not hurry/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
