@@ -291,7 +291,13 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ("1Chr", 28, 2, None):
         # Rejoin the exact verbal form divided by the print page break and its apparatus.
         text = re.sub(r"ἡτοί\s+μασα(?=\s+τὰ)", "ἡτοίμασα", text)
+    if (book, chapter, number, paragraph) == ("2Chr", 4, 22, None):
+        # Preserve the attached printed marker for the next passage without renumbering the native record.
+        text = text.replace("χρυσᾶς.¹καὶ", "χρυσᾶς. ¹καὶ")
     for chunk in text.split():
+        if (book, chapter, number, paragraph, chunk) == ("2Chr", 4, 22, None, "¹καὶ"):
+            words.append((None, None, [("¹", None, None)], None))
+            chunk = chunk[1:]
         if (book, chapter, number, paragraph, chunk) == ("1Chr", 28, 2, None, "³καὶ"):
             # The printed 3 is nonlexical; the speech is within native Swete verse 2.
             words.append((None, None, [(" ³", None, None)], None))
@@ -433,6 +439,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith("Σεμαά."))
             and not ((book, chapter, number, surface) == ("1Chr", 8, 35, "ερέε")
                      and source_text.endswith(" ᵇ"))
+            and not ((book, chapter, number, surface) == ("2Chr", 4, 22, "καὶ")
+                     and source_text.endswith(".¹"))
             and not ((book, chapter, number, surface) == ("1Chr", 24, 23, "Οζειὴλ")
                      and source_text.endswith(".²⁴"))
             and not ((book, chapter, number, surface) == ("1Chr", 20, 2, "καὶ")
