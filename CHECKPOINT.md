@@ -1563,3 +1563,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 23 Hebrew WLC and 21 native Swete records. Native Greek 11:2 spans Hebrew 11:2–3, and Greek 11:15 spans Hebrew 11:15–16. The two printed labels remain nonlexical marks in their source passages and do not create records. Preserved the distinct city names, priests and Levites order, wife and children names, the written/oral relationship at 11:18, and the differing concubine counts.
 - Next unfinished translation: **2 Chronicles 12:1**.
+
+### 2 Chronicles 12 integrated
+
+- Separately reviewed 16 Hebrew WLC and 16 native Swete records. Preserved the separate formulations for the invasion, horsemen versus horses, humility versus shame, the scope of deliverance, and the contrasting accounts of the shield officers and Rehoboam’s end. Rejoined only the pinned line break within the Greek word for Egypt at 12:2.
+- Next unfinished translation: **2 Chronicles 13:1**. Review the final Hebrew 13:23 against native Swete 14:1, and keep the subsequent chapter’s shifted references without duplication.
