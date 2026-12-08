@@ -1568,3 +1568,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 16 Hebrew WLC and 16 native Swete records. Preserved the separate formulations for the invasion, horsemen versus horses, humility versus shame, the scope of deliverance, and the contrasting accounts of the shield officers and Rehoboam’s end. Rejoined only the pinned line break within the Greek word for Egypt at 12:2.
 - Next unfinished translation: **2 Chronicles 13:1**. Review the final Hebrew 13:23 against native Swete 14:1, and keep the subsequent chapter’s shifted references without duplication.
+
+### 2 Chronicles 13 integrated
+
+- Separately reviewed 23 Hebrew WLC and 23 native Swete records. Preserved the witnesses’ different descriptions of Abijah’s realm, mother and speech, the two oral forms, and the distinct final notice. Swete 14:1 is paired with Hebrew 13:23 for the succession and the ten years of quiet.
+- Next unfinished translation: **2 Chronicles 14:1**, corresponding to native Swete 14:2. Do not duplicate Swete 14:1.

@@ -5222,6 +5222,29 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.equal((gr(16).layers.direct.text.match(/was buried/g)||[]).length,2);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Chr/13/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/13/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.match(mt(1).layers.direct.text,/over Judah/);
+        assert.match(gr(1).layers.direct.text,/over Israel/);
+        assert.match(mt(2).layers.direct.text,/Micaiah.*Gibeah/);
+        assert.match(gr(2).layers.direct.text,/Maacha.*Gabaon/);
+        assert.match(mt(4).layers.direct.text,/Zemaraim/);
+        assert.match(gr(4).layers.direct.text,/Somoron/);
+        assert.match(mt(5).layers.direct.text,/gave the kingship/);
+        assert.match(gr(5).layers.direct.text,/gave a king/);
+        assert.match(mt(12).layers.direct.text,/against you.*do not fight/);
+        assert.match(gr(12).layers.direct.text,/against us.*you will fight/);
+        assert.deepEqual(mt(14).readings.map(q=>q.qere.upstream_id),["14yLe"]);
+        assert.deepEqual(mt(19).readings.map(q=>q.qere.upstream_id),["14Lmq"]);
+        assert.match(mt(19).layers.direct.text,/Jeshanah.*Ephrain/);
+        assert.match(gr(19).layers.direct.text,/Kana.*Ephron/);
+        const successor=verses.find(v=>v.id==="lxx/swete/2Chr/14/1");
+        const m=correspondence.find(m=>m.mapping_id==="2chr-13-23");
+        assert.deepEqual(m.mt,[mt(23).id]); assert.deepEqual(m.lxx,[successor.id]);
+        assert.match(successor.layers.direct.text,/In the days of Aka, the land of Iouda was quiet ten years/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
