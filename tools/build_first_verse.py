@@ -117,7 +117,7 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                   ("y", "Yathir readings in L which we have designated as Qeres when both Dothan and BHS list a Qere."),
               }):
             continue  # OSHB editorial metadata, separate from the pinned running text.
-        elif ((book, chapter, number) in {("1Sam", 28, 8), ("1Chr", 25, 1), ("2Chr", 8, 10)} and element.tag.endswith("}note")
+        elif ((book, chapter, number) in {("1Sam", 28, 8), ("1Chr", 25, 1), ("2Chr", 8, 10), ("2Chr", 29, 28)} and element.tag.endswith("}note")
               and not list(element) and element.get("n") == "y"
               and (element.text or "").strip() ==
               "Yathir readings in L which we have designated as Qeres when both Dothan and BHS list a Qere."):
@@ -368,6 +368,9 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ("2Chr", 28, 19, None):
         # Rejoin the exact printed line break within the verb of humbling.
         text = re.sub(r"ἐταπεί\s+νωσεν", "ἐταπείνωσεν", text)
+    if (book, chapter, number, paragraph) == ("2Chr", 29, 19, None):
+        # Join only the exact digital division within the noun for altar.
+        text = re.sub(r"θυσία-\s+στηρίου", "θυσίαστηρίου", text)
     for chunk in text.split():
         if (book, chapter, number, paragraph, chunk) == ("2Chr", 28, 6, None, "'ἰσχύι,"):
             words.append((None, None, [(" '", None, None)], None))

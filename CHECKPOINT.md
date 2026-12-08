@@ -1648,3 +1648,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 27 Hebrew WLC and 27 native Swete records. Preserved different descriptions of offerings, the kings and verbs of the war account, captive counts, return provisions, Ahaz’s title at 28:19, and burial details. Greek diplomatic anomalies at 28:6, 28:19 and 28:23 are kept or joined only at the exact word break, with contextual readings recorded separately.
 - Next unfinished translation: **2 Chronicles 29:1**.
+
+### 2 Chronicles 29 integrated
+
+- Separately reviewed 36 Hebrew WLC and 36 native Swete records. Preserved differing opening chronology, names, temple purification dates, sacrificial recipients and inventory totals, and four Hebrew qere/ketiv distinctions. Exact divided or anomalous Greek words are retained or rejoined only as documented, and the independent Hebrew and Greek priestly actions and music remain occurrence-aligned.
+- Next unfinished translation: **2 Chronicles 30:1**.
