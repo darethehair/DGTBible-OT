@@ -4728,6 +4728,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(19).source_tokens.some(t=>t.surface==="υῦν"));
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Chr/23/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/23/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.deepEqual(mt(9).readings.map(q=>q.qere.upstream_id),["13UFD"]);
+        assert.doesNotMatch(mt(1).layers.direct.text,/in his place/);
+        assert.match(gr(1).layers.direct.text,/in his place/);
+        assert.match(mt(3).layers.direct.text,/were counted from the age of thirty/);
+        assert.match(gr(3).layers.direct.text,/made a count from age thirty/);
+        assert.match(mt(5).layers.direct.text,/were gatekeepers/);
+        assert.doesNotMatch(gr(5).layers.direct.text,/gatekeepers/);
+        assert.match(mt(5).layers.direct.text,/instruments that I made/);
+        assert.match(gr(5).layers.direct.text,/instruments which he made/);
+        assert.match(mt(13).layers.direct.text,/to bless/);
+        assert.match(gr(13).layers.direct.text,/call in prayer/);
+        assert.match(mt(24).layers.direct.text,/age of twenty/);
+        assert.match(gr(24).layers.direct.text,/twenty years old/);
+        assert.match(mt(28).layers.direct.text,/the sons of Aaron/);
+        assert.match(gr(28).layers.direct.text,/under the hand of Aaron/);
+        assert.match(mt(32).layers.direct.text,/the charge of the holy place/);
+        assert.doesNotMatch(gr(32).layers.direct.text,/the holy place/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
