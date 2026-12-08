@@ -5065,6 +5065,31 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(v.layers.direct.text,/cloud of glory of the Lord/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/2Chr/6/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/6/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.doesNotMatch(mt(2).layers.direct.text,/your name/);
+        assert.match(gr(2).layers.direct.text,/for your name/);
+        assert.ok(gr(4).source_text.includes("ἐλάλησευ"));
+        assert.match(mt(6).layers.direct.text,/chose Jerusalem for my name to be there/);
+        assert.doesNotMatch(gr(6).layers.direct.text,/Ierousalem/);
+        assert.match(mt(13).layers.direct.text,/five cubits.*five cubits.*three cubits/);
+        assert.match(gr(13).layers.direct.text,/five cubits.*five cubits.*three cubits/);
+        assert.match(mt(16).layers.direct.text,/to walk in my law/);
+        assert.match(gr(16).layers.direct.text,/to walk in my name/);
+        assert.match(mt(21).layers.direct.text,/hear and forgive/);
+        assert.match(gr(21).layers.direct.text,/hear and be gracious/);
+        assert.match(gr(23).layers.direct.text,/from the heaven of the heaven/);
+        assert.match(mt(30).layers.direct.text,/forgive and give/);
+        assert.match(gr(30).layers.direct.text,/heal and give/);
+        assert.ok(gr(32).source_text.includes("ἔλθωσιν"));
+        assert.match(mt(41).layers.direct.text,/your faithful ones/);
+        assert.match(gr(41).layers.direct.text,/let your sons rejoice/);
+        assert.match(mt(42).layers.direct.text,/face of your anointed ones/);
+        assert.match(gr(42).layers.direct.text,/do not turn away your face/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

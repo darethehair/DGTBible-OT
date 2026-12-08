@@ -306,6 +306,12 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ("2Chr", 4, 22, None):
         # Preserve the attached printed marker for the next passage without renumbering the native record.
         text = text.replace("χρυσᾶς.¹καὶ", "χρυσᾶς. ¹καὶ")
+    if (book, chapter, number, paragraph) == ("2Chr", 6, 4, None):
+        # Rejoin the exact word divided at the pinned line break without correcting its final letter.
+        text = re.sub(r"ἐλά-\s+λησευ", "ἐλάλησευ", text)
+    if (book, chapter, number, paragraph) == ("2Chr", 6, 32, None):
+        # Rejoin the pinned split after the line-end punctuation within this one verbal form.
+        text = re.sub(r"ἔλ\.\s+θωσιν", "ἔλθωσιν", text)
     for chunk in text.split():
         if (book, chapter, number, paragraph, chunk) == ("2Chr", 4, 22, None, "¹καὶ"):
             words.append((None, None, [("¹", None, None)], None))
