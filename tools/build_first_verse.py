@@ -122,6 +122,10 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
               and (element.text or "").strip() ==
               "Yathir readings in L which we have designated as Qeres when both Dothan and BHS list a Qere."):
             continue  # OSHB editorial metadata; the written form and alternate reading remain.
+        elif ((book, chapter, number) == ("Ezra", 3, 11) and element.tag.endswith("}note")
+              and element.attrib == {"n": "U"} and not list(element)
+              and (element.text or "").strip() == "We agree with both BHS 1997 and BHQ on an unexpected reading."):
+            continue  # Exact upstream note, not running Hebrew.
         elif ((book, chapter, number) == ("Ezra", 1, 8) and element.tag.endswith("}note")
               and element.attrib == {"n": "C"} and not list(element)
               and (element.text or "").strip() == "We read one or more accents in L differently from BHQ."):
@@ -141,7 +145,7 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
         elif (element.tag.endswith("}note") and element.get("type") == "alternative"
               and element.find("./{*}rdg[@type='x-accent']") is not None):
             continue  # Alternate accents do not replace the pinned running text.
-        elif ((book, chapter, number) in {("2Kgs", 6, 25), ("1Chr", 15, 13), ("1Chr", 20, 4), ("2Chr", 20, 1), ("2Chr", 20, 35), ("2Chr", 24, 4), ("2Chr", 30, 3)}
+        elif ((book, chapter, number) in {("2Kgs", 6, 25), ("1Chr", 15, 13), ("1Chr", 20, 4), ("2Chr", 20, 1), ("2Chr", 20, 35), ("2Chr", 24, 4), ("2Chr", 30, 3), ("Ezra", 3, 5)}
               and element.tag.endswith("}note")
               and element.attrib == {"type": "exegesis"} and not list(element)
               and (element.text or "").strip() == "A single word in the text has been divided for exegesis."):
@@ -228,6 +232,15 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
                 or [line.text for line in groups[0]] != expected):
             raise ValueError("Unexpected Swete 2 Chronicles 20:21 hymn markup")
         text_elements.add("lg")
+    ezra_foundation_hymn = (book, chapter, number, paragraph) == ("Ezra", 3, 11, None)
+    if ezra_foundation_hymn:
+        groups = verse.findall("./{*}lg")
+        expected = ["Ὅτι ἀγαθόν,", "ὅτι εἰς τὸν αἰῶνα τὸ ἔλεος αὐτοῦ ἐπὶ Ἰσραήλ."]
+        if (len(groups) != 1 or len(groups[0]) != 2
+                or any(not line.tag.endswith("}l") or list(line) for line in groups[0])
+                or [line.text for line in groups[0]] != expected):
+            raise ValueError("Unexpected Swete Ezra 3:11 hymn markup")
+        text_elements.add("lg")
     chronicles_gap_openings = {
             (36, 5): 'Ὼν εἴκοσι καὶ πέντε',
             (36, 22): 'Ἔτους πρώτου βασιλέως Περσῶν',
@@ -267,7 +280,7 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             fragments.append(" ")
             continue
         if (chronicler_song or chronicles_temple_hymn or chronicles_dedication_hymn
-                or chronicles_jehoshaphat_hymn) and child.tag.endswith("}lg"):
+                or chronicles_jehoshaphat_hymn or ezra_foundation_hymn) and child.tag.endswith("}lg"):
             fragments.extend((" ", " ".join(line.text for line in child if line.tag.endswith("}l")), " "))
         elif child.tag.rsplit("}", 1)[-1] in text_elements:
             fragments.extend((" ", "".join(child.itertext()), " "))
