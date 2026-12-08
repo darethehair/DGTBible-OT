@@ -3725,6 +3725,25 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(17).layers.direct.text,/the messenger came down/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/2Kgs/8/1")) {
+        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/8/"+n);
+        const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
+        for (const [n,id] of [[1,"12Wxh"],[10,"125P4"],[17,"12jxp"]])
+            assert.deepEqual(mt(n).readings.map(x=>x.qere.upstream_id),[id]);
+        assert.equal(mt(10).readings[0].ketiv.surface,"לא");
+        assert.match(mt(10).layers.direct.text,/say to him, You will surely recover/);
+        assert.match(gr(10).layers.direct.text,/say: You will surely recover/);
+        assert.match(mt(1).layers.direct.text,/seven years/);
+        assert.doesNotMatch(gr(1).layers.direct.text,/years/);
+        assert.match(mt(13).layers.direct.text,/king over Aram/);
+        assert.match(gr(13).layers.direct.text,/reign over Israel/);
+        assert.match(mt(17).layers.direct.text,/he reigned eight years/);
+        assert.match(gr(17).layers.direct.text,/he reigned forty years/);
+        assert.equal((mt(29).layers.direct.text.match(/in Jezreel/g)||[]).length,2);
+        assert.equal((gr(29).layers.direct.text.match(/in Israel/g)||[]).length,2);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
