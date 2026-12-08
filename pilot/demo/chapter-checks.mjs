@@ -3984,6 +3984,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(!gr(37).edges.some(e=>e.source_ids.includes(marker.id)));
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/2Kgs/20/1")) {
+        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/20/"+n);
+        const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
+        assert.equal(mt(4).readings[0].qere.upstream_id,"12kL7");
+        assert.match(mt(4).layers.direct.text,/middle city/);
+        assert.match(gr(4).layers.direct.text,/courtyard/);
+        assert.match(mt(5).layers.direct.text,/third day/);
+        assert.doesNotMatch(gr(5).layers.direct.text,/third/);
+        assert.match(mt(6).layers.direct.text,/fifteen years/);
+        assert.doesNotMatch(gr(6).layers.direct.text,/years/);
+        assert.match(mt(11).layers.direct.text,/steps of Ahaz/);
+        assert.doesNotMatch(gr(11).layers.direct.text,/Ahaz/);
+        assert.match(mt(13).layers.direct.text,/Hezekiah listened/);
+        assert.match(gr(13).layers.direct.text,/Hezekiah rejoiced/);
+        assert.equal(mt(18).readings[0].qere.upstream_id,"12Uf2");
+        assert.match(mt(18).layers.direct.text,/some of your sons/);
+        assert.doesNotMatch(gr(18).layers.direct.text,/some of/);
+        assert.match(mt(19).layers.direct.text,/peace and faithfulness/);
+        assert.doesNotMatch(gr(19).layers.direct.text,/peace/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

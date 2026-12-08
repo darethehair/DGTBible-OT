@@ -1329,3 +1329,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 37 Hebrew WLC and 37 native Swete records. Retained the written/oral chariot expression and documented the two oral-only forms where the written verse supplies no corresponding word. Kept the distinct prayer and reply wording, Swete's clipped passages, and its independent number and names. The attached XIX at 19:1 and the printed B at 19:37 are visible but have no lexical links.
 - Next unfinished translation: **2 Kings 20:1**.
+
+### 2 Kings 20 integrated
+
+- Separately reviewed all 21 WLC Hebrew and 21 native Swete Greek records. Retained the written city versus oral courtyard and the distinct written/oral taking verb, Swete's clipped prayer and expressions, the directions of the shadow and Greek omission of Ahaz's steps, Babylonian name differences, and the two witnesses' distinct closing speech.
+- Next unfinished translation: **2 Kings 21:1**.
