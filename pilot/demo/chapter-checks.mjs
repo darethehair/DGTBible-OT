@@ -5041,6 +5041,30 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(22).layers.direct.text,/all the work was completed which Salomon made/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/2Chr/5/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/5/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.match(mt(1).layers.direct.text,/all the work.*was completed/);
+        assert.doesNotMatch(gr(1).layers.direct.text,/was completed/);
+        const prior=verses.find(v=>v.id==="lxx/swete/2Chr/4/22");
+        if(prior) assert.match(prior.layers.direct.text,/all the work was completed/);
+        assert.match(mt(5).layers.direct.text,/tent of meeting/);
+        assert.match(gr(5).layers.direct.text,/tent of the testimony/);
+        assert.match(mt(9).layers.direct.text,/from the ark.*it was there/);
+        assert.match(gr(9).layers.direct.text,/from the holy places.*they were there/);
+        assert.deepEqual(mt(12).readings.map(q=>q.qere.upstream_id),["14Tvm"]);
+        assert.deepEqual(mt(13).readings.map(q=>q.qere.upstream_id),["14iTM"]);
+        assert.match(mt(12).layers.direct.text,/standing east of the altar/);
+        assert.match(gr(12).layers.direct.text,/standing opposite the altar/);
+        const v=gr(13);
+        assert.ok(v.source_text.includes("Ἐξομολογεῖσθε τῷ κυρίῳ"));
+        assert.ok(v.source_text.includes("τὸ ἔλεος αὐτοῦ"));
+        assert.ok(!v.source_tokens.some(t=>t.surface==="P"));
+        assert.match(v.layers.direct.text,/Give thanks to the Lord, because it is good, because his mercy lasts forever/);
+        assert.match(v.layers.direct.text,/cloud of glory of the Lord/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

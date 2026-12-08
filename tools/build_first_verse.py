@@ -193,6 +193,18 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         if number == 28 and (children[1].attrib, children[1].text) != ({"type": "marginal"}, "B"):
             raise ValueError("Unexpected Swete 1 Chronicles 16:28 marginal note")
         text_elements.add("lg")
+    chronicles_temple_hymn = (book, chapter, number, paragraph) == ("2Chr", 5, 13, None)
+    if chronicles_temple_hymn:
+        # Keep the two pinned hymn lines in the running text, without the printed marginal siglum.
+        groups = verse.findall("./{*}lg")
+        if len(groups) != 1:
+            raise ValueError("Unexpected Swete 2 Chronicles 5:13 hymn grouping")
+        children = list(groups[0])
+        if [c.tag.rsplit("}", 1)[-1] for c in children] != ["note", "l", "l"] or any(list(c) for c in children):
+            raise ValueError("Unexpected Swete 2 Chronicles 5:13 hymn markup")
+        if (children[0].attrib, children[0].text) != ({"type": "marginal"}, "P"):
+            raise ValueError("Unexpected Swete 2 Chronicles 5:13 hymn siglum")
+        text_elements.add("lg")
     if any(child.tag.rsplit("}", 1)[-1] not in text_elements | {"lb", "pb", "note", "milestone"} for child in verse):
         raise ValueError(f"Unexpected {book} {chapter}:{number} TEI markup")
     fragments = [verse.text or ""]
@@ -215,7 +227,7 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
                 raise ValueError("Unexpected Judges 18:8 apparatus boundary")
             fragments.append(" ")
             continue
-        if chronicler_song and child.tag.endswith("}lg"):
+        if (chronicler_song or chronicles_temple_hymn) and child.tag.endswith("}lg"):
             fragments.extend((" ", " ".join(line.text for line in child if line.tag.endswith("}l")), " "))
         elif child.tag.rsplit("}", 1)[-1] in text_elements:
             fragments.extend((" ", "".join(child.itertext()), " "))
