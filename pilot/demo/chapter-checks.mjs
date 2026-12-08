@@ -5364,6 +5364,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(11).layers.direct.text,/scribes and the Levites.*the Lord will be with/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Chr/20/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/20/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.match(mt(1).layers.direct.text,/some from the Ammonites/);
+        assert.match(gr(1).layers.direct.text,/some from the Meinaians/);
+        assert.match(mt(7).layers.direct.text,/Abraham, your friend/);
+        assert.match(gr(7).layers.direct.text,/Abraham, your beloved/);
+        assert.match(mt(20).layers.direct.text,/Trust in his prophets/);
+        assert.match(gr(20).layers.direct.text,/Trust in his prophet and/);
+        const hymn=gr(21);
+        assert.ok(hymn.source_text.includes("Ἐξομολογεῖσθε τῷ κυρίῳ."));
+        assert.ok(hymn.source_text.includes("ὅτι εἰς τὸν αἰῶνα τὸ ἔλεος αὐτοῦ."));
+        assert.match(hymn.layers.direct.text,/Give thanks to the Lord, because his mercy lasts forever/);
+        assert.match(mt(25).layers.direct.text,/corpses/);
+        assert.match(gr(25).layers.direct.text,/livestock and baggage/);
+        assert.match(mt(26).layers.direct.text,/valley of Berakah/);
+        assert.match(gr(26).layers.direct.text,/valley of blessing/);
+        assert.match(mt(34).layers.direct.text,/Jehu, son of Hanani/);
+        assert.match(gr(34).layers.direct.text,/Iesous, son of Ananei/);
+        assert.ok(gr(37).source_tokens.some(t=>t.surface==="bαρσείς"));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
