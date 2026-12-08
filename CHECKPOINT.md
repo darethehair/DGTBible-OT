@@ -1588,3 +1588,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 14 Hebrew WLC and 14 native Swete records. Preserved the distinct reign-year figures, Asa’s covenant demand, the commanders’ actions, the contrast between chariots and courage, and the accounts of Asa’s burial. Swete’s earlier death year remains as printed despite the later illness year in the preceding verse.
 - Next unfinished translation: **2 Chronicles 17:1**. Preserve native Swete 17:111 where it corresponds to Hebrew 17:11.
+
+### 2 Chronicles 17 integrated
+
+- Separately reviewed 19 Hebrew WLC and 19 native Swete records. Preserved the distinctive names and official and military lists, WLC oral Shemiramoth, and the differing gifts and animals at Hebrew 17:11 and Greek 17:111. The native Greek label is not changed.
+- Next unfinished translation: **2 Chronicles 18:1**.
