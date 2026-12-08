@@ -1482,3 +1482,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 31 WLC Hebrew and 30 native Swete Greek records. Retained the distinct roster counts, native names, missing Greek twenty-fourth assignment, and Hebrew written/oral Shamir reading. Preserved the Hebrew 24:23–24 / Swete 24:23 span, with the printed superscript unlinked and the two exact components of the fused Greek form in 24:26 aligned.
 - Next unfinished translation: **1 Chronicles 25:1**.
+
+### 1 Chronicles 25 integrated
+
+- Separately reviewed 31 Hebrew WLC and 31 native Swete records. Preserved the Hebrew written/oral reading about the musicians, the five Hebrew names against six Greek names, the additional Greek line for the first lot, and the singular Greek “son” in the third lot. Kept the fused Greek tokens diplomatic with separate links for their constituent words.
+- Next unfinished translation: **1 Chronicles 26:1**.
