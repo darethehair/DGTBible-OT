@@ -3957,6 +3957,33 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(!gr(37).edges.some(e=>e.source_ids.includes(header.id)));
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/2Kgs/19/1")) {
+        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/19/"+n);
+        const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
+        const printed=gr(1).source_tokens[0], king=gr(1).source_tokens[1];
+        assert.equal(printed.surface,"XIX");
+        assert.equal(king.surface,"βασιλεὺς");
+        assert.equal(printed.end,king.start);
+        assert.deepEqual(printed.components,[]);
+        assert.match(mt(1).layers.direct.text,/heard it/);
+        assert.doesNotMatch(gr(1).layers.direct.text,/heard/);
+        assert.match(mt(14).layers.direct.text,/spread it out/);
+        assert.match(gr(14).layers.direct.text,/unrolled them/);
+        assert.equal(mt(23).readings[0].qere.upstream_id,"12F7i");
+        assert.match(mt(23).layers.direct.text,/my chariot force/);
+        assert.match(gr(23).layers.direct.text,/the multitude of my chariots/);
+        assert.doesNotMatch(mt(31).layers.direct.text,/hosts/);
+        assert.match(gr(31).layers.direct.text,/Lord of hosts/);
+        assert.match(mt(35).layers.direct.text,/eighty-five thousand/);
+        assert.doesNotMatch(gr(35).layers.direct.text,/thousand/);
+        assert.doesNotMatch(mt(37).layers.direct.text,/his sons/);
+        assert.match(gr(37).layers.direct.text,/his sons/);
+        const marker=gr(37).source_tokens.find(t=>t.surface.trim()==="B");
+        assert.deepEqual(marker.components,[]);
+        assert.ok(!gr(37).edges.some(e=>e.source_ids.includes(marker.id)));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
