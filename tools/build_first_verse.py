@@ -124,7 +124,7 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
               and (element.text or "").strip() ==
               "Yathir readings in L which we have designated as Qeres when both Dothan and BHS list a Qere."):
             continue  # OSHB editorial metadata; the written form and alternate reading remain.
-        elif ((book, chapter, number) in {("Ezra", 3, 11), ("Ezra", 10, 32)} and element.tag.endswith("}note")
+        elif ((book, chapter, number) in {("Ezra", 3, 11), ("Ezra", 10, 32), ("Neh", 1, 6)} and element.tag.endswith("}note")
               and element.attrib == {"n": "U"} and not list(element)
               and (element.text or "").strip() == "We agree with both BHS 1997 and BHQ on an unexpected reading."):
             continue  # Exact upstream note, not running Hebrew.
@@ -429,6 +429,9 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ("2Chr", 33, 1, None):
         # Join the exact page-layout division within the numeral fifty.
         text = re.sub(r"πεντή-\s+κοντα", "πεντήκοντα", text)
+    if (book, chapter, number, paragraph) == ("Neh", 11, 7, None):
+        # Rejoin the exact digital division within the first-person plural verb.
+        text = re.sub(r"διελύ-\s+σαμεν", "διελύσαμεν", text)
     if (book, chapter, number, paragraph) == ("Ezra", 10, 8, None):
         # Rejoin the exact digital line division inside the noun for the exile.
         text = re.sub(r"ἀποι\s+κίας", "ἀποικίας", text)
