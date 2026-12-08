@@ -3640,6 +3640,24 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(27).layers.direct.text,/great regret upon Israel/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/2Kgs/4/1")) {
+        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/4/"+n);
+        const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
+        for (const [n,...ids] of [[2,"12WRL"],[3,"12r5i"],[5,"1216M"],[7,"12cc4","12MVU"],[16,"12kWB"],[23,"127rm","12F4N"],[34,"12J1i"]])
+            assert.deepEqual(mt(n).readings.map(x=>x.qere.upstream_id),ids);
+        assert.match(mt(6).layers.direct.text,/the oil stopped/);
+        assert.doesNotMatch(gr(6).layers.direct.text,/oil/);
+        assert.match(mt(7).layers.direct.text,/pay your debts/);
+        assert.match(gr(7).layers.direct.text,/pay back your interest/);
+        assert.match(gr(27).layers.direct.text,/hid it from me and you/);
+        assert.match(mt(35).layers.direct.text,/boy sneezed/);
+        assert.doesNotMatch(gr(35).layers.direct.text,/sneezed/);
+        assert.equal((gr(35).layers.direct.text.match(/seven times/g)||[]).length,2);
+        assert.match(mt(42).layers.direct.text,/fresh grain in his sack/);
+        assert.match(gr(42).layers.direct.text,/pressed cakes/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
