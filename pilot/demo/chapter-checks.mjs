@@ -5561,6 +5561,27 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(27).layers.direct.text,/city of Daueid/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Chr/29/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/29/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.match(mt(3).layers.direct.text,/first year of his reign/);
+        assert.doesNotMatch(gr(3).layers.direct.text,/first year/);
+        assert.match(mt(7).layers.direct.text,/doors of the porch/);
+        assert.match(gr(7).layers.direct.text,/doors of the temple/);
+        assert.match(mt(17).layers.direct.text,/first day.*sixteenth day/);
+        assert.match(gr(17).layers.direct.text,/third day.*thirteenth day/);
+        assert.ok(gr(19).source_tokens.some(t=>t.surface==="θυσίαστηρίου" && t.components.length===1));
+        assert.match(mt(21).layers.direct.text,/on behalf of Judah/);
+        assert.match(gr(21).layers.direct.text,/for Israel/);
+        assert.match(mt(22).layers.direct.text,/slaughtered the lambs/);
+        assert.doesNotMatch(gr(22).layers.direct.text,/lambs/);
+        assert.match(gr(33).layers.direct.text,/three thousand five hundred sheep/);
+        assert.doesNotMatch(mt(33).layers.direct.text,/five hundred/);
+        for (const [n,id] of [[8,"14FaA"],[13,"14poL"],[14,"14PYi"],[28,"14x92"]]) {
+            assert.equal(mt(n).readings[0].qere.upstream_id,id);
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
