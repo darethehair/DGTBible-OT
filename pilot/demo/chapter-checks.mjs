@@ -4447,6 +4447,36 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.ok(selected.has(gr(11).source_tokens.find(t=>t.surface===surf).components[0].id));
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Chr/12/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/12/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        const map=n=>correspondence.find(m=>m.mapping_id==="1chr-12-"+n);
+        for(const [n,id] of [[3,"13cLd"],[6,"13FpW"],[16,"13hNu"],[19,"13icS"]])
+            assert.deepEqual(mt(n).readings.map(q=>q.qere.upstream_id),[id]);
+        for(const [m,g] of [[4,4],[8,7]]) {
+            assert.equal(map(m).relation,"partial");
+            assert.deepEqual(map(m).mt,[mt(m).id,mt(m+1).id]);
+            assert.deepEqual(map(m).lxx,[gr(g).id]);
+        }
+        assert.equal(gr(8),undefined);
+        const digit=gr(7).source_tokens.find(t=>t.surface.trim()==="⁸");
+        assert.equal(digit.components.length,0);
+        assert.match(mt(18).layers.direct.text,/God of our fathers/);
+        assert.match(gr(17).layers.direct.text,/God of your fathers/);
+        assert.match(mt(19).layers.direct.text,/We are for you/);
+        assert.match(gr(18).layers.direct.text,/Go, and your people/);
+        assert.match(mt(34).layers.direct.text,/without a divided heart/);
+        assert.match(gr(33).layers.direct.text,/not empty-handed/);
+        assert.match(mt(36).layers.direct.text,/six hundred/);
+        assert.match(gr(35).layers.direct.text,/eight hundred/);
+        assert.deepEqual(map(41).lxx,[gr(40).id]);
+        for(const [n,word,sources] of [[15,"east",["ἀνα","τολῶν"]],[39,"brothers",["ἀδελ","φοὶ"]]]) {
+            const v=gr(n);
+            const active=highlight(v,v.layers.direct.tokens.find(t=>t.surface===word).id);
+            for(const surface of sources) assert.ok(active.has(v.source_tokens.find(t=>t.surface===surface).components[0].id));
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

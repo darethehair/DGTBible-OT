@@ -1417,3 +1417,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 47 WLC Hebrew and 47 native Swete Greek records. Preserved four Hebrew written/oral readings, including the written negative and oral affirmative at 11:20, and independently retained the Greek affirmative. Kept the singular/plural agents at 11:14 and distinct wording in the capture, water-offering and genealogy accounts. Preserved and aligned the exact split Greek numeral and unnormalized spear/sword form in 11:11.
 - Next unfinished translation: **1 Chronicles 12:1**.
+
+### 1 Chronicles 12 integrated
+
+- Separately reviewed all 41 WLC Hebrew and 39 native Swete Greek records across 39 correspondences. Preserved the native Greek two Hebrew-to-one Greek spans at Hebrew 12:4–5 and 12:8–9 and the resulting numbering shift. The printed superscript 8 remains in Greek 12:7 without creating a Greek 12:8 record. Kept all four Hebrew oral readings, the separate forms of Amasai’s speech, the different description of Zebulun, and the different Danite counts.
+- Next unfinished translation: **1 Chronicles 13:1**.
