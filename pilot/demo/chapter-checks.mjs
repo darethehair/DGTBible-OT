@@ -5492,6 +5492,29 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(28).layers.direct.text,/city of Daueid/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Chr/26/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/26/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.match(mt(1).layers.direct.text,/people of Judah took Uzziahu/);
+        assert.match(gr(1).layers.direct.text,/people of the land took Ochozeias/);
+        assert.match(gr(3).layers.direct.text,/^Ozeias/);
+        assert.match(mt(5).layers.direct.text,/visions of God/);
+        assert.match(gr(5).layers.direct.text,/fear of the Lord/);
+        assert.match(mt(8).layers.direct.text,/Ammonites gave tribute/);
+        assert.match(gr(8).layers.direct.text,/Meinaioi gave gifts/);
+        assert.match(mt(15).layers.direct.text,/his fame spread/);
+        assert.match(gr(15).layers.direct.text,/construction of them was heard/);
+        assert.match(mt(18).layers.direct.text,/burn incense/);
+        assert.match(gr(18).layers.direct.text,/to sacrifice/);
+        assert.match(mt(20).layers.direct.text,/Azariahu.*Yahweh had struck/);
+        assert.match(gr(20).layers.direct.text,/the Lord had reproved/);
+        assert.match(mt(22).layers.direct.text,/Isaiah, son of Amoz/);
+        assert.match(gr(22).layers.direct.text,/Iesseios/);
+        for (const [n,id] of [[3,"14cKK"],[7,"14dbh"],[11,"14fYJ"],[21,"14DcB"]]) {
+            assert.equal(mt(n).readings[0].qere.upstream_id,id);
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
