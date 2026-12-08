@@ -4006,6 +4006,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(gr(19).layers.direct.text,/peace/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/2Kgs/21/1")) {
+        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/21/"+n);
+        const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
+        assert.match(mt(1).layers.direct.text,/Hephzibah/);
+        assert.match(gr(1).layers.direct.text,/Opheiba/);
+        assert.deepEqual(gr(3).source_tokens.find(x=>x.surface==="ἁκατέσπασεν").components.map(x=>x.surface),["ἁ","κατέσπασεν"]);
+        assert.match(mt(3).layers.direct.text,/altars for the Baal/);
+        assert.match(gr(3).layers.direct.text,/an altar to the Baal/);
+        assert.match(mt(6).layers.direct.text,/his son pass through/);
+        assert.match(gr(6).layers.direct.text,/his sons through/);
+        assert.equal(mt(12).readings[0].qere.upstream_id,"12FsX");
+        assert.match(mt(13).layers.direct.text,/the dish/);
+        assert.match(gr(13).layers.direct.text,/alabaster vessel/);
+        assert.match(mt(19).layers.direct.text,/Amon was/);
+        assert.match(gr(19).layers.direct.text,/Amos was/);
+        assert.match(mt(24).layers.direct.text,/against the king Amon/);
+        assert.doesNotMatch(gr(24).layers.direct.text,/king Amon/);
+        assert.match(mt(26).layers.direct.text,/he buried him/);
+        assert.match(gr(26).layers.direct.text,/they buried him/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
