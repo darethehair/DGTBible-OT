@@ -1732,3 +1732,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 36 Hebrew WLC and 35 native Swete records. The Hebrew Shecaniah/Jahaziel entry at 8:5 is unmatched in Swete. Preserved the four written/oral pairs, independent company counts, Greek place and personal forms, the quantity-versus-weight difference in the silver vessels, and the difficult native Greek vessel terms without harmonizing. The exact WLC editorial annotation at 8:25 stays outside the running text.
 - Next unfinished translation: **Ezra 9:1**.
+
+### Ezra 9 integrated
+
+- Separately reviewed all 15 Hebrew WLC and 15 native Swete records. Kept the distinct people names, actions of grief, vocatives, brief favor versus provision, peg versus support, and Hebrew priests versus Greek sons. Preserved the Greek second-person plurals and indicative in 9:13–14, separate from the Hebrew first-person confession and questions. Kept two exact OSHB accent annotations at 9:9 out of the running text.
+- Next unfinished translation: **Ezra 10:1**.
