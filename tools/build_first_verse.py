@@ -117,7 +117,7 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                   ("y", "Yathir readings in L which we have designated as Qeres when both Dothan and BHS list a Qere."),
               }):
             continue  # OSHB editorial metadata, separate from the pinned running text.
-        elif ((book, chapter, number) in {("1Sam", 28, 8), ("1Chr", 25, 1)} and element.tag.endswith("}note")
+        elif ((book, chapter, number) in {("1Sam", 28, 8), ("1Chr", 25, 1), ("2Chr", 8, 10)} and element.tag.endswith("}note")
               and not list(element) and element.get("n") == "y"
               and (element.text or "").strip() ==
               "Yathir readings in L which we have designated as Qeres when both Dothan and BHS list a Qere."):
