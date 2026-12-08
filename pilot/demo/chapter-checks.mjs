@@ -5582,6 +5582,25 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Chr/30/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/30/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.match(mt(3).layers.direct.text,/had not consecrated themselves in sufficient numbers/);
+        assert.match(gr(3).layers.direct.text,/had not purified themselves in sufficient numbers/);
+        assert.match(mt(6).layers.direct.text,/he will return to the survivors/);
+        assert.match(gr(6).layers.direct.text,/bring back the ones having escaped/);
+        assert.match(mt(8).layers.direct.text,/harden your neck.*Give the hand/);
+        assert.match(gr(8).layers.direct.text,/harden your hearts.*Give glory/);
+        assert.match(gr(9).layers.direct.text,/if we return to him/);
+        assert.ok(gr(14).source_tokens.some(t=>t.surface==="ἐθυμιῶσαν" && t.components.length===1));
+        assert.match(mt(16).layers.direct.text,/dashing the blood/);
+        assert.match(gr(16).layers.direct.text,/received the blood/);
+        assert.match(mt(18).layers.direct.text,/make atonement for$/);
+        assert.match(gr(19).layers.direct.text,/^on behalf of every heart/);
+        assert.match(mt(24).layers.direct.text,/many priests consecrated themselves/);
+        assert.match(gr(24).layers.direct.text,/holy gifts of the priests were in abundance/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
