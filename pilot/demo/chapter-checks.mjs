@@ -3624,6 +3624,22 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.equal((gr(23).layers.direct.text.match(/bald one/g)||[]).length,1);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/2Kgs/3/1")) {
+        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/3/"+n);
+        const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
+        assert.match(mt(4).layers.direct.text,/wool of a hundred thousand rams/);
+        assert.match(gr(4).layers.direct.text,/a hundred thousand woolly rams/);
+        assert.match(mt(11).layers.direct.text,/son of Shaphat/);
+        assert.match(gr(11).layers.direct.text,/son of Iosaphath/);
+        assert.match(mt(20).layers.direct.text,/the offering came up/);
+        assert.doesNotMatch(gr(20).layers.direct.text,/offering/);
+        assert.deepEqual(gr(21).source_tokens.find(t=>t.surface==="πολεαὐτούς").components.map(c=>c.surface),["πολε","αὐτούς"]);
+        assert.deepEqual(mt(24).readings.map(x=>[x.ketiv.upstream_id,x.qere.upstream_id]),[["12xjb","1278y"]]);
+        assert.match(mt(27).layers.direct.text,/great wrath against Israel/);
+        assert.match(gr(27).layers.direct.text,/great regret upon Israel/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

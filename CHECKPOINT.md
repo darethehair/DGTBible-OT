@@ -1244,3 +1244,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 25 Hebrew WLC and 25 Swete records. Preserved the Gilgal versus Iereeicho opening, the different wording of Elijah’s ascent, the abbreviated Greek fragment in 2:5, the two joined Greek source tokens, and the written/oral reading in Hebrew 2:16. Kept Hebrew valleys versus Greek Jordan/mountains/hills, the two distinct witnesses to the healing of water and the repeated calls with their own source positions.
 - Next unfinished translation: **2 Kings 3:1**.
+
+### 2 Kings 3 integrated
+
+- Separately reviewed 27 Hebrew WLC and 27 Swete records. Kept the independent accession records, wool versus woolly rams, the differing identification of Elisha’s father, the clipped Greek references to the offering and battle, and Hebrew wrath versus Greek regret. Retained both written and oral readings at 3:24; the two Greek components of the joined 3:21 token remain separately linked.
+- Next unfinished translation: **2 Kings 4:1**.
