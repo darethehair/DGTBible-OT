@@ -4591,6 +4591,29 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(mt(40).layers.direct.text,/through Moses/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Chr/17/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/17/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.match(mt(1).layers.direct.text,/under curtains/);
+        assert.match(gr(1).layers.direct.text,/underneath skins/);
+        assert.match(mt(6).layers.direct.text,/one of the judges/);
+        assert.match(gr(6).layers.direct.text,/one tribe/);
+        assert.match(mt(10).layers.direct.text,/build for you a house/);
+        assert.match(gr(10).layers.direct.text,/build you up/);
+        assert.match(mt(11).layers.direct.text,/from your sons/);
+        assert.match(gr(11).layers.direct.text,/from your body/);
+        assert.match(mt(14).layers.direct.text,/in my kingdom/);
+        assert.match(gr(14).layers.direct.text,/in his kingdom/);
+        assert.match(mt(16).layers.direct.text,/brought me as far as here/);
+        assert.match(gr(16).layers.direct.text,/loved me forever/);
+        assert.match(mt(27).layers.direct.text,/it is blessed forever/);
+        assert.match(gr(27).layers.direct.text,/bless it forever/);
+        const willBuild=gr(12).layers.direct.tokens.find(t=>t.surface==="build");
+        const active=highlight(gr(12),willBuild.id);
+        for(const surf of ["οἰκοδομ","μήκει"])
+            assert.ok(active.has(gr(12).source_tokens.find(t=>t.surface===surf).components[0].id));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

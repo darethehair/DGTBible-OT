@@ -1442,3 +1442,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 43 WLC Hebrew and 42 native Swete Greek records. Kept the missing Greek 16:24 unmatched and mapped Hebrew 16:39 to native Greek 16:93 without changing the printed label or position. Preserved the Song heading, Greek printed verse marks and lexical forms, and the distinct Greek and Hebrew voices, pronouns, and worship instructions throughout the song.
 - Next unfinished translation: **1 Chronicles 17:1**.
+
+### 1 Chronicles 17 integrated
+
+- Separately reviewed all 27 WLC Hebrew and 27 native Swete Greek records. Preserved the different wording in Nathan’s message and David’s reply, including the judges or tribe, the promise to build a house or build David up, the kingdom possessive, and the final blessing. Kept both exact Greek parts of the split building verb and annotated irregular source forms without normalizing the source.
+- Next unfinished translation: **1 Chronicles 18:1**.
