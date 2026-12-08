@@ -3844,6 +3844,26 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(18).layers.direct.text,/Take bows/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/2Kgs/14/1")) {
+        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/14/"+n);
+        const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
+        for (const [n,id] of [[2,"12rrT"],[6,"12ywD"],[7,"12yHv"],[12,"12frk"],[13,"12zbT"]])
+            assert.deepEqual(mt(n).readings.map(x=>x.qere.upstream_id),[id]);
+        assert.match(mt(2).layers.direct.text,/twenty-five years old/);
+        assert.doesNotMatch(gr(2).layers.direct.text,/twenty-five/);
+        assert.match(mt(9).layers.direct.text,/an animal of the field/);
+        assert.match(gr(9).layers.direct.text,/the creatures of the field/);
+        assert.match(mt(13).layers.direct.text,/son of Ahaziah/);
+        assert.match(gr(13).layers.direct.text,/son of Joachas/);
+        const m=correspondence.find(x=>x.mapping_id==="2kgs-14-28");
+        assert.deepEqual(m.mt,[mt(28).id,mt(29).id]);
+        assert.deepEqual(m.lxx,[gr(28).id]);
+        assert.equal(m.relation,"partial");
+        assert.match(mt(29).layers.direct.text,/Zechariah/);
+        assert.match(gr(28).layers.direct.text,/Azariah/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
