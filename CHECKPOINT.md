@@ -1249,3 +1249,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 27 Hebrew WLC and 27 Swete records. Kept the independent accession records, wool versus woolly rams, the differing identification of Elisha’s father, the clipped Greek references to the offering and battle, and Hebrew wrath versus Greek regret. Retained both written and oral readings at 3:24; the two Greek components of the joined 3:21 token remain separately linked.
 - Next unfinished translation: **2 Kings 4:1**.
+
+### 2 Kings 4 integrated
+
+- Separately reviewed all 44 Hebrew WLC and 44 native Swete records. Retained the widow’s debt versus interest, the Greek fragments in the accounts of the oil and the child, all nine WLC written/oral pairs, the contrast between the boy’s sneezing and the Greek repeated count at the prophet’s action, and the distinct Greek plant, place and food wording in the last episodes.
+- Next unfinished translation: **2 Kings 5:1**.
