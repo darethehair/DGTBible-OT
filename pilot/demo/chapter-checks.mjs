@@ -5306,6 +5306,26 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(14).layers.direct.text,/a very great funeral procession/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Chr/17/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/17/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.match(mt(3).layers.direct.text,/David.*Baals/);
+        assert.match(gr(3).layers.direct.text,/his father.*idols/);
+        assert.match(mt(6).layers.direct.text,/Asherim/);
+        assert.match(gr(6).layers.direct.text,/groves/);
+        assert.match(mt(7).layers.direct.text,/Ben Hail.*Obadiah/);
+        assert.match(gr(7).layers.direct.text,/sons of the mighty ones.*Abia/);
+        assert.deepEqual(mt(8).readings.map(q=>q.qere.upstream_id),["14C4J"]);
+        assert.match(mt(8).layers.direct.text,/Tobijah.*Tob Adonijah/);
+        assert.match(gr(8).layers.direct.text,/Tobadobeia/);
+        const m=correspondence.find(m=>m.mapping_id==="2chr-17-11");
+        assert.deepEqual(m.mt,[mt(11).id]); assert.deepEqual(m.lxx,[gr(111).id]);
+        assert.match(mt(11).layers.direct.text,/male goats/);
+        assert.doesNotMatch(gr(111).layers.direct.text,/goats/);
+        assert.match(mt(12).layers.direct.text,/fortresses and cities of stores/);
+        assert.match(gr(12).layers.direct.text,/dwellings.*fortified cities/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
