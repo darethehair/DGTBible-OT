@@ -1558,3 +1558,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 19 Hebrew WLC and 19 native Swete records. Kept the different accounts of Jeroboam in Egypt, the differences in the counsel and the king’s replies, the distinct succession and departure names, and the two pinned pieces of the Greek verb at 10:17 linked to one English rendition.
 - Next unfinished translation: **2 Chronicles 11:1**. Swete omits native labels 11:3 and 11:16; check the content at adjacent references before assigning correspondence.
+
+### 2 Chronicles 11 integrated
+
+- Separately reviewed 23 Hebrew WLC and 21 native Swete records. Native Greek 11:2 spans Hebrew 11:2–3, and Greek 11:15 spans Hebrew 11:15–16. The two printed labels remain nonlexical marks in their source passages and do not create records. Preserved the distinct city names, priests and Levites order, wife and children names, the written/oral relationship at 11:18, and the differing concubine counts.
+- Next unfinished translation: **2 Chronicles 12:1**.

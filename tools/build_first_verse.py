@@ -329,6 +329,13 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         # Rejoin the one verb divided at the pinned print line break.
         text = re.sub(r"προσ-\s+κυνήσητε", "προσκυνήσητε", text)
     for chunk in text.split():
+        if (book, chapter, number, paragraph, chunk) == ("2Chr", 11, 2, None, "3Εἰπὸν"):
+            # Printed section marker is not a separate native Greek record or a lexical word.
+            words.append((None, None, [(" 3", None, None)], None))
+            chunk = chunk[1:]
+        if (book, chapter, number, paragraph, chunk) == ("2Chr", 11, 15, None, "¹⁶καὶ"):
+            words.append((None, None, [(" ¹⁶", None, None)], None))
+            chunk = chunk[2:]
         if (book, chapter, number, paragraph, chunk) == ("2Chr", 4, 22, None, "¹καὶ"):
             words.append((None, None, [("¹", None, None)], None))
             chunk = chunk[1:]
@@ -473,6 +480,10 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith("Σεμαά."))
             and not ((book, chapter, number, surface) == ("1Chr", 8, 35, "ερέε")
                      and source_text.endswith(" ᵇ"))
+            and not ((book, chapter, number, surface) == ("2Chr", 11, 2, "Εἰπὸν")
+                     and source_text.endswith(" 3"))
+            and not ((book, chapter, number, surface) == ("2Chr", 11, 15, "καὶ")
+                     and source_text.endswith(" ¹⁶"))
             and not ((book, chapter, number, surface) == ("2Chr", 4, 22, "καὶ")
                      and source_text.endswith(".¹"))
             and not ((book, chapter, number, surface) == ("1Chr", 24, 23, "Οζειὴλ")
