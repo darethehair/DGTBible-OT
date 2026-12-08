@@ -1393,3 +1393,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed 66 Hebrew MT and 65 native Swete Greek records. Swete’s portion begins at native 6:16, preserving the boundaries already established in chapter 5. Retained two Hebrew written/oral readings, the joined Greek name/kinship form and conjunction/article with independent source spans, the distinct singer genealogies and song/instrument wording, and the differing towns and tribal assignments.
 - Preserved the exact Hebrew 6:42–43 / Greek 6:57–58 span for Jattir’s shifted placement. Hebrew 6:58 remains unmatched because native Swete 6:73 is absent; Dabor remains in Greek 6:72. Kept the different east/west descriptions for the Jordan.
 - Next unfinished translation: **1 Chronicles 7:1**.
+
+### 1 Chronicles 7 integrated
+
+- Separately reviewed 40 Hebrew MT and 40 native Swete Greek records. Preserved the five Hebrew written/oral readings, the two genealogy spans across 7:16–17 and 7:20–21, and the distinct wording about the deaths, the name of Beriah/Bargaa, and the building of the Beth Horon towns. Kept Greek’s additional town at 7:29 and both written parts of Greek “east” separately linked in 7:28.
+- Next unfinished translation: **1 Chronicles 8:1**.
