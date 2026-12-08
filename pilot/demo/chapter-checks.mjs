@@ -4125,6 +4125,47 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(mt(27).layers.direct.text,/Jehoiachin/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/1Chr/1/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/1/"+n);
+        const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
+        for (const [n,id] of [[11,"13bmv"],[46,"13V8b"],[51,"13mGU"]])
+            assert.deepEqual(mt(n).readings.map(x=>x.qere.upstream_id),[id]);
+        const map=n=>correspondence.find(m=>m.mapping_id==="1chr-1-"+n);
+        for(const [n,through] of [[11,16],[18,23]]) {
+            assert.equal(map(n).relation,"unmatched");
+            assert.deepEqual(map(n).lxx,[]);
+            for(let i=n;i<=through;i++) assert.equal(gr(i),undefined);
+            assert.deepEqual(map(n).mt,Array.from({length:through-n+1},(_,i)=>mt(n+i).id));
+        }
+        assert.equal(gr(48),undefined);
+        assert.equal(map(47).relation,"partial");
+        assert.deepEqual(map(47).mt,[47,48,49,50,51].map(n=>mt(n).id));
+        assert.deepEqual(map(47).lxx,[47,49,50,51].map(n=>gr(n).id));
+        assert.match(gr(51).layers.direct.text,/Samaa from Masekkas reigned/);
+        assert.match(mt(10).layers.direct.text,/a mighty man/);
+        assert.match(gr(10).layers.direct.text,/a giant hunter/);
+        const numeral=gr(10).source_tokens.find(t=>t.surface==="0·");
+        assert.deepEqual(numeral.components,[]);
+        assert.match(gr(10).source_text,/Νεβρώδ0·/);
+        assert.ok(!gr(10).edges.some(e=>e.source_ids.includes(numeral.id)));
+        assert.match(gr(54).source_text,/Ζαφωείν·οὗτοι/);
+        const joined=gr(54).source_tokens.findIndex(t=>t.surface==="Ζαφωείν");
+        const [name,dot,pronoun]=gr(54).source_tokens.slice(joined,joined+3);
+        assert.deepEqual(dot.components,[]);
+        assert.equal(name.end,dot.start);
+        assert.equal(dot.end,pronoun.start);
+        assert.equal(pronoun.surface,"οὗτοι");
+        const deaths=gr(51).source_tokens.filter(t=>t.surface==="ἀπέθανεν");
+        const died=gr(51).layers.direct.tokens.filter(t=>t.surface==="died");
+        assert.equal(deaths.length,3);
+        assert.equal(died.length,3);
+        for(const [i,t] of died.entries()) {
+            const active=highlight(gr(51),t.id);
+            for(const [j,v] of deaths.entries()) assert.equal(active.has(v.components[0].id),i===j);
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

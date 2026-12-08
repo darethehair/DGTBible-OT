@@ -241,6 +241,9 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         heading = "XXIV"
     if (book, chapter, number, paragraph) == ("2Kgs", 25, 1, None) and text.lstrip().startswith("XXVπᾶσα"):
         heading = "XXV"
+    if (book, chapter, number, paragraph) == ("1Chr", 1, 54, None):
+        # Split lexical tokens at the source middle dot without normalizing their display spacing.
+        text = text.replace("Ζαφωείν·οὗτοι", "Ζαφωείν· οὗτοι")
     for chunk in text.split():
         if heading and chunk.startswith(heading):
             words.append((None, None, [(heading, None, None)], None))
@@ -291,6 +294,8 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             end -= len(";43")  # Preserve the printed verse label as a nonlexical suffix.
         if (book, chapter, number, chunk) == ("1Kgs", 3, 6, "Σαλωμώνβ"):
             end -= 1  # The attached β is a pinned source mark, not part of the name.
+        if (book, chapter, number, chunk) == ("1Chr", 1, 10, "Νεβρώδ0·"):
+            end = len("Νεβρώδ")  # Retain the trailing digit as a nonlexical source mark.
         while end and unicodedata.category(chunk[end - 1]).startswith("P"):
             end -= 1
         if end:
@@ -338,6 +343,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
             and not ((book, chapter, number) == ("2Kgs", 7, 1) and source_text == "VII")
             and not ((book, chapter, number, source_text) == ("2Kgs", 23, 1, "XXIII"))
             and not ((book, chapter, number, source_text) in {("2Kgs", 24, 1, "XXIV"), ("2Kgs", 25, 1, "XXV")})
+            and not ((book, chapter, number, surface) == ("1Chr", 1, 54, "οὗτοι")
+                     and source_text.endswith("Ζαφωείν·"))
             and not (corpus == "lxx" and book == "Exod"
                      and source_text == EXODUS_ATTACHED_HEADINGS.get((chapter, number))))
         if upstream is None:
