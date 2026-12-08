@@ -1314,3 +1314,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 20 Hebrew WLC and 20 native Swete records. Preserved the written Arameans versus read Edomites and the other three Hebrew written/oral pairs, the different payment and deportation wording, the joined Greek altar/conjunction at 16:12, and the distinct bronze-altar, architectural and succession details.
 - Next unfinished translation: **2 Kings 17:1**.
+
+### 2 Kings 17 integrated
+
+- Separately reviewed all 41 Hebrew WLC and 41 native Swete records and retained the four verses with written/oral pairs. The tribute and Egyptian king's name, Greek gaps and repeated words, the joined idol fragment and article at 17:30, and the different wording of 17:34–36 are not harmonized. A dangling markup fragment in the pinned Greek at 17:34 remains visible in the source without lexical links.
+- Next unfinished translation: **2 Kings 18:1**.

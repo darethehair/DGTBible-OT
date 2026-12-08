@@ -262,6 +262,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             # The pinned next-chapter label is not Greek running text.
             words.append((None, None, [(" " + chunk, None, None)], None))
             continue
+        if (book, chapter, number, paragraph, chunk) == ("2Kgs", 17, 34, None, '"/>'):
+            # Retain the escaped dangling XML in the source display, not as a Greek word.
+            words.append((None, None, [(" " + chunk, None, None)], None))
+            continue
         if chunk.startswith("§") and chunk[1:].isdigit():
             words.append((None, None, [(" " + chunk, None, None)], None))
             continue
