@@ -3825,6 +3825,25 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(8).layers.direct.text,/abomination of the house/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/2Kgs/13/1")) {
+        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/13/"+n);
+        const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
+        assert.match(mt(1).layers.direct.text,/seventeen years/);
+        assert.match(gr(1).layers.direct.text,/seven years and ten years/);
+        assert.match(mt(5).layers.direct.text,/a deliverer/);
+        assert.match(gr(5).layers.direct.text,/deliverance/);
+        assert.deepEqual(mt(6).readings.map(x=>x.qere.upstream_id),["12T4o"]);
+        assert.match(mt(7).layers.direct.text,/ten chariots/);
+        assert.doesNotMatch(gr(7).layers.direct.text,/ten chariots/);
+        assert.match(mt(13).layers.direct.text,/Jeroboam sat on his throne/);
+        assert.match(gr(13).layers.direct.text,/Jeroboam sat with his fathers/);
+        assert.match(mt(17).layers.direct.text,/Shoot.*he shot/);
+        assert.doesNotMatch(gr(17).layers.direct.text,/he shot/);
+        assert.match(mt(18).layers.direct.text,/Take the arrows/);
+        assert.match(gr(18).layers.direct.text,/Take bows/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
