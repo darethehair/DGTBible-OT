@@ -4074,6 +4074,32 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(37).layers.direct.text,/Nebuchadnezzar/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/2Kgs/24/1")) {
+        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/24/"+n);
+        const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
+        const [heading,word]=gr(1).source_tokens;
+        assert.equal(heading.surface,"XXIV");
+        assert.deepEqual(heading.components,[]);
+        assert.equal(heading.end,word.start);
+        assert.equal(word.surface,"καὶ");
+        for(const [n,id] of [[10,"12QFD"],[14,"12zc4"],[15,"1258m"],[18,"12Q7w"]])
+            assert.deepEqual(mt(n).readings.map(x=>x.qere.upstream_id),[id]);
+        assert.match(mt(8).layers.direct.text,/Jehoiachin/);
+        assert.match(mt(8).layers.direct.text,/three months/);
+        assert.match(gr(8).layers.direct.text,/Joakeim/);
+        assert.doesNotMatch(gr(8).layers.direct.text,/three months/);
+        assert.match(mt(10).layers.direct.text,/the servants of Nebuchadnezzar/);
+        assert.doesNotMatch(gr(10).layers.direct.text,/servants/);
+        assert.match(mt(17).layers.direct.text,/his uncle/);
+        assert.match(gr(17).layers.direct.text,/his son/);
+        assert.match(gr(20).layers.direct.text,/ninth year of his reign/);
+        assert.doesNotMatch(mt(20).layers.direct.text,/ninth year/);
+        assert.equal(correspondence.find(m=>m.mapping_id==="2kgs-24-20").relation,"partial");
+        const finalMarker=gr(20).source_tokens.find(t=>t.surface.trim()==="XXV");
+        assert.deepEqual(finalMarker.components,[]);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
