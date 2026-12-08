@@ -4750,6 +4750,29 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(gr(32).layers.direct.text,/the holy place/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Chr/24/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/24/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        const map=n=>correspondence.find(m=>m.mapping_id==="1chr-24-"+n);
+        assert.deepEqual(mt(24).readings.map(q=>q.qere.upstream_id),["13bXf"]);
+        assert.match(mt(4).layers.direct.text,/eight for their ancestral houses/);
+        assert.doesNotMatch(gr(4).layers.direct.text,/eight/);
+        assert.match(mt(17).layers.direct.text,/twenty-second, for Gamul/);
+        assert.match(gr(17).layers.direct.text,/twenty-first, for Gamoul/);
+        assert.match(mt(18).layers.direct.text,/twenty-fourth/);
+        assert.doesNotMatch(gr(18).layers.direct.text,/twenty-fourth/);
+        assert.equal(gr(24),undefined);
+        assert.deepEqual(map(23).mt,[mt(23).id,mt(24).id]);
+        assert.deepEqual(map(23).lxx,[gr(23).id]);
+        assert.ok(gr(23).source_text.includes("τέταρτος.²⁴Οζειὴλ"));
+        assert.equal(gr(23).source_tokens.find(t=>t.surface==="²⁴").components.length,0);
+        const fused=gr(26).source_tokens.find(t=>t.surface==="υἱοὶΜεραρεὶ");
+        assert.deepEqual(fused.components.map(t=>t.surface),["υἱοὶ","Μεραρεὶ"]);
+        const merarei=gr(26).layers.direct.tokens.find(t=>t.surface==="Merarei");
+        for(const c of fused.components) assert.ok(highlight(gr(26),merarei.id).has(c.id));
+        assert.match(gr(28).layers.direct.text,/Eleazar and Ithamar/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
