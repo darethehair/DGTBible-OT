@@ -5154,6 +5154,29 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(29).layers.direct.text,/Ioel, the seer/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Chr/10/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/10/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.match(gr(2).layers.direct.text,/Ieroboam settled in Aigyptos/);
+        assert.doesNotMatch(mt(2).layers.direct.text,/settled/);
+        assert.match(mt(7).layers.direct.text,/please them/);
+        assert.match(gr(7).layers.direct.text,/If today.*you approve/);
+        assert.match(mt(9).layers.direct.text,/we may give/);
+        assert.match(gr(9).layers.direct.text,/I may give/);
+        assert.match(mt(10).layers.direct.text,/My little one/);
+        assert.match(gr(10).layers.direct.text,/My little finger/);
+        assert.match(mt(14).layers.direct.text,/I will make your yoke heavy/);
+        assert.match(gr(14).layers.direct.text,/My father made heavy our yoke/);
+        assert.match(mt(15).layers.direct.text,/so that Yahweh/);
+        assert.match(gr(15).layers.direct.text,/I say, the Lord established/);
+        assert.match(mt(17).layers.direct.text,/Rehoboam reigned/);
+        assert.match(gr(17).layers.direct.text,/Ieroboam reigned/);
+        assert.ok(gr(17).source_tokens.some(t=>t.surface==="ἐθάσι"));
+        assert.ok(gr(17).source_tokens.some(t=>t.surface==="λευσεν"));
+        assert.match(mt(18).layers.direct.text,/Rehoboam sent Hadoram.*Rehoboam made haste/);
+        assert.match(gr(18).layers.direct.text,/Roboam sent Adoneiram.*Ieroboam hastened/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
