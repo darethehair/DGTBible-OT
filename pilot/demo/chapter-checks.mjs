@@ -4981,6 +4981,39 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(gr(18).layers.direct.text,/hill country/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/2Chr/3/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/3/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.match(mt(1).layers.direct.text,/Moriah.*Ornan/);
+        assert.match(gr(1).layers.direct.text,/Amoreia.*Phrna/);
+        const yh=mt(1).layers.direct.tokens.filter(t=>t.surface==="Yahweh");
+        assert.equal(yh.length,2);
+        assert.ok(mt(1).edges.some(e=>e.target_ids.includes(yh[0].id)));
+        assert.ok(mt(1).edges.some(e=>e.target_ids.includes(yh[1].id)&&e.relation==="supplied"&&e.source_ids.length===0));
+        assert.match(mt(2).layers.direct.text,/on the second day/);
+        assert.doesNotMatch(gr(2).layers.direct.text,/second day/);
+        assert.match(mt(5).layers.direct.text,/cypresses/);
+        assert.match(gr(5).layers.direct.text,/cedar wood/);
+        assert.match(gr(8).layers.direct.text,/length was twenty cubits.*he gilded it/);
+        assert.match(mt(8).layers.direct.text,/width was twenty cubits/);
+        const v=gr(8);
+        const t=v.source_tokens.find(t=>t.surface==="ἐχρύσαοσεναὐτὸν");
+        assert.deepEqual(t.components.map(c=>c.surface),["ἐχρύσαοσεν","αὐτὸν"]);
+        const a=highlight(v,v.layers.direct.tokens.find(t=>t.surface==="gilded").id);
+        const it=highlight(v,v.layers.direct.tokens.find(t=>t.surface==="it").id);
+        assert.ok(a.has(t.components[0].id)&&!a.has(t.components[1].id));
+        assert.ok(it.has(t.components[1].id)&&!it.has(t.components[0].id));
+        assert.equal(gr(12),undefined);
+        const missing=correspondence.find(m=>m.mapping_id==="2chr-3-12");
+        assert.equal(missing.relation,"unmatched");
+        assert.deepEqual(missing.mt,[mt(12).id]);
+        assert.deepEqual(missing.lxx,[]);
+        assert.deepEqual(mt(17).readings.map(q=>q.qere.upstream_id),["14Bxn"]);
+        assert.match(mt(17).layers.direct.text,/Jachin.*Boaz/);
+        assert.match(gr(17).layers.direct.text,/Establishment.*Strength/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

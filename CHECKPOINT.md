@@ -1518,3 +1518,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 17 Hebrew WLC and 17 native Swete records. Mapped the Hebrew chapter 2 records to native Swete 2:2–18 without duplicating Greek 2:1, which is already paired with Hebrew 1:18. Preserved the distinct labor lists, the letter’s unusually phrased requests, the Greek weaving terminology and its absence of the Hebrew oil allotment.
 - Next unfinished translation: **2 Chronicles 3:1**.
+
+### 2 Chronicles 3 integrated
+
+- Separately reviewed 17 Hebrew WLC and 16 native Swete records. Marked Hebrew 3:12 unmatched, since the distinct second pair of wings is absent in the pinned Greek. Preserved the Hebrew second-day notation, distinct material and dimension clauses, source-exact Greek fused components, and the written/oral right-hand designation and distinctive pillar names.
+- Next unfinished translation: **2 Chronicles 4:1**.
