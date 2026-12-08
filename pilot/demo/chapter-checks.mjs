@@ -4425,6 +4425,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         for(const surf of ["ἐφύ","λαξεν"]) assert.ok(active.has(gr(13).source_tokens.find(t=>t.surface===surf).components[0].id));
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Chr/11/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/11/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        for(const [n,id] of [[11,"13eUm"],[17,"13yML"],[20,"13WV1"],[44,"13JnZ"]])
+            assert.deepEqual(mt(n).readings.map(q=>q.qere.upstream_id),[id]);
+        assert.match(mt(4).layers.direct.text,/David and all Israel/);
+        assert.match(gr(4).layers.direct.text,/the king and his men/);
+        assert.match(mt(8).layers.direct.text,/Millo.*Joab/);
+        assert.doesNotMatch(gr(8).layers.direct.text,/Millo|Joab/);
+        assert.match(mt(14).layers.direct.text,/they took their stand/);
+        assert.match(gr(14).layers.direct.text,/he stood/);
+        assert.match(mt(20).layers.direct.text,/he had no name/);
+        assert.match(gr(20).layers.direct.text,/he was renowned/);
+        assert.match(mt(38).layers.direct.text,/brother of Nathan/);
+        assert.match(gr(38).layers.direct.text,/son of Nathan/);
+        assert.ok(gr(11).source_tokens.some(t=>t.surface==="όομφαίαν"));
+        const thirty=gr(11).layers.direct.tokens.find(t=>t.surface==="thirty");
+        const selected=highlight(gr(11),thirty.id);
+        for(const surf of ["τριά","κοντα"])
+            assert.ok(selected.has(gr(11).source_tokens.find(t=>t.surface===surf).components[0].id));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

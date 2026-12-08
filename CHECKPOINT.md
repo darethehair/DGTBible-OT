@@ -1413,3 +1413,7 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 14 Hebrew MT and 14 native Swete Greek records. Preserved differences from the parallel in 1 Samuel and between the native witnesses, including the pronouns in the archers’ notice, the armor-bearer’s ending, the objects placed in the houses, and the oak or terebinth in the burial account. Retained the Greek addition of Samuel’s reply and the exact joined or split Greek source spans at 10:12–13.
 - Next unfinished translation: **1 Chronicles 11:1**.
+### 1 Chronicles 11 integrated
+
+- Separately reviewed all 47 WLC Hebrew and 47 native Swete Greek records. Preserved four Hebrew written/oral readings, including the written negative and oral affirmative at 11:20, and independently retained the Greek affirmative. Kept the singular/plural agents at 11:14 and distinct wording in the capture, water-offering and genealogy accounts. Preserved and aligned the exact split Greek numeral and unnormalized spear/sword form in 11:11.
+- Next unfinished translation: **1 Chronicles 12:1**.
