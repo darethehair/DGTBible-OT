@@ -6037,6 +6037,32 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.equal(group.relation,"span");
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Neh/1/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Neh/1/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Neh/11/"+n);
+        for(let n=1;n<=11;n++) {
+            assert.ok(gr(n));
+            assert.ok(!verses.some(v=>v.id==="lxx/swete/Neh/1/"+n));
+            const passage=correspondence.find(m=>m.mt.includes(mt(n).id));
+            assert.deepEqual(passage.lxx,[gr(n).id]);
+        }
+        assert.equal(mt(1).readings[0].qere.upstream_id,"16LN3");
+        assert.equal(mt(9).readings[0].qere.upstream_id,"16sKn");
+        assert.match(mt(1).layers.direct.text,/Hacaliah.*Kislev.*the citadel/);
+        assert.match(gr(1).layers.direct.text,/Chelkeia.*Secheelou.*Habeira/);
+        assert.match(mt(3).layers.direct.text,/the province.*the wall of Jerusalem/);
+        assert.match(gr(3).layers.direct.text,/in a city.*the walls of Ierousalem/);
+        const eye=gr(6).source_tokens.find(t=>t.surface==="ὀφθαλμοίσου");
+        assert.deepEqual(eye.components.map(c=>c.surface),["ὀφθαλμοί","σου"]);
+        assert.notDeepEqual(
+            gr(6).edges.filter(e=>e.target_layer==="direct"&&e.source_ids.includes(eye.components[0].id)).flatMap(e=>e.target_ids),
+            gr(6).edges.filter(e=>e.target_layer==="direct"&&e.source_ids.includes(eye.components[1].id)).flatMap(e=>e.target_ids)
+        );
+        assert.match(gr(7).source_text,/διαλύσει διελύσαμεν/);
+        assert.match(mt(11).layers.direct.text,/a cupbearer to the king/);
+        assert.match(gr(11).layers.direct.text,/a eunuch to the king/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -1743,3 +1743,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Reviewed all ten chapters: 280 Hebrew/Aramaic WLC and 273 native Swete Esdras B records. Whole-book verification requires each pinned source record exactly once in the output and exactly once in the correspondence inventory. Preserved separate native chapter and verse boundaries, including roster omissions and the written/oral source pairs.
 - Ezra 10 contains 44 MT and 43 native Greek records. Separately reviewed the two versions of the assembly's instructions, the rain versus storm descriptions, the names and seven Hebrew written/oral pairs. Preserved both Hebrew Malchijah occurrences, the Greek verb at 10:37, and Greek 10:43's inclusion of the final clause under its attached, nonlexical printed 44. The closing correspondence spans Hebrew 10:43–44 without inventing a native Greek 10:44.
 - Next unfinished translation: **Nehemiah 1:1** (Swete Esdras B native 11:1).
+
+### Nehemiah 1 integrated
+
+- Separately reviewed 11 Hebrew WLC and 11 native Swete Esdras B records. Hebrew Nehemiah 1 maps to native Greek chapter 11, whose original references remain intact. Preserved the different introductory names, both Hebrew written/oral readings, Greek's additional city and plural walls, the independently aligned components of Greek 11:6's fused eyes/your form, and the distinct closing terms cupbearer and eunuch.
+- Next unfinished translation: **Nehemiah 2:1** (Swete Esdras B native 12:1).
