@@ -328,6 +328,9 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ("2Chr", 7, 19, None):
         # Rejoin the one verb divided at the pinned print line break.
         text = re.sub(r"προσ-\s+κυνήσητε", "προσκυνήσητε", text)
+    if (book, chapter, number, paragraph) == ("2Chr", 12, 2, None):
+        # Join the pinned Greek name of Egypt at this exact line ending.
+        text = text.replace("βασιλεὺς Αἰ\nγύπτου", "βασιλεὺς Αἰγύπτου")
     for chunk in text.split():
         if (book, chapter, number, paragraph, chunk) == ("2Chr", 11, 2, None, "3Εἰπὸν"):
             # Printed section marker is not a separate native Greek record or a lexical word.

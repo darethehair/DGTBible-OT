@@ -5200,6 +5200,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(21).layers.direct.text,/thirty concubines/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Chr/12/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/12/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.ok(gr(2).source_tokens.some(t=>t.surface==="Αἰγύπτου"));
+        assert.match(mt(3).layers.direct.text,/sixty thousand horsemen/);
+        assert.match(gr(3).layers.direct.text,/sixty thousand horses/);
+        assert.match(mt(4).layers.direct.text,/he captured/);
+        assert.match(gr(4).layers.direct.text,/they took control/);
+        assert.match(mt(5).layers.direct.text,/have abandoned you/);
+        assert.match(gr(5).layers.direct.text,/will abandon you/);
+        assert.match(mt(6).layers.direct.text,/humbled themselves/);
+        assert.match(gr(6).layers.direct.text,/were ashamed/);
+        assert.match(mt(7).layers.direct.text,/by the hand of Shishak/);
+        assert.doesNotMatch(gr(7).layers.direct.text,/Sousakeim/);
+        assert.match(gr(10).layers.direct.text,/Sousakeim appointed/);
+        assert.match(mt(11).layers.direct.text,/chamber of the runners/);
+        assert.doesNotMatch(gr(11).layers.direct.text,/chamber/);
+        assert.match(mt(15).layers.direct.text,/Iddo.*genealogical record/);
+        assert.match(gr(15).layers.direct.text,/Atha.*his actions/);
+        assert.equal((gr(16).layers.direct.text.match(/was buried/g)||[]).length,2);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
