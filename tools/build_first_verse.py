@@ -285,7 +285,14 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ("1Chr", 26, 4, None):
         # Split the two names at the pinned comma while retaining the displayed adjacency.
         text = text.replace("Ἰωάθ,Σωχάρ", "Ἰωάθ, Σωχάρ")
+    if (book, chapter, number, paragraph) == ("1Chr", 27, 26, None):
+        # Rejoin the preposition's exact anomalous word break at the opening of the pinned verse.
+        text = re.sub(r"^\s*ἐπ ὶ(?=\s+δὲ)", "ἐπὶ", text)
     for chunk in text.split():
+        if (book, chapter, number, paragraph, chunk) == ("1Chr", 27, 6, None, "⁷ὁ"):
+            # The pinned printed 7 is nonlexical; Swete's TEI retains both parts in native verse 6.
+            words.append((None, None, [(" ⁷", None, None)], None))
+            chunk = chunk[1:]
         if (book, chapter, number, paragraph, chunk) == ("1Chr", 24, 23, None, "²⁴Οζειὴλ"):
             words.append((None, None, [("²⁴", None, None)], None))
             chunk = chunk[2:]
@@ -427,6 +434,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith(" ⁸"))
             and not ((book, chapter, number, surface) == ("1Chr", 26, 4, "Σωχάρ")
                      and source_text.endswith("Ἰωάθ,"))
+            and not ((book, chapter, number, surface) == ("1Chr", 27, 6, "ὁ")
+                     and source_text.endswith(" ⁷"))
             and not (corpus == "lxx" and (book, chapter) == ("1Chr", 16) and number != 10
                      and number in (set(range(8, 24)) | set(range(25, 37)))
                      and source_text and source_text.isdigit())
@@ -606,6 +615,19 @@ def import_mt_readings(cache, book, chapter, number):
             components = [reading_form(w) for w in oral]
             group = dict(surface=" ".join(w["surface"] for w in components),
                          upstream_id="132VQ", morphology=None, language="hbo",
+                         components=components)
+            readings.append(dict(display="ketiv", ketiv=reading_form(original), qere=group))
+            continue
+        elif (book, chapter, number, original.get("id")) == ("1Chr", 27, 12, "13kL7"):
+            # The single written form has two oral forms, bounded by an explicit paseq.
+            reading = note.find("./{*}rdg[@type='x-qere']") if note is not None else None
+            oral = reading.findall("./{*}w") if reading is not None else []
+            if ([w.get("id") for w in oral] != ["13mHz", "13Eb6"]
+                    or reading.findtext("./{*}seg[@type='x-paseq']") != "׀"):
+                raise ValueError("Unexpected WLC 1 Chronicles 27:12 grouped qere")
+            components = [reading_form(w) for w in oral]
+            group = dict(surface=" ׀ ".join(w["surface"] for w in components),
+                         upstream_id="13mHz", morphology=None, language="hbo",
                          components=components)
             readings.append(dict(display="ketiv", ketiv=reading_form(original), qere=group))
             continue

@@ -4831,6 +4831,38 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(31).layers.direct.text,/a capable man was found/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/1Chr/27/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/27/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.match(mt(1).layers.direct.text,/officers, who served the king/);
+        assert.match(gr(1).layers.direct.text,/scribes who served the people/);
+        assert.match(mt(4).layers.direct.text,/Mikloth/);
+        assert.doesNotMatch(gr(4).layers.direct.text,/Mikloth/);
+        assert.equal(gr(7),undefined);
+        const merged=correspondence.find(m=>m.mapping_id==="1chr-27-6");
+        assert.deepEqual(merged.mt,[mt(6).id,mt(7).id]);
+        assert.deepEqual(merged.lxx,[gr(6).id]);
+        assert.ok(gr(6).source_text.includes("⁷ὁ τέταρτος"));
+        assert.equal(gr(6).source_tokens.find(t=>t.surface.trim()==="⁷").components.length,0);
+        assert.match(gr(6).layers.direct.text,/Laibazath.*Asael.*Abdeias.*the brothers/);
+        const grouped=mt(12).readings[0].qere;
+        assert.deepEqual(grouped.components.map(q=>q.upstream_id),["13mHz","13Eb6"]);
+        assert.ok(grouped.surface.includes("׀"));
+        assert.equal(mt(29).readings[0].qere.upstream_id,"13poL");
+        assert.match(mt(29).layers.direct.text,/in Sharon was Shitrai/);
+        assert.match(gr(29).layers.direct.text,/in Aseidon was Asartais/);
+        assert.match(mt(32).layers.direct.text,/a scribe/);
+        assert.doesNotMatch(gr(32).layers.direct.text,/scribe/);
+        const v=gr(32);
+        const fused=v.source_tokens.find(t=>t.surface==="καὶἸεὴλ");
+        assert.deepEqual(fused.components.map(t=>t.surface),["καὶ","Ἰεὴλ"]);
+        const [c,n]=fused.components;
+        const hits=highlight(v,v.layers.direct.tokens.find(t=>t.surface==="Ieel").id);
+        assert.ok(hits.has(n.id));
+        assert.ok(!hits.has(c.id));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
