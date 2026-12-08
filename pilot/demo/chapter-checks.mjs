@@ -5386,6 +5386,25 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(37).source_tokens.some(t=>t.surface==="bαρσείς"));
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Chr/21/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/21/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.match(mt(2).layers.direct.text,/Azariah.*Azariahu.*king of Israel/);
+        assert.match(gr(2).layers.direct.text,/six brothers.*king of Iouda/);
+        assert.doesNotMatch(gr(2).layers.direct.text,/Azariah/);
+        assert.ok(gr(2).source_text.startsWith("καὶ>"));
+        assert.equal(gr(2).source_tokens.find(t=>t.surface===">").components.length,0);
+        assert.match(mt(9).layers.direct.text,/all the chariots/);
+        assert.match(gr(9).layers.direct.text,/all the cavalry/);
+        assert.match(mt(11).layers.direct.text,/high places in the mountains/);
+        assert.match(gr(11).layers.direct.text,/high places in the cities/);
+        assert.match(mt(17).layers.direct.text,/his wives.*Jehoahaz/);
+        assert.match(gr(17).layers.direct.text,/his daughters.*Ochozeias/);
+        assert.match(mt(19).layers.direct.text,/two years.*a burning/);
+        assert.match(gr(19).layers.direct.text,/two days.*a funeral procession/);
+        assert.match(gr(20).layers.direct.text,/without praise/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

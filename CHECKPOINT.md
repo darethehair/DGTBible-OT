@@ -1608,3 +1608,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 37 Hebrew WLC and 37 native Swete records. Preserved distinct peoples, the prayer and hymn, the differing descriptions of the defeat and spoils, the blessing valley, and the separate accounts of the shipping venture. The two Greek hymn lines are retained in native 20:21; nonlexical WLC word-division notes at 20:1 and 20:35 remain outside the running text.
 - Next unfinished translation: **2 Chronicles 21:1**.
+
+### 2 Chronicles 21 integrated
+
+- Separately reviewed 20 Hebrew WLC and 20 native Swete records. Preserved the source-specific names and title in the family list, the divergent description of Jehoram’s rule, the letter’s wording, the names and kinship terms at 21:17, and the different duration and burial descriptions. The pinned opening delimiter at Swete 21:2 remains visible as nonlexical punctuation.
+- Next unfinished translation: **2 Chronicles 22:1**.
