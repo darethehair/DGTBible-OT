@@ -1408,3 +1408,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 44 Hebrew MT and 44 native Swete Greek records. Kept the joined written Hebrew at 9:4 and its two oral words, as well as the oral readings at 9:33 and 9:35. Retained the independent forms of the exile notice, the gatekeeping and Temple duties, and the family records. Preserved the exact Greek spelling and split or joined components at 9:1, 9:13, 9:38, 9:39 and 9:44 with occurrence links or explicit omissions.
 - Next unfinished translation: **1 Chronicles 10:1**.
+
+### 1 Chronicles 10 integrated
+
+- Separately reviewed all 14 Hebrew MT and 14 native Swete Greek records. Preserved differences from the parallel in 1 Samuel and between the native witnesses, including the pronouns in the archers’ notice, the armor-bearer’s ending, the objects placed in the houses, and the oak or terebinth in the burial account. Retained the Greek addition of Samuel’s reply and the exact joined or split Greek source spans at 10:12–13.
+- Next unfinished translation: **1 Chronicles 11:1**.

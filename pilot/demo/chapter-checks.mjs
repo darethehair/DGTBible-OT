@@ -4403,6 +4403,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(44).layers.direct.text,/Esdreikan, his firstborn/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/1Chr/10/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/10/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.match(mt(3).layers.direct.text,/found him/);
+        assert.match(gr(3).layers.direct.text,/found them/);
+        assert.match(mt(5).layers.direct.text,/the sword and died/);
+        assert.match(gr(5).layers.direct.text,/his sword\.$/);
+        assert.match(mt(10).layers.direct.text,/his equipment in the house of their gods/);
+        assert.match(gr(10).layers.direct.text,/their equipment in the house of their god,/);
+        assert.match(mt(10).layers.direct.text,/his skull in the house of Dagon/);
+        assert.match(gr(10).layers.direct.text,/his head in the house of Dagon/);
+        assert.match(mt(12).layers.direct.text,/under the terebinth/);
+        assert.match(gr(12).layers.direct.text,/under the oak/);
+        assert.deepEqual(gr(12).source_tokens.find(t=>t.surface==="καὐτὰ").components.map(t=>t.surface),["κα","ὐτὰ"]);
+        assert.doesNotMatch(mt(13).layers.direct.text,/Samuel/);
+        assert.match(gr(13).layers.direct.text,/Samuel the prophet answered him/);
+        const kept=gr(13).layers.direct.tokens.find(t=>t.surface==="keep");
+        const active=highlight(gr(13),kept.id);
+        for(const surf of ["ἐφύ","λαξεν"]) assert.ok(active.has(gr(13).source_tokens.find(t=>t.surface===surf).components[0].id));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
