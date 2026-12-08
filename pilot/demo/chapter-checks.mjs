@@ -5906,6 +5906,33 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(22).layers.direct.text,/he made them glad/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Ezra/7/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/Ezra/7/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        const langs=v=>[...new Set(v.source_tokens.flatMap(t=>t.components.map(c=>c.language)))];
+        for(let n=1;n<=28;n++) assert.deepEqual(langs(mt(n)),[n>=12&&n<=26?"arc":"hbo"]);
+        assert.match(mt(5).layers.direct.text,/chief priest/);
+        assert.match(gr(5).layers.direct.text,/ancestral priest/);
+        assert.match(mt(8).layers.direct.text,/he came to Jerusalem/);
+        assert.match(gr(8).layers.direct.text,/they came to Jerusalem/);
+        assert.match(mt(9).layers.direct.text,/first month.*from Babylon.*fifth month/);
+        assert.ok(!gr(9).layers.direct.text.includes("Babylon"));
+        assert.deepEqual(mt(18).readings.map(x=>x.qere.upstream_id),["15cH4","15Qs2"]);
+        assert.match(mt(21).layers.direct.text,/treasurers/);
+        assert.match(gr(21).layers.direct.text,/treasuries/);
+        assert.match(mt(22).layers.direct.text,/a hundred talents of silver.*a hundred baths of oil/);
+        assert.ok(!gr(22).layers.direct.text.includes("oil"));
+        assert.match(mt(24).layers.direct.text,/tribute, duty and toll/);
+        assert.match(gr(24).layers.direct.text,/enslave them/);
+        assert.equal(mt(25).readings[0].qere.upstream_id,"15kMd");
+        assert.match(mt(25).layers.direct.text,/magistrates and judges/);
+        assert.match(gr(25).layers.direct.text,/scribes and judges/);
+        assert.equal(mt(26).readings[0].qere.upstream_id,"15jaw");
+        assert.match(mt(26).layers.direct.text,/banishment.*imprisonment/);
+        assert.match(gr(26).layers.direct.text,/discipline.*handing over/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

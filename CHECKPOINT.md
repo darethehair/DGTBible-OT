@@ -1722,3 +1722,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 22 MT and 21 native Swete records. Preserved the Aramaic return to Hebrew at 6:19, both written/oral pairs, and the native Greek Passover-and-purification span at 6:19 with its exact nonlexical printed 20. Retained the independently worded decrees, limits and building accounts, including the different height/width notices and fiscal instructions and the Greek mention of Levites in 6:14.
 - Next unfinished translation: **Ezra 7:1**.
+
+### Ezra 7 integrated
+
+- Separately reviewed 28 MT and 28 native Swete records. Preserved Hebrew through 7:11, the Aramaic letter in 7:12–26, and the return to Hebrew in 7:27. Retained the four written/oral pairs, independent priestly names and itinerary, the Greek greeting, treasury and legal wording, and the distinct allotments, taxes and penalties, without supplying a Greek number for the silver or a Greek allotment for oil.
+- Next unfinished translation: **Ezra 8:1**.
