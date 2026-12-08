@@ -124,7 +124,7 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
               and (element.text or "").strip() ==
               "Yathir readings in L which we have designated as Qeres when both Dothan and BHS list a Qere."):
             continue  # OSHB editorial metadata; the written form and alternate reading remain.
-        elif ((book, chapter, number) == ("Ezra", 3, 11) and element.tag.endswith("}note")
+        elif ((book, chapter, number) in {("Ezra", 3, 11), ("Ezra", 10, 32)} and element.tag.endswith("}note")
               and element.attrib == {"n": "U"} and not list(element)
               and (element.text or "").strip() == "We agree with both BHS 1997 and BHQ on an unexpected reading."):
             continue  # Exact upstream note, not running Hebrew.
@@ -141,7 +141,7 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                   ("p", "We read punctuation in L differently from BHS."),
               }):
             continue  # Exact punctuation annotations are outside the running Aramaic.
-        elif ((book, chapter, number) in {("Ezra", 1, 8), ("Ezra", 4, 7), ("Ezra", 6, 6), ("Ezra", 9, 9)} and element.tag.endswith("}note")
+        elif ((book, chapter, number) in {("Ezra", 1, 8), ("Ezra", 4, 7), ("Ezra", 6, 6), ("Ezra", 9, 9), ("Ezra", 10, 1), ("Ezra", 10, 18)} and element.tag.endswith("}note")
               and element.attrib == {"n": "C"} and not list(element)
               and (element.text or "").strip() == "We read one or more accents in L differently from BHQ."):
             continue  # Exact upstream accent annotation, not running Hebrew.
@@ -149,6 +149,10 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
               and not list(element) and element.get("n") == "V"
               and (element.text or "").strip() == "We read one or more vowels in L differently from BHQ."):
             continue  # OSHB editorial vowel annotation, not part of the running verse.
+        elif ((book, chapter, number) == ("Ezra", 10, 44) and element.tag.endswith("}note")
+              and element.attrib == {"n": "K"} and not list(element)
+              and (element.text or "").strip() == "We read one or more consonants in L differently from BHQ."):
+            continue  # Exact upstream consonant annotation, separate from the written and oral text.
         elif element.tag.endswith("}note") and element.get("n") in {"1", "4", "a", "c", "k", "n", "p", "q", "v"}:
             continue
         elif ((book, chapter, number) == ("1Kgs", 22, 44) and element.tag.endswith("}note")
@@ -425,10 +429,13 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ("2Chr", 33, 1, None):
         # Join the exact page-layout division within the numeral fifty.
         text = re.sub(r"πεντή-\s+κοντα", "πεντήκοντα", text)
+    if (book, chapter, number, paragraph) == ("Ezra", 10, 8, None):
+        # Rejoin the exact digital line division inside the noun for the exile.
+        text = re.sub(r"ἀποι\s+κίας", "ἀποικίας", text)
     if (book, chapter, number, paragraph) == ("Ezra", 4, 19, None):
         text = text.replace("ἐπαίρεται,καὶ", "ἐπαίρεται, καὶ")
     for chunk in text.split():
-        ezra_embedded = {(2, 13): ("14", "υἱοὶ"), (2, 21): ("²²", "υἱοὶ"), (5, 4): ("⁵", "καὶ"), (6, 19): ("20", "ὅτι")}.get((chapter, number))
+        ezra_embedded = {(2, 13): ("14", "υἱοὶ"), (2, 21): ("²²", "υἱοὶ"), (5, 4): ("⁵", "καὶ"), (6, 19): ("20", "ὅτι"), (10, 43): ("⁴⁴", "πάντες")}.get((chapter, number))
         if (book == "Ezra" and paragraph is None and ezra_embedded is not None
                 and chunk == "".join(ezra_embedded)):
             # A printed index identifies a second passage inside the same native record.
@@ -617,6 +624,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith(" ³"))
             and not ((book, chapter, number, surface) == ("2Chr", 24, 25, "καὶ")
                      and source_text.endswith(" ²⁶"))
+            and not ((book, chapter, number, surface) == ("Ezra", 10, 43, "πάντες")
+                     and source_text.endswith(" ⁴⁴"))
             and not ((book, chapter, number, surface) == ("Ezra", 6, 19, "ὅτι")
                      and source_text.endswith(" 20"))
             and not ((book, chapter, number, surface) == ("Ezra", 5, 4, "καὶ")
