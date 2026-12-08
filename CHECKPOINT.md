@@ -1678,3 +1678,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 33 Hebrew WLC and 33 native Swete records. Preserved the purification lists, repair materials and personnel, Huldah's distinct descriptions, warnings, vocabulary of the covenant, and final plural versus singular subject. The five Hebrew written and oral readings remain separate, including the one qere replacing two written words in 34:6 and the “they returned” qere at 34:9. The exact opening Swete gap and the WLC yathir note are nonlexical.
 - Next unfinished translation: **2 Chronicles 35:1**.
+
+### 2 Chronicles 35 integrated
+
+- Separately reviewed 27 Hebrew WLC and 31 native Swete records. Preserved the independent Passover commands, donations, priests’ and Levites’ roles, the “cattle” versus “morning” reading, and Josiah's encounter, death and lament. Both Hebrew qeres remain separate; the fused Greek name and kinship term are separately aligned. Native Greek 35:19a–d remain at their original location with no invented Hebrew counterpart; two damaged readings are noted without altering the pin.
+- Next unfinished translation: **2 Chronicles 36:1**.
