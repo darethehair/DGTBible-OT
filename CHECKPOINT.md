@@ -1497,3 +1497,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 34 Hebrew WLC and 33 native Swete records. Preserved native Swete 27:6 for Hebrew 27:6–7, with the printed 7 visible but unlinked, and retained the complete grouped WLC oral reading in 27:12 and the proper-name oral reading in 27:29. Kept the differences in the military roster, tribal governors, treasury assignments and royal counselors with occurrence-specific links.
 - Next unfinished translation: **1 Chronicles 28:1**.
+
+### 1 Chronicles 28 integrated
+
+- Separately reviewed 21 Hebrew WLC and 20 native Swete records. Kept native Swete 28:2 spanning Hebrew 28:2–3, with its printed 3 nonlexical and the page-divided Greek verb rejoined. Retained the Greek inheritance clause, the distinctive forms of the temple inventories, explicit wings, the transfer named in 28:19 and the repeated plans in 28:20.
+- Next unfinished translation: **1 Chronicles 29:1**.

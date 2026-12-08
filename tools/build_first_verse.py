@@ -288,7 +288,14 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ("1Chr", 27, 26, None):
         # Rejoin the preposition's exact anomalous word break at the opening of the pinned verse.
         text = re.sub(r"^\s*ἐπ ὶ(?=\s+δὲ)", "ἐπὶ", text)
+    if (book, chapter, number, paragraph) == ("1Chr", 28, 2, None):
+        # Rejoin the exact verbal form divided by the print page break and its apparatus.
+        text = re.sub(r"ἡτοί\s+μασα(?=\s+τὰ)", "ἡτοίμασα", text)
     for chunk in text.split():
+        if (book, chapter, number, paragraph, chunk) == ("1Chr", 28, 2, None, "³καὶ"):
+            # The printed 3 is nonlexical; the speech is within native Swete verse 2.
+            words.append((None, None, [(" ³", None, None)], None))
+            chunk = chunk[1:]
         if (book, chapter, number, paragraph, chunk) == ("1Chr", 27, 6, None, "⁷ὁ"):
             # The pinned printed 7 is nonlexical; Swete's TEI retains both parts in native verse 6.
             words.append((None, None, [(" ⁷", None, None)], None))
@@ -436,6 +443,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith("Ἰωάθ,"))
             and not ((book, chapter, number, surface) == ("1Chr", 27, 6, "ὁ")
                      and source_text.endswith(" ⁷"))
+            and not ((book, chapter, number, surface) == ("1Chr", 28, 2, "καὶ")
+                     and source_text.endswith(" ³"))
             and not (corpus == "lxx" and (book, chapter) == ("1Chr", 16) and number != 10
                      and number in (set(range(8, 24)) | set(range(25, 37)))
                      and source_text and source_text.isdigit())
