@@ -1613,3 +1613,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 20 Hebrew WLC and 20 native Swete records. Preserved the source-specific names and title in the family list, the divergent description of Jehoram’s rule, the letter’s wording, the names and kinship terms at 21:17, and the different duration and burial descriptions. The pinned opening delimiter at Swete 21:2 remains visible as nonlexical punctuation.
 - Next unfinished translation: **2 Chronicles 22:1**.
+
+### 2 Chronicles 22 integrated
+
+- Separately reviewed 12 Hebrew WLC and 12 native Swete records. Retained the conflicting ages for Ahaziah, the differing names and locations in the wounded king’s visit, the family relationships and hiding account, and the exact nonlexical Greek marker before Ochozeia in 22:10.
+- Next unfinished translation: **2 Chronicles 23:1**.

@@ -5405,6 +5405,25 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(20).layers.direct.text,/without praise/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Chr/22/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/22/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.match(mt(2).layers.direct.text,/forty-two years old/);
+        assert.match(gr(2).layers.direct.text,/twenty years old/);
+        assert.match(mt(5).layers.direct.text,/Arameans struck/);
+        assert.match(gr(5).layers.direct.text,/archers struck/);
+        assert.match(mt(6).layers.direct.text,/Jezreel.*Azariahu/);
+        assert.match(gr(6).layers.direct.text,/returned to Israel.*Ochozeias/);
+        assert.match(mt(8).layers.direct.text,/sons of brothers/);
+        assert.match(gr(8).layers.direct.text,/the brothers of Ochozeia/);
+        assert.match(mt(9).layers.direct.text,/hiding himself/);
+        assert.match(gr(9).layers.direct.text,/being treated/);
+        assert.ok(gr(10).source_text.includes("³Οχοζεία"));
+        assert.equal(gr(10).source_tokens.find(t=>t.surface.trim()==="³").components.length,0);
+        assert.match(mt(12).layers.direct.text,/hidden with them/);
+        assert.match(gr(12).layers.direct.text,/hidden with him/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
