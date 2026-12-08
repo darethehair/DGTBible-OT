@@ -3678,6 +3678,30 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.equal((gr(26).layers.direct.text.match(/now you took/g)||[]).length,2);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/2Kgs/6/1")) {
+        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/6/"+n);
+        const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
+        assert.match(mt(5).layers.direct.text,/it was borrowed/);
+        assert.match(gr(5).layers.direct.text,/it was hidden/);
+        assert.match(mt(19).layers.direct.text,/not the way and this is not the city/);
+        assert.match(gr(19).layers.direct.text,/not the city, and this is the way/);
+        assert.deepEqual(mt(10).readings.map(x=>x.qere.upstream_id),["12Sxm"]);
+        const [group]=mt(25).readings;
+        assert.equal(group.display,"ketiv");
+        assert.equal(group.ketiv.surface,"חרייונים");
+        assert.deepEqual(group.ketiv.components.map(x=>x.upstream_id),["12TtK","12vw5"]);
+        assert.deepEqual(mt(25).source_tokens.filter(x=>["12TtK","12vw5"].includes(x.upstream_id)).map(x=>x.surface),["חרי","יונים"]);
+        assert.equal(group.qere.upstream_id,"12Bqs");
+        assert.doesNotMatch(mt(25).source_text,/exegesis/);
+        assert.match(mt(25).layers.direct.text,/eighty pieces of silver/);
+        assert.match(gr(25).layers.direct.text,/fifty pieces of silver/);
+        assert.deepEqual(gr(22).source_tokens.find(x=>x.surface==="ῄψμαλώἐν").components.map(x=>x.surface),["ῄψμαλώ","ἐν"]);
+        assert.match(gr(33).source_text,/VII$/);
+        assert.doesNotMatch(gr(33).layers.direct.text,/VII/);
+        assert.equal(gr(33).source_tokens.filter(x=>x.surface.trim()==="VII")[0].language,null);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

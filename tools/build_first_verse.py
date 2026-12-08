@@ -135,6 +135,10 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
         elif (element.tag.endswith("}note") and element.get("type") == "alternative"
               and element.find("./{*}rdg[@type='x-accent']") is not None):
             continue  # Alternate accents do not replace the pinned running text.
+        elif ((book, chapter, number) == ("2Kgs", 6, 25) and element.tag.endswith("}note")
+              and element.attrib == {"type": "exegesis"} and not list(element)
+              and (element.text or "").strip() == "A single word in the text has been divided for exegesis."):
+            continue  # Bare OSHB word-division metadata; the separate qere remains.
         elif (element.tag.endswith("}note") and element.get("type") == "exegesis"
               and element.find("./{*}rdg") is not None):
             continue  # Upstream note about the manuscript's word division.
@@ -221,6 +225,8 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         heading = "VI"
     if (book, chapter, number) == ("1Kgs", 15, 1):
         heading = "XV"
+    if (book, chapter, number) == ("2Kgs", 7, 1):
+        heading = "VII"
     for chunk in text.split():
         if heading and chunk.startswith(heading):
             words.append((None, None, [(heading, None, None)], None))
@@ -251,6 +257,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         if (book, chapter, number, chunk) in {("1Kgs", 4, 33, "V"), ("1Kgs", 5, 17, "VI"), ("1Kgs", 7, 20, "Β"), ("1Kgs", 10, 23, "(17b-19)"), ("1Kgs", 10, 24, "(21)"), ("1Kgs", 13, 34, "XIV"), ("1Kgs", 14, 31, "XV"), ("1Kgs", 15, 34, "XVI")}:
             # Pinned chapter markers remain visible in the source but unlinked.
             words.append((None, None, [(" " + chunk if words else chunk, None, None)], None))
+            continue
+        if (book, chapter, number, chunk) == ("2Kgs", 6, 33, "VII"):
+            # The pinned next-chapter label is not Greek running text.
+            words.append((None, None, [(" " + chunk, None, None)], None))
             continue
         if chunk.startswith("§") and chunk[1:].isdigit():
             words.append((None, None, [(" " + chunk, None, None)], None))
@@ -307,6 +317,7 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
         source_text, start = add_surface(
             source_text, surface, bool(language) and not source_text.endswith(("־", "IX", "XXVIII", "XXXII"))
             and not (book == "Num" and (chapter, number) == (24, 1) and source_text == "XXIV")
+            and not ((book, chapter, number) == ("2Kgs", 7, 1) and source_text == "VII")
             and not (corpus == "lxx" and book == "Exod"
                      and source_text == EXODUS_ATTACHED_HEADINGS.get((chapter, number))))
         if upstream is None:
@@ -444,6 +455,26 @@ def import_mt_readings(cache, book, chapter, number):
             if [w.get("id") for w in oral] != ["11k9N", "111M5"]:
                 raise ValueError("Unexpected WLC 1 Kings 17:15 paired reading")
             alternate = oral[{"11fjn": 0, "11CTb": 1}[original.get("id")]]
+        elif note is None and (book, chapter, number) == ("2Kgs", 6, 25):
+            # OSHB divides one ketiv into two lexical records for exegesis.
+            # Its single qere replaces the whole joined written expression.
+            ketiv_ids = ["12TtK", "12vw5"]
+            shared = next(n for n in notes if n.findtext("./{*}catchWord") == "חרייונים")
+            pieces = [w for w in entry.findall("./{*}w[@type='x-ketiv']") if w.get("id") in ketiv_ids]
+            oral = shared.findall("./{*}rdg[@type='x-qere']/{*}w")
+            if ([w.get("id") for w in pieces] != ketiv_ids
+                    or [w.get("id") for w in oral] != ["12Bqs"]
+                    or "".join(w.text for w in pieces) != shared.findtext("./{*}catchWord")):
+                raise ValueError("Unexpected WLC 2 Kings 6:25 grouped reading")
+            if original.get("id") == ketiv_ids[0]:
+                components = [reading_form(w) for w in pieces]
+                group = dict(surface="".join(w["surface"] for w in components),
+                             upstream_id=ketiv_ids[0], morphology=None, language="hbo",
+                             components=components)
+                readings.append(dict(display="ketiv", ketiv=group, qere=reading_form(oral[0])))
+            elif original.get("id") != ketiv_ids[1]:
+                raise ValueError("Unexpected additional WLC 2 Kings 6:25 ketiv")
+            continue
         elif note is None:
             raise ValueError(f"Missing WLC reading for {book} {chapter}:{number} {original.get('id')}")
         else:
