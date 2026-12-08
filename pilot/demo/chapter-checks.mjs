@@ -4315,6 +4315,31 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(map(66).lxx,[gr(81).id]);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/1Chr/7/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/7/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        const map=n=>correspondence.find(m=>m.mapping_id==="1chr-7-"+n);
+        for (const [n,ids] of [[1,["13D5E"]],[10,["13tTX"]],[31,["13cpy"]],[34,["13grp","133iU"]]])
+            assert.deepEqual(mt(n).readings.map(q=>q.qere.upstream_id),ids);
+        for(const n of [16,20]) {
+            assert.equal(map(n).relation,"partial");
+            assert.deepEqual(map(n).mt,[mt(n).id,mt(n+1).id]);
+            assert.deepEqual(map(n).lxx,[gr(n).id,gr(n+1).id]);
+        }
+        assert.match(mt(21).layers.direct.text,/killed them/);
+        assert.match(gr(21).layers.direct.text,/killed him/);
+        assert.match(mt(24).layers.direct.text,/his daughter was Sheerah, and she built/);
+        assert.match(gr(24).layers.direct.text,/the sons of Ozan: Seera/);
+        assert.doesNotMatch(gr(24).layers.direct.text,/daughter/);
+        assert.match(gr(29).layers.direct.text,/Balad/);
+        assert.doesNotMatch(mt(29).layers.direct.text,/Balad/);
+        const chunks=["ἀνα","τολὰς"].map(form=>gr(28).source_tokens.find(t=>t.surface===form));
+        const east=gr(28).layers.direct.tokens.find(t=>t.surface==="east");
+        const active=highlight(gr(28),east.id);
+        for (const t of chunks) assert.ok(active.has(t.components[0].id));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
