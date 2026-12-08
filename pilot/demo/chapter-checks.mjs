@@ -4773,6 +4773,36 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(28).layers.direct.text,/Eleazar and Ithamar/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/1Chr/25/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/25/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.deepEqual(mt(1).readings.map(q=>q.qere.upstream_id),["13veq"]);
+        assert.match(mt(1).layers.direct.text,/the prophets/);
+        assert.match(gr(1).layers.direct.text,/who spoke aloud/);
+        assert.match(mt(3).layers.direct.text,/Jeshaiah, Hashabiah, and Mattithiah; six/);
+        assert.match(gr(3).layers.direct.text,/Saia and Semeei and Asabia and Mattathias; six/);
+        assert.doesNotMatch(mt(9).layers.direct.text,/first lot for his sons/);
+        assert.match(gr(9).layers.direct.text,/first lot for his sons and his brothers.*Heneia/);
+        assert.match(mt(10).layers.direct.text,/his sons and his brothers/);
+        assert.match(gr(10).layers.direct.text,/his son and his brothers/);
+        assert.match(mt(31).layers.direct.text,/Romamti Ezer/);
+        const v=gr(28);
+        const fused=(raw,parts)=> {
+            const token=v.source_tokens.find(t=>t.surface===raw);
+            assert.deepEqual(token.components.map(t=>t.surface),parts);
+            return token.components;
+        };
+        const [sons, possessive]=fused("υἱρὶαὐτοῦ",["υἱρὶ","αὐτοῦ"]);
+        const [and, brothers]=fused("καὶἀδελφοὶ",["καὶ","ἀδελφοὶ"]);
+        const d=surface=>v.layers.direct.tokens.find(t=>t.surface===surface);
+        for (const [word,wanted,other] of [["his",possessive,sons],["sons",sons,possessive],["and",and,brothers],["brothers",brothers,and]]) {
+            const hits=highlight(v,d(word).id);
+            assert.ok(hits.has(wanted.id));
+            assert.ok(!hits.has(other.id));
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
