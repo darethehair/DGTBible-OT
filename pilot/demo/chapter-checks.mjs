@@ -5267,6 +5267,26 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(14).layers.direct.text,/Amazoneis/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Chr/15/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/15/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.ok(gr(1).source_tokens.some(t=>t.surface==="0δῆδ"));
+        assert.match(mt(2).layers.direct.text,/when you are with him/);
+        assert.match(gr(2).layers.direct.text,/while we are with him/);
+        assert.match(mt(3).layers.direct.text,/teaching priest/);
+        assert.doesNotMatch(gr(3).layers.direct.text,/priest/);
+        assert.match(mt(4).layers.direct.text,/Israel returned in its distress/);
+        assert.match(gr(4).layers.direct.text,/he will turn them/);
+        assert.match(mt(8).layers.direct.text,/Oded the prophet.*porch/);
+        assert.match(gr(8).layers.direct.text,/Adad the prophet.*temple/);
+        assert.match(mt(12).layers.direct.text,/they entered into a covenant/);
+        assert.match(gr(12).layers.direct.text,/he entered into a covenant/);
+        assert.match(mt(16).layers.direct.text,/queen mother.*Asherah/);
+        assert.match(gr(16).layers.direct.text,/serve Astarte/);
+        assert.match(mt(18).layers.direct.text,/his dedicated things into the house/);
+        assert.match(gr(18).layers.direct.text,/Daueid, his father.*dedicated things of the house/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
