@@ -5287,6 +5287,25 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(18).layers.direct.text,/Daueid, his father.*dedicated things of the house/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Chr/16/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/16/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.match(mt(1).layers.direct.text,/thirty-sixth year/);
+        assert.match(gr(1).layers.direct.text,/thirty-eighth year/);
+        assert.match(mt(3).layers.direct.text,/break your covenant with Baasha/);
+        assert.match(gr(3).layers.direct.text,/scatter Baasa/);
+        assert.match(mt(4).layers.direct.text,/the stores of the cities of Naphtali/);
+        assert.match(gr(4).layers.direct.text,/the environs of Nephthalei/);
+        assert.match(mt(7).layers.direct.text,/Hanani the seer/);
+        assert.match(gr(7).layers.direct.text,/Hanamei the prophet/);
+        assert.match(mt(8).layers.direct.text,/with chariots/);
+        assert.match(gr(8).layers.direct.text,/with courage/);
+        assert.match(mt(13).layers.direct.text,/forty-first year/);
+        assert.match(gr(13).layers.direct.text,/thirtieth year/);
+        assert.match(mt(14).layers.direct.text,/a very great fire/);
+        assert.match(gr(14).layers.direct.text,/a very great funeral procession/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
