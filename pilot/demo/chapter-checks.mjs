@@ -4254,6 +4254,34 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(gr(43).layers.direct.text,/lived there/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/1Chr/5/1")) {
+        const r=(ed,c,n)=>verses.find(v=>v.id===ed+"/1Chr/"+c+"/"+n);
+        const mt=n=>r("mt/wlc",5,n), gr=(c,n)=>r("lxx/swete",c,n);
+        const map=n=>correspondence.find(m=>m.mapping_id==="1chr-5-"+n);
+        assert.match(mt(1).layers.direct.text,/defiled his father’s beds/);
+        assert.match(mt(1).layers.direct.text,/birthright was given to the sons of Joseph/);
+        assert.match(gr(5,1).layers.direct.text,/he gave his blessing to his son Joseph/);
+        assert.deepEqual(map(7).mt,[mt(7).id,mt(8).id]);
+        assert.deepEqual(map(7).lxx,[gr(5,7).id,gr(5,8).id]);
+        assert.match(gr(5,7).layers.direct.text,/Balek, son of Ozouz/);
+        assert.doesNotMatch(gr(5,8).layers.direct.text,/Balek/);
+        assert.match(mt(13).layers.direct.text,/seven in all/);
+        assert.match(gr(5,13).layers.direct.text,/eight in all/);
+        assert.match(mt(21).layers.direct.text,/fifty thousand of their camels/);
+        assert.match(gr(5,21).layers.direct.text,/five thousand camels/);
+        assert.match(mt(26).layers.direct.text,/Hara/);
+        assert.doesNotMatch(gr(5,26).layers.direct.text,/Hara/);
+        for(let n=27;n<=41;n++) {
+            assert.deepEqual(map(n).mt,[mt(n).id]);
+            assert.deepEqual(map(n).lxx,[gr(6,n-26).id]);
+        }
+        assert.equal(gr(5,27),undefined);
+        assert.match(gr(6,10).source_text,/ῳᾠκοδόμησεν/);
+        assert.match(mt(41).layers.direct.text,/when Yahweh exiled/);
+        assert.doesNotMatch(gr(6,15).layers.direct.text,/Yahweh/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
