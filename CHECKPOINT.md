@@ -1598,3 +1598,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 34 Hebrew WLC and 34 native Swete records. Preserved the different words of the king and prophets, the account of Micaiah’s vision and confinement, the two WLC oral readings, and the different wording of the final encounter. Documented the unusually repetitive Greek question at 18:23 without replacing it with the Hebrew.
 - Next unfinished translation: **2 Chronicles 19:1**.
+
+### 2 Chronicles 19 integrated
+
+- Separately reviewed 11 Hebrew WLC and 11 native Swete records. Kept the differing description of Jehu’s rebuke, the appointments and charges to judges, the wording of the blood cases and wrath clause, the officials’ titles, and the separate closing prayer and assurance.
+- Next unfinished translation: **2 Chronicles 20:1**.
