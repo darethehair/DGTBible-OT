@@ -1304,3 +1304,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 29 WLC and 28 native Swete records. Preserved all five Hebrew written/oral pairs, the age and name differences, the singular versus plural field creatures, the genealogy and burial differences, and the clipped quotation around Jonah’s father. Hebrew 14:28–29 corresponds partially to native Greek 14:28, which contains both notices and names Azariah rather than Zechariah in its succession wording.
 - Next unfinished translation: **2 Kings 15:1**.
+
+### 2 Kings 15 integrated
+
+- Separately reviewed all 38 Hebrew WLC and 38 native Swete records. Preserved the independent regnal names, the Greek repeated and clipped formulas, the joined Greek word at 15:17 with distinct components, and the written/oral variant at Hebrew 15:25. The different companion and place names, the 15:30 genealogies, and the repeated upper-gate phrase are not harmonized.
+- Next unfinished translation: **2 Kings 16:1**.
