@@ -5769,6 +5769,40 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(11).layers.direct.text,/five thousand and four hundred/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Ezra/2/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/Ezra/2/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.equal(mt(1).readings[0].qere.upstream_id,"15PGK");
+        assert.match(mt(4).layers.direct.text,/Shephatiah, three hundred seventy-two/);
+        assert.match(gr(4).layers.direct.text,/Asaph, four hundred seventy-two/);
+        assert.match(mt(12).layers.direct.text,/a thousand two hundred twenty-two/);
+        assert.match(gr(12).layers.direct.text,/three thousand two hundred twenty-two/);
+        for (const [n,mark] of [[13,"14"],[21,"²²"]]) {
+            assert.ok(gr(n).source_text.includes(mark+"υἱοὶ"));
+            assert.equal(gr(n).source_tokens.find(t=>t.surface.trim()===mark).components.length,0);
+            const group=correspondence.find(m=>m.mt.includes(mt(n).id));
+            assert.deepEqual(group.mt,[mt(n).id,mt(n+1).id]);
+            assert.deepEqual(group.lxx,[gr(n).id]);
+            assert.equal(group.relation,"span");
+        }
+        assert.equal(gr(16),undefined); assert.equal(gr(22),undefined); assert.equal(gr(39),undefined);
+        assert.deepEqual(correspondence.find(m=>m.mt.includes(mt(16).id)).lxx,[gr(15).id]);
+        assert.match(gr(15).layers.direct.text,/ninety-two/);
+        assert.match(mt(16).layers.direct.text,/ninety-eight/);
+        assert.deepEqual(correspondence.find(m=>m.mt.includes(mt(39).id)).lxx,[]);
+        assert.equal(mt(46).readings[0].qere.upstream_id,"15Sjh");
+        assert.deepEqual(mt(50).readings.map(x=>x.qere.upstream_id),["15Abd","15gMU"]);
+        assert.match(mt(58).layers.direct.text,/three hundred ninety-two/);
+        assert.match(gr(58).layers.direct.text,/three hundred seventy-two/);
+        assert.match(mt(63).layers.direct.text,/Urim and with Thummim/);
+        assert.match(gr(63).layers.direct.text,/giving light and with the perfect ones/);
+        assert.match(mt(67).layers.direct.text,/six thousand seven hundred and twenty/);
+        assert.match(gr(67).layers.direct.text,/donkeys, seven hundred twenty/);
+        assert.match(mt(69).layers.direct.text,/gold darics.*priests’ tunics/);
+        assert.match(gr(69).layers.direct.text,/minas of pure gold.*drinking vessels of the priests/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -398,6 +398,12 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         # Join the exact page-layout division within the numeral fifty.
         text = re.sub(r"πεντή-\s+κοντα", "πεντήκοντα", text)
     for chunk in text.split():
+        ezra_register_marker = {(2, 13): "14", (2, 21): "²²"}.get((chapter, number))
+        if (book == "Ezra" and paragraph is None and ezra_register_marker is not None
+                and chunk == ezra_register_marker + "υἱοὶ"):
+            # The printed index precedes a second roster line in the same native record.
+            words.append((None, None, [(" " + ezra_register_marker, None, None)], None))
+            chunk = chunk[len(ezra_register_marker):]
         if (book, chapter, number, paragraph, chunk) == ("2Chr", 33, 19, None, "¹¹⁹προσευχῆς"):
             words.append((None, None, [(" ¹¹⁹", None, None)], None))
             chunk = chunk[3:]
@@ -581,6 +587,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith(" ³"))
             and not ((book, chapter, number, surface) == ("2Chr", 24, 25, "καὶ")
                      and source_text.endswith(" ²⁶"))
+            and not ((book, chapter, number, surface) in {("Ezra", 2, 13, "υἱοὶ"), ("Ezra", 2, 21, "υἱοὶ")}
+                     and source_text.endswith({13: " 14", 21: " ²²"}[number]))
             and not ((book, chapter, number, surface) == ("2Chr", 33, 19, "προσευχῆς")
                      and source_text.endswith(" ¹¹⁹"))
             and not ((book, chapter, number, surface) == ("2Chr", 11, 2, "Εἰπὸν")
