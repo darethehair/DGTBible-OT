@@ -5849,6 +5849,32 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(23).layers.direct.text,/with horses and force/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Ezra/5/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/Ezra/5/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.deepEqual(mt(1).readings.map(x=>x.qere.upstream_id),["15KNH","15nkE"]);
+        assert.equal(mt(2).readings[0].qere.upstream_id,"15MWU");
+        assert.match(mt(4).layers.direct.text,/we said/);
+        assert.match(gr(4).layers.direct.text,/they said.*eyes of God.*captivity of Judah.*tax collector/);
+        assert.match(mt(5).layers.direct.text,/eye of their God.*elders of the Judeans/);
+        assert.ok(gr(4).source_text.includes("⁵καὶ"));
+        assert.equal(gr(4).source_tokens.find(t=>t.surface.trim()==="⁵").components.length,0);
+        assert.equal(gr(5),undefined);
+        const group=correspondence.find(m=>m.mt.includes(mt(4).id));
+        assert.deepEqual(group.mt,[mt(4).id,mt(5).id]);
+        assert.deepEqual(group.lxx,[gr(4).id]);
+        assert.equal(group.relation,"span");
+        assert.match(mt(8).layers.direct.text,/with large stones/);
+        assert.match(gr(8).layers.direct.text,/with choice stones/);
+        assert.equal(mt(12).readings[0].qere.upstream_id,"15mxT");
+        assert.match(mt(14).layers.direct.text,/Sheshbazzar/);
+        assert.match(gr(14).layers.direct.text,/Bagasar, the treasury keeper/);
+        assert.equal(mt(15).readings[0].qere.upstream_id,"15vkL");
+        assert.match(gr(16).layers.direct.text,/Sarbagar/);
+        for(let n=1;n<=17;n++) assert.ok(mt(n).source_tokens.flatMap(t=>t.components).every(c=>c.language==="arc"));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

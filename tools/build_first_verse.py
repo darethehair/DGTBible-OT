@@ -134,6 +134,13 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                   (21, "P", "We read the punctuation in L differently from BHQ."),
               }):
             continue  # Exact OSHB editorial notes, not running Aramaic.
+        elif ((book, chapter, number) in {("Ezra", 5, 9), ("Ezra", 5, 10)}
+              and element.tag.endswith("}note") and not list(element)
+              and (element.get("n"), (element.text or "").strip()) in {
+                  ("P", "We read the punctuation in L differently from BHQ."),
+                  ("p", "We read punctuation in L differently from BHS."),
+              }):
+            continue  # Exact punctuation annotations are outside the running Aramaic.
         elif ((book, chapter, number) in {("Ezra", 1, 8), ("Ezra", 4, 7)} and element.tag.endswith("}note")
               and element.attrib == {"n": "C"} and not list(element)
               and (element.text or "").strip() == "We read one or more accents in L differently from BHQ."):
@@ -421,12 +428,12 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ("Ezra", 4, 19, None):
         text = text.replace("ἐπαίρεται,καὶ", "ἐπαίρεται, καὶ")
     for chunk in text.split():
-        ezra_register_marker = {(2, 13): "14", (2, 21): "²²"}.get((chapter, number))
-        if (book == "Ezra" and paragraph is None and ezra_register_marker is not None
-                and chunk == ezra_register_marker + "υἱοὶ"):
-            # The printed index precedes a second roster line in the same native record.
-            words.append((None, None, [(" " + ezra_register_marker, None, None)], None))
-            chunk = chunk[len(ezra_register_marker):]
+        ezra_embedded = {(2, 13): ("14", "υἱοὶ"), (2, 21): ("²²", "υἱοὶ"), (5, 4): ("⁵", "καὶ")}.get((chapter, number))
+        if (book == "Ezra" and paragraph is None and ezra_embedded is not None
+                and chunk == "".join(ezra_embedded)):
+            # A printed index identifies a second passage inside the same native record.
+            label, chunk = ezra_embedded
+            words.append((None, None, [(" " + label, None, None)], None))
         if (book, chapter, number, paragraph, chunk) == ("2Chr", 33, 19, None, "¹¹⁹προσευχῆς"):
             words.append((None, None, [(" ¹¹⁹", None, None)], None))
             chunk = chunk[3:]
@@ -610,6 +617,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith(" ³"))
             and not ((book, chapter, number, surface) == ("2Chr", 24, 25, "καὶ")
                      and source_text.endswith(" ²⁶"))
+            and not ((book, chapter, number, surface) == ("Ezra", 5, 4, "καὶ")
+                     and source_text.endswith(" ⁵"))
             and not ((book, chapter, number, surface) == ("Ezra", 4, 19, "καὶ")
                      and source_text.endswith("ἐπαίρεται,"))
             and not ((book, chapter, number, surface) in {("Ezra", 2, 13, "υἱοὶ"), ("Ezra", 2, 21, "υἱοὶ")}
