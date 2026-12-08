@@ -5347,6 +5347,23 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(34).layers.direct.text,/battle turned/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Chr/19/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/19/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.match(mt(1).layers.direct.text,/in peace/);
+        assert.doesNotMatch(gr(1).layers.direct.text,/peace/);
+        assert.match(mt(2).layers.direct.text,/those who hate Yahweh/);
+        assert.match(gr(2).layers.direct.text,/one hated by the Lord/);
+        assert.match(mt(6).layers.direct.text,/he is with you in the matter of judgment/);
+        assert.match(gr(6).layers.direct.text,/with you are the words of the judgment/);
+        assert.match(mt(8).layers.direct.text,/they returned to Jerusalem/);
+        assert.match(gr(8).layers.direct.text,/to judge those living in Ierousalem/);
+        assert.match(mt(10).layers.direct.text,/your brothers who live in their cities, between blood and blood/);
+        assert.match(gr(10).layers.direct.text,/our brothers.*there will be no wrath/);
+        assert.match(mt(11).layers.direct.text,/Levites are officers.*may Yahweh be with/);
+        assert.match(gr(11).layers.direct.text,/scribes and the Levites.*the Lord will be with/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
