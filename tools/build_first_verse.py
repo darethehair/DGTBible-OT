@@ -435,6 +435,8 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             words.append((None, None, [("§", None, None)], None))
             chunk = chunk[1:]
         end = len(chunk)
+        if (book, chapter, number, paragraph, chunk) == ("2Chr", 21, 2, None, "καὶ>"):
+            end -= 1  # Keep the exact dangling source delimiter nonlexical.
         if (book, chapter, number, chunk) == ("2Sam", 19, 42, "ἡμῖν;43"):
             end -= len(";43")  # Preserve the printed verse label as a nonlexical suffix.
         if (book, chapter, number, chunk) == ("1Kgs", 3, 6, "Σαλωμώνβ"):
