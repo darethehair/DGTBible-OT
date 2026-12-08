@@ -5014,6 +5014,33 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(17).layers.direct.text,/Establishment.*Strength/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/2Chr/4/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/4/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.match(mt(2).layers.direct.text,/from its rim to its rim/);
+        assert.match(gr(2).layers.direct.text,/ten cubits in the diameter/);
+        assert.match(mt(3).layers.direct.text,/ten to the cubit/);
+        assert.match(gr(3).layers.direct.text,/ten cubits surround the basin/);
+        assert.match(mt(4).layers.direct.text,/standing upon twelve oxen/);
+        assert.match(gr(4).layers.direct.text,/made them twelve calves/);
+        assert.match(mt(5).layers.direct.text,/three thousand baths/);
+        assert.match(gr(5).layers.direct.text,/three thousand measure vessels/);
+        assert.deepEqual(mt(11).readings.map(q=>q.qere.upstream_id),["14Zy7"]);
+        assert.match(mt(11).layers.direct.text,/Huram.*Hiram/);
+        assert.match(mt(13).layers.direct.text,/four hundred pomegranates/);
+        assert.match(gr(13).layers.direct.text,/four hundred gold bells/);
+        assert.match(mt(18).layers.direct.text,/was not determined/);
+        assert.match(gr(18).layers.direct.text,/did not fail/);
+        assert.equal(gr(20),undefined);
+        const m=correspondence.find(m=>m.mapping_id==="2chr-4-20");
+        assert.deepEqual(m.mt,[mt(20).id]);
+        assert.deepEqual(m.lxx,[gr(220).id]);
+        assert.ok(gr(22).source_text.includes("χρυσᾶς.¹καὶ"));
+        assert.equal(gr(22).source_tokens.find(t=>t.surface==="¹").components.length,0);
+        assert.match(gr(22).layers.direct.text,/all the work was completed which Salomon made/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

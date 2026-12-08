@@ -1523,3 +1523,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 17 Hebrew WLC and 16 native Swete records. Marked Hebrew 3:12 unmatched, since the distinct second pair of wings is absent in the pinned Greek. Preserved the Hebrew second-day notation, distinct material and dimension clauses, source-exact Greek fused components, and the written/oral right-hand designation and distinctive pillar names.
 - Next unfinished translation: **2 Chronicles 4:1**.
+
+### 2 Chronicles 4 integrated
+
+- Separately reviewed 22 Hebrew WLC and 22 native Swete records. Preserved the different basin descriptions, measurements and vessel lists, the written Hiram/oral Huram form, and native Greek 4:220 for Hebrew 4:20. The last Greek record retains the attached nonlexical numeral and the completion clause corresponding to the opening of Hebrew 5:1.
+- Next unfinished translation: **2 Chronicles 5:1**. Native Swete 5:1 starts with the transfer of the objects. Keep the completion clause where each witness places it, without creating a second Greek copy.
