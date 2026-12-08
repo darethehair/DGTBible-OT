@@ -4554,6 +4554,43 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(27).layers.direct.text,/a robe of fine linen on David/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Chr/16/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/16/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        const map=n=>correspondence.find(m=>m.mapping_id==="1chr-16-"+n);
+        assert.equal(gr(24),undefined);
+        assert.equal(gr(39),undefined);
+        assert.equal(map(24).relation,"unmatched");
+        assert.deepEqual(map(24).lxx,[]);
+        assert.deepEqual(map(39).lxx,[gr(93).id]);
+        assert.ok(verses.indexOf(gr(38)) < verses.indexOf(gr(93)));
+        assert.ok(verses.indexOf(gr(93)) < verses.indexOf(gr(40)));
+        assert.match(gr(7).layers.direct.text,/A song:/);
+        assert.ok(gr(8).source_text.startsWith("8Ἐξομολογεῖσθε"));
+        assert.ok(gr(10).source_text.startsWith("10 αἰνεῖτε"));
+        assert.ok(gr(11).source_text.startsWith("¹¹ζητήσατε"));
+        assert.equal(gr(8).source_tokens[0].components.length,0);
+        assert.match(mt(15).layers.direct.text,/^Remember his covenant/);
+        assert.match(gr(15).layers.direct.text,/^We remember his covenant/);
+        assert.match(mt(28).layers.direct.text,/families of the peoples/);
+        assert.match(gr(28).layers.direct.text,/Father of the nations/);
+        assert.ok(!gr(28).source_tokens.some(t=>t.surface==="B"));
+        const give=gr(28).layers.direct.tokens.filter(t=>t.surface.toLowerCase()==="give");
+        const greekGive=gr(28).source_tokens.filter(t=>["δότε","δότε"].includes(t.surface)).map(t=>t.components[0].id);
+        assert.equal(greekGive.length,2);
+        for(const [i,t] of give.entries()) {
+            const active=highlight(gr(28),t.id);
+            assert.ok(active.has(greekGive[i]));
+            assert.ok(!active.has(greekGive[1-i]));
+        }
+        assert.match(mt(35).layers.direct.text,/Save us.*gather us/);
+        assert.match(gr(35).layers.direct.text,/saved us.*deliver us/);
+        assert.match(mt(36).layers.direct.text,/to everlasting/);
+        assert.doesNotMatch(gr(36).layers.direct.text,/to everlasting/);
+        assert.match(gr(40).layers.direct.text,/through Moses, the servant of God/);
+        assert.doesNotMatch(mt(40).layers.direct.text,/through Moses/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

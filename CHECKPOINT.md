@@ -1437,3 +1437,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 29 WLC Hebrew and 29 native Swete Greek records. Preserved different Levite counts and names, independent musical terms and job assignments, the distinct garments, and the written/oral trumpet verb. Kept the WLC word parts at 15:13 without treating the adjacent upstream word-division note as Scripture.
 - Next unfinished translation: **1 Chronicles 16:1**.
+
+### 1 Chronicles 16 integrated
+
+- Separately reviewed all 43 WLC Hebrew and 42 native Swete Greek records. Kept the missing Greek 16:24 unmatched and mapped Hebrew 16:39 to native Greek 16:93 without changing the printed label or position. Preserved the Song heading, Greek printed verse marks and lexical forms, and the distinct Greek and Hebrew voices, pronouns, and worship instructions throughout the song.
+- Next unfinished translation: **1 Chronicles 17:1**.
