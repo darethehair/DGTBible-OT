@@ -239,6 +239,8 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         heading = "XXIII"
     if (book, chapter, number, paragraph) == ("2Kgs", 24, 1, None) and text.lstrip().startswith("XXIVκαὶ"):
         heading = "XXIV"
+    if (book, chapter, number, paragraph) == ("2Kgs", 25, 1, None) and text.lstrip().startswith("XXVπᾶσα"):
+        heading = "XXV"
     for chunk in text.split():
         if heading and chunk.startswith(heading):
             words.append((None, None, [(heading, None, None)], None))
@@ -270,7 +272,7 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             # Pinned chapter markers remain visible in the source but unlinked.
             words.append((None, None, [(" " + chunk if words else chunk, None, None)], None))
             continue
-        if (book, chapter, number, chunk) in {("2Kgs", 6, 33, "VII"), ("2Kgs", 18, 37, "XIX"), ("2Kgs", 22, 20, "XXIII"), ("2Kgs", 23, 37, "XXIV")}:
+        if (book, chapter, number, chunk) in {("2Kgs", 6, 33, "VII"), ("2Kgs", 18, 37, "XIX"), ("2Kgs", 22, 20, "XXIII"), ("2Kgs", 23, 37, "XXIV"), ("2Kgs", 24, 20, "XXV")}:
             # The pinned next-chapter label is not Greek running text.
             words.append((None, None, [(" " + chunk, None, None)], None))
             continue
@@ -335,6 +337,7 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
             and not (book == "Num" and (chapter, number) == (24, 1) and source_text == "XXIV")
             and not ((book, chapter, number) == ("2Kgs", 7, 1) and source_text == "VII")
             and not ((book, chapter, number, source_text) == ("2Kgs", 23, 1, "XXIII"))
+            and not ((book, chapter, number, source_text) in {("2Kgs", 24, 1, "XXIV"), ("2Kgs", 25, 1, "XXV")})
             and not (corpus == "lxx" and book == "Exod"
                      and source_text == EXODUS_ATTACHED_HEADINGS.get((chapter, number))))
         if upstream is None:
