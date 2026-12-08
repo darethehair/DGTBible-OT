@@ -4930,6 +4930,31 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(30).layers.direct.text,/Salomon.*grew strong in his reign.*made him exceedingly great/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/2Chr/1/1")) {
+        const r=(ed,ch,n)=>verses.find(v=>v.id===ed+"/2Chr/"+ch+"/"+n);
+        const mt=n=>r("mt/wlc",1,n), gr=n=>r("lxx/swete",1,n);
+        assert.match(mt(3).layers.direct.text,/tent of meeting/);
+        assert.match(gr(3).layers.direct.text,/tent of the testimony/);
+        assert.match(mt(5).layers.direct.text,/he placed the bronze altar/);
+        assert.match(gr(5).layers.direct.text,/was there in front of the tent/);
+        assert.match(mt(9).layers.direct.text,/your word be confirmed/);
+        assert.match(gr(9).layers.direct.text,/your name be confirmed/);
+        assert.match(mt(10).layers.direct.text,/wisdom and knowledge/);
+        assert.match(gr(10).layers.direct.text,/wisdom and understanding/);
+        assert.match(mt(13).layers.direct.text,/to the high place/);
+        assert.match(gr(13).layers.direct.text,/from Maba/);
+        assert.match(mt(16).layers.direct.text,/horses.*Kue.*Kue/);
+        assert.match(gr(16).layers.direct.text,/horsemen/);
+        assert.doesNotMatch(gr(16).layers.direct.text,/Kue/);
+        assert.equal(gr(18),undefined);
+        const m=correspondence.find(m=>m.mapping_id==="2chr-1-18");
+        const bridge=r("lxx/swete",2,1);
+        assert.deepEqual(m.mt,[mt(18).id]);
+        assert.deepEqual(m.lxx,[bridge.id]);
+        assert.match(bridge.layers.direct.text,/said to build a house for the name of the Lord/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
