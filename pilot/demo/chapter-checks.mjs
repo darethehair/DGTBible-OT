@@ -4340,6 +4340,40 @@ export function checkChapterRegressions({ verses, correspondence }) {
         for (const t of chunks) assert.ok(active.has(t.components[0].id));
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/1Chr/8/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/8/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.deepEqual(mt(25).readings.map(q=>q.qere.upstream_id),["13KVb"]);
+        const heading=gr(6).source_tokens.find(t=>t.surface==="οὗτοιυἱοὶ");
+        assert.deepEqual(heading.components.map(c=>c.surface),["οὗτοι","υἱοὶ"]);
+        const [these]=gr(6).layers.direct.tokens.filter(t=>t.surface==="These");
+        const sons=gr(6).layers.direct.tokens.find(t=>t.surface==="sons");
+        assert.ok(highlight(gr(6),these.id).has(heading.components[0].id));
+        assert.ok(!highlight(gr(6),these.id).has(heading.components[1].id));
+        assert.ok(highlight(gr(6),sons.id).has(heading.components[1].id));
+        assert.match(mt(7).layers.direct.text,/exiled them/);
+        assert.doesNotMatch(gr(7).layers.direct.text,/exiled them/);
+        assert.match(mt(12).layers.direct.text,/Ono and Lod/);
+        assert.doesNotMatch(gr(12).layers.direct.text,/Lod/);
+        assert.match(mt(30).layers.direct.text,/his son, the firstborn/);
+        assert.match(gr(30).layers.direct.text,/her son, the firstborn/);
+        assert.match(gr(32).source_text,/Σεμαά.καὶ/);
+        const i=gr(32).source_tokens.findIndex(t=>t.surface==="Σεμαά");
+        const [name,dot,conjunction]=gr(32).source_tokens.slice(i,i+3);
+        assert.equal(name.end,dot.start);
+        assert.equal(dot.end,conjunction.start);
+        assert.deepEqual(dot.components,[]);
+        const mark=gr(35).source_tokens.find(t=>t.surface===" ᵇ");
+        assert.deepEqual(mark.components,[]);
+        assert.match(gr(35).source_text,/ᵇερέε/);
+        assert.ok(!gr(35).edges.some(e=>e.source_ids.includes(mark.id)));
+        assert.match(mt(38).layers.direct.text,/Azrikam, Bocheru/);
+        assert.match(gr(38).layers.direct.text,/Ezreikai, his firstborn/);
+        const ordinal=gr(39).source_tokens.find(t=>t.surface==="ὁδεύτερος");
+        assert.deepEqual(ordinal.components.map(t=>t.surface),["ὁ","δεύτερος"]);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
