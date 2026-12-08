@@ -3929,6 +3929,34 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(35).layers.direct.text,/and you shall bow down/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/2Kgs/18/1")) {
+        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/18/"+n);
+        const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
+        assert.match(mt(2).layers.direct.text,/Abi/);
+        assert.match(gr(2).layers.direct.text,/Abou/);
+        assert.match(mt(4).layers.direct.text,/Nehushtan/);
+        assert.match(gr(4).layers.direct.text,/Nesthalei/);
+        assert.match(mt(11).layers.direct.text,/deported Israel to Assyria/);
+        assert.match(gr(11).layers.direct.text,/deported Samaria to the Assyrians/);
+        const components=(n,s)=>gr(n).source_tokens.find(t=>t.surface===s).components.map(c=>c.surface);
+        assert.deepEqual(components(14,"ἀπ’ἐμοῦ"),["ἀπ’","ἐμοῦ"]);
+        assert.deepEqual(components(14,"ἐπ’ἐμὲ"),["ἐπ’","ἐμὲ"]);
+        assert.match(mt(15).layers.direct.text,/treasuries/);
+        assert.equal(gr(15).layers.direct.text,"And Hezekiah gave all the silver.");
+        const readings=mt(27).readings;
+        assert.deepEqual(readings.map(x=>x.qere.upstream_id),["1247T","12cPo"]);
+        assert.deepEqual(readings[1].qere.components.map(x=>x.upstream_id),["12cPo","12HCo"]);
+        assert.equal(readings[1].qere.surface,readings[1].qere.components.map(x=>x.surface).join(" "));
+        assert.match(mt(32).layers.direct.text,/Yahweh will deliver us/);
+        assert.match(gr(32).layers.direct.text,/The Lord will rescue you/);
+        assert.match(mt(37).layers.direct.text,/words of Rabshakeh/);
+        assert.match(gr(37).layers.direct.text,/son of Saphan/);
+        const header=gr(37).source_tokens.find(t=>t.surface.trim()==="XIX");
+        assert.deepEqual(header.components,[]);
+        assert.ok(!gr(37).edges.some(e=>e.source_ids.includes(header.id)));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

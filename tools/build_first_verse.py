@@ -227,6 +227,8 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         heading = "XV"
     if (book, chapter, number) == ("2Kgs", 7, 1):
         heading = "VII"
+    if (book, chapter, number, paragraph) == ("2Kgs", 19, 1, None) and text.lstrip().startswith("XIXβασιλεὺς"):
+        heading = "XIX"
     for chunk in text.split():
         if heading and chunk.startswith(heading):
             words.append((None, None, [(heading, None, None)], None))
@@ -258,7 +260,7 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             # Pinned chapter markers remain visible in the source but unlinked.
             words.append((None, None, [(" " + chunk if words else chunk, None, None)], None))
             continue
-        if (book, chapter, number, chunk) == ("2Kgs", 6, 33, "VII"):
+        if (book, chapter, number, chunk) in {("2Kgs", 6, 33, "VII"), ("2Kgs", 18, 37, "XIX")}:
             # The pinned next-chapter label is not Greek running text.
             words.append((None, None, [(" " + chunk, None, None)], None))
             continue
@@ -478,6 +480,17 @@ def import_mt_readings(cache, book, chapter, number):
                 readings.append(dict(display="ketiv", ketiv=group, qere=reading_form(oral[0])))
             elif original.get("id") != ketiv_ids[1]:
                 raise ValueError("Unexpected additional WLC 2 Kings 6:25 ketiv")
+            continue
+        elif (book, chapter, number, original.get("id")) == ("2Kgs", 18, 27, "12AsV"):
+            # The oral euphemism is two words; both replace the whole written word.
+            oral = note.findall("./{*}rdg[@type='x-qere']/{*}w") if note is not None else []
+            if [w.get("id") for w in oral] != ["12cPo", "12HCo"]:
+                raise ValueError("Unexpected WLC 2 Kings 18:27 grouped qere")
+            components = [reading_form(w) for w in oral]
+            group = dict(surface=" ".join(w["surface"] for w in components),
+                         upstream_id="12cPo", morphology=None, language="hbo",
+                         components=components)
+            readings.append(dict(display="ketiv", ketiv=reading_form(original), qere=group))
             continue
         elif note is None:
             raise ValueError(f"Missing WLC reading for {book} {chapter}:{number} {original.get('id')}")
