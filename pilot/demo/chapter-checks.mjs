@@ -5965,6 +5965,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(!gr(35).layers.direct.text.includes("Lord"));
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ezra/9/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/Ezra/9/"+n);
+        const mt=n=>r("mt/wlc",n).layers.direct.text, gr=n=>r("lxx/swete",n).layers.direct.text;
+        assert.match(mt(1),/Egyptians/);
+        assert.match(gr(1),/Moserei/);
+        assert.match(mt(2),/deputies was first/);
+        assert.ok(!gr(2).includes("first"));
+        assert.match(mt(3),/I sat appalled/);
+        assert.match(gr(3),/I shook.*I sat keeping still/);
+        assert.match(mt(6),/My God.*my God/);
+        assert.ok(!gr(6).includes("my God"));
+        assert.match(mt(7),/our priests/);
+        assert.match(gr(7),/our sons/);
+        assert.match(mt(8),/brief moment.*a peg/);
+        assert.match(gr(8),/made provision.*a support/);
+        assert.match(gr(9),/for them to raise the house/);
+        assert.match(mt(13),/upon us because of our evil deeds/);
+        assert.match(gr(13),/upon you because of your evil deeds/);
+        assert.match(mt(14),/Shall we return.*Will you not be angry/);
+        assert.match(gr(14),/we turned back.*Do not be provoked/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
