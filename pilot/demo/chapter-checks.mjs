@@ -4707,6 +4707,27 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(30).layers.direct.text,/did not hurry/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Chr/22/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/22/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.deepEqual(mt(7).readings.map(q=>q.qere.upstream_id),["13W2d"]);
+        assert.match(mt(3).layers.direct.text,/doors of the gates.*fittings/);
+        assert.match(gr(3).layers.direct.text,/doorways and of the gates.*hinges/);
+        assert.match(mt(5).layers.direct.text,/prepare for it/);
+        assert.match(gr(5).layers.direct.text,/prepare for him/);
+        assert.match(mt(7).layers.direct.text,/to Solomon, his son/);
+        assert.match(gr(7).layers.direct.text,/Child, it came upon my soul/);
+        assert.match(mt(10).layers.direct.text,/over Israel/);
+        assert.match(gr(10).layers.direct.text,/in Israel/);
+        assert.match(mt(14).layers.direct.text,/in my hardship/);
+        assert.match(gr(14).layers.direct.text,/in my poverty/);
+        assert.match(mt(15).layers.direct.text,/there are abundant workmen/);
+        assert.match(gr(15).layers.direct.text,/add to the abundance of workers/);
+        assert.match(mt(18).layers.direct.text,/into my hand/);
+        assert.match(gr(18).layers.direct.text,/into hands/);
+        assert.ok(gr(19).source_tokens.some(t=>t.surface==="υῦν"));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

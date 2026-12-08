@@ -1467,3 +1467,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 30 WLC Hebrew and 30 native Swete Greek records. Preserved the compressed Greek census notices, the distinct ways the proposed judgments are expressed, the angel or king seen at the threshing floor, the different equipment offered, and the additional Greek statement that fire consumed the offering. Retained the irregular or clipped Greek source forms without normalizing the pinned text.
 - Next unfinished translation: **1 Chronicles 22:1**.
+
+### 1 Chronicles 22 integrated
+
+- Separately reviewed all 19 WLC Hebrew and 19 native Swete Greek records. Preserved the written and oral address at 22:7, the independent construction terms, David’s hardship or poverty, the different verbs introducing the workers, and the differing descriptions of who receives the inhabitants. Irregular printed Greek forms are retained and contextually annotated.
+- Next unfinished translation: **1 Chronicles 23:1**.
