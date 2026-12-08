@@ -5647,6 +5647,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(32).layers.direct.text,/prophecy of Isaias/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Chr/33/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/33/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.ok(gr(1).source_tokens.some(t=>t.surface==="πεντήκοντα" && t.components.length===1));
+        assert.match(mt(3).layers.direct.text,/altars for the Baals/);
+        assert.match(gr(3).layers.direct.text,/pillars for the Baalim/);
+        assert.match(gr(6).layers.direct.text,/the cast image.*in this house/i);
+        assert.equal(gr(7),undefined);
+        const group = correspondence.find(m=>m.mt.includes(mt(6).id));
+        assert.deepEqual(group.mt,[mt(6).id,mt(7).id]);
+        assert.deepEqual(group.lxx,[gr(6).id]);
+        assert.match(mt(10).layers.direct.text,/they did not listen/);
+        assert.match(gr(10).layers.direct.text,/he did not listen/);
+        assert.match(mt(11).layers.direct.text,/with hooks.*bronze shackles/);
+        assert.match(gr(11).layers.direct.text,/in bonds.*in fetters/);
+        assert.equal(mt(16).readings[0].qere.upstream_id,"14jd4");
+        assert.ok(gr(19).source_text.includes("¹¹⁹προσευχῆς"));
+        assert.equal(gr(19).source_tokens.find(t=>t.surface.trim()==="¹¹⁹").components.length,0);
+        assert.match(mt(20).layers.direct.text,/in his house.*Amon/);
+        assert.match(gr(20).layers.direct.text,/garden of his house.*Amos/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

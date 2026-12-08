@@ -225,6 +225,7 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             raise ValueError("Unexpected Swete 2 Chronicles 20:21 hymn markup")
         text_elements.add("lg")
     chronicles_gap_openings = {
+            (33, 1): 'Ων δέκα δύο ἐτῶν',
             (24, 1): 'Ων ἑπτὰ ἐτῶν',
     }
     chronicles_gap_prefix = chronicles_gap_openings.get((chapter, number)) if book == "2Chr" and paragraph is None else None
@@ -377,7 +378,16 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ("2Chr", 30, 24, None):
         # Rejoin the exact divided accusative for bulls.
         text = text.replace("μόσ χους χιλίους", "μόσχους χιλίους", 1)
+    if (book, chapter, number, paragraph) == ("2Chr", 33, 19, None):
+        # Join only the word whose printed line break follows προσ in this exact location.
+        text = re.sub(r"¹¹⁹προσ-\s*ευχῆς", "¹¹⁹προσευχῆς", text)
+    if (book, chapter, number, paragraph) == ("2Chr", 33, 1, None):
+        # Join the exact page-layout division within the numeral fifty.
+        text = re.sub(r"πεντή-\s+κοντα", "πεντήκοντα", text)
     for chunk in text.split():
+        if (book, chapter, number, paragraph, chunk) == ("2Chr", 33, 19, None, "¹¹⁹προσευχῆς"):
+            words.append((None, None, [(" ¹¹⁹", None, None)], None))
+            chunk = chunk[3:]
         if (book, chapter, number, paragraph, chunk) == ("2Chr", 31, 14, None, ",ὁ"):
             # Keep the pinned space before the comma and the article adjacent to it.
             words.append((None, None, [(" ,", None, None)], None))
@@ -558,6 +568,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith(" ³"))
             and not ((book, chapter, number, surface) == ("2Chr", 24, 25, "καὶ")
                      and source_text.endswith(" ²⁶"))
+            and not ((book, chapter, number, surface) == ("2Chr", 33, 19, "προσευχῆς")
+                     and source_text.endswith(" ¹¹⁹"))
             and not ((book, chapter, number, surface) == ("2Chr", 11, 2, "Εἰπὸν")
                      and source_text.endswith(" 3"))
             and not ((book, chapter, number, surface) == ("2Chr", 11, 15, "καὶ")
