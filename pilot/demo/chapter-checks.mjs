@@ -3764,6 +3764,25 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(gr(37).layers.direct.text,/This is Jezebel/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/2Kgs/10/1")) {
+        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/10/"+n);
+        const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
+        assert.match(mt(1).layers.direct.text,/officials of Jezreel/);
+        assert.match(gr(1).layers.direct.text,/officials of Samaria/);
+        assert.match(mt(8).layers.direct.text,/They have brought/);
+        assert.match(gr(8).layers.direct.text,/I have brought/);
+        assert.match(mt(20).layers.direct.text,/solemn assembly/);
+        assert.match(gr(20).layers.direct.text,/sacrificial victim/);
+        assert.match(mt(26).layers.direct.text,/pillars of the house of Baal/);
+        assert.match(gr(26).layers.direct.text,/robe of Baal/);
+        assert.deepEqual(mt(27).readings.map(x=>x.qere.upstream_id),["12m2R"]);
+        assert.match(mt(33).layers.direct.text,/Reubenite/);
+        assert.doesNotMatch(gr(33).layers.direct.text,/Reuben/);
+        assert.match(mt(36).layers.direct.text,/were twenty-eight years/);
+        assert.match(gr(36).layers.direct.text,/were twenty, twenty-eight years/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
