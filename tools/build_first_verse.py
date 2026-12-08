@@ -122,6 +122,10 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
               and (element.text or "").strip() ==
               "Yathir readings in L which we have designated as Qeres when both Dothan and BHS list a Qere."):
             continue  # OSHB editorial metadata; the written form and alternate reading remain.
+        elif ((book, chapter, number) == ("Ezra", 1, 8) and element.tag.endswith("}note")
+              and element.attrib == {"n": "C"} and not list(element)
+              and (element.text or "").strip() == "We read one or more accents in L differently from BHQ."):
+            continue  # Exact upstream accent annotation, not running Hebrew.
         elif ((book, chapter, number) == ("Ruth", 3, 4) and element.tag.endswith("}note")
               and not list(element) and element.get("n") == "V"
               and (element.text or "").strip() == "We read one or more vowels in L differently from BHQ."):

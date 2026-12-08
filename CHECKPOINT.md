@@ -1692,3 +1692,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Whole-book scope: 36 chapters, 822 Hebrew WLC and 827 native Swete records. The native source inventory and correspondence must agree exactly before promotion. Reviewed pilot drafts only, not formal certification.
 - Next unfinished translation: **Ezra 1:1**, after confirming live Pages deployment for completed 2 Chronicles and recording the same edition's pinned Ezra sources.
+
+### Ezra 1 integrated
+
+- Pinned WLC Ezra and Swete Esdras B with documented source and license, retaining native Greek chapters 1–10 as Ezra's scope. Separately reviewed eleven Hebrew and eleven native Greek records. Kept Swete's unexpressed subject and shorter directive, distinct officer names and inventory categories, and six versus four hundred ten silver vessels without reconciling the counts to the stated total.
+- Next unfinished translation: **Ezra 2:1**.

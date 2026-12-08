@@ -5748,6 +5748,27 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(23).layers.direct.text,/His God will be with him/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Ezra/1/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/Ezra/1/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.match(mt(1).layers.direct.text,/word of Yahweh.*Yahweh stirred up/);
+        assert.match(gr(1).layers.direct.text,/what was spoken.*he stirred up/);
+        assert.ok(!gr(1).layers.direct.text.includes("the Lord"));
+        assert.match(mt(2).layers.direct.text,/kingdoms of the earth/);
+        assert.ok(!gr(2).layers.direct.text.includes("of the earth"));
+        assert.match(mt(3).layers.direct.text,/let him build the house of Yahweh/);
+        assert.ok(gr(3).layers.direct.text.endsWith("Jerusalem."));
+        assert.match(mt(4).layers.direct.text,/support him/);
+        assert.match(gr(4).layers.direct.text,/receive him/);
+        assert.match(mt(8).layers.direct.text,/Mithredath, the treasurer/);
+        assert.match(gr(8).layers.direct.text,/Mithradates Tasbarenos/);
+        assert.match(mt(10).layers.direct.text,/four hundred and ten second-class silver basins/);
+        assert.match(gr(10).layers.direct.text,/six silver ones/);
+        assert.match(mt(11).layers.direct.text,/five thousand and four hundred/);
+        assert.match(gr(11).layers.direct.text,/five thousand and four hundred/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
