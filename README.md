@@ -20,9 +20,9 @@ DGTBible-OT is a free, open-source study Bible for readers who want to examine S
 
 <!-- BEGIN GENERATED PROGRESS -->
 
-![Translation progress: 420 of 929 chapters, 15 of 39 books](docs/assets/translation-progress.svg)
+![Translation progress: 421 of 929 chapters, 15 of 39 books](docs/assets/translation-progress.svg)
 
-**420 of 929 chapters (45.2%) · 15 of 39 books complete** as reviewed drafts.
+**421 of 929 chapters (45.3%) · 15 of 39 books complete** as reviewed drafts.
 
 <details>
 <summary>Book-by-book progress</summary>
@@ -43,7 +43,7 @@ DGTBible-OT is a free, open-source study Bible for readers who want to examine S
 | 2 Kings | 25 / 25 | Complete |
 | 1 Chronicles | 29 / 29 | Complete |
 | 2 Chronicles | 36 / 36 | Complete |
-| Ezra | 5 / 10 | In progress |
+| Ezra | 6 / 10 | In progress |
 | Daniel | 12 / 12 | Complete |
 
 23 books not yet started. Progress uses the standard 929-chapter Protestant OT count, with native MT/LXX verse numbering retained within each passage. Daniel was translated out of sequence.

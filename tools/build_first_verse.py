@@ -141,7 +141,7 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                   ("p", "We read punctuation in L differently from BHS."),
               }):
             continue  # Exact punctuation annotations are outside the running Aramaic.
-        elif ((book, chapter, number) in {("Ezra", 1, 8), ("Ezra", 4, 7)} and element.tag.endswith("}note")
+        elif ((book, chapter, number) in {("Ezra", 1, 8), ("Ezra", 4, 7), ("Ezra", 6, 6)} and element.tag.endswith("}note")
               and element.attrib == {"n": "C"} and not list(element)
               and (element.text or "").strip() == "We read one or more accents in L differently from BHQ."):
             continue  # Exact upstream accent annotation, not running Hebrew.
@@ -428,7 +428,7 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ("Ezra", 4, 19, None):
         text = text.replace("ἐπαίρεται,καὶ", "ἐπαίρεται, καὶ")
     for chunk in text.split():
-        ezra_embedded = {(2, 13): ("14", "υἱοὶ"), (2, 21): ("²²", "υἱοὶ"), (5, 4): ("⁵", "καὶ")}.get((chapter, number))
+        ezra_embedded = {(2, 13): ("14", "υἱοὶ"), (2, 21): ("²²", "υἱοὶ"), (5, 4): ("⁵", "καὶ"), (6, 19): ("20", "ὅτι")}.get((chapter, number))
         if (book == "Ezra" and paragraph is None and ezra_embedded is not None
                 and chunk == "".join(ezra_embedded)):
             # A printed index identifies a second passage inside the same native record.
@@ -617,6 +617,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith(" ³"))
             and not ((book, chapter, number, surface) == ("2Chr", 24, 25, "καὶ")
                      and source_text.endswith(" ²⁶"))
+            and not ((book, chapter, number, surface) == ("Ezra", 6, 19, "ὅτι")
+                     and source_text.endswith(" 20"))
             and not ((book, chapter, number, surface) == ("Ezra", 5, 4, "καὶ")
                      and source_text.endswith(" ⁵"))
             and not ((book, chapter, number, surface) == ("Ezra", 4, 19, "καὶ")
