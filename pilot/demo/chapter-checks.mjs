@@ -4282,6 +4282,39 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(gr(6,15).layers.direct.text,/Yahweh/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/1Chr/6/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/6/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        const map=n=>correspondence.find(m=>m.mapping_id==="1chr-6-"+n);
+        assert.deepEqual(map(1).lxx,[gr(16).id]);
+        assert.match(gr(16).source_text,/Υἰ ἱοὶ/);
+        assert.match(gr(16).layers.direct.text,/^The sons of Levi:/);
+        assert.deepEqual(mt(11).readings.map(q=>q.qere.upstream_id),["13cnB"]);
+        assert.deepEqual(mt(20).readings.map(q=>q.qere.upstream_id),["13896"]);
+        assert.deepEqual(gr(20).source_tokens.find(t=>t.surface==="Λοβενεὶυἱῷ").components.map(t=>t.surface),["Λοβενεὶ","υἱῷ"]);
+        assert.match(mt(17).layers.direct.text,/with song/);
+        assert.match(gr(32).layers.direct.text,/with instruments/);
+        assert.deepEqual(map(42).mt,[mt(42).id,mt(43).id]);
+        assert.deepEqual(map(42).lxx,[gr(57).id,gr(58).id]);
+        assert.match(gr(58).layers.direct.text,/Jeththar/);
+        assert.match(mt(48).layers.direct.text,/tribe of Gad/);
+        assert.match(gr(63).layers.direct.text,/tribe of Dan/);
+        assert.equal(gr(73),undefined);
+        assert.equal(map(58).relation,"unmatched");
+        assert.deepEqual(map(58).lxx,[]);
+        assert.match(gr(72).layers.direct.text,/Dabor/);
+        const joined=gr(76).source_tokens.find(t=>t.surface==="καὶτὰ");
+        assert.deepEqual(joined.components.map(t=>t.surface),["καὶ","τὰ"]);
+        const withToken=gr(76).layers.direct.tokens.find(t=>t.surface==="with");
+        const active=highlight(gr(76),withToken.id);
+        assert.ok(active.has(joined.components[0].id));
+        assert.ok(!active.has(joined.components[1].id));
+        assert.match(mt(63).layers.direct.text,/east of the Jordan/);
+        assert.match(gr(78).layers.direct.text,/west of the Jordan/);
+        assert.deepEqual(map(66).lxx,[gr(81).id]);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
