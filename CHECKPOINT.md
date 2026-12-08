@@ -1578,3 +1578,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 14 Hebrew WLC and 14 native Swete records. Mapped Hebrew 14:1–14 to native Swete 14:2–15 without repeating 14:1. Preserved the different cultic terms, force descriptions, prayer and place names, as well as Swete’s Amazoneis. Rejoined only the pinned line-break split in the Greek verb of trusting at native 14:11.
 - Next unfinished translation: **2 Chronicles 15:1**.
+
+### 2 Chronicles 15 integrated
+
+- Separately reviewed 19 Hebrew WLC and 19 native Swete records. Preserved the different speaker wording, missing Greek teaching-priest clause, singular and plural covenant verbs, and the differences in Maacah’s removal and the dedicated objects. Documented visibly anomalous Greek spellings without changing their source surfaces.
+- Next unfinished translation: **2 Chronicles 16:1**.
