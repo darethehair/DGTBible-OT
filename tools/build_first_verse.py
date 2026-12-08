@@ -137,7 +137,7 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
         elif (element.tag.endswith("}note") and element.get("type") == "alternative"
               and element.find("./{*}rdg[@type='x-accent']") is not None):
             continue  # Alternate accents do not replace the pinned running text.
-        elif ((book, chapter, number) in {("2Kgs", 6, 25), ("1Chr", 15, 13), ("1Chr", 20, 4), ("2Chr", 20, 1), ("2Chr", 20, 35), ("2Chr", 24, 4)}
+        elif ((book, chapter, number) in {("2Kgs", 6, 25), ("1Chr", 15, 13), ("1Chr", 20, 4), ("2Chr", 20, 1), ("2Chr", 20, 35), ("2Chr", 24, 4), ("2Chr", 30, 3)}
               and element.tag.endswith("}note")
               and element.attrib == {"type": "exegesis"} and not list(element)
               and (element.text or "").strip() == "A single word in the text has been divided for exegesis."):
@@ -371,6 +371,12 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ("2Chr", 29, 19, None):
         # Join only the exact digital division within the noun for altar.
         text = re.sub(r"θυσία-\s+στηρίου", "θυσίαστηρίου", text)
+    if (book, chapter, number, paragraph) == ("2Chr", 30, 14, None):
+        # Rejoin the exact running Greek verb divided in this verse.
+        text = re.sub(r"ἐθυ\.\s+μιῶσαν", "ἐθυμιῶσαν", text)
+    if (book, chapter, number, paragraph) == ("2Chr", 30, 24, None):
+        # Rejoin the exact divided accusative for bulls.
+        text = text.replace("μόσ χους χιλίους", "μόσχους χιλίους", 1)
     for chunk in text.split():
         if (book, chapter, number, paragraph, chunk) == ("2Chr", 28, 6, None, "'ἰσχύι,"):
             words.append((None, None, [(" '", None, None)], None))
