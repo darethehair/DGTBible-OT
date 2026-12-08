@@ -229,6 +229,8 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         heading = "VII"
     if (book, chapter, number, paragraph) == ("2Kgs", 19, 1, None) and text.lstrip().startswith("XIXβασιλεὺς"):
         heading = "XIX"
+    if (book, chapter, number, paragraph) == ("2Kgs", 23, 1, None) and text.lstrip().startswith("XXIIIἐπέστρεψαν"):
+        heading = "XXIII"
     for chunk in text.split():
         if heading and chunk.startswith(heading):
             words.append((None, None, [(heading, None, None)], None))
@@ -260,7 +262,7 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             # Pinned chapter markers remain visible in the source but unlinked.
             words.append((None, None, [(" " + chunk if words else chunk, None, None)], None))
             continue
-        if (book, chapter, number, chunk) in {("2Kgs", 6, 33, "VII"), ("2Kgs", 18, 37, "XIX")}:
+        if (book, chapter, number, chunk) in {("2Kgs", 6, 33, "VII"), ("2Kgs", 18, 37, "XIX"), ("2Kgs", 22, 20, "XXIII")}:
             # The pinned next-chapter label is not Greek running text.
             words.append((None, None, [(" " + chunk, None, None)], None))
             continue

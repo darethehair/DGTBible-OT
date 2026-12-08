@@ -4028,6 +4028,26 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(26).layers.direct.text,/they buried him/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/2Kgs/22/1")) {
+        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/22/"+n);
+        const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
+        assert.match(mt(1).layers.direct.text,/Jedidah/);
+        assert.match(gr(1).layers.direct.text,/Iedeia/);
+        assert.match(gr(3).layers.direct.text,/eighth month/);
+        assert.doesNotMatch(mt(3).layers.direct.text,/eighth month/);
+        assert.match(mt(4).layers.direct.text,/tally the silver/);
+        assert.match(gr(4).layers.direct.text,/seal the silver/);
+        assert.deepEqual(mt(5).readings.map(x=>x.qere.upstream_id),["124SL","12wRc"]);
+        assert.match(mt(14).layers.direct.text,/the wife of Shallum/);
+        assert.match(gr(14).layers.direct.text,/the mother of Selleim/);
+        assert.match(mt(20).layers.direct.text,/brought back a report/);
+        assert.doesNotMatch(gr(20).layers.direct.text,/a report/);
+        const marker=gr(20).source_tokens.find(t=>t.surface.trim()==="XXIII");
+        assert.deepEqual(marker.components,[]);
+        assert.ok(!gr(20).edges.some(e=>e.source_ids.includes(marker.id)));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
