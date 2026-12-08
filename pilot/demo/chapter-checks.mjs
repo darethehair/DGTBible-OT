@@ -4529,6 +4529,31 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.ok(active.has(gr(16).source_tokens.find(t=>t.surface===surf).components[0].id));
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Chr/15/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/15/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.deepEqual(mt(24).readings.map(q=>q.qere.upstream_id),["13r8i"]);
+        assert.match(mt(2).layers.direct.text,/chose them to carry the ark/);
+        assert.doesNotMatch(gr(2).layers.direct.text,/chose them to carry the ark/);
+        assert.match(mt(5).layers.direct.text,/a hundred and twenty/);
+        assert.match(gr(5).layers.direct.text,/a hundred and ten/);
+        assert.match(mt(6).layers.direct.text,/two hundred and twenty/);
+        assert.match(gr(6).layers.direct.text,/two hundred and fifty/);
+        assert.match(mt(7).layers.direct.text,/a hundred and thirty/);
+        assert.match(gr(7).layers.direct.text,/a hundred and fifty/);
+        assert.ok(mt(13).source_tokens.some(t=>t.components.some(c=>c.surface==="מַ")));
+        assert.ok(!mt(13).source_tokens.some(t=>t.surface.includes("exegesis")));
+        assert.match(mt(15).layers.direct.text,/on their shoulders/);
+        assert.match(gr(15).layers.direct.text,/according to the writing/);
+        assert.ok(gr(15).source_tokens.some(t=>t.surface==="κιβαωτὸν"));
+        assert.match(mt(18).layers.direct.text,/Zechariah, Ben/);
+        assert.doesNotMatch(gr(18).layers.direct.text,/\bBen\b/);
+        assert.match(mt(22).layers.direct.text,/instructed in the carrying/);
+        assert.match(gr(22).layers.direct.text,/leader of the songs/);
+        assert.match(mt(27).layers.direct.text,/an ephod of linen/);
+        assert.match(gr(27).layers.direct.text,/a robe of fine linen on David/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
