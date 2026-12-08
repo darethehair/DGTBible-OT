@@ -5443,6 +5443,34 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(mt(20).layers.direct.text,/upper gate/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Chr/24/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/24/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.match(mt(1).layers.direct.text,/Zibiah/);
+        assert.match(gr(1).layers.direct.text,/Abia/);
+        assert.ok(gr(1).source_text.startsWith("Ων ἑπτὰ"));
+        assert.ok(gr(1).source_text.includes("ἐβασίύλευσεν"));
+        assert.match(mt(5).layers.direct.text,/did not hurry/);
+        assert.match(gr(5).layers.direct.text,/did not believe/);
+        assert.match(mt(10).layers.direct.text,/rejoiced/);
+        assert.match(gr(10).layers.direct.text,/gave/);
+        assert.match(mt(20).layers.direct.text,/Zechariah.*says God/);
+        assert.match(gr(20).layers.direct.text,/Azarias.*says the Lord/);
+        assert.equal(mt(25).readings[0].qere.upstream_id,"14qX2");
+        assert.equal(mt(27).readings[0].qere.upstream_id,"1425M");
+        assert.ok(gr(25).source_text.includes("²⁶καὶ"));
+        assert.equal(gr(25).source_tokens.find(t=>t.surface.trim()==="²⁶").components.length,0);
+        assert.match(mt(25).layers.direct.text,/blood of the sons/);
+        assert.match(gr(25).layers.direct.text,/blood of the son of Iodae/);
+        assert.match(gr(26).layers.direct.text,/the five came to him/);
+        assert.equal(gr(27),undefined);
+        const x = correspondence.find(m=>m.mt.includes(mt(25).id));
+        assert.deepEqual(x.mt,[mt(25).id,mt(26).id]);
+        assert.deepEqual(x.lxx,[gr(25).id]);
+        const y = correspondence.find(m=>m.mt.includes(mt(27).id));
+        assert.deepEqual(y.lxx,[gr(26).id]);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
