@@ -1533,3 +1533,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 14 Hebrew WLC and 14 native Swete records. Retained the completion notice at Hebrew 5:1 and native Swete 4:22, without repeating it in Greek 5:1. Kept the two WLC written/oral trumpeter forms, the exact two-line Greek hymn without the marginal siglum, and the separate descriptions of the poles and the cloud.
 - Next unfinished translation: **2 Chronicles 6:1**.
+
+### 2 Chronicles 6 integrated
+
+- Separately reviewed 42 Hebrew WLC and 42 native Swete records of Solomon’s dedication prayer. Preserved the missing Greek Jerusalem clause, the two witnesses’ wording for walking, hearing, forgiveness and healing, and the distinct closing prayers. Added two exact scoped Greek line-break joins without normalizing the witnesses’ spelling.
+- Next unfinished translation: **2 Chronicles 7:1**.
