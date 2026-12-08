@@ -1376,3 +1376,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 24 Hebrew MT and 24 native Swete Greek records. Preserved the difference between Jezreelite and Israelite in the account of Amnon’s mother, the absence of David’s Hebron regnal duration from Greek 3:4, the two names given for Zerubbabel’s father, and the distinct genealogy syntax at 3:21. Preserved the Hebrew written name and oral reading in 3:24 and the Greek attached reference mark as visible, unlinked punctuation.
 - Next unfinished translation: **1 Chronicles 4:1**.
+
+### 1 Chronicles 4 integrated
+
+- Separately reviewed all 43 Hebrew MT and 43 native Swete Greek records. Preserved the three Hebrew written/oral readings and the divergent genealogies and place lists. Kept the independent name explanation and prayer of Jabez/Igabes, including the Greek request concerning knowledge and abasement. The Greek divider at 4:9 stays visible without lexical alignment. Retained the different number of Shimei’s daughters, Gedor versus Gerara, tents versus houses, and the Greek omission of the final residence notice.
+- Next unfinished translation: **1 Chronicles 5:1**. The Levite genealogy beginning at Hebrew 5:27 corresponds to native Swete 6:1 onward.

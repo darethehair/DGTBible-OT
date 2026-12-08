@@ -245,6 +245,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         # Split lexical tokens at the source middle dot without normalizing their display spacing.
         text = text.replace("Ζαφωείν·οὗτοι", "Ζαφωείν· οὗτοι")
     for chunk in text.split():
+        if (book, chapter, number, paragraph, chunk) == ("1Chr", 4, 9, None, "|"):
+            # Preserve the Swete divider without counting it as a Greek word.
+            words.append((None, None, [(" |", None, None)], None))
+            continue
         if ((book, chapter, number, paragraph) == ("1Chr", 3, 24, None)
                 and chunk.startswith("¹Οδολιὰ")):
             # Keep the attached Swete reference mark as nonlexical source punctuation.
