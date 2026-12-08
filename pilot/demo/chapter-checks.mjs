@@ -4635,6 +4635,26 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(17).layers.direct.text,/the priests and Phalteia/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Chr/19/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/19/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.match(mt(1).layers.direct.text,/Nahash, king/);
+        assert.doesNotMatch(gr(1).layers.direct.text,/Nahash/);
+        assert.match(gr(1).layers.direct.text,/Hanan, his son/);
+        assert.match(mt(3).layers.direct.text,/to overturn/);
+        assert.match(gr(3).layers.direct.text,/search out the city/);
+        assert.match(mt(6).layers.direct.text,/they became odious to David/);
+        assert.match(gr(6).layers.direct.text,/people of David were ashamed/);
+        assert.match(mt(13).layers.direct.text,/Be strong/);
+        assert.equal(gr(13).layers.direct.text,"And the Lord will do what is good.”");
+        assert.match(mt(15).layers.direct.text,/from before Abishai/);
+        assert.match(gr(15).layers.direct.text,/from before Ioab and from before his brother/);
+        assert.match(mt(17).layers.direct.text,/David drew up/);
+        assert.match(gr(17).layers.direct.text,/the Syrian draws up/);
+        const comforters=gr(3).layers.direct.tokens.find(t=>t.surface==="comforters");
+        assert.ok(highlight(gr(3),comforters.id).has(gr(3).source_tokens.find(t=>t.surface==="παρακα").components[0].id));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
