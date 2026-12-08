@@ -141,7 +141,7 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                   ("p", "We read punctuation in L differently from BHS."),
               }):
             continue  # Exact punctuation annotations are outside the running Aramaic.
-        elif ((book, chapter, number) in {("Ezra", 1, 8), ("Ezra", 4, 7), ("Ezra", 6, 6), ("Ezra", 9, 9), ("Ezra", 10, 1), ("Ezra", 10, 18), ("Neh", 2, 9)} and element.tag.endswith("}note")
+        elif ((book, chapter, number) in {("Ezra", 1, 8), ("Ezra", 4, 7), ("Ezra", 6, 6), ("Ezra", 9, 9), ("Ezra", 10, 1), ("Ezra", 10, 18), ("Neh", 2, 9), ("Neh", 4, 9)} and element.tag.endswith("}note")
               and element.attrib == {"n": "C"} and not list(element)
               and (element.text or "").strip() == "We read one or more accents in L differently from BHQ."):
             continue  # Exact upstream accent annotation, not running Hebrew.
@@ -429,6 +429,9 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ("2Chr", 33, 1, None):
         # Join the exact page-layout division within the numeral fifty.
         text = re.sub(r"πεντή-\s+κοντα", "πεντήκοντα", text)
+    if (book, chapter, number, paragraph) == ("Neh", 14, 14, None):
+        # Rejoin the exact digital line division within the word for daughters.
+        text = re.sub(r"θυγατέ-\s+ρων", "θυγατέρων", text)
     if (book, chapter, number, paragraph) == ("Neh", 11, 7, None):
         # Rejoin the exact digital division within the first-person plural verb.
         text = re.sub(r"διελύ-\s+σαμεν", "διελύσαμεν", text)
@@ -439,6 +442,9 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         text = text.replace("ἐπαίρεται,καὶ", "ἐπαίρεται, καὶ")
     for chunk in text.split():
         ezra_embedded = {(2, 13): ("14", "υἱοὶ"), (2, 21): ("²²", "υἱοὶ"), (5, 4): ("⁵", "καὶ"), (6, 19): ("20", "ὅτι"), (10, 43): ("⁴⁴", "πάντες")}.get((chapter, number))
+        if (book, chapter, number, paragraph, chunk) == ("Neh", 14, 10, None, "¹¹καὶ"):
+            words.append((None, None, [(" ¹¹", None, None)], None))
+            chunk = "καὶ"
         if (book == "Ezra" and paragraph is None and ezra_embedded is not None
                 and chunk == "".join(ezra_embedded)):
             # A printed index identifies a second passage inside the same native record.
@@ -627,6 +633,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith(" ³"))
             and not ((book, chapter, number, surface) == ("2Chr", 24, 25, "καὶ")
                      and source_text.endswith(" ²⁶"))
+            and not ((book, chapter, number, surface) == ("Neh", 14, 10, "καὶ")
+                     and source_text.endswith(" ¹¹"))
             and not ((book, chapter, number, surface) == ("Ezra", 10, 43, "πάντες")
                      and source_text.endswith(" ⁴⁴"))
             and not ((book, chapter, number, surface) == ("Ezra", 6, 19, "ὅτι")

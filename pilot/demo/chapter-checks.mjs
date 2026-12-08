@@ -6123,6 +6123,34 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(!verses.some(v=>v.id==="lxx/swete/Neh/13/33"));
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Neh/4/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Neh/4/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Neh/14/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        assert.match(m(1),/Ashdodites/);
+        assert.ok(!g(7).includes("Ashdodites"));
+        assert.match(m(4),/strength of the burden carrier/);
+        assert.match(g(10),/strength of the enemies/);
+        assert.equal(gr(11),undefined);
+        assert.ok(gr(10).source_text.includes("¹¹καὶ"));
+        assert.equal(gr(10).source_tokens.find(t=>t.surface.trim()==="¹¹").components.length,0);
+        const span=correspondence.find(x=>x.mt.includes(mt(4).id));
+        assert.deepEqual(span.mt,[mt(4).id,mt(5).id]);
+        assert.deepEqual(span.lxx,[gr(10).id]);
+        assert.equal(span.relation,"span");
+        assert.match(m(6),/ten times/);
+        assert.ok(!g(12).includes("ten times"));
+        assert.match(m(7),/bare places/);
+        assert.match(g(13),/sheltered places/);
+        assert.equal(mt(7).readings[0].qere.upstream_id,"16j2a");
+        assert.equal(mt(9).readings[0].qere.upstream_id,"16V8j");
+        assert.ok(gr(14).source_text.includes("θυγατέρων"));
+        assert.match(m(12),/was beside me/);
+        assert.match(g(18),/was beside him/);
+        assert.match(m(17),/at the water/);
+        assert.ok(!g(23).includes("water"));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
