@@ -1269,3 +1269,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 20 Hebrew WLC and 20 native Swete records. Greek 7:1 starts mid-speech and retains the attached, nonlexical VII heading; no Hebrew words supplied to the Greek. Kept the separate joined Greek occurrences at 7:4, the twilight versus darkness and edge versus middle of the camp, the differing accounts of who called at the gate, the horse riders versus chariots, the king versus messenger, and all three WLC written/oral pairs.
 - Next unfinished translation: **2 Kings 8:1**.
+
+### 2 Kings 8 integrated
+
+- Separately reviewed all 29 Hebrew WLC and 29 native Swete records. Kept the woman’s return and appeal differences, the clipped Greek references, the three WLC written/oral readings including the consequential negative (“not”) versus “to him” at 8:10, the two witnesses’ distinct countries and reign lengths, and Swete’s Israel versus Hebrew Jezreel at the end. Neither witness’s wording is used to fill the other.
+- Next unfinished translation: **2 Kings 9:1**.
