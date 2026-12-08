@@ -5875,6 +5875,37 @@ export function checkChapterRegressions({ verses, correspondence }) {
         for(let n=1;n<=17;n++) assert.ok(mt(n).source_tokens.flatMap(t=>t.components).every(c=>c.language==="arc"));
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Ezra/6/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/Ezra/6/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        const langs=v=>[...new Set(v.source_tokens.flatMap(t=>t.components.map(c=>c.language)))];
+        for(let n=1;n<=18;n++) assert.deepEqual(langs(mt(n)),["arc"]);
+        for(let n=19;n<=22;n++) assert.deepEqual(langs(mt(n)),["hbo"]);
+        assert.match(mt(2).layers.direct.text,/Aḥmetha.*Media/);
+        assert.ok(!gr(2).layers.direct.text.includes("Media"));
+        assert.match(mt(3).layers.direct.text,/width, sixty cubits/);
+        assert.ok(!gr(3).layers.direct.text.includes("width"));
+        assert.match(mt(7).layers.direct.text,/governor of the Judeans/);
+        assert.ok(!gr(7).layers.direct.text.includes("governor"));
+        assert.match(mt(9).layers.direct.text,/without fail/);
+        assert.match(gr(9).layers.direct.text,/whatever they ask/);
+        assert.match(mt(11).layers.direct.text,/his house shall become a ruin/);
+        assert.match(gr(11).layers.direct.text,/his house shall become mine/);
+        assert.equal(mt(14).readings[0].qere.upstream_id,"15xRq");
+        assert.match(gr(14).layers.direct.text,/the Levites were building/);
+        assert.equal(mt(17).readings[0].qere.upstream_id,"15Upn");
+        assert.ok(gr(19).source_text.includes("20ὅτι"));
+        assert.equal(gr(19).source_tokens.find(t=>t.surface.trim()==="20").components.length,0);
+        assert.equal(gr(20),undefined);
+        const group=correspondence.find(m=>m.mt.includes(mt(19).id));
+        assert.deepEqual(group.mt,[mt(19).id,mt(20).id]);
+        assert.deepEqual(group.lxx,[gr(19).id]);
+        assert.equal(group.relation,"span");
+        assert.match(mt(22).layers.direct.text,/Yahweh made them glad/);
+        assert.match(gr(22).layers.direct.text,/he made them glad/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
