@@ -4228,6 +4228,32 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/1Chr/4/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/4/"+n);
+        const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
+        for (const [n,id] of [[7,"13aWe"],[20,"134i9"],[41,"13ojQ"]])
+            assert.deepEqual(mt(n).readings.map(x=>x.qere.upstream_id),[id]);
+        const mark=gr(9).source_tokens.find(t=>t.surface===" |");
+        assert.deepEqual(mark.components,[]);
+        assert.match(gr(9).source_text,/ὡς \| γάιβης/);
+        assert.ok(!gr(9).edges.some(e=>e.source_ids.includes(mark.id)));
+        assert.match(mt(9).layers.direct.text,/in pain/);
+        assert.doesNotMatch(gr(9).layers.direct.text,/pain/);
+        assert.match(mt(10).layers.direct.text,/keep me from harm/);
+        assert.match(gr(10).layers.direct.text,/provide knowledge so as not to humble me/);
+        assert.match(mt(26).layers.direct.text,/Hammuel/);
+        assert.match(gr(26).layers.direct.text,/^Semeei, his son\.$/);
+        assert.match(mt(27).layers.direct.text,/six daughters/);
+        assert.match(gr(27).layers.direct.text,/three daughters/);
+        assert.match(mt(39).layers.direct.text,/Gedor/);
+        assert.match(gr(39).layers.direct.text,/Gerara/);
+        assert.match(mt(41).layers.direct.text,/their tents/);
+        assert.match(gr(41).layers.direct.text,/their houses/);
+        assert.match(mt(43).layers.direct.text,/lived there until this day/);
+        assert.doesNotMatch(gr(43).layers.direct.text,/lived there/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
