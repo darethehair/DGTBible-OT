@@ -82,6 +82,8 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                     or (book == "Dan" and element.attrib["id"] == "27CqB" and tag == "To")
                     or ((book, chapter, number, element.get("id"), element.get("lemma"), tag)
                         == ("Judg", 13, 14, "07Jv1", "6680", "Pp3fs"))
+                    or ((book, chapter, number, element.get("id"), element.get("lemma"), element.text, tag)
+                        == ("1Chr", 9, 4, "1339a", "1144", "בני/מן", "R"))
                     for tag in tags
                 ]
                 if len(lemmas) != unnumbered.count(False):
@@ -533,6 +535,17 @@ def import_mt_readings(cache, book, chapter, number):
             components = [reading_form(w) for w in oral]
             group = dict(surface=" ".join(w["surface"] for w in components),
                          upstream_id="12cPo", morphology=None, language="hbo",
+                         components=components)
+            readings.append(dict(display="ketiv", ketiv=reading_form(original), qere=group))
+            continue
+        elif (book, chapter, number, original.get("id")) == ("1Chr", 9, 4, "1339a"):
+            # The single joined written word has two explicitly attested oral words.
+            oral = note.findall("./{*}rdg[@type='x-qere']/{*}w") if note is not None else []
+            if [w.get("id") for w in oral] != ["132VQ", "13gJa"]:
+                raise ValueError("Unexpected WLC 1 Chronicles 9:4 grouped qere")
+            components = [reading_form(w) for w in oral]
+            group = dict(surface=" ".join(w["surface"] for w in components),
+                         upstream_id="132VQ", morphology=None, language="hbo",
                          components=components)
             readings.append(dict(display="ketiv", ketiv=reading_form(original), qere=group))
             continue

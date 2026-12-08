@@ -1403,3 +1403,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 40 Hebrew MT and 40 native Swete Greek records. Retained the written/oral Paniel/Penuel pair, different details in the Benjaminite and Saul genealogies, the Greek absence of a second deportation notice in 8:7 and of Lod in 8:12, and the stated count of six with five named in Greek 8:38. Preserved the two fused word forms, the punctuation with no added space at Greek 8:32, and the unlinked attached superscript at Greek 8:35.
 - Next unfinished translation: **1 Chronicles 9:1**.
+
+### 1 Chronicles 9 integrated
+
+- Separately reviewed all 44 Hebrew MT and 44 native Swete Greek records. Kept the joined written Hebrew at 9:4 and its two oral words, as well as the oral readings at 9:33 and 9:35. Retained the independent forms of the exile notice, the gatekeeping and Temple duties, and the family records. Preserved the exact Greek spelling and split or joined components at 9:1, 9:13, 9:38, 9:39 and 9:44 with occurrence links or explicit omissions.
+- Next unfinished translation: **1 Chronicles 10:1**.

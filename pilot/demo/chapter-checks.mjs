@@ -4374,6 +4374,35 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(ordinal.components.map(t=>t.surface),["ὁ","δεύτερος"]);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/1Chr/9/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/9/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        const q=mt(4).readings[0];
+        assert.equal(q.ketiv.upstream_id,"1339a");
+        assert.deepEqual(q.qere.components.map(t=>t.upstream_id),["132VQ","13gJa"]);
+        assert.deepEqual(mt(4).source_tokens.find(t=>t.upstream_id==="1339a").components.map(t=>t.surface),["בני","מן"]);
+        assert.deepEqual(mt(33).readings.map(t=>t.qere.upstream_id),["13oGq"]);
+        assert.deepEqual(mt(35).readings.map(t=>t.qere.upstream_id),["13CrC"]);
+        const parts=gr(1).source_tokens.find(t=>t.surface==="καίοι").components;
+        assert.deepEqual(parts.map(t=>t.surface),["καί","οι"]);
+        const resettled=gr(1).layers.direct.tokens.find(t=>t.surface==="resettled");
+        const matched=highlight(gr(1),resettled.id);
+        assert.ok(!matched.has(parts[0].id));
+        assert.ok(matched.has(parts[1].id));
+        assert.ok(matched.has(gr(1).source_tokens.find(t=>t.surface==="κισθέντων").components[0].id));
+        assert.match(mt(20).layers.direct.text,/Yahweh was with him/);
+        assert.match(gr(20).layers.direct.text,/these were with him/);
+        assert.match(mt(28).layers.direct.text,/brought them out/);
+        assert.doesNotMatch(gr(28).layers.direct.text,/bring them out/);
+        assert.match(gr(31).layers.direct.text,/of the high priest/);
+        assert.doesNotMatch(mt(31).layers.direct.text,/high priest/);
+        assert.deepEqual(gr(39).source_tokens.find(t=>t.surface==="καὶτὸν").components.map(t=>t.surface),["καὶ","τὸν"]);
+        assert.deepEqual(gr(44).source_tokens.find(t=>t.surface==="καὶταῦτα").components.map(t=>t.surface),["καὶ","ταῦτα"]);
+        assert.match(mt(44).layers.direct.text,/Azrikam, Bocheru/);
+        assert.match(gr(44).layers.direct.text,/Esdreikan, his firstborn/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
