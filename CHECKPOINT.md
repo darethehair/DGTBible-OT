@@ -1427,3 +1427,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 14 WLC Hebrew and 14 native Swete Greek records. Kept the different pronouns, place names, drivers, animal and action at the threshing floor, and wording of the final blessing. Retained both exact Greek pieces of “let us send” and the separate occurrences of “there” in Greek 13:10.
 - Next unfinished translation: **1 Chronicles 14:1**.
+
+### 1 Chronicles 14 integrated
+
+- Separately reviewed 17 WLC Hebrew and 17 native Swete Greek records. Kept the two written/oral Hebrew readings, the distinct birth wording, the wording of the two consultations, the Hebrew baca trees and Greek pear trees, and singular versus plural speakers or actors where the witnesses differ. The two exact Greek pieces of “camp” in 14:16 remain individually linked.
+- Next unfinished translation: **1 Chronicles 15:1**.
