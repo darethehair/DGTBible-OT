@@ -3783,6 +3783,27 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(36).layers.direct.text,/were twenty, twenty-eight years/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/2Kgs/11/1")) {
+        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/11/"+n);
+        const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
+        for (const [n,id] of [[1,"12YnQ"],[2,"128fH"],[4,"12PRQ"],[9,"12TnS"],[10,"12SM8"],[15,"12ZxC"],[18,"12omm"],[20,"12k2Q"]])
+            assert.deepEqual(mt(n).readings.map(x=>x.qere.upstream_id),[id]);
+        const b=gr(2).source_tokens.find(x=>x.surface.trim()==="Β");
+        assert.equal(b.language,null);
+        assert.equal(b.components.length,0);
+        assert.doesNotMatch(gr(2).layers.direct.text,/Β/);
+        assert.equal((gr(2).layers.direct.text.match(/his nurse/g)||[]).length,2);
+        assert.match(mt(3).layers.direct.text,/house of Yahweh/);
+        assert.match(gr(3).layers.direct.text,/in a house/);
+        assert.match(mt(6).layers.direct.text,/gate of Sur/);
+        assert.match(gr(6).layers.direct.text,/gate of the roads/);
+        assert.match(mt(10).layers.direct.text,/the spear and the shields/);
+        assert.doesNotMatch(gr(10).layers.direct.text,/the spear and the shields/);
+        assert.match(mt(14).layers.direct.text,/the commanders and the trumpets/);
+        assert.match(gr(14).layers.direct.text,/the singers and the trumpets/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
