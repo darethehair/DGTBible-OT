@@ -4506,6 +4506,29 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    if (verses.some(v => v.id === "mt/wlc/1Chr/14/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/14/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        for(const [n,id] of [[1,"13WLs"],[10,"13XTu"]])
+            assert.deepEqual(mt(n).readings.map(q=>q.qere.upstream_id),[id]);
+        assert.match(mt(2).layers.direct.text,/established him as king/);
+        assert.doesNotMatch(gr(2).layers.direct.text,/as king/);
+        assert.match(mt(3).layers.direct.text,/David fathered/);
+        assert.match(gr(3).layers.direct.text,/were born to David/);
+        assert.match(mt(10).layers.direct.text,/my hand\?/);
+        assert.match(gr(10).layers.direct.text,/my hands\?/);
+        assert.match(mt(11).layers.direct.text,/God broke through/);
+        assert.match(gr(11).layers.direct.text,/He broke through/);
+        assert.match(mt(14).layers.direct.text,/baca trees/);
+        assert.match(gr(14).layers.direct.text,/pear trees/);
+        assert.match(mt(16).layers.direct.text,/they struck/);
+        assert.match(gr(16).layers.direct.text,/he struck/);
+        const camp=gr(16).layers.direct.tokens.find(t=>t.surface==="camp");
+        const active=highlight(gr(16),camp.id);
+        for(const surf of ["παρεμ","βολὴν"])
+            assert.ok(active.has(gr(16).source_tokens.find(t=>t.surface===surf).components[0].id));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
