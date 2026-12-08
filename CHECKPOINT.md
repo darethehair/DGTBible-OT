@@ -1727,3 +1727,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 28 MT and 28 native Swete records. Preserved Hebrew through 7:11, the Aramaic letter in 7:12–26, and the return to Hebrew in 7:27. Retained the four written/oral pairs, independent priestly names and itinerary, the Greek greeting, treasury and legal wording, and the distinct allotments, taxes and penalties, without supplying a Greek number for the silver or a Greek allotment for oil.
 - Next unfinished translation: **Ezra 8:1**.
+
+### Ezra 8 integrated
+
+- Separately reviewed 36 Hebrew WLC and 35 native Swete records. The Hebrew Shecaniah/Jahaziel entry at 8:5 is unmatched in Swete. Preserved the four written/oral pairs, independent company counts, Greek place and personal forms, the quantity-versus-weight difference in the silver vessels, and the difficult native Greek vessel terms without harmonizing. The exact WLC editorial annotation at 8:25 stays outside the running text.
+- Next unfinished translation: **Ezra 9:1**.
