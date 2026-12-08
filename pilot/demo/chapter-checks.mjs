@@ -4100,6 +4100,31 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(finalMarker.components,[]);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/2Kgs/25/1")) {
+        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/25/"+n);
+        const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
+        const [heading,word]=gr(1).source_tokens;
+        assert.equal(heading.surface,"XXV");
+        assert.deepEqual(heading.components,[]);
+        assert.equal(heading.end,word.start);
+        assert.equal(word.surface,"πᾶσα");
+        const map=n=>correspondence.find(m=>m.mapping_id==="2kgs-25-"+n);
+        for(const n of [1,2,3,4,5]) assert.equal(map(n).relation,"partial");
+        assert.equal(map(10).relation,"unmatched");
+        assert.deepEqual(map(10).mt,[mt(10).id]);
+        assert.deepEqual(map(10).lxx,[]);
+        assert.equal(gr(10),undefined);
+        assert.equal(mt(17).readings[0].qere.upstream_id,"12YoY");
+        assert.match(mt(17).layers.direct.text,/pomegranates/);
+        assert.doesNotMatch(gr(17).layers.direct.text,/pomegranates/);
+        const parts=(token)=>gr(27).source_tokens.find(x=>x.surface===token).components.map(c=>c.surface);
+        assert.deepEqual(parts("τῷἐνιαυτῷ"),["τῷ","ἐνιαυτῷ"]);
+        assert.deepEqual(parts("Ιουδακαὶ"),["Ιουδα","καὶ"]);
+        assert.match(gr(27).layers.direct.text,/Ioakim/);
+        assert.match(mt(27).layers.direct.text,/Jehoiachin/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
