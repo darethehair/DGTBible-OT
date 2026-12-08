@@ -5987,6 +5987,56 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(14),/we turned back.*Do not be provoked/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ezra/10/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/Ezra/10/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        const m=n=>mt(n).layers.direct.text, g=n=>gr(n).layers.direct.text;
+        assert.match(m(1),/prostrating himself.*children/);
+        assert.match(g(1),/young men/);
+        for (const [v, expected] of [[gr(1), ["their","voices"]], [mt(14), ["we"]]]) {
+            const words=v.layers.direct.tokens.filter(t=>expected.includes(t.surface));
+            assert.deepEqual(words.map(t=>t.surface),expected);
+            for (const word of words) {
+                const edges=v.edges.filter(e=>e.target_ids.includes(word.id));
+                assert.equal(edges.length,1);
+                assert.equal(edges[0].relation,"supplied");
+                assert.deepEqual(edges[0].source_ids,[]);
+            }
+        }
+        assert.match(m(2),/sons of Olam.*hope for Israel/);
+        assert.match(g(2),/sons of Elam.*expectation for Israel/);
+        assert.match(m(3),/counsel of my lord.*those who tremble/);
+        assert.match(g(3),/however you wish.*Rise and warn them/);
+        assert.match(m(5),/leaders of the priests/);
+        assert.ok(!g(5).includes("priests"));
+        assert.match(gr(5).source_text,/ἡῆμα/);
+        assert.match(m(7),/sons of the exile to gather themselves/);
+        assert.ok(!g(7).includes("gather"));
+        assert.match(m(9),/trembling.*rains/);
+        assert.match(g(9),/disturbance.*storm/);
+        assert.match(m(12),/with a loud voice/);
+        assert.match(g(12),/This word of yours is great/);
+        assert.match(m(15),/took a stand/);
+        assert.match(g(15),/with me concerning this/);
+        assert.match(m(16),/first day of the tenth month/);
+        assert.match(g(16),/a day of the tenth month/);
+        assert.equal((m(25).match(/Malchijah/g)||[]).length,2);
+        assert.equal((g(25).match(/Melcheia/g)||[]).length,1);
+        assert.match(m(37),/Jaasu/);
+        assert.match(g(37),/they did/);
+        for (const [n,q] of [[2,"15GwE"],[12,"15Kbe"],[29,"15SCH"],[35,"15wi3"],[37,"15ikF"],[43,"15Ua5"],[44,"15wX7"]]) {
+            assert.equal(mt(n).readings[0].qere.upstream_id,q);
+        }
+        assert.ok(gr(43).source_text.includes("⁴⁴πάντες"));
+        assert.equal(gr(43).source_tokens.find(t=>t.surface.trim()==="⁴⁴").components.length,0);
+        assert.match(g(43),/All these took foreign wives and they begot sons from them/);
+        assert.equal(gr(44),undefined);
+        const group=correspondence.find(m=>m.mt.includes(mt(43).id));
+        assert.deepEqual(group.mt,[mt(43).id,mt(44).id]);
+        assert.deepEqual(group.lxx,[gr(43).id]);
+        assert.equal(group.relation,"span");
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
