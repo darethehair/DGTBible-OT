@@ -5692,6 +5692,31 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(33).layers.direct.text,/he did not turn aside/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/2Chr/35/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/35/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.match(mt(1).layers.direct.text,/in Jerusalem/);
+        assert.ok(!gr(1).layers.direct.text.includes("Jerusalem"));
+        assert.equal(mt(3).readings[0].qere.upstream_id,"14LZM");
+        assert.equal(mt(9).readings[0].qere.upstream_id,"141sn");
+        assert.deepEqual(gr(9).source_tokens.find(t=>t.surface==="Ναθαναὴλἀδελφὸς").components.map(c=>c.surface),["Ναθαναὴλ","ἀδελφὸς"]);
+        assert.match(mt(12).layers.direct.text,/for the cattle/);
+        assert.match(gr(12).layers.direct.text,/until the morning/);
+        assert.match(mt(15).layers.direct.text,/seer of the king/);
+        assert.match(gr(15).layers.direct.text,/prophets of the king/);
+        const group = correspondence.find(m=>m.mt.includes(mt(19).id));
+        assert.deepEqual(group.mt,[mt(19).id]);
+        assert.deepEqual(group.lxx,[19,"19a","19b","19c","19d"].map(n=>gr(n).id));
+        assert.equal(group.relation,"partial");
+        assert.match(mt(20).layers.direct.text,/Carchemish/);
+        assert.match(gr(20).layers.direct.text,/king of the Assyrians/);
+        assert.match(mt(22).layers.direct.text,/disguised himself/);
+        assert.match(gr(22).layers.direct.text,/strengthened himself/);
+        assert.match(mt(25).layers.direct.text,/women singers/);
+        assert.match(gr(25).layers.direct.text,/female rulers/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
