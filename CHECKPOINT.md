@@ -1663,3 +1663,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 21 Hebrew WLC and 20 native Swete records. Preserved the king’s contribution within native Swete 31:2, source-specific lists and ritual provisions, the Hebrew qere/ketiv distinctions, and heart versus soul at 31:21. The fused conjunction and name in 31:13 keep distinct links, and the punctuation at 31:14 remains visible and nonlexical.
 - Next unfinished translation: **2 Chronicles 32:1**.
+
+### 2 Chronicles 32 integrated
+
+- Separately reviewed 33 Hebrew WLC and 33 native Swete records. Preserved the differences in officials, the gate, the quoted promise, messenger narrative, royal illness and sign, Gihon/Seion, directional wording, and vision/prophecy. WLC 32:21 retains the qere and ketiv separately; the exact trailing Greek control character remains nonlexical.
+- Next unfinished translation: **2 Chronicles 33:1**.
