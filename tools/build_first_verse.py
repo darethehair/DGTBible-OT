@@ -362,6 +362,9 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ("2Chr", 23, 18, None):
         # Rejoin the exact line-break division in this one aorist verb.
         text = re.sub(r"διέ\.\s+στειλεν", "διέστειλεν", text)
+    if (book, chapter, number, paragraph) == ("2Chr", 27, 3, None):
+        # Rejoin the exact divided name in this verse without changing its letters.
+        text = text.replace("αὐτοῦ Ὄπ λα", "αὐτοῦ Ὄπλα")
     for chunk in text.split():
         if (book, chapter, number, paragraph, chunk) == ("2Chr", 24, 25, None, "²⁶καὶ"):
             words.append((None, None, [(" ²⁶", None, None)], None))
