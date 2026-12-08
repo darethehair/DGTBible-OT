@@ -1274,3 +1274,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 29 Hebrew WLC and 29 native Swete records. Kept the woman’s return and appeal differences, the clipped Greek references, the three WLC written/oral readings including the consequential negative (“not”) versus “to him” at 8:10, the two witnesses’ distinct countries and reign lengths, and Swete’s Israel versus Hebrew Jezreel at the end. Neither witness’s wording is used to fill the other.
 - Next unfinished translation: **2 Kings 9:1**.
+
+### 2 Kings 9 integrated
+
+- Separately reviewed all 37 Hebrew WLC and 37 native Swete records. Kept the repeated Hebrew phrasing and clipped Greek lines, the independently named places and different speech forms, the Hebrew company versus Greek dust cloud, the divergent exchanges at the window, and all four Hebrew written/oral readings. Retained the eleventh-year synchronism here and the twelfth-year figure at 8:25 in both witnesses.
+- Next unfinished translation: **2 Kings 10:1**.
