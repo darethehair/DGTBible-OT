@@ -1748,3 +1748,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 11 Hebrew WLC and 11 native Swete Esdras B records. Hebrew Nehemiah 1 maps to native Greek chapter 11, whose original references remain intact. Preserved the different introductory names, both Hebrew written/oral readings, Greek's additional city and plural walls, the independently aligned components of Greek 11:6's fused eyes/your form, and the distinct closing terms cupbearer and eunuch.
 - Next unfinished translation: **Nehemiah 2:1** (Swete Esdras B native 12:1).
+
+### Nehemiah 2 integrated
+
+- Separately reviewed 20 Hebrew WLC and 20 native Swete Esdras B records (Greek chapter 12). Preserved the independently narrated wine service, petition, consort, travel permissions and wall inspection, including the Greek absence of Tobiah at 12:10 and its different spring name and breaking verb. Kept the written form and both oral components with their original paseq at Hebrew 2:13; kept the exact accent annotation outside the running text.
+- Next unfinished translation: **Nehemiah 3:1** (Swete Esdras B native chapter 13).

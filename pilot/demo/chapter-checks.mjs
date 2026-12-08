@@ -6063,6 +6063,39 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(11).layers.direct.text,/a eunuch to the king/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Neh/2/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Neh/2/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Neh/12/"+n);
+        const m=n=>mt(n).layers.direct.text, g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=20;n++) {
+            const passage=correspondence.find(x=>x.mt.includes(mt(n).id));
+            assert.deepEqual(passage.lxx,[gr(n).id]);
+        }
+        assert.match(m(1),/wine before him.*not been sad/);
+        assert.match(g(1),/wine before me.*no one else/);
+        assert.match(m(5),/send me to Judah/);
+        assert.match(g(5),/send him to Iouda/);
+        assert.match(m(6),/royal consort/);
+        assert.match(g(6),/concubine/);
+        assert.match(m(8),/gates of the citadel/);
+        assert.ok(!g(8).includes("citadel"));
+        assert.match(m(10),/Tobiah/);
+        assert.ok(!g(10).includes("Tobia"));
+        assert.match(m(12),/my God.*for Jerusalem/);
+        assert.match(g(12),/God.*with Israel/);
+        assert.match(m(13),/Dragon Spring.*inspecting/);
+        assert.match(g(13),/spring of the figs.*breaking/);
+        const oral=mt(13).readings[0];
+        assert.equal(oral.ketiv.upstream_id,"16pXi");
+        assert.deepEqual(oral.qere.components.map(c=>c.upstream_id),["16Nq4","16rZH"]);
+        assert.match(oral.qere.surface,/ ׀ /);
+        assert.match(m(18),/they said: Let us rise/);
+        assert.match(g(18),/I said: Let us rise/);
+        assert.match(m(19),/they despised us/);
+        assert.match(g(19),/they came against us/);
+        assert.match(g(20),/his pure servants/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
