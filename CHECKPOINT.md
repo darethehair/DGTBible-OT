@@ -1668,3 +1668,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 33 Hebrew WLC and 33 native Swete records. Preserved the differences in officials, the gate, the quoted promise, messenger narrative, royal illness and sign, Gihon/Seion, directional wording, and vision/prophecy. WLC 32:21 retains the qere and ketiv separately; the exact trailing Greek control character remains nonlexical.
 - Next unfinished translation: **2 Chronicles 33:1**.
+
+### 2 Chronicles 33 integrated
+
+- Separately reviewed 25 Hebrew WLC and 24 native Swete records. Kept the combined native Greek 33:6 instead of inventing Greek 33:7, the independent confinement, prayer and burial accounts, and the Hebrew written/oral forms at 33:16. Preserved the exact Greek gap, numeral line division, and nonlexical ¹¹⁹ marker.
+- Next unfinished translation: **2 Chronicles 34:1**.
