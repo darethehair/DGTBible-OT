@@ -1593,3 +1593,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 19 Hebrew WLC and 19 native Swete records. Preserved the distinctive names and official and military lists, WLC oral Shemiramoth, and the differing gifts and animals at Hebrew 17:11 and Greek 17:111. The native Greek label is not changed.
 - Next unfinished translation: **2 Chronicles 18:1**.
+
+### 2 Chronicles 18 integrated
+
+- Separately reviewed 34 Hebrew WLC and 34 native Swete records. Preserved the different words of the king and prophets, the account of Micaiah’s vision and confinement, the two WLC oral readings, and the different wording of the final encounter. Documented the unusually repetitive Greek question at 18:23 without replacing it with the Hebrew.
+- Next unfinished translation: **2 Chronicles 19:1**.

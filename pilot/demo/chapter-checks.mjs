@@ -5326,6 +5326,27 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(12).layers.direct.text,/dwellings.*fortified cities/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Chr/18/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/18/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.match(mt(4).layers.direct.text,/word of Yahweh/);
+        assert.match(gr(4).layers.direct.text,/today the Lord/);
+        assert.match(mt(5).layers.direct.text,/Shall we go/);
+        assert.match(gr(5).layers.direct.text,/Shall I go/);
+        assert.deepEqual(mt(8).readings.map(q=>q.qere.upstream_id),["14RDi"]);
+        assert.match(mt(9).layers.direct.text,/threshing floor/);
+        assert.match(gr(9).layers.direct.text,/open place/);
+        assert.match(mt(18).layers.direct.text,/Therefore listen/);
+        assert.match(gr(18).layers.direct.text,/Not so. Listen/);
+        const spirits=gr(23).layers.direct.text.toLowerCase().match(/spirit/g)||[];
+        assert.equal(spirits.length,3);
+        assert.match(mt(24).layers.direct.text,/when you go/);
+        assert.match(gr(24).layers.direct.text,/he will enter/);
+        assert.deepEqual(mt(33).readings.map(q=>q.qere.upstream_id),["14sbC"]);
+        assert.match(mt(34).layers.direct.text,/battle grew intense/);
+        assert.match(gr(34).layers.direct.text,/battle turned/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
