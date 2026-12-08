@@ -1339,3 +1339,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 26 Hebrew WLC and 26 native Swete records. Preserved the paired written and oral hearing expression, the fused Greek relative/verb, distinct altar, grove, vessel and royal names, the clipped Greek conspirators verse, and the independent Hebrew and Greek burial wordings.
 - Next unfinished translation: **2 Kings 22:1**.
+
+### 2 Kings 22 integrated
+
+- Separately reviewed all 20 Hebrew WLC and 20 native Swete records. Preserved both Hebrew oral readings in 22:5, the Greek eighth-month date, the differing instructions for the money, and Huldah shown as wife or mother in the independent witnesses. Greek gaps and its printed XXIII heading remain distinct from the reading text.
+- Next unfinished translation: **2 Kings 23:1**.
