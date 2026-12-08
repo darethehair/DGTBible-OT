@@ -1628,3 +1628,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 27 Hebrew WLC and 26 native Swete records. Preserved the different names and reactions, the temple repair and collection details, Zechariah/Azarias, and the divergent closing notices. Qere and ketiv remain distinct at 24:25 and 24:27. Swete 24:25 extends through the Hebrew 24:26 material; the attached printed ²⁶ remains nonlexical and the next native Greek verse is 24:26.
 - Next unfinished translation: **2 Chronicles 25:1**.
+
+### 2 Chronicles 25 integrated
+
+- Separately reviewed 28 Hebrew WLC and 28 native Swete records. Retained the difference between the law in Moses’s book and the Greek covenant of the law, the divergent military accounts and prophetic speakers, the shortened native Swete 25:17, and the final Judah/Daueid contrast. The Hebrew qere and ketiv remain distinct. The fused Greek verb and pronoun in 25:9 are shown as in the source and aligned separately.
+- Next unfinished translation: **2 Chronicles 26:1**.

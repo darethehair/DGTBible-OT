@@ -5471,6 +5471,27 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(y.lxx,[gr(26).id]);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/2Chr/25/1")) {
+        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/25/"+n);
+        const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
+        assert.match(mt(1).layers.direct.text,/Jehoaddan/);
+        assert.match(gr(1).layers.direct.text,/Ionaa/);
+        assert.match(mt(4).layers.direct.text,/book of Moses/);
+        assert.match(gr(4).layers.direct.text,/covenant of the law/);
+        assert.match(mt(5).layers.direct.text,/Judah and Benjamin/);
+        assert.match(gr(5).layers.direct.text,/Iouda and Ierousalem/);
+        const fused = gr(9).source_tokens.find(t=>t.surface==="δοῦναίσοι");
+        assert.deepEqual(fused.components.map(c=>c.surface),["δοῦναί","σοι"]);
+        assert.match(gr(15).layers.direct.text,/sent prophets/);
+        assert.match(mt(15).layers.direct.text,/sent a prophet/);
+        assert.equal(mt(17).readings[0].qere.upstream_id,"14tNx");
+        assert.equal(gr(17).layers.direct.text,"And Amaseias took counsel.");
+        assert.match(mt(20).layers.direct.text,/give them.*they sought/);
+        assert.match(gr(20).layers.direct.text,/hand him over.*he sought/);
+        assert.match(mt(28).layers.direct.text,/city of Judah/);
+        assert.match(gr(28).layers.direct.text,/city of Daueid/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
