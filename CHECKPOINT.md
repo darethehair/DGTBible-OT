@@ -1422,3 +1422,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 41 WLC Hebrew and 39 native Swete Greek records across 39 correspondences. Preserved the native Greek two Hebrew-to-one Greek spans at Hebrew 12:4–5 and 12:8–9 and the resulting numbering shift. The printed superscript 8 remains in Greek 12:7 without creating a Greek 12:8 record. Kept all four Hebrew oral readings, the separate forms of Amasai’s speech, the different description of Zebulun, and the different Danite counts.
 - Next unfinished translation: **1 Chronicles 13:1**.
+
+### 1 Chronicles 13 integrated
+
+- Separately reviewed all 14 WLC Hebrew and 14 native Swete Greek records. Kept the different pronouns, place names, drivers, animal and action at the threshing floor, and wording of the final blessing. Retained both exact Greek pieces of “let us send” and the separate occurrences of “there” in Greek 13:10.
+- Next unfinished translation: **1 Chronicles 14:1**.
