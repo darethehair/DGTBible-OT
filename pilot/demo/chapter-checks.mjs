@@ -6750,6 +6750,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(26),/ripe grain.*or like a heap/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Job/6/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/6/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/6/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=30;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.deepEqual([2,21,29].flatMap(n=>mt(n).readings.map(r=>r.qere.upstream_id)),["18jJf","18Env","18zd1"]);
+        assert.match(m(4),/my spirit drinks their poison/);
+        assert.match(g(4),/drinks up my blood/);
+        assert.match(gr(4).source_text,/λαλεῖνἵκεντοῦσί/);
+        assert.equal(gr(4).source_tokens.find(t=>t.surface==="ἵ")?.components.length,0);
+        assert.match(m(6),/juice of mallow/);
+        assert.match(g(6),/empty words/);
+        assert.match(m(9),/cut me off/);
+        assert.match(g(9),/not destroy me completely/);
+        assert.match(m(18),/into the waste/);
+        assert.match(g(18),/became homeless/);
+        assert.equal(gr(23).source_tokens.find(t=>t.surface.trim()==="²³")?.components.length,0);
+        assert.match(m(30),/palate/);
+        assert.match(g(30),/throat/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

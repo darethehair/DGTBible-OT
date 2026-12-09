@@ -1885,3 +1885,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 27 native records per witness. Preserved the independent descriptions of the fool’s dwelling and harvest, sparks versus young vultures, mourners versus the lost, the rescue and war images, and the unique Hebrew covenant with the stones of the field. The two Greek harvest similes and its distinct closing test of Job’s actions remain intact.
 - Next unfinished translation: **Job 6:1**.
+
+### Job 6 integrated
+
+- Separately reviewed 30 native records per witness, preserving three Hebrew written/oral pairs, the independent food and torrent metaphors, the contrasting requests about Job’s end, and the distinct descriptions of the friends. In Swete 6:4 the two discernible words have separate links while the joined display and uncertain intervening mark remain intact. The embedded printed numeral in 6:23 is visible and unlinked.
+- Next unfinished translation: **Job 7:1**.
