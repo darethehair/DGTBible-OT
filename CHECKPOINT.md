@@ -1895,3 +1895,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 21 Hebrew WLC and 20 native Swete records, with one Hebrew written/oral pair. Preserved Job’s different day/night and weaving/speech images, Sheol versus Hades, the Greek release and the Hebrew preference for death, and the distinct burden and ending pronouns. WLC 7:14–15 correspond to the single native Swete 7:14; the Greek underworld name spans one printed line break.
 - Next unfinished translation: **Job 8:1**.
+
+### Job 8 integrated
+
+- Separately reviewed 22 native records per witness. Preserved Bildad’s distinct title, the two accounts of supplication and dwelling, days versus life as a shadow, the papyrus and spider passages, joy versus ruin, and God declining a hand versus a gift. Pinned Greek transcription irregularities remain visible, with contextual readings documented rather than borrowing from Hebrew.
+- Next unfinished translation: **Job 9:1**.
