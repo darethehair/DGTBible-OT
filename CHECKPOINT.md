@@ -1990,3 +1990,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 14 native records per witness and retained all three Hebrew written/oral pairs. Preserved the different addressees of the opening questions, shades versus giants, Rahab versus the sea creature, the pierced serpent versus the dragon killed by command, and the different whisper and drop images. Rare or irregular source forms remain visible and documented.
 - Next unfinished translation: **Job 27:1**.
+
+### Job 27 integrated
+
+- Separately reviewed 23 native records per witness and the Hebrew written/oral pair at 27:15. Preserved Job’s justice being taken versus being judged, his tongue versus his soul, the differing widow clauses, clothing versus gold, the booth versus the spider, and the respective east and scorching winds. The closing shifts in agency and pronoun number remain documented.
+- Next unfinished translation: **Job 28:1**.
