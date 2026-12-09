@@ -187,3 +187,26 @@ for(const book of ['Genesis','Exodus','Leviticus','Numbers','Deuteronomy','Joshu
  assert.ok(pin?.url.includes(independent.referencePin)&&pin.url.endsWith(independent.referenceIds[book]+'.xml'),'Independent source pin mismatch: '+book);
 }
 console.log('Independent Alexandrinus index, provenance, contextual crop and fallback checks passed');
+
+import gap from './alexandrinus-gap-index.mjs';
+import {gapLookup} from './alexandrinus.mjs';
+assert.equal(gap.referencePin,independent.referencePin);
+assert.equal(Object.keys(gap.verses).length,45);
+const existingMas=new Set(bundledIndex.flatMap(p=>Object.keys(p.verses)));
+for(const [key,entries] of Object.entries(gap.verses)){
+ assert.ok(!existingMas.has(key)&&!Object.hasOwn(independent.verses,key));
+ const [book,c,v]=key.split('|');const ref={book,chapter:+c,verse:+v,dgtEligible:true};
+ const result=lookup(ref,independent);
+ assert.equal(result.status,'ok');
+ assert.equal(result.pages[0].metadata.coordinateSource,'dgt-gap');
+ assert.ok(result.pages[0].metadata.approximate);
+ assert.equal(result.pages[0].id,'n'+entries[0][0]);
+ assert.equal(gapLookup({...ref,dgtEligible:false}).length,0);
+ for(const [, ...zones] of entries)for(const [x,y,w,h] of zones)assert.ok(x>=0&&y>=0&&w>0&&h>0&&x+w<=10000&&y+h<=10000);
+}
+assert.equal(lookup({book:'Psalms',chapter:8,verse:1,dgtEligible:true},independent).pages[0].id,'n1080');
+assert.equal(lookup({book:'Psalms',chapter:8,verse:9,dgtEligible:true},independent).pages[0].id,'n1081');
+assert.equal(gapLookup({book:'2 Chronicles',chapter:17,verse:111,dgtEligible:true}).length,0);
+assert.equal(gapLookup({book:'Psalms',chapter:8,verse:1,dgtEligible:true,oldGreek:true}).length,0);
+assert.ok(readFileSync(new URL('../sw.js',import.meta.url),'utf8').includes('alexandrinus-gap-index.mjs'));
+console.log('45 supplemental visually reviewed gap locations; no existing keys replaced');

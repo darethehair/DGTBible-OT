@@ -1,6 +1,7 @@
 import {page,result} from './engine.mjs';
 import {mountViewer} from './viewer.mjs';
 import bundledIndex from './alexandrinus-index.mjs';
+import gapIndex from './alexandrinus-gap-index.mjs';
 import {pageLookup,fullPage} from './alexandrinus-pages.mjs';
 
 const active=new Map();
@@ -14,6 +15,11 @@ export function independentLookup(ref,index){
  if(!Object.hasOwn(index.referenceIds,ref.book))return [];
  const key=ref.book+'|'+ref.chapter+'|'+ref.verse;
  return (index.verses[key]||[]).map(([n,...zones])=>page('n'+n,'https://archive.org/download/codex-alexandrinus/page/n'+n+'.jpg',4096,6144,zones.map(([x,y,w,h])=>({x:x/10000,y:y/10000,w:w/10000,h:h/10000})),{coordinateMethod:'DGTBible alignment · experimental contextual crop',coordinateSource:'dgt',approximate:true,unverifiedAssociation:true}));
+}
+export function gapLookup(ref){
+ if(ref.oldGreek||ref.dgtEligible!==true)return [];
+ const key=ref.book+'|'+ref.chapter+'|'+ref.verse;
+ return (gapIndex.verses[key]||[]).map(([n,...zones])=>page('n'+n,'https://archive.org/download/codex-alexandrinus/page/n'+n+'.jpg',4096,6144,zones.map(([x,y,w,h])=>({x:x/10000,y:y/10000,w:w/10000,h:h/10000})),{coordinateMethod:gapIndex.manual.includes(key)?'DGTBible gap recovery · manually located contextual crop':'DGTBible gap recovery · visually reviewed contextual crop',coordinateSource:'dgt-gap',approximate:true,unverifiedAssociation:true}));
 }
 function overlaps(a,b){return a.id===b.id&&a.regions.some(r=>b.regions.some(s=>Math.min(r.x+r.w,s.x+s.w)>Math.max(r.x,s.x)&&Math.min(r.y+r.h,s.y+s.h)>Math.max(r.y,s.y)))}
 
@@ -62,6 +68,7 @@ export function lookup(ref,independentIndex){
  const located=indexed.filter(p=>p.id!=='n152');
  const fallback=indexed.filter(p=>p.id==='n152').map(p=>fullPage(p.id,p.width,p.height,'Masoretica HTR page association'));
  const independent=independentLookup(ref,independentIndex);
+ const recovered=(!indexed.length&&!independent.length)?gapLookup(ref):[];
  // Existing HTR zones remain preferred. Never treat overlap as verified accuracy.
  const annotated=located.map(p=>{
   if(!independent.length)return p;
@@ -70,7 +77,7 @@ export function lookup(ref,independentIndex){
  });
  // Use independent contextual crops before unverified whole-page fallbacks,
  // especially n152, where original HTR verse associations are quarantined.
- const selected=annotated.length?annotated.concat(fallback.filter(p=>!independent.some(q=>q.id===p.id))):independent.length?independent:[...fallback,...pageLookup(ref)];
+ const selected=annotated.length?annotated.concat(fallback.filter(p=>!independent.some(q=>q.id===p.id))):independent.length?independent:recovered.length?recovered:[...fallback,...pageLookup(ref)];
  const unique=[...new Map(selected.map(p=>[p.id,p])).values()];
  return result(unique.sort((a,b)=>Number(a.id.slice(1))-Number(b.id.slice(1))));
 }
