@@ -8248,6 +8248,35 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/29/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/29/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/28/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=11;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(JSON.stringify(gr(1).notes),/departure of the tent/);
+        assert.doesNotMatch(m(1),/rams/);
+        assert.match(g(1),/sons of rams/);
+        assert.match(m(2),/splendor of holiness/);
+        assert.match(g(2),/holy court/);
+        assert.match(m(6),/Lebanon and Sirion/);
+        assert.match(g(6),/and the beloved/);
+        assert.match(m(9),/does give birth/);
+        assert.match(g(9),/prepares deer/);
+        assert.match(m(10),/sat enthroned at the flood/);
+        assert.match(g(10),/will settle the flood/);
+        for(const [v,source] of [[mt(4),"קול"],[gr(4),"φωνη"]]) {
+            const norm=s=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
+            const repeated=v.source_tokens.flatMap(t=>t.components).filter(t=>norm(t.surface)===source);
+            const links=v.layers.direct.tokens.filter(t=>t.surface==="voice");
+            assert.equal(repeated.length,2);
+            assert.equal(links.length,2);
+            for(const [i,t] of links.entries()) {
+                const active=highlight(v,t.id);
+                assert.deepEqual(repeated.map(x=>active.has(x.id)),repeated.map((_,j)=>i===j));
+            }
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
