@@ -58,7 +58,13 @@ def chapter_refs(source_cache, artifacts, book, chapter, corpus):
     if node is None:
         return []
     refs = []
-    for verse in node.findall("./{*}div[@subtype='verse']"):
+    nodes = node.findall("./{*}div[@subtype='verse']")
+    if (book, chapter) == ("Ps", 129):
+        nested = node.findall("./{*}div[@subtype='verse'][@n='3']/{*}div[@subtype='verse']")
+        if [v.get("n") for v in nodes] != ["1", "2", "3"] or [v.get("n") for v in nested] != ["4", "5", "6", "7", "8"]:
+            raise ValueError("Unexpected Swete Psalm 129:1–8 inventory")
+        nodes += nested
+    for verse in nodes:
         label = f"{chapter}:{verse.get('n')}"
         if book == "Esth":
             # Scope follows the numbered text through 9 and the native lettered conclusion at 10.

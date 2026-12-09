@@ -2074,3 +2074,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Whole-book coverage: 42 chapters, 1,070 Hebrew WLC records and 1,077 native Swete records, each present and mapped exactly once. The normal chapter gate, source hashes, repeat-build determinism, full highlighting and structural audit protect earlier records and the Genesis baseline. This is not formal certification.
 - Next unfinished translation: **Psalms 1:1**.
+
+### Psalms 1 integrated
+
+- Separately reviewed six native records per witness with independent wording and occurrences. Kept the three distinct negations, the contrast between scoffers and pestilent people, withering and falling leaves, and the repeated Greek “not so” and face of the earth. Psalm 1 in Swete retains the mixed-script opening word and excludes its marginal witness siglum from running text. Pinned both digital editions and documented independent native numbering and the scope of Psalm 151.
+- Next unfinished translation: **Psalms 2:1**.
