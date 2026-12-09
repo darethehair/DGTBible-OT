@@ -2414,3 +2414,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 36 native records in each witness. The notes preserve the desert plains versus the west, the Hebrew women announcing the news, Bashan versus the Greek mountain imagery, Benjamin ruling versus being in a trance, and the different constructions for the rider later in the psalm. Both witnesses keep “took gifts.”
 - Next unfinished translation: **Psalms 69:1**.
+
+### Psalms 69 integrated
+
+- Separately reviewed 37 native records in each witness. The notes preserve the lilies heading versus those who will be changed, differing tenses for consuming zeal, the shorter Greek appeal, the native position of the recompense clause, and Judah’s cities with active versus passive building.
+- Next unfinished translation: **Psalms 70:1**.
