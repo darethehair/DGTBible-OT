@@ -112,11 +112,12 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
               and element.tag.endswith("}note") and element.get("n") == "8"
               and (element.text or "").strip() == "Inverted nun in the text."):
             continue  # Retain the following inverted-nun segment, not its annotation.
-        elif (book == "Job" and chapter == 38 and element.tag.endswith("}note") and not list(element)
-              and (number, element.get("n"), (element.text or "").strip()) in {
-                  (1, "M", "Marks a word with a final consonant that is a medial (not a final) form."),
-                  (13, "7", "Suspended letter(s). Shown as suspended letters without a superscript note number."),
-                  (15, "7", "Suspended letter(s). Shown as suspended letters without a superscript note number."),
+        elif (book == "Job" and element.tag.endswith("}note") and not list(element)
+              and (chapter, number, element.get("n"), (element.text or "").strip()) in {
+                  (38, 1, "M", "Marks a word with a final consonant that is a medial (not a final) form."),
+                  (40, 6, "M", "Marks a word with a final consonant that is a medial (not a final) form."),
+                  (38, 13, "7", "Suspended letter(s). Shown as suspended letters without a superscript note number."),
+                  (38, 15, "7", "Suspended letter(s). Shown as suspended letters without a superscript note number."),
               }):
             continue  # The medial form and suspended letters remain in the exact running text.
         elif ((book, chapter, number) == ("Judg", 18, 30) and element.tag.endswith("}note")
@@ -482,6 +483,8 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         text = re.sub(r"ᾅ\s+δην", "ᾅδην", text)
     if (book, chapter, number, paragraph) == ("Job", 21, 25, None):
         text = text.replace("οὐφαγὼν", "οὐ φαγὼν")
+    if (book, chapter, number, paragraph) == ("Job", 40, 15, None):
+        text = re.sub(r"τετρά-\s+ποσιν", "τετράποσιν", text)
     if (book, chapter, number, paragraph) == ("Job", 38, 34, None):
         text = re.sub(r"ὑπακούσε-\s+ταί", "ὑπακούσεταί", text)
     if (book, chapter, number, paragraph) == ("Job", 38, 36, None):
@@ -994,18 +997,21 @@ def import_mt_readings(cache, book, chapter, number):
             if [w.get("id") for w in oral] != ["11k9N", "111M5"]:
                 raise ValueError("Unexpected WLC 1 Kings 17:15 paired reading")
             alternate = oral[{"11fjn": 0, "11CTb": 1}[original.get("id")]]
-        elif note is None and (book, chapter, number) == ("Job", 38, 1):
-            # The paired written phrase has a separator between the two oral forms only.
-            ketiv_ids = ["18rDJ", "18ZbD"]
-            shared = next(n for n in notes if n.findtext("./{*}catchWord") == "מנ ה/סערה")
+        elif note is None and book == "Job" and (chapter, number) in {(38, 1), (40, 6)}:
+            # Each paired storm phrase has an oral-only separator. Job 40 lacks the article.
+            ketiv_text, ketiv_ids, qere_ids = {
+                (38, 1): ("מנ ה/סערה", ["18rDJ", "18ZbD"], ["18pe5", "18Gfh"]),
+                (40, 6): ("מנ סערה", ["187qo", "18htN"], ["189N7", "18vNp"]),
+            }[(chapter, number)]
+            shared = next(n for n in notes if n.findtext("./{*}catchWord") == ketiv_text)
             written = entry.findall("./{*}w[@type='x-ketiv']")
             oral_group = shared.find("./{*}rdg[@type='x-qere']")
             oral = oral_group.findall("./{*}w")
             if ([w.get("id") for w in written] != ketiv_ids
-                    or [w.get("id") for w in oral] != ["18pe5", "18Gfh"]
-                    or " ".join(w.text for w in written) != shared.findtext("./{*}catchWord")
+                    or [w.get("id") for w in oral] != qere_ids
+                    or " ".join(w.text for w in written) != ketiv_text
                     or oral_group.findtext("./{*}seg[@type='x-paseq']") != "׀"):
-                raise ValueError("Unexpected WLC Job 38:1 grouped reading")
+                raise ValueError(f"Unexpected WLC Job {chapter}:{number} grouped reading")
             if original.get("id") == ketiv_ids[0]:
                 ketiv, qere = ([reading_form(w) for w in words] for words in (written, oral))
                 def wrap(components, separator):
@@ -1014,7 +1020,7 @@ def import_mt_readings(cache, book, chapter, number):
                                 language="hbo", components=components)
                 readings.append(dict(display="ketiv", ketiv=wrap(ketiv, " "), qere=wrap(qere, " ׀ ")))
             elif original.get("id") != ketiv_ids[1]:
-                raise ValueError("Unexpected additional WLC Job 38:1 ketiv")
+                raise ValueError(f"Unexpected additional WLC Job {chapter}:{number} ketiv")
             continue
         elif note is None and (book, chapter, number) == ("Job", 38, 12):
             shared = next(n for n in notes if n.findtext("./{*}catchWord") == "ידעתה שחר")
