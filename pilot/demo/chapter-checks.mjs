@@ -8406,6 +8406,33 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(27),/those wanting the peace of his servant/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/36/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/36/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/35/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=13;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[6,7].includes(n)?[gr(6).id,gr(7).id]:[gr(n).id]);
+        assert.deepEqual(findMappingForMT(mt(6).id).mt,[mt(6).id,mt(7).id]);
+        assert.equal(findMappingForMT(mt(6).id).relation,"span");
+        assert.match(m(2),/the midst of my heart/);
+        assert.match(g(2),/in himself in order to sin/);
+        assert.match(m(6),/faithfulness reaches as far as clouds/);
+        assert.doesNotMatch(g(6),/clouds/);
+        assert.match(g(7),/truth reaches as far as the clouds/);
+        assert.match(m(8),/precious is your steadfast kindness/);
+        assert.match(g(8),/you have multiplied your mercy/);
+        for(const [v,sources] of [[mt(10),["אור","אור"]],[gr(10),["φωτι","φως"]]]) {
+            const norm=s=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
+            const repeated=v.source_tokens.flatMap(t=>t.components).filter(t=>sources.includes(norm(t.surface)));
+            const links=v.layers.direct.tokens.filter(t=>t.surface==="light");
+            assert.equal(repeated.length,2);
+            assert.equal(links.length,2);
+            for(const [i,t] of links.entries()) {
+                const active=highlight(v,t.id);
+                assert.deepEqual(repeated.map(x=>active.has(x.id)),repeated.map((_,j)=>i===j));
+            }
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
