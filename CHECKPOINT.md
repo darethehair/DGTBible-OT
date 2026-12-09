@@ -2349,3 +2349,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 24 Hebrew and 23 Swete records. Hebrew 55:6 remains unmatched because the corresponding text occurs only in the Swete apparatus, not a native Greek record. Kept the Greek dangling conjunction, the paired span through the inner-city catalogue, sweet counsel versus sweet foods, written desolations versus the two-word oral reading, and the distinct images of smooth words.
 - Next unfinished translation: **Psalms 56:1**.
+
+### Psalms 56 integrated
+
+- Separately reviewed 14 records per witness. Preserved the distinct David headings, the native verse span and opposite grammatical persons in the fear clause, the written and oral forms of hiding, and the contrasts between his word and my words, the skin bottle and the promise, and walking versus being pleasing before God.
+- Next unfinished translation: **Psalms 57:1**.
