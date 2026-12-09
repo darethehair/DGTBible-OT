@@ -7195,6 +7195,26 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(6),/a human is decay/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Job/26/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/26/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/26/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=14;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.deepEqual([12,14].flatMap(n=>mt(n).readings.map(r=>r.qere.upstream_id)),["18EUu","18jpx","18hwb"]);
+        assert.match(m(2),/without strength/);
+        assert.match(g(2),/has great strength/);
+        assert.match(m(5),/shades tremble/);
+        assert.match(g(5),/giants be brought to birth/);
+        assert.match(m(6),/Sheol is naked.*Abaddon/);
+        assert.match(g(6),/Hades is naked.*destruction/);
+        assert.match(m(12),/crushed Rahab/);
+        assert.match(g(12),/sea creature has been laid low/);
+        assert.match(m(13),/pierced the fleeing serpent/);
+        assert.match(g(13),/killed a rebellious dragon/);
+        assert.match(m(14),/whisper of a word/);
+        assert.match(g(14),/drop of a word/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
