@@ -2050,3 +2050,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 41 native Hebrew and 41 native Greek records. Kept the grouped written/oral storm wording and oral separator at WLC 38:1, both pairs at 38:12, the raven's young at 38:41, and the full running words with suspended ayin at 38:13 and 38:15. Preserved the Greek clouds, angels, speaking creature, south wind, embroidery and dragons independently. Rejoined only the exact pinned Greek typesetting divisions in the words at Swete 38:34 and 38:36.
 - Next unfinished translation: **Job 39:1**.
+
+### Job 39 integrated
+
+- Separately reviewed 30 native records per witness, including the three WLC written/oral pairs. Preserved the independent animal names, the driver and tax collector, the Hebrew wild ox and Greek one-horned animal, and the different images of the horse. Native Greek 39:27–28 carries the vulture clause across two records and preserves the inline printed (28) without making it a word or a new record. Native Greek 39:31–35 belongs with Hebrew Job 40:1–5 and will be included in that chapter's batch.
+- Next unfinished translation: **Job 40:1**.

@@ -7474,6 +7474,27 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(39),/souls of dragons/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Job/39/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/39/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/39/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=30;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,
+            n===27||n===28?[gr(27).id,gr(28).id]:[gr(n).id]);
+        assert.deepEqual([12,26,30].flatMap(n=>mt(n).readings.map(r=>r.qere.upstream_id)),
+                         ["18kyK","18upQ","18dNA"]);
+        assert.match(gr(27).source_text,/\(28\)καθεσθεὶς/u);
+        assert.ok(gr(27).source_tokens.some(t=>t.surface.trim()==="(28)"&&!t.components.length));
+        assert.match(m(7),/shouts of a driver/);
+        assert.match(g(7),/reproach of a tax collector/);
+        assert.match(m(9),/wild ox/);
+        assert.match(g(9),/one-horned animal/);
+        assert.match(m(19),/with a mane/);
+        assert.match(g(19),/with fear/);
+        assert.match(m(20),/leap like a locust/);
+        assert.match(g(20),/full armor/);
+        assert.match(g(27),/a vulture perched/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

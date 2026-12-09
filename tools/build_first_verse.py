@@ -495,6 +495,9 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ("Job", 32, 3, None):
         text = re.sub(r"ἠδυνή-?\s+θησαν", "ἠδυνήθησαν", text)
     for chunk in text.split():
+        if (book, chapter, number, paragraph, chunk) == ("Job", 39, 27, None, "(28)καθεσθεὶς"):
+            words.append((None, None, [(" (28)", None, None)], None))
+            chunk = chunk[len("(28)"):]
         if (book, chapter, number, paragraph, chunk) in {
             ("Job", 36, "28a", None, "ᵃ"), ("Job", 36, "28b", None, "ὶ"),
         }:
@@ -779,6 +782,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith(" ³"))
             and not ((book, chapter, number, surface) == ("2Chr", 24, 25, "καὶ")
                      and source_text.endswith(" ²⁶"))
+            and not ((book, chapter, number, surface) == ("Job", 39, 27, "καθεσθεὶς")
+                     and source_text.endswith(" (28)"))
             and not ((book, chapter, number, surface) == ("Job", 36, 26, "ἀριθμὸς")
                      and source_text.endswith("γνωσόμεθα"))
             and not ((book, chapter, number, surface) == ("Job", 36, "28b", "ἐπὶ")
