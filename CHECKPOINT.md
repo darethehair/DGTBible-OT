@@ -2244,3 +2244,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 23 records per witness, including both headings with Abimelech. Preserved fears or sojournings, the different addressees in verse 6, young lions or the rich, Hebrew singular versus Greek plural bones, and the contrasting death clauses. Retained and noted the unusual Greek forms in verses 19 and 21.
 - Next unfinished translation: **Psalms 35:1**.
+
+### Psalms 35 integrated
+
+- Separately reviewed 28 records per witness. Preserved the distinct shield and weapon terms, chaff or dust, sickness or harassment, the contrasting peace clauses, and the independently phrased final appeal. A narrow Swete 34:3 importer rule separates the words at the pinned middle dot without altering the displayed source text.
+- Next unfinished translation: **Psalms 36:1**.

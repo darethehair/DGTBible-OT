@@ -8384,6 +8384,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(22),/^Death of sinners is evil/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/35/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/35/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/34/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=28;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(JSON.stringify(gr(1).notes),/Τῷ Δαυείδ.*For David/);
+        assert.match(m(3),/draw out a spear/);
+        assert.match(g(3),/Draw out a sword/);
+        assert.match(gr(3).source_text,/τῶν·καταδιωκοντων/);
+        assert.ok(gr(3).source_tokens.some(t=>t.surface==="καταδιωκοντων"));
+        assert.match(m(5),/like chaff/);
+        assert.match(g(5),/like dust/);
+        assert.match(m(13),/when they were ill/);
+        assert.match(g(13),/when they were troubling me/);
+        assert.match(m(20),/they do not speak peace/);
+        assert.match(g(20),/they spoke peaceful things to me/);
+        assert.match(gr(26).source_text,/κακοῖςκοῖς/);
+        assert.match(g(26),/my misfortunes/);
+        assert.match(m(27),/delighting in the well-being of his servant/);
+        assert.match(g(27),/those wanting the peace of his servant/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
