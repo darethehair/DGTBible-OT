@@ -7030,6 +7030,43 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(19),/others will live in what was his/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Job/19/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/19/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/19/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=29;n++){
+            const refs=n===4?[4,"4a"]:n===16||n===17?[16,17]:n===25||n===26?[25,26]:[n];
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,refs.map(r=>gr(r).id));
+        }
+        for(const [n,mark] of [[1,"῾"],[1,"᾿"],["4a","a"],[17,"17"],[26,"⁶"]])
+            assert.equal(gr(n).source_tokens.find(t=>t.surface.trim()===mark)?.components.length,0);
+        assert.deepEqual(mt(29).readings.map(r=>r.qere.upstream_id),["18Exz"]);
+        for(const v of [mt(21),gr(21)]){
+            const norm=s=>s.normalize("NFD").replace(/\p{M}/gu,"");
+            const verbs=v.source_tokens.flatMap(t=>t.components)
+                .filter(c=>["חנ","ελεησατε"].includes(norm(c.surface)));
+            const words=v.layers.direct.tokens.filter(t=>t.surface==="mercy");
+            assert.equal(verbs.length,2);
+            assert.equal(words.length,2);
+            for(const [i,word] of words.entries()){
+                const active=highlight(v,word.id);
+                assert.ok(active.has(verbs[i].id));
+                assert.ok(!active.has(verbs[1-i].id));
+            }
+        }
+        assert.match(m(3),/ten times/);
+        assert.match(g(3),/the Lord made me thus/);
+        assert.match(m(20),/skin of my teeth/);
+        assert.doesNotMatch(g(20),/skin of my teeth/);
+        assert.match(m(25),/my redeemer lives.*stand upon the dust/);
+        assert.match(g(25),/deliver me is everlasting/);
+        assert.match(m(26),/from my flesh I will see God/);
+        assert.match(g(26),/raise my skin/);
+        assert.doesNotMatch(g(26),/see God/);
+        assert.match(m(29),/there is judgment/);
+        assert.match(g(29),/where their substance is/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

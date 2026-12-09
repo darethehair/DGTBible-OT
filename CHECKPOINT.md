@@ -1950,3 +1950,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 21 native records per witness. Preserved the distinct questions about the earth, the two portrayals of entrapment, the firstborn of death versus death itself, the king of terrors versus the royal charge, and the Hebrew negation versus the Greek positive statement about a name abroad. Rare or irregular forms are retained and discussed rather than harmonized.
 - Next unfinished translation: **Job 19:1**.
+
+### Job 19 integrated
+
+- Separately reviewed 29 Hebrew and 30 Greek native records, including the independent Greek 19:4a and the Hebrew written/oral pair at 19:29. Kept the overlap at 19:16–17 and 19:25–26 without altering verse numbering. Preserved the Hebrew living redeemer, standing on dust and seeing God from the flesh, as distinct from the Greek everlasting deliverer and the wish about Job’s skin. The repeated calls for mercy have distinct occurrence links in both witnesses. Detached marks and internal printed numerals remain visible and unlinked.
+- Next unfinished translation: **Job 20:1**.
