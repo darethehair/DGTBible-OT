@@ -8219,6 +8219,35 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/28/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/28/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/27/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=9;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(JSON.stringify(gr(1).notes),/Τοῦ Δαυείδ.*Of David/);
+        assert.match(m(1),/my rock, do not be deaf/);
+        assert.match(g(1),/my God, do not be silent/);
+        assert.match(m(2),/holy inner sanctuary/);
+        assert.match(g(2),/holy temple/);
+        assert.doesNotMatch(m(3),/destroy me/);
+        assert.match(g(3),/do not destroy me/);
+        assert.match(m(5),/he will tear them down/);
+        assert.match(g(5),/you will tear them down/);
+        assert.match(m(7),/my heart exulted.*with my song/);
+        assert.match(g(7),/my flesh flourished.*of my own will/);
+        assert.match(m(8),/strength for them/);
+        assert.match(g(8),/stronghold of his people/);
+        const v=gr(1);
+        const repeated=v.source_tokens.flatMap(t=>t.components).filter(t=>t.surface.normalize("NFD").replace(/\p{M}/gu,"")==="παρασιωπησης");
+        const links=v.layers.direct.tokens.filter(t=>t.surface==="silent");
+        assert.equal(repeated.length,2);
+        assert.equal(links.length,2);
+        for(const [i,t] of links.entries()) {
+            const active=highlight(v,t.id);
+            assert.deepEqual(repeated.map(x=>active.has(x.id)),repeated.map((_,j)=>i===j));
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
