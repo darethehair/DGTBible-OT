@@ -6633,6 +6633,31 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(3),/succeeded the king/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Job/1/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/1/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/1/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=22;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.deepEqual([4,10,21].flatMap(n=>mt(n).readings.map(r=>r.qere.upstream_id)),["18wM5","18J9J","182tS"]);
+        assert.match(m(1),/Uz/);
+        assert.match(g(1),/Ausitis/);
+        assert.match(m(5),/burnt offerings.*cursed God/);
+        assert.match(g(5),/one calf for sin/);
+        assert.match(m(6),/sons of God.*the accuser/);
+        assert.match(g(6),/angels of God.*the slanderer/);
+        assert.match(m(15),/Sheba/);
+        assert.doesNotMatch(g(15),/Sheba/);
+        assert.match(m(17),/Chaldeans/);
+        assert.match(g(17),/horsemen/);
+        assert.ok(gr(17).source_tokens.some(t=>t.surface==="γ" && t.morphology==="NUM.INDECL"));
+        assert.match(m(19),/wilderness/);
+        assert.doesNotMatch(g(19),/wilderness/);
+        assert.match(gr(19).source_text,/ἐκ τῆς ὲτελεύτηησαν/);
+        assert.match(g(21),/As it seemed good to the Lord/);
+        assert.doesNotMatch(m(21),/seemed good/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
