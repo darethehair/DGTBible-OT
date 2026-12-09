@@ -8649,6 +8649,23 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(g(12),/Interlude/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/47/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/47/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/46/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=10;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(gr(2).source_text,/^ΙΙάντα/);
+        assert.match(m(5),/our inheritance/);
+        assert.match(g(5),/his inheritance/);
+        for(const v of [mt(7),gr(7)]) assert.equal((v.layers.direct.text.match(/sing praises/gi)??[]).length,4);
+        assert.match(m(8),/sing a maskil/);
+        assert.match(g(8),/sing praises with understanding/);
+        assert.match(m(10),/the shields of the earth belong to God/);
+        assert.match(g(10),/the mighty ones of the earth are God’s/);
+        assert.match(m(10),/He is greatly exalted/);
+        assert.match(g(10),/they were greatly exalted/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
