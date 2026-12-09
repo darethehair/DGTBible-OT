@@ -8166,6 +8166,27 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(22).layers.literal.text,/Israel/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/26/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/26/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/25/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=12;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(JSON.stringify(gr(1).notes),/Τοῦ Δαυείδ.*Of David/);
+        assert.deepEqual(mt(2).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["19VL7","196Zy"]]);
+        assert.match(m(2),/refine my kidneys and my heart/);
+        assert.match(g(2),/try my kidneys and my heart by fire/);
+        assert.match(m(6),/wash my hands in innocence/);
+        assert.match(g(6),/wash my hands among the innocent/);
+        assert.match(m(7),/To proclaim/);
+        assert.match(g(7),/To hear a voice of praise/);
+        assert.match(m(8),/the dwelling of your house/);
+        assert.match(g(8),/the beauty of your house/);
+        assert.match(m(10),/full of bribes/);
+        assert.match(g(10),/filled with gifts/);
+        assert.match(m(11),/I will walk/);
+        assert.match(g(11),/I walked/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
