@@ -7495,6 +7495,30 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(27),/a vulture perched/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Job/40/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/40/"+n);
+        const gr=(c,n)=>verses.find(v=>v.id==="lxx/swete/Job/"+c+"/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n<=5?39:40,n<=5?n+30:n-5).layers.direct.text;
+        for(let n=1;n<=32;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,
+            [gr(n<=5?39:40,n<=5?n+30:n-5).id]);
+        const paired=mt(6).readings[0];
+        assert.deepEqual(paired.ketiv.components.map(r=>r.upstream_id),["187qo","18htN"]);
+        assert.deepEqual(paired.qere.components.map(r=>r.upstream_id),["189N7","18vNp"]);
+        assert.match(paired.qere.surface,/ ׀ /);
+        assert.deepEqual(mt(17).readings.map(r=>r.qere.upstream_id),["18SUy"]);
+        assert.match(g(4),/Why am I still judged/);
+        assert.match(m(6),/from a whirlwind/);
+        assert.match(g(6),/from the cloud/);
+        assert.match(m(11),/outbursts of your anger/);
+        assert.match(g(11),/send out messengers in anger/);
+        assert.match(m(15),/Behemoth/);
+        assert.match(g(15),/wild beasts/);
+        assert.match(g(20),/four-footed creatures in Tartarus/);
+        assert.ok(gr(40,15).source_tokens.some(t=>t.surface==="τετράποσιν"&&t.components.length===1));
+        assert.match(m(25),/its tongue with a cord/);
+        assert.match(g(25),/a muzzle around its nose/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
