@@ -2394,3 +2394,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 11 Hebrew and 10 Greek records. Translation notes identify the apparatus-only parallel to Hebrew 64:3, the Hebrew arrow versus Greek bow, the change of person in the searching line, and the distinct descriptions of God's action and the wounds.
 - Next unfinished translation: **Psalms 65:1**.
+
+### Psalms 65 integrated
+
+- Separately reviewed 14 native records in each witness. Verse notes preserve silence versus fitting praise, a title for the hearer of prayer versus an imperative with an explicit possessive, stilling versus stirring the sea, and the different subjects of the clothing image.
+- Next unfinished translation: **Psalms 66:1**.

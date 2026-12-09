@@ -9018,6 +9018,21 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(1).source_text,/^Bἰς/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/65/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/65/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/64/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=14;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(m(3),/hearer of prayer/);
+        assert.match(g(3),/Hear my prayer/);
+        assert.ok(mt(3).notes.some(x=>x.includes("first-person possessive")));
+        assert.ok(gr(3).notes.some(x=>x.includes("imperative")));
+        assert.match(m(8),/Stilling the roar of the seas/);
+        assert.match(g(8),/stirring up the water of the sea/);
+        assert.match(m(14),/pastures clothe themselves with the flock/);
+        assert.match(g(14),/rams of the flocks put on clothing/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
