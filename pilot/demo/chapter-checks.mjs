@@ -8187,6 +8187,38 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(11),/I walked/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/27/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/27/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/26/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=14;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(JSON.stringify(gr(1).notes),/before he was anointed/);
+        assert.match(m(1),/my light and my salvation/);
+        assert.match(g(1),/my light and my savior/);
+        assert.match(m(5),/he will conceal me/);
+        assert.match(g(5),/he hid me/);
+        assert.match(m(8),/Seek my face/);
+        assert.match(g(8),/I sought out your face/);
+        assert.match(m(10),/Yahweh will take me in/);
+        assert.match(g(10),/the Lord took me in/);
+        assert.match(m(12),/one breathing violence/);
+        assert.match(g(12),/injustice lied to itself/);
+        assert.match(m(13),/^Unless I believed.*…$/);
+        assert.match(g(13),/^I will believe/);
+        assert.ok(mt(13).source_text.includes("\u05c4"));
+        for (const [v,source] of [[mt(14),"קוה"],[gr(14),"υπομεινον"]]) {
+            const norm=s=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
+            const repeated=v.source_tokens.flatMap(t=>t.components).filter(t=>norm(t.surface)===source);
+            const links=v.layers.direct.tokens.filter(t=>t.surface.toLowerCase()==="wait");
+            assert.equal(repeated.length,2);
+            assert.equal(links.length,2);
+            for(const [i,t] of links.entries()) {
+                const active=highlight(v,t.id);
+                assert.deepEqual(repeated.map(x=>active.has(x.id)),repeated.map((_,j)=>i===j));
+            }
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

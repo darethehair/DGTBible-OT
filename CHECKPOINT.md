@@ -2204,3 +2204,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed twelve records per witness, with native Swete Psalm 25 and its unnumbered David heading. Retained the Hebrew written and oral imperative, the different images of innocence, proclaiming or hearing praise, dwelling or beauty, bribes or gifts, and the independent verb tenses.
 - Next unfinished translation: **Psalms 27:1**.
+
+### Psalms 27 integrated
+
+- Separately reviewed fourteen records per witness, with native Swete Psalm 26 and its unnumbered “before he was anointed” heading. Preserved salvation or savior, the independent tense and pronoun shifts, the marked incomplete Hebrew conditional and complete Greek statement, and both distinct “wait” occurrences in each witness.
+- Next unfinished translation: **Psalms 28:1**.
