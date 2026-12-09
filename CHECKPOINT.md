@@ -2124,3 +2124,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 18 Hebrew and 18 native Swete records. Hebrew Psalm 10 is native Greek 9:22–39, with a correspondence span at Hebrew 10:3–4 because the provocation crosses the Greek record boundary. Preserved all four WLC written/oral entries, including both oral words for the written form in 10:10, the courtyards versus rich people, and the different positions of the poor and the closing verbs.
 - Next unfinished translation: **Psalms 11:1**.
+
+### Psalms 11 integrated
+
+- Separately reviewed seven native records per witness. Hebrew Psalm 11 is native Swete Psalm 10. Preserved the opening Hebrew written/oral imperatives, mountain versus mountains and bird versus sparrow, bowstring and quiver, the different grammatical subjects of hating, and the contrast between beholding God's face and his face seeing uprightness.
+- Next unfinished translation: **Psalms 12:1**.
