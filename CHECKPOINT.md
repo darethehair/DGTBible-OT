@@ -2374,3 +2374,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 14 records per witness. Retained the native span across the headings, the different geographic wording and objects in the narrative, the banner raised because of truth versus a sign for fleeing from a bow, both Hebrew forms of the answer petition, and the contrast between Moab as a washing basin and a cauldron of hope.
 - Next unfinished translation: **Psalms 61:1**.
+
+### Psalms 61 integrated
+
+- Separately reviewed nine records per witness. Preserved the Hebrew plea to be led onto a higher rock versus the Greek account of being raised, the different positioning of the interlude, vows versus prayers, and the Hebrew appointing of guardians versus the Greek question about seeking.
+- Next unfinished translation: **Psalms 62:1**.
