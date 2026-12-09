@@ -7365,6 +7365,29 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(31),/I want you to be justified/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Job/34/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/34/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/34/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=37;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,
+            n===31||n===32?[gr(31).id,gr(32).id]:[gr(n).id]);
+        assert.equal(gr(1).source_tokens.find(t=>t.surface.trim()==="῾")?.components.length,0);
+        assert.match(m(3),/a palate tastes/);
+        assert.match(g(3),/a throat tastes/);
+        assert.match(m(6),/arrow wound is incurable/);
+        assert.match(g(6),/arrow is violent/);
+        assert.match(m(12),/God does not act wickedly/);
+        assert.match(g(12),/do you think the Lord will do wrong things/);
+        assert.match(m(17),/one who hates judgment govern/);
+        assert.match(g(17),/hating lawless things/);
+        assert.match(m(20),/at midnight/);
+        assert.match(g(20),/will turn out in vain/);
+        assert.match(gr(31).source_text,/ἐνεχυράσωἄνευ/);
+        assert.ok(gr(31).source_tokens.some(t=>t.surface==="ἄνευ"&&t.components.length===1));
+        assert.match(m(35),/speaks without knowledge/);
+        assert.match(g(35),/spoke without understanding/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
