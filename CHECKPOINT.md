@@ -1773,3 +1773,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 19 Hebrew WLC and 19 native Swete Esdras B records (Greek chapter 16). Kept the witnesses’ differing counts and conclusions in the invitation, the reported accusation, the imperative versus reported strengthening, and the temple account. Preserved the Greek prophet/priests wording, Hebrew prophetess/prophets, and the distinct month names for the wall’s completion.
 - Next unfinished translation: **Nehemiah 7:1** (Swete Esdras B native chapter 17).
+
+### Nehemiah 7 integrated
+
+- Separately reviewed 72 Hebrew WLC and 70 native Swete Esdras B records. Kept independent roster names and counts, two Hebrew written/oral pairs, and the missing Greek roster entries corresponding to Hebrew 7:26–27. Preserved Swete's out-of-sequence native 17:79 for its own donkey total and the resulting offset in 17:70–73. The Hebrew seventh-month clause is at the end of 7:72; its Greek counterpart opens native 18:1 with the assembly.
+- Next unfinished translation: **Nehemiah 8:1** (Swete Esdras B native 18:1).

@@ -141,7 +141,7 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                   ("p", "We read punctuation in L differently from BHS."),
               }):
             continue  # Exact punctuation annotations are outside the running Aramaic.
-        elif ((book, chapter, number) in {("Ezra", 1, 8), ("Ezra", 4, 7), ("Ezra", 6, 6), ("Ezra", 9, 9), ("Ezra", 10, 1), ("Ezra", 10, 18), ("Neh", 2, 9), ("Neh", 4, 9), ("Neh", 5, 7)} and element.tag.endswith("}note")
+        elif ((book, chapter, number) in {("Ezra", 1, 8), ("Ezra", 4, 7), ("Ezra", 6, 6), ("Ezra", 9, 9), ("Ezra", 10, 1), ("Ezra", 10, 18), ("Neh", 2, 9), ("Neh", 4, 9), ("Neh", 5, 7), ("Neh", 7, 25)} and element.tag.endswith("}note")
               and element.attrib == {"n": "C"} and not list(element)
               and (element.text or "").strip() == "We read one or more accents in L differently from BHQ."):
             continue  # Exact upstream accent annotation, not running Hebrew.
