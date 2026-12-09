@@ -1783,3 +1783,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 18 Hebrew WLC and 17 native Swete Esdras B records. Native Greek 18:1 opens with the month notice corresponding to the end of Hebrew 7:72, then continues into the assembly under the printed (¹). Native Greek 18:2 contains Hebrew 8:2–3’s corresponding material under one reference with printed ³; both printed boundaries stay visible but unlinked. Preserved independent lists of names, the Hebrew double Amen and lifted hands, the language of teaching and strength, Greek trumpets and cypress, and the witnesses’ different closing festival wording.
 - Next unfinished translation: **Nehemiah 9:1** (Swete Esdras B native 19:1).
+
+### Nehemiah 9 integrated
+
+- Separately reviewed 37 Hebrew WLC and 37 native Swete Esdras B records. Preserved two Hebrew written/oral pairs, the separate fast and prayer accounts, Swete's attribution to Ezra, Ur versus the country of the Chaldeans, Sea of Reeds versus Red Sea, the distinct golden-calf quotations, and the differing language of deliverance and kingship. Native Greek 19:38 corresponds to Hebrew 10:1 and will be included with chapter 10 under its original reference.
+- Next unfinished translation: **Nehemiah 10:1** (Swete Esdras B native 19:38, then chapter 20).

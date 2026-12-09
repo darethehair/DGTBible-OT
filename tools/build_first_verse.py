@@ -119,12 +119,12 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                   ("y", "Yathir readings in L which we have designated as Qeres when both Dothan and BHS list a Qere."),
               }):
             continue  # OSHB editorial metadata, separate from the pinned running text.
-        elif ((book, chapter, number) in {("1Sam", 28, 8), ("1Chr", 25, 1), ("2Chr", 8, 10), ("2Chr", 29, 28), ("2Chr", 31, 12), ("2Chr", 34, 25), ("Ezra", 4, 12), ("Ezra", 7, 18), ("Ezra", 8, 25)} and element.tag.endswith("}note")
+        elif ((book, chapter, number) in {("1Sam", 28, 8), ("1Chr", 25, 1), ("2Chr", 8, 10), ("2Chr", 29, 28), ("2Chr", 31, 12), ("2Chr", 34, 25), ("Ezra", 4, 12), ("Ezra", 7, 18), ("Ezra", 8, 25), ("Neh", 9, 17)} and element.tag.endswith("}note")
               and not list(element) and element.get("n") == "y"
               and (element.text or "").strip() ==
               "Yathir readings in L which we have designated as Qeres when both Dothan and BHS list a Qere."):
             continue  # OSHB editorial metadata; the written form and alternate reading remain.
-        elif ((book, chapter, number) in {("Ezra", 3, 11), ("Ezra", 10, 32), ("Neh", 1, 6), ("Neh", 6, 8)} and element.tag.endswith("}note")
+        elif ((book, chapter, number) in {("Ezra", 3, 11), ("Ezra", 10, 32), ("Neh", 1, 6), ("Neh", 6, 8), ("Neh", 9, 14)} and element.tag.endswith("}note")
               and element.attrib == {"n": "U"} and not list(element)
               and (element.text or "").strip() == "We agree with both BHS 1997 and BHQ on an unexpected reading."):
             continue  # Exact upstream note, not running Hebrew.

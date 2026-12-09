@@ -6271,6 +6271,35 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(g(18),/according to the regulation/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Neh/9/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Neh/9/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Neh/19/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for (let n=1;n<=37;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.equal(mt(6).readings[0].qere.upstream_id,"1662m");
+        assert.equal(mt(17).readings[0].qere.upstream_id,"161pu");
+        assert.match(m(1),/earth upon them/);
+        assert.doesNotMatch(g(1),/earth/);
+        assert.match(m(3),/a fourth of the day.*another fourth/);
+        assert.doesNotMatch(g(3),/fourth/);
+        assert.match(g(6),/Ezra said/);
+        assert.doesNotMatch(m(6),/Ezra/);
+        assert.match(m(7),/Ur of the Chaldeans/);
+        assert.match(g(7),/country of the Chaldeans/);
+        assert.match(m(9),/Sea of Reeds/);
+        assert.match(g(9),/Red Sea/);
+        assert.match(m(18),/This is your god who brought you up/);
+        assert.match(g(18),/These are the gods who brought us out/);
+        assert.match(m(27),/they delivered them/);
+        assert.match(g(27),/you saved them/);
+        assert.match(m(35),/their kingdom/);
+        assert.match(g(35),/your kingdom/);
+        const connective=gr(37).layers.direct.tokens.find(token=>token.surface==="goes");
+        assert.ok(connective);
+        assert.equal(highlight(gr(37),connective.id).size,0);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
