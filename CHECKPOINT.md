@@ -1920,3 +1920,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 25 native records per witness. Preserved the distinct mockery and calamity passages, the Greek warning against expecting innocence, the ear versus mind imagery, those who stray versus knowledge and understanding, and the concluding Greek wishes. The embedded (6) in native Swete 12:5 is visible but not linked.
 - Next unfinished translation: **Job 13:1**.
+
+### Job 13 integrated
+
+- Separately reviewed 28 native records per witness. Preserved the overlap across the native 13:7–8 boundaries, the written and oral Hebrew readings at 13:15, Swete’s distinct statement about the ruler, and the opposite roles in the second call and response. The Greek attached numeral remains visible but unlinked. Both witnesses retain their separate leaf, foot and garment images.
+- Next unfinished translation: **Job 14:1**.
