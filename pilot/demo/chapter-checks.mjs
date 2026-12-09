@@ -9103,6 +9103,21 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(36),/cities of Judea will be built/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/70/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/70/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/69/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=6;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.doesNotMatch(m(1),/save me/);
+        assert.match(g(1),/for the Lord to save me/);
+        assert.ok(gr(1).notes.some(x=>x.includes("Greek heading adds")));
+        assert.ok(gr(3).source_tokens.some(x=>x.surface==="βουλόμενοί"));
+        assert.ok(gr(5).source_tokens.some(x=>x.surface==="ζητοῦντές"));
+        assert.ok(gr(5).source_tokens.some(x=>x.surface==="ἀγαπῶντες"));
+        assert.match(m(4),/as a result of their shame/);
+        assert.match(g(4),/at once/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

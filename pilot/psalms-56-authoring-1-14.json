@@ -664,7 +664,10 @@
       "omit": {
         "6": "Extended imperative ending not separately expressed in English"
       },
-      "transliteration": "nōḏi|y|sāp̄artāh|ʾattāh|śîmā|h|ḏimʿāṯi|y|ḇə|nōʾḏe|ḵā|hă|lōʾ|bə|sip̄rāṯe|ḵā"
+      "transliteration": "nōḏi|y|sāp̄artāh|ʾattāh|śîmā|h|ḏimʿāṯi|y|ḇə|nōʾḏe|ḵā|hă|lōʾ|bə|sip̄rāṯe|ḵā",
+      "notes": [
+        "Hebrew asks God to put the speaker’s tears in a wineskin and refers to his record. In Swete the speaker says God put the tears before himself and refers to his promise."
+      ]
     },
     "lxx": {
       "literal": "the|life|my|I reported|to you|you put|the|tears|my|before|you|just as|also|in|the|promise|your",
@@ -745,6 +748,9 @@
         55,
         9,
         null
+      ],
+      "notes": [
+        "Hebrew asks God to put the speaker’s tears in a wineskin and refers to his record. In Swete the speaker says God put the tears before himself and refers to his promise."
       ]
     }
   },

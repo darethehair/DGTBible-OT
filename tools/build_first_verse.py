@@ -411,6 +411,14 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         prefix = {"4a": "a καὶτὸ", "5a": "α ἐν"}[number]
         if not text.lstrip().startswith(prefix):
             raise ValueError(f"Missing pinned Swete 2 Chronicles 36:{number} opening label")
+    if (book, chapter, number, paragraph) in {("Ps", 69, 3, None), ("Ps", 69, 5, None)}:
+        # Rejoin only these line-end hyphenations; each intact participle is one occurrence.
+        breaks = {3: (("βουλό- μενοί", "βουλόμενοί"),),
+                  5: (("ζη- τοῦντές", "ζητοῦντές"), ("ἀγα- πῶντες", "ἀγαπῶντες"))}
+        for printed, lexical in breaks[number]:
+            if text.count(printed) != 1:
+                raise ValueError(f"Missing expected Swete Psalm 69:{number} word division")
+            text = text.replace(printed, lexical)
     if (book, chapter, number, paragraph) == ("Ps", 61, 2, None):
         # Keep the joined display but link the two lexical occurrences separately.
         if text.count("ψυχἠμου") != 1:
