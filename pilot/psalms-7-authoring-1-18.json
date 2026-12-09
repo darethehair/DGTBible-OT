@@ -10,8 +10,8 @@
       ]
     },
     "lxx": {
-      "literal": "a psalm|for|Dauid|which|he sang|to the|Lord|concerning|the|words|of Chousei|son|of Iemenei",
-      "direct": "1:A psalm|2:for|3:Dauid|,|4:which|5:he sang|6:to the|7:Lord|8:concerning|9:the|10:words|11:of Chousei|,|12:son|13:of Iemenei|.",
+      "literal": "a psalm|for|David|which|he sang|to the|Lord|concerning|the|words|of Chousei|son|of Iemenei",
+      "direct": "1:A psalm|2:for|3:David|,|4:which|5:he sang|6:to the|7:Lord|8:concerning|9:the|10:words|11:of Chousei|,|12:son|13:of Iemenei|.",
       "omit": {},
       "transliteration": "Psalmos|tōi|Daueid|hon|ēsen|tōi|kyriōi|yper|tōn|logōn|Chousei|yiou|Iemenei",
       "morphology": [
