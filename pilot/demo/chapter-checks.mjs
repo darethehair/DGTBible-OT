@@ -8941,6 +8941,22 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(10),/cauldron of my hope/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/61/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/61/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/60/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=9;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(m(3),/Lead me onto a rock higher than me/);
+        assert.match(g(3),/You raised me onto a rock/);
+        assert.match(m(5),/wings\. Selah/);
+        assert.match(g(5),/Interlude\. I will be sheltered/);
+        assert.match(m(6),/listened to my vows/);
+        assert.match(g(6),/heard my prayers/);
+        assert.match(m(8),/Appoint steadfast kindness and truth/);
+        assert.match(g(8),/Who among them will seek out his mercy and truth\?/);
+        assert.match(gr(9).source_text,/ἀνόματί/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
