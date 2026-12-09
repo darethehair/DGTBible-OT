@@ -1960,3 +1960,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 29 native records per witness and the Hebrew written/oral pair at 20:11. Preserved rising height versus rising gifts, the opposite actions involving the wicked man’s sons, divine expulsion of wealth versus an angel dragging the man from his house, the distinct iron and bronze descriptions, and the Greek title overseer in the closing allotment. Ambiguous readings remain noted without replacing the pinned originals.
 - Next unfinished translation: **Job 21:1**.
+
+### Job 21 integrated
+
+- Separately reviewed 34 native records per witness and both Hebrew written/oral pairs. Preserved the differences in consolation and mockery, the two livestock and musical portraits, Sheol versus Hades, prosperity not in their hand versus good things in their hands, and the contrasting statement and question about the failing lamp. The two Greek lexical occurrences at 21:25 retain distinct word links without changing their joined appearance in the original.
+- Next unfinished translation: **Job 22:1**.

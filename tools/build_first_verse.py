@@ -466,6 +466,8 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ("Job", 7, 9, None):
         # This location has a line break inside the one Greek underworld name.
         text = re.sub(r"ᾅ\s+δην", "ᾅδην", text)
+    if (book, chapter, number, paragraph) == ("Job", 21, 25, None):
+        text = text.replace("οὐφαγὼν", "οὐ φαγὼν")
     for chunk in text.split():
         if book == "Job" and chapter == 19 and paragraph is None:
             if (number == 1 and chunk in {"῾", "᾿"}) or (number == "4a" and chunk == "a") or (number == 17 and chunk == "17"):
@@ -722,6 +724,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith(" ³"))
             and not ((book, chapter, number, surface) == ("2Chr", 24, 25, "καὶ")
                      and source_text.endswith(" ²⁶"))
+            and not ((book, chapter, number, surface) == ("Job", 21, 25, "φαγὼν")
+                     and source_text.endswith("οὐ"))
             and not ((book, chapter, number, surface) == ("Job", 10, 9, "μνήσθητι")
                      and source_text in {"§9", "9"})
             and not ((book, chapter, number, surface) == ("Job", 10, 21, "εἰς")
