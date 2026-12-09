@@ -461,7 +461,17 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         text = re.sub(r"ὐποί\s+σομεν", "ὐποίσομεν", text)
     if (book, chapter, number, paragraph) == ("Job", 4, 5, None):
         text = text.replace("ἐσπούδασας.5", "ἐσπούδασας. 5")
+    if (book, chapter, number, paragraph) == ("Job", 6, 4, None):
+        text = text.replace("λαλεῖνἵκεντοῦσί", "λαλεῖν ἵ κεντοῦσί")
     for chunk in text.split():
+        if (book, chapter, number, paragraph, chunk) == ("Job", 6, 4, None, "ἵ"):
+            # Preserve the ambiguous intervening mark without assigning a lexical function.
+            words.append((None, None, [("ἵ", None, None)], None))
+            continue
+        if (book, chapter, number, paragraph, chunk) == ("Job", 6, 23, None, "²³ὥστε"):
+            # The embedded native printed numeral does not change verse numbering.
+            words.append((None, None, [(" ²³", None, None)], None))
+            chunk = "ὥστε"
         if (book, chapter, number, paragraph, chunk) == ("Job", 4, 5, None, "5"):
             # Keep the trailing printed numeral in the original without a lexical link.
             words.append((None, None, [("5", None, None)], None))
@@ -684,6 +694,10 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith(" ³"))
             and not ((book, chapter, number, surface) == ("2Chr", 24, 25, "καὶ")
                      and source_text.endswith(" ²⁶"))
+            and not ((book, chapter, number, surface) == ("Job", 6, 4, "κεντοῦσί")
+                     and source_text.endswith("λαλεῖνἵ"))
+            and not ((book, chapter, number, surface) == ("Job", 6, 23, "ὥστε")
+                     and source_text.endswith(" ²³"))
             and not ((book, chapter, number, surface) == ("Job", 3, 6, "καὶ")
                      and source_text.endswith(" ⁶"))
             and not ((book, chapter, number, surface) == ("Job", 2, 5, "εἰ")
