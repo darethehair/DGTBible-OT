@@ -468,6 +468,8 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         text = re.sub(r"ᾅ\s+δην", "ᾅδην", text)
     if (book, chapter, number, paragraph) == ("Job", 21, 25, None):
         text = text.replace("οὐφαγὼν", "οὐ φαγὼν")
+    if (book, chapter, number, paragraph) == ("Job", 35, 13, None):
+        text = text.replace("ἰδεῖναὐτὸς", "ἰδεῖν αὐτὸς")
     if (book, chapter, number, paragraph) == ("Job", 34, 31, None):
         text = text.replace("ἐνεχυράσωἄνευ", "ἐνεχυράσω ἄνευ")
     if (book, chapter, number, paragraph) == ("Job", 32, 3, None):
@@ -748,6 +750,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith(" ³"))
             and not ((book, chapter, number, surface) == ("2Chr", 24, 25, "καὶ")
                      and source_text.endswith(" ²⁶"))
+            and not ((book, chapter, number, surface) == ("Job", 35, 13, "αὐτὸς")
+                     and source_text.endswith("ἰδεῖν"))
             and not ((book, chapter, number, surface) == ("Job", 34, 31, "ἄνευ")
                      and source_text.endswith("ἐνεχυράσω"))
             and not ((book, chapter, number, surface) == ("Job", 31, 6, "ἕσταμαι")

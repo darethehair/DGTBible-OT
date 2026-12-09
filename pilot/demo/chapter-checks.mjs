@@ -7388,6 +7388,25 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(35),/spoke without understanding/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Job/35/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/35/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/35/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=16;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,
+            n===2||n===3?[gr(2).id]:n===13||n===14?[gr(13).id,gr(14).id]:[gr(n).id]);
+        assert.equal(gr(3),undefined);
+        assert.match(gr(13).source_text,/ἰδεῖναὐτὸς/);
+        for(const item of ["ἰδεῖν","αὐτὸς"]) assert.ok(gr(13).source_tokens.some(t=>t.surface===item&&t.components.length===1));
+        assert.match(m(2),/greater than God’s/);
+        assert.match(g(2),/righteous before the Lord/);
+        assert.match(m(10),/songs in the night/);
+        assert.match(g(10),/night watches/);
+        assert.match(m(11),/makes us wiser/);
+        assert.match(g(11),/sets me apart/);
+        assert.match(m(16),/multiplies words/);
+        assert.match(g(16),/weighs down words/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
