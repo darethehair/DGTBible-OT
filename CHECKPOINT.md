@@ -2344,3 +2344,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed nine records per witness. Preserved the Greek heading's singular reporting verb, its defective interlude spelling, the written and oral forms of evil returning, the strong distinction between a freewill offering and acting willingly, and the third- versus second-person deliverance.
 - Next unfinished translation: **Psalms 55:1**.
+
+### Psalms 55 integrated
+
+- Separately reviewed 24 Hebrew and 23 Swete records. Hebrew 55:6 remains unmatched because the corresponding text occurs only in the Swete apparatus, not a native Greek record. Kept the Greek dangling conjunction, the paired span through the inner-city catalogue, sweet counsel versus sweet foods, written desolations versus the two-word oral reading, and the distinct images of smooth words.
+- Next unfinished translation: **Psalms 56:1**.
