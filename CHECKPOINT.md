@@ -2364,3 +2364,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 12 records per witness. Preserved the pointed Hebrew silence, imperative versus past-tense teeth clauses, written arrow and oral arrows, Hebrew snail and stillbirth against Greek wax and fire, feet versus hands, and the distinct descriptions of divine judging.
 - Next unfinished translation: **Psalms 59:1**.
+
+### Psalms 59 integrated
+
+- Separately reviewed 18 records per witness. Retained the repeated growling versus hunger, the contrasting pronouns and both written/oral variants, “my people” versus “your law,” and the opposite condition involving satisfaction in verse 16.
+- Next unfinished translation: **Psalms 60:1**.
