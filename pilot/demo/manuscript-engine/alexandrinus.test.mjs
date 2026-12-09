@@ -191,7 +191,7 @@ console.log('Independent Alexandrinus index, provenance, contextual crop and fal
 import gap from './alexandrinus-gap-index.mjs';
 import {gapLookup} from './alexandrinus.mjs';
 assert.equal(gap.referencePin,independent.referencePin);
-assert.equal(Object.keys(gap.verses).length,408);
+assert.equal(Object.keys(gap.verses).length,451);
 const existingMas=new Set(bundledIndex.flatMap(p=>Object.keys(p.verses)));
 for(const [key,entries] of Object.entries(gap.verses)){
  assert.ok(!existingMas.has(key)&&!Object.hasOwn(independent.verses,key));
@@ -218,4 +218,9 @@ for(const key of [...gap.gpu.pilot.keys,...gap.gpu.expansion.keys,...gap.gpu.exp
  assert.ok(Object.hasOwn(gap.verses,key));
  assert.ok(gap.gpu.characterAgreement[key]>=0&&gap.gpu.characterAgreement[key]<=1);
 }
-console.log('408 supplemental visually reviewed gap locations; no existing keys replaced');
+console.log('451 supplemental visually reviewed gap locations; no existing keys replaced');
+
+assert.equal(gap.multiGap.cpu.keys.length,29);
+assert.equal(gap.multiGap.gpu.keys.length,14);
+assert.equal(new Set([...gap.multiGap.cpu.keys,...gap.multiGap.gpu.keys]).size,43);
+for(const key of [...gap.multiGap.cpu.keys,...gap.multiGap.gpu.keys]){assert.ok(Object.hasOwn(gap.verses,key));assert.ok(gap.multiGap.characterAgreement[key]>=0&&gap.multiGap.characterAgreement[key]<=1);}
