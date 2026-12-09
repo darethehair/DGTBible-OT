@@ -1945,3 +1945,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 16 native records per witness. Preserved the Hebrew pledge versus the Greek theft, bodily imagery versus siege, the joints of the heart versus Job’s broken plans, plural versus first-person agency at 17:12, and the distinct underworld and family images. Ambiguities about the speakers and the Hebrew syntax remain in the notes.
 - Next unfinished translation: **Job 18:1**.
+
+### Job 18 integrated
+
+- Separately reviewed 21 native records per witness. Preserved the distinct questions about the earth, the two portrayals of entrapment, the firstborn of death versus death itself, the king of terrors versus the royal charge, and the Hebrew negation versus the Greek positive statement about a name abroad. Rare or irregular forms are retained and discussed rather than harmonized.
+- Next unfinished translation: **Job 19:1**.
