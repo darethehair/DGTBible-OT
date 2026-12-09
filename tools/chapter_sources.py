@@ -60,6 +60,11 @@ def chapter_refs(source_cache, artifacts, book, chapter, corpus):
     refs = []
     for verse in node.findall("./{*}div[@subtype='verse']"):
         label = f"{chapter}:{verse.get('n')}"
+        if book == "Esth":
+            # Scope follows the numbered text through 9 and the native lettered conclusion at 10.
+            native = verse.get("n", "")
+            if (chapter < 10 and not native.isdecimal()) or (chapter == 10 and native not in {"1a", "2a", "3a"}):
+                continue
         count = len(verse.findall("./{*}p"))
         if (book, label) == ("Deut", "25:19") and not count and not "".join(verse.itertext()).strip():
             # This numbered Swete container is empty: its running text is inside native 25:18.

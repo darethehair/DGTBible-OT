@@ -6402,6 +6402,33 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(31),/Remember me, our God/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Esth/1/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Esth/1/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Esth/1/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=22;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.equal(mt(16).readings[0].qere.upstream_id,"172tG");
+        for (const [v, name] of [[mt(1),"Ahasuerus"],[gr(1),"Artaxerxes"]]) {
+            const [a,b]=v.layers.direct.tokens.filter(t=>t.surface===name);
+            assert.ok(a && b);
+            assert.ok(!highlight(v,a.id).has(b.id));
+            assert.ok(!highlight(v,b.id).has(a.id));
+        }
+        assert.match(m(1),/India.*Cush/);
+        assert.doesNotMatch(g(1),/Cush/);
+        assert.match(m(5),/seven days/);
+        assert.match(g(5),/wedding.*six days/);
+        assert.match(g(7),/thirty thousand talents/);
+        assert.doesNotMatch(m(7),/talents/);
+        assert.match(m(8),/according to the law.*no compulsion/);
+        assert.match(g(8),/not according to a prescribed law/);
+        assert.match(m(9),/Vashti/);
+        assert.match(g(9),/Astin/);
+        assert.match(m(22),/every man should rule/);
+        assert.match(g(22),/fear for them in their houses/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
