@@ -2209,3 +2209,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed fourteen records per witness, with native Swete Psalm 26 and its unnumbered “before he was anointed” heading. Preserved salvation or savior, the independent tense and pronoun shifts, the marked incomplete Hebrew conditional and complete Greek statement, and both distinct “wait” occurrences in each witness.
 - Next unfinished translation: **Psalms 28:1**.
+
+### Psalms 28 integrated
+
+- Separately reviewed nine records per witness, with native Swete Psalm 27 and its unnumbered David heading. Preserved the rock or God address, both independent Greek “silent” links, Hebrew sanctuary or Greek temple, the distinct person in the tearing-down clause, heart or flesh, song or will, and the Greek reference to his people.
+- Next unfinished translation: **Psalms 29:1**.
