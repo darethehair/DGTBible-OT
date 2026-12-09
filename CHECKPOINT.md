@@ -2015,3 +2015,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 40 native records per witness and all three Hebrew written/oral pairs. Preserved the separate forms of Job’s oaths, his treatment of the poor and servants, the shoulder and arm language, the celestial imagery, and the distinct documents and closing clauses. The native Swete printing marker in 31:6 is visible without a word link.
 - Next unfinished translation: **Job 32:1**.
+
+### Job 32 integrated
+
+- Separately reviewed 22 native records per witness. Preserved the distinct explanations for the friends’ silence and Elihu’s anger, the opposing statements about time speaking, and the difference between wineskins alone and a smith’s bellows. The overlapping native 32:17–18 introductions are mapped as a span; the Greek chapter opening retains the embedded numeral and the bridge from Job’s speech.
+- Next unfinished translation: **Job 33:1**.
