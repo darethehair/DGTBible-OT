@@ -8116,6 +8116,30 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(6),/will dwell in the house/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/24/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/24/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/23/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=10;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(JSON.stringify(gr(1).notes),/first day of the week/);
+        assert.match(m(4),/my life/);
+        assert.match(g(4),/his soul.*his neighbor/);
+        assert.match(m(5),/righteousness/);
+        assert.match(g(5),/mercy/);
+        assert.deepEqual(mt(6).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["19bwY","195e6"]]);
+        assert.doesNotMatch(m(6),/God of Jacob/);
+        assert.match(g(6),/the face of the God of Jacob/);
+        assert.match(gr(6).layers.literal.text,/Jacob/);
+        assert.match(gr(6).layers.transliteration.text,/Iakōb|Iakob/i);
+        assert.match(m(7),/Lift your heads.*be lifted up/);
+        assert.match(m(9),/Lift your heads.*and lift up/);
+        assert.match(g(7),/the gates, your rulers, and be raised/);
+        assert.equal(g(7),g(9));
+        assert.match(m(10),/Yahweh of hosts.*Selah/);
+        assert.match(g(10),/The Lord of the powers/);
+        assert.doesNotMatch(g(10),/Selah|Diapsalma/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

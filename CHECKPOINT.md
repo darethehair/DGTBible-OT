@@ -2189,3 +2189,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed six records per witness, with native Swete Psalm 22. Preserved the unnumbered Greek heading in notes and the differences in shepherding, leading or nourishing, deep darkness or shadow of death, the Hebrew overflowing cup without supplementing Swete, and returning or dwelling.
 - Next unfinished translation: **Psalms 24:1**.
+
+### Psalms 24 integrated
+
+- Separately reviewed ten records per witness, with native Swete Psalm 23 and its unnumbered first-day heading. Preserved my life or his soul, righteousness or mercy, the written and oral readings at 24:6, addressed gates or rulers, and the active/passive difference in the repeated Hebrew refrain. Used Jacob in both English layers without changing the attested Greek or its transliteration.
+- Next unfinished translation: **Psalms 25:1**.
