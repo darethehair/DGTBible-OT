@@ -2134,3 +2134,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed nine records per witness, retaining native Greek Psalm 11. Preserved the absence or decline of faithful people versus truths, the independent speech and silver-refining imagery, the Hebrew them/him versus Greek us/us in the preservation clauses, and the different closing descriptions of vileness and esteeming.
 - Next unfinished translation: **Psalms 13:1**.
+
+### Psalms 13 integrated
+
+- Separately reviewed six records per witness, with native Swete Psalm 12. Kept the four recurring questions separately linked, the differences between hiding and turning away, the Hebrew possessive on eyes versus the Greek article alone, and the extra Greek promise to praise the name of the Lord Most High.
+- Next unfinished translation: **Psalms 14:1**.
