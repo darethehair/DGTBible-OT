@@ -1865,3 +1865,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Pinned the same WLC and Swete edition families independently for Job. Separately reviewed 22 WLC and 22 native Swete records. Preserved three Hebrew written/oral pairs, the Hebrew definite role “the accuser” and Greek “the slanderer,” sons versus angels of God, Job’s different sacrifices, the different terms for attackers, and Swete’s expanded blessing. Unresolved Greek digital forms remain visible and documented, including the corrupt expression following the wind at 1:19; it was not filled from Hebrew.
 - Next unfinished translation: **Job 2:1**.
+
+### Job 2 integrated
+
+- Separately reviewed 13 Hebrew WLC and 17 native Swete records. Preserved one written/oral Hebrew pair and the two-witness span in 2:7–8. The full Greek speech of Job’s wife remains in native 2:9 and 2:9a–d, with exact printed suffix markers shown but unlinked. Preserved the different wording of Job’s affliction, his reply and the friends’ titles. Joined digital word boundaries only where identifiable without changing the witnesses’ wording.
+- Next unfinished translation: **Job 3:1**.
