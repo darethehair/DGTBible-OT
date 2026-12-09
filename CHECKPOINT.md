@@ -1995,3 +1995,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 23 native records per witness and the Hebrew written/oral pair at 27:15. Preserved Job’s justice being taken versus being judged, his tongue versus his soul, the differing widow clauses, clothing versus gold, the booth versus the spider, and the respective east and scorching winds. The closing shifts in agency and pronoun number remain documented.
 - Next unfinished translation: **Job 28:1**.
+
+### Job 28 integrated
+
+- Separately reviewed 28 native records per witness. Preserved the independent descriptions of mining, precious materials, wisdom’s value and way, the two repeated questions, and the different expressions for fear of the Lord and reverence for God. The obscure Greek material name and rare Hebrew mineral terms remain documented without imposing a modern identification.
+- Next unfinished translation: **Job 29:1**.

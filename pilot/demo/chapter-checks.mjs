@@ -7235,6 +7235,27 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(21),/scorching wind/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Job/28/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/28/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/28/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=28;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(m(2),/copper is poured from stone/);
+        assert.match(g(2),/copper is quarried like a stone/);
+        assert.match(m(4),/cuts a shaft/);
+        assert.match(g(4),/forgetting a righteous way/);
+        assert.match(m(10),/his eye sees/);
+        assert.match(g(10),/my eye saw/);
+        assert.match(m(13),/know its value/);
+        assert.match(g(13),/know its way/);
+        assert.match(m(18),/value of wisdom is above pearls/);
+        assert.match(g(18),/draw wisdom beyond the innermost things/);
+        assert.match(m(19),/topaz of Cush/);
+        assert.match(g(19),/topaz of Aithiopia/);
+        assert.match(m(28),/fear of the Lord is wisdom/);
+        assert.match(g(28),/reverence for God is wisdom/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
