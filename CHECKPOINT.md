@@ -2214,3 +2214,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed nine records per witness, with native Swete Psalm 27 and its unnumbered David heading. Preserved the rock or God address, both independent Greek “silent” links, Hebrew sanctuary or Greek temple, the distinct person in the tearing-down clause, heart or flesh, song or will, and the Greek reference to his people.
 - Next unfinished translation: **Psalms 29:1**.
+
+### Psalms 29 integrated
+
+- Separately reviewed eleven records per witness, with native Swete Psalm 28 and its unnumbered tent heading. Retained the Greek offering of rams' sons, the distinct holy court and splendor of holiness, Sirion or the beloved, does giving birth or deer being prepared, and the distinct flood clauses. Verified each repeated “voice” occurrence separately.
+- Next unfinished translation: **Psalms 30:1**.
