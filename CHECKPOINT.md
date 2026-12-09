@@ -2319,3 +2319,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 21 records per witness. Retained the differing ransom syntax and the Greek question, inner thoughts versus graves, the Hebrew variants concerning their form and the Greek wording about their help, Sheol versus Hades, and the different first refrain and final person shifts.
 - Next unfinished translation: **Psalms 50:1**.
+
+### Psalms 50 integrated
+
+- Separately reviewed 23 records per witness. Kept the unnumbered Greek Asaph heading and the native verse span around God's appearance, the shift from first-person to third-person in the covenant summons, the distinct birds and field imagery, and the repeated Greek glorification after the interlude. Preserved the Greek παιδίαν and its documented “discipline” variant.
+- Next unfinished translation: **Psalms 51:1**.

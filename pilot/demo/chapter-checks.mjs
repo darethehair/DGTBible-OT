@@ -8708,6 +8708,29 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(21).source_text,/ὧν/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/50/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/50/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/49/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=23;n++) if(n!==2&&n!==3)
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        const span=findMappingForMT(mt(2).id);
+        assert.deepEqual(span.mt,[mt(2).id,mt(3).id]);
+        assert.deepEqual(span.lxx,[gr(2).id,gr(3).id]);
+        assert.match(m(1),/A psalm of Asaph/);
+        assert.doesNotMatch(gr(1).source_text,/Ἀσάφ/);
+        assert.match(m(2),/God shone forth/);
+        assert.match(g(3),/God will come openly/);
+        assert.match(m(5),/my faithful ones for me/);
+        assert.match(g(5),/his faithful ones for him/);
+        assert.match(m(11),/birds of the mountains/);
+        assert.match(g(11),/birds of the heaven/);
+        assert.equal((g(15).match(/you will glorify me/gi)??[]).length,2);
+        assert.match(gr(17).source_text,/παιδίαν/);
+        assert.match(m(17),/hated discipline/);
+        assert.match(g(17),/hated childishness/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
