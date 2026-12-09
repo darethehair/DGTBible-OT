@@ -2384,3 +2384,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 13 records per witness. The reader notes explain silent waiting versus submitting, the split lexical links for visibly joined Greek soul and its possessive, endurance versus hope, and the different scale imagery. Added reader notes (no wording or link changes) on the repeated Hebrew growling versus Greek hunger in Psalm 59.
 - Next unfinished translation: **Psalms 63:1**.
+
+### Psalms 63 integrated
+
+- Separately reviewed 12 records per witness. Verse notes distinguish Judah and Idumea, beholding and appearing, the Greek supplied verb and explicit object of praise, and the different wording of the final adversary verses.
+- Next unfinished translation: **Psalms 64:1**.
