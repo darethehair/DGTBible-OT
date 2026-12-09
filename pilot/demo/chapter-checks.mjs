@@ -8059,6 +8059,43 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/22/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/22/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/21/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=32;n++) {
+            const map=findMappingForMT(mt(n).id);
+            const first=[11,12].includes(n)?11:[31,32].includes(n)?31:null;
+            assert.deepEqual(map.lxx,first?[gr(first).id,gr(first+1).id]:[gr(n).id]);
+            if(first) {
+                assert.deepEqual(map.mt,[mt(first).id,mt(first+1).id]);
+                assert.equal(map.relation,"span");
+            }
+        }
+        assert.match(m(1),/doe of the dawn/);
+        assert.match(g(1),/help at morning/);
+        assert.equal(gr(1).source_tokens.find(t=>t.surface.includes("\u008d")).components.length,0);
+        assert.match(m(2),/^My God, my God/);
+        assert.match(g(2),/^God, my God, attend to me/);
+        assert.match(g(11),/Do not depart from me, for distress is near/);
+        assert.match(g(12),/^for there is no one helping/);
+        assert.match(m(17),/like a lion, my hands and my feet/);
+        assert.doesNotMatch(m(17),/dug|pierced/);
+        assert.match(g(17),/they dug into my hands and feet/);
+        const into=gr(17).layers.direct.tokens.find(t=>t.surface==="into");
+        assert.equal(highlight(gr(17),into.id).size,0);
+        assert.match(m(18),/I can count all my bones/);
+        assert.match(g(18),/They counted all my bones/);
+        assert.match(m(22),/wild oxen you answered me/);
+        assert.match(g(22),/my humiliation from the horns/);
+        assert.match(m(27),/May your heart live/);
+        assert.match(g(27),/Their hearts will live/);
+        assert.match(m(30),/he did not preserve his life alive/);
+        assert.match(g(30),/my life lives for him/);
+        assert.match(m(32),/he has done it/);
+        assert.match(g(32),/whom the Lord made/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
