@@ -6495,6 +6495,36 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.equal((g(16).match(/perish/g) ?? []).length,1);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Esth/5/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Esth/5/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Esth/5/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=14;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,n<3?[]:[gr(n).id]);
+        assert.equal(gr(1),undefined);
+        assert.equal(gr(2),undefined);
+        assert.match(m(2),/gained favor.*gold scepter/);
+        assert.match(m(4),/have prepared/);
+        assert.match(g(4),/my special day/);
+        assert.match(m(6),/half of the kingdom/);
+        assert.doesNotMatch(g(6),/half/);
+        assert.ok(gr(7).source_tokens.some(t=>t.surface==="Γὸ"));
+        assert.match(m(8),/the word of the king/);
+        assert.match(g(8),/the same things/);
+        assert.match(m(9),/not stand up/);
+        assert.doesNotMatch(g(9),/stand/);
+        assert.match(m(11),/number of his sons/);
+        assert.doesNotMatch(g(11),/sons/);
+        const gre=gr(12), pro=gre.source_tokens.find(t=>t.surface==="ἐμέ"),
+            conj=gre.source_tokens.find(t=>t.id.endsWith("/18"));
+        assert.ok(pro && conj);
+        assert.equal(conj.surface,"καὶ");
+        assert.match(gre.source_text,/ἐμέκαὶ/);
+        assert.ok(!highlight(gre,pro.components[0].id).has(conj.components[0].id));
+        assert.match(m(14),/fifty cubits high/);
+        assert.match(g(14),/the timber was prepared/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -1829,3 +1829,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 17 Hebrew WLC and 16 native Swete core records. Preserved the Hebrew written/oral ethnonym at 4:7 and the unparalleled Hebrew 4:6. The Greek cry, its full added exhortation in 4:8, and its distinct language of deliverance, help and shelter remain separate from the Hebrew account. Kept the two Hebrew occurrences of “I perish” and the single Greek occurrence.
 - Next unfinished translation: **Esther 5:1**.
+
+### Esther 5 integrated
+
+- Separately reviewed 14 Hebrew WLC and 12 native Swete core records. The two opening Hebrew records remain unmatched in the core scope; the corresponding expanded Greek audience is in separately numbered Addition D. Preserved the differing promises, banquet language and royal favor, Haman’s differing descriptions of Mordecai and his own rank, and the distinct closing actions. The Greek display keeps the pinned joined forms at 5:12 with independent word links and the pinned spelling at 5:7.
+- Next unfinished translation: **Esther 6:1**.
