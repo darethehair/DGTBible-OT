@@ -2079,3 +2079,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed six native records per witness with independent wording and occurrences. Kept the three distinct negations, the contrast between scoffers and pestilent people, withering and falling leaves, and the repeated Greek “not so” and face of the earth. Psalm 1 in Swete retains the mixed-script opening word and excludes its marginal witness siglum from running text. Pinned both digital editions and documented independent native numbering and the scope of Psalm 151.
 - Next unfinished translation: **Psalms 2:1**.
+
+### Psalms 2 integrated
+
+- Separately reviewed each witness's 12 native records. Retained Greek Diapsalma, the different royal subjects and active/passive construction in verse 6, the printed numeral and exact word for son in Swete 2:7, and the contrasts between breaking/shepherding and kissing the son/taking hold of instruction. The uncertain Hebrew bar is explained in a note, not harmonized to Greek.
+- Next unfinished translation: **Psalms 3:1**.

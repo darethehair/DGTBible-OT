@@ -7604,6 +7604,30 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/2/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/2/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/2/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=12;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(g(2),/Diapsalma/);
+        assert.doesNotMatch(m(2),/Diapsalma|Selah/);
+        assert.match(m(6),/I have installed my king/);
+        assert.match(g(6),/I was appointed by him/);
+        const seventh=gr(7);
+        assert.match(seventh.source_text,/⁷ἰός/u);
+        const marker=seventh.source_tokens.find(t=>t.surface.trim()==="⁷");
+        const son=seventh.source_tokens.find(t=>t.surface==="ἰός");
+        assert.equal(marker.components.length,0);
+        assert.equal(son.components[0].lemma_id,"pilot-grc:υἱός");
+        const sonWord=seventh.layers.direct.tokens.find(t=>t.surface==="son");
+        assert.ok(highlight(seventh,sonWord.id).has(son.components[0].id));
+        assert.match(m(9),/break them with a rod of iron/);
+        assert.match(g(9),/shepherd them with an iron rod/);
+        assert.match(m(12),/Kiss the son/);
+        assert.match(g(12),/Take hold of instruction/);
+        assert.match(g(12),/from the right way/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
