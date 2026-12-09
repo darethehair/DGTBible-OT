@@ -468,6 +468,8 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         text = re.sub(r"ᾅ\s+δην", "ᾅδην", text)
     if (book, chapter, number, paragraph) == ("Job", 21, 25, None):
         text = text.replace("οὐφαγὼν", "οὐ φαγὼν")
+    if (book, chapter, number, paragraph) == ("Job", 36, 26, None):
+        text = text.replace("γνωσόμεθαἀριθμὸς", "γνωσόμεθα ἀριθμὸς")
     if (book, chapter, number, paragraph) == ("Job", 35, 13, None):
         text = text.replace("ἰδεῖναὐτὸς", "ἰδεῖν αὐτὸς")
     if (book, chapter, number, paragraph) == ("Job", 34, 31, None):
@@ -475,6 +477,15 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ("Job", 32, 3, None):
         text = re.sub(r"ἠδυνή-?\s+θησαν", "ἠδυνήθησαν", text)
     for chunk in text.split():
+        if (book, chapter, number, paragraph, chunk) in {
+            ("Job", 36, "28a", None, "ᵃ"), ("Job", 36, "28b", None, "ὶ"),
+        }:
+            # A verse letter and a stranded repetition of the preceding final vowel.
+            words.append((None, None, [((" " if chunk == "ὶ" else "") + chunk, None, None)], None))
+            continue
+        if (book, chapter, number, paragraph, chunk) == ("Job", 36, "28b", None, "ᵇἐπὶ"):
+            words.append((None, None, [("ᵇ", None, None)], None))
+            chunk = chunk[1:]
         if (book, chapter, number, paragraph, chunk) == ("Job", 34, 1, None, "῾"):
             words.append((None, None, [(" ῾", None, None)], None))
             continue
@@ -750,6 +761,10 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith(" ³"))
             and not ((book, chapter, number, surface) == ("2Chr", 24, 25, "καὶ")
                      and source_text.endswith(" ²⁶"))
+            and not ((book, chapter, number, surface) == ("Job", 36, 26, "ἀριθμὸς")
+                     and source_text.endswith("γνωσόμεθα"))
+            and not ((book, chapter, number, surface) == ("Job", 36, "28b", "ἐπὶ")
+                     and source_text.endswith("ᵇ"))
             and not ((book, chapter, number, surface) == ("Job", 35, 13, "αὐτὸς")
                      and source_text.endswith("ἰδεῖν"))
             and not ((book, chapter, number, surface) == ("Job", 34, 31, "ἄνευ")
