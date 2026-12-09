@@ -1788,3 +1788,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 37 Hebrew WLC and 37 native Swete Esdras B records. Preserved two Hebrew written/oral pairs, the separate fast and prayer accounts, Swete's attribution to Ezra, Ur versus the country of the Chaldeans, Sea of Reeds versus Red Sea, the distinct golden-calf quotations, and the differing language of deliverance and kingship. Native Greek 19:38 corresponds to Hebrew 10:1 and will be included with chapter 10 under its original reference.
 - Next unfinished translation: **Nehemiah 10:1** (Swete Esdras B native 19:38, then chapter 20).
+
+### Nehemiah 10 integrated
+
+- Separately reviewed 40 Hebrew WLC and 39 native Swete Esdras B records. Kept the Hebrew pledge opening aligned to native Greek 19:38, then the clerk's roster under native chapter 20. Hebrew 10:12 is unmatched in Swete, and Hebrew 10:21–22 spans the differently divided native 20:20–21. Preserved the Hebrew written/oral name form, independent names and oath wording, shekel versus didrachm, grain versus dough and contributions, and Aaron versus the son of Aaron.
+- Next unfinished translation: **Nehemiah 11:1** (Swete Esdras B native 21:1).

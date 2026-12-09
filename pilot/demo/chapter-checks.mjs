@@ -6300,6 +6300,32 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.equal(highlight(gr(37),connective.id).size,0);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Neh/10/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Neh/10/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Neh/20/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        assert.deepEqual(findMappingForMT(mt(1).id).lxx,["lxx/swete/Neh/19/38"]);
+        assert.deepEqual(findMappingForMT(mt(12).id).lxx,[]);
+        assert.equal(gr(11),undefined);
+        const span=findMappingForMT(mt(21).id);
+        assert.deepEqual(span.mt,[mt(21).id,mt(22).id]);
+        assert.deepEqual(span.lxx,[gr(20).id,gr(21).id]);
+        assert.equal(mt(20).readings[0].qere.upstream_id,"16B4V");
+        assert.match(m(2),/Nehemiah the governor/);
+        assert.doesNotMatch(g(1),/governor/);
+        assert.match(g(29),/They cursed them.*our commandments/);
+        assert.doesNotMatch(m(30),/They cursed them/);
+        assert.match(m(33),/a third of the shekel/);
+        assert.match(g(32),/a third of the didrachm/);
+        assert.match(m(38),/first of our dough and our contributions/);
+        assert.match(g(37),/firstfruits of our grain/);
+        assert.match(m(39),/a son of Aaron/);
+        assert.match(g(38),/the priest Aaron/);
+        assert.match(m(40),/the ministering priests/);
+        assert.match(g(39),/the priests and the ministers/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
