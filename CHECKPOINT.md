@@ -1910,3 +1910,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 22 WLC and 21 native Swete records. Preserved two Hebrew written/oral pairs and the witnesses’ distinct requests, portrayals of the hands that shaped Job, and endings. The Greek’s printed §9 and internal (22) are retained but unlinked; the closing passage spans WLC 10:21–22 and native Swete 10:21.
 - Next unfinished translation: **Job 11:1**.
+
+### Job 11 integrated
+
+- Separately reviewed 20 native records per witness. Preserved Zophar’s distinct title, the different claims about Job’s words and guilt, the Hebrew wild-donkey proverb versus the Greek statement about swimming in words, and the two accounts of light and hope. The pinned irregularities in Greek remain visible and documented.
+- Next unfinished translation: **Job 12:1**.
