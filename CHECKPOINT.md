@@ -2359,3 +2359,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 12 records per witness. The interrupted Greek engraving term and the embedded Saul keep exact source adjacency and distinct links. Preserved Greek lawlessness versus Hebrew disasters, differing relations to the lions, awakening the dawn versus waking at dawn, and the distinct placements of the pauses.
 - Next unfinished translation: **Psalms 58:1**.
+
+### Psalms 58 integrated
+
+- Separately reviewed 12 records per witness. Preserved the pointed Hebrew silence, imperative versus past-tense teeth clauses, written arrow and oral arrows, Hebrew snail and stillbirth against Greek wax and fire, feet versus hands, and the distinct descriptions of divine judging.
+- Next unfinished translation: **Psalms 59:1**.
