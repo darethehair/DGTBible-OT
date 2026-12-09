@@ -7946,6 +7946,39 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(15),/will appear before your face/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/18/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/18/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/17/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=51;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(m(5),/cords of death/);
+        assert.match(g(5),/Pangs of death/);
+        assert.match(m(9),/in his nostrils/);
+        assert.match(g(9),/in his anger/);
+        assert.match(g(13),/hail and coals of fire/);
+        assert.match(m(14),/hail and coals of fire/);
+        assert.doesNotMatch(g(14),/hail or|hail and|coals/);
+        assert.match(g(18),/strong enemies/);
+        assert.match(g(21),/strong enemies/);
+        assert.doesNotMatch(m(21),/enemy|enemies/);
+        assert.match(m(30),/I run against a troop/);
+        assert.match(g(30),/I will be rescued from a raiding band/);
+        assert.match(m(41),/I destroy them/);
+        assert.match(g(41),/you destroyed those hating me/);
+        assert.deepEqual(mt(51).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["19Xvh","19F23"]]);
+        for (const [v,source,target] of [[gr(29),"φωτιεις","light"],[gr(36),"παιδια","instruction"]]) {
+            const norm=s=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
+            const repeated=v.source_tokens.flatMap(t=>t.components).filter(t=>norm(t.surface)===source);
+            const links=v.layers.direct.tokens.filter(t=>t.surface===target);
+            assert.equal(repeated.length,2);
+            assert.equal(links.length,2);
+            for (const [i,t] of links.entries()) {
+                const active=highlight(v,t.id);
+                assert.deepEqual(repeated.map(x=>active.has(x.id)),repeated.map((_,j)=>i===j));
+            }
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
