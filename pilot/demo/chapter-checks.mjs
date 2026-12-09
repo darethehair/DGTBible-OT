@@ -7735,6 +7735,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(13),/If you do not turn back/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/8/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/8/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/8/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=10;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(m(1),/according to the Gittith/);
+        assert.match(g(1),/concerning the winepresses/);
+        assert.match(m(3),/established strength/);
+        assert.match(g(3),/prepared praise/);
+        assert.match(m(6),/a little lower than God/);
+        assert.match(g(6),/a little lower than angels/);
+        assert.match(m(7),/made him rule over/);
+        assert.match(g(7),/appointed him over/);
+        assert.match(m(10),/Yahweh, our Lord, how majestic/);
+        assert.match(g(10),/Lord, our Lord, how wonderful/);
+        for (const [v,surface] of [[mt(10),"יְהוָ֥ה"],[gr(10),"Κύριε"]]) {
+            const target=v.layers.direct.tokens.find(t=>t.surface===(v===mt(10)?"Yahweh":"Lord"));
+            const pair=v.source_tokens.find(t=>t.surface===surface);
+            assert.ok(highlight(v,target.id).has(pair.components[0].id));
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
