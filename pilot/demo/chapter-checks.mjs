@@ -8032,6 +8032,33 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(10),/Lord, save your king and hear us/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/21/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/21/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/20/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=14;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.deepEqual(mt(2).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["19enN","19vBq"]]);
+        assert.match(m(4),/a crown of refined gold/);
+        assert.match(g(4),/a crown of a precious stone/);
+        assert.match(m(7),/a source of blessings/);
+        assert.match(g(7),/will give to him a blessing/);
+        assert.match(m(9),/Your hand will find/);
+        assert.match(g(9),/May your hand be found/);
+        assert.match(m(10),/Yahweh will swallow them up/);
+        assert.match(g(10),/you will throw them into confusion/);
+        assert.match(m(13),/with your bowstrings/);
+        assert.match(g(13),/among your remaining things/);
+        const v=mt(9);
+        const repeated=v.source_tokens.flatMap(t=>t.components).filter(t=>t.surface.normalize("NFD").replace(/\p{M}/gu,"")==="תמצא");
+        const links=v.layers.direct.tokens.filter(t=>t.surface==="find");
+        assert.equal(repeated.length,2);
+        assert.equal(links.length,2);
+        for(const [i,t] of links.entries()) {
+            const active=highlight(v,t.id);
+            assert.deepEqual(repeated.map(x=>active.has(x.id)),repeated.map((_,j)=>i===j));
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
