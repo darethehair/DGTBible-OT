@@ -2435,3 +2435,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 20 native records per witness, closing Book II within Psalms. Notes retain the Greek unnumbered Solomon heading, different readings about sun and moon, and precious blood versus an honored name. The native Greek boundary is unchanged after the two fused words in 71:12 were given separate links.
 - Next unfinished translation: **Psalms 73:1**.
+
+### Psalms 73 integrated
+
+- Separately reviewed 28 native records per witness, opening Book III within Psalms. The notes retain the unnumbered Greek Asaph heading, the waters versus full days, the placement of the question about the Most High, the opposed descriptions of the heart, and the Greek’s closing reference to Zion.
+- Next unfinished translation: **Psalms 74:1**.
