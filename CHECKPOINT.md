@@ -2010,3 +2010,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 31 native records per witness and both Hebrew written/oral pairs. Preserved the independent reversals in Job’s standing, the cord and quiver, the changes of subject, the distinct language of pain and deliverance, and the Hebrew sun and jackals versus the Greek muzzle and sirens. Difficult literal images and pinned readings retain explanatory notes.
 - Next unfinished translation: **Job 31:1**.
+
+### Job 31 integrated
+
+- Separately reviewed 40 native records per witness and all three Hebrew written/oral pairs. Preserved the separate forms of Job’s oaths, his treatment of the poor and servants, the shoulder and arm language, the celestial imagery, and the distinct documents and closing clauses. The native Swete printing marker in 31:6 is visible without a word link.
+- Next unfinished translation: **Job 32:1**.

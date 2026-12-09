@@ -469,6 +469,9 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ("Job", 21, 25, None):
         text = text.replace("οὐφαγὼν", "οὐ φαγὼν")
     for chunk in text.split():
+        if (book, chapter, number, paragraph, chunk) == ("Job", 31, 6, None, "§6ἕσταμαι"):
+            words.append((None, None, [(" §6", None, None)], None))
+            chunk = chunk[2:]
         if book == "Job" and chapter == 24 and paragraph is None:
             marker = {(7, "§⁷γυμνοὺς"): "§⁷", (13, "(1³)ἐπὶ"): "(1³)", (19, "19ἐπὶ"): "19"}.get((number, chunk))
             if marker:
@@ -735,6 +738,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith(" ³"))
             and not ((book, chapter, number, surface) == ("2Chr", 24, 25, "καὶ")
                      and source_text.endswith(" ²⁶"))
+            and not ((book, chapter, number, surface) == ("Job", 31, 6, "ἕσταμαι")
+                     and source_text.strip() == "§6")
             and not (book == "Job" and chapter == 24
                      and ((number == 7 and surface == "γυμνοὺς" and source_text.strip() == "§⁷")
                           or (number == 13 and surface == "ἐπὶ" and source_text.endswith(" (1³)"))

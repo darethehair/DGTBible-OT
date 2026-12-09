@@ -7299,6 +7299,27 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(29),/a brother of sirens/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Job/31/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/31/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/31/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=40;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.equal(gr(6).source_tokens.find(t=>t.surface.trim()==="§6")?.components.length,0);
+        assert.deepEqual([11,20].flatMap(n=>mt(n).readings.map(r=>r.qere.upstream_id)),["18fmp","18NuL","18Bjn"]);
+        assert.match(m(5),/walked with falsehood/);
+        assert.match(g(5),/walking with mockers/);
+        assert.match(m(7),/a stain clings/);
+        assert.match(g(7),/touched gifts/);
+        assert.match(m(22),/from the shoulder blade/);
+        assert.match(g(22),/from the collarbone/);
+        assert.match(m(28),/denied God from above/);
+        assert.match(g(28),/lied before the Lord the Most High/);
+        assert.match(m(35),/let Shaddai answer me/);
+        assert.match(g(35),/the hand of the Lord/);
+        assert.match(m(40),/The words of Job are completed/);
+        assert.doesNotMatch(g(40),/words of Job/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
