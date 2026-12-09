@@ -1935,3 +1935,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 35 native records per witness and retained three Hebrew written/oral pairs. Preserved the different descriptions of Eliphaz’s accusations, divine consolations versus punishment, the sword versus hands of iron, wandering for bread versus food for vultures, fire versus wind on the shoot, and the two distinct closing images. The uncertain Hebrew clause in 15:29 and irregular Greek readings retain notes and the pinned source text.
 - Next unfinished translation: **Job 16:1**.
+
+### Job 16 integrated
+
+- Separately reviewed 22 Hebrew and 23 Greek native records and the Hebrew written/oral pair at 16:16. WLC 16:4 corresponds to both native Swete 16:4 and 16:5; later native Greek verse numbers stay one ahead through 16:23. The Greek superscript numeral in 16:9 is visible and unlinked. Preserved the distinct effects of speaking, the differing bodily imagery, the friends versus the supplication, and the end of the numbered years.
+- Next unfinished translation: **Job 17:1**.
