@@ -7154,6 +7154,29 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(17),/did not know that darkness would come/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Job/24/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/24/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/24/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=25;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.deepEqual([1,6].flatMap(n=>mt(n).readings.map(r=>r.qere.upstream_id)),["186Qq","18Afb"]);
+        for(const [n,mark] of [[7,"§⁷"],[13,"(1³)"],[19,"19"]])
+            assert.equal(gr(n).source_tokens.find(t=>t.surface.trim()===mark)?.components.length,0);
+        assert.match(m(1),/times not kept by Shaddai/);
+        assert.match(g(1),/hours escape the notice of the Lord/);
+        assert.match(g(2),/a flock with a shepherd/);
+        assert.match(m(11),/they make oil/);
+        assert.match(g(11),/lay in ambush/);
+        assert.match(m(14),/At dawn a murderer rises/);
+        assert.match(g(14),/knowing their works/);
+        assert.match(m(19),/Sheol snatches/);
+        assert.match(g(19),/their plants appear upon dry earth/);
+        assert.match(m(20),/a maggot finds him sweet/);
+        assert.match(g(20),/his sin was remembered/);
+        assert.match(m(22),/mighty people/);
+        assert.match(g(22),/the weak/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
