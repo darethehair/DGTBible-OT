@@ -2324,3 +2324,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 23 records per witness. Kept the unnumbered Greek Asaph heading and the native verse span around God's appearance, the shift from first-person to third-person in the covenant summons, the distinct birds and field imagery, and the repeated Greek glorification after the interlude. Preserved the Greek παιδίαν and its documented “discipline” variant.
 - Next unfinished translation: **Psalms 51:1**.
+
+### Psalms 51 integrated
+
+- Separately reviewed 21 records per witness. Preserved the written and oral washing forms, the contrast between judging and being judged, the inner parts versus wisdom's hidden things, the willing versus governing spirit, and the split Greek verb in the broken-heart line.
+- Next unfinished translation: **Psalms 52:1**.
