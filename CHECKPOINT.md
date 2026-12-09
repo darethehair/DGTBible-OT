@@ -2329,3 +2329,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 21 records per witness. Preserved the written and oral washing forms, the contrast between judging and being judged, the inner parts versus wisdom's hidden things, the willing versus governing spirit, and the split Greek verb in the broken-heart line.
 - Next unfinished translation: **Psalms 52:1**.
+
+### Psalms 52 integrated
+
+- Separately reviewed 11 records per witness. Preserved Ahimelech versus Abimelech, steadfast kindness versus the fragmentary Greek lawlessness line, the malformed Greek spellings, and the contrasts between refuge and helper and a flourishing and fruitful olive tree.
+- Next unfinished translation: **Psalms 53:1**.
