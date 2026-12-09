@@ -19,7 +19,7 @@ export function independentLookup(ref,index){
 export function gapLookup(ref){
  if(ref.oldGreek||ref.dgtEligible!==true)return [];
  const key=ref.book+'|'+ref.chapter+'|'+ref.verse;
- return (gapIndex.verses[key]||[]).map(([n,...zones])=>page('n'+n,'https://archive.org/download/codex-alexandrinus/page/n'+n+'.jpg',4096,6144,zones.map(([x,y,w,h])=>({x:x/10000,y:y/10000,w:w/10000,h:h/10000})),{coordinateMethod:gapIndex.manual.includes(key)?'DGTBible gap recovery · manually located contextual crop':'DGTBible gap recovery · visually reviewed contextual crop',coordinateSource:'dgt-gap',approximate:true,unverifiedAssociation:true}));
+ return (gapIndex.verses[key]||[]).map(([n,...zones])=>page('n'+n,'https://archive.org/download/codex-alexandrinus/page/n'+n+'.jpg',4096,6144,zones.map(([x,y,w,h])=>({x:x/10000,y:y/10000,w:w/10000,h:h/10000})),{coordinateMethod:gapIndex.manual.includes(key)?'DGTBible gap recovery · manually located contextual crop':Object.hasOwn(gapIndex.gpu?.characterAgreement||{},key)?'DGTBible targeted GPU recovery · visually reviewed contextual crop':'DGTBible gap recovery · visually reviewed contextual crop',coordinateSource:'dgt-gap',approximate:true,unverifiedAssociation:true}));
 }
 function overlaps(a,b){return a.id===b.id&&a.regions.some(r=>b.regions.some(s=>Math.min(r.x+r.w,s.x+s.w)>Math.max(r.x,s.x)&&Math.min(r.y+r.h,s.y+s.h)>Math.max(r.y,s.y)))}
 
