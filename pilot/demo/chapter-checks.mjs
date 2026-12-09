@@ -7757,6 +7757,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/9/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/9/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/9/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=21;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.deepEqual([13,19].flatMap(n=>mt(n).readings.map(r=>r.qere.upstream_id)),["19y7z","19twL"]);
+        assert.match(m(1),/Al-muth Labben/);
+        assert.match(g(1),/the hidden things of the son/);
+        assert.match(gr(6).source_text,/>τοῦ/u);
+        assert.ok(gr(6).source_tokens.some(t=>t.surface.trim()===">"&&!t.components.length));
+        assert.match(m(7),/came to an end in ruins/);
+        assert.match(g(7),/swords of the enemy/);
+        assert.match(m(10),/a stronghold for the crushed/);
+        assert.match(g(10),/a refuge for the poor, a helper/);
+        assert.match(m(17),/Higgaion Selah/);
+        assert.match(g(17),/song of Diaphalma/);
+        assert.match(m(19),/hope of the humble/);
+        assert.match(g(19),/endurance of the needy/);
+        assert.match(m(21),/Put fear on them/);
+        assert.match(g(21),/Appoint a lawgiver over them/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
