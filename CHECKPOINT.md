@@ -1930,3 +1930,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 22 Hebrew and 21 native Greek records and the Hebrew written/oral reading at 14:5. WLC 14:6–7 spans native Swete 14:6, which includes the hope of a tree. Preserved the differences in who enters judgment, the underworld names, the Hebrew question about living again versus the Greek statement, and the distinct responses to Job’s offspring and suffering.
 - Next unfinished translation: **Job 15:1**.
+
+### Job 15 integrated
+
+- Separately reviewed 35 native records per witness and retained three Hebrew written/oral pairs. Preserved the different descriptions of Eliphaz’s accusations, divine consolations versus punishment, the sword versus hands of iron, wandering for bread versus food for vultures, fire versus wind on the shoot, and the two distinct closing images. The uncertain Hebrew clause in 15:29 and irregular Greek readings retain notes and the pinned source text.
+- Next unfinished translation: **Job 16:1**.
