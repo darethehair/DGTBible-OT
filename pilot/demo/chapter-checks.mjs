@@ -8464,6 +8464,25 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/38/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/38/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/37/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=23;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.doesNotMatch(m(1),/Sabbath/);
+        assert.match(g(1),/concerning the Sabbath/);
+        assert.match(m(8),/my loins are full of burning/);
+        assert.match(g(8),/my soul was filled with mockeries/);
+        assert.match(m(12),/stand away from my affliction/);
+        assert.match(g(12),/drew near and stood opposite me/);
+        assert.match(gr(16).source_text,/ἰτι/);
+        assert.match(m(18),/ready for stumbling/);
+        assert.match(g(18),/ready for scourges/);
+        assert.deepEqual(mt(21).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["193AT","19MMh"]]);
+        assert.match(m(21),/I pursue good/);
+        assert.match(g(21),/I pursued righteousness/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

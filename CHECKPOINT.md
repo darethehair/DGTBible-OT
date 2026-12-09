@@ -2259,3 +2259,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 40 records per witness. Preserved the Greek David heading, the differences in the image of tending or being shepherded, the contrasting blessing subjects and tree images, the extra Greek avenging line, and the repeated Hebrew deliverance occurrences.
 - Next unfinished translation: **Psalms 38:1**.
+
+### Psalms 38 integrated
+
+- Separately reviewed 23 records per witness. Preserved the extra Greek Sabbath heading, the distinct contrasts of burning and mockery, distance and approach, and stumbling and scourges. Retained the peculiar Greek ἰτι and both written and oral Hebrew readings in verse 21.
+- Next unfinished translation: **Psalms 39:1**.
