@@ -2065,3 +2065,12 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 26 native Hebrew and 25 native Swete records. Native Greek 41:1 contains the printed (²) inside the first verse; WLC 41:1–3 maps across native Swete 41:1–2 and the remaining verses retain their one-position offset. Preserved written and oral forms at WLC 41:4, dawn versus morning star, millstone versus anvil, the shining wake versus Tartarus, and sons of pride versus those in the waters. Recorded the existing full-corpus regression lookup optimization in AGENTS.md so future chapter tests keep all assertions without repeated inner full-table scans.
 - Next unfinished translation: **Job 42:1**.
+
+### Job 42 integrated
+
+- Separately reviewed 17 Hebrew and 22 native Greek records, including the four WLC written/oral pairs. Preserved the independent replies about knowledge and dust, the different agents of the offerings, the gifts, names and lengths of Job's life, and Swete's independently numbered 42:17a–e epilogue. Its verse letters are nonlexical and its claims are not inserted into the Hebrew narrative.
+
+### Job complete as reviewed pilot drafts
+
+- Whole-book coverage: 42 chapters, 1,070 Hebrew WLC records and 1,077 native Swete records, each present and mapped exactly once. The normal chapter gate, source hashes, repeat-build determinism, full highlighting and structural audit protect earlier records and the Genesis baseline. This is not formal certification.
+- Next unfinished translation: **Psalms 1:1**.
