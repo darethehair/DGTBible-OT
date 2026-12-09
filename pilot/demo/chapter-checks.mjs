@@ -8140,6 +8140,32 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(g(10),/Selah|Diapsalma/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/25/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/25/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/24/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=22;n++) {
+            const map=findMappingForMT(mt(n).id);
+            assert.deepEqual(map.lxx,[gr(n===14?13:n).id]);
+        }
+        assert.deepEqual(findMappingForMT(mt(13).id).mt,[mt(13).id,mt(14).id]);
+        assert.equal(findMappingForMT(mt(13).id).relation,"span");
+        assert.equal(gr(14),undefined);
+        assert.match(JSON.stringify(gr(1).notes),/A psalm for David/);
+        assert.match(m(7),/my transgressions/);
+        assert.match(g(7),/acts of ignorance/);
+        assert.match(m(10),/those keeping his covenant/);
+        assert.match(g(10),/those seeking out his covenant/);
+        assert.match(m(14),/confidential counsel of Yahweh/);
+        assert.match(g(13),/stronghold of those fearing him/);
+        assert.match(g(13),/the name of the Lord belongs to those fearing him/);
+        assert.match(g(16),/I am alone and poor/);
+        assert.match(m(21),/May integrity and uprightness keep me/);
+        assert.match(g(21),/Innocent ones and upright ones were holding fast/);
+        assert.match(g(22),/Redeem Israel/);
+        assert.match(gr(22).layers.literal.text,/Israel/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
