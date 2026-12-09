@@ -2339,3 +2339,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed seven records per witness without harmonizing the related Psalm 14. Retained the words for peoples and the kinds of wrongs, the Hebrew bones of those encamping versus the Greek bones of people-pleasers, the differing subjects of the shame clause, and God restoring fortunes versus the Lord turning back captivity.
 - Next unfinished translation: **Psalms 54:1**.
+
+### Psalms 54 integrated
+
+- Separately reviewed nine records per witness. Preserved the Greek heading's singular reporting verb, its defective interlude spelling, the written and oral forms of evil returning, the strong distinction between a freewill offering and acting willingly, and the third- versus second-person deliverance.
+- Next unfinished translation: **Psalms 55:1**.

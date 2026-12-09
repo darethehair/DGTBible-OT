@@ -8787,6 +8787,23 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(7),/Lord turns back the captivity/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/54/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/54/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/53/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=9;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(m(2),/the Ziphites came and they said/);
+        assert.match(g(2),/the Ziphites came and he said/);
+        assert.match(gr(5).source_text,/διάφαλμα/);
+        assert.deepEqual(mt(7).readings.map(r=>r.qere.upstream_id),["19imY"]);
+        assert.match(m(7),/^The evil will return/);
+        assert.match(g(7),/^He will turn back the evils/);
+        assert.match(m(8),/With a freewill offering/);
+        assert.match(g(8),/^Willingly/);
+        assert.match(m(9),/he delivered me/);
+        assert.match(g(9),/you rescued me/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
