@@ -7878,6 +7878,31 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(7),/brings back the captivity/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/15/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/15/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/14/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=5;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(m(1),/A psalm of David/);
+        assert.doesNotMatch(g(1),/psalm of|David|Dauid/);
+        assert.match(m(3),/does not slander/);
+        assert.match(g(3),/did not deceive/);
+        assert.match(m(4),/swears to his own hurt/);
+        assert.match(g(4),/swears to his neighbor/);
+        assert.match(m(5),/a bribe against an innocent person/);
+        assert.match(g(5),/gifts against innocent ones/);
+        for (const v of [mt(3),gr(3),mt(5),gr(5)]) {
+            const negatives=v.source_tokens.flatMap(t=>t.components).filter(t=>["לא","ου","ουκ","ουδε"].includes(t.surface.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase()));
+            const out=v.layers.direct.tokens.filter(t=>["not","nor"].includes(t.surface.toLowerCase()));
+            assert.equal(negatives.length,3);
+            assert.equal(out.length,3);
+            for (const [i,t] of out.entries()) {
+                const active=highlight(v,t.id);
+                assert.deepEqual(negatives.map(n=>active.has(n.id)),negatives.map((_,j)=>j===i));
+            }
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
