@@ -2005,3 +2005,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 25 native records per witness. Preserved the different images of Job’s prime, curds and oil versus butter and milk, the palm versus a finger, robe and turban versus a double cloak, nest and sand versus a palm trunk, and the distinct agency of the bow and the face’s light. Difficult pinned Greek syntax remains documented rather than replaced with Hebrew.
 - Next unfinished translation: **Job 30:1**.
+
+### Job 30 integrated
+
+- Separately reviewed 31 native records per witness and both Hebrew written/oral pairs. Preserved the independent reversals in Job’s standing, the cord and quiver, the changes of subject, the distinct language of pain and deliverance, and the Hebrew sun and jackals versus the Greek muzzle and sirens. Difficult literal images and pinned readings retain explanatory notes.
+- Next unfinished translation: **Job 31:1**.

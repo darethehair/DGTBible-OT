@@ -7277,6 +7277,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(23),/thirsting earth/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Job/30/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/30/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/30/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=31;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.deepEqual([11,22].flatMap(n=>mt(n).readings.map(r=>r.qere.upstream_id)),["18EEj","18XBR"]);
+        assert.match(m(5),/as at a thief/);
+        assert.match(g(5),/Thieves rose against me/);
+        assert.match(m(9),/their song/);
+        assert.match(g(9),/their lyre/);
+        assert.match(m(11),/loosened his cord/);
+        assert.match(g(11),/opened his quiver/);
+        assert.match(m(17),/my bones are pierced/);
+        assert.match(g(17),/my sinews have been undone/);
+        assert.match(m(22),/the wind/);
+        assert.match(g(22),/cast me away from deliverance/);
+        assert.match(m(28),/without sun/);
+        assert.match(g(28),/without a muzzle/);
+        assert.match(m(29),/a brother to jackals/);
+        assert.match(g(29),/a brother of sirens/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
