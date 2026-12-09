@@ -2289,3 +2289,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed five records per witness. The unnumbered Greek David heading stays outside verse 1. Preserved the Hebrew plea for guidance versus the Greek report of guidance already given, joy versus youth at the altar, and the distinct forms of the adjacent psalms' shared refrain.
 - Next unfinished translation: **Psalms 44:1**.
+
+### Psalms 44 integrated
+
+- Separately reviewed 27 Hebrew and 26 Swete native records. The pinned Greek running text skips 43:8, which occurs only as a variant in Swete's apparatus, so Hebrew 44:8 remains unmatched. Preserved the defective Greek ἣν, the difference over who turns aside in verse 19, jackals versus affliction, deep darkness versus death's shadow, and the distinct grounds of the final plea.
+- Next unfinished translation: **Psalms 45:1**.
