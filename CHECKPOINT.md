@@ -1985,3 +1985,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed six native records per witness. Preserved the Greek spelling Balsas, the contrasts in dominion and fear, the troops and raiders, the moon command, and the different maggot and decay descriptions. Irregular pinned spellings remain visible with contextual readings noted.
 - Next unfinished translation: **Job 26:1**.
+
+### Job 26 integrated
+
+- Separately reviewed 14 native records per witness and retained all three Hebrew written/oral pairs. Preserved the different addressees of the opening questions, shades versus giants, Rahab versus the sea creature, the pierced serpent versus the dragon killed by command, and the different whisper and drop images. Rare or irregular source forms remain visible and documented.
+- Next unfinished translation: **Job 27:1**.
