@@ -6209,6 +6209,35 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(19),/his words/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Neh/7/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Neh/7/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Neh/17/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=72;n++) {
+            const mapping=correspondence.find(x=>x.mt.includes(mt(n).id));
+            const native=n===68?79:n>=69?n+1:n;
+            assert.deepEqual(mapping.lxx,[26,27].includes(n)?[]:[gr(native).id]);
+        }
+        assert.equal(mt(3).readings.length,1);
+        assert.equal(mt(52).readings.length,1);
+        assert.match(m(3),/he said.*heat of the sun/);
+        assert.match(g(3),/I said.*sun is up/);
+        assert.match(m(13),/eight hundred forty-five/);
+        assert.match(g(13),/eight hundred forty/);
+        assert.doesNotMatch(g(13),/five/);
+        assert.match(m(26),/Bethlehem.*Netophah/);
+        assert.match(m(27),/Anathoth/);
+        assert.match(m(68),/Camels.*six thousand seven hundred and twenty/);
+        assert.match(g(79),/Donkeys.*two thousand seven hundred/);
+        assert.match(m(69),/five hundred and thirty/);
+        assert.match(g(70),/garments for the priests, thirty/);
+        assert.match(m(72),/seventh month came/);
+        assert.doesNotMatch(g(73),/seventh month/);
+        const labels=verses.filter(v=>v.id.startsWith("lxx/swete/Neh/17/")).map(v=>v.id);
+        assert.equal(labels.length,70);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
