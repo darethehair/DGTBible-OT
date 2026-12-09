@@ -2020,3 +2020,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 22 native records per witness. Preserved the distinct explanations for the friends’ silence and Elihu’s anger, the opposing statements about time speaking, and the difference between wineskins alone and a smith’s bellows. The overlapping native 32:17–18 introductions are mapped as a span; the Greek chapter opening retains the embedded numeral and the bridge from Job’s speech.
 - Next unfinished translation: **Job 33:1**.
+
+### Job 33 integrated
+
+- Separately reviewed 33 Hebrew and 32 Greek native records, retaining all four Hebrew written/oral pairs. Preserved the distinct portrayals of Elihu’s preparation, the divine breath, dreams, sickness, the messenger or death-bearing angels, and the ransom or bodily renewal. WLC 33:31–32 corresponds to native Swete 33:31; no Greek 33:32 has been invented.
+- Next unfinished translation: **Job 34:1**.

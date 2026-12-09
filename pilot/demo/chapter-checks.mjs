@@ -7342,6 +7342,29 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(22),/moths will eat me/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Job/33/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/33/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/33/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=33;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n===32?31:n).id]);
+        assert.equal(gr(32),undefined);
+        assert.deepEqual([19,21,28].flatMap(n=>mt(n).readings.map(r=>r.qere.upstream_id)),["18BUv","18koC","18J2d","18Vpi"]);
+        assert.match(m(4),/the breath of Shaddai keeps me alive/);
+        assert.match(g(4),/breath of the Almighty is what teaches me/);
+        assert.match(m(11),/feet in the stocks/);
+        assert.match(g(11),/foot in wood/);
+        assert.match(m(16),/uncovers the ear/);
+        assert.match(g(16),/uncovers the mind/);
+        assert.match(m(23),/a messenger over him/);
+        assert.match(g(23),/a thousand death-bearing angels/);
+        assert.match(m(24),/I have found a ransom/);
+        assert.match(g(24),/fill his bones with marrow/);
+        assert.match(m(28),/He redeemed my soul/);
+        assert.match(g(28),/Save my soul/);
+        assert.match(m(32),/I desire to justify you/);
+        assert.match(g(31),/I want you to be justified/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
