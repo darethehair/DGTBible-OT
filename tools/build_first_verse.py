@@ -468,9 +468,14 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         text = re.sub(r"ᾅ\s+δην", "ᾅδην", text)
     if (book, chapter, number, paragraph) == ("Job", 21, 25, None):
         text = text.replace("οὐφαγὼν", "οὐ φαγὼν")
+    if (book, chapter, number, paragraph) == ("Job", 34, 31, None):
+        text = text.replace("ἐνεχυράσωἄνευ", "ἐνεχυράσω ἄνευ")
     if (book, chapter, number, paragraph) == ("Job", 32, 3, None):
         text = re.sub(r"ἠδυνή-?\s+θησαν", "ἠδυνήθησαν", text)
     for chunk in text.split():
+        if (book, chapter, number, paragraph, chunk) == ("Job", 34, 1, None, "῾"):
+            words.append((None, None, [(" ῾", None, None)], None))
+            continue
         if (book, chapter, number, paragraph, chunk) == ("Job", 32, 1, None, "(¹)ἡσύχασαν"):
             words.append((None, None, [(" (¹)", None, None)], None))
             chunk = chunk[len("(¹)"):]
@@ -743,6 +748,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith(" ³"))
             and not ((book, chapter, number, surface) == ("2Chr", 24, 25, "καὶ")
                      and source_text.endswith(" ²⁶"))
+            and not ((book, chapter, number, surface) == ("Job", 34, 31, "ἄνευ")
+                     and source_text.endswith("ἐνεχυράσω"))
             and not ((book, chapter, number, surface) == ("Job", 31, 6, "ἕσταμαι")
                      and source_text.strip() == "§6")
             and not (book == "Job" and chapter == 24
