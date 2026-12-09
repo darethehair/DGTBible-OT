@@ -440,7 +440,10 @@
       "literal": "behold|handbreadths|you made|days of|my|and|lifetime of|my|like|nothing|before|you|surely|all|breath|every|human|standing|Selah",
       "direct": "1:Look|,|3:you made|5:my|4:days|2:handbreadths|,|6:and|8:my|7:lifetime|+:is~Supplied for English syntax|9:like|10:nothing|11:before|12:you|.|13:Surely|16:every|17:human|18:who stands|+:is~Supplied for English syntax|14,15:mere breath|.|19:Selah|.",
       "omit": {},
-      "transliteration": "hinnēh|ṭəp̄āḥôṯ|nāṯattā|yāma|y|wə|ḥeldi|y|ḵə|ʾayin|neḡde|ḵā|ʾaḵ|kol|heḇel|kol|ʾāḏām|niṣṣāḇ|selā"
+      "transliteration": "hinnēh|ṭəp̄āḥôṯ|nāṯattā|yāma|y|wə|ḥeldi|y|ḵə|ʾayin|neḡde|ḵā|ʾaḵ|kol|heḇel|kol|ʾāḏām|niṣṣāḇ|selā",
+      "notes": [
+        "Hebrew measures the speaker’s days in handbreadths, a small unit of length. Swete says God made the speaker’s days old. Both then say the speaker’s life or existence is like nothing before God."
+      ]
     },
     "lxx": {
       "literal": "look|old|you made|the|days|my|and|the|subsistence|my|as if|nothing|before|you|nevertheless|the|whole|vanity|every|human|living|interlude",
@@ -541,6 +544,9 @@
         38,
         6,
         null
+      ],
+      "notes": [
+        "Hebrew measures the speaker’s days in handbreadths, a small unit of length. Swete says God made the speaker’s days old. Both then say the speaker’s life or existence is like nothing before God."
       ]
     }
   },
