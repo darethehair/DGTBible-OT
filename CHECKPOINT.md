@@ -2169,3 +2169,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed fifteen records per witness, with native Swete Psalm 18. Preserved the distinct voice constructions and line versus sound, the different placements of the sun's tent, fine gold versus precious stone, warning versus keeping, and rock versus helper. Verified both Greek uses of “them” link only to their own occurrence.
 - Next unfinished translation: **Psalms 20:1**.
+
+### Psalms 20 integrated
+
+- Separately reviewed ten records per witness, with native Swete Psalm 19. Preserved favorable acceptance and the distinct performance terms, raising a banner versus being magnified, the unlinked supplied verb in the chariot comparison, and the Hebrew king who is asked to answer versus the Greek king whom the Lord is asked to save.
+- Next unfinished translation: **Psalms 21:1**.
