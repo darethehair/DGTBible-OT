@@ -7008,6 +7008,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(16),/with me into Hades/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Job/18/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/18/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/18/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=21;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(m(3),/counted as a beast/);
+        assert.match(g(3),/silent like four-footed animals/);
+        assert.match(m(4),/a rock move away/);
+        assert.match(g(4),/mountains be overturned/);
+        assert.match(m(11),/Terrors terrify him/);
+        assert.match(g(11),/a severe famine/);
+        assert.match(m(13),/firstborn of death/);
+        assert.match(g(13),/death will devour his choice things/);
+        assert.match(m(14),/king of terrors/);
+        assert.match(g(14),/royal charge/);
+        assert.match(m(17),/no name for him abroad/);
+        assert.match(g(17),/there exists a name for him abroad/);
+        assert.match(m(18),/drive him out from the world/);
+        assert.doesNotMatch(g(18),/world/);
+        assert.match(g(19),/others will live in what was his/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
