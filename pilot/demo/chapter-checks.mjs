@@ -7088,6 +7088,30 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(29),/from the overseer/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Job/21/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/21/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/21/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=34;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.deepEqual([13,20].flatMap(n=>mt(n).readings.map(r=>r.qere.upstream_id)),["18Kmu","18Pf6"]);
+        assert.match(m(3),/you may mock/);
+        assert.match(g(3),/will not laugh at me/);
+        assert.match(m(5),/on your mouth/);
+        assert.match(g(5),/upon a cheek/);
+        assert.match(m(13),/in a moment they go down to Sheol/);
+        assert.match(g(13),/rest of Hades/);
+        assert.match(m(16),/not in their hand/);
+        assert.match(g(16),/were in their hands/);
+        assert.match(m(17),/^How often/);
+        assert.match(g(17),/lamp of godless people will be extinguished/);
+        assert.match(m(22),/judges the high ones/);
+        assert.match(g(22),/judge murders/);
+        assert.match(m(24),/full of milk/);
+        assert.match(g(24),/full of fat/);
+        assert.match(gr(25).source_text,/οὐφαγὼν/);
+        assert.ok(gr(25).source_tokens.some(t=>t.surface==="φαγὼν"&&t.components.length===1));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
