@@ -4,6 +4,8 @@ import { pathToFileURL } from "node:url";
 import { highlight } from "./highlight.mjs";
 
 export function checkChapterRegressions({ verses, correspondence }) {
+    // Evaluate the verse lookup once, not inside the full correspondence scan.
+    const findMappingForMT = verseId => correspondence.find(row => row.mt.includes(verseId));
     const levSix18 = verses.find(verse => verse.id === "mt/wlc/Lev/6/18");
     if (levSix18) {
         const norm = s => s.normalize("NFD").replace(/\p{M}/gu, "");
@@ -872,7 +874,7 @@ export function checkChapterRegressions({ verses, correspondence }) {
     if (numbersTwentySix) {
         const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/26/" + ref);
         const mapped = (mt, gr) => assert.deepEqual(
-            correspondence.find(row => row.mt.includes(v("mt/wlc", mt).id)).lxx,
+            findMappingForMT(v("mt/wlc", mt).id).lxx,
             [v("lxx/swete", gr).id]);
         mapped("15", "24");
         mapped("19", "15");
@@ -895,7 +897,7 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert(numbersTwentySeven.source_tokens.some(word => word.components.some(c => c.surface === "ן")));
         assert.match(v("mt/wlc", "9").layers.direct.text, /to his brothers/);
         assert.match(v("lxx/swete", "9").layers.direct.text, /to his brother\./);
-        const last = correspondence.find(row => row.mt.includes(v("mt/wlc", "23").id));
+        const last = findMappingForMT(v("mt/wlc", "23").id);
         assert.deepEqual(last.lxx, [v("lxx/swete", "22").id]);
         assert.match(v("lxx/swete", "22").layers.direct.text, /laid his hands upon him/);
     }
@@ -1052,7 +1054,7 @@ export function checkChapterRegressions({ verses, correspondence }) {
         const fused = v("lxx/swete", "13").source_tokens.find(t => t.surface === "λογιπερίχωρον");
         assert.deepEqual(fused.components.map(c => c.surface), ["λογι", "περίχωρον"]);
         for (const n of [8, 16]) {
-            const row = correspondence.find(x => x.mt.includes(v("mt/wlc", String(n)).id));
+            const row = findMappingForMT(v("mt/wlc", String(n)).id);
             assert.deepEqual(row.lxx, [v("lxx/swete", String(n)).id, v("lxx/swete", String(n + 1)).id]);
         }
     }
@@ -5464,10 +5466,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(25).layers.direct.text,/blood of the son of Iodae/);
         assert.match(gr(26).layers.direct.text,/the five came to him/);
         assert.equal(gr(27),undefined);
-        const x = correspondence.find(m=>m.mt.includes(mt(25).id));
+        const x = findMappingForMT(mt(25).id);
         assert.deepEqual(x.mt,[mt(25).id,mt(26).id]);
         assert.deepEqual(x.lxx,[gr(25).id]);
-        const y = correspondence.find(m=>m.mt.includes(mt(27).id));
+        const y = findMappingForMT(mt(27).id);
         assert.deepEqual(y.lxx,[gr(26).id]);
     }
 
@@ -5529,10 +5531,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(7).source_text.includes("εοῦ"));
         assert.match(gr(8).layers.direct.text,/kings of Iouda and Israel/);
         assert.match(mt(7).layers.direct.text,/kings of Israel and Judah/);
-        const group = correspondence.find(m=>m.mt.includes(mt(3).id));
+        const group = findMappingForMT(mt(3).id);
         assert.deepEqual(group.mt,[mt(3).id,mt(4).id]);
         assert.deepEqual(group.lxx,[gr(3).id,gr(4).id]);
-        const only = correspondence.find(m=>m.mt.includes(mt(8).id));
+        const only = findMappingForMT(mt(8).id);
         assert.deepEqual(only.lxx,[]);
         assert.equal(only.relation,"unmatched");
     }
@@ -5607,7 +5609,7 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(mt(2).layers.direct.text,/camps of Yahweh/);
         assert.match(gr(2).layers.direct.text,/courts of the house of the Lord.*portion of the king/);
         assert.equal(gr(3),undefined);
-        const group = correspondence.find(m=>m.mt.includes(mt(2).id));
+        const group = findMappingForMT(mt(2).id);
         assert.deepEqual(group.mt,[mt(2).id,mt(3).id]);
         assert.deepEqual(group.lxx,[gr(2).id]);
         assert.match(mt(4).layers.direct.text,/law of Yahweh/);
@@ -5655,7 +5657,7 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(3).layers.direct.text,/pillars for the Baalim/);
         assert.match(gr(6).layers.direct.text,/the cast image.*in this house/i);
         assert.equal(gr(7),undefined);
-        const group = correspondence.find(m=>m.mt.includes(mt(6).id));
+        const group = findMappingForMT(mt(6).id);
         assert.deepEqual(group.mt,[mt(6).id,mt(7).id]);
         assert.deepEqual(group.lxx,[gr(6).id]);
         assert.match(mt(10).layers.direct.text,/they did not listen/);
@@ -5705,7 +5707,7 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(12).layers.direct.text,/until the morning/);
         assert.match(mt(15).layers.direct.text,/seer of the king/);
         assert.match(gr(15).layers.direct.text,/prophets of the king/);
-        const group = correspondence.find(m=>m.mt.includes(mt(19).id));
+        const group = findMappingForMT(mt(19).id);
         assert.deepEqual(group.mt,[mt(19).id]);
         assert.deepEqual(group.lxx,[19,"19a","19b","19c","19d"].map(n=>gr(n).id));
         assert.equal(group.relation,"partial");
@@ -5724,7 +5726,7 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(1).layers.direct.text,/anointed him/);
         assert.ok(!mt(1).layers.direct.text.includes("anointed"));
         for(const [n,seq] of [[2,[2,"2a","2b","2c"]],[4,[4,"4a"]],[5,[5,"5a","5b","5c","5d"]]]){
-            const group=correspondence.find(m=>m.mt.includes(mt(n).id));
+            const group=findMappingForMT(mt(n).id);
             assert.deepEqual(group.mt,[mt(n).id]);
             assert.deepEqual(group.lxx,seq.map(x=>gr(x).id));
             assert.equal(group.relation,"partial");
@@ -5781,16 +5783,16 @@ export function checkChapterRegressions({ verses, correspondence }) {
         for (const [n,mark] of [[13,"14"],[21,"²²"]]) {
             assert.ok(gr(n).source_text.includes(mark+"υἱοὶ"));
             assert.equal(gr(n).source_tokens.find(t=>t.surface.trim()===mark).components.length,0);
-            const group=correspondence.find(m=>m.mt.includes(mt(n).id));
+            const group=findMappingForMT(mt(n).id);
             assert.deepEqual(group.mt,[mt(n).id,mt(n+1).id]);
             assert.deepEqual(group.lxx,[gr(n).id]);
             assert.equal(group.relation,"span");
         }
         assert.equal(gr(16),undefined); assert.equal(gr(22),undefined); assert.equal(gr(39),undefined);
-        assert.deepEqual(correspondence.find(m=>m.mt.includes(mt(16).id)).lxx,[gr(15).id]);
+        assert.deepEqual(findMappingForMT(mt(16).id).lxx,[gr(15).id]);
         assert.match(gr(15).layers.direct.text,/ninety-two/);
         assert.match(mt(16).layers.direct.text,/ninety-eight/);
-        assert.deepEqual(correspondence.find(m=>m.mt.includes(mt(39).id)).lxx,[]);
+        assert.deepEqual(findMappingForMT(mt(39).id).lxx,[]);
         assert.equal(mt(46).readings[0].qere.upstream_id,"15Sjh");
         assert.deepEqual(mt(50).readings.map(x=>x.qere.upstream_id),["15Abd","15gMU"]);
         assert.match(mt(58).layers.direct.text,/three hundred ninety-two/);
@@ -5861,7 +5863,7 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(4).source_text.includes("⁵καὶ"));
         assert.equal(gr(4).source_tokens.find(t=>t.surface.trim()==="⁵").components.length,0);
         assert.equal(gr(5),undefined);
-        const group=correspondence.find(m=>m.mt.includes(mt(4).id));
+        const group=findMappingForMT(mt(4).id);
         assert.deepEqual(group.mt,[mt(4).id,mt(5).id]);
         assert.deepEqual(group.lxx,[gr(4).id]);
         assert.equal(group.relation,"span");
@@ -5898,7 +5900,7 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(19).source_text.includes("20ὅτι"));
         assert.equal(gr(19).source_tokens.find(t=>t.surface.trim()==="20").components.length,0);
         assert.equal(gr(20),undefined);
-        const group=correspondence.find(m=>m.mt.includes(mt(19).id));
+        const group=findMappingForMT(mt(19).id);
         assert.deepEqual(group.mt,[mt(19).id,mt(20).id]);
         assert.deepEqual(group.lxx,[gr(19).id]);
         assert.equal(group.relation,"span");
@@ -5937,7 +5939,7 @@ export function checkChapterRegressions({ verses, correspondence }) {
         const r=(ed,n)=>verses.find(v=>v.id===ed+"/Ezra/8/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.equal(gr(5),undefined);
-        const only=correspondence.find(m=>m.mt.includes(mt(5).id));
+        const only=findMappingForMT(mt(5).id);
         assert.deepEqual(only.mt,[mt(5).id]);
         assert.deepEqual(only.lxx,[]);
         assert.equal(only.relation,"unmatched");
@@ -6031,7 +6033,7 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.equal(gr(43).source_tokens.find(t=>t.surface.trim()==="⁴⁴").components.length,0);
         assert.match(g(43),/All these took foreign wives and they begot sons from them/);
         assert.equal(gr(44),undefined);
-        const group=correspondence.find(m=>m.mt.includes(mt(43).id));
+        const group=findMappingForMT(mt(43).id);
         assert.deepEqual(group.mt,[mt(43).id,mt(44).id]);
         assert.deepEqual(group.lxx,[gr(43).id]);
         assert.equal(group.relation,"span");
@@ -6043,7 +6045,7 @@ export function checkChapterRegressions({ verses, correspondence }) {
         for(let n=1;n<=11;n++) {
             assert.ok(gr(n));
             assert.ok(!verses.some(v=>v.id==="lxx/swete/Neh/1/"+n));
-            const passage=correspondence.find(m=>m.mt.includes(mt(n).id));
+            const passage=findMappingForMT(mt(n).id);
             assert.deepEqual(passage.lxx,[gr(n).id]);
         }
         assert.equal(mt(1).readings[0].qere.upstream_id,"16LN3");
@@ -6068,7 +6070,7 @@ export function checkChapterRegressions({ verses, correspondence }) {
         const gr=n=>verses.find(v=>v.id==="lxx/swete/Neh/12/"+n);
         const m=n=>mt(n).layers.direct.text, g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=20;n++) {
-            const passage=correspondence.find(x=>x.mt.includes(mt(n).id));
+            const passage=findMappingForMT(mt(n).id);
             assert.deepEqual(passage.lxx,[gr(n).id]);
         }
         assert.match(m(1),/wine before him.*not been sad/);
@@ -6099,7 +6101,7 @@ export function checkChapterRegressions({ verses, correspondence }) {
     if (verses.some(v => v.id === "mt/wlc/Neh/3/1")) {
         const mt=n=>verses.find(v=>v.id==="mt/wlc/Neh/3/"+n);
         const gr=(c,n)=>verses.find(v=>v.id==="lxx/swete/Neh/"+c+"/"+n);
-        const mapping=n=>correspondence.find(x=>x.mt.includes(mt(n).id));
+        const mapping=n=>findMappingForMT(mt(n).id);
         assert.equal(gr(13,7),undefined);
         assert.deepEqual(mapping(7).lxx,[]);
         assert.equal(mapping(7).relation,"unmatched");
@@ -6134,7 +6136,7 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.equal(gr(11),undefined);
         assert.ok(gr(10).source_text.includes("¹¹καὶ"));
         assert.equal(gr(10).source_tokens.find(t=>t.surface.trim()==="¹¹").components.length,0);
-        const span=correspondence.find(x=>x.mt.includes(mt(4).id));
+        const span=findMappingForMT(mt(4).id);
         assert.deepEqual(span.mt,[mt(4).id,mt(5).id]);
         assert.deepEqual(span.lxx,[gr(10).id]);
         assert.equal(span.relation,"span");
@@ -6156,7 +6158,7 @@ export function checkChapterRegressions({ verses, correspondence }) {
         const gr=n=>verses.find(v=>v.id==="lxx/swete/Neh/15/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=19;n++) {
-            const passage=correspondence.find(x=>x.mt.includes(mt(n).id));
+            const passage=findMappingForMT(mt(n).id);
             assert.deepEqual(passage.lxx,[gr(n).id]);
         }
         assert.match(m(3),/during the famine/);
@@ -6184,7 +6186,7 @@ export function checkChapterRegressions({ verses, correspondence }) {
         const gr=n=>verses.find(v=>v.id==="lxx/swete/Neh/16/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=19;n++) {
-            const passage=correspondence.find(x=>x.mt.includes(mt(n).id));
+            const passage=findMappingForMT(mt(n).id);
             assert.deepEqual(passage.lxx,[gr(n).id]);
         }
         assert.match(m(1),/I had built the wall.*no breach/);
@@ -6207,6 +6209,35 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(15),/Edoud.*fifty-two days/);
         assert.match(m(19),/good deeds/);
         assert.match(g(19),/his words/);
+    }
+
+
+    if (verses.some(v => v.id === "mt/wlc/Neh/7/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Neh/7/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Neh/17/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=72;n++) {
+            const mapping=findMappingForMT(mt(n).id);
+            const native=n===68?79:n>=69?n+1:n;
+            assert.deepEqual(mapping.lxx,[26,27].includes(n)?[]:[gr(native).id]);
+        }
+        assert.equal(mt(3).readings.length,1);
+        assert.equal(mt(52).readings.length,1);
+        assert.match(m(3),/he said.*heat of the sun/);
+        assert.match(g(3),/I said.*sun is up/);
+        assert.match(m(13),/eight hundred forty-five/);
+        assert.match(g(13),/eight hundred forty/);
+        assert.doesNotMatch(g(13),/five/);
+        assert.match(m(26),/Bethlehem.*Netophah/);
+        assert.match(m(27),/Anathoth/);
+        assert.match(m(68),/Camels.*six thousand seven hundred and twenty/);
+        assert.match(g(79),/Donkeys.*two thousand seven hundred/);
+        assert.match(m(69),/five hundred and thirty/);
+        assert.match(g(70),/garments for the priests, thirty/);
+        assert.match(m(72),/seventh month came/);
+        assert.doesNotMatch(g(73),/seventh month/);
+        const labels=verses.filter(v=>v.id.startsWith("lxx/swete/Neh/17/")).map(v=>v.id);
+        assert.equal(labels.length,70);
     }
 
 }
