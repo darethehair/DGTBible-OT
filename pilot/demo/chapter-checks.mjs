@@ -8483,6 +8483,31 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(21),/I pursued righteousness/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/39/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/39/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/38/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=14;n++) if(n!==4&&n!==5)
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        const span=findMappingForMT(mt(4).id);
+        assert.deepEqual(span.mt,[mt(4).id,mt(5).id]);
+        assert.deepEqual(span.lxx,[gr(4).id,gr(5).id]);
+        assert.match(m(4),/I spoke with my tongue/);
+        assert.doesNotMatch(g(4),/I spoke/);
+        assert.match(g(5),/^I spoke with my tongue/);
+        assert.match(gr(5).source_text,/⁵Γνώρισόν/);
+        assert.doesNotMatch(g(5),/[5⁵]/);
+        assert.deepEqual(mt(1).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["19Q4z","19FYp"]]);
+        assert.match(m(6),/my days handbreadths/);
+        assert.match(g(6),/my days old/);
+        assert.match(m(9),/do not make me the reproach/);
+        assert.match(g(9),/You gave me as a reproach/);
+        assert.match(m(12),/like a moth/);
+        assert.match(g(12),/like a spider/);
+        assert.match(m(13),/with you, a resident alien/);
+        assert.match(g(13),/in the land and a stranger/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

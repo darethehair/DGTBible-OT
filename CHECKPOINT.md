@@ -2264,3 +2264,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 23 records per witness. Preserved the extra Greek Sabbath heading, the distinct contrasts of burning and mockery, distance and approach, and stumbling and scourges. Retained the peculiar Greek ἰτι and both written and oral Hebrew readings in verse 21.
 - Next unfinished translation: **Psalms 39:1**.
+
+### Psalms 39 integrated
+
+- Separately reviewed 14 records per witness. Preserved both readings of Jeduthun's name, the native verse break around the tongue/speech line, the handbreadths versus old days, the Hebrew question versus the Greek rhetorical answer, and the moth versus spider. Kept the raised Greek line label with its original source, without translating it as a word.
+- Next unfinished translation: **Psalms 40:1**.
