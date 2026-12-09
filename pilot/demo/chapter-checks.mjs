@@ -6326,6 +6326,27 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(39),/the priests and the ministers/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Neh/11/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Neh/11/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Neh/21/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        const gaps=new Set([16,20,21,28,29,32,33,34,35]);
+        for(let n=1;n<=36;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,gaps.has(n)?[]:[gr(n).id]);
+        assert.equal(mt(17).readings[0].qere.upstream_id,"16v9T");
+        assert.match(m(3),/temple servants/);
+        assert.doesNotMatch(g(3),/temple servants/);
+        assert.match(m(6),/sons of Perez.*four hundred sixty-eight/);
+        assert.match(g(6),/sons of Seres.*four hundred sixty-eight/);
+        assert.match(m(12),/eight hundred twenty-two/);
+        assert.doesNotMatch(g(12),/eight hundred/);
+        assert.match(g(18),/^Two hundred eighty-four\.$/);
+        assert.match(m(23),/fixed provision/);
+        assert.doesNotMatch(g(23),/fixed provision/);
+        assert.match(m(30),/valley of Hinnom/);
+        assert.doesNotMatch(g(30),/Hinnom/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
