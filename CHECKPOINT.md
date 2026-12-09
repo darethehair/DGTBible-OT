@@ -1900,3 +1900,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 22 native records per witness. Preserved Bildad’s distinct title, the two accounts of supplication and dwelling, days versus life as a shadow, the papyrus and spider passages, joy versus ruin, and God declining a hand versus a gift. Pinned Greek transcription irregularities remain visible, with contextual readings documented rather than borrowing from Hebrew.
 - Next unfinished translation: **Job 9:1**.
+
+### Job 9 integrated
+
+- Separately reviewed 35 native records per witness, with two Hebrew written/oral pairs. Preserved the independent constellation names, Greek statement about the angels, Rahab versus sea creatures, differing judicial and loss imagery, and the declaration of no arbiter versus the wish for a mediator. Greek irregular spellings remain in the original layer, with uncertainty explained rather than importing Hebrew wording.
+- Next unfinished translation: **Job 10:1**.
