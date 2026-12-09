@@ -1965,3 +1965,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 34 native records per witness and both Hebrew written/oral pairs. Preserved the differences in consolation and mockery, the two livestock and musical portraits, Sheol versus Hades, prosperity not in their hand versus good things in their hands, and the contrasting statement and question about the failing lamp. The two Greek lexical occurrences at 21:25 retain distinct word links without changing their joined appearance in the original.
 - Next unfinished translation: **Job 22:1**.
+
+### Job 22 integrated
+
+- Separately reviewed 30 native records per witness. Preserved the contrasts between human usefulness and divine teaching, sudden fear and war, God not seeing and not being seen, the paths of evildoers and righteous people, the distinct meanings of the gold and silver images, and the presence or absence of the negation in 22:30. The detached Greek breathing in 22:29 is visible and unlinked.
+- Next unfinished translation: **Job 23:1**.
