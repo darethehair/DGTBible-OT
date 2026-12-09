@@ -6240,6 +6240,37 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.equal(labels.length,70);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Neh/8/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Neh/8/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Neh/18/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for (let n=1;n<=18;n++) {
+            const mapping=findMappingForMT(mt(n).id);
+            assert.deepEqual(mapping.lxx,[gr(n===3?2:n).id]);
+            if (n===2) assert.deepEqual(mapping.mt,[mt(2).id,mt(3).id]);
+        }
+        assert.equal(gr(3),undefined);
+        for (const [n,label] of [[1,"(¹)"],[2,"³"]]) {
+            assert.ok(gr(n).source_text.includes(label+"καὶ"));
+            const marker=gr(n).source_tokens.find(t=>t.surface.trim()===label);
+            assert.ok(marker);
+            assert.equal(marker.components.length,0);
+        }
+        assert.match(g(1),/seventh month arrived.*Water Gate/);
+        assert.doesNotMatch(m(1),/seventh month/);
+        assert.match(m(6),/Amen, amen.*their hands raised/);
+        assert.equal((g(6).match(/amen/gi)||[]).length,1);
+        assert.doesNotMatch(g(6),/hands raised/);
+        assert.match(g(8),/Ezra was teaching.*knowledge of the Lord/);
+        assert.match(m(10),/joy of Yahweh is your stronghold/);
+        assert.match(g(10),/it is our strength/);
+        assert.match(g(15),/with trumpets.*cypress trees/);
+        assert.match(m(15),/oil trees/);
+        assert.match(m(18),/according to the regulation/);
+        assert.doesNotMatch(g(18),/according to the regulation/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
