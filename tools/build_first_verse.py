@@ -467,6 +467,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         # This location has a line break inside the one Greek underworld name.
         text = re.sub(r"ᾅ\s+δην", "ᾅδην", text)
     for chunk in text.split():
+        if (book, chapter, number, paragraph, chunk) == ("Job", 12, 5, None, "(6)"):
+            # A printed marker within native verse 5 is not an additional lexical token.
+            words.append((None, None, [(" (6)", None, None)], None))
+            continue
         if (book, chapter, number, paragraph) == ("Job", 10, 9, None) and chunk in {"§9μνήσθητι", "9μνήσθητι"}:
             sign = chunk.removesuffix("μνήσθητι")
             words.append((None, None, [(sign, None, None)], None))

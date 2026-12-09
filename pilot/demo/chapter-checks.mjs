@@ -6879,6 +6879,29 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(17),/prayer.*morning star/);
       }
 
+    if (verses.some(v => v.id === "mt/wlc/Job/12/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/12/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/12/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=25;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(m(4),/called to God/);
+        assert.doesNotMatch(g(4),/called/);
+        assert.equal(gr(5).source_tokens.find(t=>t.surface.trim()==="(6)")?.components.length,0);
+        assert.match(m(9),/hand of Yahweh/);
+        assert.match(g(9),/hand of the Lord/);
+        assert.match(m(11),/ear test words/);
+        assert.match(g(11),/mind discerns words/);
+        assert.match(m(16),/the one straying and the one leading astray/);
+        assert.match(g(16),/knowledge and understanding/);
+        assert.match(m(18),/loosens the bond of kings/);
+        assert.match(g(18),/seats kings upon thrones/);
+        assert.match(g(21),/healed the lowly/);
+        assert.match(m(23),/makes great the nations/);
+        assert.match(g(23),/lays low nations/);
+        assert.match(m(25),/^They grope/);
+        assert.match(g(25),/^May they grope/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
