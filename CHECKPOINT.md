@@ -1824,3 +1824,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 15 Hebrew WLC and 15 native Swete core records. Kept the Hebrew written/oral preposition at 3:4, the distinct designation of Haman, refusal language, lot chronology, and independent decree and closing details. Greek 3:8 begins with the ending of the lot sentence from native 3:7. The separately numbered Greek Addition B stays outside the documented Protestant reading scope.
 - Next unfinished translation: **Esther 4:1**.
+
+### Esther 4 integrated
+
+- Separately reviewed 17 Hebrew WLC and 16 native Swete core records. Preserved the Hebrew written/oral ethnonym at 4:7 and the unparalleled Hebrew 4:6. The Greek cry, its full added exhortation in 4:8, and its distinct language of deliverance, help and shelter remain separate from the Hebrew account. Kept the two Hebrew occurrences of “I perish” and the single Greek occurrence.
+- Next unfinished translation: **Esther 5:1**.

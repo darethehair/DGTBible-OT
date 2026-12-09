@@ -119,7 +119,7 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                   ("y", "Yathir readings in L which we have designated as Qeres when both Dothan and BHS list a Qere."),
               }):
             continue  # OSHB editorial metadata, separate from the pinned running text.
-        elif ((book, chapter, number) in {("1Sam", 28, 8), ("1Chr", 25, 1), ("2Chr", 8, 10), ("2Chr", 29, 28), ("2Chr", 31, 12), ("2Chr", 34, 25), ("Ezra", 4, 12), ("Ezra", 7, 18), ("Ezra", 8, 25), ("Neh", 9, 17), ("Neh", 13, 23)} and element.tag.endswith("}note")
+        elif ((book, chapter, number) in {("1Sam", 28, 8), ("1Chr", 25, 1), ("2Chr", 8, 10), ("2Chr", 29, 28), ("2Chr", 31, 12), ("2Chr", 34, 25), ("Ezra", 4, 12), ("Ezra", 7, 18), ("Ezra", 8, 25), ("Neh", 9, 17), ("Neh", 13, 23), ("Esth", 4, 7)} and element.tag.endswith("}note")
               and not list(element) and element.get("n") == "y"
               and (element.text or "").strip() ==
               "Yathir readings in L which we have designated as Qeres when both Dothan and BHS list a Qere."):
@@ -153,7 +153,7 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
               and element.attrib == {"n": "K"} and not list(element)
               and (element.text or "").strip() == "We read one or more consonants in L differently from BHQ."):
             continue  # Exact upstream consonant annotation, separate from the written and oral text.
-        elif ((book, chapter, number) in {("Neh", 5, 7), ("Neh", 5, 9), ("Neh", 12, 39)}
+        elif ((book, chapter, number) in {("Neh", 5, 7), ("Neh", 5, 9), ("Neh", 12, 39), ("Esth", 4, 4), ("Esth", 4, 11)}
               and element.tag.endswith("}note") and element.attrib == {"n": "Q"} and not list(element)
               and (element.text or "").strip() == "Marks a place where we agree with BHQ against BHS in reading L."):
             continue  # Exact editorial note, not a separate written or oral Hebrew form.
