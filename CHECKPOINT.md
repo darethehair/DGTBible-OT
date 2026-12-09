@@ -1839,3 +1839,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 14 Hebrew WLC and 13 native Swete core records. Preserved the king’s sleeplessness versus the Greek agency of the Lord, the names of the eunuchs only in the Hebrew account here, the distinct royal honors and court descriptions, and the Greek statement about the living God. Mapped WLC 6:13–14 together to Swete native 6:13, which retains its internal printed numeral without a lexical link.
 - Next unfinished translation: **Esther 7:1**.
+
+### Esther 7 integrated
+
+- Separately reviewed 10 Hebrew WLC and 10 native Swete core records. Preserved the distinct requests, slave clauses and appeal to the king, the king’s wrath in Hebrew, the two accounts of Haman’s face, Harbonah versus Bougathan, and the Hebrew active and Greek passive closing clauses.
+- Next unfinished translation: **Esther 8:1**.
