@@ -7447,6 +7447,33 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(24),/the wise in heart will fear him/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Job/38/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/38/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/38/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=41;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        const paired=mt(1).readings[0];
+        assert.deepEqual(paired.ketiv.components.map(r=>r.upstream_id),["18rDJ","18ZbD"]);
+        assert.deepEqual(paired.qere.components.map(r=>r.upstream_id),["18pe5","18Gfh"]);
+        assert.match(paired.qere.surface,/ ׀ /);
+        assert.deepEqual(mt(12).readings.map(r=>r.qere.upstream_id),["18xRA","18CvE"]);
+        assert.deepEqual(mt(41).readings.map(r=>r.qere.upstream_id),["18CGK"]);
+        for(const n of [13,15]) assert.match(mt(n).source_text,/רְשָׁעִ֣ים/u);
+        assert.match(m(1),/from the whirlwind/);
+        assert.match(g(1),/through a whirlwind and clouds/);
+        assert.match(m(7),/sons of God/);
+        assert.match(g(7),/angels praised me/);
+        assert.match(m(13),/the wicked be shaken out/);
+        assert.match(g(14),/mold a living creature/);
+        assert.match(m(24),/the east wind/);
+        assert.match(g(24),/the south wind/);
+        assert.ok(gr(34).source_tokens.some(t=>t.surface==="ὑπακούσεταί"&&t.components.length===1));
+        assert.ok(gr(36).source_tokens.some(t=>t.surface==="ἐπιστήμηνς"&&t.components.length===1));
+        assert.match(g(36),/women wisdom of weaving/);
+        assert.match(m(39),/young lions/);
+        assert.match(g(39),/souls of dragons/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

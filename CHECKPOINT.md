@@ -2045,3 +2045,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 24 native Hebrew and 24 native Swete records, with the written and oral WLC forms at 37:12 separately preserved. Retained the independent explanations of the storm, knowing God's work versus one's own weakness, water enclosed versus steered, the mirror versus old things, gold versus golden clouds, and the contrasting claims about the wise in heart.
 - Next unfinished translation: **Job 38:1**.
+
+### Job 38 integrated
+
+- Separately reviewed 41 native Hebrew and 41 native Greek records. Kept the grouped written/oral storm wording and oral separator at WLC 38:1, both pairs at 38:12, the raven's young at 38:41, and the full running words with suspended ayin at 38:13 and 38:15. Preserved the Greek clouds, angels, speaking creature, south wind, embroidery and dragons independently. Rejoined only the exact pinned Greek typesetting divisions in the words at Swete 38:34 and 38:36.
+- Next unfinished translation: **Job 39:1**.
