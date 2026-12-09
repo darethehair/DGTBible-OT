@@ -2239,3 +2239,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 22 records per witness, with native Swete Psalm 32 and its unnumbered David heading. Preserved heap versus skin, standing versus creation, the extra Greek rulers clause and its separate same-word links, together versus individually, and eye versus eyes.
 - Next unfinished translation: **Psalms 34:1**.
+
+### Psalms 34 integrated
+
+- Separately reviewed 23 records per witness, including both headings with Abimelech. Preserved fears or sojournings, the different addressees in verse 6, young lions or the rich, Hebrew singular versus Greek plural bones, and the contrasting death clauses. Retained and noted the unusual Greek forms in verses 19 and 21.
+- Next unfinished translation: **Psalms 35:1**.
