@@ -534,6 +534,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ("Job", 42, "17d", None):
         text = re.sub(r"θαιμι\s+νείτιδος", "θαιμινείτιδος", text)
     for chunk in text.split():
+        if (book, chapter, number, paragraph, chunk) == ("Ps", 9, 6, None, ">τοῦ"):
+            # Preserve the pinned nonlexical angle mark at the start of the line.
+            words.append((None, None, [(" >", None, None)], None))
+            chunk = chunk[1:]
         if (book, chapter, number, paragraph, chunk) == ("Ps", 2, 7, None, "⁷ἰός"):
             # Preserve the embedded printed verse label and the pinned word form separately.
             words.append((None, None, [(" ⁷", None, None)], None))
@@ -842,6 +846,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      (number, surface, source_text) in {("17a", "γέγραπται", "a"),
                                                         ("17c", "λαβὼν", "c"),
                                                         ("17e", "οἱ", "e")})
+            and not ((book, chapter, number, surface) == ("Ps", 9, 6, "τοῦ")
+                     and source_text.endswith(" >"))
             and not ((book, chapter, number, surface) == ("Ps", 2, 7, "ἰός")
                      and source_text.endswith(" ⁷"))
             and not ((book, chapter, number, surface) == ("Job", 36, 26, "ἀριθμὸς")

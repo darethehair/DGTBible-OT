@@ -2114,3 +2114,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed ten native records per witness. Kept the Gittith and winepress headings, the two names or titles in the refrain separately linked, strength versus praise, and God (with divine beings noted as an alternative) versus the explicitly Greek angels. Retained the independent ways the two witnesses express humanity's place and rule.
 - Next unfinished translation: **Psalms 9:1**.
+
+### Psalms 9 integrated
+
+- Separately reviewed 21 WLC and 21 native Swete records in this batch, including the two written/oral Hebrew pairs. Preserved the differing headings, ruins versus swords, the cry versus supplication, and fear versus a lawgiver. Kept the Greek line-opening angle mark nonlexical. Swete 9:22–39 belongs with Hebrew Psalm 10 and will retain its original numbering in the next batch.
+- Next unfinished translation: **Psalms 10:1**.
