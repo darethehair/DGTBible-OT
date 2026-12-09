@@ -8527,6 +8527,25 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(17),/continually loving your salvation say always/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/41/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/41/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/40/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=14;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(m(2),/consideration for a weak person/);
+        assert.match(g(2),/a poor person and a needy person/);
+        assert.match(m(3),/will keep him alive/);
+        assert.match(g(3),/bless him in the land/);
+        assert.doesNotMatch(g(3),/alive/);
+        assert.deepEqual(mt(3).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["19nou","19P34"]]);
+        assert.match(m(9),/will not rise again\.$/);
+        assert.match(g(9),/will not rise again\?$/);
+        assert.match(m(10),/his heel against me/);
+        assert.match(g(10),/treachery against me/);
+        assert.match(m(14),/Amen and amen/);
+        assert.match(g(14),/So be it\. So be it/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
