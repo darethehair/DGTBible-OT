@@ -469,6 +469,9 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ("Job", 21, 25, None):
         text = text.replace("οὐφαγὼν", "οὐ φαγὼν")
     for chunk in text.split():
+        if (book, chapter, number, paragraph, chunk) == ("Job", 23, 1, None, "᾿"):
+            words.append((None, None, [(" ᾿", None, None)], None))
+            continue
         if (book, chapter, number, paragraph, chunk) == ("Job", 22, 29, None, "῾"):
             words.append((None, None, [(" ῾", None, None)], None))
             continue

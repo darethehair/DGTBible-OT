@@ -1970,3 +1970,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 30 native records per witness. Preserved the contrasts between human usefulness and divine teaching, sudden fear and war, God not seeing and not being seen, the paths of evildoers and righteous people, the distinct meanings of the gold and silver images, and the presence or absence of the negation in 22:30. The detached Greek breathing in 22:29 is visible and unlinked.
 - Next unfinished translation: **Job 23:1**.
+
+### Job 23 integrated
+
+- Separately reviewed 17 native records per witness. Preserved Job’s hand versus God’s hand, words versus remedies, the distinct questions and answers about strength, and the different positions of coming out like gold or in God’s commands. Greek’s bosom image and knowledge of approaching darkness remain independent of the Hebrew allotted portion and not being silenced. Detached punctuation in the Greek opening remains visible and unlinked.
+- Next unfinished translation: **Job 24:1**.
