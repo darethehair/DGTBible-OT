@@ -1955,3 +1955,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 29 Hebrew and 30 Greek native records, including the independent Greek 19:4a and the Hebrew written/oral pair at 19:29. Kept the overlap at 19:16–17 and 19:25–26 without altering verse numbering. Preserved the Hebrew living redeemer, standing on dust and seeing God from the flesh, as distinct from the Greek everlasting deliverer and the wish about Job’s skin. The repeated calls for mercy have distinct occurrence links in both witnesses. Detached marks and internal printed numerals remain visible and unlinked.
 - Next unfinished translation: **Job 20:1**.
+
+### Job 20 integrated
+
+- Separately reviewed 29 native records per witness and the Hebrew written/oral pair at 20:11. Preserved rising height versus rising gifts, the opposite actions involving the wicked man’s sons, divine expulsion of wealth versus an angel dragging the man from his house, the distinct iron and bronze descriptions, and the Greek title overseer in the closing allotment. Ambiguous readings remain noted without replacing the pinned originals.
+- Next unfinished translation: **Job 21:1**.
