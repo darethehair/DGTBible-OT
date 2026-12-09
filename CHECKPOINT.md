@@ -1880,3 +1880,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 21 native records per witness. Preserved confidence and integrity in Hebrew versus folly and the evil of the way in Greek, the distinct animal imagery, the rephrased introduction to Eliphaz’s vision, and the different standers and closing images. The attached Greek numeral in 4:5 remains visible but unlinked.
 - Next unfinished translation: **Job 5:1**.
+
+### Job 5 integrated
+
+- Separately reviewed 27 native records per witness. Preserved the independent descriptions of the fool’s dwelling and harvest, sparks versus young vultures, mourners versus the lost, the rescue and war images, and the unique Hebrew covenant with the stones of the field. The two Greek harvest similes and its distinct closing test of Job’s actions remain intact.
+- Next unfinished translation: **Job 6:1**.

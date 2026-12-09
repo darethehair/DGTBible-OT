@@ -6728,6 +6728,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(21),/blew upon them/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Job/5/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/5/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/5/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=27;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(m(1),/holy ones/);
+        assert.match(g(1),/holy angels/);
+        assert.match(m(3),/cursed his dwelling/);
+        assert.match(g(3),/habitation was devoured/);
+        assert.match(m(7),/sparks fly high/);
+        assert.match(g(7),/of a vulture/);
+        assert.match(m(11),/mourners/);
+        assert.match(g(11),/the lost/);
+        assert.match(m(15),/from the sword/);
+        assert.match(g(15),/may they perish in war/);
+        assert.match(m(23),/stones of the field/);
+        assert.doesNotMatch(g(23),/stones/);
+        assert.match(m(26),/like a heap/);
+        assert.match(g(26),/ripe grain.*or like a heap/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
