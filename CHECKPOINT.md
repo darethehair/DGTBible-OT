@@ -2184,3 +2184,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 32 records per witness, with native Swete Psalm 21. Preserved distinct titles and pleas, the precise native spans across verses 11–12 and 31–32, the Hebrew “like a lion” and Greek “they dug” without harmonization, the Hebrew answer or Greek continued plea, and the differing final descriptions of life and the generation to come. The attached Swete control character stays visible in the source data only, with no lexical link.
 - Next unfinished translation: **Psalms 23:1**.
+
+### Psalms 23 integrated
+
+- Separately reviewed six records per witness, with native Swete Psalm 22. Preserved the unnumbered Greek heading in notes and the differences in shepherding, leading or nourishing, deep darkness or shadow of death, the Hebrew overflowing cup without supplementing Swete, and returning or dwelling.
+- Next unfinished translation: **Psalms 24:1**.
