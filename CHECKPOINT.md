@@ -2419,3 +2419,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 37 native records in each witness. The notes preserve the lilies heading versus those who will be changed, differing tenses for consuming zeal, the shorter Greek appeal, the native position of the recompense clause, and Judah’s cities with active versus passive building.
 - Next unfinished translation: **Psalms 70:1**.
+
+### Psalms 70 integrated
+
+- Separately reviewed six native records in each witness. The Greek heading includes a plea for rescue not in the Hebrew heading. At three Swete line-end hyphenations, the reader links each whole participle as one lexical occurrence.
+- Added translation notes only to Hebrew 39:6 and 56:9 and their Swete counterparts. They explain handbreadths versus old days, and tears in a wineskin versus tears before God. Earlier wording, links and mappings remain unchanged.
+- Next unfinished translation: **Psalms 71:1**.
