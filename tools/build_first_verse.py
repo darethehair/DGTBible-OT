@@ -153,7 +153,7 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
               and element.attrib == {"n": "K"} and not list(element)
               and (element.text or "").strip() == "We read one or more consonants in L differently from BHQ."):
             continue  # Exact upstream consonant annotation, separate from the written and oral text.
-        elif ((book, chapter, number) in {("Neh", 5, 7), ("Neh", 5, 9), ("Neh", 12, 39), ("Esth", 4, 4), ("Esth", 4, 11)}
+        elif ((book, chapter, number) in {("Neh", 5, 7), ("Neh", 5, 9), ("Neh", 12, 39), ("Esth", 4, 4), ("Esth", 4, 11), ("Esth", 5, 14)}
               and element.tag.endswith("}note") and element.attrib == {"n": "Q"} and not list(element)
               and (element.text or "").strip() == "Marks a place where we agree with BHQ against BHS in reading L."):
             continue  # Exact editorial note, not a separate written or oral Hebrew form.
@@ -447,6 +447,9 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         text = re.sub(r"ἀποι\s+κίας", "ἀποικίας", text)
     if (book, chapter, number, paragraph) == ("Ezra", 4, 19, None):
         text = text.replace("ἐπαίρεται,καὶ", "ἐπαίρεται, καὶ")
+    if (book, chapter, number, paragraph) == ("Esth", 5, 12, None):
+        # The pinned text joins two lexical forms; keep the same surface and separate word links.
+        text = text.replace("ἐμέκαὶ", "ἐμέ καὶ")
     for chunk in text.split():
         if (book, chapter, number, paragraph, chunk) == ("Esth", 2, 3, None, "\u0081ἐπιλεξάτωσαν"):
             words.append((None, None, [(" \u0081", None, None)], None))
@@ -653,6 +656,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith(" ³"))
             and not ((book, chapter, number, surface) == ("2Chr", 24, 25, "καὶ")
                      and source_text.endswith(" ²⁶"))
+            and not ((book, chapter, number, surface) == ("Esth", 5, 12, "καὶ")
+                     and source_text.endswith("ἐμέ"))
             and not ((book, chapter, number, surface) == ("Esth", 2, 3, "ἐπιλεξάτωσαν")
                      and source_text.endswith(" \u0081"))
             and not ((book, chapter, number, surface) == ("Neh", 18, 2, "καὶ")
