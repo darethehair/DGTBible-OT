@@ -7924,6 +7924,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(11),/the ways of life/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/17/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/17/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/16/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=15;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(JSON.stringify(gr(1).notes),/Προσευχὴ τοῦ Δαυείδ/);
+        assert.match(m(2),/your eyes/);
+        assert.match(g(2),/my eyes/);
+        assert.match(m(4),/paths of a violent one/);
+        assert.match(g(4),/kept hard ways/);
+        const marker=gr(4).source_tokens.find(t=>t.surface.trim()==="(4)");
+        assert.ok(marker);
+        assert.equal(marker.components.length,0);
+        assert.doesNotMatch(gr(4).layers.literal.text,/\(4\)/);
+        assert.match(gr(6).source_text,/κλῖυον/);
+        assert.deepEqual([11,14].flatMap(n=>mt(n).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id])),[["19H8n","19dV3"],["19sRx","19oGS"]]);
+        assert.match(m(14),/sated with children/);
+        assert.match(g(14),/sated with swine/);
+        assert.match(m(15),/will see your face/);
+        assert.match(g(15),/will appear before your face/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
