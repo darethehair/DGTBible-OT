@@ -8604,6 +8604,31 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(27),/for the sake of your name/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/45/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/45/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/44/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=18;n++) if(n!==12&&n!==13)
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        const span=findMappingForMT(mt(12).id);
+        assert.deepEqual(span.mt,[mt(12).id,mt(13).id]);
+        assert.deepEqual(span.lxx,[gr(12).id,gr(13).id]);
+        assert.match(m(1),/according to Lilies/);
+        assert.match(g(1),/ones who will be changed/);
+        assert.match(gr(8).source_text,/ἐμἱσησας/);
+        assert.match(m(9),/aloes/);
+        assert.match(g(9),/stacte/);
+        assert.match(m(10),/gold of Ophir/);
+        assert.match(g(10),/interwoven with gold/);
+        assert.match(m(12),/bow down to him/);
+        assert.match(g(13),/daughters of Tyre will bow down/);
+        assert.match(gr(13).source_text,/τῆς\s*$/);
+        assert.match(g(13),/of the land/);
+        assert.match(g(14),/Heshbon/);
+        assert.match(m(18),/^I will cause your name/);
+        assert.match(g(18),/^They will remember your name/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
