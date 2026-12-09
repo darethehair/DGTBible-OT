@@ -7320,6 +7320,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(g(40),/words of Job/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Job/32/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/32/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/32/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=22;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,
+            n===17||n===18?[gr(17).id,gr(18).id]:[gr(n).id]);
+        assert.equal(gr(1).source_tokens.find(t=>t.surface.trim()==="(¹)")?.components.length,0);
+        assert.match(m(1),/righteous in his eyes/);
+        assert.match(g(1),/righteous before them/);
+        assert.match(m(2),/he justified himself rather than God/);
+        assert.match(g(2),/righteous before the Lord/);
+        assert.match(m(7),/Let days speak/);
+        assert.match(g(7),/not the time that speaks/);
+        assert.match(m(11),/I waited for your words/);
+        assert.match(g(11),/Give ear to my words/);
+        assert.match(g(17),/Elious answered/);
+        assert.match(m(19),/new wineskins/);
+        assert.match(g(19),/a bellows of a smith/);
+        assert.match(m(22),/my maker takes me away/);
+        assert.match(g(22),/moths will eat me/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

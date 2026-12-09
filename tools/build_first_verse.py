@@ -468,7 +468,12 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         text = re.sub(r"ᾅ\s+δην", "ᾅδην", text)
     if (book, chapter, number, paragraph) == ("Job", 21, 25, None):
         text = text.replace("οὐφαγὼν", "οὐ φαγὼν")
+    if (book, chapter, number, paragraph) == ("Job", 32, 3, None):
+        text = re.sub(r"ἠδυνή-?\s+θησαν", "ἠδυνήθησαν", text)
     for chunk in text.split():
+        if (book, chapter, number, paragraph, chunk) == ("Job", 32, 1, None, "(¹)ἡσύχασαν"):
+            words.append((None, None, [(" (¹)", None, None)], None))
+            chunk = chunk[len("(¹)"):]
         if (book, chapter, number, paragraph, chunk) == ("Job", 31, 6, None, "§6ἕσταμαι"):
             words.append((None, None, [(" §6", None, None)], None))
             chunk = chunk[2:]
