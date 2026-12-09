@@ -1814,3 +1814,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Pinned the existing WLC and Swete edition families for Esther and documented the independently numbered core Greek scope. Separately reviewed 22 Hebrew WLC and 22 native Swete records. Preserved the king and queen names by witness, the Hebrew written/oral name for Memucan, the separate feast duration and inventories, rival descriptions of the drinking rule, the independent council lists and the different wording of the closing decree.
 - Next unfinished translation: **Esther 2:1**.
+
+### Esther 2 integrated
+
+- Separately reviewed 23 Hebrew WLC and 23 native Swete records. Preserved the witnesses’ differing accounts of Vashti/Astin, Esther’s background and relationship to Mordecai, the eunuchs and quarters, the tenth-month Tebeth versus the twelfth-month Adar, and the plot and its record. Kept the isolated nonlexical control mark in Swete 2:3 without creating a word link.
+- Next unfinished translation: **Esther 3:1**.

@@ -6429,6 +6429,32 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(22),/fear for them in their houses/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Esth/2/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Esth/2/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Esth/2/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=23;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        const control=gr(3).source_tokens.find(t=>t.surface.trim()==="\u0081");
+        assert.ok(control);
+        assert.equal(control.components.length,0);
+        assert.match(m(1),/he remembered Vashti/);
+        assert.match(g(1),/no longer remembered Astin/);
+        assert.match(m(7),/Hadassah.*as a daughter/);
+        assert.match(g(7),/Ameinadab.*as a wife/);
+        assert.match(m(14),/Shaashgaz.*concubines/);
+        assert.match(g(14),/Gai.*keeper of the women/);
+        assert.match(m(16),/tenth month.*Tebeth/);
+        assert.match(g(16),/twelfth month.*Adar/);
+        assert.match(m(19),/virgins were gathered a second time/);
+        assert.doesNotMatch(g(19),/gathered/);
+        assert.match(g(20),/fear God/);
+        assert.doesNotMatch(m(20),/fear God/);
+        assert.match(m(21),/Bigthan and Teresh/);
+        assert.match(g(21),/because Mordochaios had been promoted/);
+        assert.match(g(23),/royal library/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
