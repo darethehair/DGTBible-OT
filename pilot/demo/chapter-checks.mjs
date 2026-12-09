@@ -7779,6 +7779,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(21),/Appoint a lawgiver over them/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/10/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/10/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/9/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=18;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,
+            n===3||n===4?[gr(24).id,gr(25).id]:[gr(n+21).id]);
+        assert.deepEqual(mt(10).readings.map(r=>r.ketiv.upstream_id),["19YHi","19ejK"]);
+        assert.deepEqual(mt(10).readings[1].qere.components.map(r=>r.upstream_id),["19Jb3","19XXt"]);
+        assert.deepEqual([5,10,12].flatMap(n=>mt(n).readings.map(r=>r.qere.upstream_id)),
+                         ["19Fkx","19GV7","19Jb3","19zbA"]);
+        assert.match(m(2),/hotly pursues the afflicted/);
+        assert.match(g(23),/the poor person is set on fire/);
+        assert.match(m(5),/His way prospers/);
+        assert.match(g(26),/His ways are profaned/);
+        assert.match(m(8),/courtyards/);
+        assert.match(g(29),/with rich people/);
+        assert.match(m(14),/entrusts himself to you/);
+        assert.match(g(35),/the poor one has been left to you/);
+        assert.match(m(18),/no longer terrify/);
+        assert.match(g(39),/to vaunt on the earth/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
