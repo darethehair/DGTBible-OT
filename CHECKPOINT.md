@@ -1819,3 +1819,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 23 Hebrew WLC and 23 native Swete records. Preserved the witnesses’ differing accounts of Vashti/Astin, Esther’s background and relationship to Mordecai, the eunuchs and quarters, the tenth-month Tebeth versus the twelfth-month Adar, and the plot and its record. Kept the isolated nonlexical control mark in Swete 2:3 without creating a word link.
 - Next unfinished translation: **Esther 3:1**.
+
+### Esther 3 integrated
+
+- Separately reviewed 15 Hebrew WLC and 15 native Swete core records. Kept the Hebrew written/oral preposition at 3:4, the distinct designation of Haman, refusal language, lot chronology, and independent decree and closing details. Greek 3:8 begins with the ending of the lot sentence from native 3:7. The separately numbered Greek Addition B stays outside the documented Protestant reading scope.
+- Next unfinished translation: **Esther 4:1**.
