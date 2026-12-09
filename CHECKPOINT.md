@@ -2094,3 +2094,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed nine native records per witness. Preserved the numbered headings, Hebrew supplication versus Greek report of being heard, disgrace versus heaviness of heart, trembling versus anger, and the distinct references to oil and closing security or hope. Kept the Greek Diapsalma spellings and the Hebrew Selah in their native positions.
 - Next unfinished translation: **Psalms 5:1**.
+
+### Psalms 5 integrated
+
+- Separately reviewed 13 native records per witness. Preserved the different headings, musing versus cry, arranging a prayer versus presenting oneself, the WLC written/oral forms in 5:9, and the distinct possessors in “your way before me” versus “my way before you.” Retained the masculine singular Hebrew mouth and plural Greek possessors, and the closing shield of favor versus crowning with a weapon of favor.
+- Next unfinished translation: **Psalms 6:1**.
