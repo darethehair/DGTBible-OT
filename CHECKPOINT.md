@@ -2304,3 +2304,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 12 records per witness. Preserved Alamoth and the Greek hidden things, the distinct holy dwelling syntax and face versus dawn, desolations versus wonders, and wagons versus shields. Both witnesses' repeated refrain and their different closing pauses are retained.
 - Next unfinished translation: **Psalms 47:1**.
+
+### Psalms 47 integrated
+
+- Separately reviewed 10 records per witness. Preserved the defective initial Greek word, our inheritance versus his inheritance, all four individual praise commands in each tradition, and the different closing gathering, shields or mighty ones, and exaltation.
+- Next unfinished translation: **Psalms 48:1**.
