@@ -419,6 +419,11 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             if text.count(printed) != 1:
                 raise ValueError(f"Missing expected Swete Psalm 69:{number} word division")
             text = text.replace(printed, lexical)
+    if (book, chapter, number, paragraph) == ("Ps", 71, 12, None):
+        # Keep native ownership and original display; the pinned noun and verb are fused.
+        if text.count("βοηθόςφείσεται") != 1:
+            raise ValueError("Unexpected Swete Psalm 71:12 fused helper and verb")
+        text = text.replace("βοηθόςφείσεται", "βοηθός φείσεται")
     if (book, chapter, number, paragraph) == ("Ps", 61, 2, None):
         # Keep the joined display but link the two lexical occurrences separately.
         if text.count("ψυχἠμου") != 1:
@@ -852,6 +857,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
             and not ((book, chapter, number) == ("2Kgs", 7, 1) and source_text == "VII")
             and not ((book, chapter, number, source_text) == ("2Kgs", 23, 1, "XXIII"))
             and not ((book, chapter, number, source_text) in {("2Kgs", 24, 1, "XXIV"), ("2Kgs", 25, 1, "XXV")})
+            and not ((book, chapter, number, surface) == ("Ps", 71, 12, "φείσεται")
+                     and source_text.endswith("βοηθός"))
             and not ((book, chapter, number, surface) == ("Ps", 61, 2, "μου")
                      and source_text.endswith("ψυχἠ"))
             and not ((book, chapter, number, surface) == ("Ps", 56, 1, "Σαούλ")

@@ -9136,6 +9136,26 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(mt(20).notes.some(x=>x.includes("oral reading")));
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/72/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/72/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/71/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=20;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(m(1),/For Solomon/);
+        assert.doesNotMatch(g(1),/Solomon/);
+        assert.ok(gr(1).notes.some(x=>x.includes("Εἰς Σολομών")));
+        assert.match(m(5),/May they fear you/);
+        assert.match(g(5),/continue alongside the sun/);
+        assert.match(gr(12).source_text,/βοηθόςφείσεται/);
+        const t=gr(12).source_tokens;
+        assert.equal(t[t.findIndex(x=>x.surface==="βοηθός")+1].surface,"φείσεται");
+        assert.match(g(12),/He will spare$/);
+        assert.match(m(14),/blood will be precious/);
+        assert.match(g(14),/name is honored/);
+        assert.match(m(20),/prayers of David/);
+        assert.match(g(20),/hymns of David/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
