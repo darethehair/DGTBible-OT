@@ -8546,6 +8546,29 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(14),/So be it\. So be it/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/42/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/42/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/41/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=12;n++) if(n!==6&&n!==7)
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        const span=findMappingForMT(mt(6).id);
+        assert.deepEqual(span.mt,[mt(6).id,mt(7).id]);
+        assert.deepEqual(span.lxx,[gr(6).id,gr(7).id]);
+        assert.match(m(2),/channels of water/);
+        assert.match(g(2),/springs of water/);
+        assert.match(m(5),/with the throng/);
+        assert.match(g(5),/wondrous tent/);
+        assert.match(m(7),/^My God/);
+        assert.match(g(6),/my God\.$/);
+        assert.match(gr(6).source_text,/σαωτήριον/);
+        assert.deepEqual(mt(9).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["19B8J","196iZ"]]);
+        assert.match(m(9),/his song is with me/);
+        assert.match(g(9),/will make known a prayer with me/);
+        assert.match(m(10),/my rock/);
+        assert.match(g(10),/my helper/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
