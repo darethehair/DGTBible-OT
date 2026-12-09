@@ -1122,6 +1122,19 @@ def import_mt_readings(cache, book, chapter, number):
             elif original.get("id") != ketiv_ids[1]:
                 raise ValueError("Unexpected additional WLC 2 Kings 6:25 ketiv")
             continue
+        elif (book, chapter, number, original.get("id")) == ("Ps", 55, 16, "19V7Q"):
+            # The pinned oral reading replaces the single written word with two words and a trailing paseq.
+            reading = note.find("./{*}rdg[@type='x-qere']") if note is not None else None
+            oral = reading.findall("./{*}w") if reading is not None else []
+            if (original.text != "ישימות" or [x.get("id") for x in oral] != ["19LQP", "19aiP"]
+                    or [x.text for x in oral] != ["יַשִּׁ֤י", "מָ֨וֶת"]
+                    or reading.findtext("./{*}seg[@type='x-paseq']") != "׀"):
+                raise ValueError("Unexpected WLC Psalm 55:16 grouped reading")
+            components = [reading_form(w) for w in oral]
+            group = dict(surface=" ".join(x["surface"] for x in components) + "׀",
+                         upstream_id="19LQP", morphology=None, language="hbo", components=components)
+            readings.append(dict(display="ketiv", ketiv=reading_form(original), qere=group))
+            continue
         elif (book, chapter, number, original.get("id")) == ("Ps", 10, 10, "19ejK"):
             # The oral phrase has two attested words where the written reading has one.
             reading = note.find("./{*}rdg[@type='x-qere']") if note is not None else None

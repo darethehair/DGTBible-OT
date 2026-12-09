@@ -8804,6 +8804,33 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(9),/you rescued me/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/55/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/55/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/54/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=24;n++) if(n!==6&&n!==11&&n!==12)
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        const gap=findMappingForMT(mt(6).id);
+        assert.deepEqual(gap.lxx,[]);
+        assert.equal(gap.relation,"unmatched");
+        assert.equal(gr(6),undefined);
+        const span=findMappingForMT(mt(11).id);
+        assert.deepEqual(span.mt,[mt(11).id,mt(12).id]);
+        assert.deepEqual(span.lxx,[gr(11).id,gr(12).id]);
+        assert.match(g(9),/faintheartedness and…$/);
+        assert.match(m(15),/sweet counsel/);
+        assert.match(g(15),/made sweet foods/);
+        assert.match(m(16),/^Desolations be upon them/);
+        assert.match(g(16),/^Let death come upon them/);
+        const oral=mt(16).readings.find(r=>r.ketiv.upstream_id==="19V7Q").qere;
+        assert.deepEqual(oral.components.map(w=>w.upstream_id),["19LQP","19aiP"]);
+        assert.match(oral.surface,/מָ֨וֶת׀$/);
+        assert.match(m(22),/drawn swords/);
+        assert.match(g(22),/they are darts/);
+        assert.match(m(23),/Cast your burden upon Yahweh/);
+        assert.match(g(23),/Cast your care upon the Lord/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
