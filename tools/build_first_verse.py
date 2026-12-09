@@ -467,6 +467,13 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         # This location has a line break inside the one Greek underworld name.
         text = re.sub(r"ᾅ\s+δην", "ᾅδην", text)
     for chunk in text.split():
+        if book == "Job" and chapter == 19 and paragraph is None:
+            if (number == 1 and chunk in {"῾", "᾿"}) or (number == "4a" and chunk == "a") or (number == 17 and chunk == "17"):
+                words.append((None, None, [(" " + chunk, None, None)], None))
+                continue
+            if number == 26 and chunk == "⁶ἀναστήσαι":
+                words.append((None, None, [(" ⁶", None, None)], None))
+                chunk = chunk[1:]
         if (book, chapter, number, paragraph, chunk) == ("Job", 16, 9, None, "⁹εἰς"):
             words.append((None, None, [(" ⁹", None, None)], None))
             chunk = chunk[1:]
