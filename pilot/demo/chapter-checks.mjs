@@ -6989,6 +6989,25 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(23),/numbered years have come/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Job/17/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/17/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/17/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=16;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(m(1),/my days are extinguished/);
+        assert.match(g(1),/ask for burial/);
+        assert.match(m(3),/stand surety for me/);
+        assert.match(g(3),/strangers stole my belongings/);
+        assert.match(m(7),/limbs are like a shadow/);
+        assert.match(g(7),/besieged severely by all/);
+        assert.match(m(11),/my plans are torn away/);
+        assert.match(g(11),/joints of my heart/);
+        assert.match(m(12),/They turn night into day/);
+        assert.match(g(12),/I turned night into day/);
+        assert.match(m(16),/bars of Sheol/);
+        assert.match(g(16),/with me into Hades/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

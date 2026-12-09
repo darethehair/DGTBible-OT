@@ -1940,3 +1940,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 22 Hebrew and 23 Greek native records and the Hebrew written/oral pair at 16:16. WLC 16:4 corresponds to both native Swete 16:4 and 16:5; later native Greek verse numbers stay one ahead through 16:23. The Greek superscript numeral in 16:9 is visible and unlinked. Preserved the distinct effects of speaking, the differing bodily imagery, the friends versus the supplication, and the end of the numbered years.
 - Next unfinished translation: **Job 17:1**.
+
+### Job 17 integrated
+
+- Separately reviewed 16 native records per witness. Preserved the Hebrew pledge versus the Greek theft, bodily imagery versus siege, the joints of the heart versus Job’s broken plans, plural versus first-person agency at 17:12, and the distinct underworld and family images. Ambiguities about the speakers and the Hebrew syntax remain in the notes.
+- Next unfinished translation: **Job 18:1**.
