@@ -6684,6 +6684,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(m(11),/king/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Job/3/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/3/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/3/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=26;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,(n===22||n===23?[22,23]:[n]).map(k=>gr(k).id));
+        assert.match(m(4),/That day/);
+        assert.match(g(4),/That night/);
+        assert.equal(gr(6).source_tokens.find(t=>t.surface.trim()==="⁶")?.components.length,0);
+        assert.match(gr(6).source_text,/⁶καὶ/);
+        assert.match(m(8),/rouse Leviathan/);
+        assert.match(g(8),/master the great sea creature/);
+        assert.match(m(9),/eyelids of dawn/);
+        assert.match(g(9),/morning star rising/);
+        assert.match(m(14),/built ruins/);
+        assert.match(g(14),/exulting over swords/);
+        assert.match(m(19),/free from his master/);
+        assert.match(g(19),/fearing his master/);
+        assert.match(m(22),/find a grave/);
+        assert.match(g(23),/^death/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

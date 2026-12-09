@@ -1870,3 +1870,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 13 Hebrew WLC and 17 native Swete records. Preserved one written/oral Hebrew pair and the two-witness span in 2:7–8. The full Greek speech of Job’s wife remains in native 2:9 and 2:9a–d, with exact printed suffix markers shown but unlinked. Preserved the different wording of Job’s affliction, his reply and the friends’ titles. Joined digital word boundaries only where identifiable without changing the witnesses’ wording.
 - Next unfinished translation: **Job 3:1**.
+
+### Job 3 integrated
+
+- Separately reviewed 26 WLC and 26 native Swete records. Kept the variants in Job’s lament, including day versus night, Leviathan versus the great sea creature, the eyelids of dawn versus the morning star, and the different depictions of rulers and servants. The Greek printed superscript in 3:6 remains visible but unlinked. The Greek clause starting in 3:22 and completed in 3:23 forms a corresponding span without moving the native word “death.”
+- Next unfinished translation: **Job 4:1**.
