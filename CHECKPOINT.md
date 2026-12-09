@@ -1890,3 +1890,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 30 native records per witness, preserving three Hebrew written/oral pairs, the independent food and torrent metaphors, the contrasting requests about Job’s end, and the distinct descriptions of the friends. In Swete 6:4 the two discernible words have separate links while the joined display and uncertain intervening mark remain intact. The embedded printed numeral in 6:23 is visible and unlinked.
 - Next unfinished translation: **Job 7:1**.
+
+### Job 7 integrated
+
+- Separately reviewed 21 Hebrew WLC and 20 native Swete records, with one Hebrew written/oral pair. Preserved Job’s different day/night and weaving/speech images, Sheol versus Hades, the Greek release and the Hebrew preference for death, and the distinct burden and ending pronouns. WLC 7:14–15 correspond to the single native Swete 7:14; the Greek underworld name spans one printed line break.
+- Next unfinished translation: **Job 8:1**.

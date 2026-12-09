@@ -463,6 +463,9 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         text = text.replace("ἐσπούδασας.5", "ἐσπούδασας. 5")
     if (book, chapter, number, paragraph) == ("Job", 6, 4, None):
         text = text.replace("λαλεῖνἵκεντοῦσί", "λαλεῖν ἵ κεντοῦσί")
+    if (book, chapter, number, paragraph) == ("Job", 7, 9, None):
+        # This location has a line break inside the one Greek underworld name.
+        text = re.sub(r"ᾅ\s+δην", "ᾅδην", text)
     for chunk in text.split():
         if (book, chapter, number, paragraph, chunk) == ("Job", 6, 4, None, "ἵ"):
             # Preserve the ambiguous intervening mark without assigning a lexical function.
