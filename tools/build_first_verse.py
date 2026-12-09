@@ -207,8 +207,12 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     root = parse_source(path, path.stat().st_mtime_ns)
     chapter_node = root.find(f".//{{*}}div[@subtype='chapter'][@n='{chapter}']")
     verse_node = chapter_node.find(f"./{{*}}div[@subtype='verse'][@n='{number}']")
+    if verse_node is None and book == "Ps" and chapter == 129 and number in {4, 5, 6, 7, 8}:
+        verse_node = chapter_node.find(f"./{{*}}div[@subtype='verse'][@n='3']/{{*}}div[@subtype='verse'][@n='{number}']")
     paragraphs = verse_node.findall("./{*}p")
     if not paragraphs and verse_node.find("./{*}l") is not None:
+        paragraphs = [verse_node]
+    if not paragraphs and (book, chapter, number) in {("Ps", 129, 3), ("Ps", 129, 4)}:
         paragraphs = [verse_node]
     if paragraph is None and len(paragraphs) != 1:
         raise ValueError(f"{book} {chapter}:{number} needs an explicit paragraph selection")
@@ -217,6 +221,34 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     text_elements = {"l", "p"} if mixed_verse else {"l"}
     if (book, chapter, number) == ("Dan", 4, "34c"):
         text_elements.add("lg")
+    psalms_verse_group = book == "Ps"
+    if psalms_verse_group:
+        groups = verse.findall("./{*}lg")
+        if not groups:
+            raise ValueError(f"Missing Swete Psalm {chapter}:{number} line group")
+        for group in groups:
+            if ((group.text or "").strip() or
+                    any((child.tail or "").strip() for child in group)):
+                raise ValueError(f"Unaccounted Swete Psalm {chapter}:{number} line-group text")
+            for child in group:
+                tag = child.tag.rsplit("}", 1)[-1]
+                if tag == "l":
+                    if any(nested.tag.rsplit("}", 1)[-1] != "lb" or list(nested)
+                           or (nested.text or "").strip() for nested in child):
+                        raise ValueError(f"Unexpected Swete Psalm {chapter}:{number} intra-line markup")
+                elif (tag != "lb" and not (tag == "note" and child.get("type") == "marginal")) or list(child):
+                    raise ValueError(f"Unexpected Swete Psalm {chapter}:{number} line-group child")
+        text_elements.add("lg")
+        if (chapter, number) == (129, 3):
+            nested = verse.findall("./{*}div")
+            if [(x.get("subtype"), x.get("n")) for x in nested] != [("verse", str(n)) for n in range(4, 9)]:
+                raise ValueError("Unexpected nested Swete Psalm 129 inventory")
+            # Those verses are imported separately, never flattened into native 129:3.
+            allowed_markers = {"div"}
+        else:
+            allowed_markers = set()
+    else:
+        allowed_markers = set()
     if (book, chapter, number, paragraph) == ("1Chr", 12, 18, None):
         # The pinned Oath of Amasai has one line group with exactly five source lines.
         groups = verse.findall("./{*}lg")
@@ -295,7 +327,7 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
                 or not (gaps[0].tail or "").startswith(chronicles_gap_prefix)):
             raise ValueError(f"Unexpected Swete 2 Chronicles {chapter}:{number} opening gap")
         text_elements.add("gap")
-    if any(child.tag.rsplit("}", 1)[-1] not in text_elements | {"lb", "pb", "note", "milestone"} for child in verse):
+    if any(child.tag.rsplit("}", 1)[-1] not in text_elements | allowed_markers | {"lb", "pb", "note", "milestone"} for child in verse):
         raise ValueError(f"Unexpected {book} {chapter}:{number} TEI markup")
     fragments = [verse.text or ""]
     clipped_sam_apparatus = (book, chapter, number, paragraph) == ("1Sam", 11, 11, None)
@@ -320,6 +352,8 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         if (chronicler_song or chronicles_temple_hymn or chronicles_dedication_hymn
                 or chronicles_jehoshaphat_hymn or ezra_foundation_hymn) and child.tag.endswith("}lg"):
             fragments.extend((" ", " ".join(line.text for line in child if line.tag.endswith("}l")), " "))
+        elif psalms_verse_group and child.tag.endswith("}lg"):
+            fragments.extend((" ", " ".join("".join(line.itertext()) for line in child if line.tag.endswith("}l")), " "))
         elif child.tag.rsplit("}", 1)[-1] in text_elements:
             fragments.extend((" ", "".join(child.itertext()), " "))
         fragments.append(child.tail or "")

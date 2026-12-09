@@ -7575,6 +7575,35 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g("17e"),/king of the Minaeans/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/1/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/1/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/1/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=6;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        const opening=gr(1);
+        assert.equal(opening.source_tokens[0].surface,"ΜΑΚAPΙΟΣ");
+        assert.equal(opening.source_tokens[0].components[0].lemma_id,"pilot-grc:μακάριος");
+        assert.match(opening.layers.transliteration.text,/^Makarios/u);
+        assert.ok(!opening.source_tokens.some(t=>t.surface==="B"));
+        assert.match(m(1),/seat of scoffers/);
+        assert.match(g(1),/a seat of pestilent people/);
+        assert.match(m(3),/leaf does not wither/);
+        assert.match(g(3),/leaf will not fall off/);
+        assert.doesNotMatch(m(4),/face of the earth/);
+        assert.match(g(4),/face of the earth/);
+        for (const [v,source,expected] of [[mt(1),"לא",3],[gr(1),"οὐκ",3],[gr(4),"οὐχ",2]]) {
+            const accents=s=>s.normalize("NFD").replace(/\p{M}/gu,"");
+            const neg=v.source_tokens.flatMap(x=>x.components).filter(x=>accents(x.surface)===accents(source));
+            const words=v.layers.direct.tokens.filter(x=>x.surface.toLowerCase()==="not");
+            assert.equal(neg.length,expected);
+            assert.equal(words.length,expected);
+            words.forEach((word,i)=>{
+                const active=highlight(v,word.id);
+                assert.deepEqual(neg.filter(x=>active.has(x.id)).map(x=>x.id),[neg[i].id]);
+            });
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
