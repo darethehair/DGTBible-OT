@@ -2224,3 +2224,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed thirteen records per witness, with native Swete Psalm 29. Retained the written and oral selections for the descent in verse 4, the contrasts between momentary anger and wrath, mountain and beauty, petition and answered prayer, dancing and joy, and silence and being pierced.
 - Next unfinished translation: **Psalms 31:1**.
+
+### Psalms 31 integrated
+
+- Separately reviewed 25 records in each witness, with native Swete Psalm 30. Preserved the pinned Greek form for “ear,” and the contrasts between hand and hands, “I hated” and “you hated,” guilt and poverty, times and lots, and guarding the faithful and seeking truth.
+- Next unfinished translation: **Psalms 32:1**.
