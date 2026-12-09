@@ -6838,6 +6838,27 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(33),/^If only there were the mediator/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Job/10/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/10/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/10/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=22;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n===22?21:n).id]);
+        assert.equal(gr(22),undefined);
+        assert.deepEqual(mt(20).readings.map(r=>r.qere.upstream_id),["18otL","18KjJ"]);
+        assert.match(m(2),/Do not condemn me/);
+        assert.match(g(2),/Do not teach me to act impiously/);
+        assert.match(m(8),/you swallow me up/);
+        assert.match(g(8),/you struck me/);
+        assert.equal(gr(9).source_tokens.find(t=>t.surface==="§9")?.components.length,0);
+        assert.match(gr(9).source_text,/^§9μνήσθητι/);
+        assert.match(m(13),/hid these things in your heart/);
+        assert.match(g(13),/nothing is impossible for you/);
+        assert.match(m(22),/no order/);
+        assert.match(g(21),/life of mortals/);
+        assert.equal(gr(21).source_tokens.find(t=>t.surface.trim()==="(22)")?.components.length,0);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
