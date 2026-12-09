@@ -7112,6 +7112,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(25).source_tokens.some(t=>t.surface==="φαγὼν"&&t.components.length===1));
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Job/22/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/22/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/22/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=30;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(m(2),/a man be of use to God/);
+        assert.match(g(2),/teaching understanding and knowledge/);
+        assert.match(m(10),/sudden fear/);
+        assert.match(g(10),/extraordinary war/);
+        assert.match(m(14),/he does not see/);
+        assert.match(g(14),/he will not be seen/);
+        assert.match(m(15),/evildoers trod/);
+        assert.match(g(15),/righteous men trod/);
+        assert.match(m(18),/far from me/);
+        assert.match(g(18),/far from him/);
+        assert.match(m(25),/Shaddai will become your gold/);
+        assert.match(g(25),/helper against enemies/);
+        assert.equal(gr(29).source_tokens.find(t=>t.surface.trim()==="῾")?.components.length,0);
+        assert.match(m(30),/one who is not innocent/);
+        assert.match(g(30),/deliver an innocent one/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
