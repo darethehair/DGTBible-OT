@@ -2314,3 +2314,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 15 Hebrew and 14 Swete records. Native Greek 47:6 spans Hebrew 48:6–7 and the next native Greek record is 47:8. Preserved the Greek weekday heading, the two wind descriptions, temple versus people, and the missing Greek closing clause about guidance unto death.
 - Next unfinished translation: **Psalms 49:1**.
+
+### Psalms 49 integrated
+
+- Separately reviewed 21 records per witness. Retained the differing ransom syntax and the Greek question, inner thoughts versus graves, the Hebrew variants concerning their form and the Greek wording about their help, Sheol versus Hades, and the different first refrain and final person shifts.
+- Next unfinished translation: **Psalms 50:1**.

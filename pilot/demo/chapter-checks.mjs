@@ -8687,6 +8687,27 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(g(15),/guide|death/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/49/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/49/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/48/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=21;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(m(8),/cannot possibly redeem a brother/);
+        assert.match(g(8),/will a human redeem\?/);
+        assert.match(m(12),/Their inward thought/);
+        assert.match(g(12),/their graves are their houses/);
+        assert.match(m(13),/does not stay overnight/);
+        assert.match(g(13),/did not understand/);
+        assert.deepEqual(mt(15).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["19wi9","19T67"]]);
+        assert.match(m(15),/their form is for wearing away in Sheol/);
+        assert.match(g(15),/their help will grow old in Hades/);
+        assert.match(m(16),/for he will take me/);
+        assert.match(g(16),/when he takes me/);
+        assert.match(m(20),/^You will go/);
+        assert.match(g(20),/^He will go/);
+        assert.match(gr(21).source_text,/ὧν/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
