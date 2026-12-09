@@ -2000,3 +2000,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 28 native records per witness. Preserved the independent descriptions of mining, precious materials, wisdom’s value and way, the two repeated questions, and the different expressions for fear of the Lord and reverence for God. The obscure Greek material name and rare Hebrew mineral terms remain documented without imposing a modern identification.
 - Next unfinished translation: **Job 29:1**.
+
+### Job 29 integrated
+
+- Separately reviewed 25 native records per witness. Preserved the different images of Job’s prime, curds and oil versus butter and milk, the palm versus a finger, robe and turban versus a double cloak, nest and sand versus a palm trunk, and the distinct agency of the bow and the face’s light. Difficult pinned Greek syntax remains documented rather than replaced with Hebrew.
+- Next unfinished translation: **Job 30:1**.
