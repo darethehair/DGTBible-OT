@@ -2299,3 +2299,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 18 records per witness. Kept the lilies and the changed ones, the Hebrew aloes and Ophir gold versus the Greek stacte and embroidered gold, the different placement and subject of bowing to the king, the supplied noun on the dangling Swete article, and Swete's Heshbon instead of “within.”
 - Next unfinished translation: **Psalms 46:1**.
+
+### Psalms 46 integrated
+
+- Separately reviewed 12 records per witness. Preserved Alamoth and the Greek hidden things, the distinct holy dwelling syntax and face versus dawn, desolations versus wonders, and wagons versus shields. Both witnesses' repeated refrain and their different closing pauses are retained.
+- Next unfinished translation: **Psalms 47:1**.
