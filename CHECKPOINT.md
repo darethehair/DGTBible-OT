@@ -2389,3 +2389,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 12 records per witness. Verse notes distinguish Judah and Idumea, beholding and appearing, the Greek supplied verb and explicit object of praise, and the different wording of the final adversary verses.
 - Next unfinished translation: **Psalms 64:1**.
+
+### Psalms 64 integrated
+
+- Separately reviewed 11 Hebrew and 10 Greek records. Translation notes identify the apparatus-only parallel to Hebrew 64:3, the Hebrew arrow versus Greek bow, the change of person in the searching line, and the distinct descriptions of God's action and the wounds.
+- Next unfinished translation: **Psalms 65:1**.
