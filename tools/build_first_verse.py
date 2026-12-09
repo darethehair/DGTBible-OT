@@ -459,7 +459,13 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ("Job", 2, 10, None):
         # Join only the exact line break in this verbal form.
         text = re.sub(r"ὐποί\s+σομεν", "ὐποίσομεν", text)
+    if (book, chapter, number, paragraph) == ("Job", 4, 5, None):
+        text = text.replace("ἐσπούδασας.5", "ἐσπούδασας. 5")
     for chunk in text.split():
+        if (book, chapter, number, paragraph, chunk) == ("Job", 4, 5, None, "5"):
+            # Keep the trailing printed numeral in the original without a lexical link.
+            words.append((None, None, [("5", None, None)], None))
+            continue
         if (book, chapter, number, paragraph, chunk) == ("Job", 3, 6, None, "⁶καὶ"):
             # Preserve the attached printed verse sign without conflating it with the conjunction.
             words.append((None, None, [(" ⁶", None, None)], None))
