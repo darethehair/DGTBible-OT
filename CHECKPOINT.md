@@ -2284,3 +2284,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 12 records per witness. Retained the swell and waterfall imagery, the Hebrew celebrating throng versus the Greek wondrous tent, the shift of “my God” across the native verse divisions, the written and oral form of the song suffix, and the defective Greek salvation spelling.
 - Next unfinished translation: **Psalms 43:1**.
+
+### Psalms 43 integrated
+
+- Separately reviewed five records per witness. The unnumbered Greek David heading stays outside verse 1. Preserved the Hebrew plea for guidance versus the Greek report of guidance already given, joy versus youth at the altar, and the distinct forms of the adjacent psalms' shared refrain.
+- Next unfinished translation: **Psalms 44:1**.
