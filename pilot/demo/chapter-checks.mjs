@@ -8853,6 +8853,30 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(14),/be pleasing before God/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/57/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/57/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/56/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=12;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        const first=gr(1);
+        assert.match(first.source_text,/στηλοΣαούλ γραφίαν/);
+        const oc=first.source_tokens.filter(t=>["στηλο","Σαούλ","γραφίαν"].includes(t.surface));
+        assert.deepEqual(oc.map(t=>t.surface),["στηλο","Σαούλ","γραφίαν"]);
+        const target=first.layers.direct.tokens.find(t=>t.surface==="Saul");
+        const edge=first.edges.find(e=>e.target_layer==="direct"&&e.target_ids.includes(target.id));
+        assert.deepEqual(edge.source_ids,[oc[1].components[0].id]);
+        assert.match(g(1),/engraving on a pillar.*fled from Saul/);
+        assert.match(m(2),/disasters pass by/);
+        assert.match(g(2),/lawlessness passes by/);
+        assert.match(m(5),/soul is amid lions/);
+        assert.match(g(5),/rescued my soul from the midst of lion cubs/);
+        assert.match(m(9),/awaken the dawn/);
+        assert.match(g(9),/awake at dawn/);
+        assert.match(m(7),/Selah/);
+        assert.doesNotMatch(g(7),/Interlude/);
+        assert.match(g(11),/Interlude/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

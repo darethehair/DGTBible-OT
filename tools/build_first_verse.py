@@ -411,6 +411,12 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         prefix = {"4a": "a καὶτὸ", "5a": "α ἐν"}[number]
         if not text.lstrip().startswith(prefix):
             raise ValueError(f"Missing pinned Swete 2 Chronicles 36:{number} opening label")
+    if (book, chapter, number, paragraph) == ("Ps", 56, 1, None):
+        # Saul stands inside the interrupted engraving term in the pinned heading.
+        # Split its lexical occurrence, keeping the original visible adjacency.
+        if text.count("στηλοΣαούλ γραφίαν") != 1:
+            raise ValueError("Unexpected Swete Psalms 56:1 interrupted engraving heading")
+        text = text.replace("στηλοΣαούλ γραφίαν", "στηλο Σαούλ γραφίαν")
     if (book, chapter, number, paragraph) == ("Ps", 34, 3, None):
         # Split the two attested words; preserve their attached middle dot in display.
         text = text.replace("τῶν·καταδιωκοντων", "τῶν· καταδιωκοντων")
@@ -833,6 +839,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
             and not ((book, chapter, number) == ("2Kgs", 7, 1) and source_text == "VII")
             and not ((book, chapter, number, source_text) == ("2Kgs", 23, 1, "XXIII"))
             and not ((book, chapter, number, source_text) in {("2Kgs", 24, 1, "XXIV"), ("2Kgs", 25, 1, "XXV")})
+            and not ((book, chapter, number, surface) == ("Ps", 56, 1, "Σαούλ")
+                     and source_text.endswith("στηλο"))
             and not ((book, chapter, number, surface) == ("Ps", 34, 3, "καταδιωκοντων")
                      and source_text.endswith("τῶν·"))
             and not ((book, chapter, number, surface) == ("1Chr", 1, 54, "οὗτοι")
