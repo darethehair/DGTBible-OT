@@ -2084,3 +2084,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed each witness's 12 native records. Retained Greek Diapsalma, the different royal subjects and active/passive construction in verse 6, the printed numeral and exact word for son in Swete 2:7, and the contrasts between breaking/shepherding and kissing the son/taking hold of instruction. The uncertain Hebrew bar is explained in a note, not harmonized to Greek.
 - Next unfinished translation: **Psalms 3:1**.
+
+### Psalms 3 integrated
+
+- Separately reviewed nine native records per witness, including the numbered superscription about David fleeing Absalom. Retained Hebrew Selah and Greek Diapsalma in their own positions, with the final Selah in Hebrew only. Kept the distinctions between shield and helper, ongoing sustaining and future help, and striking on the cheek and hostility in vain.
+- Next unfinished translation: **Psalms 4:1**.
