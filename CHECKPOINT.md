@@ -1793,3 +1793,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 40 Hebrew WLC and 39 native Swete Esdras B records. Kept the Hebrew pledge opening aligned to native Greek 19:38, then the clerk's roster under native chapter 20. Hebrew 10:12 is unmatched in Swete, and Hebrew 10:21–22 spans the differently divided native 20:20–21. Preserved the Hebrew written/oral name form, independent names and oath wording, shekel versus didrachm, grain versus dough and contributions, and Aaron versus the son of Aaron.
 - Next unfinished translation: **Nehemiah 11:1** (Swete Esdras B native 21:1).
+
+### Nehemiah 11 integrated
+
+- Separately reviewed 36 Hebrew WLC and 27 native Swete Esdras B records. Preserved the distinct settlement lists, family names, titles and counts, the written/oral name at Hebrew 11:17, and the nine Hebrew entries without independent Greek counterparts. Kept Swete's short notice of encamping in Beersabee separate from the Hebrew range that extends to the valley of Hinnom.
+- Next unfinished translation: **Nehemiah 12:1** (Swete Esdras B native 22:1).
