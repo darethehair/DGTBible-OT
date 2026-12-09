@@ -8277,6 +8277,24 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/30/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/30/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/29/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=13;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.deepEqual(mt(4).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["198b9","192Bh"]]);
+        assert.match(m(6),/anger lasts for a moment/);
+        assert.match(g(6),/anger is in his wrath/);
+        assert.match(m(8),/strength for my mountain/);
+        assert.match(g(8),/strength to my beauty/);
+        assert.match(m(11),/Hear, Yahweh/);
+        assert.match(g(11),/The Lord heard/);
+        assert.match(m(12),/mourning into dancing/);
+        assert.match(g(12),/lamentation into joy/);
+        assert.match(m(13),/glory may sing praise.*not be silent/);
+        assert.match(g(13),/my glory may sing praise.*not be pierced/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

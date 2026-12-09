@@ -2219,3 +2219,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed eleven records per witness, with native Swete Psalm 28 and its unnumbered tent heading. Retained the Greek offering of rams' sons, the distinct holy court and splendor of holiness, Sirion or the beloved, does giving birth or deer being prepared, and the distinct flood clauses. Verified each repeated “voice” occurrence separately.
 - Next unfinished translation: **Psalms 30:1**.
+
+### Psalms 30 integrated
+
+- Separately reviewed thirteen records per witness, with native Swete Psalm 29. Retained the written and oral selections for the descent in verse 4, the contrasts between momentary anger and wrath, mountain and beauty, petition and answered prayer, dancing and joy, and silence and being pierced.
+- Next unfinished translation: **Psalms 31:1**.
