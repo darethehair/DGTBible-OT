@@ -6945,6 +6945,27 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(19),/endurance of a human/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Job/15/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/15/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/15/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=35;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.deepEqual([15,22,31].flatMap(n=>mt(n).readings.map(r=>r.qere.upstream_id)),["18Vdb","18Ade","18e1m"]);
+        assert.match(m(2),/east wind/);
+        assert.match(g(2),/distress of belly/);
+        assert.match(m(8),/keep wisdom to yourself/);
+        assert.match(g(8),/wisdom has come to you/);
+        assert.match(m(11),/consolations of God/);
+        assert.match(g(11),/have been whipped/);
+        assert.match(m(22),/a sword/);
+        assert.match(g(22),/hands of iron/);
+        assert.match(g(23),/food for vultures/);
+        assert.match(m(30),/flame will dry up his shoot/);
+        assert.match(g(30),/wind wither his shoot/);
+        assert.match(m(35),/give birth to evil/);
+        assert.match(g(35),/receive pains/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
