@@ -2309,3 +2309,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 10 records per witness. Preserved the defective initial Greek word, our inheritance versus his inheritance, all four individual praise commands in each tradition, and the different closing gathering, shields or mighty ones, and exaltation.
 - Next unfinished translation: **Psalms 48:1**.
+
+### Psalms 48 integrated
+
+- Separately reviewed 15 Hebrew and 14 Swete records. Native Greek 47:6 spans Hebrew 48:6–7 and the next native Greek record is 47:8. Preserved the Greek weekday heading, the two wind descriptions, temple versus people, and the missing Greek closing clause about guidance unto death.
+- Next unfinished translation: **Psalms 49:1**.
