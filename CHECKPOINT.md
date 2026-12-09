@@ -2144,3 +2144,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed seven records per witness, with native Swete Psalm 13. Kept the long Greek continuation inside native 13:3 and did not add it to WLC 14:3. Preserved Swete's additional negatives, Hebrew refuge versus Greek hope, and restored fortunes versus returned captivity.
 - Next unfinished translation: **Psalms 15:1**.
+
+### Psalms 15 integrated
+
+- Separately reviewed five records per witness, with native Swete Psalm 14. Kept the Hebrew David heading without importing it into Greek, the difference between slander and deceit, the contrasts in the oath and gifts, and the three exact negation links in each witness in verses 3 and 5.
+- Next unfinished translation: **Psalms 16:1**.
