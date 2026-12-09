@@ -2399,3 +2399,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 14 native records in each witness. Verse notes preserve silence versus fitting praise, a title for the hearer of prayer versus an imperative with an explicit possessive, stilling versus stirring the sea, and the different subjects of the clothing image.
 - Next unfinished translation: **Psalms 66:1**.
+
+### Psalms 66 integrated
+
+- Separately reviewed 20 native records in each witness. Notes preserve the resurrection heading unique to the Greek, explain visible irregular Greek forms without silently correcting the pinned original, retain the Hebrew written and reading forms of verse 7, and distinguish abundance from refreshment after fire and water.
+- Next unfinished translation: **Psalms 67:1**.
