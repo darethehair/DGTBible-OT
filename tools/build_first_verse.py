@@ -450,6 +450,9 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ("Esth", 5, 12, None):
         # The pinned text joins two lexical forms; keep the same surface and separate word links.
         text = text.replace("ἐμέκαὶ", "ἐμέ καὶ")
+    if (book, chapter, number, paragraph) == ("Esth", 8, 15, None):
+        # Rejoin just the pinned line break inside the plural verb of rejoicing.
+        text = re.sub(r"ἐχάρη·\s+σαν", "ἐχάρησαν", text)
     for chunk in text.split():
         if (book, chapter, number, paragraph, chunk) == ("Esth", 6, 13, None, "¹⁴"):
             # The printed boundary is within native 6:13; retain it without a word link.

@@ -6569,6 +6569,27 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(10),/Haman was hanged/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Esth/8/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Esth/8/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Esth/8/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=17;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.deepEqual([1,7,13].flatMap(n=>mt(n).readings.map(r=>r.qere.upstream_id)),["173sH","17spB","17s9p","17wPL"]);
+        assert.match(m(3),/wept/);
+        assert.doesNotMatch(g(3),/wept/);
+        assert.match(m(6),/destruction of my kindred/);
+        assert.match(g(6),/destruction of my native land/);
+        assert.match(m(9),/third month.*Sivan.*twenty-third/);
+        assert.match(g(9),/first month.*Nisa.*twenty-third/);
+        assert.match(m(11),/stand for their lives/);
+        assert.match(g(11),/use their laws/);
+        assert.ok(gr(15).source_tokens.some(t=>t.surface==="ἐχάρησαν"));
+        assert.equal((g(17).match(/was published/g) ?? []).length,2);
+        assert.match(g(17),/were circumcised/);
+        assert.doesNotMatch(m(17),/circumcised/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
