@@ -1975,3 +1975,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 17 native records per witness. Preserved Job’s hand versus God’s hand, words versus remedies, the distinct questions and answers about strength, and the different positions of coming out like gold or in God’s commands. Greek’s bosom image and knowledge of approaching darkness remain independent of the Hebrew allotted portion and not being silenced. Detached punctuation in the Greek opening remains visible and unlinked.
 - Next unfinished translation: **Job 24:1**.
+
+### Job 24 integrated
+
+- Separately reviewed 25 native records per witness, preserving Hebrew written/oral pairs at 24:1 and 24:6. Retained the independent portrayals of taking flocks and exploiting workers, divine oversight, light and darkness, snow water and dry earth, and the respective treatment of the mighty and weak. Three embedded Greek printing markers are visible but do not carry word links.
+- Next unfinished translation: **Job 25:1**.
