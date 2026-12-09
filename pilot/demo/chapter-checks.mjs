@@ -7979,6 +7979,37 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/19/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/19/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/18/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=15;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(m(4),/; their voice is not heard/);
+        assert.match(g(4),/whose voices are not heard/);
+        assert.match(m(5),/their line went out/);
+        assert.match(g(5),/their sound went out/);
+        assert.match(m(5),/For the sun he set a tent/);
+        assert.doesNotMatch(g(5),/sun|tent/);
+        assert.match(g(6),/In the sun he set his tent/);
+        assert.match(m(11),/much refined gold/);
+        assert.match(g(11),/precious stone/);
+        assert.match(m(12),/is warned by them/);
+        assert.match(g(12),/keeps them; in keeping them/);
+        assert.match(m(14),/presumptuous ones/);
+        assert.match(g(14),/strangers/);
+        assert.match(m(15),/my rock and my redeemer/);
+        assert.match(g(15),/my helper and my redeemer/);
+        const v=gr(12);
+        const repeated=v.source_tokens.flatMap(t=>t.components).filter(t=>t.surface.normalize("NFD").replace(/\p{M}/gu,"")==="αυτα");
+        const links=v.layers.direct.tokens.filter(t=>t.surface==="them");
+        assert.equal(repeated.length,2);
+        assert.equal(links.length,2);
+        for(const [i,t] of links.entries()) {
+            const active=highlight(v,t.id);
+            assert.deepEqual(repeated.map(x=>active.has(x.id)),repeated.map((_,j)=>i===j));
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

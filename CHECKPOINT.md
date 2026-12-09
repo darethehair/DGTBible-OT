@@ -2164,3 +2164,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 51 records per witness, with native Swete Psalm 17 and independent occurrence links. Retained its differences from 2 Samuel 22 and from the Hebrew psalm, including the separate “I love you” verse, cords versus pangs, the extra Hebrew hail line, the repeated Greek rescue and instruction clauses, and the independent reading of the final Hebrew participle. Checked exact repeated lighting and instruction links.
 - Next unfinished translation: **Psalms 19:1**.
+
+### Psalms 19 integrated
+
+- Separately reviewed fifteen records per witness, with native Swete Psalm 18. Preserved the distinct voice constructions and line versus sound, the different placements of the sun's tent, fine gold versus precious stone, warning versus keeping, and rock versus helper. Verified both Greek uses of “them” link only to their own occurrence.
+- Next unfinished translation: **Psalms 20:1**.
