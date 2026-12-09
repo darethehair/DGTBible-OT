@@ -6817,6 +6817,27 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(21),/thanksgiving/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Job/9/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/9/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/9/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=35;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.deepEqual([13,30].flatMap(n=>mt(n).readings.map(r=>r.qere.upstream_id)),["18BqY","181ME"]);
+        assert.doesNotMatch(m(7),/angels/);
+        assert.match(g(7),/his angels/);
+        assert.match(m(9),/Bear, Orion and the Pleiades/);
+        assert.match(g(9),/Pleiades.*Hesperos.*Arktouros/);
+        assert.match(m(13),/not turn away his anger.*helpers of Rahab/);
+        assert.match(g(13),/has turned away anger.*sea creatures/);
+        assert.match(m(22),/both a blameless one and a wicked one/);
+        assert.match(g(22),/Anger destroys a great person and a mighty ruler/);
+        assert.match(m(26),/ships of reed/);
+        assert.match(g(26),/trace of way/);
+        assert.match(m(33),/^There is no arbiter/);
+        assert.match(g(33),/^If only there were the mediator/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
