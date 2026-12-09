@@ -7688,6 +7688,34 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(13),/crowned us as with a weapon of favor/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/6/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/6/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/6/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=11;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.deepEqual(mt(4).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["19kwz","19tc4"]]);
+        assert.match(m(6),/no remembrance of you in death; in Sheol/);
+        assert.match(g(6),/no one who remembers you in death, and in Hades/);
+        assert.match(m(7),/flood my bed/);
+        assert.match(g(7),/wash my bed/);
+        assert.match(m(8),/it has grown old/);
+        assert.match(g(8),/I grew old/);
+        assert.match(m(10),/will receive my prayer/);
+        assert.match(g(10),/received my prayer/);
+        for (const [v,source] of [[mt(11),"יבשו"],[gr(11),"αἰσχυνθείησαν"]]) {
+            const norm=s=>s.normalize("NFD").replace(/\p{M}/gu,"");
+            const src=v.source_tokens.flatMap(t=>t.components).filter(t=>norm(t.surface)===norm(source));
+            const target=v.layers.direct.tokens.filter(t=>t.surface==="ashamed");
+            assert.equal(src.length,2);
+            assert.equal(target.length,2);
+            for(const [i,t] of target.entries()) {
+                const active=highlight(v,t.id);
+                assert.ok(active.has(src[i].id));
+                assert.ok(!active.has(src[1-i].id));
+            }
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
