@@ -2129,3 +2129,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed seven native records per witness. Hebrew Psalm 11 is native Swete Psalm 10. Preserved the opening Hebrew written/oral imperatives, mountain versus mountains and bird versus sparrow, bowstring and quiver, the different grammatical subjects of hating, and the contrast between beholding God's face and his face seeing uprightness.
 - Next unfinished translation: **Psalms 12:1**.
+
+### Psalms 12 integrated
+
+- Separately reviewed nine records per witness, retaining native Greek Psalm 11. Preserved the absence or decline of faithful people versus truths, the independent speech and silver-refining imagery, the Hebrew them/him versus Greek us/us in the preservation clauses, and the different closing descriptions of vileness and esteeming.
+- Next unfinished translation: **Psalms 13:1**.
