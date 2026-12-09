@@ -6795,6 +6795,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(20),/burden to you/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Job/8/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/8/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/8/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=22;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(m(1),/Bildad the Shuhite/);
+        assert.match(g(1),/Baldad the Saucheiktes/);
+        assert.match(m(6),/awake on behalf of you/);
+        assert.match(g(6),/hear your supplication/);
+        assert.match(m(9),/our days are a shadow/);
+        assert.match(g(9),/our life is a shadow/);
+        assert.match(m(13),/paths of all who forget God/);
+        assert.match(g(13),/end of all who forget the Lord/);
+        assert.match(m(19),/joy of his way/);
+        assert.match(g(19),/ruin of a godless man/);
+        assert.match(m(20),/hand of evildoers/);
+        assert.match(g(20),/gift of a godless one/);
+        assert.match(m(21),/a joyful shout/);
+        assert.match(g(21),/thanksgiving/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
