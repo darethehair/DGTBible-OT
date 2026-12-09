@@ -1768,3 +1768,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 19 Hebrew WLC and 19 native Swete Esdras B records (Greek chapter 15). Preserved the two written/oral pairs and the independently stated debts, asset lists, demands, fiscal units and provisions. Hebrew's hundredth and oil are not supplied to Greek; Greek's exaction wording and kid are not substituted for Hebrew governor's bread and birds.
 - Next unfinished translation: **Nehemiah 6:1** (Swete Esdras B native 16:1).
+
+### Nehemiah 6 integrated
+
+- Separately reviewed 19 Hebrew WLC and 19 native Swete Esdras B records (Greek chapter 16). Kept the witnesses’ differing counts and conclusions in the invitation, the reported accusation, the imperative versus reported strengthening, and the temple account. Preserved the Greek prophet/priests wording, Hebrew prophetess/prophets, and the distinct month names for the wall’s completion.
+- Next unfinished translation: **Nehemiah 7:1** (Swete Esdras B native chapter 17).
