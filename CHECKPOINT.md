@@ -1849,3 +1849,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 17 Hebrew WLC and 17 native Swete core records. Preserved four Hebrew written/oral readings, the third month Sivan versus first month Nisa, distinct decrees, and differences in the witnesses’ descriptions of the celebrations. Swete’s explicit circumcision and repeated proclamation clauses remain distinct from Hebrew, and its rejoicing verb spans one pinned line break. The separately numbered Greek Addition E remains outside the documented core scope.
 - Next unfinished translation: **Esther 9:1**.
+
+### Esther 9 integrated
+
+- Separately reviewed 32 Hebrew WLC and 30 native Swete core records. Preserved four Hebrew written/oral readings, independent names and roster divisions, the differing accounts of plunder and observance, and Purim versus Phrourai. Hebrew 9:5 and 9:30 are unmatched; Hebrew 9:27–28 and Greek 9:27–28 form a joint span. Hebrew 9:31–32 correspond respectively to Greek 9:30–31, retaining the different conclusions and distinct native numbering.
+- Next unfinished translation: **Esther 10:1**.

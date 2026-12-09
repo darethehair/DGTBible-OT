@@ -6590,6 +6590,33 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(m(17),/circumcised/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Esth/9/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Esth/9/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Esth/9/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=29;n++) {
+            const refs=n===5?[]:n===27||n===28?[gr(27).id,gr(28).id]:[gr(n).id];
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,refs);
+        }
+        assert.deepEqual(findMappingForMT(mt(30).id).lxx,[]);
+        assert.deepEqual(findMappingForMT(mt(31).id).lxx,[gr(30).id]);
+        assert.deepEqual(findMappingForMT(mt(32).id).lxx,[gr(31).id]);
+        assert.deepEqual([15,18,19,27].flatMap(n=>mt(n).readings.map(r=>r.qere.upstream_id)),["17Eoc","17nrb","173Nb","17VLE"]);
+        assert.match(m(1),/was reversed/);
+        assert.doesNotMatch(g(1),/reversed/);
+        assert.match(m(10),/not stretch out their hand against the plunder/);
+        assert.match(g(10),/they plundered/);
+        assert.match(g(19),/capital cities.*fifteenth/);
+        assert.doesNotMatch(m(19),/fifteenth/);
+        assert.match(m(24),/Agagite/);
+        assert.match(g(24),/Macedonian/);
+        assert.match(m(26),/Purim.*Pur/);
+        assert.equal((g(26).match(/Phrourai/g) ?? []).length,2);
+        assert.match(m(32),/command of Esther/);
+        assert.match(g(31),/written for a memorial/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
