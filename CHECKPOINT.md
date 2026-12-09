@@ -2174,3 +2174,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed ten records per witness, with native Swete Psalm 19. Preserved favorable acceptance and the distinct performance terms, raising a banner versus being magnified, the unlinked supplied verb in the chariot comparison, and the Hebrew king who is asked to answer versus the Greek king whom the Lord is asked to save.
 - Next unfinished translation: **Psalms 21:1**.
+
+### Psalms 21 integrated
+
+- Separately reviewed fourteen records per witness, with native Swete Psalm 20. Preserved both Hebrew readings in verse 2, the refined-gold or precious-stone crown, active or passive discovery, the two separate Hebrew “find” occurrences, and the distinct bowstrings or remaining things.
+- Next unfinished translation: **Psalms 22:1**.
