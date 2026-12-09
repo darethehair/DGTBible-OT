@@ -1854,3 +1854,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 32 Hebrew WLC and 30 native Swete core records. Preserved four Hebrew written/oral readings, independent names and roster divisions, the differing accounts of plunder and observance, and Purim versus Phrourai. Hebrew 9:5 and 9:30 are unmatched; Hebrew 9:27–28 and Greek 9:27–28 form a joint span. Hebrew 9:31–32 correspond respectively to Greek 9:30–31, retaining the different conclusions and distinct native numbering.
 - Next unfinished translation: **Esther 10:1**.
+
+### Esther complete as reviewed pilot drafts
+
+- All 10 Hebrew chapters, with 167 WLC and 161 independently numbered native Swete core records. The whole-book gate requires every pinned in-scope record exactly once in both the reading output and correspondence. Excluded Greek additions remain in the immutable upstream source; no material within a core record was removed as an addition.
+- Chapter 10 contains three records from each witness; Hebrew 10:1–3 and native Swete 10:1a–3a. Preserved the written and oral spellings of Ahasuerus, the Hebrew levy against the different Greek royal action, the order of Media and Persia, and the differing presentations of Mordecai’s rank and actions.
+- Next unfinished translation: **Job 1:1**; the next book requires pinned WLC and Swete source setup.
