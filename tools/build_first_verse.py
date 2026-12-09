@@ -453,7 +453,18 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ("Esth", 8, 15, None):
         # Rejoin just the pinned line break inside the plural verb of rejoicing.
         text = re.sub(r"ἐχάρη·\s+σαν", "ἐχάρησαν", text)
+    if (book, chapter, number, paragraph) == ("Job", 2, 5, None):
+        # Two lexical words touch in the pin; the running display remains joined.
+        text = text.replace("αὐτοῦεἰ", "αὐτοῦ εἰ")
+    if (book, chapter, number, paragraph) == ("Job", 2, 10, None):
+        # Join only the exact line break in this verbal form.
+        text = re.sub(r"ὐποί\s+σομεν", "ὐποίσομεν", text)
     for chunk in text.split():
+        job_extension = {"9a": "ᵃ", "9b": "b", "9c": "c", "9d": "d"}.get(number)
+        if book == "Job" and chapter == 2 and paragraph is None and job_extension and not words and chunk.startswith(job_extension):
+            # Printed suffix sign belongs to the verse label, not to its first lexical word.
+            words.append((None, None, [(job_extension, None, None)], None))
+            chunk = chunk[len(job_extension):]
         if (book, chapter, number, paragraph, chunk) == ("Esth", 6, 13, None, "¹⁴"):
             # The printed boundary is within native 6:13; retain it without a word link.
             words.append((None, None, [(" ¹⁴", None, None)], None))
@@ -663,6 +674,10 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith(" ³"))
             and not ((book, chapter, number, surface) == ("2Chr", 24, 25, "καὶ")
                      and source_text.endswith(" ²⁶"))
+            and not ((book, chapter, number, surface) == ("Job", 2, 5, "εἰ")
+                     and source_text.endswith("αὐτοῦ"))
+            and not (book == "Job" and chapter == 2 and number in {"9a", "9b", "9c", "9d"}
+                     and source_text in {"ᵃ", "b", "c", "d"})
             and not ((book, chapter, number, surface) == ("Esth", 5, 12, "καὶ")
                      and source_text.endswith("ἐμέ"))
             and not ((book, chapter, number, surface) == ("Esth", 2, 3, "ἐπιλεξάτωσαν")

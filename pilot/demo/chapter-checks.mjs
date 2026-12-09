@@ -6658,6 +6658,32 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(m(21),/seemed good/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Job/2/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/2/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/2/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for (let n=1;n<=13;n++) {
+            const refs=n===7||n===8?[7,8]:n===9?[9,"9a","9b","9c","9d"]:[n];
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,refs.map(k=>gr(k).id));
+        }
+        assert.equal(mt(7).readings[0].qere.upstream_id,"18vCn");
+        assert.match(m(3),/ruin him without reason/);
+        assert.equal((g(3).match(/possessions/g) ?? []).length,2);
+        assert.match(gr(5).source_text,/αὐτοῦεἰ/);
+        assert.match(m(8),/amid the ashes/);
+        assert.match(g(8),/dunghill outside the city/);
+        for(const [n,sign] of [["9a","ᵃ"],["9b","b"],["9c","c"],["9d","d"]]) {
+            const marker=gr(n).source_tokens[0];
+            assert.equal(marker.surface,sign);
+            assert.equal(marker.components.length,0);
+        }
+        assert.match(m(9),/Curse God and die/);
+        assert.match(g("9d"),/some word to the Lord and die/);
+        assert.match(g(11),/king of the Thimanites/);
+        assert.doesNotMatch(m(11),/king/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
