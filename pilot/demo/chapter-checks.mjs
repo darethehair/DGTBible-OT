@@ -6347,6 +6347,32 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(g(30),/Hinnom/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Neh/12/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Neh/12/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Neh/22/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        const gaps=new Set([4,5,6,15,16,17,18,19,20,21,38,40,41]);
+        for (let n=1;n<=47;n++) {
+            const mapping=findMappingForMT(mt(n).id);
+            assert.deepEqual(mapping.lxx,gaps.has(n)?[]:[gr(n===9?8:n).id]);
+        }
+        assert.deepEqual(findMappingForMT(mt(8).id).mt,[mt(8).id,mt(9).id]);
+        for(const [n,id] of [[9,"16ZT8"],[14,"16mHM"],[16,"16rRa"],[46,"16EUu"]])
+            assert.equal(mt(n).readings[0].qere.upstream_id,id);
+        assert.match(m(27),/lyres/);
+        assert.match(g(27),/tholatha/);
+        assert.match(m(30),/the gates/);
+        assert.match(g(30),/the gatekeepers/);
+        assert.match(m(31),/I brought up.*two great thanksgiving companies/);
+        assert.match(g(31),/they brought up/);
+        assert.doesNotMatch(g(31),/thanksgiving/);
+        assert.match(m(37),/Fountain Gate/);
+        assert.match(g(37),/Praise Gate/);
+        assert.match(m(47),/days of Nehemiah/);
+        assert.doesNotMatch(g(47),/Nehemiah/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -1798,3 +1798,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 36 Hebrew WLC and 27 native Swete Esdras B records. Preserved the distinct settlement lists, family names, titles and counts, the written/oral name at Hebrew 11:17, and the nine Hebrew entries without independent Greek counterparts. Kept Swete's short notice of encamping in Beersabee separate from the Hebrew range that extends to the valley of Hinnom.
 - Next unfinished translation: **Nehemiah 12:1** (Swete Esdras B native 22:1).
+
+### Nehemiah 12 integrated
+
+- Separately reviewed 47 Hebrew WLC and 33 native Swete Esdras B records. Preserved four Hebrew written/oral pairs, the roster gaps, and the broader Swete 22:8 correspondence with WLC 12:8–9 without adding its absent names. Kept the independent dedication accounts, musical terms, gate and procession details, and the native shorter Greek version of the provision for singers.
+- Next unfinished translation: **Nehemiah 13:1** (Swete Esdras B native 23:1).

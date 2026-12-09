@@ -141,7 +141,7 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                   ("p", "We read punctuation in L differently from BHS."),
               }):
             continue  # Exact punctuation annotations are outside the running Aramaic.
-        elif ((book, chapter, number) in {("Ezra", 1, 8), ("Ezra", 4, 7), ("Ezra", 6, 6), ("Ezra", 9, 9), ("Ezra", 10, 1), ("Ezra", 10, 18), ("Neh", 2, 9), ("Neh", 4, 9), ("Neh", 5, 7), ("Neh", 7, 25), ("Neh", 8, 7), ("Neh", 11, 5)} and element.tag.endswith("}note")
+        elif ((book, chapter, number) in {("Ezra", 1, 8), ("Ezra", 4, 7), ("Ezra", 6, 6), ("Ezra", 9, 9), ("Ezra", 10, 1), ("Ezra", 10, 18), ("Neh", 2, 9), ("Neh", 4, 9), ("Neh", 5, 7), ("Neh", 7, 25), ("Neh", 8, 7), ("Neh", 11, 5), ("Neh", 12, 45)} and element.tag.endswith("}note")
               and element.attrib == {"n": "C"} and not list(element)
               and (element.text or "").strip() == "We read one or more accents in L differently from BHQ."):
             continue  # Exact upstream accent annotation, not running Hebrew.
@@ -153,7 +153,7 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
               and element.attrib == {"n": "K"} and not list(element)
               and (element.text or "").strip() == "We read one or more consonants in L differently from BHQ."):
             continue  # Exact upstream consonant annotation, separate from the written and oral text.
-        elif ((book, chapter, number) in {("Neh", 5, 7), ("Neh", 5, 9)}
+        elif ((book, chapter, number) in {("Neh", 5, 7), ("Neh", 5, 9), ("Neh", 12, 39)}
               and element.tag.endswith("}note") and element.attrib == {"n": "Q"} and not list(element)
               and (element.text or "").strip() == "Marks a place where we agree with BHQ against BHS in reading L."):
             continue  # Exact editorial note, not a separate written or oral Hebrew form.
