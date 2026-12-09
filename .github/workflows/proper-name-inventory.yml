@@ -1,0 +1,27 @@
+name: Isolated proper-name inventory
+on:
+  push:
+    branches: [audit/proper-names-inventory]
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test checker
+        run: python tools/audit-proper-names.py --self-test
+      - name: Build pinned OT snapshot without deployment
+        run: |
+          python tools/fetch_pilot_sources.py /tmp/dgt-sources
+          python tools/build_first_verse.py /tmp/dgt-sources /tmp/ot-build.json --chapter-batch
+      - name: Inventory proper names and flag review candidates
+        run: python tools/audit-proper-names.py --ot-build /tmp/ot-build.json --output proper-name-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proper-name-audit
+          path: proper-name-audit.json
