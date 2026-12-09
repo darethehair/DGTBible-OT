@@ -7067,6 +7067,27 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(29),/where their substance is/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Job/20/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/20/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/20/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=29;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.deepEqual(mt(11).readings.map(r=>r.qere.upstream_id),["18R1Q"]);
+        assert.match(m(2),/my thoughts move me to answer/);
+        assert.match(g(2),/I would contradict you/);
+        assert.match(m(6),/his height rises to the heavens/);
+        assert.match(g(6),/his gifts should ascend to heaven/);
+        assert.match(m(10),/His sons will appease/);
+        assert.match(g(10),/weaker people destroy his sons/);
+        assert.match(m(15),/God drives it out from his belly/);
+        assert.match(g(15),/angel will drag him out from his house/);
+        assert.match(m(19),/abandoned the poor/);
+        assert.match(g(19),/houses of many mighty people/);
+        assert.match(m(24),/weapon of iron/);
+        assert.match(g(24),/hand of iron/);
+        assert.match(g(29),/from the overseer/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
