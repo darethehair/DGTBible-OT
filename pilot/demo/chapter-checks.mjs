@@ -8917,6 +8917,30 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(16),/if they are satisfied/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/60/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/60/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/59/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=3;n<=14;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        const span=findMappingForMT(mt(1).id);
+        assert.deepEqual(span.mt,[mt(1).id,mt(2).id]);
+        assert.deepEqual(span.lxx,[gr(1).id,gr(2).id]);
+        assert.match(m(1),/Lily of Testimony/);
+        assert.match(g(1),/inscription on a pillar/);
+        assert.match(m(2),/struck Edom in the Valley of Salt/);
+        assert.match(g(2),/struck the valley of Salt/);
+        assert.match(m(6),/a banner.*because of truth/);
+        assert.match(g(6),/to flee from a bow/);
+        assert.match(gr(6).source_text,/ἔδξδωκας/);
+        assert.deepEqual(mt(7).readings.map(r=>r.qere.upstream_id),["19LQV"]);
+        assert.match(m(7),/answer us/);
+        assert.match(g(7),/listen to me/);
+        assert.match(m(8),/valley of Succoth/);
+        assert.match(g(8),/valley of the tents/);
+        assert.match(m(10),/my washing basin/);
+        assert.match(g(10),/cauldron of my hope/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

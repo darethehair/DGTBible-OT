@@ -2369,3 +2369,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 18 records per witness. Retained the repeated growling versus hunger, the contrasting pronouns and both written/oral variants, “my people” versus “your law,” and the opposite condition involving satisfaction in verse 16.
 - Next unfinished translation: **Psalms 60:1**.
+
+### Psalms 60 integrated
+
+- Separately reviewed 14 records per witness. Retained the native span across the headings, the different geographic wording and objects in the narrative, the banner raised because of truth versus a sign for fleeing from a bow, both Hebrew forms of the answer petition, and the contrast between Moab as a washing basin and a cauldron of hope.
+- Next unfinished translation: **Psalms 61:1**.
