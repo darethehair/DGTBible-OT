@@ -2199,3 +2199,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 22 WLC and 21 native Swete records. The printed Greek line 14 is inside native Psalm 24:13, which is aligned as a span with WLC 25:13–14. Retained the Greek strength and name clauses there, the distinct treatments of covenant keeping or seeking, the isolated speaker, and the Hebrew qualities versus the Greek people in the final plea.
 - Next unfinished translation: **Psalms 26:1**.
+
+### Psalms 26 integrated
+
+- Separately reviewed twelve records per witness, with native Swete Psalm 25 and its unnumbered David heading. Retained the Hebrew written and oral imperative, the different images of innocence, proclaiming or hearing praise, dwelling or beauty, bribes or gifts, and the independent verb tenses.
+- Next unfinished translation: **Psalms 27:1**.
