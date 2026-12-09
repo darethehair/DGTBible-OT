@@ -6179,6 +6179,36 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(18),/choice sheep.*a kid/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Neh/6/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Neh/6/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Neh/16/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=19;n++) {
+            const passage=correspondence.find(x=>x.mt.includes(mt(n).id));
+            assert.deepEqual(passage.lxx,[gr(n).id]);
+        }
+        assert.match(m(1),/I had built the wall.*no breach/);
+        assert.match(g(1),/the wall was built.*no breathing space/);
+        assert.match(m(3),/Why should the work stop/);
+        assert.match(g(3),/When I complete it, I will go down/);
+        assert.match(m(4),/four times/);
+        assert.ok(!g(4).includes("four"));
+        assert.match(m(5),/fifth time/);
+        assert.ok(!g(5).includes("fifth"));
+        assert.match(m(6),/Gashmu says so/);
+        assert.ok(!g(6).includes("Gashmu"));
+        assert.match(m(9),/strengthen my hands/);
+        assert.match(g(9),/I strengthened my hands/);
+        assert.match(m(11),/I will not enter/);
+        assert.ok(!g(11).includes("not enter"));
+        assert.match(m(14),/prophetess.*rest of the prophets/);
+        assert.match(g(14),/the prophet.*the priests/);
+        assert.match(m(15),/Elul.*fifty-two days/);
+        assert.match(g(15),/Edoud.*fifty-two days/);
+        assert.match(m(19),/good deeds/);
+        assert.match(g(19),/his words/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
