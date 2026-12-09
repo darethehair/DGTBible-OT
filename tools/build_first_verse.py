@@ -448,6 +448,9 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ("Ezra", 4, 19, None):
         text = text.replace("ἐπαίρεται,καὶ", "ἐπαίρεται, καὶ")
     for chunk in text.split():
+        if (book, chapter, number, paragraph, chunk) == ("Esth", 2, 3, None, "\u0081ἐπιλεξάτωσαν"):
+            words.append((None, None, [(" \u0081", None, None)], None))
+            chunk = "ἐπιλεξάτωσαν"
         ezra_embedded = {(2, 13): ("14", "υἱοὶ"), (2, 21): ("²²", "υἱοὶ"), (5, 4): ("⁵", "καὶ"), (6, 19): ("20", "ὅτι"), (10, 43): ("⁴⁴", "πάντες")}.get((chapter, number))
         if (book, chapter, number, paragraph, chunk) == ("Neh", 18, 2, None, "³καὶ"):
             # The printed verse 3 is part of this native verse, but not a lexical slot.
@@ -650,6 +653,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith(" ³"))
             and not ((book, chapter, number, surface) == ("2Chr", 24, 25, "καὶ")
                      and source_text.endswith(" ²⁶"))
+            and not ((book, chapter, number, surface) == ("Esth", 2, 3, "ἐπιλεξάτωσαν")
+                     and source_text.endswith(" \u0081"))
             and not ((book, chapter, number, surface) == ("Neh", 18, 2, "καὶ")
                      and source_text.endswith(" ³"))
             and not ((book, chapter, number, surface) == ("Neh", 18, 1, "καὶ")
