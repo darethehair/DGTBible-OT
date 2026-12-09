@@ -1803,3 +1803,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 47 Hebrew WLC and 33 native Swete Esdras B records. Preserved four Hebrew written/oral pairs, the roster gaps, and the broader Swete 22:8 correspondence with WLC 12:8–9 without adding its absent names. Kept the independent dedication accounts, musical terms, gate and procession details, and the native shorter Greek version of the provision for singers.
 - Next unfinished translation: **Nehemiah 13:1** (Swete Esdras B native 23:1).
+
+### Nehemiah complete as reviewed pilot drafts
+
+- All 13 Hebrew chapters, 405 WLC records and 376 native Swete Esdras B records (chapters 11–23). Whole-book verification requires each pinned native record exactly once in the output and its correspondence inventory. Preserved cross-boundary references, separate native totals and unmatched Hebrew roster entries.
+- Chapter 13 contains 31 records from each witness. Separately reviewed the two Hebrew written/oral ethnonyms and the independent accounts of the chamber, Sabbath trading, and reforms. Kept the distinct Balaam subjects, chamber pronouns, Tyrian reference, purification agents, and closing “my God” versus Greek “our God.”
+- Next unfinished translation: **Esther 1:1**; the next book requires pinned WLC and Swete source setup.

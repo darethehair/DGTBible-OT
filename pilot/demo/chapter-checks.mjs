@@ -6373,6 +6373,35 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(g(47),/Nehemiah/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Neh/13/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Neh/13/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Neh/23/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=31;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.deepEqual(mt(23).readings.map(x=>x.qere.upstream_id),["16TsQ","16HAP"]);
+        assert.match(m(2),/he hired Balaam/);
+        assert.match(g(2),/they hired Balaam/);
+        assert.match(m(3),/they separated all mixed company/);
+        assert.match(g(3),/every mixed person in Israel was granted favor/);
+        assert.match(m(5),/he made for him a large chamber/);
+        assert.match(g(5),/he made for himself a large storehouse/);
+        assert.match(m(9),/they purified.*grain offering/);
+        assert.match(g(9),/I cleansed.*manna/);
+        assert.match(m(16),/the Tyrians/);
+        assert.doesNotMatch(g(16),/Tyrians/);
+        assert.ok(gr(16).source_tokens.some(t=>t.surface==="Ἰερουσαλήμ"));
+        assert.match(m(19),/I gave the order and the doors were shut/);
+        assert.match(g(19),/I closed the gates/);
+        const until=gr(19).layers.direct.tokens.find(t=>t.surface==="until");
+        assert.ok(until);
+        assert.equal(highlight(gr(19),until.id).size,0);
+        assert.match(m(28),/I drove him away/);
+        assert.match(g(28),/I expelled them/);
+        assert.match(m(31),/Remember me, my God/);
+        assert.match(g(31),/Remember me, our God/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
