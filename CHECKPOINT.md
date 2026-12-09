@@ -2334,3 +2334,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 11 records per witness. Preserved Ahimelech versus Abimelech, steadfast kindness versus the fragmentary Greek lawlessness line, the malformed Greek spellings, and the contrasts between refuge and helper and a flourishing and fruitful olive tree.
 - Next unfinished translation: **Psalms 53:1**.
+
+### Psalms 53 integrated
+
+- Separately reviewed seven records per witness without harmonizing the related Psalm 14. Retained the words for peoples and the kinds of wrongs, the Hebrew bones of those encamping versus the Greek bones of people-pleasers, the differing subjects of the shame clause, and God restoring fortunes versus the Lord turning back captivity.
+- Next unfinished translation: **Psalms 54:1**.
