@@ -6475,6 +6475,26 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(15),/were feasting/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Esth/4/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Esth/4/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Esth/4/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=17;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,n===6?[]:[gr(n).id]);
+        assert.equal(gr(6),undefined);
+        assert.equal(mt(7).readings[0].qere.upstream_id,"17iqH");
+        assert.match(m(1),/cry.*great and bitter/);
+        assert.match(g(1),/A nation that has done no wrong/);
+        assert.match(m(8),/before him for her people/);
+        assert.match(g(8),/Call upon the Lord/);
+        assert.match(m(11),/has not been called.*execute them/);
+        assert.match(g(11),/no deliverance/);
+        assert.match(m(14),/remain silent/);
+        assert.match(g(14),/disregard it/);
+        assert.match(m(16),/I perish, I perish/);
+        assert.equal((g(16).match(/perish/g) ?? []).length,1);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
