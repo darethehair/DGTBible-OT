@@ -7519,6 +7519,29 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(25),/a muzzle around its nose/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Job/41/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/41/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/41/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=26;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,
+            n<=3?[gr(1).id,gr(2).id]:[gr(n-1).id]);
+        assert.equal(gr(26),undefined);
+        assert.ok(gr(1).source_tokens.some(t=>t.surface.trim()==="(²)"&&!t.components.length));
+        assert.deepEqual(mt(4).readings.map(r=>[r.ketiv.surface,r.qere.upstream_id]),[["לא","18m8G"]]);
+        assert.match(m(7),/rows of shields/);
+        assert.match(g(6),/bronze shields/);
+        assert.match(m(10),/eyelids of dawn/);
+        assert.match(g(9),/appearance of the morning star/);
+        assert.match(m(16),/lower millstone/);
+        assert.match(g(15),/unhammered anvil/);
+        assert.match(m(24),/makes a path shine/);
+        assert.match(g(23),/Tartarus of the abyss/);
+        assert.match(m(25),/made to be without fear/);
+        assert.match(g(24),/played with by my angels/);
+        assert.match(m(26),/sons of pride/);
+        assert.match(g(25),/those in the waters/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

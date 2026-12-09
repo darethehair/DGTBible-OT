@@ -2060,3 +2060,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 32 native records per witness. WLC 40:1–5 maps to native Swete 39:31–35, and 40:6–32 maps to native Swete 40:1–27 without duplicating earlier records. Kept the oral separator at WLC 40:6 and the written/oral pair at 40:17. Preserved the clouds versus whirlwind, Behemoth versus wild beasts, cypress versus cedar, Tartarus, and the Greek dragon and nose muzzle versus Hebrew Leviathan and tongue cord. Rejoined the exact Greek line division in the word for four-footed creatures.
 - Next unfinished translation: **Job 41:1**.
+
+### Job 41 integrated
+
+- Separately reviewed 26 native Hebrew and 25 native Swete records. Native Greek 41:1 contains the printed (²) inside the first verse; WLC 41:1–3 maps across native Swete 41:1–2 and the remaining verses retain their one-position offset. Preserved written and oral forms at WLC 41:4, dawn versus morning star, millstone versus anvil, the shining wake versus Tartarus, and sons of pride versus those in the waters. Recorded the existing full-corpus regression lookup optimization in AGENTS.md so future chapter tests keep all assertions without repeated inner full-table scans.
+- Next unfinished translation: **Job 42:1**.

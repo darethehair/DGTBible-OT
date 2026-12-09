@@ -498,6 +498,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ("Job", 32, 3, None):
         text = re.sub(r"ἠδυνή-?\s+θησαν", "ἠδυνήθησαν", text)
     for chunk in text.split():
+        if (book, chapter, number, paragraph, chunk) == ("Job", 41, 1, None, "(²)"):
+            # The label is printed inside native Greek verse 1, not a second native record.
+            words.append((None, None, [(" (²)", None, None)], None))
+            continue
         if (book, chapter, number, paragraph, chunk) == ("Job", 39, 27, None, "(28)καθεσθεὶς"):
             words.append((None, None, [(" (28)", None, None)], None))
             chunk = chunk[len("(28)"):]
