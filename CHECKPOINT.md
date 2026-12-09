@@ -2104,3 +2104,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 11 native records per witness, including the heading and Hebrew written/oral address in verse 4. Preserved Sheol and Hades, remembrance versus the one remembering, the two distinct bed images and repeated shame verbs, and the differences between what grows old and whether prayer will be received or already was.
 - Next unfinished translation: **Psalms 7:1**.
+
+### Psalms 7 integrated
+
+- Separately reviewed 18 native records per witness. Preserved the Shiggaion heading and different Greek names, the debt/repayment and empty-handed clauses, the shield versus help, the opposite descriptions of daily anger in verse 12, and the singular versus plural conditions in verse 13. Kept the different judgment imagery rather than harmonizing the witnesses.
+- Next unfinished translation: **Psalms 8:1**.
