@@ -773,6 +773,8 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             end -= 1  # The trailing breathing-shaped editorial mark is nonlexical.
         if (book, chapter, number, paragraph, chunk) == ("2Chr", 32, 21, None, "ῥομφαία.\u008d"):
             end -= 1  # Preserve the pinned trailing control character with the nonlexical punctuation.
+        if (book, chapter, number, paragraph, chunk) == ("Ps", 21, 1, None, "ἑωθινῆς·\u008d"):
+            end -= 1  # Preserve the pinned control character as nonlexical source punctuation.
         if (book, chapter, number, paragraph, chunk) == ("2Chr", 21, 2, None, "καὶ>"):
             end -= 1  # Keep the exact dangling source delimiter nonlexical.
         if (book, chapter, number, chunk) == ("2Sam", 19, 42, "ἡμῖν;43"):
