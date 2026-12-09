@@ -559,7 +559,10 @@
       "literal": "they return|at|evening|they growl|like a|dog|and|they encircle|a city",
       "direct": "1:They return|2:at|3:evening|,|4:they growl|5:like a|6:dog|,|7:and|8:they encircle|9:a city|.",
       "omit": {},
-      "transliteration": "yāšûḇû|lā|ʿereḇ|yehĕmû|ḵa|kāleḇ|wi|ysôḇəḇû|ʿîr"
+      "transliteration": "yāšûḇû|lā|ʿereḇ|yehĕmû|ḵa|kāleḇ|wi|ysôḇəḇû|ʿîr",
+      "notes": [
+        "In the evening refrain (Hebrew 59:7, 15; Swete 58:7, 15), both texts compare the people circling the city to a dog. The Hebrew says they growl; Swete’s Greek says they will be hungry."
+      ]
     },
     "lxx": {
       "literal": "they will return|at|evening|and|they will be hungry|like|a dog|and|they will encircle|a city",
@@ -612,6 +615,9 @@
         58,
         7,
         null
+      ],
+      "notes": [
+        "In the evening refrain (Hebrew 59:7, 15; Swete 58:7, 15), both texts compare the people circling the city to a dog. The Hebrew says they growl; Swete’s Greek says they will be hungry."
       ]
     }
   },

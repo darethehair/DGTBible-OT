@@ -411,6 +411,11 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         prefix = {"4a": "a καὶτὸ", "5a": "α ἐν"}[number]
         if not text.lstrip().startswith(prefix):
             raise ValueError(f"Missing pinned Swete 2 Chronicles 36:{number} opening label")
+    if (book, chapter, number, paragraph) == ("Ps", 61, 2, None):
+        # Keep the joined display but link the two lexical occurrences separately.
+        if text.count("ψυχἠμου") != 1:
+            raise ValueError("Unexpected Swete Psalm 61:2 fused soul and possessive")
+        text = text.replace("ψυχἠμου", "ψυχἠ μου")
     if (book, chapter, number, paragraph) == ("Ps", 56, 1, None):
         # Saul stands inside the interrupted engraving term in the pinned heading.
         # Split its lexical occurrence, keeping the original visible adjacency.
@@ -839,6 +844,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
             and not ((book, chapter, number) == ("2Kgs", 7, 1) and source_text == "VII")
             and not ((book, chapter, number, source_text) == ("2Kgs", 23, 1, "XXIII"))
             and not ((book, chapter, number, source_text) in {("2Kgs", 24, 1, "XXIV"), ("2Kgs", 25, 1, "XXV")})
+            and not ((book, chapter, number, surface) == ("Ps", 61, 2, "μου")
+                     and source_text.endswith("ψυχἠ"))
             and not ((book, chapter, number, surface) == ("Ps", 56, 1, "Σαούλ")
                      and source_text.endswith("στηλο"))
             and not ((book, chapter, number, surface) == ("Ps", 34, 3, "καταδιωκοντων")

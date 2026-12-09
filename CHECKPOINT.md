@@ -2379,3 +2379,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed nine records per witness. Preserved the Hebrew plea to be led onto a higher rock versus the Greek account of being raised, the different positioning of the interlude, vows versus prayers, and the Hebrew appointing of guardians versus the Greek question about seeking.
 - Next unfinished translation: **Psalms 62:1**.
+
+### Psalms 62 integrated
+
+- Separately reviewed 13 records per witness. The reader notes explain silent waiting versus submitting, the split lexical links for visibly joined Greek soul and its possessive, endurance versus hope, and the different scale imagery. Added reader notes (no wording or link changes) on the repeated Hebrew growling versus Greek hunger in Psalm 59.
+- Next unfinished translation: **Psalms 63:1**.

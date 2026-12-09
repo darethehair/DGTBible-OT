@@ -8957,6 +8957,29 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(9).source_text,/ἀνόματί/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/62/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/62/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/61/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=13;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(m(2),/my soul waits in silence/);
+        assert.match(g(2),/Will not my soul be subjected to God\?/);
+        assert.ok(mt(2).notes.some(x=>x.includes("silent waiting")));
+        assert.ok(gr(2).notes.some(x=>x.includes("distinct links")));
+        assert.match(gr(2).source_text,/ψυχἠμου/);
+        const t=gr(2).source_tokens;
+        const source=t.findIndex(x=>x.surface==="ψυχἠ");
+        assert.equal(t[source+1].surface,"μου");
+        const soul=gr(2).layers.direct.tokens.find(x=>x.surface==="soul");
+        const edge=gr(2).edges.find(e=>e.target_layer==="direct"&&e.target_ids.includes(soul.id));
+        assert.deepEqual(edge.source_ids,[t[source].components[0].id]);
+        assert.match(m(6),/my hope comes from him/);
+        assert.match(g(6),/my endurance comes from him/);
+        assert.match(gr(8).source_text,/διάγαλμα/);
+        assert.match(m(10),/lighter than breath/);
+        assert.match(g(10),/balances to act unjustly/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
