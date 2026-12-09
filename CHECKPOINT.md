@@ -1860,3 +1860,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - All 10 Hebrew chapters, with 167 WLC and 161 independently numbered native Swete core records. The whole-book gate requires every pinned in-scope record exactly once in both the reading output and correspondence. Excluded Greek additions remain in the immutable upstream source; no material within a core record was removed as an addition.
 - Chapter 10 contains three records from each witness; Hebrew 10:1–3 and native Swete 10:1a–3a. Preserved the written and oral spellings of Ahasuerus, the Hebrew levy against the different Greek royal action, the order of Media and Persia, and the differing presentations of Mordecai’s rank and actions.
 - Next unfinished translation: **Job 1:1**; the next book requires pinned WLC and Swete source setup.
+
+### Job 1 integrated
+
+- Pinned the same WLC and Swete edition families independently for Job. Separately reviewed 22 WLC and 22 native Swete records. Preserved three Hebrew written/oral pairs, the Hebrew definite role “the accuser” and Greek “the slanderer,” sons versus angels of God, Job’s different sacrifices, the different terms for attackers, and Swete’s expanded blessing. Unresolved Greek digital forms remain visible and documented, including the corrupt expression following the wind at 1:19; it was not filled from Hebrew.
+- Next unfinished translation: **Job 2:1**.
