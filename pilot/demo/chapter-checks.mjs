@@ -6902,6 +6902,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(25),/^May they grope/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Job/13/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/13/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/13/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=28;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,
+            n===7||n===8?[gr(7).id,gr(8).id]:[gr(n).id]);
+        assert.equal(gr(8).source_tokens.find(t=>t.surface.trim()==="8")?.components.length,0);
+        assert.match(m(3),/speak to Shaddai/);
+        assert.match(g(3),/if he wishes/);
+        assert.match(m(13),/whatever come upon me/);
+        assert.match(g(13),/rest from anger/);
+        assert.deepEqual(mt(15).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["184U9","18Vvg"]]);
+        assert.match(m(15),/kill me; I have no hope/);
+        assert.match(g(15),/ruler subdues me/);
+        assert.match(m(16),/a godless one will not come/);
+        assert.match(g(16),/deceit will not enter/);
+        assert.match(m(22),/I will speak and you answer me/);
+        assert.match(g(22),/you will speak, and I will give an answer/);
+        assert.match(m(27),/my feet in the stocks/);
+        assert.match(g(28),/a leather bag/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
