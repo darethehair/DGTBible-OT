@@ -2089,3 +2089,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed nine native records per witness, including the numbered superscription about David fleeing Absalom. Retained Hebrew Selah and Greek Diapsalma in their own positions, with the final Selah in Hebrew only. Kept the distinctions between shield and helper, ongoing sustaining and future help, and striking on the cheek and hostility in vain.
 - Next unfinished translation: **Psalms 4:1**.
+
+### Psalms 4 integrated
+
+- Separately reviewed nine native records per witness. Preserved the numbered headings, Hebrew supplication versus Greek report of being heard, disgrace versus heaviness of heart, trembling versus anger, and the distinct references to oil and closing security or hope. Kept the Greek Diapsalma spellings and the Hebrew Selah in their native positions.
+- Next unfinished translation: **Psalms 5:1**.

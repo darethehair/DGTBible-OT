@@ -7647,6 +7647,27 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(g(9),/Diapsalma|Selah/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/4/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/4/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/4/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=9;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(m(1),/For the director, with stringed instruments/);
+        assert.match(g(1),/For the end, with psalms/);
+        assert.match(m(2),/answer me, God of my righteousness/);
+        assert.match(g(2),/God of my righteousness heard me/);
+        assert.match(m(3),/my glory be turned to reproach/);
+        assert.match(g(3),/heavy-hearted/);
+        assert.match(m(5),/Tremble and do not sin/);
+        assert.match(g(5),/Be angry and do not sin/);
+        assert.match(m(7),/lift up the light/);
+        assert.match(g(7),/was marked upon us/);
+        assert.doesNotMatch(m(8),/oil/);
+        assert.match(g(8),/wine and oil/);
+        assert.match(m(9),/alone make me dwell in security/);
+        assert.match(g(9),/settled me apart in hope/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
