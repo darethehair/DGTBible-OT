@@ -2149,3 +2149,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed five records per witness, with native Swete Psalm 14. Kept the Hebrew David heading without importing it into Greek, the difference between slander and deceit, the contrasts in the oath and gifts, and the three exact negation links in each witness in verses 3 and 5.
 - Next unfinished translation: **Psalms 16:1**.
+
+### Psalms 16 integrated
+
+- Separately reviewed eleven records per witness, with native Swete Psalm 15. Preserved the Hebrew miktam and the unnumbered Greek inscription without changing verse boundaries, the speakers and clauses in verse 2, the distinct libations or gatherings, glory or tongue, security or hope, and the pit or corruption. Documented the preceding unnumbered Greek Psalm 14 heading without modifying any previously released verse record.
+- Next unfinished translation: **Psalms 17:1**.
