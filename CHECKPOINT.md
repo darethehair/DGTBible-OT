@@ -1844,3 +1844,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 10 Hebrew WLC and 10 native Swete core records. Preserved the distinct requests, slave clauses and appeal to the king, the king’s wrath in Hebrew, the two accounts of Haman’s face, Harbonah versus Bougathan, and the Hebrew active and Greek passive closing clauses.
 - Next unfinished translation: **Esther 8:1**.
+
+### Esther 8 integrated
+
+- Separately reviewed 17 Hebrew WLC and 17 native Swete core records. Preserved four Hebrew written/oral readings, the third month Sivan versus first month Nisa, distinct decrees, and differences in the witnesses’ descriptions of the celebrations. Swete’s explicit circumcision and repeated proclamation clauses remain distinct from Hebrew, and its rejoicing verb spans one pinned line break. The separately numbered Greek Addition E remains outside the documented core scope.
+- Next unfinished translation: **Esther 9:1**.
