@@ -1111,6 +1111,18 @@ def import_mt_readings(cache, book, chapter, number):
             elif original.get("id") != ketiv_ids[1]:
                 raise ValueError("Unexpected additional WLC 2 Kings 6:25 ketiv")
             continue
+        elif (book, chapter, number, original.get("id")) == ("Ps", 10, 10, "19ejK"):
+            # The oral phrase has two attested words where the written reading has one.
+            reading = note.find("./{*}rdg[@type='x-qere']") if note is not None else None
+            oral = list(reading) if reading is not None else []
+            if (original.text != "חלכאים" or [x.get("id") for x in oral] != ["19Jb3", "19XXt"]
+                    or [x.text for x in oral] != ["חֵ֣יל", "כָּאִֽים"]):
+                raise ValueError("Unexpected WLC Psalm 10:10 grouped reading")
+            components = [reading_form(w) for w in oral]
+            group = dict(surface=" ".join(x["surface"] for x in components), upstream_id="19Jb3",
+                         morphology=None, language="hbo", components=components)
+            readings.append(dict(display="ketiv", ketiv=reading_form(original), qere=group))
+            continue
         elif (book, chapter, number, original.get("id")) == ("2Kgs", 18, 27, "12AsV"):
             # The oral euphemism is two words; both replace the whole written word.
             oral = note.findall("./{*}rdg[@type='x-qere']/{*}w") if note is not None else []

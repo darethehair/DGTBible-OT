@@ -2119,3 +2119,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 21 WLC and 21 native Swete records in this batch, including the two written/oral Hebrew pairs. Preserved the differing headings, ruins versus swords, the cry versus supplication, and fear versus a lawgiver. Kept the Greek line-opening angle mark nonlexical. Swete 9:22–39 belongs with Hebrew Psalm 10 and will retain its original numbering in the next batch.
 - Next unfinished translation: **Psalms 10:1**.
+
+### Psalms 10 integrated
+
+- Separately reviewed 18 Hebrew and 18 native Swete records. Hebrew Psalm 10 is native Greek 9:22–39, with a correspondence span at Hebrew 10:3–4 because the provocation crosses the Greek record boundary. Preserved all four WLC written/oral entries, including both oral words for the written form in 10:10, the courtyards versus rich people, and the different positions of the poor and the closing verbs.
+- Next unfinished translation: **Psalms 11:1**.
