@@ -2109,3 +2109,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 18 native records per witness. Preserved the Shiggaion heading and different Greek names, the debt/repayment and empty-handed clauses, the shield versus help, the opposite descriptions of daily anger in verse 12, and the singular versus plural conditions in verse 13. Kept the different judgment imagery rather than harmonizing the witnesses.
 - Next unfinished translation: **Psalms 8:1**.
+
+### Psalms 8 integrated
+
+- Separately reviewed ten native records per witness. Kept the Gittith and winepress headings, the two names or titles in the refrain separately linked, strength versus praise, and God (with divine beings noted as an alternative) versus the explicitly Greek angels. Retained the independent ways the two witnesses express humanity's place and rule.
+- Next unfinished translation: **Psalms 9:1**.
