@@ -7542,6 +7542,39 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(25),/those in the waters/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Job/42/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/42/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/42/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        const appendix=["17a","17b","17c","17d","17e"];
+        for(let n=1;n<=17;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,
+            n===17?[gr(17).id,...appendix.map(x=>gr(x).id)]:[gr(n).id]);
+        for (const [i,n] of appendix.entries()) {
+            assert.equal(gr(n).source_tokens[0].surface,["a","ᵇ","c","d","e"][i]);
+            assert.equal(gr(n).source_tokens[0].components.length,0);
+        }
+        assert.match(gr("17a").source_text,/^aγέγραπται/u);
+        assert.match(gr("17d").source_text,/θαιμινείτιδος/u);
+        assert.deepEqual([2,10,11,16].flatMap(n=>mt(n).readings.map(r=>r.qere.upstream_id)),
+                         ["18Mpf","18gzf","18bU3","18V52"]);
+        assert.match(m(2),/You know that you can/);
+        assert.match(g(2),/I know that you can/);
+        assert.match(m(6),/concerning dust and ashes/);
+        assert.match(g(6),/regard myself as earth and ashes/);
+        assert.match(m(8),/offer up a burnt offering for yourselves/);
+        assert.match(g(8),/he will make burnt offerings for you/);
+        assert.match(m(11),/one kesitah/);
+        assert.match(g(11),/one ewe lamb and a four-drachm piece/);
+        assert.match(m(16),/one hundred and forty years/);
+        assert.match(g(16),/one hundred and seventy years/);
+        assert.match(g(16),/two hundred and forty years in all/);
+        assert.match(g("17a"),/will rise again/);
+        assert.match(g("17b"),/the Syrian book/);
+        assert.match(g("17c"),/fifth from Abraham/);
+        assert.match(g("17d"),/the kings who reigned in Edom/);
+        assert.match(g("17e"),/king of the Minaeans/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

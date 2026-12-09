@@ -497,7 +497,16 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         text = text.replace("ἐνεχυράσωἄνευ", "ἐνεχυράσω ἄνευ")
     if (book, chapter, number, paragraph) == ("Job", 32, 3, None):
         text = re.sub(r"ἠδυνή-?\s+θησαν", "ἠδυνήθησαν", text)
+    if (book, chapter, number, paragraph) == ("Job", 42, "17d", None):
+        text = re.sub(r"θαιμι\s+νείτιδος", "θαιμινείτιδος", text)
     for chunk in text.split():
+        if book == "Job" and chapter == 42 and paragraph is None and not words:
+            verse_letter = {"17a":"a", "17b":"ᵇ", "17c":"c", "17d":"d", "17e":"e"}.get(number)
+            if verse_letter and chunk.startswith(verse_letter):
+                words.append((None, None, [(verse_letter, None, None)], None))
+                chunk = chunk[len(verse_letter):]
+                if not chunk:
+                    continue
         if (book, chapter, number, paragraph, chunk) == ("Job", 41, 1, None, "(²)"):
             # The label is printed inside native Greek verse 1, not a second native record.
             words.append((None, None, [(" (²)", None, None)], None))
@@ -791,6 +800,10 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith(" ²⁶"))
             and not ((book, chapter, number, surface) == ("Job", 39, 27, "καθεσθεὶς")
                      and source_text.endswith(" (28)"))
+            and not (book == "Job" and chapter == 42 and
+                     (number, surface, source_text) in {("17a", "γέγραπται", "a"),
+                                                        ("17c", "λαβὼν", "c"),
+                                                        ("17e", "οἱ", "e")})
             and not ((book, chapter, number, surface) == ("Job", 36, 26, "ἀριθμὸς")
                      and source_text.endswith("γνωσόμεθα"))
             and not ((book, chapter, number, surface) == ("Job", 36, "28b", "ἐπὶ")
