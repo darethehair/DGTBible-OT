@@ -8334,6 +8334,35 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(9),/restrain the jaws/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/33/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/33/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/32/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=22;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(JSON.stringify(gr(1).notes),/Τῷ Δαυείδ.*For David/);
+        assert.match(m(7),/like a heap/);
+        assert.match(g(7),/like a skin/);
+        assert.match(m(9),/it stood/);
+        assert.match(g(9),/they were created/);
+        assert.doesNotMatch(m(10),/rulers/);
+        assert.match(g(10),/counsels of rulers/);
+        assert.match(m(15),/their hearts together/);
+        assert.match(g(15),/their hearts individually/);
+        assert.match(m(18),/the eye of Yahweh/);
+        assert.match(g(18),/the eyes of the Lord/);
+        assert.match(m(19),/keep them alive/);
+        assert.match(g(19),/nourish them/);
+        const v=gr(10), norm=s=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
+        const repeated=v.source_tokens.flatMap(t=>t.components).filter(t=>norm(t.surface)==="αθετει");
+        const links=v.layers.direct.tokens.filter(t=>t.surface==="aside");
+        assert.equal(repeated.length,2);
+        assert.equal(links.length,2);
+        for(const [i,t] of links.entries()) {
+            const active=highlight(v,t.id);
+            assert.deepEqual(repeated.map(x=>active.has(x.id)),repeated.map((_,j)=>i===j));
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
