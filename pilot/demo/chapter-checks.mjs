@@ -8433,6 +8433,37 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/37/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/37/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/36/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=40;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(m(3),/feed on faithfulness/);
+        assert.match(g(3),/shepherded upon its wealth/);
+        assert.match(m(5),/^Entrust your way/);
+        assert.match(g(5),/^Disclose your way/);
+        assert.match(m(11),/will inherit the land/);
+        assert.doesNotMatch(g(11),/land/);
+        assert.match(m(18),/days of the blameless/);
+        assert.match(g(18),/ways of the blameless/);
+        assert.match(m(22),/those blessed by him/);
+        assert.match(g(22),/those blessing him/);
+        assert.match(g(28),/Blameless ones will be avenged/);
+        assert.match(m(35),/a flourishing native tree/);
+        assert.match(g(35),/cedars of Lebanon/);
+        assert.match(m(36),/^And he passed away/);
+        assert.match(g(36),/^And I passed by/);
+        const v=mt(40), norm=s=>s.normalize("NFD").replace(/\p{M}/gu,"");
+        const repeated=v.source_tokens.flatMap(t=>t.components).filter(t=>norm(t.surface)==="יפלט");
+        const links=v.layers.direct.tokens.filter(t=>t.surface==="delivers");
+        assert.equal(repeated.length,2);
+        assert.equal(links.length,2);
+        for(const [i,t] of links.entries()) {
+            const active=highlight(v,t.id);
+            assert.deepEqual(repeated.map(x=>active.has(x.id)),repeated.map((_,j)=>i===j));
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

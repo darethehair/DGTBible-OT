@@ -2254,3 +2254,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed thirteen records per witness. Preserved the differing openings and marked the Hebrew 36:6–7 and Swete 35:6–7 span where the clouds clause changes its numbered position, rather than reassigning a native verse. Verified the two distinct “light” links.
 - Next unfinished translation: **Psalms 37:1**.
+
+### Psalms 37 integrated
+
+- Separately reviewed 40 records per witness. Preserved the Greek David heading, the differences in the image of tending or being shepherded, the contrasting blessing subjects and tree images, the extra Greek avenging line, and the repeated Hebrew deliverance occurrences.
+- Next unfinished translation: **Psalms 38:1**.
