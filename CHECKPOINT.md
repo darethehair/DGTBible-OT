@@ -2249,3 +2249,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 28 records per witness. Preserved the distinct shield and weapon terms, chaff or dust, sickness or harassment, the contrasting peace clauses, and the independently phrased final appeal. A narrow Swete 34:3 importer rule separates the words at the pinned middle dot without altering the displayed source text.
 - Next unfinished translation: **Psalms 36:1**.
+
+### Psalms 36 integrated
+
+- Separately reviewed thirteen records per witness. Preserved the differing openings and marked the Hebrew 36:6–7 and Swete 35:6–7 span where the clouds clause changes its numbered position, rather than reassigning a native verse. Verified the two distinct “light” links.
+- Next unfinished translation: **Psalms 37:1**.
