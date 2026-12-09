@@ -460,6 +460,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         # Join only the exact line break in this verbal form.
         text = re.sub(r"ὐποί\s+σομεν", "ὐποίσομεν", text)
     for chunk in text.split():
+        if (book, chapter, number, paragraph, chunk) == ("Job", 3, 6, None, "⁶καὶ"):
+            # Preserve the attached printed verse sign without conflating it with the conjunction.
+            words.append((None, None, [(" ⁶", None, None)], None))
+            chunk = "καὶ"
         job_extension = {"9a": "ᵃ", "9b": "b", "9c": "c", "9d": "d"}.get(number)
         if book == "Job" and chapter == 2 and paragraph is None and job_extension and not words and chunk.startswith(job_extension):
             # Printed suffix sign belongs to the verse label, not to its first lexical word.
@@ -674,6 +678,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith(" ³"))
             and not ((book, chapter, number, surface) == ("2Chr", 24, 25, "καὶ")
                      and source_text.endswith(" ²⁶"))
+            and not ((book, chapter, number, surface) == ("Job", 3, 6, "καὶ")
+                     and source_text.endswith(" ⁶"))
             and not ((book, chapter, number, surface) == ("Job", 2, 5, "εἰ")
                      and source_text.endswith("αὐτοῦ"))
             and not (book == "Job" and chapter == 2 and number in {"9a", "9b", "9c", "9d"}
