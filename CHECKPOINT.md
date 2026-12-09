@@ -2279,3 +2279,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 14 records per witness. Preserved the Greek poor and needy pair and its omission of the keeping-alive clause, the Hebrew written and oral blessing forms, the contrast between a statement and a question about rising, and the Hebrew heel with its Greek treachery word. The closing doxologies retain their distinct responses.
 - Next unfinished translation: **Psalms 42:1**.
+
+### Psalms 42 integrated
+
+- Separately reviewed 12 records per witness. Retained the swell and waterfall imagery, the Hebrew celebrating throng versus the Greek wondrous tent, the shift of “my God” across the native verse divisions, the written and oral form of the song suffix, and the defective Greek salvation spelling.
+- Next unfinished translation: **Psalms 43:1**.
