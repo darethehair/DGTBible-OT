@@ -191,7 +191,7 @@ console.log('Independent Alexandrinus index, provenance, contextual crop and fal
 import gap from './alexandrinus-gap-index.mjs';
 import {gapLookup} from './alexandrinus.mjs';
 assert.equal(gap.referencePin,independent.referencePin);
-assert.equal(Object.keys(gap.verses).length,219);
+assert.equal(Object.keys(gap.verses).length,408);
 const existingMas=new Set(bundledIndex.flatMap(p=>Object.keys(p.verses)));
 for(const [key,entries] of Object.entries(gap.verses)){
  assert.ok(!existingMas.has(key)&&!Object.hasOwn(independent.verses,key));
@@ -212,9 +212,10 @@ assert.ok(readFileSync(new URL('../sw.js',import.meta.url),'utf8').includes('ale
 assert.equal(gap.gpu.pilot.keys.length,12);
 assert.equal(gap.gpu.expansion.keys.length,51);
 assert.equal(gap.gpu.expansion2.keys.length,111);
-assert.equal(new Set([...gap.gpu.pilot.keys,...gap.gpu.expansion.keys,...gap.gpu.expansion2.keys]).size,174);
-for(const key of [...gap.gpu.pilot.keys,...gap.gpu.expansion.keys,...gap.gpu.expansion2.keys]){
+assert.equal(gap.gpu.final.keys.length,189);
+assert.equal(new Set([...gap.gpu.pilot.keys,...gap.gpu.expansion.keys,...gap.gpu.expansion2.keys,...gap.gpu.final.keys]).size,363);
+for(const key of [...gap.gpu.pilot.keys,...gap.gpu.expansion.keys,...gap.gpu.expansion2.keys,...gap.gpu.final.keys]){
  assert.ok(Object.hasOwn(gap.verses,key));
  assert.ok(gap.gpu.characterAgreement[key]>=0&&gap.gpu.characterAgreement[key]<=1);
 }
-console.log('219 supplemental visually reviewed gap locations; no existing keys replaced');
+console.log('408 supplemental visually reviewed gap locations; no existing keys replaced');
