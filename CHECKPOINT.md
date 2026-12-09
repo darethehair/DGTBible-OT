@@ -1763,3 +1763,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 17 Hebrew WLC and 16 native Swete Esdras B records, using Greek 14:7–23 in its native numbering. Greek 14:10 contains the speech of Hebrew 4:4–5 under one native reference with an attached nonlexical printed 11. Preserved the distinct lists and descriptions, the two Hebrew written/oral pairs, Greek's shorter closing line, and the uncertain Hebrew weapon-and-water statement with its interpretive English supplies unlinked.
 - Next unfinished translation: **Nehemiah 5:1** (Swete Esdras B native 15:1).
+
+### Nehemiah 5 integrated
+
+- Separately reviewed 19 Hebrew WLC and 19 native Swete Esdras B records (Greek chapter 15). Preserved the two written/oral pairs and the independently stated debts, asset lists, demands, fiscal units and provisions. Hebrew's hundredth and oil are not supplied to Greek; Greek's exaction wording and kid are not substituted for Hebrew governor's bread and birds.
+- Next unfinished translation: **Nehemiah 6:1** (Swete Esdras B native 16:1).

@@ -6151,6 +6151,34 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(!g(23).includes("water"));
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Neh/5/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Neh/5/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Neh/15/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=19;n++) {
+            const passage=correspondence.find(x=>x.mt.includes(mt(n).id));
+            assert.deepEqual(passage.lxx,[gr(n).id]);
+        }
+        assert.match(m(3),/during the famine/);
+        assert.match(g(3),/take grain and we will eat/);
+        assert.ok(!m(4).includes("houses"));
+        assert.match(g(4),/our houses/);
+        assert.match(m(5),/belong to others/);
+        assert.match(g(5),/belong to the prominent ones/);
+        assert.equal(mt(7).readings[0].qere.upstream_id,"16kWB");
+        assert.equal(mt(9).readings[0].qere.upstream_id,"16TmV");
+        assert.match(m(9),/^And he said/);
+        assert.match(g(9),/^And I said/);
+        assert.match(m(11),/hundredth.*fresh oil/);
+        assert.ok(!g(11).includes("hundredth") && !g(11).includes("oil"));
+        assert.match(m(14),/of Artaxerxes.*bread of the governor/);
+        assert.match(g(14),/of Arsenatha.*their exaction/);
+        assert.match(m(15),/forty shekels/);
+        assert.match(g(15),/forty silver didrachms/);
+        assert.match(m(18),/six choice sheep.*birds/);
+        assert.match(g(18),/choice sheep.*a kid/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
