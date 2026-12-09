@@ -1980,3 +1980,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 25 native records per witness, preserving Hebrew written/oral pairs at 24:1 and 24:6. Retained the independent portrayals of taking flocks and exploiting workers, divine oversight, light and darkness, snow water and dry earth, and the respective treatment of the mighty and weak. Three embedded Greek printing markers are visible but do not carry word links.
 - Next unfinished translation: **Job 25:1**.
+
+### Job 25 integrated
+
+- Separately reviewed six native records per witness. Preserved the Greek spelling Balsas, the contrasts in dominion and fear, the troops and raiders, the moon command, and the different maggot and decay descriptions. Irregular pinned spellings remain visible with contextual readings noted.
+- Next unfinished translation: **Job 26:1**.
