@@ -9050,6 +9050,20 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(13).source_text,/ὁλοκαθτώμασιν/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/67/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/67/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/66/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=8;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(m(1),/stringed instruments/);
+        assert.match(g(1),/With hymns/);
+        assert.match(gr(1).source_text,/δμνοις/);
+        assert.equal(m(4),m(6));
+        assert.doesNotMatch(g(4),/to you/);
+        assert.equal((g(6).match(/to you/g)||[]).length,2);
+        assert.ok(gr(4).notes.some(x=>x.includes("second refrain")));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

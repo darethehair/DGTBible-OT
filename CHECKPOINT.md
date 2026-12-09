@@ -2404,3 +2404,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 20 native records in each witness. Notes preserve the resurrection heading unique to the Greek, explain visible irregular Greek forms without silently correcting the pinned original, retain the Hebrew written and reading forms of verse 7, and distinguish abundance from refreshment after fire and water.
 - Next unfinished translation: **Psalms 67:1**.
+
+### Psalms 67 integrated
+
+- Separately reviewed eight native records in each witness. Notes distinguish the Hebrew stringed instruments from Swete’s Greek heading, and point out that its first refrain lacks the explicit address “to you” preserved in the Hebrew and in the second Greek refrain.
+- Next unfinished translation: **Psalms 68:1**.
