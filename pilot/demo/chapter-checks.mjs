@@ -6525,6 +6525,30 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(14),/the timber was prepared/);
     }
 
+
+    if (verses.some(v => v.id === "mt/wlc/Esth/6/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Esth/6/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Esth/6/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=12;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        const span=findMappingForMT(mt(13).id);
+        assert.deepEqual(span.mt,[mt(13).id,mt(14).id]);
+        assert.deepEqual(span.lxx,[gr(13).id]);
+        assert.equal(gr(14),undefined);
+        assert.equal(gr(13).source_tokens.find(t=>t.surface.trim()==="¹⁴")?.components.length,0);
+        assert.match(m(1),/sleep of the king fled/);
+        assert.match(g(1),/the Lord removed the sleep/);
+        assert.match(m(2),/Bigthana and Teresh/);
+        assert.doesNotMatch(g(2),/Bigthana/);
+        assert.match(m(8),/royal crown/);
+        assert.match(g(8),/fine linen/);
+        assert.doesNotMatch(g(8),/crown/);
+        assert.match(m(10),/sitting at the gate/);
+        assert.match(g(10),/serving in the court/);
+        assert.match(g(13),/the living God.*the eunuchs came/);
+        assert.doesNotMatch(m(13),/living God/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
