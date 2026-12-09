@@ -145,7 +145,7 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
               and element.attrib == {"n": "C"} and not list(element)
               and (element.text or "").strip() == "We read one or more accents in L differently from BHQ."):
             continue  # Exact upstream accent annotation, not running Hebrew.
-        elif ((book, chapter, number) == ("Ruth", 3, 4) and element.tag.endswith("}note")
+        elif ((book, chapter, number) in {("Ruth", 3, 4), ("Esth", 1, 14)} and element.tag.endswith("}note")
               and not list(element) and element.get("n") == "V"
               and (element.text or "").strip() == "We read one or more vowels in L differently from BHQ."):
             continue  # OSHB editorial vowel annotation, not part of the running verse.

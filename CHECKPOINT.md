@@ -1809,3 +1809,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - All 13 Hebrew chapters, 405 WLC records and 376 native Swete Esdras B records (chapters 11–23). Whole-book verification requires each pinned native record exactly once in the output and its correspondence inventory. Preserved cross-boundary references, separate native totals and unmatched Hebrew roster entries.
 - Chapter 13 contains 31 records from each witness. Separately reviewed the two Hebrew written/oral ethnonyms and the independent accounts of the chamber, Sabbath trading, and reforms. Kept the distinct Balaam subjects, chamber pronouns, Tyrian reference, purification agents, and closing “my God” versus Greek “our God.”
 - Next unfinished translation: **Esther 1:1**; the next book requires pinned WLC and Swete source setup.
+
+### Esther 1 integrated
+
+- Pinned the existing WLC and Swete edition families for Esther and documented the independently numbered core Greek scope. Separately reviewed 22 Hebrew WLC and 22 native Swete records. Preserved the king and queen names by witness, the Hebrew written/oral name for Memucan, the separate feast duration and inventories, rival descriptions of the drinking rule, the independent council lists and the different wording of the closing decree.
+- Next unfinished translation: **Esther 2:1**.
