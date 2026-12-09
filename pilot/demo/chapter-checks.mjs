@@ -8895,6 +8895,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(11),/wash his hands/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/59/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/59/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/58/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=18;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(m(1),/and they watched the house/);
+        assert.match(g(1),/and he kept watch over his house/);
+        for(const n of [7,15]) {
+            assert.match(m(n),/growl like a dog/);
+            assert.match(g(n),/be hungry like a dog/);
+        }
+        assert.equal(g(7),g(15));
+        assert.match(m(10),/his strength/);
+        assert.match(g(10),/my strength/);
+        assert.deepEqual(mt(11).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["19xsk","19CmJ"]]);
+        assert.deepEqual(mt(16).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["19Cjf","199Hn"]]);
+        assert.match(m(12),/lest my people forget/);
+        assert.match(g(12),/lest they forget your law/);
+        assert.match(m(16),/if they are not satisfied/);
+        assert.match(g(16),/if they are satisfied/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
