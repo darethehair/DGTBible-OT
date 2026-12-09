@@ -8831,6 +8831,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(23),/Cast your care upon the Lord/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/56/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/56/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/55/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=14;n++) if(n!==3&&n!==4)
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        const span=findMappingForMT(mt(3).id);
+        assert.deepEqual(span.mt,[mt(3).id,mt(4).id]);
+        assert.deepEqual(span.lxx,[gr(3).id,gr(4).id]);
+        assert.match(m(1),/Dove of Silence/);
+        assert.match(g(1),/removed far from the holy things/);
+        assert.match(m(4),/the day I fear/);
+        assert.match(g(4),/^will fear/);
+        assert.match(m(5),/praise his word/);
+        assert.match(g(5),/praise my words/);
+        assert.deepEqual(mt(7).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["195bN","19Djm"]]);
+        assert.match(m(9),/tears in your wineskin/);
+        assert.match(g(9),/tears before you/);
+        assert.match(m(14),/walk before God/);
+        assert.match(g(14),/be pleasing before God/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
