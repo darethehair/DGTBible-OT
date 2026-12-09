@@ -2040,3 +2040,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 33 native Hebrew records and 35 native Greek records. Preserved opening claims about knowledge, justice for the afflicted, the rain imagery and the contrasts between cult prostitutes and wounds by angels, light and song, and plentiful food and food for the listener. Native Swete 36:28a–b extend the passage with no separate Hebrew counterparts. The native verse letters and isolated repeated vowel remain nonlexical, and the attached words in Swete 36:26 have individualized links without changing the display.
 - Next unfinished translation: **Job 37:1**.
+
+### Job 37 integrated
+
+- Separately reviewed 24 native Hebrew and 24 native Swete records, with the written and oral WLC forms at 37:12 separately preserved. Retained the independent explanations of the storm, knowing God's work versus one's own weakness, water enclosed versus steered, the mirror versus old things, gold versus golden clouds, and the contrasting claims about the wise in heart.
+- Next unfinished translation: **Job 38:1**.
