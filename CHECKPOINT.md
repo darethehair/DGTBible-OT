@@ -2035,3 +2035,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 16 Hebrew and 15 Greek native records. Preserved the Hebrew songs in the night and the Greek night watches, and the differences in wisdom, judgment, and the closing description of Job’s words. Hebrew verses 2–3 correspond to native Swete 35:2; there is no Greek 35:3. Preserved the Greek watcher clause across the 35:13–14 boundary and kept both occurrences of the joined wording individually linked.
 - Next unfinished translation: **Job 36:1**.
+
+### Job 36 integrated
+
+- Separately reviewed 33 native Hebrew records and 35 native Greek records. Preserved opening claims about knowledge, justice for the afflicted, the rain imagery and the contrasts between cult prostitutes and wounds by angels, light and song, and plentiful food and food for the listener. Native Swete 36:28a–b extend the passage with no separate Hebrew counterparts. The native verse letters and isolated repeated vowel remain nonlexical, and the attached words in Swete 36:26 have individualized links without changing the display.
+- Next unfinished translation: **Job 37:1**.

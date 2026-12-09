@@ -7407,6 +7407,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(16),/weighs down words/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Job/36/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/36/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/36/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=33;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,
+            n===28?[gr(28).id,gr("28a").id,gr("28b").id]:[gr(n).id]);
+        assert.match(gr(26).source_text,/γνωσόμεθαἀριθμὸς/);
+        for(const item of ["γνωσόμεθα","ἀριθμὸς"]) assert.ok(gr(26).source_tokens.some(t=>t.surface===item&&t.components.length===1));
+        assert.match(gr("28b").source_text,/^ᵇἐπὶ ὶ /);
+        for(const item of ["ᵇ","ὶ"]) assert.ok(gr("28b").source_tokens.some(t=>t.surface.trim()===item&&t.components.length===0));
+        assert.match(m(10),/uncovers their ear to discipline/);
+        assert.match(g(10),/will listen to the righteous one/);
+        assert.match(m(14),/among cult prostitutes/);
+        assert.match(g(14),/wounded by angels/);
+        assert.match(g("28a"),/appointed a time for beasts/);
+        assert.match(g("28b"),/is your mind not amazed/);
+        assert.match(m(30),/spreads his light/);
+        assert.match(g(30),/the song will stretch out/);
+        assert.match(m(31),/food in abundance/);
+        assert.match(g(31),/food to the one who listens/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
