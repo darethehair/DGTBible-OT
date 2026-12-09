@@ -9064,6 +9064,26 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(4).notes.some(x=>x.includes("second refrain")));
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/68/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/68/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/67/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=36;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(m(5),/desert plains/);
+        assert.match(g(5),/upon the west/);
+        assert.ok(mt(5).notes.some(x=>x.includes("δυσμῶν")));
+        assert.ok(gr(5).notes.some(x=>x.includes("Yah")));
+        assert.match(gr(12).source_text,/\(12\)κύριος/);
+        assert.match(m(16),/mountain of Bashan/);
+        assert.match(g(16),/curdled mountain/);
+        assert.match(m(19),/You took gifts/);
+        assert.match(g(19),/You took gifts/);
+        assert.match(m(28),/ruling them/);
+        assert.match(g(28),/in a trance/);
+        assert.match(m(34),/of ancient times/);
+        assert.match(g(34),/toward the east/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

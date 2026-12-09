@@ -2409,3 +2409,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed eight native records in each witness. Notes distinguish the Hebrew stringed instruments from Swete’s Greek heading, and point out that its first refrain lacks the explicit address “to you” preserved in the Hebrew and in the second Greek refrain.
 - Next unfinished translation: **Psalms 68:1**.
+
+### Psalms 68 integrated
+
+- Separately reviewed 36 native records in each witness. The notes preserve the desert plains versus the west, the Hebrew women announcing the news, Bashan versus the Greek mountain imagery, Benjamin ruling versus being in a trance, and the different constructions for the rider later in the psalm. Both witnesses keep “took gifts.”
+- Next unfinished translation: **Psalms 69:1**.
