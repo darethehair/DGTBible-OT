@@ -1915,3 +1915,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 20 native records per witness. Preserved Zophar’s distinct title, the different claims about Job’s words and guilt, the Hebrew wild-donkey proverb versus the Greek statement about swimming in words, and the two accounts of light and hope. The pinned irregularities in Greek remain visible and documented.
 - Next unfinished translation: **Job 12:1**.
+
+### Job 12 integrated
+
+- Separately reviewed 25 native records per witness. Preserved the distinct mockery and calamity passages, the Greek warning against expecting innocence, the ear versus mind imagery, those who stray versus knowledge and understanding, and the concluding Greek wishes. The embedded (6) in native Swete 12:5 is visible but not linked.
+- Next unfinished translation: **Job 13:1**.
