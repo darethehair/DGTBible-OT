@@ -1875,3 +1875,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 26 WLC and 26 native Swete records. Kept the variants in Job’s lament, including day versus night, Leviathan versus the great sea creature, the eyelids of dawn versus the morning star, and the different depictions of rulers and servants. The Greek printed superscript in 3:6 remains visible but unlinked. The Greek clause starting in 3:22 and completed in 3:23 forms a corresponding span without moving the native word “death.”
 - Next unfinished translation: **Job 4:1**.
+
+### Job 4 integrated
+
+- Separately reviewed 21 native records per witness. Preserved confidence and integrity in Hebrew versus folly and the evil of the way in Greek, the distinct animal imagery, the rephrased introduction to Eliphaz’s vision, and the different standers and closing images. The attached Greek numeral in 4:5 remains visible but unlinked.
+- Next unfinished translation: **Job 5:1**.
