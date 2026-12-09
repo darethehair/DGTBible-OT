@@ -1905,3 +1905,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 35 native records per witness, with two Hebrew written/oral pairs. Preserved the independent constellation names, Greek statement about the angels, Rahab versus sea creatures, differing judicial and loss imagery, and the declaration of no arbiter versus the wish for a mediator. Greek irregular spellings remain in the original layer, with uncertainty explained rather than importing Hebrew wording.
 - Next unfinished translation: **Job 10:1**.
+
+### Job 10 integrated
+
+- Separately reviewed 22 WLC and 21 native Swete records. Preserved two Hebrew written/oral pairs and the witnesses’ distinct requests, portrayals of the hands that shaped Job, and endings. The Greek’s printed §9 and internal (22) are retained but unlinked; the closing passage spans WLC 10:21–22 and native Swete 10:21.
+- Next unfinished translation: **Job 11:1**.

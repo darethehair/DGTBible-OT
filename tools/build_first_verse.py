@@ -467,6 +467,13 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         # This location has a line break inside the one Greek underworld name.
         text = re.sub(r"ᾅ\s+δην", "ᾅδην", text)
     for chunk in text.split():
+        if (book, chapter, number, paragraph) == ("Job", 10, 9, None) and chunk in {"§9μνήσθητι", "9μνήσθητι"}:
+            sign = chunk.removesuffix("μνήσθητι")
+            words.append((None, None, [(sign, None, None)], None))
+            chunk = "μνήσθητι"
+        if (book, chapter, number, paragraph, chunk) == ("Job", 10, 21, None, "(22)εἰς"):
+            words.append((None, None, [(" (22)", None, None)], None))
+            chunk = "εἰς"
         if (book, chapter, number, paragraph, chunk) == ("Job", 6, 4, None, "ἵ"):
             # Preserve the ambiguous intervening mark without assigning a lexical function.
             words.append((None, None, [("ἵ", None, None)], None))
@@ -697,6 +704,10 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith(" ³"))
             and not ((book, chapter, number, surface) == ("2Chr", 24, 25, "καὶ")
                      and source_text.endswith(" ²⁶"))
+            and not ((book, chapter, number, surface) == ("Job", 10, 9, "μνήσθητι")
+                     and source_text in {"§9", "9"})
+            and not ((book, chapter, number, surface) == ("Job", 10, 21, "εἰς")
+                     and source_text.endswith(" (22)"))
             and not ((book, chapter, number, surface) == ("Job", 6, 4, "κεντοῦσί")
                      and source_text.endswith("λαλεῖνἵ"))
             and not ((book, chapter, number, surface) == ("Job", 6, 23, "ὥστε")
