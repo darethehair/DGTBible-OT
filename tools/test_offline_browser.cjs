@@ -36,6 +36,7 @@ async function start(){
   });
   assert.ok(cacheInfo.parts>0);assert.deepEqual(cacheInfo.missing,[]);
   console.log('All OT corpus partitions cached:',JSON.stringify(cacheInfo));
+  assert.ok(await page.evaluate(async()=>!!await caches.match('ot-lexicon-h.json')&&!!await caches.match('ot-lexicon-g.json')),'Both dictionary files must be cached');
   const stopped=once(server,'exit');server.kill();await stopped;
   await assert.rejects(fetch(base+'?offline-probe=1',{cache:'no-store'}));
   const offline=await ctx.newPage();
@@ -58,6 +59,8 @@ async function start(){
   await word.click();await box.getByRole('button',{name:'Find this exact word',exact:true}).first().click();
   await offline.waitForFunction(()=>/matching native verses/.test(document.querySelector('#word-status')?.textContent||''),{},{timeout:120000});
   console.log('Offline OT cold startup, unread book, parallel MT/LXX word study and whole-corpus search passed');
+  const dict=await offline.evaluate(async()=>Promise.all(['h','g'].map(async k=>{const r=await fetch('ot-lexicon-'+k+'.json');const d=await r.json();return r.ok&&d.schema===1&&Object.keys(d.entries).length>4000})));
+  assert.deepEqual(dict,[true,true]);console.log('Both OT dictionaries retrieved with server stopped');
   await offline.reload();await offline.locator('#reader-controls').waitFor({state:'visible'});
   await offline.locator('.study-card:not([hidden]) .layer-original button[data-token]').first().waitFor();
   server=await start();

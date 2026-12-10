@@ -1,3 +1,4 @@
+import {hebrewId,strongLink,renderDictionary} from './lexicon.mjs';
 import { highlight } from "./highlight.mjs";
 import { loadReaderCorpus } from "./corpus.mjs";
 import { syncManuscripts } from "./manuscript-engine/leningrad.mjs";
@@ -573,7 +574,7 @@ function renderWordInfo(v,item,area,onFind){
   const source=document.createElement('bdi');source.lang=w.language;source.textContent=w.surface;
   const strong=String(w.lemma_id||'').match(/^oshb:(\d+)([a-z]?)$/i);
   const identity=strong?"Strong’s H"+Number(strong[1])+(strong[2]?" (source variant "+strong[2]+")":""):w.lemma_id?.startsWith('pilot-grc:')?'Lemma: '+w.lemma_id.slice('pilot-grc:'.length):w.lemma_id||'No lexical ID';
-  p.append(source,roman?' ('+roman+')':'',' · '+identity+' · ');
+  p.append(source,roman?' ('+roman+')':'',' · ',strong?strongLink(hebrewId(w.lemma_id),identity):identity,' · ');
   for(const [i,label] of Object.values(parse(w)).filter(Boolean).entries()){if(i)p.append(' · ');p.append(help(label))}
   p.append(' ['+(w.morphology||'no morphology')+']');entry.append(p);
   const actions=document.createElement('div');actions.className='word-detail-actions';
@@ -581,6 +582,7 @@ function renderWordInfo(v,item,area,onFind){
   add('Find this exact word',w.surface,'original');
   if(w.lemma_id)add('Find all related forms',w.lemma_id,'lemma');
   entry.append(actions);area.append(entry);
+  if(w.lemma_id){const dict=document.createElement('section');dict.className='word-lexicon';dict.textContent='Loading dictionary…';entry.append(dict);void renderDictionary(w,dict)}
  }
  if(!links.length)area.append(document.createTextNode(' · No direct source link.'));
 }
