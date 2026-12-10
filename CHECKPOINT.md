@@ -2795,3 +2795,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 15 verses per witness. Preserved the Greek heading about Goliath, the differing breath/futility comparison, the shared 10–11 span for the displaced sword phrase, and the shift from “our” to “their” in the Greek scene of household abundance.
 - Next unfinished translation: **Psalms 145:1**.
+
+### Psalms 145 integrated
+
+- Separately reviewed 21 verses per witness. Preserved the written/oral distinction in verse 6, the qualifiers in verse 9, and the acrostic’s missing nun line in Hebrew versus Swete’s faithfulness line at the beginning of native Greek 144:14.
+- Next unfinished translation: **Psalms 146:1**.
