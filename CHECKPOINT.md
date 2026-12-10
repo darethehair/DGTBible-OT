@@ -3046,3 +3046,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed the final chapter’s 14 Hebrew and 14 native Swete Greek records in 14 mappings. Preserved the written and oral readings of the silver cord in 12:6, the contrasting images in 12:5–6 and the final statement versus imperative in 12:13. Translation notes distinguish the difficult Greek 12:9 clause from the Hebrew text.
 - Whole-book coverage: all 12 chapters, 222 Hebrew MT and 222 native Swete verse records. The independent whole-book inventory checks that every pinned native record is built and mapped exactly once. Prior accepted verse records and correspondences remain unchanged.
 - Next unfinished translation: **Song of Songs 1:1**.
+
+### Song of Songs 1 integrated
+
+- Separately reviewed all 17 Hebrew and 17 native Swete records in 17 mappings. Pinned the OSHB WLC and First1KGreek Swete (1896) editions, with source-specific print and native boundary handling documented in the source lock.
+- Preserved the Greek breasts versus Hebrew expressions of love, Israel versus Jerusalem, the short Greek 1:13–14 without importing words from another edition, and the written/oral Hebrew form in 1:17. Markers in Greek 1:3 remain visible without English links.
+- Next unfinished translation: **Song of Songs 2:1**.
