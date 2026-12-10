@@ -2615,3 +2615,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed fourteen native verses per witness, including its parallels with Psalms 57 and 60. Notes preserve the distinct dawn expressions, the speaker’s exultation versus exaltation, and the differing Philistia and foreigners clauses.
 - Next unfinished translation: **Psalms 109:1**.
+
+### Psalms 109 integrated
+
+- Separately reviewed 31 native verses per witness. Notes preserve the compressed Hebrew “I am prayer,” the unresolved speaker boundary, the differences in posterity and wounding clauses, and the reversal of the right-hand image.
+- Next unfinished translation: **Psalms 110:1**.
