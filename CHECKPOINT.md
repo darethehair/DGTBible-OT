@@ -2525,3 +2525,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 17 native verses per witness. Notes cover the unnumbered Greek heading, the Hebrew written and traditional forms in 90:8, the differences concerning mortality and wisdom, and the repeated Hebrew ending.
 - Next unfinished translation: **Psalms 91:1**.
+
+### Psalms 91 integrated
+
+- Separately reviewed 16 native verses in each witness. Notes distinguish the noonday threats and the animals, and record the Greek David heading and the displaced Sabbath heading in the pinned end of 90:16 without conflating it with the promise.
+- Next unfinished translation: **Psalms 92:1**.
