@@ -441,6 +441,12 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         if text.count("κατηησ χυμμένος") != 1:
             raise ValueError("Unexpected Swete Psalm 73:21 divided participle")
         text = text.replace("κατηησ χυμμένος", "κατηησχυμμένος")
+    if (book, chapter, number, paragraph) == ("Ps", 91, 10, None):
+        # Rejoin a line-end division so ἀνομίαν is one lexical occurrence.
+        printed = "ἀνο- μίαν"
+        if text.count(printed) != 1:
+            raise ValueError("Unexpected Swete Psalm 91:10 word division")
+        text = text.replace(printed, "ἀνομίαν")
     if (book, chapter, number, paragraph) == ("Ps", 76, 14, None):
         if text.count("σουοὐ") != 1:
             raise ValueError("Unexpected Swete Psalm 76:14 fused pronouns")

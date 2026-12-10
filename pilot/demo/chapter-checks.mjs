@@ -9493,6 +9493,24 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(16).notes.some(x=>x.includes("numbered heading of the next psalm")));
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/92/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/92/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/91/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=14;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        const span=findMappingForMT(mt(15).id);
+        assert.equal(span.relation,"span");
+        assert.deepEqual(span.mt,[mt(15).id,mt(16).id]);
+        assert.deepEqual(span.lxx,[gr(15).id]);
+        assert.equal(gr(16),undefined);
+        assert.match(m(11),/a wild ox/);
+        assert.match(g(11),/a one-horned animal/);
+        assert.match(m(16),/Yahweh, my rock, is upright/);
+        assert.match(g(15),/the Lord, my God, is upright/);
+        assert.ok(gr(10).source_tokens.some(t=>t.surface==="ἀνομίαν"));
+        assert.ok(mt(16).readings.length);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

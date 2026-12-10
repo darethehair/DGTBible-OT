@@ -2530,3 +2530,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 16 native verses in each witness. Notes distinguish the noonday threats and the animals, and record the Greek David heading and the displaced Sabbath heading in the pinned end of 90:16 without conflating it with the promise.
 - Next unfinished translation: **Psalms 92:1**.
+
+### Psalms 92 integrated
+
+- Separately reviewed 16 MT verses and 15 Swete verses. Swete 91:15 spans MT 92:15–16. Notes preserve the title and instrument differences, the oil/old-age contrast, and the final Hebrew written and traditional readings. A single printed Greek line break is joined as one lexical occurrence.
+- Next unfinished translation: **Psalms 93:1**.
