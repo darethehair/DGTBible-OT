@@ -2984,3 +2984,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Chapter 31: separately reviewed all 31 native Hebrew and 31 native Swete records, with 31 correspondence rows. Preserved the independent Greek 24:69–77 and 29:28–49 references, the exchanged positions of the two sayings at Hebrew 31:25–26, all three written/oral readings, the joined Greek θεοῦβασιλέως with independently aligned components, and the printed Swete markers. Notes keep Lemuel and God the king, the fruit of hands and lips, and the different subjects of the final public praise distinct.
 - Whole-book coverage: all 31 Hebrew work units, with 915 native Hebrew WLC records and 928 native Swete Greek records present and mapped exactly once. Retains the 29 independent Greek chapters and their transpositions, additions and genuine gaps. The full gate protects earlier records and the Genesis baseline. This is a reviewed pilot draft, not formal certification.
 - Next unfinished translation: **Ecclesiastes 1:1**.
+
+### Ecclesiastes 1 integrated
+
+- Pinned the established OSHB WLC revision and native-numbered Swete text from OpenLXX’s CC0 diplomatic transcription of the 1907 third edition. The earlier source did not contain an Ecclesiastes transcription. See the exact hashes, native numbering and reproduction instructions in [Source pins](docs/SOURCE-PINS.md).
+- Separately reviewed 18 Hebrew and 18 Greek verse records in 17 correspondence rows. MT 1:16–17 and Swete 1:16–17 are a span because the heart clause crosses the native boundary. Kept Hebrew vapor and Greek futility, the different final pursuits, and Hebrew vexation versus Greek knowledge distinct in the notes and translations.
+- Next unfinished translation: **Ecclesiastes 2:1**.
