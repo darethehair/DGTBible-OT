@@ -2720,3 +2720,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed eight native verses per witness. Notes preserve the Hebrew plowing image and written/oral furrow readings, the difference between cutting cords and Swete’s neck image, and the distinct addressees of the closing greeting.
 - Next unfinished translation: **Psalms 130:1**.
+
+### Psalms 130 integrated
+
+- Separately reviewed eight native verses per witness. Kept Hebrew forgiveness and fear distinct from Greek atonement and the name clause. Preserved the displaced watch imagery with an explicit 6–7 span across the two witnesses, without adding the missing Greek exhortation to Israel.
+- Next unfinished translation: **Psalms 131:1**.
