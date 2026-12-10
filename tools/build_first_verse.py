@@ -255,6 +255,13 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                   (28, "6", "Small letter(s). Shown as small letters without a superscript note number."),
               }):
             continue  # Pin-specific OSHB metadata, not running words.
+        elif (book == "Prov" and chapter == 19 and element.tag.endswith("}note") and not list(element)
+              and (number, element.get("n"), (element.text or "").strip()) in {
+                  (4, "U", "We agree with both BHS 1997 and BHQ on an unexpected reading."),
+                  (11, "U", "We agree with both BHS 1997 and BHQ on an unexpected reading."),
+                  (27, "U", "We agree with both BHS 1997 and BHQ on an unexpected reading."),
+              }):
+            continue  # Pin-specific OSHB metadata, not running words.
         elif element.tag.endswith("}note") and element.get("n") in {"1", "4", "a", "c", "k", "n", "p", "q", "v"}:
             continue
         elif ((book, chapter, number) == ("1Kgs", 22, 44) and element.tag.endswith("}note")
@@ -449,6 +456,19 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         if not opening or sha256(apparatus.encode("utf-8")).hexdigest() != "279bfe6da874e2499c172cd8b221134bc4504cbb5251ae914ee6539165c1f9d0":
             raise ValueError("Unexpected 2 Kings 23:31 apparatus boundary")
         text = opening + running
+    proverbs_contamination = None
+    if (book, chapter, number, paragraph) == ("Prov", 19, 6, None):
+        # The pinned verse's last two lines have mixed-script damage and a
+        # clipped incursion from Job 7:12; preserve them as unlinked evidence.
+        expected_lines = ("μάρτυς ψευδὴς οὐκ ἀτιμώρητος ἔσται,",
+                          "͎܎ҏďĎ̠εἰμι ἢ δράκων,",
+                          "ὅτι κατέταξας ἐπʼ ἐμέ φυλ")
+        children = list(verse)
+        if (len(children) != 3 or any(c.tag.rsplit("}", 1)[-1] != "l" or list(c) for c in children)
+                or tuple(c.text for c in children) != expected_lines):
+            raise ValueError("Unexpected Swete Proverbs 19:6 transcription boundary")
+        text = expected_lines[0]
+        proverbs_contamination = " " + " ".join(expected_lines[1:])
     parses = None if morphology is None else iter(morphology)
     words = []
     index = 0
@@ -992,6 +1012,8 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
                 words.append((str(index), "grc", [(surface, "pilot-grc:" + lemma if lemma else None, morph)], morph))
         if end < len(chunk):
             words.append((None, None, [(chunk[end:], None, None)], None))
+    if proverbs_contamination:
+        words.append((None, None, [(proverbs_contamination, None, None)], None))
     if parses is not None and next(parses, None) is not None:
         raise ValueError(f"Unused morphology for {book} {chapter}:{number}")
     return words

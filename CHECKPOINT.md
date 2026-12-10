@@ -2918,3 +2918,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 24 Hebrew and 23 Swete records, preserving 24 correspondence rows and the two Hebrew written/oral pairs. The tower of strength and offended brother in Hebrew are kept distinct from Swete’s greatness of strength and brother helped by a brother. Greek 18:22a is retained as a native continuation; Hebrew 18:23–24 are unmatched here.
 - Next unfinished translation: **Proverbs 19:1**. Begin the Greek selection with native 18:23 for MT 19:3; retain all native IDs through the subsequent displacements.
+
+### Proverbs 19 integrated
+
+- Reviewed 29 Hebrew and 27 native Swete records and 29 correspondence rows. Hebrew 19:1–2 are unmatched; MT 19:3 corresponds to Swete 18:23. Kept written/oral Hebrew readings at 19:7, 19:16 and 19:19. Preserved the exact damaged, off-book tail of native Swete 19:6 as visible unlinked evidence; the intact first line alone is translated. Notes explain the link to Swete Job 7:12 without reconstructing any lost words.
+- Next unfinished translation: **Proverbs 20:1**. Check the reordered native Swete records before mapping.

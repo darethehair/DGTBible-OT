@@ -10868,6 +10868,27 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr("22a").layers.direct.text,/casts out a good wife/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Prov/19/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/19/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/19/"+n);
+        for(let n=1;n<=29;n++) {
+            const refs=n<3?[]:n===3?["lxx/swete/Prov/18/23"]:[gr(n-3).id];
+            const map=findMappingForMT(mt(n).id);
+            assert.deepEqual(map.lxx,refs);
+            if(n<3) assert.equal(map.relation,"unmatched");
+        }
+        for(const n of [7,16,19]) assert.ok(mt(n).readings.some(x=>x.display==="ketiv"&&x.qere));
+        for(const n of [4,11,27]) assert.doesNotMatch(mt(n).source_text,/BHS|BHQ/);
+        assert.match(mt(3).layers.direct.text,/his heart rages against Yahweh/);
+        const damaged=gr(6);
+        assert.equal(damaged.source_text,"μάρτυς ψευδὴς οὐκ ἀτιμώρητος ἔσται, ͎܎ҏďĎ̠εἰμι ἢ δράκων, ὅτι κατέταξας ἐπʼ ἐμέ φυλ");
+        assert.equal(damaged.source_tokens.filter(x=>x.kind==="word").length,5);
+        assert.deepEqual(damaged.source_tokens.at(-1).components,[]);
+        assert.equal(damaged.layers.direct.text,"A false witness will not go unpunished.");
+        assert.match(mt(16).layers.direct.text,/will be put to death/);
+        assert.match(gr(13).layers.direct.text,/will perish/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
