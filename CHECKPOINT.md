@@ -2863,3 +2863,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 27 Hebrew and 27 Swete Greek native records. Preserved the Greek-only instruction at 7:1a, the different observer at 7:6–8, the MT 7:17–18 to Swete 7:17 span, the full moon versus many days, and the different animal comparisons. Kept the printed Greek forms and noted contextual readings without silently changing the source.
 - Next unfinished translation: **Proverbs 8:1**.
+
+### Proverbs 8 integrated
+
+- Separately reviewed 36 Hebrew and 36 Swete Greek native records. Preserved both WLC written/oral pairs, Swete’s native 8:21a, the Hebrew “acquired” versus Greek “created,” the circle on the deep versus the throne on the winds, and the differently distributed closing blessing (MT 8:32–34 compared with Swete 8:32 and 8:34).
+- Next unfinished translation: **Proverbs 9:1**.
