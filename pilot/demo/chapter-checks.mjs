@@ -10685,6 +10685,29 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(18),/a trap of Hades/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Prov/10/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/10/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/10/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=32;n++) {
+            const refs=n===4?[4,"4a"]:[n];
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,refs.map(ref=>gr(ref).id));
+        }
+        assert.match(m(1),/^Proverbs of Solomon/);
+        assert.doesNotMatch(g(1),/Solomon/);
+        assert.ok(gr("4a").source_text.startsWith("aυἱὸς"));
+        assert.match(g("4a"),/disciplined will be wise/);
+        assert.doesNotMatch(mt(10).source_text,/BHS|BHQ/);
+        assert.match(m(10),/a fool of lips will come to ruin/);
+        assert.match(g(10),/makes peace/);
+        assert.match(m(11),/mouth of a righteous person is a fountain of life/);
+        assert.match(g(11),/fountain of life is in the hand/);
+        assert.match(m(12),/love covers over all offenses/);
+        assert.match(g(12),/friendship covers all who do not quarrel/);
+        assert.match(m(26),/vinegar.*sluggard/i);
+        assert.match(g(26),/an unripe grape.*lawlessness/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
