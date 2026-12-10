@@ -9645,6 +9645,27 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(3).notes.some(x=>x.includes("we are his")));
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/101/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/101/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/100/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(const n of [1,3]) {
+            const span=findMappingForMT(mt(n).id);
+            assert.equal(span.relation,"span");
+            assert.deepEqual(span.mt,[mt(n).id,mt(n+1).id]);
+            assert.deepEqual(span.lxx,[gr(n).id,gr(n+1).id]);
+        }
+        for(let n=5;n<=8;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(m(2),/a blameless way/);
+        assert.match(g(2),/a blameless song/);
+        assert.match(m(4),/^A crooked heart/);
+        assert.match(g(3),/a crooked heart/);
+        assert.match(m(5),/I cannot endure him/);
+        assert.match(g(5),/I did not eat with him/);
+        assert.ok(mt(5).readings.length);
+        assert.ok(mt(5).notes.some(x=>x.includes("would not eat")));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
