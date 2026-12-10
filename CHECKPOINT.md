@@ -2455,3 +2455,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 13 native records per witness. Verse notes preserve the Assyrian heading unique to Swete, Salem versus peace, mountains of prey versus everlasting mountains, and human wrath versus thought. The Greek gift sentence continues across its original verse boundary.
 - Next unfinished translation: **Psalms 77:1**.
+
+### Psalms 77 integrated
+
+- Separately reviewed 21 native records per witness. Verse notes preserve groaning versus gladness, held eyelids versus enemies seizing watches, the location of the question about a great God, and the line about lightning found in Hebrew. Native order and written/read variants are retained, including the documented Greek lexical boundaries.
+- Next unfinished translation: **Psalms 78:1**.

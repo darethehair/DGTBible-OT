@@ -434,6 +434,14 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         if text.count("κατηησ χυμμένος") != 1:
             raise ValueError("Unexpected Swete Psalm 73:21 divided participle")
         text = text.replace("κατηησ χυμμένος", "κατηησχυμμένος")
+    if (book, chapter, number, paragraph) == ("Ps", 76, 14, None):
+        if text.count("σουοὐ") != 1:
+            raise ValueError("Unexpected Swete Psalm 76:14 fused pronouns")
+        text = text.replace("σουοὐ", "σου οὐ")
+    if (book, chapter, number, paragraph) == ("Ps", 76, 18, None):
+        if text.count("π λῆθος") != 1:
+            raise ValueError("Unexpected Swete Psalm 76:18 split noun")
+        text = text.replace("π λῆθος", "πλῆθος")
     if (book, chapter, number, paragraph) == ("Ps", 61, 2, None):
         # Keep the joined display but link the two lexical occurrences separately.
         if text.count("ψυχἠμου") != 1:
@@ -871,6 +879,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith("βοηθός"))
             and not ((book, chapter, number, surface) == ("Ps", 73, 16, "σὺ")
                      and source_text.endswith("νύξ"))
+            and not ((book, chapter, number, surface) == ("Ps", 76, 14, "οὐ")
+                     and source_text.endswith("σου"))
             and not ((book, chapter, number, surface) == ("Ps", 61, 2, "μου")
                      and source_text.endswith("ψυχἠ"))
             and not ((book, chapter, number, surface) == ("Ps", 56, 1, "Σαούλ")
