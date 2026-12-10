@@ -2978,3 +2978,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 33 Hebrew and 33 native Swete records, with 33 correspondence rows. Mapped only Swete 24:24–37 and 24:50–68, leaving the prior 24:38–49 untouched. Preserved Hebrew written/oral pairs at 30:10 and 30:18. Notes keep Agur and his denial of learning wisdom distinct from Swete’s unnamed speaker taught by God, and preserve the leech’s two versus three daughters, the different fourth way, and Greek 24:55’s disjunction.
 - Next unfinished translation: **Proverbs 31:1**. Use native Swete 24:69–77 and 29:28–49, including the swapped correspondence for Hebrew 31:25–26; verify native coverage at book completion.
+
+### Proverbs complete as reviewed pilot drafts
+
+- Chapter 31: separately reviewed all 31 native Hebrew and 31 native Swete records, with 31 correspondence rows. Preserved the independent Greek 24:69–77 and 29:28–49 references, the exchanged positions of the two sayings at Hebrew 31:25–26, all three written/oral readings, the joined Greek θεοῦβασιλέως with independently aligned components, and the printed Swete markers. Notes keep Lemuel and God the king, the fruit of hands and lips, and the different subjects of the final public praise distinct.
+- Whole-book coverage: all 31 Hebrew work units, with 915 native Hebrew WLC records and 928 native Swete Greek records present and mapped exactly once. Retains the 29 independent Greek chapters and their transpositions, additions and genuine gaps. The full gate protects earlier records and the Genesis baseline. This is a reviewed pilot draft, not formal certification.
+- Next unfinished translation: **Ecclesiastes 1:1**.
