@@ -2630,3 +2630,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed ten native verses per witness. Notes record the Hebrew alphabet acrostic, the unnumbered Greek Hallelujah, the different wording of verse 2, and the plural versus singular pronoun in verse 10.
 - Next unfinished translation: **Psalms 112:1**.
+
+### Psalms 112 integrated
+
+- Separately reviewed ten native verses per witness. Notes record the companion Hebrew acrostic, the description shared with Psalm 111, trust versus hope in verse 7, and the raised-horn metaphor.
+- Next unfinished translation: **Psalms 113:1**.
