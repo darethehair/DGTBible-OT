@@ -2826,3 +2826,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Chapter 150: separately reviewed all six verses per witness, including the sanctuary and holy places, the distinct instrument wording, and the closing call for everything that breathes to praise.
 - Whole-book coverage: all 150 Psalms in the project scope, with 2,527 native Hebrew WLC records and 2,507 native Swete Greek records present and mapped exactly once. Greek numbering, multifaceted verse spans, legitimate gaps, and native written/oral readings are retained. Swete’s supplemental Psalm 151 is outside this project scope. The full gate protects prior records and the Genesis baseline; this is not formal certification.
 - Next unfinished translation: **Proverbs 1:1**.
+
+### Proverbs 1 integrated
+
+- Separately reviewed all 33 native Hebrew and 32 native Swete Greek verses. Locked WLC and Swete Proverbs at the established immutable revisions and license terms. Excluded only the exact OSHB editorial note at 1:17 from the Hebrew running text.
+- Preserved Hebrew-only 1:16, the expanded Greek wisdom saying in 1:7, the different net saying in verse 17, the distinct occurrence links within the joined Greek surface in verse 22, and the Hebrew written/oral reading at 1:27.
+- Next unfinished translation: **Proverbs 2:1**.
