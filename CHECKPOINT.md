@@ -2495,3 +2495,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 13 native records per witness. Notes distinguish Baca from the valley of weeping, who appears in Zion, the threshold versus being cast aside, and sun and shield versus mercy and truth.
 - Next unfinished translation: **Psalms 85:1**.
+
+### Psalms 85 integrated
+
+- Separately reviewed 14 native verses in each witness. Notes preserve the written and traditional Hebrew readings in 85:2, the warning/turning contrast in the corresponding Greek 84:9, and the verbal contrast in 85:12.
+- Next unfinished translation: **Psalms 86:1**.
