@@ -2923,3 +2923,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Reviewed 29 Hebrew and 27 native Swete records and 29 correspondence rows. Hebrew 19:1–2 are unmatched; MT 19:3 corresponds to Swete 18:23. Kept written/oral Hebrew readings at 19:7, 19:16 and 19:19. Preserved the exact damaged, off-book tail of native Swete 19:6 as visible unlinked evidence; the intact first line alone is translated. Notes explain the link to Swete Job 7:12 without reconstructing any lost words.
 - Next unfinished translation: **Proverbs 20:1**. Check the reordered native Swete records before mapping.
+
+### Proverbs 20 integrated
+
+- Separately reviewed 30 Hebrew and 24 native Swete records and 30 correspondence rows. Retained Swete’s independent sequence (native 20:13–16 with MT 20:10–13, native 20:10–12 with MT 20:20–22) and left MT 20:14–19 unmatched. Preserved five WLC written/oral readings and noted the contrast between Hebrew strength and Swete wisdom as the distinction of young people.
+- Next unfinished translation: **Proverbs 21:1**.

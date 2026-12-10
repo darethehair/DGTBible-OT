@@ -10889,6 +10889,23 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(13).layers.direct.text,/will perish/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Prov/20/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/20/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/20/"+n);
+        const refs=[1,2,3,4,5,6,7,8,9,13,14,15,16,0,0,0,0,0,0,10,11,12,17,18,19,20,21,22,23,24];
+        for(let n=1;n<=30;n++) {
+            const map=findMappingForMT(mt(n).id), ref=refs[n-1];
+            assert.deepEqual(map.lxx,ref?[gr(ref).id]:[]);
+            if(!ref) assert.equal(map.relation,"unmatched");
+        }
+        for(const n of [4,16,20,21,30]) assert.ok(mt(n).readings.some(x=>x.display==="ketiv"&&x.qere));
+        assert.ok(gr(2).source_text.includes("βασλέως"));
+        assert.match(mt(13).layers.direct.text,/Do not love sleep/);
+        assert.match(gr(16).layers.direct.text,/Do not love slandering/);
+        assert.match(mt(29).layers.direct.text,/their strength/);
+        assert.match(gr(23).layers.direct.text,/Wisdom is an adornment for young men/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
