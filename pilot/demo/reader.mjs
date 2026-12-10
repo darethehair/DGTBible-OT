@@ -571,10 +571,16 @@ function renderWordInfo(v,item,area,onFind){
   const entry=document.createElement('div');entry.className='word-detail-entry';
   const p=document.createElement('p');const roman=(v.layers.transliteration.tokens||[]).filter(t=>v.edges.some(e=>e.target_layer==='transliteration'&&e.source_ids.includes(w.id)&&e.target_ids.includes(t.id))).map(t=>t.surface).join(' ');
   const source=document.createElement('bdi');source.lang=w.language;source.textContent=w.surface;
-  p.append(source,roman?' ('+roman+')':'',' · '+(w.lemma_id||'No lexical ID')+' · ');
+  const strong=String(w.lemma_id||'').match(/^oshb:(\d+)([a-z]?)$/i);
+  const identity=strong?"Strong’s H"+Number(strong[1])+(strong[2]?" (source variant "+strong[2]+")":""):w.lemma_id?.startsWith('pilot-grc:')?'Lemma: '+w.lemma_id.slice('pilot-grc:'.length):w.lemma_id||'No lexical ID';
+  p.append(source,roman?' ('+roman+')':'',' · '+identity+' · ');
   for(const [i,label] of Object.values(parse(w)).filter(Boolean).entries()){if(i)p.append(' · ');p.append(help(label))}
   p.append(' ['+(w.morphology||'no morphology')+']');entry.append(p);
-  const b=document.createElement('button');b.type='button';b.textContent=w.lemma_id?'Find related forms: '+w.lemma_id:'Find exact original form';b.onclick=()=>onFind(w.lemma_id||w.surface,w.lemma_id?'lemma':'original');entry.append(b);area.append(entry);
+  const actions=document.createElement('div');actions.className='word-detail-actions';
+  const add=(label,value,mode)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>onFind(value,mode);actions.append(b)};
+  add('Find this exact word',w.surface,'original');
+  if(w.lemma_id)add('Find all related forms',w.lemma_id,'lemma');
+  entry.append(actions);area.append(entry);
  }
  if(!links.length)area.append(document.createTextNode(' · No direct source link.'));
 }

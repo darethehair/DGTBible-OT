@@ -16,11 +16,27 @@ const assert=require('node:assert/strict');
     if(touch){await word.tap();assert.equal(await box.isVisible(),false);assert.ok(await section.locator('button.active').count());await word.tap()}
     else{await word.hover();assert.ok(await section.locator('button.active').count());assert.equal(await box.isVisible(),false);await word.click()}
     await box.waitFor({state:'visible'});await box.locator('.word-detail-entry').first().waitFor();
+    assert.ok(await box.getByRole('button',{name:'Find this exact word',exact:true}).count());
+    if(tr==='lxx')assert.ok(await box.getByRole('button',{name:'Find all related forms',exact:true}).count());
     await box.getByRole('button',{name:'Close',exact:true}).click();assert.equal(await box.isVisible(),false);
     if(touch){await word.tap();assert.equal(await box.isVisible(),false);await section.locator('h2').tap();assert.equal(await box.isVisible(),false)}
     else{await word.focus();await word.press('Enter');await box.waitFor({state:'visible'});await page.keyboard.press('Escape');assert.equal(await box.isVisible(),false)}
    }
-   await page.locator('#word-study summary').click();await page.locator('#pick-word').click();
+   const mt=page.locator('.study-card:not([hidden]) section[data-tradition="mt"]:not([hidden])').first();
+   let found=false;
+   for(const word of await mt.locator('.layer-original button[data-token]').all()){
+    if(touch){await word.tap();await word.tap()}else await word.click();
+    await box.waitFor({state:'visible'});
+    if(/Strong’s H\d+/.test(await box.innerText())){
+     assert.ok(await box.getByRole('button',{name:'Find all related forms',exact:true}).count());found=true;
+     await box.getByRole('button',{name:'Find this exact word',exact:true}).first().click();
+     assert.equal(await page.locator('#search-kind').inputValue(),'original');
+     assert.ok(await page.locator('#word-query').inputValue());break;
+    }
+    await box.getByRole('button',{name:'Close',exact:true}).click();
+   }
+   assert.ok(found,'Expected a numbered Hebrew lexical component');
+   if(!(await page.locator('#word-study').evaluate(e=>e.open)))await page.locator('#word-study summary').click();await page.locator('#pick-word').click();
    const word=page.locator('.study-card:not([hidden]) section[data-tradition="mt"] .layer-original button[data-token]').first();
    if(touch)await word.tap();else await word.click();
    assert.equal(await box.isVisible(),false);assert.ok(await page.locator('#word-query').inputValue());
