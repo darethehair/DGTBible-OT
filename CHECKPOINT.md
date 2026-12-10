@@ -2550,3 +2550,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed eleven native verses per witness. The moving “Today” clause is represented by a correspondence span over MT 95:7–8 and Greek 94:7–8. Notes preserve kneeling versus weeping, the two place names, the Greek echo of the preceding psalm, and oath grammar.
 - Next unfinished translation: **Psalms 96:1**.
+
+### Psalms 96 integrated
+
+- Separately reviewed thirteen native verses per witness. Notes preserve Swete’s unnumbered restoration heading, idols versus demons, the holy court versus splendor of holiness, and the sea roaring versus being shaken.
+- Next unfinished translation: **Psalms 97:1**.
