@@ -2973,3 +2973,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Reviewed 27 Hebrew and 27 native Swete records and 27 correspondence rows. Kept Hebrew vision and restraint distinct from Swete’s interpreter and lawless nation in 29:18. Retained Swete’s irregular 29:20 form, unfinished 29:24 conditional, and both contrasts in 29:25. Reserved native Swete 29:28–49 for the Proverbs 31 work unit.
 - Next unfinished translation: **Proverbs 30:1**. Use the reviewed nonconsecutive native Swete 24:24–37 and 24:50–68 selection; do not repeat material already assigned to MT 24 or the portion assigned to MT 31.
+
+### Proverbs 30 integrated
+
+- Separately reviewed 33 Hebrew and 33 native Swete records, with 33 correspondence rows. Mapped only Swete 24:24–37 and 24:50–68, leaving the prior 24:38–49 untouched. Preserved Hebrew written/oral pairs at 30:10 and 30:18. Notes keep Agur and his denial of learning wisdom distinct from Swete’s unnamed speaker taught by God, and preserve the leech’s two versus three daughters, the different fourth way, and Greek 24:55’s disjunction.
+- Next unfinished translation: **Proverbs 31:1**. Use native Swete 24:69–77 and 29:28–49, including the swapped correspondence for Hebrew 31:25–26; verify native coverage at book completion.
