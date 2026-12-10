@@ -154,6 +154,14 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
               and element.attrib == {"n": "U"} and not list(element)
               and (element.text or "").strip() == "We agree with both BHS 1997 and BHQ on an unexpected reading."):
             continue  # Exact upstream note, not running Hebrew.
+        elif ((book, chapter, number) == ("Prov", 2, 21)
+              and element.tag.endswith("}note") and not list(element)
+              and (element.get("n"), (element.text or "").strip()) in {
+                  ("Q", "Marks a place where we agree with BHQ against BHS in reading L."),
+                  ("n", "Marks an anomalous form."),
+                  ("p", "We read punctuation in L differently from BHS."),
+              }):
+            continue  # Exact OSHB editorial notes; retain all running words and punctuation.
         elif (book == "Ezra" and chapter == 4 and element.tag.endswith("}note") and not list(element)
               and (number, element.get("n"), (element.text or "").strip()) in {
                   (11, "Q", "Marks a place where we agree with BHQ against BHS in reading L."),
