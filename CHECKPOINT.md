@@ -2780,3 +2780,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed ten verses per witness. Preserved the incense and evening-offering imagery, Hebrew’s refusal of delicacies versus Greek association, the distinct oil and prayer clauses, and the closing wording about passing by.
 - Next unfinished translation: **Psalms 142:1**.
+
+### Psalms 142 integrated
+
+- Separately reviewed eight verses per witness. Preserved the clipped Greek heading exactly rather than filling in its missing cave, the shift to first person in verse 5, the refuge/hope distinction, and the different Greek closing wording.
+- Next unfinished translation: **Psalms 143:1**.
