@@ -2595,3 +2595,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 35 native verses per witness. Notes preserve winds and messengers, branches versus rocks, the distinct fauna, the Hebrew ships and Leviathan versus Swete’s dragon, and the Hebrew closing “Praise Yah.”
 - Next unfinished translation: **Psalms 105:1**.
+
+### Psalms 105 integrated
+
+- Separately reviewed 45 native verses per witness. Notes retain Swete’s unnumbered Hallelujah, the written and traditional readings for Joseph’s fetters and God’s words, the Greek absence of “not” at 104:28, and the Hebrew closing “Praise Yah.”
+- Next unfinished translation: **Psalms 106:1**.
