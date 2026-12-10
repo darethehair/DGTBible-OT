@@ -2755,3 +2755,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 26 Hebrew and 25 Swete verses. Preserved each occurrence of the refrain, the distinct sea names and closing divine titles, and the Hebrew-only 136:23 without inserting anything into the gap between Greek 135:22 and 135:24.
 - Next unfinished translation: **Psalms 137:1**.
+
+### Psalms 137 integrated
+
+- Separately reviewed nine verses per witness. Preserved the exiles’ distinct wording in each witness, including Hebrew’s stated demand for mirth and the passive Greek wording about the right hand. Annotated Swete’s unnumbered David heading and the clipped Greek spelling at its 136:5.
+- Next unfinished translation: **Psalms 138:1**.
