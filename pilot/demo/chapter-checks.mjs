@@ -11060,6 +11060,23 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(25).layers.direct.text,/will rejoice.*will be saved/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Prov/30/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/30/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/24/"+n);
+        for(let n=1;n<=33;n++) {
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n+(n<=14?23:35)).id]);
+        }
+        for(const n of [10,18]) assert.ok(mt(n).readings.some(x=>x.display==="ketiv"&&x.qere));
+        assert.match(mt(1).layers.direct.text,/Agur, son of Jakeh/);
+        assert.match(mt(3).layers.direct.text,/not learned wisdom/);
+        assert.match(gr(26).layers.direct.text,/God has taught me wisdom/);
+        assert.match(mt(15).layers.direct.text,/the leech has two daughters/i);
+        assert.match(gr(50).layers.direct.text,/the leech had three daughters/i);
+        assert.match(mt(19).layers.direct.text,/a man with a young woman/);
+        assert.match(gr(54).layers.direct.text,/a man in youth/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
