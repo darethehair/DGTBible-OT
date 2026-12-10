@@ -2575,3 +2575,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed five native verses per witness. Kept the alternate Hebrew reading in 100:3 beside the written text and recorded its comparison with Swete. The Greek thanksgiving heading remains unnumbered.
 - Next unfinished translation: **Psalms 101:1**.
+
+### Psalms 101 integrated
+
+- Separately reviewed eight native verses per witness. Two spans preserve the moving praise verb and crooked-heart phrase. Notes record Swete’s blameless song and not eating with the proud, and retain the Hebrew written and traditional readings at 101:5.
+- Next unfinished translation: **Psalms 102:1**.
