@@ -2450,3 +2450,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 11 native records per witness. Reader notes preserve the proud neck versus speech against God, the Hebrew expression about exaltation, and the Greek description of unmixed wine in a cup full of mixture.
 - Next unfinished translation: **Psalms 76:1**.
+
+### Psalms 76 integrated
+
+- Separately reviewed 13 native records per witness. Verse notes preserve the Assyrian heading unique to Swete, Salem versus peace, mountains of prey versus everlasting mountains, and human wrath versus thought. The Greek gift sentence continues across its original verse boundary.
+- Next unfinished translation: **Psalms 77:1**.
