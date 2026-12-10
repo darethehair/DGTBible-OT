@@ -678,6 +678,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ("Job", 42, "17d", None):
         text = re.sub(r"θαιμι\s+νείτιδος", "θαιμινείτιδος", text)
     for chunk in text.split():
+        marker = {("(19)ὃς"): "(19)", ("(20)ὁ"): "(20)"}.get(chunk) if (book, chapter, number, paragraph) == ("Prov", 17, 16, None) else None
+        if marker:
+            words.append((None, None, [(" " + marker, None, None)], None))
+            chunk = chunk[len(marker):]
         marker = {(27, "(6)ἐλεημοσύναις"): "(6)", (28, "(7)δεκταὶ"): "(7)",
                   (29, "§(8)κρείσσων"): "§(8)"}.get((number, chunk)) if (book, chapter, paragraph) == ("Prov", 15, None) else None
         if marker:
@@ -685,6 +689,7 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             chunk = chunk[len(marker):]
         if (book, chapter, number, paragraph, chunk) in {
             ("Prov", 6, "8a", None, "aἢ"), ("Prov", 6, "8b", None, "ᵇἧς"),
+            ("Prov", 17, "6a", None, "aτοῦ"),
             ("Prov", 10, "4a", None, "aυἱὸς"),
             ("Prov", 9, "12a", None, "aὃς"),
             ("Prov", 9, "12b", None, "ᵇἀπέλιπεν"),
@@ -1022,6 +1027,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and (number, surface, source_text) in {("27a", "ὁδοὺς", "a"), ("27b", "αὐτὸς", "ᵇ")})
             and not (corpus == "lxx" and book == "Prov" and chapter == 6
                      and (number, surface, source_text) in {("8a", "ἢ", "a"), ("8b", "ἧς", "ᵇ")})
+            and not (corpus == "lxx" and book == "Prov" and chapter == 17
+                     and (number, surface, source_text) in {("6a", "τοῦ", "a")})
             and not (corpus == "lxx" and book == "Prov" and chapter == 10
                      and (number, surface, source_text) in {("4a", "υἱὸς", "a")})
             and not (corpus == "lxx" and book == "Prov" and chapter == 9
@@ -1067,6 +1074,9 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                          for n, w, prefix in ((27, "ἐλεημοσύναις", " (6)"),
                                               (28, "δεκταὶ", " (7)"),
                                               (29, "κρείσσων", " §(8)"))))
+            and not (corpus == "lxx" and (book, chapter, number) == ("Prov", 17, 16) and
+                     any(surface == w and source_text.endswith(prefix)
+                         for w, prefix in (("ὃς", " (19)"), ("ὁ", " (20)"))))
             and not ((book, chapter, number, surface) == ("Job", 39, 27, "καθεσθεὶς")
                      and source_text.endswith(" (28)"))
             and not (book == "Job" and chapter == 42 and

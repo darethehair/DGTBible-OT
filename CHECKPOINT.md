@@ -2908,3 +2908,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 33 Hebrew and 30 Greek records. Mapped the nonconsecutive native Swete 16:1,5–9 to MT 16:1–9 as a passage, without replicating native Swete 16:2–4 or the clauses already preserved in 15:27–29. Preserved WLC written/oral pairs at 16:19 and 16:27, the king versus the king’s son, and the distinct closing sayings.
 - Next unfinished translation: **Proverbs 17:1**.
+
+### Proverbs 17 integrated
+
+- Separately reviewed 28 Hebrew and 29 Swete records. Preserved Greek-only 17:6a, the two later-numbered clauses inside native Greek 17:16 and their printed labels, both WLC written/oral pairs, and the descriptive versus exhortative sayings about friendship in 17:17.
+- Next unfinished translation: **Proverbs 18:1**.

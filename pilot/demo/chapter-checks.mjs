@@ -10832,6 +10832,25 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(33),/all the just things come from the Lord/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Prov/17/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/17/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/17/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=28;n++) {
+            const refs=n===6?[6,"6a"]:[n];
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,refs.map(ref=>gr(ref).id));
+        }
+        assert.ok(gr("6a").source_text.startsWith("aτοῦ"));
+        assert.ok(gr(16).source_text.includes(" (19)ὃς"));
+        assert.ok(gr(16).source_text.includes(" (20)ὁ"));
+        assert.match(m(8),/bribe is a stone of favor/);
+        assert.match(g(8),/^Discipline is a reward/);
+        assert.match(m(17),/A friend loves at every time/);
+        assert.match(g(17),/Let a friend be yours at every time/);
+        assert.match(m(28),/a fool who keeps silent is considered wise/);
+        for (const n of [13,27]) assert.ok(mt(n).readings.some(x=>x.display==="ketiv"&&x.qere));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
