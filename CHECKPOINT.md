@@ -3020,3 +3020,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 29 Hebrew and 29 native Greek records in 28 mappings. The Greek selection is 7:2–30; 7:1 remains in the previous work unit. MT 7:23–24 and Greek 7:24–25 form a span because the final wisdom clause crosses the source boundary. Swete 7:30 includes the two opening questions of Hebrew 8:1, translated exactly once. Preserved the 7:22 written/oral reading and the differences in the gift and heart proverb, excessive wisdom warning, and the hand saying.
 - Next unfinished translation: **Ecclesiastes 8:1**. Swete 8:1 begins after the questions already preserved at the end of native Greek 7:30.
+
+### Ecclesiastes 8 integrated
+
+- Separately reviewed 17 Hebrew and 17 native Greek records in 17 mappings. The two initial Hebrew questions are already in native Greek 7:30. Preserved the Hebrew face changing versus Swete’s brazen-faced person being hated; trouble versus knowledge; forgotten versus praised; and Swete’s final clauses about setting and seeing all this in the heart, which anticipate Hebrew 9:1.
+- Next unfinished translation: **Ecclesiastes 9:1**. Retain the native chapter boundary and do not duplicate the Greek clauses already in 8:17.
