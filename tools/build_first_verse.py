@@ -733,6 +733,9 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         before, _, after = text.partition("§ C §τὴν")
         chunks = before.split() + ["§ C §τὴν"] + after.split()
     for chunk in chunks:
+        if (book, chapter, number, paragraph, chunk) == ("Prov", 25, "29a", None, "aὥσπερ"):
+            words.append((None, None, [("a", None, None)], None))
+            chunk = chunk[1:]
         if (book, chapter, number, paragraph, chunk) in {
                 ("Prov", 24, "22a", None, "aλόγον"), ("Prov", 24, "22b", None, "bμηδὲν"),
                 ("Prov", 24, "22c", None, "cμάχαιρα"), ("Prov", 24, "22d", None, "dἐὰν"),
@@ -1158,6 +1161,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
             and not (corpus == "lxx" and book == "Prov" and chapter == 24
                      and (number, surface, source_text) in {("22a", "λόγον", "a"), ("22b", "μηδὲν", "b"),
                           ("22c", "μάχαιρα", "c"), ("22d", "ἐὰν", "d"), ("22e", "καὶ", "e")})
+            and not (corpus == "lxx" and (book, chapter, number, surface, source_text)
+                     == ("Prov", 25, "29a", "ὥσπερ", "a"))
             and not ((book, chapter, number, surface) == ("Job", 39, 27, "καθεσθεὶς")
                      and source_text.endswith(" (28)"))
             and not (book == "Job" and chapter == 42 and
