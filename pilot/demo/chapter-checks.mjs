@@ -9666,6 +9666,23 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(mt(5).notes.some(x=>x.includes("would not eat")));
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/102/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/102/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/101/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=29;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(m(5),/^My heart was struck/);
+        assert.match(g(5),/^I was struck/);
+        assert.match(m(24),/he shortened my days/);
+        assert.match(g(24),/Tell me how few my days are/);
+        assert.ok(mt(24).readings.length);
+        assert.ok(mt(24).notes.some(x=>x.includes("Tell me how few")||x.includes("tell me how few")));
+        assert.ok(gr(24).notes.some(x=>x.includes("he shortened my days")));
+        assert.match(g(26),/you, Lord, laid the foundation/);
+        assert.doesNotMatch(m(26),/Lord/);
+        assert.match(g(27),/you will roll them up like a cloak/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
