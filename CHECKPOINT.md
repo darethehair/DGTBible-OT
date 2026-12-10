@@ -2710,3 +2710,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed five native verses per witness. Notes distinguish the Solomon attribution, readings of the gift of sleep, sons of youth versus those shaken out, and the Hebrew quiver versus Greek desire.
 - Next unfinished translation: **Psalms 128:1**.
+
+### Psalms 128 integrated
+
+- Separately reviewed six verses per witness. Preserved the labor of hands versus the fruits of toil, the olive saplings, Swete’s repeated possessive at the table, and the closing wishes for descendants and peace.
+- Next unfinished translation: **Psalms 129:1**.
