@@ -9543,6 +9543,29 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(18).source_tokens.some(t=>t.surface==="τ"));
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/95/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/95/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/94/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(const n of [1,2,3,4,5,6,9,10,11]) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        const span=findMappingForMT(mt(7).id);
+        assert.equal(span.relation,"span");
+        assert.deepEqual(span.mt,[mt(7).id,mt(8).id]);
+        assert.deepEqual(span.lxx,[gr(7).id,gr(8).id]);
+        assert.match(m(6),/let us kneel/);
+        assert.match(g(6),/let us weep/);
+        assert.ok(mt(6).notes.some(x=>x.includes("weeping")));
+        assert.doesNotMatch(m(4),/thrust away his people/);
+        assert.match(g(4),/will not thrust away his people/);
+        assert.match(m(7),/Today/);
+        assert.doesNotMatch(g(7),/Today/);
+        assert.match(g(8),/^Today/);
+        assert.match(m(8),/Meribah.*Massah/);
+        assert.match(g(8),/Provocation.*Testing/);
+        assert.match(m(11),/They will not enter into my rest/);
+        assert.match(g(11),/They will not enter into my rest/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
