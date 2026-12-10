@@ -2490,3 +2490,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 19 native records per witness. Notes preserve Swete’s question before the opening plea, the different names in the coalition list, and God’s dwelling places versus the altar.
 - Next unfinished translation: **Psalms 84:1**.
+
+### Psalms 84 integrated
+
+- Separately reviewed 13 native records per witness. Notes distinguish Baca from the valley of weeping, who appears in Zion, the threshold versus being cast aside, and sun and shield versus mercy and truth.
+- Next unfinished translation: **Psalms 85:1**.
