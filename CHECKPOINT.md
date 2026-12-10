@@ -2670,3 +2670,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 176 Hebrew verses and 166 Swete verses across the twenty-two stanzas. Preserved the two shared passages (Hebrew 18–19 and 50–51), eight unmatched Hebrew verses (28–35), the late-position Greek labels 118:31 and 118:33, and the three WLC written/oral readings. English notes identify the main textual differences without normalizing either source.
 - Next unfinished translation: **Psalms 120:1**.
+
+### Psalms 120 integrated
+
+- Separately reviewed seven Hebrew and six Greek verses. Swete joins the question and answer of Hebrew 120:3–4 in Greek 119:3; notes distinguish Hebrew Meshech from the Greek prolonged sojourn and record the beginning of the Songs of Ascents.
+- Next unfinished translation: **Psalms 121:1**.
