@@ -2655,3 +2655,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed nineteen Hebrew and eighteen Swete verses. Hebrew 116 is split across Greek 114 and 115; the first Hebrew vow line at 116:14 has no Greek running counterpart, whereas the repeated vow at 116:18 does. Preserved Greek 115:5 as the counterpart of Hebrew 116:15 and did not create a 115:6 record.
 - Next unfinished translation: **Psalms 117:1**.
+
+### Psalms 117 integrated
+
+- Separately reviewed two native verses per witness. Greek introduces a switch to a third-person command and keeps Hallelujah in an unnumbered heading; Hebrew addresses both groups directly and closes with “Praise Yah.”
+- Next unfinished translation: **Psalms 118:1**.
