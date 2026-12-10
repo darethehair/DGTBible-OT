@@ -11202,6 +11202,24 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(7,1).layers.direct.text,/^What advantage is there for a person/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Eccl/7/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Eccl/7/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Eccl/7/"+n);
+        for(let n=1;n<=29;n++) {
+            if(n===23||n===24) continue;
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n+1).id]);
+        }
+        const span=findMappingForMT(mt(23).id);
+        assert.deepEqual(span.mt,[mt(23).id,mt(24).id]);
+        assert.deepEqual(span.lxx,[gr(24).id,gr(25).id]);
+        assert.equal(span.relation,"span");
+        assert.ok(mt(22).readings.some(x=>x.display==="ketiv"&&x.qere));
+        assert.match(mt(7).layers.direct.text,/a gift destroys the heart/);
+        assert.match(gr(8).layers.direct.text,/destroys his heart of nobility/);
+        assert.match(gr(30).layers.direct.text,/Who knows wise people/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
