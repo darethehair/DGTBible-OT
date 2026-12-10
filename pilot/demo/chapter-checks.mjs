@@ -10790,6 +10790,25 @@ export function checkChapterRegressions({ verses, correspondence }) {
         for(const n of [13,31]) assert.doesNotMatch(mt(n).source_text,/BHS|BHQ/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Prov/15/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/15/"+n);
+        const gr=(n,c=15)=>verses.find(v=>v.id==="lxx/swete/Prov/"+c+"/"+n);
+        const m=n=>mt(n).layers.direct.text,g=(n,c=15)=>gr(n,c).layers.direct.text;
+        for(let n=1;n<=33;n++) {
+            const refs=n===18?[gr(18),gr("18a")]:n===31?[]:n===30?[gr(2,16)]:n===32?[gr(3,16)]:n===33?[gr(4,16)]:[gr(n)];
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,refs.map(ref=>ref.id));
+        }
+        assert.match(m(1),/^A gentle answer turns away wrath/);
+        assert.match(g(1),/^Anger destroys even sensible people/);
+        assert.ok(mt(14).readings.some(x=>x.display==="ketiv"&&x.qere));
+        assert.ok(gr(27).source_text.includes(" (6)ἐλεημοσύναις"));
+        assert.ok(gr(28).source_text.includes(" (7)δεκταὶ"));
+        assert.ok(gr(29).source_text.includes(" §(8)κρείσσων"));
+        assert.match(g(2,16),/An eye that sees good things gladdens the heart/);
+        assert.match(g(4,16),/^The fear of God is discipline and wisdom/);
+        for(const n of [3,18,31,32]) assert.doesNotMatch(mt(n).source_text,/BHS|BHQ/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
