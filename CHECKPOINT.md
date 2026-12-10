@@ -2680,3 +2680,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed eight verses per witness. Notes distinguish Hebrew’s third-person wish from Swete’s direct address, the unusual pinned Greek waking verb, and the reversed order of entrance and departure in the closing blessing.
 - Next unfinished translation: **Psalms 122:1**.
+
+### Psalms 122 integrated
+
+- Separately reviewed nine verses per witness. Preserved Jerusalem’s gates versus courts, the Hebrew wordplay in the prayer for peace and prosperity, Swete’s reversed clause order, and the unstated object in the closing Greek verse.
+- Next unfinished translation: **Psalms 123:1**.
