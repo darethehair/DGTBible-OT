@@ -11123,6 +11123,22 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.equal(gr(1).source_artifact.license,"CC0 1.0");
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Eccl/2/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Eccl/2/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Eccl/2/"+n);
+        for(let n=1;n<=26;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(8).layers.direct.text,/a concubine and concubines/);
+        assert.match(gr(8).layers.direct.text,/a male cupbearer and female wine-pourers/);
+        assert.match(mt(12).layers.direct.text,/after the king/);
+        assert.match(gr(12).layers.direct.text,/after the counsel/);
+        assert.ok(gr(13).source_tokens.some(t=>t.surface==="ἀφροσύνην"));
+        assert.match(mt(22).layers.direct.text,/^For what comes to a person.*\?$/);
+        assert.match(gr(22).layers.direct.text,/^For it comes to be in the person.*\.$/);
+        assert.match(mt(25).layers.direct.text,/who will hasten apart from me/);
+        assert.match(gr(25).layers.direct.text,/who will drink apart from him/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
