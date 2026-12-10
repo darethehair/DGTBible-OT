@@ -346,6 +346,27 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                   (5, "Q", "Marks a place where we agree with BHQ against BHS in reading L."),
               }):
             continue  # Exact OSHB WLC editorial annotation, not running text.
+        elif (book == "Song" and element.tag.endswith("}note") and not list(element)
+              and (chapter, number, element.get("n"), (element.text or "").strip()) in {
+                  (1, 16, "C", "We read one or more accents in L differently from BHQ."),
+                  (2, 14, "Q", "Marks a place where we agree with BHQ against BHS in reading L."),
+                  (2, 17, "C", "We read one or more accents in L differently from BHQ."),
+                  (3, 8, "P", "We read the punctuation in L differently from BHQ."),
+                  (3, 8, "Q", "Marks a place where we agree with BHQ against BHS in reading L."),
+                  (5, 2, "U", "We agree with both BHS 1997 and BHQ on an unexpected reading."),
+                  (5, 11, "U", "We agree with both BHS 1997 and BHQ on an unexpected reading."),
+                  (5, 16, "Q", "Marks a place where we agree with BHQ against BHS in reading L."),
+                  (6, 3, "Q", "Marks a place where we agree with BHQ against BHS in reading L."),
+                  (6, 5, "C", "We read one or more accents in L differently from BHQ."),
+                  (8, 1, "Q", "Marks a place where we agree with BHQ against BHS in reading L."),
+                  (8, 12, "Q", "Marks a place where we agree with BHQ against BHS in reading L."),
+                  (8, 13, "Q", "Marks a place where we agree with BHQ against BHS in reading L."),
+              }):
+            continue  # Exact OSHB annotations, outside the running text.
+        elif ((book, chapter, number) == ("Song", 8, 6) and element.tag.endswith("}note")
+              and element.attrib == {"type": "exegesis"} and not list(element)
+              and (element.text or "").strip() == "A single word in the text has been divided for exegesis."):
+            continue  # The separately displayed flame and divine name remain distinct WLC words.
         elif element.tag.endswith("}note") and element.get("n") in {"1", "4", "a", "c", "k", "n", "p", "q", "v"}:
             continue
         elif ((book, chapter, number) == ("1Kgs", 22, 44) and element.tag.endswith("}note")
@@ -530,9 +551,28 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             fragments.extend((" ", " ".join(line.text for line in child if line.tag.endswith("}l")), " "))
         elif psalms_verse_group and child.tag.endswith("}lg"):
             fragments.extend((" ", " ".join("".join(line.itertext()) for line in child if line.tag.endswith("}l")), " "))
+        elif ((book, chapter, number, paragraph) == ("Song", 4, 7, None)
+              and child.tag.endswith("}lb") and child.attrib == {"n": "8"} and not list(child)):
+            fragments.append(" 8 ")
         elif child.tag.rsplit("}", 1)[-1] in text_elements:
             fragments.extend((" ", "".join(child.itertext()), " "))
         fragments.append(child.tail or "")
+    if (book, chapter, number, paragraph) == ("Song", 6, 12, None):
+        # The next chapter starts with one running line before its first numbered wrapper.
+        next_chapter = root.find(".//{*}div[@subtype='chapter'][@n='7']")
+        leading = []
+        for node in next_chapter:
+            if node.get("subtype") == "verse":
+                if node.get("n") != "1":
+                    raise ValueError("Unexpected first Swete Song 7 wrapper")
+                break
+            leading.append(node)
+        if ([node.tag.rsplit("}", 1)[-1] for node in leading] != ["pb", "note", "l"]
+                or leading[0].get("n") != "516" or leading[1].get("type") != "marginal"
+                or (leading[1].text or "").strip() != "B" or list(leading[2])
+                or (leading[2].text or "").strip() != "ἐπίστρεφε, ἐπίστρεφε, καὶ ὀψόμεθα ἐν σοί."):
+            raise ValueError("Unexpected loose running line at the Swete Song 6/7 boundary")
+        fragments.extend((" ", (leading[2].text or "").strip()))
     text = "".join(fragments)
     if (book, chapter, number, paragraph) == ("2Kgs", 23, 31, None):
         # The TEI begins this verse with displaced apparatus to an earlier verse.
@@ -789,6 +829,21 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         before, _, after = text.partition("§ C §τὴν")
         chunks = before.split() + ["§ C §τὴν"] + after.split()
     for chunk in chunks:
+        if (book, chapter, number, paragraph, chunk) == ("Song", 5, 1, None, "(¹)Εἰοῆλθον"):
+            # Keep the alternate printed chapter label, not part of the verb.
+            words.append((None, None, [(" (¹)", None, None)], None))
+            chunk = "Εἰοῆλθον"
+        if (book, chapter, number, paragraph, chunk) == ("Song", 4, 7, None, "8"):
+            # Inline printed verse label within the pinned 4:7 wrapper.
+            words.append((None, None, [(" 8", None, None)], None))
+            continue
+        if (book, chapter, number, paragraph, chunk) == ("Song", 1, 3, None, "§³καὶ"):
+            words.append((None, None, [("§³", None, None)], None))
+            chunk = "καὶ"
+        if (book, chapter, number, paragraph, chunk) in {
+                ("Song", 1, 3, None, "3"), ("Song", 7, 1, None, "(2)")}:
+            words.append((None, None, [(" " + chunk, None, None)], None))
+            continue
         marker = {(46, "⁴⁶ἀνέστησεν"): "⁴⁶", (48, "§⁴⁸ψευδεῖς"): "§⁴⁸"}.get((number, chunk)) if (book, chapter, paragraph) == ("Prov", 29, None) else None
         if marker:
             words.append((None, None, [(" " + marker if number == 46 else marker, None, None)], None))
@@ -1161,6 +1216,9 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
         surface = "".join(part[0] for part in parts)
         source_text, start = add_surface(
             source_text, surface, bool(language) and not source_text.endswith(("־", "IX", "XXVIII", "XXXII"))
+            and not (corpus == "lxx" and (book, chapter, number, surface) == ("Song", 5, 1, "Εἰοῆλθον")
+                     and source_text.endswith(" (¹)"))
+            and not (corpus == "lxx" and (book, chapter, number, source_text, surface) == ("Song", 1, 3, "§³", "καὶ"))
             and not (book == "Num" and (chapter, number) == (24, 1) and source_text == "XXIV")
             and not ((book, chapter, number) == ("2Kgs", 7, 1) and source_text == "VII")
             and not ((book, chapter, number, source_text) == ("2Kgs", 23, 1, "XXIII"))

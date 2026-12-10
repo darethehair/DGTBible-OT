@@ -11288,6 +11288,21 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(13).layers.direct.text,/hear the whole/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Song/1/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Song/1/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Song/1/"+n);
+        for(let n=1;n<=17;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(2).layers.direct.text,/expressions of love/);
+        assert.match(gr(2).layers.direct.text,/your breasts/);
+        assert.match(gr(3).source_text,/^§³καὶ.* 3 ἀρώματα/u);
+        assert.equal(gr(3).source_tokens.filter(w=>w.kind==="word").some(w=>/3|³/.test(w.surface)),false);
+        assert.match(mt(5).layers.direct.text,/daughters of Jerusalem/);
+        assert.match(gr(5).layers.direct.text,/daughters of Israel/);
+        assert.equal(gr(14).layers.direct.text,"In the vineyards of En-gedi.");
+        assert.match(mt(14).layers.direct.text,/cluster of henna/);
+        assert.ok(mt(17).readings.some(x=>x.display==="ketiv"&&x.qere));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
