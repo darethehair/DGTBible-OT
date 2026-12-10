@@ -10708,6 +10708,27 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(26),/an unripe grape.*lawlessness/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Prov/11/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/11/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/11/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        assert.equal(gr(4),undefined);
+        for(let n=1;n<=31;n++) {
+            const refs=n===4?[]:n===10||n===11?[10,11]:[n];
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,refs.map(ref=>gr(ref).id));
+        }
+        assert.ok(mt(3).readings.some(x=>x.display==="ketiv"&&x.qere));
+        assert.match(m(4),/day of wrath/);
+        assert.match(m(7),/a wicked person dies/);
+        assert.match(g(7),/a righteous man dies/);
+        assert.deepEqual(findMappingForMT(mt(11).id).mt,[mt(10).id,mt(11).id]);
+        assert.match(m(25),/will be watered/);
+        assert.match(g(25),/Every blessed soul is sincere/);
+        assert.doesNotMatch(mt(30).source_text,/BHS|BHQ/);
+        assert.match(m(31),/will be repaid on the earth/);
+        assert.match(g(31),/scarcely saved/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

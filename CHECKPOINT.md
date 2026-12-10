@@ -2878,3 +2878,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 32 Hebrew and 33 Swete Greek native records. Kept the Hebrew heading, the Greek-only 10:4a, the mouth versus hand in 10:11, love covering offenses versus friendship covering the peaceable in 10:12, and the distinct similes at 10:26. Excluded the exact OSHB editorial note at 10:10 without changing the running source.
 - Next unfinished translation: **Proverbs 11:1**.
+
+### Proverbs 11 integrated
+
+- Separately reviewed 31 Hebrew and 30 Swete Greek native records. Kept both readings at MT 11:3, Hebrew-only 11:4, and the differently distributed city sayings at 11:10–11. Preserved the contrast between the wicked and righteous person’s hope at death, the Greek expansion at 11:16, and repayment on earth versus being scarcely saved at 11:31.
+- Next unfinished translation: **Proverbs 12:1**.
