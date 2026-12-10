@@ -2938,3 +2938,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Reviewed 29 Hebrew and 29 native Swete records. Preserved the Hebrew-only instruction at 22:6, six written/oral pairs, the native Greek additions 22:8a, 22:9a and 22:14a, and the source sigla in the Greek. Kept Greek 22:25’s unfinished wording uncompleted, and grouped MT 22:26–27 with Swete 22:26 and MT 22:28–29 with Swete 22:28 without duplicating native records.
 - Next unfinished translation: **Proverbs 23:1**.
+
+### Proverbs 23 integrated
+
+- Reviewed 35 Hebrew and 34 Swete verse records and 35 correspondence rows. Preserved the Hebrew-only 23:23 and ten genuine written/oral pairs. Retained the Greek 23:3 print marker without a lexical link, and the anomalous Greek 23:30 form with an explanatory note. Preserved the distinct Hebrew masthead and Greek helmsman in the warning about drunkenness.
+- Next unfinished translation: **Proverbs 24:1**. Native Swete 24 includes blocks that belong with MT 30–31; do not use the full native Greek chapter in this batch.
