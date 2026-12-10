@@ -3040,3 +3040,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 10 Hebrew and 10 native Greek records in 10 mappings. Retained the numeral “eight” in its pinned Greek letter form, the wind/spirit and womb image, the explicit Greek “blameless” and “not” in 11:9, and the different conclusions about youth in 11:10. Notes retain the Greek case anomaly at 11:7 without inserting an unrelated English preposition.
 - Next unfinished translation: **Ecclesiastes 12:1**.
+
+### Ecclesiastes complete as reviewed pilot drafts
+
+- Separately reviewed the final chapter’s 14 Hebrew and 14 native Swete Greek records in 14 mappings. Preserved the written and oral readings of the silver cord in 12:6, the contrasting images in 12:5–6 and the final statement versus imperative in 12:13. Translation notes distinguish the difficult Greek 12:9 clause from the Hebrew text.
+- Whole-book coverage: all 12 chapters, 222 Hebrew MT and 222 native Swete verse records. The independent whole-book inventory checks that every pinned native record is built and mapped exactly once. Prior accepted verse records and correspondences remain unchanged.
+- Next unfinished translation: **Song of Songs 1:1**.
