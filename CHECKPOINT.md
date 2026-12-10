@@ -2745,3 +2745,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed three verses per witness. The shared 1–2 span preserves the displaced night phrase, the additional Greek courts, and the distinction between a Hebrew wish and a Greek future in the closing blessing.
 - Next unfinished translation: **Psalms 135:1**.
+
+### Psalms 135 integrated
+
+- Separately reviewed 21 verses per witness. Preserved Hebrew’s opening and closing “Praise Yah,” the different designations of Israel and verbs for the Lord in Swete, and the contrast in how each witness describes the idols and their makers.
+- Next unfinished translation: **Psalms 136:1**.
