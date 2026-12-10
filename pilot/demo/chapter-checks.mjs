@@ -10551,6 +10551,32 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(32),/he does not sit in council with the righteous/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Prov/4/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/4/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/4/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=27;n++) {
+            const row=findMappingForMT(mt(n).id);
+            if(n===7) {
+                assert.equal(row.relation,"unmatched");
+                assert.equal(gr(n),undefined);
+                assert.deepEqual(row.lxx,[]);
+            } else {
+                let refs=n===4||n===5?[4,5]:n===27?[27,"27a","27b"]:[n];
+                assert.deepEqual(row.lxx,refs.map(ref=>gr(ref).id));
+            }
+        }
+        assert.deepEqual(findMappingForMT(mt(5).id).mt,[mt(4).id,mt(5).id]);
+        assert.match(m(4),/keep my commands and live/);
+        assert.match(g(5),/^Keep commands/);
+        assert.ok(mt(16).readings.some(x=>x.display==="ketiv"&&x.qere));
+        assert.match(m(18),/shining until the day is full/);
+        assert.match(g(21),/your springs/);
+        assert.ok(gr("27a").source_text.startsWith("aὁδοὺς"));
+        assert.ok(gr("27b").source_text.startsWith("ᵇαὐτὸς"));
+        assert.match(g("27b"),/will make your tracks straight/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
