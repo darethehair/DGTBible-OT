@@ -2810,3 +2810,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 20 verses per witness. Preserved the division between Greek Psalms 146 and 147, the headings about Haggai and Zechariah, distinct wording about vegetation and mist, and the Hebrew written/oral reading in verse 19.
 - Next unfinished translation: **Psalms 148:1**.
+
+### Psalms 148 integrated
+
+- Separately reviewed 14 verses per witness. Preserved the written/oral reading for the heavenly host, stars of light versus stars and light, the shared 4–5 span for the waters above heaven, and the different closing lines.
+- Next unfinished translation: **Psalms 149:1**.
