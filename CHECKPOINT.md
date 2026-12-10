@@ -2990,3 +2990,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Pinned the established OSHB WLC revision and native-numbered Swete text from OpenLXX’s CC0 diplomatic transcription of the 1907 third edition. The earlier source did not contain an Ecclesiastes transcription. See the exact hashes, native numbering and reproduction instructions in [Source pins](docs/SOURCE-PINS.md).
 - Separately reviewed 18 Hebrew and 18 Greek verse records in 17 correspondence rows. MT 1:16–17 and Swete 1:16–17 are a span because the heart clause crosses the native boundary. Kept Hebrew vapor and Greek futility, the different final pursuits, and Hebrew vexation versus Greek knowledge distinct in the notes and translations.
 - Next unfinished translation: **Ecclesiastes 2:1**.
+
+### Ecclesiastes 2 integrated
+
+- Separately reviewed 26 native records per witness across 26 correspondences. Preserved the disputed Hebrew pair of luxuries versus Swete’s male cupbearer and female wine-pourers, the king versus counsel in 2:12, the Hebrew question versus the Greek statement in 2:22, and hasten apart from me versus drink apart from him in 2:25. Excluded only the exact Hebrew editorial Q note, not any reading. Rejoined the documented Greek printing line-wrap in 2:13 without changing the letters.
+- Next unfinished translation: **Ecclesiastes 3:1**.
