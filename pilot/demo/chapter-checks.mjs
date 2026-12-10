@@ -10236,6 +10236,32 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(18),/^May .*become like them/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/136/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/136/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/135/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=26;n++) {
+            const mapping=findMappingForMT(mt(n).id);
+            assert.match(m(n),/for his steadfast love endures forever\.$/);
+            if(n===23) {
+                assert.deepEqual(mapping.lxx,[]);
+                assert.equal(mapping.relation,"unmatched");
+                assert.equal(gr(n),undefined);
+                assert.match(m(n),/remembered us in our low estate/);
+                continue;
+            }
+            assert.deepEqual(mapping.lxx,[gr(n).id]);
+            assert.match(g(n),/for his mercy endures forever\.$/);
+        }
+        assert.doesNotMatch(m(7),/alone/);
+        assert.match(g(7),/made great lights alone/);
+        assert.match(m(13),/Sea of Reeds/);
+        assert.match(g(13),/Red Sea/);
+        assert.match(g(24),/redeemed us from the hand/);
+        assert.match(m(26),/God of the heavens/);
+        assert.match(g(26),/Lord of heaven/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
