@@ -119,6 +119,10 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
               and element.tag.endswith("}note") and element.get("n") == "8"
               and (element.text or "").strip() == "Inverted nun in the text."):
             continue  # Retain the following inverted-nun segment, not its annotation.
+        elif (book == "Ps" and chapter == 107 and number in {20, 21, 22, 23, 24, 25, 39}
+              and element.tag.endswith("}note") and element.attrib == {"n": "8"}
+              and not list(element) and (element.text or "").strip() == "Inverted nun in the text."):
+            continue  # Retain the following inverted-nun segment, not its annotation.
         elif (book == "Job" and element.tag.endswith("}note") and not list(element)
               and (chapter, number, element.get("n"), (element.text or "").strip()) in {
                   (38, 1, "M", "Marks a word with a final consonant that is a medial (not a final) form."),

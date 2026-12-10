@@ -9755,6 +9755,29 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(48),/may it be/i);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/107/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/107/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/106/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        const inversions=new Set([20,21,22,23,24,25,39]);
+        for(let n=1;n<=43;n++) {
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+            const signs=mt(n).source_tokens.filter(t=>t.surface==="׆");
+            assert.equal(signs.length,Number(inversions.has(n)));
+            if (inversions.has(n)) {
+                assert.equal(signs[0].kind,"punctuation");
+                assert.equal(signs[0].components.length,0);
+                assert.ok(mt(n).notes.some(x=>x.includes("inverted nun")));
+            }
+        }
+        for(const n of [6,13,19,28]) assert.match(m(n),/Then they cried out to Yahweh/);
+        for(const n of [8,15,21,31]) assert.match(g(n),/Let them give thanks to the Lord/);
+        assert.match(m(30),/their desired harbor/);
+        assert.match(g(30),/by the care of his will/);
+        assert.match(m(35),/dry land into springs of water/);
+        assert.doesNotMatch(g(35),/dry land/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
