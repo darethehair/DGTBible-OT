@@ -3005,3 +3005,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 17 native Hebrew and 17 Greek records in 17 mappings. Preserved both WLC written/oral pairs (eyes/eye and feet/foot), the contrast between active and passive clauses in 4:12, and Swete’s “your sacrifice” in 4:17. Kept the house-of-God verse at native 4:17 despite conventional English numbering at 5:1.
 - Next unfinished translation: **Ecclesiastes 5:1**. Use WLC and Swete’s native Chapter 5 divisions (both have 19 verses).
+
+### Ecclesiastes 5 integrated
+
+- Separately reviewed all 19 native Hebrew and 19 Greek records and 19 correspondence rows. Preserved the native beginning at 5:1, the WLC written/oral pairs in 5:8, 5:10 and 5:17, and kept editorial annotations out of the running text. Notes distinguish the messenger and God in 5:5, the difficult field-and-king sayings, Hebrew eating in darkness versus Swete’s mourning, and the distinct statements about remembrance in 5:19.
+- Next unfinished translation: **Ecclesiastes 6:1**. Include native Swete 7:1 with the final Hebrew 6 passage; its first clause continues MT 6:11 and the rest corresponds to MT 6:12.
