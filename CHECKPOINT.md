@@ -2460,3 +2460,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 21 native records per witness. Verse notes preserve groaning versus gladness, held eyelids versus enemies seizing watches, the location of the question about a great God, and the line about lightning found in Hebrew. Native order and written/read variants are retained, including the documented Greek lexical boundaries.
 - Next unfinished translation: **Psalms 78:1**.
+
+### Psalms 78 integrated
+
+- Separately reviewed the complete 72-record native sequence in each witness. Verse notes distinguish the sea imagery, bread of the mighty versus angels, winds, the damaged Greek tongue phrase, pestilence versus livestock handed over to death, and the sanctuary comparison. The unnumbered Asaph heading is noted rather than assigned a new verse.
+- Next unfinished translation: **Psalms 79:1**.
