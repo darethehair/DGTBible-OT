@@ -2740,3 +2740,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed three verses per witness. Preserved the Hebrew numbered title, Swete’s separate heading and unusual comparative wording, the oil and dew images, and Greek’s explicit “and life forever.”
 - Next unfinished translation: **Psalms 134:1**.
+
+### Psalms 134 integrated
+
+- Separately reviewed three verses per witness. The shared 1–2 span preserves the displaced night phrase, the additional Greek courts, and the distinction between a Hebrew wish and a Greek future in the closing blessing.
+- Next unfinished translation: **Psalms 135:1**.
