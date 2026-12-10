@@ -2445,3 +2445,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 23 native records per witness. Verse notes retain the steps toward ruins versus hands against pride, the different clauses around Leviathan, summer and winter versus summer and spring, and the voices of adversaries versus suppliants. The exact source encoding cases in Greek 73:16 and 73:21 retain their letters and lexical links.
 - Next unfinished translation: **Psalms 75:1**.
+
+### Psalms 75 integrated
+
+- Separately reviewed 11 native records per witness. Reader notes preserve the proud neck versus speech against God, the Hebrew expression about exaltation, and the Greek description of unmixed wine in a cup full of mixture.
+- Next unfinished translation: **Psalms 76:1**.
