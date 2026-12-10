@@ -2560,3 +2560,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed twelve native verses per witness. Notes record Swete’s unnumbered David heading, all gods versus all his angels, and light sown versus light dawning.
 - Next unfinished translation: **Psalms 98:1**.
+
+### Psalms 98 integrated
+
+- Separately reviewed nine native verses per witness. Notes preserve Swete’s unnumbered David heading, Jacob and the house of Israel, the distinct trumpet descriptions, and the river and mountain clauses.
+- Next unfinished translation: **Psalms 99:1**.
