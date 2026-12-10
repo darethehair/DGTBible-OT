@@ -290,6 +290,12 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                   (17, "y", "Yathir readings in L which we have designated as Qeres when both Dothan and BHS list a Qere."),
               }):
             continue  # Pin-specific OSHB metadata, not running words.
+        elif (book == "Prov" and chapter == 27 and element.tag.endswith("}note") and not list(element)
+              and (number, element.get("n"), (element.text or "").strip()) in {
+                  (5, "Q", "Marks a place where we agree with BHQ against BHS in reading L."),
+                  (10, "C", "We read one or more accents in L differently from BHQ."),
+              }):
+            continue  # Pin-specific OSHB metadata, not running words.
         elif element.tag.endswith("}note") and element.get("n") in {"1", "4", "a", "c", "k", "n", "p", "q", "v"}:
             continue
         elif ((book, chapter, number) == ("1Kgs", 22, 44) and element.tag.endswith("}note")
@@ -733,6 +739,11 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         before, _, after = text.partition("§ C §τὴν")
         chunks = before.split() + ["§ C §τὴν"] + after.split()
     for chunk in chunks:
+        marker = {("20a", "aβδέλυγμα"): "a", ("21a", "aκαρδία"): "a",
+                  (26, "26ἵνα"): "26"}.get((number, chunk)) if (book, chapter, paragraph) == ("Prov", 27, None) else None
+        if marker:
+            words.append((None, None, [(" " + marker if marker == "26" else marker, None, None)], None))
+            chunk = chunk[len(marker):]
         if (book, chapter, number, paragraph, chunk) == ("Prov", 25, "29a", None, "aὥσπερ"):
             words.append((None, None, [("a", None, None)], None))
             chunk = chunk[1:]
@@ -1163,6 +1174,9 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                           ("22c", "μάχαιρα", "c"), ("22d", "ἐὰν", "d"), ("22e", "καὶ", "e")})
             and not (corpus == "lxx" and (book, chapter, number, surface, source_text)
                      == ("Prov", 25, "29a", "ὥσπερ", "a"))
+            and not (corpus == "lxx" and book == "Prov" and chapter == 27
+                     and ((number, surface, source_text) in {("20a", "βδέλυγμα", "a"), ("21a", "καρδία", "a")}
+                          or (number == 26 and surface == "ἵνα" and source_text.endswith(" 26"))))
             and not ((book, chapter, number, surface) == ("Job", 39, 27, "καθεσθεὶς")
                      and source_text.endswith(" (28)"))
             and not (book == "Job" and chapter == 42 and

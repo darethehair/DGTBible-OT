@@ -11015,6 +11015,23 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(17).layers.direct.text,/the tail of a dog/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Prov/27/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/27/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/27/"+n);
+        for(let n=1;n<=27;n++) {
+            const refs=[20,21].includes(n)?[n,n+"a"]:[n];
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,refs.map(ref=>gr(ref).id));
+        }
+        for(const n of [10,15,20,24]) assert.ok(mt(n).readings.some(x=>x.display==="ketiv"&&x.qere));
+        assert.ok(gr("20a").source_text.startsWith("aβδέλυγμα"));
+        assert.ok(gr("21a").source_text.startsWith("aκαρδία"));
+        assert.ok(gr(26).source_text.includes(" 26ἵνα"));
+        assert.match(mt(17).layers.direct.text,/Iron is sharpened by iron/);
+        assert.match(gr(17).layers.direct.text,/Iron sharpens iron/);
+        assert.match(mt(19).layers.direct.text,/in water the face answers to the face/);
+        assert.match(gr(19).layers.direct.text,/faces are unlike other faces/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
