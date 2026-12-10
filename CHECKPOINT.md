@@ -2750,3 +2750,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 21 verses per witness. Preserved Hebrew’s opening and closing “Praise Yah,” the different designations of Israel and verbs for the Lord in Swete, and the contrast in how each witness describes the idols and their makers.
 - Next unfinished translation: **Psalms 136:1**.
+
+### Psalms 136 integrated
+
+- Separately reviewed all 26 Hebrew and 25 Swete verses. Preserved each occurrence of the refrain, the distinct sea names and closing divine titles, and the Hebrew-only 136:23 without inserting anything into the gap between Greek 135:22 and 135:24.
+- Next unfinished translation: **Psalms 137:1**.
