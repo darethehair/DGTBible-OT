@@ -10615,6 +10615,29 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(26),/the price of a prostitute/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Prov/7/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/7/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/7/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=27;n++) {
+            const refs=n===1?[1,"1a"]:n===18?[17]:[n];
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,refs.map(ref=>gr(ref).id));
+        }
+        assert.deepEqual(findMappingForMT(mt(18).id).mt,[mt(17).id,mt(18).id]);
+        assert.equal(gr(18),undefined);
+        assert.ok(gr("1a").source_text.startsWith("aυἱέ,"));
+        assert.match(g("1a"),/honor the Lord/);
+        assert.match(m(6),/my house.*I looked out/);
+        assert.match(g(6),/her house/);
+        assert.match(m(17),/myrrh.*aloes.*cinnamon/);
+        assert.match(g(17),/saffron/);
+        assert.match(m(20),/full moon/);
+        assert.match(g(20),/after many days/);
+        assert.ok(gr(23).source_text.startsWith("ἡ ὡς"));
+        assert.match(g(23),/like a deer struck by an arrow/);
+        for (const n of [13,22]) assert.doesNotMatch(mt(n).source_text,/BHS|BHQ/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
