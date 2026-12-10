@@ -9611,6 +9611,25 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(8),/Rivers will clap their hands together/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/99/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/99/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/98/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(const n of [1,2,3,4,7,8,9]) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        const span=findMappingForMT(mt(5).id);
+        assert.equal(span.relation,"span");
+        assert.deepEqual(span.mt,[mt(5).id,mt(6).id]);
+        assert.deepEqual(span.lxx,[gr(5).id,gr(6).id]);
+        assert.match(m(1),/let the peoples tremble/);
+        assert.match(g(1),/let the peoples be angry/);
+        assert.match(m(5),/He is holy/);
+        assert.doesNotMatch(g(5),/He is holy/);
+        assert.match(g(6),/^He is holy\. Moses/);
+        assert.ok(gr(6).source_text.includes("(6)Μωυσῆς"));
+        assert.ok(gr(6).source_tokens.some(t=>t.kind==="punctuation"&&t.surface.trim()==="(6)"&&t.components.length===0));
+        assert.ok(gr(6).source_tokens.some(t=>t.kind==="word"&&t.surface==="Μωυσῆς"));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

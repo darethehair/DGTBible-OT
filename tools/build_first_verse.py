@@ -828,6 +828,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             # Retain the escaped dangling XML in the source display, not as a Greek word.
             words.append((None, None, [(" " + chunk, None, None)], None))
             continue
+        if (book, chapter, number, paragraph, chunk) == ("Ps", 98, 6, None, "(6)Μωυσῆς"):
+            # Preserve the embedded printed verse number without treating it as a word.
+            words.append((None, None, [(" (6)", None, None)], None))
+            chunk = "Μωυσῆς"
         if chunk.startswith("§") and chunk[1:].isdigit():
             words.append((None, None, [(" " + chunk, None, None)], None))
             continue
@@ -896,6 +900,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
             and not ((book, chapter, number) == ("2Kgs", 7, 1) and source_text == "VII")
             and not ((book, chapter, number, source_text) == ("2Kgs", 23, 1, "XXIII"))
             and not ((book, chapter, number, source_text) in {("2Kgs", 24, 1, "XXIV"), ("2Kgs", 25, 1, "XXV")})
+            and not ((book, chapter, number, surface) == ("Ps", 98, 6, "Μωυσῆς")
+                     and source_text.endswith(" (6)"))
             and not ((book, chapter, number, surface) == ("Ps", 71, 12, "φείσεται")
                      and source_text.endswith("βοηθός"))
             and not ((book, chapter, number, surface) == ("Ps", 73, 16, "σὺ")
