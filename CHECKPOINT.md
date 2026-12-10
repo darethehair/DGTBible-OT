@@ -2685,3 +2685,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed nine verses per witness. Preserved Jerusalem’s gates versus courts, the Hebrew wordplay in the prayer for peace and prosperity, Swete’s reversed clause order, and the unstated object in the closing Greek verse.
 - Next unfinished translation: **Psalms 123:1**.
+
+### Psalms 123 integrated
+
+- Separately reviewed four native verses per witness. Notes distinguish sitting or enthronement from dwelling, singular versus plural hands in the comparisons, and the relationship of the prosperous and arrogant to the closing reproach.
+- Next unfinished translation: **Psalms 124:1**.
