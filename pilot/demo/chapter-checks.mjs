@@ -10998,6 +10998,23 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(20).layers.direct.text,/vinegar is harmful to a wound/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Prov/26/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/26/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/26/"+n);
+        for(let n=1;n<=28;n++) {
+            const refs=n===11?[11,"11a"]:[n];
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,refs.map(ref=>gr(ref).id));
+        }
+        for(const n of [2,21,24]) assert.ok(mt(n).readings.some(x=>x.display==="ketiv"&&x.qere));
+        assert.match(mt(4).layers.direct.text,/^Do not answer a fool/);
+        assert.match(mt(5).layers.direct.text,/^Answer a fool/);
+        assert.match(gr(4).layers.direct.text,/^Do not answer a fool/);
+        assert.match(gr(5).layers.direct.text,/^But answer a fool/);
+        assert.match(gr("11a").layers.direct.text,/shame bringing on sin/);
+        assert.match(mt(17).layers.direct.text,/the ears of a dog/);
+        assert.match(gr(17).layers.direct.text,/the tail of a dog/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

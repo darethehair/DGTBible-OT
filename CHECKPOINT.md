@@ -2953,3 +2953,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 28 Hebrew and 30 native Swete records and 28 correspondence rows. Preserved Greek 25:10a and the Greek 25:29a addition in its pinned position after 25:20, with its printed siglum unlinked. Retained the mixed-script Greek demonstrative at 25:1 and the Hebrew written/oral pair at 25:24. Notes preserve the contrasting silver and carnelian settings in 25:11 and the two different vinegar images in 25:20.
 - Next unfinished translation: **Proverbs 26:1**.
+
+### Proverbs 26 integrated
+
+- Separately reviewed 28 Hebrew and 29 Swete records and 28 correspondence rows. Kept the adjacent answer/not-answer pair and its distinct rationales, Swete’s native Greek-only 26:11a, and the three Hebrew written/oral pairs. Notes retain the contrasting dog’s ears and dog’s tail, and explain the difficult Hebrew 26:10 without merging it with the Greek.
+- Next unfinished translation: **Proverbs 27:1**.
