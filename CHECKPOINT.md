@@ -2760,3 +2760,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed nine verses per witness. Preserved the exiles’ distinct wording in each witness, including Hebrew’s stated demand for mirth and the passive Greek wording about the right hand. Annotated Swete’s unnumbered David heading and the clipped Greek spelling at its 136:5.
 - Next unfinished translation: **Psalms 138:1**.
+
+### Psalms 138 integrated
+
+- Separately reviewed eight verses per witness. Preserved gods/divine beings versus angels, utterance versus holy name, an answered call versus a plea for quick hearing, and the unexpected Greek “my hands” without harmonizing these readings.
+- Next unfinished translation: **Psalms 139:1**.
