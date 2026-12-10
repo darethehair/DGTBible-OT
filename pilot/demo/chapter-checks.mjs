@@ -11185,6 +11185,23 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(19).layers.direct.text,/remember other things during the days/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Eccl/6/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Eccl/6/"+n);
+        const gr=(c,n)=>verses.find(v=>v.id==="lxx/swete/Eccl/"+c+"/"+n);
+        for(let n=1;n<=10;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(6,n).id]);
+        const span=findMappingForMT(mt(11).id);
+        assert.deepEqual(span.mt,[mt(11).id,mt(12).id]);
+        assert.deepEqual(span.lxx,[gr(6,11).id,gr(7,1).id]);
+        assert.equal(span.relation,"span");
+        assert.ok(mt(10).readings.some(x=>x.display==="ketiv"&&x.qere));
+        assert.match(mt(6).layers.direct.text,/a thousand years twice/);
+        assert.match(gr(6,6).layers.direct.text,/courses of a thousand years/);
+        assert.match(mt(8).layers.direct.text,/For what advantage/);
+        assert.match(gr(6,8).layers.direct.text,/For there is an advantage/);
+        assert.match(gr(7,1).layers.direct.text,/^What advantage is there for a person/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
