@@ -223,6 +223,13 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                   (30, "U", "We agree with both BHS 1997 and BHQ on an unexpected reading."),
               }):
             continue  # Pin-specific OSHB metadata, not running words.
+        elif (book == "Prov" and chapter == 12 and element.tag.endswith("}note") and not list(element)
+              and (number, element.get("n"), (element.text or "").strip()) in {
+                  (1, "Q", "Marks a place where we agree with BHQ against BHS in reading L."),
+                  (18, "C", "We read one or more accents in L differently from BHQ."),
+                  (24, "Q", "Marks a place where we agree with BHQ against BHS in reading L."),
+              }):
+            continue  # Pin-specific OSHB metadata, not running words.
         elif element.tag.endswith("}note") and element.get("n") in {"1", "4", "a", "c", "k", "n", "p", "q", "v"}:
             continue
         elif ((book, chapter, number) == ("1Kgs", 22, 44) and element.tag.endswith("}note")
@@ -664,6 +671,9 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         }:
             words.append((None, None, [(chunk[0], None, None)], None))
             chunk = chunk[1:]
+        if book == "Prov" and chapter == 12 and paragraph is None and (number, chunk) in {("11a", "a"), ("13a", "a")}:
+            words.append((None, None, [(chunk, None, None)], None))
+            continue
         if (book, chapter, number, paragraph) == ("Prov", 3, "16a", None) and chunk == "a":
             words.append((None, None, [("a", None, None)], None))
             continue
