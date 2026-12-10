@@ -10981,6 +10981,23 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(49).layers.direct.text,/like a good runner/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Prov/25/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/25/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/25/"+n);
+        for(let n=1;n<=28;n++) {
+            const refs=n===10?[10,"10a"]:n===20?[20,"29a"]:[n];
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,refs.map(ref=>gr(ref).id));
+        }
+        assert.ok(mt(24).readings.some(x=>x.display==="ketiv"&&x.qere));
+        assert.ok(gr(1).source_text.startsWith("Aὗται"));
+        assert.ok(gr("29a").source_text.startsWith("aὥσπερ"));
+        assert.equal(gr("29a").source_tokens[0].kind,"punctuation");
+        assert.match(mt(11).layers.direct.text,/apples of gold in settings of silver/);
+        assert.match(gr(11).layers.direct.text,/golden apple in a necklace of carnelian/);
+        assert.match(mt(20).layers.direct.text,/vinegar on natron/);
+        assert.match(gr(20).layers.direct.text,/vinegar is harmful to a wound/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
