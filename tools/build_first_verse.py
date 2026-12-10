@@ -150,7 +150,7 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
               and (element.text or "").strip() ==
               "Yathir readings in L which we have designated as Qeres when both Dothan and BHS list a Qere."):
             continue  # OSHB editorial metadata; the written form and alternate reading remain.
-        elif ((book, chapter, number) in {("Ezra", 3, 11), ("Ezra", 10, 32), ("Neh", 1, 6), ("Neh", 6, 8), ("Neh", 9, 14), ("Esth", 3, 6)} and element.tag.endswith("}note")
+        elif ((book, chapter, number) in {("Ezra", 3, 11), ("Ezra", 10, 32), ("Neh", 1, 6), ("Neh", 6, 8), ("Neh", 9, 14), ("Esth", 3, 6), ("Prov", 1, 17)} and element.tag.endswith("}note")
               and element.attrib == {"n": "U"} and not list(element)
               and (element.text or "").strip() == "We agree with both BHS 1997 and BHQ on an unexpected reading."):
             continue  # Exact upstream note, not running Hebrew.

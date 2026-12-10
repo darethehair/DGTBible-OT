@@ -208,3 +208,9 @@ The original WLC has 2,527 native verse elements across 150 chapters, including 
 
 
 Some Swete superscriptions occur in a chapter-level poetry block before the first numbered verse, rather than inside a verse. Keep those unnumbered headings separate from all numbered translation and word-link layers. Preserve the exact Greek and its English rendering in study notes or, for an already released verse, in this source ledger. Native Greek Psalm 14 (MT 15) has **Ψαλμὸς τῷ Δαυείδ.** (“A psalm for Dauid.”) before 14:1; it is not absent from the edition and is not part of that numbered verse. Native Greek Psalm 15 (MT 16) has **Στηλογραφία τῷ Δαυείδ.** (“An inscription for Dauid.”) before 15:1, preserved in its study note.
+
+## Proverbs source lock — 2026-12-10
+
+[OSHB WLC Proverbs](https://github.com/openscriptures/morphhb/blob/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Prov.xml), Git blob `c999b67fd1b44bb9474ee9a2b2d66c2453ffdd90`, SHA-256 `964f99c00239b53b854c4686c99490c8d1ac7664784a30afdfc23781a3abb161`. The WLC text is public domain, and the OSHB annotators license their work CC BY 4.0. [First1KGreek Swete Proverbs](https://github.com/OpenGreekAndLatin/First1KGreek/blob/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg029/tlg0527.tlg029.1st1K-grc1.xml), Git blob `96b0baf3510ef10621c31d53be89540e5dd00d14`, SHA-256 `d88896708e735578a1c1a5681f1a703d98e48de4d2877bc5d7fc5304493aa333`. The TEI credits Swete's 1896 volume II and licenses the transcription CC BY-SA 4.0.
+
+The pinned input has 915 WLC verses across 31 Hebrew chapters and 928 Swete verse divisions across 29 independent native Greek chapters. Compare lexical correspondence rather than equating chapter or verse numbers. Preserve lettered verses, material transposed to different native chapters, and genuine one-witness material. For example, the pinned Swete Proverbs 1 skips native 1:16; do not manufacture the missing Greek number or renumber Greek 1:17.

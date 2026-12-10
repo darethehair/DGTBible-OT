@@ -10487,6 +10487,30 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(6),/everything that breathes praise the Lord\. Alleluia!$/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Prov/1/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/1/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/1/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=33;n++) {
+            const row=findMappingForMT(mt(n).id);
+            if(n===16) {
+                assert.equal(gr(n),undefined);
+                assert.equal(row.relation,"unmatched");
+                assert.deepEqual(row.lxx,[]);
+            } else assert.deepEqual(row.lxx,[gr(n).id]);
+        }
+        assert.match(m(7),/fear of Yahweh is the beginning of knowledge/);
+        assert.match(g(7),/beginning of wisdom is the fear of God/);
+        assert.match(m(17),/net is spread in vain/);
+        assert.match(g(17),/nets are not spread without reason/);
+        assert.doesNotMatch(mt(17).source_text,/BHS|BHQ/);
+        const fused=gr(22).source_tokens.find(t=>t.surface==="αἰσχυνθήοἱ");
+        assert.deepEqual(fused.components.map(c=>c.surface),["αἰσχυνθή","οἱ"]);
+        assert.ok(mt(27).readings.some(x=>x.display==="ketiv"&&x.qere));
+        assert.match(m(29),/fear of Yahweh/);
+        assert.match(g(29),/word of the Lord/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
