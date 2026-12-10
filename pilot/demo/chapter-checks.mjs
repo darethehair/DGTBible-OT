@@ -10962,6 +10962,25 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(34).layers.direct.text,/helmsman in a great swell/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Prov/24/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/24/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/24/"+n);
+        for(let n=1;n<=34;n++) {
+            const refs=n===22?[22,"22a","22b","22c","22d","22e"]:[n<23?n:n+15];
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,refs.map(ref=>gr(ref).id));
+        }
+        for(const n of [1,17]) assert.ok(mt(n).readings.some(x=>x.display==="ketiv"&&x.qere));
+        for(const [letter,first] of [["a","λόγον"],["b","μηδὲν"],["c","μάχαιρα"],["d","ἐὰν"],["e","καὶ"]]) {
+            const v=gr("22"+letter);
+            assert.ok(v.source_text.startsWith(letter+first));
+            assert.equal(v.source_tokens[0].kind,"punctuation");
+        }
+        assert.match(mt(17).layers.direct.text,/fall of your enemies/);
+        assert.match(gr(17).layers.direct.text,/your enemy falls/);
+        assert.match(mt(34).layers.direct.text,/like an armed man/);
+        assert.match(gr(49).layers.direct.text,/like a good runner/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
