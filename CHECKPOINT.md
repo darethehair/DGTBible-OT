@@ -2515,3 +2515,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 19 verses in both witnesses. Notes record the heading, the shades and physicians contrast, the rejected soul versus prayer, and the different final lines. Source spellings are preserved.
 - Next unfinished translation: **Psalms 89:1**.
+
+### Psalms 89 integrated
+
+- Separately reviewed 53 verses in each witness. Preserved the digital Swete label 88:84 between 88:47 and 88:49, corresponding to MT 89:48, together with the Hebrew written and traditional readings in 89:18 and 89:29. Notes retain the crown/sanctuary, oil/mercy and youth/throne differences.
+- Next unfinished translation: **Psalms 90:1**.
