@@ -2475,3 +2475,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 20 native records per witness. Notes preserve the refrain and its differing titles, the prayer of the people versus the servant, and rootstock versus a command to restore. The suspended ayin in the Hebrew forest and the exact Greek line-end division in the heading are handled as lexical text, with no additional native verses.
 - Next unfinished translation: **Psalms 81:1**.
+
+### Psalms 81 integrated
+
+- Separately reviewed 17 native records per witness. Notes distinguish the Gittith from winepresses, the two descriptions of the festival, the different activity of hands at the basket, and the shifting persons in the feeding and honey line.
+- Next unfinished translation: **Psalms 82:1**.
