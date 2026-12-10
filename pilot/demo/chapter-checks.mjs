@@ -10851,6 +10851,23 @@ export function checkChapterRegressions({ verses, correspondence }) {
         for (const n of [13,27]) assert.ok(mt(n).readings.some(x=>x.display==="ketiv"&&x.qere));
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Prov/18/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/18/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/18/"+n);
+        for(let n=1;n<=24;n++) {
+            const refs=n===22?[22,"22a"]:n<23?[n]:[];
+            const map=findMappingForMT(mt(n).id);
+            assert.deepEqual(map.lxx,refs.map(ref=>gr(ref).id));
+            if(n>=23) assert.equal(map.relation,"unmatched");
+        }
+        for(const n of [17,19]) assert.ok(mt(n).readings.some(x=>x.display==="ketiv"&&x.qere));
+        assert.match(mt(10).layers.direct.text,/name of Yahweh is a tower of strength/);
+        assert.match(gr(10).layers.direct.text,/name of the Lord is from greatness of strength/);
+        assert.match(mt(19).layers.direct.text,/An offended brother/);
+        assert.match(gr(19).layers.direct.text,/A brother helped by a brother/);
+        assert.match(gr("22a").layers.direct.text,/casts out a good wife/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
