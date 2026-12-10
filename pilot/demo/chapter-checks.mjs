@@ -10809,6 +10809,29 @@ export function checkChapterRegressions({ verses, correspondence }) {
         for(const n of [3,18,31,32]) assert.doesNotMatch(mt(n).source_text,/BHS|BHQ/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Prov/16/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/16/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/16/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=33;n++) {
+            const refs=n<=9?[1,5,6,7,8,9]:[n];
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,refs.map(ref=>gr(ref).id));
+        }
+        assert.deepEqual(findMappingForMT(mt(9).id).mt,Array.from({length:9},(_,i)=>mt(i+1).id));
+        assert.match(m(1),/the answer of the tongue/);
+        assert.match(g(1),/his steps may be set straight by God/);
+        assert.match(m(6),/iniquity is atoned for/);
+        assert.match(g(6),/Every proud-hearted person is unclean/);
+        assert.match(m(15),/the light of a king’s face/);
+        assert.match(g(15),/a son of a king/);
+        assert.match(m(25),/its end is ways of death/);
+        assert.match(g(25),/the depths of Hades/);
+        for(const n of [19,27]) assert.ok(mt(n).readings.some(x=>x.display==="ketiv"&&x.qere));
+        for(const n of [4,28]) assert.doesNotMatch(mt(n).source_text,/BHQ|without a superscript/);
+        assert.match(m(33),/lot is cast into the lap/);
+        assert.match(g(33),/all the just things come from the Lord/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
