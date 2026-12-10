@@ -3025,3 +3025,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 17 Hebrew and 17 native Greek records in 17 mappings. The two initial Hebrew questions are already in native Greek 7:30. Preserved the Hebrew face changing versus Swete’s brazen-faced person being hated; trouble versus knowledge; forgotten versus praised; and Swete’s final clauses about setting and seeing all this in the heart, which anticipate Hebrew 9:1.
 - Next unfinished translation: **Ecclesiastes 9:1**. Retain the native chapter boundary and do not duplicate the Greek clauses already in 8:17.
+
+### Ecclesiastes 9 integrated
+
+- Separately reviewed 18 Hebrew and 18 native Greek records in 18 mappings. Swete 8:17 already contains some of the Hebrew opening; the rest stays at its native reference. Preserved the written/oral reading of 9:4, the evil person explicitly present only in Swete’s list, vapor versus futility, Sheol and Hades, and the evil versus good net. The poor wise man narrative retains Swete’s hypothetical presentation and the Hebrew’s past narration.
+- Next unfinished translation: **Ecclesiastes 10:1**.
