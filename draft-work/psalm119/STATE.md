@@ -1,0 +1,1 @@
+Reviewed prefix Hebrew 119:1–24 / 23 Swete verses; verified 47 verse records, 23 mappings, zero errors and no wide candidates. Next Hebrew 119:25 / Greek 118:25. Started 2026-12-10T07:47:45.419765Z. This is a draft only; do not merge this branch. Merge only fully reviewed and verified chapter after native inventory and full release checks.

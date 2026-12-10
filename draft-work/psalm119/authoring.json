@@ -1,0 +1,1627 @@
+{
+  "1": {
+    "mt": {
+      "literal": "blessed|blameless of|way|the ones|walking|in|instruction of|Yahweh",
+      "direct": "1:Blessed|+:are the ones~Supplied for English syntax|2:blameless|+:in their~Supplied for English syntax|3:way|,|4:those|5:who walk|6:in|+:the~Supplied for English syntax|7:instruction of|8:Yahweh|.",
+      "omit": {},
+      "transliteration": "ʾašrê|ṯəmîmê|ḏāreḵ|ha|hōləḵîm|bə|ṯôraṯ|YHWH",
+      "notes": [
+        "Hebrew Psalm 119 is an alphabetic acrostic of twenty-two eight-verse stanzas. Each verse in a stanza begins with its Hebrew letter; the Greek does not reproduce that pattern. Swete prints an unnumbered Hallelujah and labels this Psalm 118."
+      ]
+    },
+    "lxx": {
+      "literal": "blessed|blameless|in|a way|the ones|walking|in|law|of the Lord",
+      "direct": "1:Blessed|+:are the ones~Supplied for English syntax|2:blameless|3:in|4:the way|,|5:those|6:who walk|7:in|+:the~Supplied for English syntax|8:law|9:of the Lord|.",
+      "omit": {},
+      "transliteration": "Makarioi|amōmoi|en|hodōi|hoi|poreuomenoi|en|nomōi|Kyriou",
+      "morphology": [
+        [
+          "μακάριος",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "ἄμωμος",
+          "ADJ.NOM.PL.F"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁδός",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "πορεύομαι",
+          "V.PRES.MID.PTCP.NPM"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "νόμος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "Hebrew Psalm 119 is an alphabetic acrostic of twenty-two eight-verse stanzas. Each verse in a stanza begins with its Hebrew letter; the Greek does not reproduce that pattern. Swete prints an unnumbered Hallelujah and labels this Psalm 118."
+      ],
+      "source_ref": [
+        118,
+        1,
+        null
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "blessed|keepers of|testimonies of|his|with|all|heart|they seek|him",
+      "direct": "1:Blessed|+:are~Supplied for English syntax|2:those who keep|4:his|3:testimonies|;|8:they seek|9:him|5:with|6:all|+:their~Supplied for English syntax|7:heart|.",
+      "omit": {},
+      "transliteration": "ʾašrê|nōṣərê|ʿēḏōṯāy|w|bə|ḵol|lēḇ|yiḏrəšû|hû"
+    },
+    "lxx": {
+      "literal": "blessed|the ones|searching out|the|testimonies|his|with|whole|heart|they seek|him",
+      "direct": "1:Blessed|+:are~Supplied for English syntax|2:those|3:who search out|4,6:his|5:testimonies|;|10:they seek|11:him|7:with|8:all|+:their~Supplied for English syntax|9:heart|.",
+      "omit": {},
+      "transliteration": "makarioi|hoi|exeraunōntes|ta|martyria|autou|en|holēi|kardiai|ekzētousin|auton",
+      "morphology": [
+        [
+          "μακάριος",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ἐξεραυνάω",
+          "V-PAP-NPM"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "μαρτύριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὅλος",
+          "ADJ.DAT.SG.F"
+        ],
+        [
+          "καρδία",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ἐκζητέω",
+          "V.PRES.ACT.PTCP.DAT.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ]
+      ],
+      "source_ref": [
+        118,
+        2,
+        null
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "indeed|not|they did|injustice|in|ways of|his|they walked",
+      "direct": "1:Indeed|,|3:they did|2:no|4:injustice|;|8:they walked|5:in|7:his|6:ways|.",
+      "omit": {},
+      "transliteration": "ʾap̄|lōʾ|p̄āʿălû|ʿawlâ|bi|ḏərāḵāy|w|hālāḵû",
+      "notes": [
+        "Hebrew first denies their wrongdoing, then says they walk in his ways. Greek says those who practice lawlessness did not walk in his ways."
+      ]
+    },
+    "lxx": {
+      "literal": "not|for|the ones|doing|the|lawlessness|in|the|ways|his|they walked",
+      "direct": "2:For|3:those|4:who practice|5,6:lawlessness|11:did|1:not|11:walk|7:in|8,10:his|9:ways|.",
+      "omit": {},
+      "transliteration": "ou|gar|hoi|ergazomenoi|tēn|anomian|en|tais|hodois|autou|eporeuthēsan",
+      "morphology": [
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "γάρ",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ἐργάζομαι",
+          "V.PRES.MID.PTCP.NOM.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ἀνομία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.F"
+        ],
+        [
+          "ὁδός",
+          "N.DAT.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "πορεύομαι",
+          "V.AOR.PASS.IND.3PL"
+        ]
+      ],
+      "notes": [
+        "Hebrew first denies their wrongdoing, then says they walk in his ways. Greek says those who practice lawlessness did not walk in his ways."
+      ],
+      "source_ref": [
+        118,
+        3,
+        null
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "literal": "you|commanded|precepts of|your|to|keep|diligently",
+      "direct": "1:You|2:commanded|4:your|3:precepts|5:to|+:be~Supplied for English syntax|6:kept|7:diligently|.",
+      "omit": {},
+      "transliteration": "ʾattā|ṣiwwîtāh|p̄iqquḏe|ḵā|li|šəmōr|məʾōḏ"
+    },
+    "lxx": {
+      "literal": "you|commanded|the|commandments|your|to keep|diligently",
+      "direct": "1:You|2:commanded|3,5:your|4:commandments|6:to be kept|7:diligently|.",
+      "omit": {},
+      "transliteration": "sy|eneteilō|tas|entolas|sou|phylaxasthai|sphodra",
+      "morphology": [
+        [
+          "σύ",
+          "PRON.NOM.SG.2"
+        ],
+        [
+          "ἐντέλλομαι",
+          "V.AOR.MID.IND.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "ἐντολή",
+          "N.ACC.PL.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "φυλάσσω",
+          "V.AOR.MID.INF"
+        ],
+        [
+          "σφόδρα",
+          "ADV"
+        ]
+      ],
+      "source_ref": [
+        118,
+        4,
+        null
+      ]
+    }
+  },
+  "5": {
+    "mt": {
+      "literal": "if only|would be established|ways of|my|to|keep|statutes of|your",
+      "direct": "1:If only|4:my|3:ways|2:were established|5:to|6:keep|8:your|7:statutes|!",
+      "omit": {},
+      "transliteration": "ʾaḥălay|yikkōnû|ḏərāḵāy|y|li|šəmōr|ḥuqqe|ḵā"
+    },
+    "lxx": {
+      "literal": "if only|might be directed|the|ways|my|the|to keep|the|ordinances|your",
+      "direct": "1:If only|3,5:my|4:ways|2:were directed|6,7:to keep|8,10:your|9:ordinances|!",
+      "omit": {},
+      "transliteration": "ophelon|kateuthyntheiēsan|hai|hodoi|mou|tou|phylaxasthai|ta|dikaiōmata|sou",
+      "morphology": [
+        [
+          "ὄφελον",
+          "PARTICLE"
+        ],
+        [
+          "κατευθύνω",
+          "V-APO-3P"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.F"
+        ],
+        [
+          "ὁδός",
+          "N.NOM.PL.F"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "φυλάσσω",
+          "V.AOR.MID.INF"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "δικαίωμα",
+          "N.ACC.PL.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ]
+      ],
+      "source_ref": [
+        118,
+        5,
+        null
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "literal": "then|not|I will be ashamed|when|looking|I|at|all|commandments of|your",
+      "direct": "1:Then|3:I will|2:not|3:be ashamed|4:when|6:I|5:look|7:at|8:all|10:your|9:commandments|.",
+      "omit": {},
+      "transliteration": "ʾāz|lōʾ|ʾēḇôš|bə|habbîṭî|y|ʾel|kol|miṣwōṯe|ḵā"
+    },
+    "lxx": {
+      "literal": "then|not|not|I will be ashamed|in|the|me|looking|at|all|the|commandments|your",
+      "direct": "1:Then|4:I will|2,3:certainly not|4:be ashamed|5,6:when|7:I|8:look|9:at|10:all|11,13:your|12:commandments|.",
+      "omit": {},
+      "transliteration": "tote|ou|mē|epaischynthō|en|tōi|me|epiblepein|epi|pasas|tas|entolas|sou",
+      "morphology": [
+        [
+          "τότε",
+          "ADV"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "ἐπαισχύνομαι",
+          "V-APS-1S"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "ἐγώ",
+          "PRON.ACC.SG.1"
+        ],
+        [
+          "ἐπιβλέπω",
+          "V-PAN"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "ἐντολή",
+          "N.ACC.PL.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ]
+      ],
+      "source_ref": [
+        118,
+        6,
+        null
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "literal": "I will give thanks to|you|with|uprightness of|heart|when|learning|I|judgments of|righteousness of|your",
+      "direct": "1:I will give thanks to|2:you|3:with|4:uprightness of|5:heart|6:when|8:I|7:learn|+:the~Supplied for English syntax|9:judgments of|11:your|10:righteousness|.",
+      "omit": {},
+      "transliteration": "ʾôḏə|ḵā|bə|yōšer|lēḇāḇ|bə|lāməḏî|y|mišpəṭê|ṣiḏqe|ḵā"
+    },
+    "lxx": {
+      "literal": "I will give thanks|to you|Lord|with|uprightness|of heart|in|the|having learned|me|the|judgments|of the|righteousness|your",
+      "direct": "1:I will give thanks|2:to you|,|3:Lord|,|4:with|5:uprightness|6:of heart|7,8:when|10:I|9:have learned|11:the|12:judgments|13:of|15:your|14:righteousness|.",
+      "omit": {},
+      "transliteration": "exomologēsomai|soi|Kyrie|en|euthytēti|kardias|en|tōi|memathēkenai|me|ta|krimata|tēs|dikaiosynēs|sou",
+      "morphology": [
+        [
+          "ἐξομολογέω",
+          "V.FUT.MID.IND.1SG"
+        ],
+        [
+          "σύ",
+          "PRON.DAT.SG.2"
+        ],
+        [
+          "κύριος",
+          "N.VOC.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "εὐθύτης",
+          "N.DAT.SG.F"
+        ],
+        [
+          "καρδία",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "μανθάνω",
+          "V-RAN"
+        ],
+        [
+          "ἐγώ",
+          "PRON.ACC.SG.1"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "κρίμα",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "δικαιοσύνη",
+          "N.GEN.SG.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ]
+      ],
+      "source_ref": [
+        118,
+        7,
+        null
+      ]
+    }
+  },
+  "8": {
+    "mt": {
+      "literal": "∅|statutes of|your|I will keep|do not|forsake|me|as far as|exceedingly",
+      "direct": "4:I will keep|3:your|2:statutes|;|5:do not|6:forsake|7:me|8,9:utterly|.",
+      "omit": {
+        "1": "Direct object marker has no independent English word."
+      },
+      "transliteration": "ʾeṯ|ḥuqqe|ḵā|ʾešmōr|ʾal|taʿazḇē|nî|ʿaḏ|məʾōḏ"
+    },
+    "lxx": {
+      "literal": "the|ordinances|your|I will keep|do not|me|forsake|as far as|exceedingly",
+      "direct": "4:I will keep|1,3:your|2:ordinances|;|5:do not|7:forsake|6:me|8,9:utterly|.",
+      "omit": {},
+      "transliteration": "ta|dikaiōmata|sou|phylaxō|mē|me|enkatalipēis|heōs|sphodra",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "δικαίωμα",
+          "N.ACC.PL.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "φυλάσσω",
+          "V.FUT.ACT.IND.1SG"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "ἐγώ",
+          "PRON.ACC.SG.1"
+        ],
+        [
+          "ἐγκαταλείπω",
+          "V.AOR.ACT.SUBJ.2SG"
+        ],
+        [
+          "ἕως",
+          "PREP"
+        ],
+        [
+          "σφόδρα",
+          "ADV"
+        ]
+      ],
+      "source_ref": [
+        118,
+        8,
+        null
+      ]
+    }
+  },
+  "9": {
+    "mt": {
+      "literal": "by the|what|will make pure|young man|∅|path of|his|to|keep|according to|word of|your",
+      "direct": "1,2:How|3:can|+:a~Supplied for English syntax|4:young man|3:make|7:his|6:path|3:pure|?|8:By|9:keeping watch|10:according to|12:your|11:word|.",
+      "omit": {
+        "5": "Direct object marker has no independent English word."
+      },
+      "transliteration": "ba|meh|yəzakkeh|nnaʿar|ʾeṯ|ʾorḥ|ô|li|šəmōr|ki|ḏəḇāre|ḵā"
+    },
+    "lxx": {
+      "literal": "by|what|will straighten|the|younger one|the|way|his|by|the|guarding|the|words|your",
+      "direct": "1,2:How|3:will|4:the|5:young man|3:straighten|6,8:his|7:way|?|9:By|10,11:guarding|12,14:your|13:words|.",
+      "omit": {},
+      "transliteration": "En|tini|katorthōsei|ho|neōteros|tēn|hodon|autou|en|tōi|phylassesthai|tous|logous|sou",
+      "morphology": [
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "τις",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "κατορθόω",
+          "V-FAI-3S"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "νεώτερος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ὁδός",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "φυλάσσω",
+          "V.PRES.MID.INF"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "λόγος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ]
+      ],
+      "notes": [
+        "The Hebrew asks how a young man makes his path pure; Greek has setting his way straight and guarding God’s words."
+      ],
+      "source_ref": [
+        118,
+        9,
+        null
+      ]
+    }
+  },
+  "10": {
+    "mt": {
+      "literal": "with|all|heart of|my|I sought|you|do not|let me stray|me|from|commandments of|your",
+      "direct": "1:With|2:all|4:my|3:heart|5:I sought|6:you|;|7:do not|8:let|9:me|8:stray|10:from|12:your|11:commandments|.",
+      "omit": {},
+      "transliteration": "bə|ḵol|libbî|y|ḏəraštî|ḵā|ʾal|tašgē|nî|mi|mmiṣwōṯe|ḵā"
+    },
+    "lxx": {
+      "literal": "with|heart|I sought out|you|do not|push away|me|from|the|commandments|your",
+      "direct": "1:With|+:my~Supplied for English syntax|2:heart|3:I sought|4:you|3:out|;|5:do not|6:push|7:me|6:away|8:from|9,11:your|10:commandments|.",
+      "omit": {},
+      "transliteration": "en|hoardiai|exezētēsa|se|mē|apōsēi|me|apo|tōn|entolōn|sou",
+      "morphology": [
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "καρδία",
+          "N-DSF"
+        ],
+        [
+          "ἐκζητέω",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "σύ",
+          "PRON.ACC.SG.2"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "ἀπωθέω",
+          "V-AMS-2S"
+        ],
+        [
+          "ἐγώ",
+          "PRON.ACC.SG.1"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἐντολή",
+          "N.GEN.PL.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ]
+      ],
+      "notes": [
+        "Pinned ὅαρδίᾳ is read in context as “heart” without supplying the additional “whole” found in Hebrew."
+      ],
+      "source_ref": [
+        118,
+        10,
+        null
+      ]
+    }
+  },
+  "11": {
+    "mt": {
+      "literal": "in|heart of|my|I stored up|utterance of|your|so that|not|I might sin|against|you",
+      "direct": "1:In|3:my|2:heart|4:I stored up|6:your|5:utterance|,|7:so that|9:I might|8:not|9:sin|10:against|11:you|.",
+      "omit": {},
+      "transliteration": "bə|libbî|y|ṣāp̄antî|ʾimrāṯe|ḵā|ləmaʿan|lōʾ|ʾeḥĕṭāʾ|lā|ḵ"
+    },
+    "lxx": {
+      "literal": "in|the|heart|my|I hid|the|utterances|your|so that|potential particle|not|I might sin|against you",
+      "direct": "1:In|2,4:my|3:heart|5:I hid|6,8:your|7:utterances|,|9,10:so that|12:I might|11:not|12:sin|13:against you|.",
+      "omit": {},
+      "transliteration": "en|tēi|kardiai|mou|ekrypsa|ta|logia|sou|hopōs|an|mē|hamartō|soi",
+      "morphology": [
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "καρδία",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "κρύπτω",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "λόγιον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ὅπως",
+          "CONJ"
+        ],
+        [
+          "ἄν",
+          "PARTICLE"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "ἁμαρτάνω",
+          "V.AOR.ACT.SUBJ.1SG"
+        ],
+        [
+          "σύ",
+          "PRON.DAT.SG.2"
+        ]
+      ],
+      "source_ref": [
+        118,
+        11,
+        null
+      ]
+    }
+  },
+  "12": {
+    "mt": {
+      "literal": "blessed|you|Yahweh|teach|me|statutes of|your",
+      "direct": "1:Blessed|+:are~Supplied for English syntax|2:you|,|3:Yahweh|;|4:teach|5:me|7:your|6:statutes|.",
+      "omit": {},
+      "transliteration": "bārûḵ|ʾattā|YHWH|lamməḏē|nî|ḥuqqe|ḵā"
+    },
+    "lxx": {
+      "literal": "blessed|you are|Lord|teach|me|the|ordinances|your",
+      "direct": "1:Blessed|2:are you|,|3:Lord|;|4:teach|5:me|6,8:your|7:ordinances|.",
+      "omit": {},
+      "transliteration": "eulngētos|ei|Kyrie|didaxon|me|ta|dikaiōmata|sou",
+      "morphology": [
+        [
+          "εὐλογητός",
+          "A-NSM"
+        ],
+        [
+          "εἰ",
+          "CONJ"
+        ],
+        [
+          "κύριος",
+          "N.VOC.SG.M"
+        ],
+        [
+          "διδάσκω",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "ἐγώ",
+          "PRON.ACC.SG.1"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "δικαίωμα",
+          "N.ACC.PL.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ]
+      ],
+      "notes": [
+        "The pinned εὐλνγητὸς is retained and read as “blessed.”"
+      ],
+      "source_ref": [
+        118,
+        12,
+        null
+      ]
+    }
+  },
+  "13": {
+    "mt": {
+      "literal": "with|lips of|my|I recounted|all|judgments of|mouth of|your",
+      "direct": "1:With|3:my|2:lips|4:I recounted|5:all|+:the~Supplied for English syntax|6:judgments of|8:your|7:mouth|.",
+      "omit": {},
+      "transliteration": "bi|śəp̄āṯa|y|sippartî|kol|mišpəṭê|p̄î|ḵā"
+    },
+    "lxx": {
+      "literal": "with|the|lips|my|I declared|all|the|judgments|of the|mouth|your",
+      "direct": "1:With|2,4:my|3:lips|5:I declared|6:all|7:the|8:judgments|9:of|11:your|10:mouth|.",
+      "omit": {},
+      "transliteration": "en|tois|cheilesin|mou|exēngeila|panta|ta|krimata|tou|stomatos|sou",
+      "morphology": [
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "χεῖλος",
+          "N.DAT.PL.N"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ἐξαγγέλλω",
+          "V-AAI-1S"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "κρίμα",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "στόμα",
+          "N.GEN.SG.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ]
+      ],
+      "source_ref": [
+        118,
+        13,
+        null
+      ]
+    }
+  },
+  "14": {
+    "mt": {
+      "literal": "in|way of|testimonies of|your|I rejoiced|as|over|all|wealth",
+      "direct": "5:I rejoiced|1:in|+:the~Supplied for English syntax|2:way of|4:your|3:testimonies|6:as|7:over|8:all|9:wealth|.",
+      "omit": {},
+      "transliteration": "bə|dereḵ|ʿēḏwōṯe|ḵā|śaśtî|kə|ʿal|kol|hôn"
+    },
+    "lxx": {
+      "literal": "in|the|way|of the|testimonies|your|I delighted|as|over|all|wealth",
+      "direct": "7:I delighted|1:in|2:the|3:way|4:of|6:your|5:testimonies|8:as|9:over|10:all|11:wealth|.",
+      "omit": {},
+      "transliteration": "en|tēi|hodōi|tōn|martyriōn|sou|eterphthēn|hōs|epi|panti|ploutōi",
+      "morphology": [
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "ὁδός",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "μαρτύριον",
+          "N.GEN.PL.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "τέρπω",
+          "V-API-1S"
+        ],
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.DAT.SG.M"
+        ],
+        [
+          "πλοῦτος",
+          "N.DAT.SG.M"
+        ]
+      ],
+      "source_ref": [
+        118,
+        14,
+        null
+      ]
+    }
+  },
+  "15": {
+    "mt": {
+      "literal": "on|precepts of|your|I will meditate|and|I will look on|paths of|your",
+      "direct": "4:I will meditate|1:on|3:your|2:precepts|5:and|6:I will look on|8:your|7:paths|.",
+      "omit": {},
+      "transliteration": "bə|p̄iqquḏe|ḵā|ʾāśîḥā|wə|ʾabbîṭāh|ʾorḥōṯe|ḵā"
+    },
+    "lxx": {
+      "literal": "on|the|commandments|your|I will meditate|and|I will seek out|the|ways|your",
+      "direct": "5:I will meditate|1:on|2,4:your|3:commandments|6:and|7:I will seek out|8,10:your|9:ways|.",
+      "omit": {},
+      "transliteration": "en|tais|entolais|sou|adoleschēsō|kai|ekzētēsō|tas|hodous|sou",
+      "morphology": [
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.F"
+        ],
+        [
+          "ἐντολή",
+          "N.DAT.PL.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἀδολεσχέω",
+          "V-FAI-1S"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐκζητέω",
+          "V.FUT.ACT.IND.1SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "ὁδός",
+          "N.ACC.PL.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ]
+      ],
+      "source_ref": [
+        118,
+        15,
+        null
+      ]
+    }
+  },
+  "16": {
+    "mt": {
+      "literal": "in|statutes of|your|I will take delight|not|I will forget|word of|your",
+      "direct": "4:I will take delight|1:in|3:your|2:statutes|;|6:I will|5:not|6:forget|8:your|7:word|.",
+      "omit": {},
+      "transliteration": "bə|ḥuqqōṯe|ḵā|ʾeštaʿăšāʿ|lōʾ|ʾeškaḥ|dəḇāre|ḵā"
+    },
+    "lxx": {
+      "literal": "on|the|ordinances|your|I will reflect|not|I will forget|the|words|your",
+      "direct": "5:I will reflect|1:on|2,4:your|3:ordinances|;|7:I will|6:not|7:forget|8,10:your|9:words|.",
+      "omit": {},
+      "transliteration": "en|tois|dikaiōmasin|sou|meletēsō|ouk|epilēsomai|tōn|logōn|sou",
+      "morphology": [
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "δικαίωμα",
+          "N.DAT.PL.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "μελετάω",
+          "V-FAI-1S"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἐπιλανθάνομαι",
+          "V.FUT.MID.IND.1SG"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "λόγος",
+          "N.GEN.PL.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ]
+      ],
+      "source_ref": [
+        118,
+        16,
+        null
+      ]
+    }
+  },
+  "17": {
+    "mt": {
+      "literal": "deal bountifully|with|servant of|your|I will live|and|I will keep|word of|your",
+      "direct": "1:Deal bountifully|2:with|4:your|3:servant|;|5:I will live|6:and|7:I will keep|9:your|8:word|.",
+      "omit": {},
+      "transliteration": "gəmōl|ʿal|ʿaḇdə|ḵā|ʾeḥye|wə|ʾešmərâ|ḏəḇāre|ḵā"
+    },
+    "lxx": {
+      "literal": "requite|the|servant|your|I will live|and|I will keep|the|words|your",
+      "direct": "1:Deal fittingly with|2,4:your|3:servant|;|5:I will live|6:and|7:I will keep|8,10:your|9:words|.",
+      "omit": {},
+      "transliteration": "Antapodos|tōi|doulōi|sou|zēsomai|kai|phylaxō|tous|logous|sou",
+      "morphology": [
+        [
+          "ἀνταποδίδωμι",
+          "V-2AAM-2S"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "δοῦλος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ζάω",
+          "V.FUT.MID.IND.1SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "φυλάσσω",
+          "V.FUT.ACT.IND.1SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "λόγος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ]
+      ],
+      "source_ref": [
+        118,
+        17,
+        null
+      ]
+    }
+  },
+  "18": {
+    "mt": {
+      "literal": "uncover|eyes of|my|and|I may look at|wonders|from|instruction of|your",
+      "direct": "1:Uncover|3:my|2:eyes|,|4:and|5:I may look at|6:wonders|7:from|9:your|8:instruction|.",
+      "omit": {},
+      "transliteration": "gal|ʿênay|y|wə|ʾabbîṭāh|nip̄lāʾôṯ|mi|tôrāṯe|ḵā",
+      "notes": [
+        "Swete’s single native verse 118:18 contains both the prayer to see wonders in the law and the pilgrim’s plea that follows at Hebrew 119:19. The native boundaries are kept."
+      ]
+    },
+    "lxx": {
+      "literal": "uncover|the|eyes|my|and|I will perceive|the|wonders|your|from|the|law|your|a sojourner|I am|in|the|earth|do not|turn away|from|me|the|commandments|your",
+      "direct": "1:Uncover|2,4:my|3:eyes|,|5:and|6:I will perceive|7,9:your|8:wonders|10:from|11,13:your|12:law|.|15:I am|14:a sojourner|16:in|17:the|18:earth|;|19:do not|20:turn away|23,25:your|24:commandments|21:from|22:me|.",
+      "omit": {},
+      "transliteration": "apokalypson|tous|ophthalmous|mou|kai|katanoēsō|ta|thaumasia|sou|ek|tou|nomou|sou|paroikos|eimi|en|tēi|gē|mē|apostrepsēis|apʼ|emou|tas|entolas|sou",
+      "morphology": [
+        [
+          "ἀποκαλύπτω",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "ὀφθαλμός",
+          "N.ACC.PL.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κατανοέω",
+          "V.FUT.ACT.IND.1SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "θαυμάσιος",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "νόμος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "πάροικος",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.1SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.DAT.SG.F"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "ἀποστρέφω",
+          "V.AOR.ACT.SBJV.2SG"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "ἐντολή",
+          "N.ACC.PL.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ]
+      ],
+      "notes": [
+        "Swete’s single native verse 118:18 contains both the prayer to see wonders in the law and the pilgrim’s plea that follows at Hebrew 119:19. The native boundaries are kept."
+      ],
+      "source_ref": [
+        118,
+        18,
+        null
+      ]
+    },
+    "mt_through": 19,
+    "mapping_relation": "span",
+    "mapping_provenance": "Greek 118:18 contains four running lines, corresponding to Hebrew 119:18–19; there is no separate native Greek verse 118:19."
+  },
+  "19": {
+    "mt": {
+      "literal": "a sojourner|I|in the|land|do not|hide|from|me|commandments of|your",
+      "direct": "2:I|+:am~Supplied for English syntax|1:a sojourner|3:in the|4:land|;|5:do not|6:hide|10:your|9:commandments|7:from|8:me|.",
+      "omit": {},
+      "transliteration": "gēr|ʾānōḵî|ḇā|ʾāreṣ|ʾal|tastēr|mimme|nnî|miṣwōṯe|ḵā",
+      "notes": [
+        "Swete’s single native verse 118:18 contains both the prayer to see wonders in the law and the pilgrim’s plea that follows at Hebrew 119:19. The native boundaries are kept."
+      ]
+    }
+  },
+  "20": {
+    "mt": {
+      "literal": "is crushed|soul of|my|with|longing|for|judgments of|your|at|every|time",
+      "direct": "3:My|2:soul|1:is crushed|4:with|5:longing|6:for|8:your|7:judgments|9:at|10:all|11:times|.",
+      "omit": {},
+      "transliteration": "gārəsāh|nap̄šî|y|lə|ṯaʾăḇāh|ʾel|mišpāṭê|ḵā|ḇə|ḵol|ʿēṯ",
+      "notes": [
+        "The Hebrew describes the soul crushed with longing; Greek intensifies the desire by repeating it rather than using the crushing image."
+      ]
+    },
+    "lxx": {
+      "literal": "yearned|the|soul|my|the|to long|for|the|ordinances|your|at|every|time",
+      "direct": "2,4:My|3:soul|1:yearned|5,6:with longing|7:for|8,10:your|9:ordinances|11:at|12:all|13:times|.",
+      "omit": {},
+      "transliteration": "epepothēsen|hē|psychē|mou|tou|epithymēsai|eis|ta|dikaiōmata|sou|en|panti|kairōi",
+      "morphology": [
+        [
+          "ἐπιποθέω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ψυχή",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ἐπιθυμέω",
+          "V-AAN"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "δικαίωμα",
+          "N.ACC.PL.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.DAT.SG.M"
+        ],
+        [
+          "καιρός",
+          "N.DAT.SG.M"
+        ]
+      ],
+      "source_ref": [
+        118,
+        20,
+        null
+      ]
+    }
+  },
+  "21": {
+    "mt": {
+      "literal": "you rebuked|arrogant ones|cursed ones|the ones|straying|from|commandments of|your",
+      "direct": "1:You rebuked|+:the~Supplied for English syntax|2:arrogant ones|,|3:the cursed ones|4,5:who stray|6:from|8:your|7:commandments|.",
+      "omit": {},
+      "transliteration": "gāʿartā|zēḏîm|ʾărûrîm|ha|ššōḡîm|mi|mmiṣwōṯe|ḵā"
+    },
+    "lxx": {
+      "literal": "you rebuked|arrogant ones|accursed|the ones|turning aside|from|the|commandments|your",
+      "direct": "1:You rebuked|+:the~Supplied for English syntax|2:arrogant ones|;|3:accursed|+:are~Supplied for English syntax|4:those|5:who turn aside|6:from|7,9:your|8:commandments|.",
+      "omit": {},
+      "transliteration": "epetimēsas|hyperēphanois|epikataratoi|hoi|ekklinontes|apo|tōn|entolōn|sou",
+      "morphology": [
+        [
+          "ἐπιτιμάω",
+          "V.AOR.ACT.IND.2SG"
+        ],
+        [
+          "ὑπερήφανος",
+          "A-DPM"
+        ],
+        [
+          "ἐπικατάρατος",
+          "ADJ.NOM.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ἐκκλίνω",
+          "V.PRES.ACT.PTCP.NOM.PL.M"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἐντολή",
+          "N.GEN.PL.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ]
+      ],
+      "source_ref": [
+        118,
+        21,
+        null
+      ]
+    }
+  },
+  "22": {
+    "mt": {
+      "literal": "roll away|from|upon|me|reproach|and|contempt|because|testimonies of|your|I kept",
+      "direct": "1:Roll away|5:reproach|6:and|7:contempt|2,3:from|4:me|,|8:because|11:I kept|10:your|9:testimonies|.",
+      "omit": {},
+      "transliteration": "gal|mē|ʿāla|y|ḥerpāh|wā|ḇûz|kî|ʿēḏōṯe|ḵā|nāṣārtî"
+    },
+    "lxx": {
+      "literal": "take away|from|me|reproach|and|contempt|because|the|testimonies|your|I searched out",
+      "direct": "1:Take away|4:reproach|5:and|6:contempt|2:from|3:me|,|7:because|11:I searched out|8,10:your|9:testimonies|.",
+      "omit": {},
+      "transliteration": "periele|apʼ|emou|oneidos|kai|exoudenōsin|hoti|ta|martyria|sou|exezētēsa",
+      "morphology": [
+        [
+          "περιαιρέω",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ὄνειδος",
+          "N.NOM.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐξουδένωσις",
+          "N-ASF"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "μαρτύριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἐκζητέω",
+          "V.AOR.ACT.IND.1SG"
+        ]
+      ],
+      "source_ref": [
+        118,
+        22,
+        null
+      ]
+    }
+  },
+  "23": {
+    "mt": {
+      "literal": "even|sat|rulers|against|me|spoke together|servant of|your|will meditate|on|statutes of|your",
+      "direct": "1:Even when|3:rulers|2:sat|+:and~Supplied for English syntax|6:spoke together|4:against|5:me|,|8:your|7:servant|9:will meditate|10:on|12:your|11:statutes|.",
+      "omit": {},
+      "transliteration": "gam|yāšəḇû|śārîm|bi|y|niḏbārû|ʿaḇdə|ḵā|yāśîaḥ|bə|ḥuqqe|ḵā"
+    },
+    "lxx": {
+      "literal": "also|for|sat|rulers|against|me|they spoke|the|but|servant|your|was meditating|on|the|ordinances|your",
+      "direct": "2:For|1:even|4:rulers|3:sat|+:and~Supplied for English syntax|7:they spoke|5:against|6:me|,|9:but|8,11:your|10:servant|12:was meditating|13:on|14,16:your|15:ordinances|.",
+      "omit": {},
+      "transliteration": "kai|gar|ekathisan|archontes|katʼ|emou|katelaloun|ho|de|doulos|sou|ēdoleschei|en|tois|dikaiōmasin|sou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γάρ",
+          "CONJ"
+        ],
+        [
+          "κάθημαι",
+          "FRAGMENT"
+        ],
+        [
+          "ἄρχων",
+          "N.NOM.PL.M"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "καταλαλέω",
+          "V-IAI-3P"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "δοῦλος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἀδολεσχέω",
+          "V-IAI-3S"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "δικαίωμα",
+          "N.DAT.PL.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ]
+      ],
+      "source_ref": [
+        118,
+        23,
+        null
+      ]
+    }
+  },
+  "24": {
+    "mt": {
+      "literal": "also|testimonies of|your|delights of|my|men of|counsel of|my",
+      "direct": "1:Indeed|,|3:your|2:testimonies|+:are~Supplied for English syntax|5:my|4:delights|,|8:my|6,7:counselors|.",
+      "omit": {},
+      "transliteration": "gam|ʿēḏōṯe|ḵā|šaʿăšuʿā|y|ʾanšê|ʿăṣāṯî|y",
+      "notes": [
+        "“Men of my counsel” pictures the testimonies as personal advisers; Greek uses the abstract noun “counsels” and identifies them with the ordinances."
+      ]
+    },
+    "lxx": {
+      "literal": "also|for|the|testimonies|your|meditation|my|are|and|the|counsels|my|the|ordinances|your",
+      "direct": "2:For|1:indeed|3,5:your|4:testimonies|8:are|7:my|6:meditation|,|9:and|10,12:my|11:counsels|+:are~Supplied for English syntax|13,15:your|14:ordinances|.",
+      "omit": {},
+      "transliteration": "kai|gar|ta|martyria|sou|meletē|mou|estin|kai|hai|symbouliai|msy|ta|dikaiōmata|sou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γάρ",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "μαρτύριον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "μελέτη",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.F"
+        ],
+        [
+          "συμβουλία",
+          "N-NPF"
+        ],
+        [
+          "ἐγώ",
+          "P-1GS"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "δικαίωμα",
+          "N.ACC.PL.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ]
+      ],
+      "notes": [
+        "The pinned μσυ is retained and understood as “my.” In Greek the testimonies are the speaker’s meditation and the ordinances are his counsels."
+      ],
+      "source_ref": [
+        118,
+        24,
+        null
+      ]
+    }
+  }
+}
