@@ -424,6 +424,16 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         if text.count("βοηθόςφείσεται") != 1:
             raise ValueError("Unexpected Swete Psalm 71:12 fused helper and verb")
         text = text.replace("βοηθόςφείσεται", "βοηθός φείσεται")
+    if (book, chapter, number, paragraph) == ("Ps", 73, 16, None):
+        # The last word of the night clause touches the following pronoun in the pin.
+        if text.count("νύξσὺ") != 1:
+            raise ValueError("Unexpected Swete Psalm 73:16 fused night and pronoun")
+        text = text.replace("νύξσὺ", "νύξ σὺ")
+    if (book, chapter, number, paragraph) == ("Ps", 73, 21, None):
+        # Join the segmented participle lexically without changing its letters.
+        if text.count("κατηησ χυμμένος") != 1:
+            raise ValueError("Unexpected Swete Psalm 73:21 divided participle")
+        text = text.replace("κατηησ χυμμένος", "κατηησχυμμένος")
     if (book, chapter, number, paragraph) == ("Ps", 61, 2, None):
         # Keep the joined display but link the two lexical occurrences separately.
         if text.count("ψυχἠμου") != 1:
@@ -859,6 +869,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
             and not ((book, chapter, number, source_text) in {("2Kgs", 24, 1, "XXIV"), ("2Kgs", 25, 1, "XXV")})
             and not ((book, chapter, number, surface) == ("Ps", 71, 12, "φείσεται")
                      and source_text.endswith("βοηθός"))
+            and not ((book, chapter, number, surface) == ("Ps", 73, 16, "σὺ")
+                     and source_text.endswith("νύξ"))
             and not ((book, chapter, number, surface) == ("Ps", 61, 2, "μου")
                      and source_text.endswith("ψυχἠ"))
             and not ((book, chapter, number, surface) == ("Ps", 56, 1, "Σαούλ")

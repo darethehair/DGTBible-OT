@@ -9175,6 +9175,25 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(28),/gates of the daughter Zion/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/74/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/74/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/73/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=23;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(m(3),/Lift your steps toward the lasting ruins/);
+        assert.match(g(3),/Lift your hands against their proud deeds/);
+        assert.ok(mt(3).notes.some(x=>x.includes("pride")));
+        assert.match(m(14),/heads of Leviathan/);
+        assert.doesNotMatch(g(14),/Leviathan/);
+        const tokens=gr(16).source_tokens;
+        assert.match(gr(16).source_text,/νύξσὺ/);
+        assert.equal(tokens[tokens.findIndex(x=>x.surface==="νύξ")+1].surface,"σὺ");
+        assert.match(m(17),/summer and winter/);
+        assert.match(g(17),/summer and spring/);
+        assert.match(m(23),/voice of your adversaries/);
+        assert.match(g(23),/voice of your suppliants/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

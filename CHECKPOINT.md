@@ -2440,3 +2440,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 28 native records per witness, opening Book III within Psalms. The notes retain the unnumbered Greek Asaph heading, the waters versus full days, the placement of the question about the Most High, the opposed descriptions of the heart, and the Greek’s closing reference to Zion.
 - Next unfinished translation: **Psalms 74:1**.
+
+### Psalms 74 integrated
+
+- Separately reviewed 23 native records per witness. Verse notes retain the steps toward ruins versus hands against pride, the different clauses around Leviathan, summer and winter versus summer and spring, and the voices of adversaries versus suppliants. The exact source encoding cases in Greek 73:16 and 73:21 retain their letters and lexical links.
+- Next unfinished translation: **Psalms 75:1**.
