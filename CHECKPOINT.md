@@ -2705,3 +2705,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed six native verses per witness. Notes preserve dreaming versus consolation, the differently named restoration, the WLC written and oral reading in verse 4, and the singular versus plural travelers bringing in sheaves.
 - Next unfinished translation: **Psalms 127:1**.
+
+### Psalms 127 integrated
+
+- Separately reviewed five native verses per witness. Notes distinguish the Solomon attribution, readings of the gift of sleep, sons of youth versus those shaken out, and the Hebrew quiver versus Greek desire.
+- Next unfinished translation: **Psalms 128:1**.
