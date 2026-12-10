@@ -2665,3 +2665,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 29 Hebrew and 28 Swete verses. Preserved the unmatched third call to repeat the refrain, the extinguished versus kindled thorn fire, the cornerstone image, the interpretation of the festival line, and Swete’s repetition of verse 21 in the penultimate verse.
 - Next unfinished translation: **Psalms 119:1**.
+
+### Psalms 119 integrated
+
+- Separately reviewed all 176 Hebrew verses and 166 Swete verses across the twenty-two stanzas. Preserved the two shared passages (Hebrew 18–19 and 50–51), eight unmatched Hebrew verses (28–35), the late-position Greek labels 118:31 and 118:33, and the three WLC written/oral readings. English notes identify the main textual differences without normalizing either source.
+- Next unfinished translation: **Psalms 120:1**.

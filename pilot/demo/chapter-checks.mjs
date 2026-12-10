@@ -9963,6 +9963,37 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(g(28).endsWith(g(21)));
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/119/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/119/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/118/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        const mapping=n=>findMappingForMT(mt(n).id);
+        assert.equal(verses.filter(v=>v.id.startsWith("mt/wlc/Ps/119/")).length,176);
+        assert.equal(verses.filter(v=>v.id.startsWith("lxx/swete/Ps/118/")).length,166);
+        for(let n=1;n<=176;n++){
+            const missing=n>=28&&n<=35;
+            const label=({19:18,51:50,131:31,133:33})[n]??n;
+            assert.deepEqual(mapping(n).lxx,missing?[]:[gr(label).id]);
+        }
+        assert.deepEqual(mapping(18).mt,[mt(18).id,mt(19).id]);
+        assert.deepEqual(mapping(50).mt,[mt(50).id,mt(51).id]);
+        for(const n of [19,28,29,30,32,34,35,51,131,133]) assert.ok(!gr(n));
+        assert.match(g(31),/opened my mouth.*drew in breath/);
+        assert.match(g(33),/Direct my steps/);
+        assert.match(g(18),/I am a sojourner/);
+        assert.match(g(50),/did not turn aside from your utterance/);
+        assert.match(m(51),/arrogant mocked me/);
+        assert.ok(mt(1).notes.some(x=>x.includes("twenty-two eight-verse stanzas")));
+        for(const n of [79,147,161]) assert.ok(mt(n).readings.some(x=>x.display==="ketiv"&&x.qere));
+        assert.match(m(70),/dull like fat/);
+        assert.match(g(70),/curdled like milk/);
+        assert.match(m(105),/Your word is a lamp/);
+        assert.match(g(105),/Your law is a lamp/);
+        assert.match(g(114),/hoped in your people/);
+        assert.match(m(176),/seek your servant/);
+        assert.match(g(176),/revive your servant/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
