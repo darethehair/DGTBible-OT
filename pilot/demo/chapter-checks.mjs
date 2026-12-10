@@ -9456,6 +9456,24 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(53),/May it be, may it be/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/90/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/90/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/89/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=17;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(m(1),/^A prayer for Moses/);
+        assert.ok(gr(1).notes.some(x=>x.includes("Moses")&&x.includes("unnumbered")));
+        assert.equal(mt(8).readings[0].ketiv.surface,"שת");
+        assert.match(m(10),/we fly away/);
+        assert.match(g(10),/we will be disciplined/);
+        assert.match(m(12),/teach us to number our days/);
+        assert.match(g(12),/Make known your right hand/);
+        assert.ok(mt(12).notes.some(x=>x.includes("right hand")));
+        assert.ok(gr(12).notes.some(x=>x.includes("number its days")));
+        assert.equal((m(17).match(/work of our hands/g)||[]).length,2);
+        assert.equal((g(17).match(/works of our hands/g)||[]).length,1);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

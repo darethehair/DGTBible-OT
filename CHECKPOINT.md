@@ -2520,3 +2520,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 53 verses in each witness. Preserved the digital Swete label 88:84 between 88:47 and 88:49, corresponding to MT 89:48, together with the Hebrew written and traditional readings in 89:18 and 89:29. Notes retain the crown/sanctuary, oil/mercy and youth/throne differences.
 - Next unfinished translation: **Psalms 90:1**.
+
+### Psalms 90 integrated
+
+- Separately reviewed 17 native verses per witness. Notes cover the unnumbered Greek heading, the Hebrew written and traditional forms in 90:8, the differences concerning mortality and wisdom, and the repeated Hebrew ending.
+- Next unfinished translation: **Psalms 91:1**.
