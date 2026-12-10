@@ -2800,3 +2800,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 21 verses per witness. Preserved the written/oral distinction in verse 6, the qualifiers in verse 9, and the acrostic’s missing nun line in Hebrew versus Swete’s faithfulness line at the beginning of native Greek 144:14.
 - Next unfinished translation: **Psalms 146:1**.
+
+### Psalms 146 integrated
+
+- Separately reviewed ten verses per witness. Preserved the different framing of the psalm, the shift from singular to plural “plans” in Swete, and verse 8’s distinct ordering and action toward the blind.
+- Next unfinished translation: **Psalms 147:1**.
