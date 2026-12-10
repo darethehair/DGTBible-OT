@@ -2715,3 +2715,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed six verses per witness. Preserved the labor of hands versus the fruits of toil, the olive saplings, Swete’s repeated possessive at the table, and the closing wishes for descendants and peace.
 - Next unfinished translation: **Psalms 129:1**.
+
+### Psalms 129 integrated
+
+- Separately reviewed eight native verses per witness. Notes preserve the Hebrew plowing image and written/oral furrow readings, the difference between cutting cords and Swete’s neck image, and the distinct addressees of the closing greeting.
+- Next unfinished translation: **Psalms 130:1**.
