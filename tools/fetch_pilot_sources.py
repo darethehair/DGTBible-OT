@@ -27,12 +27,24 @@ def fetch(directory, verify_only):
     for name, artifact in manifest["artifacts"].items():
         target = directory / name
         try:
+            local_data = None
+            if "local_path" in artifact:
+                # Reproducible derived inputs can be distributed with the repo.
+                # Require the same pinned bytes in the repo and in the cache.
+                local_root = LOCK.parent.resolve()
+                local = (local_root / artifact["local_path"]).resolve()
+                local.relative_to(local_root)
+                local_data = local.read_bytes()
+                verify(local_data, artifact["sha256"])
             if target.exists() or verify_only:
                 verify(target.read_bytes(), artifact["sha256"])
             else:
-                with urlopen(artifact["url"], timeout=30) as response:
-                    data = response.read()
-                verify(data, artifact["sha256"])
+                if local_data is None:
+                    with urlopen(artifact["url"], timeout=30) as response:
+                        data = response.read()
+                    verify(data, artifact["sha256"])
+                else:
+                    data = local_data
                 with NamedTemporaryFile(dir=directory, delete=False) as temporary:
                     temporary_path = Path(temporary.name)
                     try:

@@ -11105,6 +11105,24 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(29,49).layers.direct.text,/fruits of her lips/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Eccl/1/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Eccl/1/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Eccl/1/"+n);
+        const span=findMappingForMT(mt(16).id);
+        assert.deepEqual(span.mt,[mt(16).id,mt(17).id]);
+        assert.deepEqual(span.lxx,[gr(16).id,gr(17).id]);
+        assert.equal(span.relation,"span");
+        assert.match(mt(2).layers.direct.text,/Vapor of vapors/);
+        assert.match(gr(2).layers.direct.text,/Futility of futilities/);
+        assert.doesNotMatch(mt(1).layers.direct.text,/Israel/);
+        assert.match(gr(1).layers.direct.text,/king of Israel in Jerusalem/);
+        assert.match(gr(17).layers.direct.text,/^And my heart saw much wisdom and knowledge/);
+        assert.match(mt(18).layers.direct.text,/there is much vexation/);
+        assert.match(gr(18).layers.direct.text,/there is abundance of knowledge/);
+        assert.equal(gr(1).source_artifact.license,"CC0 1.0");
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

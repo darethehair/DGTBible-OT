@@ -20,9 +20,9 @@ DGTBible-OT is a free, open-source study Bible for readers who want to examine S
 
 <!-- BEGIN GENERATED PROGRESS -->
 
-![Translation progress: 671 of 929 chapters, 21 of 39 books](docs/assets/translation-progress.svg)
+![Translation progress: 672 of 929 chapters, 21 of 39 books](docs/assets/translation-progress.svg)
 
-**671 of 929 chapters (72.2%) · 21 of 39 books complete** as reviewed drafts.
+**672 of 929 chapters (72.3%) · 21 of 39 books complete** as reviewed drafts.
 
 <details>
 <summary>Book-by-book progress</summary>
@@ -49,9 +49,10 @@ DGTBible-OT is a free, open-source study Bible for readers who want to examine S
 | Job | 42 / 42 | Complete |
 | Psalms | 150 / 150 | Complete |
 | Proverbs | 31 / 31 | Complete |
+| Ecclesiastes | 1 / 12 | In progress |
 | Daniel | 12 / 12 | Complete |
 
-18 books not yet started. Progress uses the standard 929-chapter Protestant OT count, with native MT/LXX verse numbering retained within each passage. Daniel was translated out of sequence.
+17 books not yet started. Progress uses the standard 929-chapter Protestant OT count, with native MT/LXX verse numbering retained within each passage. Daniel was translated out of sequence.
 
 </details>
 
@@ -103,7 +104,7 @@ Further work includes reading plans, native-reference-aware chronology and event
 
 ## Sources, scope and licensing
 
-The project covers the 39 Protestant Old Testament books; Apocrypha and additional Greek Esther/Daniel passages are excluded from the standard reading sequence. The Hebrew/Aramaic source is the pinned Westminster Leningrad Codex/OSHB edition; the approved Greek source is [Swete](docs/SWETE-EVALUATION.md). Hebrew annotations retain CC BY 4.0 attribution; adapted Greek data is CC BY-SA 4.0. Manuscript data and photographs have separate terms. See [source pins and credits](docs/SOURCE-PINS.md) and [manuscript documentation](docs/OT-MANUSCRIPTS.md). Independently downloadable datasets remain a future goal.
+The project covers the 39 Protestant Old Testament books; Apocrypha and additional Greek Esther/Daniel passages are excluded from the standard reading sequence. The Hebrew/Aramaic source is the pinned Westminster Leningrad Codex/OSHB edition; the approved Greek source is [Swete](docs/SWETE-EVALUATION.md). Hebrew annotations retain CC BY 4.0 attribution. The First1KGreek source adaptation is CC BY-SA 4.0; the OpenLXX Ecclesiastes source is CC0 1.0. Manuscript data and photographs have separate terms. See [source pins and credits](docs/SOURCE-PINS.md) and [manuscript documentation](docs/OT-MANUSCRIPTS.md). Independently downloadable datasets remain a future goal.
 
 <details>
 <summary><strong>Technical documentation and specifications</strong></summary>

@@ -1624,7 +1624,7 @@ def append_book(cache, manifest, book, drafts, verses, correspondence):
                 lxx_draft = expand_authoring(lxx_draft, lxx_words, edition)
             lxx = build_verse("lxx", lxx_draft, lxx_words, greek_number, greek_chapter, paragraph, book=book)
             lxx["source_artifact"] = manifest[artifact_name(book, "lxx", edition)]
-            lxx["data_license"] = "https://creativecommons.org/licenses/by-sa/4.0/"
+            lxx["data_license"] = lxx["source_artifact"].get("license_url", "https://creativecommons.org/licenses/by-sa/4.0/")
             lxx_passage.append(lxx)
         verses.extend([*mt_passage, *lxx_passage])
         correspondence.append(dict(mapping_id=f"{book.lower()}-{chapter}-{number}",

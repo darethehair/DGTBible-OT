@@ -252,6 +252,20 @@
       "sha256": "d88896708e735578a1c1a5681f1a703d98e48de4d2877bc5d7fc5304493aa333",
       "license": "CC BY-SA 4.0",
       "attribution": "H. B. Swete (1896), volume II, digitized by First1KGreek/Open Greek and Latin and the University of Leipzig, corrected and encoded by Digital Divide Data; see TEI header for contributor credits"
+    },
+    "wlc-ecclesiastes.xml": {
+      "url": "https://raw.githubusercontent.com/openscriptures/morphhb/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Eccl.xml",
+      "sha256": "2dfc858d19048f6479eca33b9fe781c2d7e9059e9ae3ab0b37b802d3afec02bb",
+      "license": "Public domain text; CC BY 4.0 annotations",
+      "attribution": "Original work of the Open Scriptures Hebrew Bible available at https://github.com/openscriptures/morphhb"
+    },
+    "swete-ecclesiastes.xml": {
+      "local_path": "derived/ecclesiastes/swete-ecclesiastes.xml",
+      "url": "https://github.com/openlxx/openlxx.org/tree/3cdcb910b1574976428fc24c1914f42267411c47/data/sources/swete/pages/eccl",
+      "sha256": "b39a377bdbf663fcec98a9bf70dadb37f10d2ee96dff27e41add789d4bd80ad2",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "H. B. Swete, The Old Testament in Greek, vol. II, third edition (1907); OpenLXX diplomatic transcription, native-numbered TEI derived by DGTBible-OT"
     }
   }
 }
