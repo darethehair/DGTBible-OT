@@ -241,6 +241,14 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                   (31, "P", "We read the punctuation in L differently from BHQ."),
               }):
             continue  # Pin-specific OSHB metadata, not running words.
+        elif (book == "Prov" and chapter == 15 and element.tag.endswith("}note") and not list(element)
+              and (number, element.get("n"), (element.text or "").strip()) in {
+                  (3, "U", "We agree with both BHS 1997 and BHQ on an unexpected reading."),
+                  (18, "U", "We agree with both BHS 1997 and BHQ on an unexpected reading."),
+                  (31, "Q", "Marks a place where we agree with BHQ against BHS in reading L."),
+                  (32, "Q", "Marks a place where we agree with BHQ against BHS in reading L."),
+              }):
+            continue  # Pin-specific OSHB metadata, not running words.
         elif element.tag.endswith("}note") and element.get("n") in {"1", "4", "a", "c", "k", "n", "p", "q", "v"}:
             continue
         elif ((book, chapter, number) == ("1Kgs", 22, 44) and element.tag.endswith("}note")
@@ -664,6 +672,11 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ("Job", 42, "17d", None):
         text = re.sub(r"θαιμι\s+νείτιδος", "θαιμινείτιδος", text)
     for chunk in text.split():
+        marker = {(27, "(6)ἐλεημοσύναις"): "(6)", (28, "(7)δεκταὶ"): "(7)",
+                  (29, "§(8)κρείσσων"): "§(8)"}.get((number, chunk)) if (book, chapter, paragraph) == ("Prov", 15, None) else None
+        if marker:
+            words.append((None, None, [(" " + marker, None, None)], None))
+            chunk = chunk[len(marker):]
         if (book, chapter, number, paragraph, chunk) in {
             ("Prov", 6, "8a", None, "aἢ"), ("Prov", 6, "8b", None, "ᵇἧς"),
             ("Prov", 10, "4a", None, "aυἱὸς"),
@@ -1043,6 +1056,11 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith(" ³"))
             and not ((book, chapter, number, surface) == ("2Chr", 24, 25, "καὶ")
                      and source_text.endswith(" ²⁶"))
+            and not (corpus == "lxx" and book == "Prov" and chapter == 15 and
+                     any(number == n and surface == w and source_text.endswith(prefix)
+                         for n, w, prefix in ((27, "ἐλεημοσύναις", " (6)"),
+                                              (28, "δεκταὶ", " (7)"),
+                                              (29, "κρείσσων", " §(8)"))))
             and not ((book, chapter, number, surface) == ("Job", 39, 27, "καθεσθεὶς")
                      and source_text.endswith(" (28)"))
             and not (book == "Job" and chapter == 42 and

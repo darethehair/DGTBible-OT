@@ -2898,3 +2898,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 35 native records per witness. Preserved the Hebrew written/oral distinction at 14:21, the longer Greek 14:22, the road ending in death versus the depths of Hades, grief even in laughter versus no mingling in joy, and refuge in death versus trust in one’s piety.
 - Next unfinished translation: **Proverbs 15:1**.
+
+### Proverbs 15 integrated
+
+- Separately reviewed 33 Hebrew and 33 Swete native records. Preserved Swete’s opening addition, its 15:18a, and its expanded 15:27–29 with the printed cross-number labels. Kept the written/oral distinction at MT 15:14, native Swete 16:2–4 for MT 15:30 and 15:32–33, and Hebrew-only 15:31.
+- Next unfinished translation: **Proverbs 16:1**. Native Swete 16:2–4 are already represented; do not duplicate them.
