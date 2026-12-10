@@ -11077,6 +11077,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(54).layers.direct.text,/a man in youth/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Prov/31/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/31/"+n);
+        const gr=(chapter,n)=>verses.find(v=>v.id==="lxx/swete/Prov/"+chapter+"/"+n);
+        for(let n=1;n<=31;n++) {
+            const grec=n<=9?gr(24,68+n):gr(29,n===25?44:n===26?43:n+18);
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[grec.id]);
+        }
+        for(const n of [4,16,18]) assert.ok(mt(n).readings.some(x=>x.display==="ketiv"&&x.qere));
+        const oracle=gr(24,69);
+        assert.deepEqual(oracle.source_tokens.find(x=>x.surface==="θεοῦβασιλέως").components.map(x=>x.surface),["θεοῦ","βασιλέως"]);
+        assert.ok(gr(29,31).source_text.includes("εδχρηστον"));
+        assert.ok(gr(29,46).source_text.includes(" ⁴⁶ἀνέστησεν"));
+        assert.ok(gr(29,48).source_text.startsWith("§⁴⁸ψευδεῖς"));
+        assert.match(mt(1).layers.direct.text,/King Lemuel/);
+        assert.match(oracle.layers.direct.text,/God the king/);
+        assert.match(mt(25).layers.direct.text,/she laughs at the day to come/);
+        assert.match(gr(29,44).layers.direct.text,/she rejoiced in the last days/);
+        assert.match(mt(31).layers.direct.text,/fruit of her hands/);
+        assert.match(gr(29,49).layers.direct.text,/fruits of her lips/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
