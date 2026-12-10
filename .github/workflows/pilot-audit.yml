@@ -8,6 +8,8 @@ permissions:
   contents: read
 jobs:
   audit:
+    outputs:
+      browser_changed: ${{ steps.word-ui.outputs.changed }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -81,7 +83,7 @@ jobs:
           base="${BASE:-$BEFORE}"
           if [ -z "$base" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
-          elif ! git diff --quiet "$base" HEAD -- pilot/demo/reader.mjs pilot/demo/index.html tools/test_quick_word_browser.cjs .github/workflows/pilot-audit.yml; then
+          elif ! git diff --quiet "$base" HEAD -- pilot/demo/reader.mjs pilot/demo/index.html pilot/demo/sw.js pilot/demo/offline.js pilot/demo/corpus.mjs tools/test_quick_word_browser.cjs tools/test_offline_browser.cjs .github/workflows/pilot-audit.yml; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
       - name: Test changed word interaction in browser
@@ -100,6 +102,27 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: preview/
+  offline-resilience:
+    # Independent audit; do not hold translation deployment on experimental
+    # browser tests. Translation-only pushes need not repeat the unchanged UI test.
+    needs: audit
+    if: needs.audit.outputs.browser_changed == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: experimental-ot-preview
+          path: preview/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify real offline startup and recovery
+        run: |
+          npm install --prefix "$RUNNER_TEMP/dgt-offline-browser" playwright@1.57.0
+          "$RUNNER_TEMP/dgt-offline-browser/node_modules/.bin/playwright" install --with-deps chromium
+          NODE_PATH="$RUNNER_TEMP/dgt-offline-browser/node_modules" node tools/test_offline_browser.cjs
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: audit
