@@ -2695,3 +2695,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed eight native verses per witness. Preserved the reversal of the torrent and the soul in verses 4–5, the general bird versus Swete’s sparrow, and the related contrast between escaping and being rescued.
 - Next unfinished translation: **Psalms 125:1**.
+
+### Psalms 125 integrated
+
+- Separately reviewed five native verses per witness. Preserved Mount Zion’s abiding versus the unshaken inhabitant of Jerusalem, the mountain-ring comparison, and the contrast between crooked ways and entanglements.
+- Next unfinished translation: **Psalms 126:1**.
