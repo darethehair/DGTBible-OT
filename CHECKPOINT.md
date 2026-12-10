@@ -2888,3 +2888,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 28 Hebrew and 30 Swete Greek native records. Preserved the native additions 12:11a and 12:13a, both WLC readings at 12:14, the contrast between recompense for hands and lips, the swords and healing at 12:18, and the distinct closing paths of life and death.
 - Next unfinished translation: **Proverbs 13:1**.
+
+### Proverbs 13 integrated
+
+- Separately reviewed 25 Hebrew and 26 Swete Greek native records. Preserved Hebrew-only 13:6, additions 13:9a and 13:13a, two written/oral distinctions at 13:20, hope deferred versus help toward hope at 13:12, and the differing messenger and poverty sayings.
+- Next unfinished translation: **Proverbs 14:1**.

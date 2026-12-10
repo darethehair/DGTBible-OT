@@ -10751,6 +10751,27 @@ export function checkChapterRegressions({ verses, correspondence }) {
         for(const n of [1,18,24]) assert.doesNotMatch(mt(n).source_text,/BHS|BHQ/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Prov/13/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/13/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/13/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=25;n++) {
+            const refs=n===6?[]:[9,13].includes(n)?[n,n+"a"]:[n];
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,refs.map(ref=>gr(ref).id));
+        }
+        assert.equal(gr(6),undefined);
+        assert.ok(gr("9a").source_text.startsWith("a ψυχαὶ"));
+        assert.ok(gr("13a").source_text.startsWith("a υἱῷ"));
+        assert.match(m(12),/^Hope deferred makes the heart sick/);
+        assert.match(g(12),/good desire is a tree of life/);
+        assert.match(m(17),/wicked messenger falls into trouble/);
+        assert.match(g(17),/rash king will fall into troubles/);
+        assert.equal(mt(20).readings.filter(x=>x.display==="ketiv"&&x.qere).length,2);
+        assert.doesNotMatch(mt(20).source_text,/BHS|BHQ/);
+        assert.match(m(23),/the tilled soil of poor people/);
+        assert.match(g(23),/many years in wealth/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
