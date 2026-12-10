@@ -612,6 +612,11 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ("Job", 42, "17d", None):
         text = re.sub(r"θαιμι\s+νείτιδος", "θαιμινείτιδος", text)
     for chunk in text.split():
+        if (book, chapter, number, paragraph, chunk) in {
+            ("Prov", 4, "27a", None, "aὁδοὺς"), ("Prov", 4, "27b", None, "ᵇαὐτὸς"),
+        }:
+            words.append((None, None, [(chunk[0], None, None)], None))
+            chunk = chunk[1:]
         if (book, chapter, number, paragraph) == ("Prov", 3, "16a", None) and chunk == "a":
             words.append((None, None, [("a", None, None)], None))
             continue
@@ -923,6 +928,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
             and not ((book, chapter, number, source_text) in {("2Kgs", 24, 1, "XXIV"), ("2Kgs", 25, 1, "XXV")})
             and not (corpus == "lxx" and book == "Prov" and chapter == 3
                      and (number, surface, source_text) in {("16a", "ἐκ", "a ¹⁶a"), ("22a", "ἔσται", "a")})
+            and not (corpus == "lxx" and book == "Prov" and chapter == 4
+                     and (number, surface, source_text) in {("27a", "ὁδοὺς", "a"), ("27b", "αὐτὸς", "ᵇ")})
             and not ((book, chapter, number, surface) == ("Ps", 98, 6, "Μωυσῆς")
                      and source_text.endswith(" (6)"))
             and not ((book, chapter, number, surface) == ("Ps", 71, 12, "φείσεται")

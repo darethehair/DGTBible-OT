@@ -2843,3 +2843,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed 35 Hebrew and 37 Swete Greek native records. Retained the favor clause’s shifted position, the feminine Greek pronoun in verse 6, the separate occurrences inside the joined Greek surface in verse 9, and native Greek 3:16a and 3:22a with their exact nonlexical source marks.
 - Recorded five Hebrew written/oral pairs and kept the printed Greek negative in verse 32 rather than harmonizing it.
 - Next unfinished translation: **Proverbs 4:1**.
+
+### Proverbs 4 integrated
+
+- Separately reviewed 27 Hebrew and 28 Swete Greek native records. Preserved the shift of the command clause across verses 4–5, Hebrew-only 4:7, both written/oral readings at 4:16, and Greek-only 4:27a and 4:27b, keeping their attached source markers nonlexical.
+- Next unfinished translation: **Proverbs 5:1**.
