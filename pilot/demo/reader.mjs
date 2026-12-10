@@ -1,4 +1,4 @@
-import {hebrewId,strongLink,renderDictionary} from './lexicon.mjs';
+import {hebrewId,strongLink,stepLink,renderDictionary} from './lexicon.mjs';
 import { highlight } from "./highlight.mjs";
 import { loadReaderCorpus } from "./corpus.mjs";
 import { syncManuscripts } from "./manuscript-engine/leningrad.mjs";
@@ -575,6 +575,7 @@ function renderWordInfo(v,item,area,onFind){
   const strong=String(w.lemma_id||'').match(/^oshb:(\d+)([a-z]?)$/i);
   const identity=strong?"Strong’s H"+Number(strong[1])+(strong[2]?" (source variant "+strong[2]+")":""):w.lemma_id?.startsWith('pilot-grc:')?'Lemma: '+w.lemma_id.slice('pilot-grc:'.length):w.lemma_id||'No lexical ID';
   p.append(source,roman?' ('+roman+')':'',' · ',strong?strongLink(hebrewId(w.lemma_id),identity):identity,' · ');
+  if(strong)p.append(stepLink(hebrewId(w.lemma_id),'OHB'),' · ');
   for(const [i,label] of Object.values(parse(w)).filter(Boolean).entries()){if(i)p.append(' · ');p.append(help(label))}
   p.append(' ['+(w.morphology||'no morphology')+']');entry.append(p);
   const actions=document.createElement('div');actions.className='word-detail-actions';

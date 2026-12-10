@@ -30,10 +30,15 @@ const assert=require('node:assert/strict');
    if(tr==='mt'){
     assert.equal(await matching.locator('.lexicon-definition').count(),0);
     assert.ok(await box.locator('a[href="https://biblehub.com/hebrew/430.htm"]').count());
+    const step=box.getByRole('link',{name:'STEP Bible word study',exact:true});
+    assert.equal(new URL(await step.getAttribute('href')).searchParams.get('q'),'version=OHB|strong=H0430');
+    assert.equal(await step.getAttribute('target'),'_blank');
    }else{
     assert.ok(await matching.locator('.lexicon-definition').count());
     assert.match(await matching.innerText(),/headword match/i);
     assert.ok(await matching.locator('a[href="https://biblehub.com/greek/2316.htm"]').count());
+    const urls=await matching.getByRole('link',{name:'STEP Bible LXX word study (dictionary match)',exact:true}).evaluateAll(els=>els.map(a=>new URL(a.href).searchParams.get('q')));
+    assert.ok(urls.includes('version=LXX|strong=G2316'));
     await matching.locator('.lexicon-definition summary').first().click();
     assert.ok(await matching.locator('.lexicon-definition[open]>div').first().innerText());
    }

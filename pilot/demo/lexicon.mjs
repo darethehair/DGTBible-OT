@@ -15,6 +15,12 @@ export function lookup(w,data){
  return {rows:candidates.flatMap(k=>data.entries[k]||[]),kind:'candidate'};
 }
 export function externalLink(label,url){const a=document.createElement('a');a.textContent=label;a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
+export function stepLink(code,version,label='STEP Bible word study'){
+ const m=String(code||'').match(/^([HG])(\d{1,5})([A-Z]?)$/i);
+ if(!m||Number(m[2])<1)return document.createTextNode('');
+ const id=m[1].toUpperCase()+m[2].padStart(4,'0')+m[3];
+ return externalLink(label,'https://www.stepbible.org/?q='+encodeURIComponent('version='+version+'|strong='+id)+'&skipwelcome');
+}
 export function strongLink(code,label){
  const m=String(code||'').match(/^([HG])(\d+)([A-Z]?)$/i);
  if(!m||Number(m[2])<1||Number(m[2])>(m[1].toUpperCase()==='H'?8674:5624))return document.createTextNode(label);
@@ -30,12 +36,12 @@ export async function renderDictionary(w,box){
  const {rows,kind}=lookup(w,data);box.replaceChildren();
  if(!rows.length){box.textContent=kind==='unavailable'?'Dictionary unavailable; reading and word search remain available.':'No matching dictionary headword for this identifier.';return}
  box.dataset.match=kind;
- const credit=document.createElement('small');credit.className='lexicon-source';credit.append('Dictionary: ',externalLink('STEP Bible','https://www.stepbible.org/'),heb?' · TBESH glosses · CC BY 4.0':' · TBESG · CC BY 4.0');box.append(credit);
+ const credit=document.createElement('small');credit.className='lexicon-source';credit.append('Dictionary: STEP Bible',heb?' · TBESH glosses · ':' · TBESG · ',externalLink('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'));box.append(credit);
  if(!heb||rows.length>1){const note=document.createElement('p');note.className='lexicon-note';note.textContent=heb?'Multiple senses share this identifier.':kind==='candidate'?'Possible headword matches ignoring accents; not verified occurrence identities.':'Dictionary headword match, not a verified Strong’s assignment to this occurrence.';box.append(note)}
  for(const [es,sense,lemma,roman,gloss,definition] of rows){
   const p=document.createElement('p');p.className='lexicon-meaning';const head=document.createElement('bdi');head.lang=heb?w.language:'grc';head.textContent=lemma;
   p.append(head,roman?' ('+roman+')':'',' — '+gloss);box.append(p);
-  if(!heb){const id=document.createElement('small');id.append(strongLink(es,'Dictionary entry '+es.replace(/^G0*/,'G')+(sense!==es?' · '+sense:'')));box.append(id)}
+  if(!heb){const id=document.createElement('small');id.append(strongLink(es,'Dictionary entry '+es.replace(/^G0*/,'G')+(sense!==es?' · '+sense:'')),' · ',stepLink(es,'LXX','STEP Bible LXX word study (dictionary match)'));box.append(id)}
   if(definition){const details=document.createElement('details');details.className='lexicon-definition';const summary=document.createElement('summary');summary.textContent='Full dictionary entry';const body=document.createElement('div');body.textContent=definition;details.append(summary,body);box.append(details)}
  }
 }
