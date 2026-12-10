@@ -2730,3 +2730,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed three verses per witness. Preserved the Hebrew’s affirmative oath and repeated image of a weaned child, and Swete’s distinct conditional, single comparison, and recompense clause.
 - Next unfinished translation: **Psalms 132:1**.
+
+### Psalms 132 integrated
+
+- Separately reviewed 18 verses per witness. Preserved the Davidic oath and its native wording, Hebrew hardship and Greek gentleness, strength and sanctity of the ark, provisions and widow, and crown and sanctity. Retained and annotated unusual wording in the pinned Greek.
+- Next unfinished translation: **Psalms 133:1**.
