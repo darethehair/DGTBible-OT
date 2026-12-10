@@ -330,6 +330,12 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                   (15, "Q", "Marks a place where we agree with BHQ against BHS in reading L."),
               }):
             continue  # Exact OSHB WLC editorial annotation, not running text.
+        elif (book == "Eccl" and chapter == 10 and element.tag.endswith("}note") and not list(element)
+              and (number, element.get("n"), (element.text or "").strip()) in {
+                  (3, "y", "Yathir readings in L which we have designated as Qeres when both Dothan and BHS list a Qere."),
+                  (10, "y", "Yathir readings in L which we have designated as Qeres when both Dothan and BHS list a Qere."),
+              }):
+            continue  # Exact OSHB WLC editorial annotation, not running text.
         elif element.tag.endswith("}note") and element.get("n") in {"1", "4", "a", "c", "k", "n", "p", "q", "v"}:
             continue
         elif ((book, chapter, number) == ("1Kgs", 22, 44) and element.tag.endswith("}note")

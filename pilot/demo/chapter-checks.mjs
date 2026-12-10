@@ -11248,6 +11248,20 @@ export function checkChapterRegressions({ verses, correspondence }) {
         for (const v of [mt(15),gr(15)]) assert.match(v.layers.direct.text,/a wise poor man/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Eccl/10/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Eccl/10/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Eccl/10/"+n);
+        for(let n=1;n<=20;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        for(const n of [3,10,20]) assert.ok(mt(n).readings.some(x=>x.display==="ketiv"&&x.qere));
+        assert.match(mt(1).layers.direct.text,/A little folly is weightier than wisdom/);
+        assert.match(gr(1).layers.direct.text,/The saying of wisdom is more precious than the glory of great folly/);
+        assert.match(mt(10).layers.direct.text,/wisdom has the advantage/);
+        assert.match(gr(10).layers.direct.text,/wisdom is no advantage/);
+        assert.match(mt(16).layers.direct.text,/Woe to you, land/);
+        assert.match(gr(16).layers.direct.text,/Woe to you, city/);
+        assert.match(gr(19).layers.direct.text,/wine and oil/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

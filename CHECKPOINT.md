@@ -3030,3 +3030,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 18 Hebrew and 18 native Greek records in 18 mappings. Swete 8:17 already contains some of the Hebrew opening; the rest stays at its native reference. Preserved the written/oral reading of 9:4, the evil person explicitly present only in Swete’s list, vapor versus futility, Sheol and Hades, and the evil versus good net. The poor wise man narrative retains Swete’s hypothetical presentation and the Hebrew’s past narration.
 - Next unfinished translation: **Ecclesiastes 10:1**.
+
+### Ecclesiastes 10 integrated
+
+- Separately reviewed 20 Hebrew and 20 native Greek records in 20 mappings, retaining three marked WLC written/oral readings. Preserved the distinct proverb about folly and wisdom in 10:1, the different use of iron and wisdom in 10:10, city versus land in 10:16, and the difficult extra terms in the Greek bread-and-money saying in 10:19. Translation notes distinguish the contextual reading from the pinned forms.
+- Next unfinished translation: **Ecclesiastes 11:1**.
