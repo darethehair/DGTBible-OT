@@ -2605,3 +2605,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 48 native verses per witness. Preserved the initial Hebrew Praise Yah, the unnumbered Greek Hallelujah, wasting versus fullness, Phinehas’s intervention versus atonement, and the alternate Hebrew reading at 106:45. The last verse closes the Psalter’s fourth internal collection, not the entire canonical book.
 - Next unfinished translation: **Psalms 107:1**.
+
+### Psalms 107 integrated
+
+- Separately reviewed 43 native verses per witness. The seven WLC inverted nuns remain visible as source punctuation, unattached to English word links. Notes record the four repeated thanksgiving scenes, the Hebrew harbor versus the Greek care of his will, and the shorter Greek 106:35.
+- Next unfinished translation: **Psalms 108:1**.
