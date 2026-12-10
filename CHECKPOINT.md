@@ -2815,3 +2815,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 14 verses per witness. Preserved the written/oral reading for the heavenly host, stars of light versus stars and light, the shared 4–5 span for the waters above heaven, and the different closing lines.
 - Next unfinished translation: **Psalms 149:1**.
+
+### Psalms 149 integrated
+
+- Separately reviewed nine verses per witness. Preserved the two openings, the distinct verbs about the humble or gentle, singular versus plural swords in verse 6, and the Hebrew closing praise not repeated in the pinned Greek.
+- Next unfinished translation: **Psalms 150:1**.
