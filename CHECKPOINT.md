@@ -2610,3 +2610,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 43 native verses per witness. The seven WLC inverted nuns remain visible as source punctuation, unattached to English word links. Notes record the four repeated thanksgiving scenes, the Hebrew harbor versus the Greek care of his will, and the shorter Greek 106:35.
 - Next unfinished translation: **Psalms 108:1**.
+
+### Psalms 108 integrated
+
+- Separately reviewed fourteen native verses per witness, including its parallels with Psalms 57 and 60. Notes preserve the distinct dawn expressions, the speaker’s exultation versus exaltation, and the differing Philistia and foreigners clauses.
+- Next unfinished translation: **Psalms 109:1**.
