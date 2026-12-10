@@ -2832,3 +2832,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed all 33 native Hebrew and 32 native Swete Greek verses. Locked WLC and Swete Proverbs at the established immutable revisions and license terms. Excluded only the exact OSHB editorial note at 1:17 from the Hebrew running text.
 - Preserved Hebrew-only 1:16, the expanded Greek wisdom saying in 1:7, the different net saying in verse 17, the distinct occurrence links within the joined Greek surface in verse 22, and the Hebrew written/oral reading at 1:27.
 - Next unfinished translation: **Proverbs 2:1**.
+
+### Proverbs 2 integrated
+
+- Separately reviewed 22 verses per witness. Preserved the shifted shield image across a native 7–8 span and both Hebrew written/oral readings, the contrasting warning about a woman and about evil counsel, and the Greek conditional ending. Kept three exact editorial annotations at MT 2:21 out of the running text.
+- Next unfinished translation: **Proverbs 3:1**.
