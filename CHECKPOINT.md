@@ -2770,3 +2770,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 24 verses per witness. Preserved the shorter Greek darkness verse, the first/second-person differences in verses 14 and 16, both Hebrew written/oral readings, and the unusual printed wording of the pinned witnesses without conflating them.
 - Next unfinished translation: **Psalms 140:1**.
+
+### Psalms 140 integrated
+
+- Separately reviewed 14 verses per witness. Preserved both numbered headings, the different pleas in verse 9, and three Hebrew written/oral pairs. The shared 11–12 span retains Greek “waterless places” in its native position and the Hebrew clause about the slanderer.
+- Next unfinished translation: **Psalms 141:1**.
