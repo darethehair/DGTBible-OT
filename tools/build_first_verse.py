@@ -190,7 +190,7 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
         elif (element.tag.endswith("}note") and element.get("type") == "alternative"
               and element.find("./{*}rdg[@type='x-accent']") is not None):
             continue  # Alternate accents do not replace the pinned running text.
-        elif ((book, chapter, number) in {("2Kgs", 6, 25), ("1Chr", 15, 13), ("1Chr", 20, 4), ("2Chr", 20, 1), ("2Chr", 20, 35), ("2Chr", 24, 4), ("2Chr", 30, 3), ("Ezra", 3, 5)}
+        elif ((book, chapter, number) in {("2Kgs", 6, 25), ("1Chr", 15, 13), ("1Chr", 20, 4), ("2Chr", 20, 1), ("2Chr", 20, 35), ("2Chr", 24, 4), ("2Chr", 30, 3), ("Ezra", 3, 5), ("Ps", 106, 1)}
               and element.tag.endswith("}note")
               and element.attrib == {"type": "exegesis"} and not list(element)
               and (element.text or "").strip() == "A single word in the text has been divided for exegesis."):

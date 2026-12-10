@@ -2600,3 +2600,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 45 native verses per witness. Notes retain Swete’s unnumbered Hallelujah, the written and traditional readings for Joseph’s fetters and God’s words, the Greek absence of “not” at 104:28, and the Hebrew closing “Praise Yah.”
 - Next unfinished translation: **Psalms 106:1**.
+
+### Psalms 106 integrated
+
+- Separately reviewed 48 native verses per witness. Preserved the initial Hebrew Praise Yah, the unnumbered Greek Hallelujah, wasting versus fullness, Phinehas’s intervention versus atonement, and the alternate Hebrew reading at 106:45. The last verse closes the Psalter’s fourth internal collection, not the entire canonical book.
+- Next unfinished translation: **Psalms 107:1**.
