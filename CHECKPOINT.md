@@ -2873,3 +2873,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 18 Hebrew and 24 Swete Greek native records. Kept the parallel Hebrew invitations, the Greek distinction between “foolish” and “most foolish,” the contrasting fate of Folly’s guests, and both Greek-only runs 9:12a–c and 9:18a–c with their pinned labels and noted irregular forms.
 - Next unfinished translation: **Proverbs 10:1**.
+
+### Proverbs 10 integrated
+
+- Separately reviewed 32 Hebrew and 33 Swete Greek native records. Kept the Hebrew heading, the Greek-only 10:4a, the mouth versus hand in 10:11, love covering offenses versus friendship covering the peaceable in 10:12, and the distinct similes at 10:26. Excluded the exact OSHB editorial note at 10:10 without changing the running source.
+- Next unfinished translation: **Proverbs 11:1**.

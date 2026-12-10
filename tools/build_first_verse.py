@@ -213,6 +213,11 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                   (35, "y", "Yathir readings in L which we have designated as Qeres when both Dothan and BHS list a Qere."),
               }):
             continue  # Pin-specific OSHB metadata, not running words.
+        elif (book == "Prov" and chapter == 10 and element.tag.endswith("}note") and not list(element)
+              and (number, element.get("n"), (element.text or "").strip()) in {
+                  (10, "Q", "Marks a place where we agree with BHQ against BHS in reading L."),
+              }):
+            continue  # Pin-specific OSHB metadata, not running words.
         elif element.tag.endswith("}note") and element.get("n") in {"1", "4", "a", "c", "k", "n", "p", "q", "v"}:
             continue
         elif ((book, chapter, number) == ("1Kgs", 22, 44) and element.tag.endswith("}note")
@@ -638,6 +643,7 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     for chunk in text.split():
         if (book, chapter, number, paragraph, chunk) in {
             ("Prov", 6, "8a", None, "aἢ"), ("Prov", 6, "8b", None, "ᵇἧς"),
+            ("Prov", 10, "4a", None, "aυἱὸς"),
             ("Prov", 9, "12a", None, "aὃς"),
             ("Prov", 9, "12b", None, "ᵇἀπέλιπεν"),
             ("Prov", 9, "18a", None, "aἀλλὰ"),
@@ -968,6 +974,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and (number, surface, source_text) in {("27a", "ὁδοὺς", "a"), ("27b", "αὐτὸς", "ᵇ")})
             and not (corpus == "lxx" and book == "Prov" and chapter == 6
                      and (number, surface, source_text) in {("8a", "ἢ", "a"), ("8b", "ἧς", "ᵇ")})
+            and not (corpus == "lxx" and book == "Prov" and chapter == 10
+                     and (number, surface, source_text) in {("4a", "υἱὸς", "a")})
             and not (corpus == "lxx" and book == "Prov" and chapter == 9
                      and (number, surface, source_text) in {("12a", "ὃς", "a"), ("12b", "ἀπέλιπεν", "ᵇ"), ("18a", "ἀλλὰ", "a"), ("18b", "ἀπὸ", "ᵇ"), ("18c", "ἵνᾷ", "c")})
             and not (corpus == "lxx" and book == "Prov" and chapter == 8
