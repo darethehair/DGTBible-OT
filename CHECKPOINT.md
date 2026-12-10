@@ -2963,3 +2963,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 27 Hebrew and 29 Swete records and 27 correspondence rows. Kept native Greek 27:20a and 27:21a with their printed letters, and Swete 27:26’s inline numeral as source evidence rather than a lexical word. Preserved four WLC written/oral pairs and the independent Hebrew and Greek comparisons between faces and hearts or minds.
 - Next unfinished translation: **Proverbs 28:1**.
+
+### Proverbs 28 integrated
+
+- Reviewed all 28 Hebrew and 29 Swete records and 28 correspondence rows. Preserved two WLC written/oral pairs, the Greek-only native 28:17a with its attached print marker, and the printed irregular Greek forms in 28:8 and 28:23 with notes on probable senses. Kept Hebrew confession and mercy distinct from Swete’s reproof and love in 28:13.
+- Next unfinished translation: **Proverbs 29:1**. Reserve native Swete 29:28–49 for the Hebrew Proverbs 31 work unit.
