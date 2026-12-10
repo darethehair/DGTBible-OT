@@ -2837,3 +2837,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 22 verses per witness. Preserved the shifted shield image across a native 7–8 span and both Hebrew written/oral readings, the contrasting warning about a woman and about evil counsel, and the Greek conditional ending. Kept three exact editorial annotations at MT 2:21 out of the running text.
 - Next unfinished translation: **Proverbs 3:1**.
+
+### Proverbs 3 integrated
+
+- Separately reviewed 35 Hebrew and 37 Swete Greek native records. Retained the favor clause’s shifted position, the feminine Greek pronoun in verse 6, the separate occurrences inside the joined Greek surface in verse 9, and native Greek 3:16a and 3:22a with their exact nonlexical source marks.
+- Recorded five Hebrew written/oral pairs and kept the printed Greek negative in verse 32 rather than harmonizing it.
+- Next unfinished translation: **Proverbs 4:1**.

@@ -10527,6 +10527,30 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(mt(21).source_text,/BHS|BHQ|anomalous/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Prov/3/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/3/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/3/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=35;n++) {
+            let refs=n===3||n===4?[3,4]:n===16||n===22?[n,n+"a"]:[n];
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,refs.map(ref=>gr(ref).id));
+        }
+        assert.deepEqual(findMappingForMT(mt(4).id).mt,[mt(3).id,mt(4).id]);
+        assert.match(m(3),/tablet of your heart/);
+        assert.match(g(3),/find favor/);
+        assert.doesNotMatch(g(3),/tablet/);
+        assert.match(m(6),/acknowledge him/);
+        assert.match(g(6),/she may straighten/);
+        const deity=gr(9).source_tokens.find(t=>t.surface==="τὸκύριον");
+        assert.deepEqual(deity.components.map(c=>c.surface),["τὸ","κύριον"]);
+        assert.match(g("16a"),/^Righteousness goes out from her mouth/);
+        assert.match(g("22a"),/healing for your flesh/);
+        assert.ok(gr("16a").source_text.startsWith("a ¹⁶aἐκ"));
+        assert.ok(gr("22a").source_text.startsWith("aἔσται"));
+        for(const n of [15,27,28,30,34]) assert.ok(mt(n).readings.some(x=>x.display==="ketiv"&&x.qere));
+        assert.match(g(32),/he does not sit in council with the righteous/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
