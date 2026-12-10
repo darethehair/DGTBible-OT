@@ -3000,3 +3000,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 22 native records per witness and 22 mappings. Linked each “a time to” occurrence separately and retained the rejoined Greek line-wrap in 3:5. Kept Hebrew eternity distinct from Swete’s whole age, the pursued thing from the pursued person, Hebrew wickedness in both places from Swete’s godless and devout persons, and the participial wording of Hebrew 3:21 from the explicitly double “whether” question in Swete.
 - Next unfinished translation: **Ecclesiastes 4:1**.
+
+### Ecclesiastes 4 integrated
+
+- Separately reviewed 17 native Hebrew and 17 Greek records in 17 mappings. Preserved both WLC written/oral pairs (eyes/eye and feet/foot), the contrast between active and passive clauses in 4:12, and Swete’s “your sacrifice” in 4:17. Kept the house-of-God verse at native 4:17 despite conventional English numbering at 5:1.
+- Next unfinished translation: **Ecclesiastes 5:1**. Use WLC and Swete’s native Chapter 5 divisions (both have 19 verses).
