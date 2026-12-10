@@ -2635,3 +2635,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed ten native verses per witness. Notes record the companion Hebrew acrostic, the description shared with Psalm 111, trust versus hope in verse 7, and the raised-horn metaphor.
 - Next unfinished translation: **Psalms 113:1**.
+
+### Psalms 113 integrated
+
+- Separately reviewed nine native verses per witness. Notes distinguish Hebrew's framing calls to praise, the contrast in looking down or looking upon lowly things, and whether the mother or children rejoice in verse 9.
+- Next unfinished translation: **Psalms 114:1**, corresponding to the first part of Greek Psalm 113.

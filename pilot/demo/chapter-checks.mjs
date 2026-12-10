@@ -9861,6 +9861,21 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(9).notes.some(x=>x.includes("2 Corinthians 9:9")));
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/113/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/113/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/112/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=9;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(m(1),/^Praise Yah!/);
+        assert.doesNotMatch(g(1),/Hallelujah/);
+        assert.match(m(5),/sits on high/);
+        assert.match(m(6),/stoops to look/);
+        assert.match(g(6),/looking upon the lowly things/);
+        assert.match(m(9),/joyful mother of children.*Praise Yah!/);
+        assert.match(g(9),/mother of rejoicing children/);
+        assert.ok(gr(9).notes.some(x=>x.includes("Greek genitive plural")&&x.includes("children")));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
