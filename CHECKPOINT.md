@@ -2535,3 +2535,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 16 MT verses and 15 Swete verses. Swete 91:15 spans MT 92:15–16. Notes preserve the title and instrument differences, the oil/old-age contrast, and the final Hebrew written and traditional readings. A single printed Greek line break is joined as one lexical occurrence.
 - Next unfinished translation: **Psalms 93:1**.
+
+### Psalms 93 integrated
+
+- Separately reviewed five native verses per witness. Notes record the unnumbered Swete heading, the difference between a world that stands firm and the Lord making it firm, and the witnesses’ distinct descriptions of the waters.
+- Next unfinished translation: **Psalms 94:1**.
