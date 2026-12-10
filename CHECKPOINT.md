@@ -2660,3 +2660,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed two native verses per witness. Greek introduces a switch to a third-person command and keeps Hallelujah in an unnumbered heading; Hebrew addresses both groups directly and closes with “Praise Yah.”
 - Next unfinished translation: **Psalms 118:1**.
+
+### Psalms 118 integrated
+
+- Separately reviewed 29 Hebrew and 28 Swete verses. Preserved the unmatched third call to repeat the refrain, the extinguished versus kindled thorn fire, the cornerstone image, the interpretation of the festival line, and Swete’s repetition of verse 21 in the penultimate verse.
+- Next unfinished translation: **Psalms 119:1**.
