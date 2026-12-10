@@ -2853,3 +2853,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 23 verses per witness. Preserved the contrasting images of wormwood/gall, the cistern/vessels and spring wording, and Swete’s distinct treatment of the closing consequences. Kept the exact editorial annotation at MT 5:22 out of the running text.
 - Next unfinished translation: **Proverbs 6:1**.
+
+### Proverbs 6 integrated
+
+- Independently reviewed 35 Hebrew and 39 Swete Greek native records. Preserved Greek-only 6:8a–c (the bee) and 6:11a (the reward of diligence), Hebrew written and oral readings in 6:14 and 6:16, the numerical saying versus Swete’s continuation, and the different senses of the bread comparison in 6:26. Excluded only identified editorial annotations and kept the exact attached Swete verse markers outside lexical links.
+- Next unfinished translation: **Proverbs 7:1**.

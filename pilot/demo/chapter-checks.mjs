@@ -10594,6 +10594,27 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(23),/cast out from the fullness of his own life/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Prov/6/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/6/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/6/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=35;n++) {
+            const refs=n===8?[8,"8a","8b","8c"]:n===11?[11,"11a"]:[n];
+            const row=findMappingForMT(mt(n).id);
+            assert.deepEqual(row.lxx,refs.map(ref=>gr(ref).id));
+        }
+        assert.match(m(6),/the ant/);
+        assert.match(g("8a"),/go to the bee/);
+        assert.ok(gr("8a").source_text.startsWith("aἢ"));
+        assert.ok(gr("8b").source_text.startsWith("ᵇἧς"));
+        assert.match(g("11a"),/your harvest will come like a spring/);
+        for(const n of [14,16]) assert.ok(mt(n).readings.some(x=>x.display==="ketiv"&&x.qere));
+        for(const n of [13,16,22]) assert.doesNotMatch(mt(n).source_text,/BHS|BHQ|Dothan/);
+        assert.match(m(16),/^Six things Yahweh hates/);
+        assert.match(g(16),/^Because he delights in all that God hates/);
+        assert.match(g(26),/the price of a prostitute/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
