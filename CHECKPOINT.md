@@ -2500,3 +2500,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 14 native verses in each witness. Notes preserve the written and traditional Hebrew readings in 85:2, the warning/turning contrast in the corresponding Greek 84:9, and the verbal contrast in 85:12.
 - Next unfinished translation: **Psalms 86:1**.
+
+### Psalms 86 integrated
+
+- Separately reviewed 17 native verses in each witness. Notes retain the unnumbered Swete heading, the future and past alternatives in 86:7, and uniting the heart versus rejoicing in 86:11; visible Swete spellings are retained.
+- Next unfinished translation: **Psalms 87:1**.
