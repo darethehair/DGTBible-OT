@@ -1,0 +1,1 @@
+Reviewed prefix through Hebrew 119:112, 102 Swete verses; verified 214 verse records, 110 mappings, zero errors and no wide candidates. Next Hebrew 119:113 / Greek 118:113. Started 2026-12-10T07:47:45.419765Z. Draft only; do not merge this branch.
