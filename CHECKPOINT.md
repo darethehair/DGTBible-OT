@@ -2933,3 +2933,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 31 Hebrew and 30 native Swete verse records, preserving the Hebrew-only 21:5 and written/oral readings at 21:19 and 21:29. In 21:29, Hebrew’s written verb and plural object differ from the oral pair; Swete has the understanding verb but plural ways. Preserved deliverance versus help in 21:31, and the distinct Hebrew and Greek referents in 21:30.
 - Next unfinished translation: **Proverbs 22:1**. The final part of this chapter begins Swete’s multi-chapter displacements; use checked native references rather than equal numbering.
+
+### Proverbs 22 integrated
+
+- Reviewed 29 Hebrew and 29 native Swete records. Preserved the Hebrew-only instruction at 22:6, six written/oral pairs, the native Greek additions 22:8a, 22:9a and 22:14a, and the source sigla in the Greek. Kept Greek 22:25’s unfinished wording uncompleted, and grouped MT 22:26–27 with Swete 22:26 and MT 22:28–29 with Swete 22:28 without duplicating native records.
+- Next unfinished translation: **Proverbs 23:1**.
