@@ -2565,3 +2565,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed nine native verses per witness. Notes preserve Swete’s unnumbered David heading, Jacob and the house of Israel, the distinct trumpet descriptions, and the river and mountain clauses.
 - Next unfinished translation: **Psalms 99:1**.
+
+### Psalms 99 integrated
+
+- Separately reviewed nine native verses per witness. The shifted holiness refrain is mapped across MT 99:5–6 and Greek 98:5–6. The printed (6) preceding Moses is displayed but excluded from lexical alignment.
+- Next unfinished translation: **Psalms 100:1**.
