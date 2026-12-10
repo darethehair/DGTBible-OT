@@ -10906,6 +10906,24 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(23).layers.direct.text,/Wisdom is an adornment for young men/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Prov/21/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/21/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/21/"+n);
+        for(let n=1;n<=31;n++) {
+            const map=findMappingForMT(mt(n).id);
+            assert.deepEqual(map.lxx,n===5?[]:[gr(n).id]);
+            if(n===5) assert.equal(map.relation,"unmatched");
+        }
+        assert.equal(mt(19).readings.filter(x=>x.display==="ketiv"&&x.qere).length,1);
+        assert.equal(mt(29).readings.filter(x=>x.display==="ketiv"&&x.qere).length,2);
+        assert.match(mt(29).layers.direct.text,/makes firm his ways/);
+        assert.match(gr(29).layers.direct.text,/understands his ways/);
+        assert.match(mt(30).layers.direct.text,/counsel against Yahweh/);
+        assert.match(gr(30).layers.direct.text,/counsel for the ungodly one/);
+        assert.match(mt(31).layers.direct.text,/deliverance belongs to Yahweh/);
+        assert.match(gr(31).layers.direct.text,/help comes from the Lord/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
