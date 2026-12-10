@@ -249,6 +249,12 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                   (32, "Q", "Marks a place where we agree with BHQ against BHS in reading L."),
               }):
             continue  # Pin-specific OSHB metadata, not running words.
+        elif (book == "Prov" and chapter == 16 and element.tag.endswith("}note") and not list(element)
+              and (number, element.get("n"), (element.text or "").strip()) in {
+                  (4, "C", "We read one or more accents in L differently from BHQ."),
+                  (28, "6", "Small letter(s). Shown as small letters without a superscript note number."),
+              }):
+            continue  # Pin-specific OSHB metadata, not running words.
         elif element.tag.endswith("}note") and element.get("n") in {"1", "4", "a", "c", "k", "n", "p", "q", "v"}:
             continue
         elif ((book, chapter, number) == ("1Kgs", 22, 44) and element.tag.endswith("}note")
