@@ -20,9 +20,9 @@ DGTBible-OT is a free, open-source study Bible for readers who want to examine S
 
 <!-- BEGIN GENERATED PROGRESS -->
 
-![Translation progress: 668 of 929 chapters, 20 of 39 books](docs/assets/translation-progress.svg)
+![Translation progress: 669 of 929 chapters, 20 of 39 books](docs/assets/translation-progress.svg)
 
-**668 of 929 chapters (71.9%) · 20 of 39 books complete** as reviewed drafts.
+**669 of 929 chapters (72.0%) · 20 of 39 books complete** as reviewed drafts.
 
 <details>
 <summary>Book-by-book progress</summary>
@@ -48,7 +48,7 @@ DGTBible-OT is a free, open-source study Bible for readers who want to examine S
 | Esther | 10 / 10 | Complete |
 | Job | 42 / 42 | Complete |
 | Psalms | 150 / 150 | Complete |
-| Proverbs | 28 / 31 | In progress |
+| Proverbs | 29 / 31 | In progress |
 | Daniel | 12 / 12 | Complete |
 
 18 books not yet started. Progress uses the standard 929-chapter Protestant OT count, with native MT/LXX verse numbering retained within each passage. Daniel was translated out of sequence.

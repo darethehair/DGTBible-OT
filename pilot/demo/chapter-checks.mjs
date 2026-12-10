@@ -11047,6 +11047,19 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(13).layers.direct.text,/recounts reproofs will be loved/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Prov/29/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/29/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/29/"+n);
+        for(let n=1;n<=27;n++) {
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        }
+        assert.match(mt(18).layers.direct.text,/Without vision, a people casts off restraint/);
+        assert.match(gr(18).layers.direct.text,/No interpreter will arise for a lawless nation/);
+        assert.ok(gr(20).source_text.includes("ἴβῃς"));
+        assert.match(gr(24).layers.direct.text,/do not report…$/);
+        assert.match(gr(25).layers.direct.text,/will rejoice.*will be saved/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
