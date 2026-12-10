@@ -9245,6 +9245,29 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(g(19),/lightning/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/78/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/78/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/77/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=72;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.ok(gr(1).notes.some(x=>x.includes("unnumbered Greek heading")));
+        assert.match(m(13),/like a heap/);
+        assert.match(g(13),/like a skin bottle/);
+        assert.match(m(25),/bread of the mighty ones/);
+        assert.match(g(25),/bread of angels/);
+        assert.match(m(26),/east wind/);
+        assert.match(g(26),/southwest wind/);
+        assert.match(gr(36).source_text,/καὶσσῃ/);
+        const t=gr(36).source_tokens;
+        assert.equal(t[t.findIndex(x=>x.surface==="σσῃ")-1].surface,"καὶ");
+        assert.match(m(50),/life to the pestilence/);
+        assert.match(g(50),/livestock to death/);
+        assert.match(m(69),/like the heights/);
+        assert.match(g(69),/one-horned animals/);
+        assert.match(m(72),/skill of his hands/);
+        assert.match(g(72),/understanding of his hands/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
