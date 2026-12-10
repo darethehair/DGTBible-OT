@@ -9876,6 +9876,22 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(9).notes.some(x=>x.includes("Greek genitive plural")&&x.includes("children")));
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/114/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/114/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/113/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=8;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.ok(gr(1).notes.some(x=>x.includes("Greek 113:9")));
+        assert.match(m(5),/you flee/);
+        assert.match(g(5),/you fled/);
+        assert.match(m(6),/Hills, like lambs/);
+        assert.doesNotMatch(g(6),/hills/i);
+        assert.match(m(7),/tremble, earth/);
+        assert.match(g(7),/the earth was shaken/);
+        assert.match(m(8),/a pool of water.*a spring of water/);
+        assert.match(g(8),/pools of water.*springs of water/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
