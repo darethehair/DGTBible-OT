@@ -10729,6 +10729,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(31),/scarcely saved/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Prov/12/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/12/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/12/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=28;n++) {
+            const refs=[11,13].includes(n)?[n,n+"a"]:[n];
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,refs.map(ref=>gr(ref).id));
+        }
+        assert.match(m(4),/decay in his bones/);
+        assert.match(g(4),/a worm is in wood/);
+        assert.ok(gr("11a").source_text.startsWith("a ὅς"));
+        assert.ok(gr("13a").source_text.startsWith("a ὁ"));
+        assert.ok(mt(14).readings.some(x=>x.display==="ketiv"&&x.qere));
+        assert.match(m(14),/recompense for a person’s hands/);
+        assert.match(g(14),/recompense of his lips/);
+        assert.match(m(18),/thrusts of a sword/);
+        assert.match(g(18),/the tongues of wise people heal/);
+        assert.match(m(28),/there is no death/);
+        assert.match(g(28),/ways of the resentful lead to death/);
+        for(const n of [1,18,24]) assert.doesNotMatch(mt(n).source_text,/BHS|BHQ/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
