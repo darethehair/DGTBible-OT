@@ -10772,6 +10772,24 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(23),/many years in wealth/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Prov/14/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/14/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/14/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=35;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(m(12),/its end is ways of death/);
+        assert.match(g(12),/the depths of Hades/);
+        assert.match(m(13),/Even in laughter/);
+        assert.match(g(13),/grief does not mingle/);
+        assert.ok(mt(21).readings.some(x=>x.display==="ketiv"&&x.qere));
+        assert.match(g(22),/Plotters of evil do not know mercy/);
+        assert.match(m(27),/^The fear of Yahweh is a fountain of life/);
+        assert.match(g(27),/^The command of the Lord is a fountain of life/);
+        assert.match(m(32),/takes refuge in his death/);
+        assert.match(g(32),/trusts in his own piety/);
+        for(const n of [13,31]) assert.doesNotMatch(mt(n).source_text,/BHS|BHQ/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -2893,3 +2893,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 25 Hebrew and 26 Swete Greek native records. Preserved Hebrew-only 13:6, additions 13:9a and 13:13a, two written/oral distinctions at 13:20, hope deferred versus help toward hope at 13:12, and the differing messenger and poverty sayings.
 - Next unfinished translation: **Proverbs 14:1**.
+
+### Proverbs 14 integrated
+
+- Separately reviewed all 35 native records per witness. Preserved the Hebrew written/oral distinction at 14:21, the longer Greek 14:22, the road ending in death versus the depths of Hades, grief even in laughter versus no mingling in joy, and refuge in death versus trust in one’s piety.
+- Next unfinished translation: **Proverbs 15:1**.
