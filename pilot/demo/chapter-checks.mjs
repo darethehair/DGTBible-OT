@@ -9943,6 +9943,26 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(gr(2).layers.direct.text,/Praise Yah|Hallelujah/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/118/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/118/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/117/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=29;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,n===4?[]:[gr(n).id]);
+        assert.ok(!gr(4));
+        assert.match(m(4),/those who fear Yahweh/);
+        assert.match(g(3),/that he is good/);
+        assert.match(m(12),/were extinguished like a fire of thorns/);
+        assert.match(g(12),/bees surround a honeycomb.*were kindled/);
+        assert.match(m(16),/acts valiantly/);
+        assert.match(g(16),/raised me/);
+        assert.match(m(22),/stone that the builders rejected.*cornerstone/);
+        assert.match(g(22),/stone that the builders rejected.*cornerstone/);
+        assert.ok(mt(22).notes.some(x=>x.includes("Matthew 21:42")));
+        assert.match(m(27),/festal offering with cords/);
+        assert.match(g(27),/feast with thick boughs/);
+        assert.ok(g(28).endsWith(g(21)));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
