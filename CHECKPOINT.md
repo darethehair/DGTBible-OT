@@ -2505,3 +2505,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 17 native verses in each witness. Notes retain the unnumbered Swete heading, the future and past alternatives in 86:7, and uniting the heart versus rejoicing in 86:11; visible Swete spellings are retained.
 - Next unfinished translation: **Psalms 87:1**.
+
+### Psalms 87 integrated
+
+- Separately reviewed seven native verses per witness. Retained Swete’s unnumbered heading and the contrasts in the names, “Mother Zion,” the register, and the last line. Apparent Swete transcription anomalies are noted without changing the visible source.
+- Next unfinished translation: **Psalms 88:1**.

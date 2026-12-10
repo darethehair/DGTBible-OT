@@ -9396,6 +9396,22 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(11).source_tokens.some(t=>t.surface==="δήγησόν"));
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/87/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/87/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/86/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=7;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(m(4),/Philistia and Tyre with Cush/);
+        assert.match(g(4),/foreigners and Tyre and the people of the Ethiopians/);
+        assert.doesNotMatch(m(5),/Mother/);
+        assert.match(g(5),/Mother Zion/);
+        assert.ok(mt(5).notes.some(x=>x.includes("Mother Zion")));
+        assert.ok(gr(5).notes.some(x=>x.includes("Mother Zion")));
+        assert.match(m(7),/my springs are in you/);
+        assert.match(g(7),/dwelling is in you/);
+        assert.ok(gr(6).source_tokens.some(t=>t.surface==="γεγενημέναων"));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
