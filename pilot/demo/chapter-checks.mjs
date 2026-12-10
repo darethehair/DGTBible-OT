@@ -10127,6 +10127,20 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(6),/Peace be upon Israel/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/129/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/129/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/128/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=8;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(m(3),/plowers plowed.*made their furrows long/);
+        assert.match(g(3),/sinners were working.*prolonged their lawlessness/);
+        assert.ok(mt(3).readings.some(x=>x.display==="ketiv"&&x.qere));
+        assert.match(m(4),/cut the cords/);
+        assert.match(g(4),/broke the neck/);
+        assert.match(m(8),/blessing of Yahweh be upon you/);
+        assert.match(g(8),/blessing of the Lord be upon us/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
