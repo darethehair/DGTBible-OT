@@ -76,6 +76,13 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                         or children[0].get("type") != "x-suspended" or children[0].text != "נַ"):
                     raise ValueError("Unexpected suspended-letter source markup")
                 parts = "".join(element.itertext()).split("/")
+            elif (book, chapter, number, element.get("id")) == ("Ps", 80, 14, "193SD"):
+                children = list(element)
+                if (len(children) != 1 or not children[0].tag.endswith("}seg")
+                        or children[0].attrib != {"type": "x-suspended"}
+                        or children[0].text != "עַ" or children[0].tail != "ר"):
+                    raise ValueError("Unexpected Psalms 80:14 suspended-letter markup")
+                parts = "".join(element.itertext()).split("/")
             else:
                 parts = element.text.split("/")
             morphology = element.attrib["morph"]
@@ -120,7 +127,7 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                   (38, 15, "7", "Suspended letter(s). Shown as suspended letters without a superscript note number."),
               }):
             continue  # The medial form and suspended letters remain in the exact running text.
-        elif ((book, chapter, number) == ("Judg", 18, 30) and element.tag.endswith("}note")
+        elif ((book, chapter, number) in {("Judg", 18, 30), ("Ps", 80, 14)} and element.tag.endswith("}note")
               and element.get("n") == "7" and not list(element)
               and (element.text or "").strip() ==
               "Suspended letter(s). Shown as suspended letters without a superscript note number."):
@@ -446,6 +453,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         if text.count("καὶσσῃ") != 1:
             raise ValueError("Unexpected Swete Psalm 77:36 fused damaged phrase")
         text = text.replace("καὶσσῃ", "καὶ σσῃ")
+    if (book, chapter, number, paragraph) == ("Ps", 79, 1, None):
+        if text.count("μαρτύ. ριον") != 1:
+            raise ValueError("Unexpected Swete Psalm 79:1 divided testimony")
+        text = text.replace("μαρτύ. ριον", "μαρτύριον")
     if (book, chapter, number, paragraph) == ("Ps", 61, 2, None):
         # Keep the joined display but link the two lexical occurrences separately.
         if text.count("ψυχἠμου") != 1:
