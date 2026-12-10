@@ -2995,3 +2995,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 26 native records per witness across 26 correspondences. Preserved the disputed Hebrew pair of luxuries versus Swete’s male cupbearer and female wine-pourers, the king versus counsel in 2:12, the Hebrew question versus the Greek statement in 2:22, and hasten apart from me versus drink apart from him in 2:25. Excluded only the exact Hebrew editorial Q note, not any reading. Rejoined the documented Greek printing line-wrap in 2:13 without changing the letters.
 - Next unfinished translation: **Ecclesiastes 3:1**.
+
+### Ecclesiastes 3 integrated
+
+- Separately reviewed all 22 native records per witness and 22 mappings. Linked each “a time to” occurrence separately and retained the rejoined Greek line-wrap in 3:5. Kept Hebrew eternity distinct from Swete’s whole age, the pursued thing from the pursued person, Hebrew wickedness in both places from Swete’s godless and devout persons, and the participial wording of Hebrew 3:21 from the explicitly double “whether” question in Swete.
+- Next unfinished translation: **Ecclesiastes 4:1**.
