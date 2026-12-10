@@ -2765,3 +2765,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed eight verses per witness. Preserved gods/divine beings versus angels, utterance versus holy name, an answered call versus a plea for quick hearing, and the unexpected Greek “my hands” without harmonizing these readings.
 - Next unfinished translation: **Psalms 139:1**.
+
+### Psalms 139 integrated
+
+- Separately reviewed 24 verses per witness. Preserved the shorter Greek darkness verse, the first/second-person differences in verses 14 and 16, both Hebrew written/oral readings, and the unusual printed wording of the pinned witnesses without conflating them.
+- Next unfinished translation: **Psalms 140:1**.
