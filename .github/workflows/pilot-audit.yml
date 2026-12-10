@@ -12,6 +12,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -70,6 +72,25 @@ jobs:
           cp docs/SOURCE-PINS.md preview/SOURCE-PINS.md
           cp docs/OT-MANUSCRIPTS.md preview/OT-MANUSCRIPTS.md
           printf '%s\n' 'Experimental draft; not certified. Greek adapted data CC BY-SA 4.0; Hebrew annotations CC BY 4.0. See pilot-lock.json and SOURCE-PINS.md for attribution.' > preview/NOTICE.txt
+      - name: Check whether word interaction changed
+        id: word-ui
+        env:
+          BEFORE: ${{ github.event.before }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          base="${BASE:-$BEFORE}"
+          if [ -z "$base" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          elif ! git diff --quiet "$base" HEAD -- pilot/demo/reader.mjs pilot/demo/index.html tools/test_quick_word_browser.cjs; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Test changed word interaction in browser
+        if: steps.word-ui.outputs.changed == 'true'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/dgt-browser" playwright@1.57.0
+          "$RUNNER_TEMP/dgt-browser/node_modules/.bin/playwright" install --with-deps chromium
+          python -m http.server 8765 --directory preview > "$RUNNER_TEMP/ot-browser.log" 2>&1 &
+          NODE_PATH="$RUNNER_TEMP/dgt-browser/node_modules" node tools/test_quick_word_browser.cjs
       - uses: actions/upload-artifact@v4
         with:
           name: experimental-ot-preview

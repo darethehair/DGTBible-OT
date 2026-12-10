@@ -62,10 +62,21 @@ function renderVerse(verse, index) {
         button.addEventListener("pointerleave", () => paint(pinned));
         button.addEventListener("focus", () => paint(item.id));
         button.addEventListener("blur", () => paint(pinned));
-        button.addEventListener("click", () => {
+        let pressedType="";
+        button.addEventListener("pointerdown",event=>{pressedType=event.pointerType});
+        button.addEventListener("pointercancel",()=>{pressedType=""});
+        button.addEventListener("click", event => {
+            const type=event.pointerType||(event.detail!==0?pressedType:"mouse");
+            pressedType="";
             if (picking) { selectWord(verse,item); return; }
-            pinned = pinned === item.id ? null : item.id;
-            paint(pinned);
+            if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey||window.getSelection()?.toString())return;
+            const touch=type==="touch"||type==="pen";
+            const same=quickSelection?.button===button;
+            if(same&&!quickBox.hidden){closeQuickWord();return}
+            if(!same)closeQuickWord();
+            pinned=item.id;paint(pinned);
+            quickSelection={button,clear:()=>{pinned=null;paint(null)}};
+            if(!touch||same)openQuickWord(verse,item,button,touch);
         });
         return button;
     }
@@ -244,6 +255,7 @@ function updateControls() {
     });
 }
 function renderControls() {
+    closeQuickWord();
     const mode = document.querySelector("#reading-mode").value;
     const checked = new Set(Array.from(document.querySelectorAll("[data-toggle]:checked"),
         input => input.dataset.toggle));
@@ -551,15 +563,61 @@ function typography(){
  for(const k of ['hebrew','greek','english'])for(const [suffix,field] of [['font','Font'],['size','Size']])$(k+'-'+suffix).addEventListener('input',e=>{prefs[k+field]=e.target.value;apply();try{localStorage.setItem('dgt-ot-fonts',JSON.stringify(prefs))}catch{}});
  $('reset-fonts').onclick=()=>{prefs={};apply();try{localStorage.removeItem('dgt-ot-fonts')}catch{}};apply();
 }
-function setPicking(on){picking=on;document.body.classList.toggle('picking',on);$('pick-word').setAttribute('aria-pressed',String(on));$('pick-word').textContent=on?'Cancel picking':'Pick a word from a verse'}
-function selectWord(v,item){
- setPicking(false);$('word-study').open=true;$('search-tradition').value=tradition(v);$('word-query').value=item.surface;const direct=components(v).find(w=>w.id===item.id);$('search-kind').value=direct?'original':item.id.includes('/transliteration/')?'transliteration':item.id.includes('/literal/')?'literal':'direct';
- const area=$('selected-word');area.replaceChildren();const heading=document.createElement('strong');heading.textContent=item.surface+' · '+v.native_reference;area.append(heading);
+function setPicking(on){if(on)closeQuickWord();picking=on;document.body.classList.toggle('picking',on);$('pick-word').setAttribute('aria-pressed',String(on));$('pick-word').textContent=on?'Cancel picking':'Pick a word from a verse'}
+function renderWordInfo(v,item,area,onFind){
+ area.replaceChildren();const heading=document.createElement('strong');heading.textContent=item.surface+' · '+referenceLabel(v);area.append(heading);
  const links=linked(v,item.id);
- for(const w of links){const p=document.createElement('p');p.append(w.surface+' · '+(w.lemma_id||'No lexical ID')+' · ');for(const [i,label] of Object.values(parse(w)).filter(Boolean).entries()){if(i)p.append(' · ');p.append(help(label))}p.append(' ['+(w.morphology||'no morphology')+']');area.append(p);if(w.lemma_id){const b=document.createElement('button');b.type='button';b.textContent='Find related forms: '+w.lemma_id;b.onclick=()=>{$('word-query').value=w.lemma_id;$('search-kind').value='lemma';search()};area.append(b)}}
+ for(const w of links){
+  const entry=document.createElement('div');entry.className='word-detail-entry';
+  const p=document.createElement('p');const roman=(v.layers.transliteration.tokens||[]).filter(t=>v.edges.some(e=>e.target_layer==='transliteration'&&e.source_ids.includes(w.id)&&e.target_ids.includes(t.id))).map(t=>t.surface).join(' ');
+  const source=document.createElement('bdi');source.lang=w.language;source.textContent=w.surface;
+  p.append(source,roman?' ('+roman+')':'',' · '+(w.lemma_id||'No lexical ID')+' · ');
+  for(const [i,label] of Object.values(parse(w)).filter(Boolean).entries()){if(i)p.append(' · ');p.append(help(label))}
+  p.append(' ['+(w.morphology||'no morphology')+']');entry.append(p);
+  const b=document.createElement('button');b.type='button';b.textContent=w.lemma_id?'Find related forms: '+w.lemma_id:'Find exact original form';b.onclick=()=>onFind(w.lemma_id||w.surface,w.lemma_id?'lemma':'original');entry.append(b);area.append(entry);
+ }
  if(!links.length)area.append(document.createTextNode(' · No direct source link.'));
+}
+function wordSearch(v,value,kind){
+ $('word-study').open=true;$('search-tradition').value=tradition(v);$('word-query').value=value;$('search-kind').value=kind;
  search();$('word-study').scrollIntoView({block:'start'});
 }
+function selectWord(v,item){
+ setPicking(false);const direct=components(v).find(w=>w.id===item.id);
+ const kind=direct?'original':item.id.includes('/transliteration/')?'transliteration':item.id.includes('/literal/')?'literal':'direct';
+ renderWordInfo(v,item,$('selected-word'),(value,mode)=>wordSearch(v,value,mode));
+ wordSearch(v,item.surface,kind);
+}
+// Same mouse / touchscreen contract as the NT reader, using native occurrence IDs.
+const quickBox=document.createElement('aside');quickBox.id='quickWordInfo';quickBox.hidden=true;quickBox.setAttribute('role','region');quickBox.setAttribute('aria-label','Quick word information');
+const quickHead=document.createElement('div');quickHead.className='quick-word-head';
+const quickTitle=document.createElement('strong');quickTitle.textContent='Word information';
+const quickClose=document.createElement('button');quickClose.type='button';quickClose.textContent='Close';
+const quickBody=document.createElement('div');quickBody.setAttribute('aria-live','polite');
+quickHead.append(quickTitle,quickClose);quickBox.append(quickHead,quickBody);document.body.append(quickBox);
+let quickSelection=null;
+function closeQuickWord(){
+ if(quickSelection)quickSelection.clear();quickSelection=null;quickBox.hidden=true;quickBody.replaceChildren();hideHelp();
+}
+function positionQuickWord(){
+ if(quickBox.hidden||!quickSelection?.button.isConnected)return;
+ if(quickBox.classList.contains('quick-word-touch')||innerWidth<600){quickBox.style.left='';quickBox.style.top='';return}
+ const r=quickSelection.button.getBoundingClientRect(),w=quickBox.offsetWidth,h=quickBox.offsetHeight;
+ quickBox.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';
+ quickBox.style.top=Math.max(8,r.bottom+8+h<=innerHeight?r.bottom+8:r.top-h-8)+'px';
+}
+function openQuickWord(v,item,button,touch){
+ quickTitle.textContent='Word information';quickBox.classList.toggle('quick-word-touch',touch);quickBox.hidden=false;
+ renderWordInfo(v,item,quickBody,(value,kind)=>{closeQuickWord();$('selected-word').replaceChildren();wordSearch(v,value,kind)});
+ positionQuickWord();
+}
+quickClose.onclick=()=>{closeQuickWord()};
+document.addEventListener('click',e=>{
+ if(quickSelection&&!quickBox.contains(e.target)&&!e.target.closest?.('.study-card button[data-token]'))closeQuickWord();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&quickSelection)closeQuickWord()});
+window.addEventListener('resize',positionQuickWord);
+window.addEventListener('scroll',()=>{if(!quickBox.classList.contains('quick-word-touch'))positionQuickWord()},{passive:true});
 // Map consecutive whole-word matches back to exact authored occurrence spans.
 function phraseItems(v,k,parts){
  const original=k==="original",text=original?v.source_text:v.layers[k]?.text;
