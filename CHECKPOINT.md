@@ -2625,3 +2625,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed seven native verses per witness. Notes distinguish Yahweh, “my lord,” and the divine title in verse 5, preserve Hebrew dew and Greek begetting, and identify the clipped Greek word for kings without expanding the pinned source.
 - Next unfinished translation: **Psalms 111:1**.
+
+### Psalms 111 integrated
+
+- Separately reviewed ten native verses per witness. Notes record the Hebrew alphabet acrostic, the unnumbered Greek Hallelujah, the different wording of verse 2, and the plural versus singular pronoun in verse 10.
+- Next unfinished translation: **Psalms 112:1**.
