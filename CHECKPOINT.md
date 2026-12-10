@@ -2690,3 +2690,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed four native verses per witness. Notes distinguish sitting or enthronement from dwelling, singular versus plural hands in the comparisons, and the relationship of the prosperous and arrogant to the closing reproach.
 - Next unfinished translation: **Psalms 124:1**.
+
+### Psalms 124 integrated
+
+- Separately reviewed eight native verses per witness. Preserved the reversal of the torrent and the soul in verses 4–5, the general bird versus Swete’s sparrow, and the related contrast between escaping and being rescued.
+- Next unfinished translation: **Psalms 125:1**.
