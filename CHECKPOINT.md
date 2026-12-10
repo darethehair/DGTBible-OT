@@ -2790,3 +2790,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 12 verses per witness. Retained the unnumbered Greek heading about David’s son, Swete’s omission of the first pursuit clause in verse 3, and the distinction between Hebrew’s good spirit and level land and Swete’s holy spirit and straight way.
 - Next unfinished translation: **Psalms 144:1**.
+
+### Psalms 144 integrated
+
+- Separately reviewed 15 verses per witness. Preserved the Greek heading about Goliath, the differing breath/futility comparison, the shared 10–11 span for the displaced sword phrase, and the shift from “our” to “their” in the Greek scene of household abundance.
+- Next unfinished translation: **Psalms 145:1**.
