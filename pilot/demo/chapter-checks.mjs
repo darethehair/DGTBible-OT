@@ -10663,6 +10663,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         for (const n of [20,26,28,35]) assert.doesNotMatch(mt(n).source_text,/BHS|BHQ/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Prov/9/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/9/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/9/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=18;n++) {
+            const refs=[12,18].includes(n)?[n,n+"a",n+"b",n+"c"]:[n];
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,refs.map(ref=>gr(ref).id));
+        }
+        assert.match(m(4),/^Whoever is naive, let him turn aside here/);
+        assert.match(m(16),/^Whoever is naive, let him turn aside here/);
+        assert.match(g(16),/most foolish among you/);
+        assert.match(m(6),/and live/);
+        assert.match(g(6),/reign forever/);
+        assert.match(g("12a"),/shepherds winds/);
+        assert.ok(gr("12a").source_text.startsWith("aὃς"));
+        assert.ok(gr("18b").source_text.startsWith("ᵇἀπὸ"));
+        assert.ok(gr("18c").source_text.startsWith("cἵνᾷ"));
+        assert.match(g("18c"),/years of life may be added/);
+        assert.match(m(18),/the depths of Sheol/);
+        assert.match(g(18),/a trap of Hades/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

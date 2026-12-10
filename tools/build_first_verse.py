@@ -638,6 +638,11 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     for chunk in text.split():
         if (book, chapter, number, paragraph, chunk) in {
             ("Prov", 6, "8a", None, "aἢ"), ("Prov", 6, "8b", None, "ᵇἧς"),
+            ("Prov", 9, "12a", None, "aὃς"),
+            ("Prov", 9, "12b", None, "ᵇἀπέλιπεν"),
+            ("Prov", 9, "18a", None, "aἀλλὰ"),
+            ("Prov", 9, "18b", None, "ᵇἀπὸ"),
+            ("Prov", 9, "18c", None, "cἵνᾷ"),
             ("Prov", 8, "21a", None, "aἐὰν"),
             ("Prov", 7, "1a", None, "aυἱέ,"),
         }:
@@ -963,6 +968,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and (number, surface, source_text) in {("27a", "ὁδοὺς", "a"), ("27b", "αὐτὸς", "ᵇ")})
             and not (corpus == "lxx" and book == "Prov" and chapter == 6
                      and (number, surface, source_text) in {("8a", "ἢ", "a"), ("8b", "ἧς", "ᵇ")})
+            and not (corpus == "lxx" and book == "Prov" and chapter == 9
+                     and (number, surface, source_text) in {("12a", "ὃς", "a"), ("12b", "ἀπέλιπεν", "ᵇ"), ("18a", "ἀλλὰ", "a"), ("18b", "ἀπὸ", "ᵇ"), ("18c", "ἵνᾷ", "c")})
             and not (corpus == "lxx" and book == "Prov" and chapter == 8
                      and (number, surface, source_text) in {("21a", "ἐὰν", "a")})
             and not (corpus == "lxx" and book == "Prov" and chapter == 7
