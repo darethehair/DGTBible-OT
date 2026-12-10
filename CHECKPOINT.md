@@ -2585,3 +2585,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 29 native verses per witness. Explicitly preserved the Hebrew written and traditional readings at 102:24 and their comparison with Swete’s shortened-days plea. Notes also preserve the bird images, the direct Greek address at 101:26 and the cloak image.
 - Next unfinished translation: **Psalms 103:1**.
+
+### Psalms 103 integrated
+
+- Separately reviewed 22 native verses per witness. Notes preserve the unnumbered Swete attribution, benefits versus praises, the difficult Hebrew adornment and Greek desire at 103:5, and the distinct subjects at 103:16.
+- Next unfinished translation: **Psalms 104:1**.
