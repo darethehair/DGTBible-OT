@@ -9412,6 +9412,25 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(6).source_tokens.some(t=>t.surface==="γεγενημέναων"));
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/88/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/88/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/87/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=19;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(m(1),/Heman the Ezrahite/);
+        assert.match(g(1),/Heman the Israelite/);
+        assert.match(m(7),/^You placed/);
+        assert.match(g(7),/^They placed/);
+        assert.match(m(11),/the shades rise/);
+        assert.match(g(11),/physicians raise them/);
+        assert.ok(mt(11).notes.some(x=>x.includes("physicians")));
+        assert.ok(gr(11).notes.some(x=>x.includes("shades")));
+        assert.match(m(15),/reject my soul/);
+        assert.match(g(15),/reject my prayer/);
+        assert.match(m(19),/my acquaintances are darkness/);
+        assert.doesNotMatch(g(19),/darkness/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
