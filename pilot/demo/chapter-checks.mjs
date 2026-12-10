@@ -10924,6 +10924,25 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(31).layers.direct.text,/help comes from the Lord/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Prov/22/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/22/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/22/"+n);
+        for(let n=1;n<=29;n++) {
+            const refs=n===6?[]:[n===27?26:n===29?28:n,...([8,9,14].includes(n)?[n+"a"]:[])];
+            const map=findMappingForMT(mt(n).id);
+            assert.deepEqual(map.lxx,refs.map(ref=>gr(ref).id));
+            if(n>=26) assert.equal(map.mt.length,2);
+            if(n===6) assert.equal(map.relation,"unmatched");
+        }
+        for(const n of [3,8,11,14,20,25]) assert.ok(mt(n).readings.some(x=>x.display==="ketiv"&&x.qere));
+        assert.match(mt(6).layers.direct.text,/Train a youth according to his way/);
+        assert.match(gr("8a").layers.direct.text,/God blesses a cheerful man and a giver/);
+        assert.ok(gr("9a").source_text.startsWith("aνίκην"));
+        assert.ok(gr("14a").source_text.startsWith("aεἰσὶν"));
+        assert.ok(gr(17).source_text.includes(" § C §τὴν"));
+        assert.match(gr(25).layers.direct.text,/for your…$/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

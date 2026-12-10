@@ -273,6 +273,11 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                   (11, "U", "We agree with both BHS 1997 and BHQ on an unexpected reading."),
               }):
             continue  # Pin-specific OSHB metadata, not running words.
+        elif (book == "Prov" and chapter == 22 and element.tag.endswith("}note") and not list(element)
+              and (number, element.get("n"), (element.text or "").strip()) in {
+                  (21, "C", "We read one or more accents in L differently from BHQ."),
+              }):
+            continue  # Pin-specific OSHB metadata, not running words.
         elif element.tag.endswith("}note") and element.get("n") in {"1", "4", "a", "c", "k", "n", "p", "q", "v"}:
             continue
         elif ((book, chapter, number) == ("1Kgs", 22, 44) and element.tag.endswith("}note")
@@ -708,7 +713,21 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         text = re.sub(r"ἠδυνή-?\s+θησαν", "ἠδυνήθησαν", text)
     if (book, chapter, number, paragraph) == ("Job", 42, "17d", None):
         text = re.sub(r"θαιμι\s+νείτιδος", "θαιμινείτιδος", text)
-    for chunk in text.split():
+    chunks = text.split()
+    if (book, chapter, number, paragraph) == ("Prov", 22, 17, None):
+        # The pinned section siglum sits immediately before the article.
+        if text.count("§ C §τὴν") != 1:
+            raise ValueError("Unexpected Swete Proverbs 22:17 section siglum")
+        before, _, after = text.partition("§ C §τὴν")
+        chunks = before.split() + ["§ C §τὴν"] + after.split()
+    for chunk in chunks:
+        if (book, chapter, number, paragraph, chunk) in {
+                ("Prov", 22, "9a", None, "aνίκην"), ("Prov", 22, "14a", None, "aεἰσὶν")}:
+            words.append((None, None, [("a", None, None)], None))
+            chunk = chunk[1:]
+        if (book, chapter, number, paragraph, chunk) == ("Prov", 22, 17, None, "§ C §τὴν"):
+            words.append((None, None, [(" § C §", None, None)], None))
+            chunk = "τὴν"
         marker = {("(19)ὃς"): "(19)", ("(20)ὁ"): "(20)"}.get(chunk) if (book, chapter, number, paragraph) == ("Prov", 17, 16, None) else None
         if marker:
             words.append((None, None, [(" " + marker, None, None)], None))
@@ -1110,6 +1129,9 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
             and not (corpus == "lxx" and (book, chapter, number) == ("Prov", 17, 16) and
                      any(surface == w and source_text.endswith(prefix)
                          for w, prefix in (("ὃς", " (19)"), ("ὁ", " (20)"))))
+            and not (corpus == "lxx" and book == "Prov" and chapter == 22
+                     and ((number, surface, source_text) in {("9a", "νίκην", "a"), ("14a", "εἰσὶν", "a")}
+                          or (number == 17 and surface == "τὴν" and source_text.endswith(" § C §"))))
             and not ((book, chapter, number, surface) == ("Job", 39, 27, "καθεσθεὶς")
                      and source_text.endswith(" (28)"))
             and not (book == "Job" and chapter == 42 and
