@@ -11220,6 +11220,20 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(30).layers.direct.text,/Who knows wise people/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Eccl/8/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Eccl/8/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Eccl/8/"+n);
+        for(let n=1;n<=17;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(1).layers.direct.text,/Who is like the wise one.*hardness of his face is changed/);
+        assert.match(gr(1).layers.direct.text,/^The wisdom of a person.*the brazen-faced one will be hated/);
+        assert.match(mt(6).layers.direct.text,/the trouble of the person/);
+        assert.match(gr(6).layers.direct.text,/the knowledge of the person/);
+        assert.match(mt(10).layers.direct.text,/they were forgotten in the city/);
+        assert.match(gr(10).layers.direct.text,/they were praised in the city/);
+        assert.match(gr(17).layers.direct.text,/For I put all this into my heart/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
