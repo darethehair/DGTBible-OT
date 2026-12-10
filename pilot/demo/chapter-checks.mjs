@@ -10638,6 +10638,31 @@ export function checkChapterRegressions({ verses, correspondence }) {
         for (const n of [13,22]) assert.doesNotMatch(mt(n).source_text,/BHS|BHQ/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Prov/8/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/8/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/8/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=36;n++) {
+            const refs=n===21?[21,"21a"]:n>=32&&n<=34?[32,34]:[n];
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,refs.map(ref=>gr(ref).id));
+        }
+        assert.match(m(1),/^Does not wisdom call/);
+        assert.match(g(1),/^You will proclaim wisdom/);
+        assert.ok(gr("21a").source_text.startsWith("aἐὰν"));
+        assert.match(m(22),/^Yahweh acquired me/);
+        assert.match(g(22),/^The Lord created me/);
+        assert.match(m(27),/drew a circle upon the face of the deep/);
+        assert.match(g(27),/his own throne upon the winds/);
+        assert.match(m(30),/as a master worker/);
+        assert.match(g(30),/fitting things together/);
+        assert.equal(gr(33),undefined);
+        assert.deepEqual(findMappingForMT(mt(33).id).mt,[32,33,34].map(n=>mt(n).id));
+        for (const n of [17,35]) assert.ok(mt(n).readings.some(x=>x.display==="ketiv"&&x.qere));
+        assert.match(m(35),/finds me finds life/);
+        assert.match(g(35),/my ways out are ways of life/);
+        for (const n of [20,26,28,35]) assert.doesNotMatch(mt(n).source_text,/BHS|BHQ/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
