@@ -2640,3 +2640,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed nine native verses per witness. Notes distinguish Hebrew's framing calls to praise, the contrast in looking down or looking upon lowly things, and whether the mother or children rejoice in verse 9.
 - Next unfinished translation: **Psalms 114:1**, corresponding to the first part of Greek Psalm 113.
+
+### Psalms 114 integrated
+
+- Separately reviewed eight native verses per witness and aligned Hebrew 114:1–8 to Swete 113:1–8. Notes preserve Swete’s shorter repeated mountain question and the different grammatical forms in the address to the earth.
+- Next unfinished translation: **Psalms 115:1**, corresponding to Greek Psalm 113:9.
