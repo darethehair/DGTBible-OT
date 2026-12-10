@@ -612,6 +612,15 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ("Job", 42, "17d", None):
         text = re.sub(r"θαιμι\s+νείτιδος", "θαιμινείτιδος", text)
     for chunk in text.split():
+        if (book, chapter, number, paragraph) == ("Prov", 3, "16a", None) and chunk == "a":
+            words.append((None, None, [("a", None, None)], None))
+            continue
+        if (book, chapter, number, paragraph, chunk) == ("Prov", 3, "16a", None, "¹⁶aἐκ"):
+            words.append((None, None, [(" ¹⁶a", None, None)], None))
+            chunk = chunk[len("¹⁶a"):]
+        if (book, chapter, number, paragraph, chunk) == ("Prov", 3, "22a", None, "aἔσται"):
+            words.append((None, None, [("a", None, None)], None))
+            chunk = chunk[1:]
         if (book, chapter, number, paragraph, chunk) == ("Ps", 9, 6, None, ">τοῦ"):
             # Preserve the pinned nonlexical angle mark at the start of the line.
             words.append((None, None, [(" >", None, None)], None))
@@ -912,6 +921,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
             and not ((book, chapter, number) == ("2Kgs", 7, 1) and source_text == "VII")
             and not ((book, chapter, number, source_text) == ("2Kgs", 23, 1, "XXIII"))
             and not ((book, chapter, number, source_text) in {("2Kgs", 24, 1, "XXIV"), ("2Kgs", 25, 1, "XXV")})
+            and not (corpus == "lxx" and book == "Prov" and chapter == 3
+                     and (number, surface, source_text) in {("16a", "ἐκ", "a ¹⁶a"), ("22a", "ἔσται", "a")})
             and not ((book, chapter, number, surface) == ("Ps", 98, 6, "Μωυσῆς")
                      and source_text.endswith(" (6)"))
             and not ((book, chapter, number, surface) == ("Ps", 71, 12, "φείσεται")
