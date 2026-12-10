@@ -2465,3 +2465,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed the complete 72-record native sequence in each witness. Verse notes distinguish the sea imagery, bread of the mighty versus angels, winds, the damaged Greek tongue phrase, pestilence versus livestock handed over to death, and the sanctuary comparison. The unnumbered Asaph heading is noted rather than assigned a new verse.
 - Next unfinished translation: **Psalms 79:1**.
+
+### Psalms 79 integrated
+
+- Separately reviewed 13 native records per witness. Notes preserve Jerusalem as ruins versus a watch hut for fruit, the singular-to-plural shift in the Hebrew account of Jacob, and those doomed to die versus the sons of those put to death. The unnumbered Swete heading is retained in its verse note.
+- Next unfinished translation: **Psalms 80:1**.
