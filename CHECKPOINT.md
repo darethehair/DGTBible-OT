@@ -3010,3 +3010,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all 19 native Hebrew and 19 Greek records and 19 correspondence rows. Preserved the native beginning at 5:1, the WLC written/oral pairs in 5:8, 5:10 and 5:17, and kept editorial annotations out of the running text. Notes distinguish the messenger and God in 5:5, the difficult field-and-king sayings, Hebrew eating in darkness versus Swete’s mourning, and the distinct statements about remembrance in 5:19.
 - Next unfinished translation: **Ecclesiastes 6:1**. Include native Swete 7:1 with the final Hebrew 6 passage; its first clause continues MT 6:11 and the rest corresponds to MT 6:12.
+
+### Ecclesiastes 6 integrated
+
+- Separately reviewed 12 Hebrew and 12 Greek records in 11 correspondence rows. Native Swete 7:1 opens with the last question of MT 6:11 and continues with MT 6:12. The span links MT 6:11–12 with Swete 6:11 and 7:1, without inventing Greek 6:12 or repeating 7:1. Preserved the 6:10 written/oral pair, Hebrew’s explicit “twice,” and Hebrew questions versus Swete’s statement in 6:8.
+- Next unfinished translation: **Ecclesiastes 7:1**. Begin the Greek selection with native Swete 7:2; 7:1 is already in the previous work unit.
