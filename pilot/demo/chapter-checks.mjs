@@ -9700,6 +9700,24 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(16),/it will not recognize its place again/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/104/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/104/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/103/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=35;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(m(4),/makes winds his messengers/);
+        assert.match(g(4),/makes his angels winds/);
+        assert.match(m(12),/among the branches/);
+        assert.match(g(12),/among the rocks/);
+        assert.match(m(26),/There ships pass; this Leviathan/);
+        assert.match(g(26),/the dragon that you formed to play with/);
+        assert.doesNotMatch(g(26),/ships/);
+        assert.ok(mt(26).notes.some(x=>x.includes("Swete has no ships")));
+        assert.ok(gr(26).notes.some(x=>x.includes("Leviathan")));
+        assert.match(m(35),/Praise Yah/);
+        assert.doesNotMatch(g(35),/Praise Yah/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
