@@ -2913,3 +2913,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 28 Hebrew and 29 Swete records. Preserved Greek-only 17:6a, the two later-numbered clauses inside native Greek 17:16 and their printed labels, both WLC written/oral pairs, and the descriptive versus exhortative sayings about friendship in 17:17.
 - Next unfinished translation: **Proverbs 18:1**.
+
+### Proverbs 18 integrated
+
+- Separately reviewed 24 Hebrew and 23 Swete records, preserving 24 correspondence rows and the two Hebrew written/oral pairs. The tower of strength and offended brother in Hebrew are kept distinct from Swete’s greatness of strength and brother helped by a brother. Greek 18:22a is retained as a native continuation; Hebrew 18:23–24 are unmatched here.
+- Next unfinished translation: **Proverbs 19:1**. Begin the Greek selection with native 18:23 for MT 19:3; retain all native IDs through the subsequent displacements.
