@@ -2675,3 +2675,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed seven Hebrew and six Greek verses. Swete joins the question and answer of Hebrew 120:3–4 in Greek 119:3; notes distinguish Hebrew Meshech from the Greek prolonged sojourn and record the beginning of the Songs of Ascents.
 - Next unfinished translation: **Psalms 121:1**.
+
+### Psalms 121 integrated
+
+- Separately reviewed eight verses per witness. Notes distinguish Hebrew’s third-person wish from Swete’s direct address, the unusual pinned Greek waking verb, and the reversed order of entrance and departure in the closing blessing.
+- Next unfinished translation: **Psalms 122:1**.
