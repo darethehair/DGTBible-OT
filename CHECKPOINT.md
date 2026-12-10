@@ -2540,3 +2540,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed five native verses per witness. Notes record the unnumbered Swete heading, the difference between a world that stands firm and the Lord making it firm, and the witnesses’ distinct descriptions of the waters.
 - Next unfinished translation: **Psalms 94:1**.
+
+### Psalms 94 integrated
+
+- Separately reviewed 23 native verses per witness. Notes distinguish the divine appearance and speech, the direction of judgment and righteousness, and silence versus Hades. The clipped Greek tau in 93:18 is preserved and accounted for without conjectural expansion.
+- Next unfinished translation: **Psalms 95:1**.
