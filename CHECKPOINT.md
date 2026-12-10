@@ -2480,3 +2480,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 17 native records per witness. Notes distinguish the Gittith from winepresses, the two descriptions of the festival, the different activity of hands at the basket, and the shifting persons in the feeding and honey line.
 - Next unfinished translation: **Psalms 82:1**.
+
+### Psalms 82 integrated
+
+- Separately reviewed eight native records per witness. The notes distinguish the assembly of El from the assembly of gods and retain the different syntax of the judge’s relation to the gods, without deciding their identity. The unnumbered Greek heading remains a note.
+- Next unfinished translation: **Psalms 83:1**.
