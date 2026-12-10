@@ -2700,3 +2700,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed five native verses per witness. Preserved Mount Zion’s abiding versus the unshaken inhabitant of Jerusalem, the mountain-ring comparison, and the contrast between crooked ways and entanglements.
 - Next unfinished translation: **Psalms 126:1**.
+
+### Psalms 126 integrated
+
+- Separately reviewed six native verses per witness. Notes preserve dreaming versus consolation, the differently named restoration, the WLC written and oral reading in verse 4, and the singular versus plural travelers bringing in sheaves.
+- Next unfinished translation: **Psalms 127:1**.
