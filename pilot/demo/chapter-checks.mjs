@@ -9582,6 +9582,20 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(11),/the sea and its fullness be shaken/);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/97/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/97/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/96/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=12;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.ok(gr(1).notes.some(x=>x.includes("his land is established")));
+        assert.match(m(7),/Bow down to him, all gods/);
+        assert.match(g(7),/Bow down to him, all his angels/);
+        assert.ok(mt(7).notes.some(x=>x.includes("all his angels")));
+        assert.ok(gr(7).notes.some(x=>x.includes("all gods")));
+        assert.match(m(11),/^Light is sown/);
+        assert.match(g(11),/^Light dawned/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
