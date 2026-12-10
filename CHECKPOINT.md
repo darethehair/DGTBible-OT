@@ -3052,3 +3052,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed all 17 Hebrew and 17 native Swete records in 17 mappings. Pinned the OSHB WLC and First1KGreek Swete (1896) editions, with source-specific print and native boundary handling documented in the source lock.
 - Preserved the Greek breasts versus Hebrew expressions of love, Israel versus Jerusalem, the short Greek 1:13–14 without importing words from another edition, and the written/oral Hebrew form in 1:17. Markers in Greek 1:3 remain visible without English links.
 - Next unfinished translation: **Song of Songs 2:1**.
+
+### Song of Songs 2 integrated
+
+- Separately reviewed 17 Hebrew and 17 native Greek records in 17 mappings. Retained both written/oral Hebrew readings, Sharon versus the plain, raisin cakes versus perfumed oils, the contrasting oath wording, Greek Bethel, and singing versus pruning. Notes distinguish uncertain botanical vocabulary and the pinned Greek spelling of “beloved” from its contextual reading.
+- Next unfinished translation: **Song of Songs 3:1**.

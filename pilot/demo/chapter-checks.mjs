@@ -11303,6 +11303,22 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(mt(17).readings.some(x=>x.display==="ketiv"&&x.qere));
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Song/2/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Song/2/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Song/2/"+n);
+        for(let n=1;n<=17;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(1).layers.direct.text,/flower of Sharon/);
+        assert.match(gr(1).layers.direct.text,/flower of the plain/);
+        assert.match(mt(5).layers.direct.text,/raisin cakes.*sick with love/);
+        assert.match(gr(5).layers.direct.text,/perfumed oils.*wounded with love/);
+        assert.match(mt(7).layers.direct.text,/gazelles.*hinds of the field/);
+        assert.match(gr(7).layers.direct.text,/powers.*strengths of the field/);
+        assert.match(gr(9).layers.direct.text,/mountains of Bethel/);
+        for(const n of [11,13]) assert.ok(mt(n).readings.some(x=>x.display==="ketiv"&&x.qere));
+        assert.match(mt(12).layers.direct.text,/time of singing/);
+        assert.match(gr(12).layers.direct.text,/season of pruning/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
