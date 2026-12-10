@@ -2570,3 +2570,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed nine native verses per witness. The shifted holiness refrain is mapped across MT 99:5–6 and Greek 98:5–6. The printed (6) preceding Moses is displayed but excluded from lexical alignment.
 - Next unfinished translation: **Psalms 100:1**.
+
+### Psalms 100 integrated
+
+- Separately reviewed five native verses per witness. Kept the alternate Hebrew reading in 100:3 beside the written text and recorded its comparison with Swete. The Greek thanksgiving heading remains unnumbered.
+- Next unfinished translation: **Psalms 101:1**.
