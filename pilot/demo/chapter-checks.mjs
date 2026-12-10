@@ -11262,6 +11262,18 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(19).layers.direct.text,/wine and oil/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Eccl/11/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Eccl/11/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Eccl/11/"+n);
+        for(let n=1;n<=10;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(gr(2).source_text,/ηʹ/);
+        assert.match(gr(2).layers.direct.text,/even to eight/);
+        assert.match(mt(9).layers.direct.text,/in the sights of your eyes/);
+        assert.match(gr(9).layers.direct.text,/walk blameless in paths, and not by what your eyes see/);
+        assert.match(mt(10).layers.direct.text,/the dawn of life are vapor/);
+        assert.match(gr(10).layers.direct.text,/folly are futility/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

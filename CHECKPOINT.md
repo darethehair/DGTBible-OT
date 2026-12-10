@@ -3035,3 +3035,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 20 Hebrew and 20 native Greek records in 20 mappings, retaining three marked WLC written/oral readings. Preserved the distinct proverb about folly and wisdom in 10:1, the different use of iron and wisdom in 10:10, city versus land in 10:16, and the difficult extra terms in the Greek bread-and-money saying in 10:19. Translation notes distinguish the contextual reading from the pinned forms.
 - Next unfinished translation: **Ecclesiastes 11:1**.
+
+### Ecclesiastes 11 integrated
+
+- Separately reviewed 10 Hebrew and 10 native Greek records in 10 mappings. Retained the numeral “eight” in its pinned Greek letter form, the wind/spirit and womb image, the explicit Greek “blameless” and “not” in 11:9, and the different conclusions about youth in 11:10. Notes retain the Greek case anomaly at 11:7 without inserting an unrelated English preposition.
+- Next unfinished translation: **Ecclesiastes 12:1**.
