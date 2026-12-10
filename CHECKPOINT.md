@@ -2848,3 +2848,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 27 Hebrew and 28 Swete Greek native records. Preserved the shift of the command clause across verses 4–5, Hebrew-only 4:7, both written/oral readings at 4:16, and Greek-only 4:27a and 4:27b, keeping their attached source markers nonlexical.
 - Next unfinished translation: **Proverbs 5:1**.
+
+### Proverbs 5 integrated
+
+- Separately reviewed 23 verses per witness. Preserved the contrasting images of wormwood/gall, the cistern/vessels and spring wording, and Swete’s distinct treatment of the closing consequences. Kept the exact editorial annotation at MT 5:22 out of the running text.
+- Next unfinished translation: **Proverbs 6:1**.
