@@ -191,6 +191,13 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
               and element.tag.endswith("}note") and element.attrib == {"n": "Q"} and not list(element)
               and (element.text or "").strip() == "Marks a place where we agree with BHQ against BHS in reading L."):
             continue  # Exact editorial note, not a separate written or oral Hebrew form.
+        elif (book == "Prov" and chapter == 6 and element.tag.endswith("}note") and not list(element)
+              and (number, element.get("n"), (element.text or "").strip()) in {
+                  (13, "Q", "Marks a place where we agree with BHQ against BHS in reading L."),
+                  (16, "y", "Yathir readings in L which we have designated as Qeres when both Dothan and BHS list a Qere."),
+                  (22, "C", "We read one or more accents in L differently from BHQ."),
+              }):
+            continue  # Pin-specific OSHB metadata, not running words.
         elif element.tag.endswith("}note") and element.get("n") in {"1", "4", "a", "c", "k", "n", "p", "q", "v"}:
             continue
         elif ((book, chapter, number) == ("1Kgs", 22, 44) and element.tag.endswith("}note")
@@ -231,6 +238,8 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     paragraphs = verse_node.findall("./{*}p")
     if not paragraphs and verse_node.find("./{*}l") is not None:
         paragraphs = [verse_node]
+    if not paragraphs and book == "Prov" and number == 1 and 6 <= chapter <= 29:
+        paragraphs = [verse_node]  # Swete wraps the first verse in a line group here.
     if not paragraphs and (book, chapter, number) in {("Ps", 129, 3), ("Ps", 129, 4)}:
         paragraphs = [verse_node]
     if paragraph is None and len(paragraphs) != 1:
@@ -240,7 +249,7 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     text_elements = {"l", "p"} if mixed_verse else {"l"}
     if (book, chapter, number) == ("Dan", 4, "34c"):
         text_elements.add("lg")
-    psalms_verse_group = book == "Ps"
+    psalms_verse_group = book == "Ps" or (book == "Prov" and number == 1 and 6 <= chapter <= 29)
     if psalms_verse_group:
         groups = verse.findall("./{*}lg")
         if not groups:
@@ -613,6 +622,11 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         text = re.sub(r"θαιμι\s+νείτιδος", "θαιμινείτιδος", text)
     for chunk in text.split():
         if (book, chapter, number, paragraph, chunk) in {
+            ("Prov", 6, "8a", None, "aἢ"), ("Prov", 6, "8b", None, "ᵇἧς"),
+        }:
+            words.append((None, None, [(chunk[0], None, None)], None))
+            chunk = chunk[1:]
+        if (book, chapter, number, paragraph, chunk) in {
             ("Prov", 4, "27a", None, "aὁδοὺς"), ("Prov", 4, "27b", None, "ᵇαὐτὸς"),
         }:
             words.append((None, None, [(chunk[0], None, None)], None))
@@ -930,6 +944,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and (number, surface, source_text) in {("16a", "ἐκ", "a ¹⁶a"), ("22a", "ἔσται", "a")})
             and not (corpus == "lxx" and book == "Prov" and chapter == 4
                      and (number, surface, source_text) in {("27a", "ὁδοὺς", "a"), ("27b", "αὐτὸς", "ᵇ")})
+            and not (corpus == "lxx" and book == "Prov" and chapter == 6
+                     and (number, surface, source_text) in {("8a", "ἢ", "a"), ("8b", "ἧς", "ᵇ")})
             and not ((book, chapter, number, surface) == ("Ps", 98, 6, "Μωυσῆς")
                      and source_text.endswith(" (6)"))
             and not ((book, chapter, number, surface) == ("Ps", 71, 12, "φείσεται")
