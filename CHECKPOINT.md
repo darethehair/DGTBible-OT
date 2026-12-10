@@ -2858,3 +2858,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Independently reviewed 35 Hebrew and 39 Swete Greek native records. Preserved Greek-only 6:8a–c (the bee) and 6:11a (the reward of diligence), Hebrew written and oral readings in 6:14 and 6:16, the numerical saying versus Swete’s continuation, and the different senses of the bread comparison in 6:26. Excluded only identified editorial annotations and kept the exact attached Swete verse markers outside lexical links.
 - Next unfinished translation: **Proverbs 7:1**.
+
+### Proverbs 7 integrated
+
+- Separately reviewed 27 Hebrew and 27 Swete Greek native records. Preserved the Greek-only instruction at 7:1a, the different observer at 7:6–8, the MT 7:17–18 to Swete 7:17 span, the full moon versus many days, and the different animal comparisons. Kept the printed Greek forms and noted contextual readings without silently changing the source.
+- Next unfinished translation: **Proverbs 8:1**.
