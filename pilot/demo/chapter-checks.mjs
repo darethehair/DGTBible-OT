@@ -9474,6 +9474,25 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.equal((g(17).match(/works of our hands/g)||[]).length,1);
     }
 
+    if (verses.some(v => v.id === "mt/wlc/Ps/91/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/91/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/90/"+n);
+        const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
+        for(let n=1;n<=16;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(m(2),/^I will say to Yahweh/);
+        assert.match(g(2),/^He will say to God/);
+        assert.match(m(3),/destructive pestilence/);
+        assert.match(g(3),/troubling word/);
+        assert.match(m(6),/destruction that ravages at noon/);
+        assert.match(g(6),/a noonday demon/);
+        assert.ok(mt(6).notes.some(x=>x.includes("noonday demon")));
+        assert.ok(gr(6).notes.some(x=>x.includes("pestilence and destruction")));
+        assert.match(g(13),/an asp and a basilisk/);
+        assert.doesNotMatch(m(16),/Sabbath/);
+        assert.match(g(16),/my salvation\. A psalm of song, for the Sabbath day/);
+        assert.ok(gr(16).notes.some(x=>x.includes("numbered heading of the next psalm")));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
