@@ -2485,3 +2485,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed eight native records per witness. The notes distinguish the assembly of El from the assembly of gods and retain the different syntax of the judge’s relation to the gods, without deciding their identity. The unnumbered Greek heading remains a note.
 - Next unfinished translation: **Psalms 83:1**.
+
+### Psalms 83 integrated
+
+- Separately reviewed 19 native records per witness. Notes preserve Swete’s question before the opening plea, the different names in the coalition list, and God’s dwelling places versus the altar.
+- Next unfinished translation: **Psalms 84:1**.
