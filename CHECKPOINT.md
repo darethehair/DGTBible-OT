@@ -2555,3 +2555,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed thirteen native verses per witness. Notes preserve Swete’s unnumbered restoration heading, idols versus demons, the holy court versus splendor of holiness, and the sea roaring versus being shaken.
 - Next unfinished translation: **Psalms 97:1**.
+
+### Psalms 97 integrated
+
+- Separately reviewed twelve native verses per witness. Notes record Swete’s unnumbered David heading, all gods versus all his angels, and light sown versus light dawning.
+- Next unfinished translation: **Psalms 98:1**.
