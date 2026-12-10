@@ -2510,3 +2510,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed seven native verses per witness. Retained Swete’s unnumbered heading and the contrasts in the names, “Mother Zion,” the register, and the last line. Apparent Swete transcription anomalies are noted without changing the visible source.
 - Next unfinished translation: **Psalms 88:1**.
+
+### Psalms 88 integrated
+
+- Separately reviewed 19 verses in both witnesses. Notes record the heading, the shades and physicians contrast, the rejected soul versus prayer, and the different final lines. Source spellings are preserved.
+- Next unfinished translation: **Psalms 89:1**.
