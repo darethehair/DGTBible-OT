@@ -2805,3 +2805,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed ten verses per witness. Preserved the different framing of the psalm, the shift from singular to plural “plans” in Swete, and verse 8’s distinct ordering and action toward the blind.
 - Next unfinished translation: **Psalms 147:1**.
+
+### Psalms 147 integrated
+
+- Separately reviewed 20 verses per witness. Preserved the division between Greek Psalms 146 and 147, the headings about Haggai and Zechariah, distinct wording about vegetation and mist, and the Hebrew written/oral reading in verse 19.
+- Next unfinished translation: **Psalms 148:1**.
