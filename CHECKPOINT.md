@@ -2725,3 +2725,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed eight native verses per witness. Kept Hebrew forgiveness and fear distinct from Greek atonement and the name clause. Preserved the displaced watch imagery with an explicit 6–7 span across the two witnesses, without adding the missing Greek exhortation to Israel.
 - Next unfinished translation: **Psalms 131:1**.
+
+### Psalms 131 integrated
+
+- Separately reviewed three verses per witness. Preserved the Hebrew’s affirmative oath and repeated image of a weaned child, and Swete’s distinct conditional, single comparison, and recompense clause.
+- Next unfinished translation: **Psalms 132:1**.
