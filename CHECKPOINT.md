@@ -3288,3 +3288,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed 24 WLC and 24 native Swete verses in 22 correspondences. Grouped native 5–6 for the Greek justice/righteousness clause and 18–19 for the Greek counting question; labels are unchanged.
 - Preserved the separate locust and moth imagery, desert versus marshland, the questions about fire, city of feasts versus salvation, the lawgiver/ruler distinction and sick versus weary.
 - Next unfinished translation: **Isaiah 34:1**.
+
+### Isaiah 34 integrated
+
+- Separately reviewed 17 WLC and 17 native Swete verses in 16 correspondences. Grouped 9–10 for the different phrase attachment of night and day, with native labels unchanged.
+- Preserved the judgment imagery, scroll and stars, Bozrah/Bosor and the distinct sacrificial details, the differing creature lists, and the Hebrew instruction to read the book of Yahweh.
+- Next unfinished translation: **Isaiah 35:1**.
