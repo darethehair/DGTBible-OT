@@ -3361,3 +3361,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 13 WLC and 13 Swete records across 13 native correspondences. Preserved the carrying contrasts, the Greek dative continuation across 46:1–2, the separate Greek negations, and the exact written “his counsel” and oral “my counsel” at 46:11.
 - Next unfinished translation: **Isaiah 47:1**.
+
+### Isaiah 47 integrated
+
+- Separately reviewed 15 WLC and 14 Swete records across 14 native correspondences. Swete 47:7 contains the printed marker 8 and covers WLC 47:7–8 without creating a Greek verse. Preserved the no-rival repetitions, the WLC 47:13 written and oral forms, and the contrasting statements about coals.
+- Next unfinished translation: **Isaiah 48:1**.

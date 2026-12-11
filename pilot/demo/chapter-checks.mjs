@@ -12496,6 +12496,36 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(13).layers.direct.text,/I will not delay/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Isa/47/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/47/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/47/"+n);
+        for (let n=1;n<=15;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n===8?7:n).id]);
+        assert.equal(gr(8),undefined);
+        assert.deepEqual(findMappingForMT(mt(7).id).mt,[mt(7).id,mt(8).id]);
+        assert.equal(findMappingForMT(mt(8).id).relation,"span");
+        const digit=gr(7).source_tokens.find(t=>t.surface.trim()==="8");
+        assert.equal(digit.kind,"punctuation");
+        assert.deepEqual(digit.components,[]);
+        assert.ok(gr(7).source_tokens.some(t=>t.surface==="Νῦν"));
+        assert.match(mt(1).layers.direct.text,/there is no throne/);
+        assert.doesNotMatch(gr(1).layers.direct.text,/throne/);
+        assert.match(gr(2).layers.direct.text,/gray hairs/);
+        assert.match(mt(10).layers.direct.text,/No one sees me/);
+        const repeated=gr(10).source_tokens.filter(t=>t.surface==="ἑτέρα");
+        const others=gr(10).layers.direct.tokens.filter(t=>t.surface==="other");
+        assert.equal(repeated.length,2);
+        assert.equal(others.length,2);
+        for (const [i,t] of others.entries()) {
+            const ids=highlight(gr(10),t.id);
+            assert.ok(ids.has(repeated[i].components[0].id));
+            assert.ok(!ids.has(repeated[1-i].components[0].id));
+        }
+        assert.ok(gr(12).source_tokens.some(t=>t.surface==="υῦν"));
+        assert.deepEqual(mt(13).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["23C6x","23p2N"]]);
+        assert.match(mt(14).layers.direct.text,/There is no coal/);
+        assert.match(gr(14).layers.direct.text,/you have coals of fire/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
