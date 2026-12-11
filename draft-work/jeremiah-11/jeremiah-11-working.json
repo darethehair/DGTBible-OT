@@ -1,0 +1,263 @@
+{
+  "1": {
+    "mt": {
+      "literal": "the|word|which|came|to|Jeremiah|from|with|Yahweh|to|say",
+      "direct": "1:The|2:word|3:which|4:came|5:to|6:Jeremiah|7,8:from|9:Yahweh|10,11:saying|:",
+      "omit": {},
+      "transliteration": "ha|ddāḇār|ʾăšer|hāyā|ʾel|yirməyāhû|mē|ʾēṯ|YHWH|lē|ʾmōr"
+    },
+    "lxx": {
+      "literal": "the|word|the|having come|from|the Lord|to|Jeremiah|saying",
+      "direct": "1:The|2:word|4:that came|5:from|6:the Lord|7:to|8:Jeremiah|9:saying|:",
+      "omit": {
+        "3": "English incorporates repeated attributive article"
+      },
+      "transliteration": "Ho|logos|ho|genomenos|para|Kyriou|pros|Ieremian|legōn",
+      "morphology": [
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "λόγος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "γίνομαι",
+          "V-2AMP-NSM"
+        ],
+        [
+          "παρά",
+          "PREP"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "Ἰερεμίας",
+          "N-ASM"
+        ],
+        [
+          "λέγω",
+          "V-PAP-NSM"
+        ]
+      ],
+      "source_ref": [
+        11,
+        1,
+        null
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "hear|[marks the object]|words of|the|covenant|the|this|and|you shall speak|them|to|men of|Judah|and|to|inhabitants of|Jerusalem",
+      "direct": "1:Hear|3:the words of|7:this|5:covenant|8:and|9:you shall speak|10:them|11:to|12:the men of|13:Judah|14:and|15:to|16:the inhabitants of|17:Jerusalem|.",
+      "omit": {
+        "4": "English demonstrative replaces repeated articles",
+        "6": "English demonstrative replaces repeated articles",
+        "2": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "šimʿû|ʾeṯ|diḇrê|ha|bərîṯ|ha|zzōʾṯ|wə|dibbartā|m|ʾel|ʾîš|yəhûḏāh|wə|ʿal|yōšəḇê|yərûšālayim"
+    },
+    "lxx": {
+      "literal": "hear|the|words|of the|covenant|this|and|you shall speak|to|men|of Judah|and|to|the ones|dwelling|in|Jerusalem",
+      "direct": "1:Hear|2:the|3:words|4:of|6:this|5:covenant|7:and|8:you shall speak|9:to|10:the men|11:of Judah|12:and|13:to|14:those|15:dwelling|16:in|17:Jerusalem|.",
+      "omit": {},
+      "transliteration": "Akousate|tous|logous|tēs|diathēkēs|tautēs|kai|lalēseis|pros|andras|Iouda|kai|pros|tous|katoikountas|en|Ierousalēm",
+      "morphology": [
+        [
+          "ἀκούω",
+          "V-AAM-2P"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "λόγος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "διαθήκη",
+          "N.GEN.SG.F"
+        ],
+        [
+          "οὗτος",
+          "DEM.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λαλέω",
+          "V-FAI-2S"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "ἀνήρ",
+          "N.ACC.PL.M"
+        ],
+        [
+          "Ἰούδα",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "κατοικέω",
+          "V-PAP-APM"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "Ἰερουσαλήμ",
+          "PROPN"
+        ]
+      ],
+      "source_ref": [
+        11,
+        2,
+        null
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "and|you shall say|to|them|thus|says|Yahweh|God of|Israel|cursed|the|man|who|not|will hear|[marks the object]|words of|the|covenant|the|this",
+      "direct": "1:And|2:you shall say|3:to|4:them|,|“|5:Thus|6:says|7:Yahweh|,|8:God of|9:Israel|:|10:Cursed|+:is~English copula|11:the|12:man|13:who|15:does|14:not|15:hear|17:the words of|21:this|19:covenant|,",
+      "omit": {
+        "18": "English demonstrative replaces repeated articles",
+        "20": "English demonstrative replaces repeated articles",
+        "16": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "wə|ʾāmartā|ʾălēy|hem|kōh|ʾāmar|YHWH|ʾĕlōhê|yiśrāʾēl|ʾārûr|hā|ʾîš|ʾăšer|lōʾ|yišmaʿ|ʾeṯ|diḇrê|ha|bərîṯ|ha|zzōʾṯ"
+    },
+    "lxx": {
+      "literal": "and|you shall say|to|them|these things|says|the Lord|the|God|of Israel|cursed|the|person|who|not|will hear|the|words|of the|covenant|this",
+      "direct": "1:And|2:you shall say|3:to|4:them|,|“|5:Thus|6:says|7:the Lord|,|8:the|9:God|10:of Israel|:|11:Cursed|+:is~English copula|12:the|13:person|14:who|16:will|15:not|16:hear|17:the|18:words|19:of|21:this|20:covenant|,",
+      "omit": {},
+      "transliteration": "kai|ereis|pros|autous|Tade|legei|Kyrios|ho|theos|Israēl|Epikataratos|ho|anthrōpos|hos|ouk|akousetai|tōn|logōn|tēs|diathēkēs|tautēs",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V-FAI-2S"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "ὅδε",
+          "DEM.ACC.PL.N"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "θεός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "ἐπικατάρατος",
+          "A-NSM"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὅς",
+          "REL.NOM.SG.M"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἀκούω",
+          "V-FMI-3S"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "λόγος",
+          "N.GEN.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "διαθήκη",
+          "N.GEN.SG.F"
+        ],
+        [
+          "οὗτος",
+          "DEM.GEN.SG.F"
+        ]
+      ],
+      "source_ref": [
+        11,
+        3,
+        null
+      ]
+    }
+  }
+}

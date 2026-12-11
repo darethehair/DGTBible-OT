@@ -1,0 +1,10 @@
+from jeremiahhelper import chapter
+p,R,h,g,save=chapter(11)
+def G(n,*a,**k):g(n,*a,ref=(11,n,None),**k)
+h(1,'the|word|which|came|to|Jeremiah|from|with|Yahweh|to|say','1:The|2|3|4|5|6|7,8:from|9|10,11:saying|:')
+G(1,'the|word|the|having come|from|the Lord|to|Jeremiah|saying','1:The|2|4:that came|5|6|7|8|9|:',ov='4=γίνομαι V-2AMP-NSM|8=Ἰερεμίας N-ASM|9=λέγω V-PAP-NSM',omit='3=English incorporates repeated attributive article')
+h(2,'hear|[marks the object]|words of|the|covenant|the|this|and|you shall speak|them|to|men of|Judah|and|to|inhabitants of|Jerusalem','1:Hear|3:the words of|7:this|5|8|9|10|11|12:the men of|13|14|15|16:the inhabitants of|17|.',omit='4,6=English demonstrative replaces repeated articles')
+G(2,'hear|the|words|of the|covenant|this|and|you shall speak|to|men|of Judah|and|to|the ones|dwelling|in|Jerusalem','1:Hear|2|3|4:of|6:this|5|7|8|9|10:the men|11|12|13|14:those|15|16|17|.',ov='1=ἀκούω V-AAM-2P|8=λαλέω V-FAI-2S|15=κατοικέω V-PAP-APM')
+h(3,'and|you shall say|to|them|thus|says|Yahweh|God of|Israel|cursed|the|man|who|not|will hear|[marks the object]|words of|the|covenant|the|this','1:And|2|3|4|,|“|5:Thus|6|7|,|8:God of|9|:|10:Cursed|+is~English copula|11|12|13|15:does|14|15:hear|17:the words of|21:this|19|,',omit='18,20=English demonstrative replaces repeated articles')
+G(3,'and|you shall say|to|them|these things|says|the Lord|the|God|of Israel|cursed|the|person|who|not|will hear|the|words|of the|covenant|this','1:And|2|3|4|,|“|5:Thus|6|7|,|8|9|10|:|11:Cursed|+is~English copula|12|13|14|16:will|15|16:hear|17|18|19:of|21:this|20|,',ov='2=λέγω V-FAI-2S|11=ἐπικατάρατος A-NSM|16=ἀκούω V-FMI-3S')
+save()
