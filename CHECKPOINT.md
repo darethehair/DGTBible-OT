@@ -3144,3 +3144,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed 20 WLC and 19 native Swete records in 18 correspondence rows. Hebrew 9:8–9 maps to native Greek 9:9, which retains its internal printed 10 without creating a synthetic verse. Hebrew 9:13–14 maps to native Greek 9:14–15 because Greek begins to identify the head one verse earlier. Native Swete 9:1 stays in Isaiah 8 coverage.
 - Hebrew 9:2 and 9:6 export their written and oral readings; the displayed negative in 9:2 is the written form, distinguished from the oral positive alternative. Hebrew 9:5 keeps its title sequence; native Greek 9:6 keeps “Messenger of Great Counsel” and its first-person promise without inserting apparatus readings. Word versus death and Philistines versus Greeks remain distinct.
 - Next unfinished translation: **Isaiah 10:1**.
+
+### Isaiah 10 integrated
+
+- Separately reviewed 34 WLC and 34 Swete native verse records in 34 one-to-one mappings. Preserved the language of unjust decrees, Hebrew sending the Assyrian versus Greek sending anger, contrasts in the city lists, the remainder of Jacob, and the Hebrew oil versus Greek shoulders in the yoke passage.
+- Three WLC written/oral pairs are exported. Exact source guards separate two jammed Greek forms in 10:12 and join the reporting verb in 10:13; other unusual spelled forms stay unchanged and have contextual notes.
+- Next unfinished translation: **Isaiah 11:1**.

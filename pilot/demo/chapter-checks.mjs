@@ -11657,6 +11657,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(8).layers.direct.text,/sent death/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/10/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/10/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/10/"+n);
+        for (let n=1;n<=34;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(1).layers.direct.text,/decree decrees of injustice/);
+        assert.match(gr(1).layers.direct.text,/write evil/);
+        assert.match(mt(6).layers.direct.text,/I will send him/);
+        assert.match(gr(6).layers.direct.text,/I will send my anger/);
+        assert.match(mt(9).layers.direct.text,/Carchemish/);
+        assert.match(gr(9).layers.direct.text,/Babylon.*Arabia/);
+        assert.ok(gr(12).source_tokens.filter(w=>w.surface==="ἐπὶ").length>=3);
+        assert.ok(!gr(12).source_tokens.some(w=>w.kind==="word" && /^ἐπὶτὸ/u.test(w.surface)));
+        assert.ok(gr(13).source_tokens.some(w=>w.surface==="εἶπεν"));
+        for (const [n,k,q] of [[6,"23e9Z","23fc3"],[13,"23H5x","23Lft"],[32,"23RAc","231AV"]]) {
+            assert.ok(mt(n).readings.some(r=>r.ketiv.upstream_id===k&&r.qere.upstream_id===q));
+        }
+        assert.match(mt(27).layers.direct.text,/yoke will be broken because of oil/);
+        assert.match(gr(27).layers.direct.text,/yoke will be destroyed from your shoulders/);
+        assert.match(gr(34).source_text,/ιιαχαίρᾳ/u);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
