@@ -11698,6 +11698,22 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(!gr(16).source_tokens.some(w=>w.kind==="word"&&w.surface.includes("¹")));
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/12/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/12/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/12/"+n);
+        for (let n=1;n<=6;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(1).layers.direct.text,/may your anger turn back/);
+        assert.match(gr(1).layers.direct.text,/you turned away your anger.*had mercy/);
+        assert.match(mt(2).layers.direct.text,/Yah Yahweh.*strength and song/);
+        assert.match(gr(2).layers.direct.text,/the Lord is my glory and my praise/);
+        for (const v of [mt(3),gr(3)]) assert.match(v.layers.direct.text,/with joy from the springs of salvation/);
+        assert.ok(mt(5).readings.some(r=>r.ketiv.upstream_id==="23ESF"&&r.qere.upstream_id==="234Rb"));
+        assert.match(gr(5).layers.direct.text,/announce these things/);
+        assert.match(mt(6).layers.direct.text,/inhabitant of Zion.*is great in your midst/);
+        assert.match(gr(6).layers.direct.text,/inhabitants of Zion.*was exalted in her midst/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
