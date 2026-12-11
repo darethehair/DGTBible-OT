@@ -3234,3 +3234,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed 23 WLC and 23 native Swete verses in 22 correspondence rows. The divine identification at the end of Hebrew 24:15 begins native Greek 24:16 as a vocative; the records are grouped across 15–16 without altering any label.
 - Preserved the source-specific language of the ruined city, the vintage conditional and rejoicing remnant, the earth's shaking, and the visitation after days or generations. Hebrew ends with moon and sun humbled; in Swete, the brick melts and the wall falls.
 - Next unfinished translation: **Isaiah 25:1**.
+
+### Isaiah 25 integrated
+
+- Separately reviewed twelve WLC and twelve native Swete verses in twelve correspondences. Preserved the separate banquet and anointing motifs, death as Hebrew object and Greek subject, distinct waiting and salvation wording, and the Hebrew swimmer absent from Swete.
+- Exported the written and oral readings separately at Hebrew 25:10. Greek preserves the threshing floor and wagons and its pinned unusual spellings; one exactly split word is joined in 25:8.
+- Next unfinished translation: **Isaiah 26:1**.

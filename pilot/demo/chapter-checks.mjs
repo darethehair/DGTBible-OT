@@ -11963,6 +11963,29 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(23).layers.direct.text,/brick will melt.*wall will fall/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/25/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/25/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/25/"+n);
+        for (let n=1;n<=12;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(5).layers.direct.text,/heat in a dry land/);
+        assert.match(gr(5).layers.direct.text,/thirsting in Zion/);
+        assert.match(mt(6).layers.direct.text,/feast of rich foods.*feast of wine on its lees/);
+        assert.match(gr(6).layers.direct.text,/drink gladness.*drink wine/);
+        assert.ok(gr(6).source_tokens.some(t=>t.surface==="τοῖςσ"));
+        assert.ok(gr(6).source_tokens.some(t=>t.surface==="ἔθυεσιν"));
+        assert.match(mt(8).layers.direct.text,/He will swallow up death forever/);
+        assert.match(gr(8).layers.direct.text,/Death, having prevailed, swallowed up/);
+        assert.ok(gr(8).source_tokens.some(t=>t.surface==="θάνατος"));
+        assert.match(mt(9).layers.direct.text,/his salvation/);
+        assert.match(gr(9).layers.direct.text,/our salvation/);
+        assert.ok(mt(10).readings.some(r=>r.ketiv.upstream_id==="23gMf"&&r.qere.upstream_id==="23E6M"));
+        assert.match(mt(10).layers.direct.text,/waters of a dung heap/);
+        assert.match(gr(10).layers.direct.text,/threshing floor with wagons/);
+        assert.match(mt(11).layers.direct.text,/swimmer/);
+        assert.doesNotMatch(gr(11).layers.direct.text,/swim/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
