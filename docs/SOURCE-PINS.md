@@ -287,3 +287,5 @@ Swete Isaiah 37:10 and 37:14 contain attached printed labels `¹¹` (before `σ�
 Swete Isaiah 38:9 contains the exact nested title line `τῆς μαλακίας αὐτοῦ.`. The importer accepts that checked element and line under native 38:9 only, without adding an unnumbered or newly numbered record. The source’s `ἐπί λοιπον` in 38:12, `κἵλου` at 38:16, and `θιὲ` at 38:20 are retained.
 
 Swete Isaiah 41:7 contains the exact line division `ἰσ χύρωσεν`. Only this identified division is normalized, giving the single lexical occurrence `ἰσχύρωσεν`; no Greek letter or native verse label is substituted.
+
+The pinned Swete Isaiah 43:18 includes the printed sign `¹9` before `ἰδοὺ`. It remains visible as a nonlexical source mark within 43:18; only the following running word receives lexical links. No separate Greek 43:19 record is added.
