@@ -3416,3 +3416,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 21 WLC and 21 Swete records across 21 native correspondences. Preserved Hebrew rest on beds versus Greek burial, the distinct rendering of the High One and care for the crushed, the exact Greek spellings in 57:10 and 57:19, and the Hebrew written/oral form for the fruit of lips. Both occurrences of peace have their own links in each witness.
 - Next unfinished translation: **Isaiah 58:1**.
+
+### Isaiah 58 integrated
+
+- Separately reviewed 14 WLC and 14 Swete records across 14 native correspondences. Kept reed and head versus ring and neck, the distinct Hebrew yoke occurrences versus the Greek unjust contract, the Greek digital spellings in 58:6, and the different Sabbath promises. No change to earlier translations.
+- Next unfinished translation: **Isaiah 59:1**.

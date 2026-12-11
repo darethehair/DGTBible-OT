@@ -12832,6 +12832,35 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(21).layers.direct.text,/no rejoicing/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/58/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/58/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/58/"+n);
+        for (let n=1;n<=14;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(5).layers.direct.text,/head like a reed/);
+        assert.match(gr(5).layers.direct.text,/neck like a ring/);
+        const verse=mt(6);
+        const source=verse.source_tokens.filter(t=>t.surface.startsWith("מוֹטָ"));
+        const english=verse.layers.direct.tokens.filter(t=>t.surface==="yoke");
+        assert.equal(source.length,2);
+        assert.equal(english.length,2);
+        for (const [i,e] of english.entries()) {
+            assert.ok(highlight(verse,e.id).has(source[i].components[0].id));
+            assert.ok(!highlight(verse,e.id).has(source[1-i].components[0].id));
+        }
+        const greek=gr(6);
+        const transaction=greek.source_tokens.find(t=>t.surface==="συυαλλαγμάτων");
+        const contract=greek.source_tokens.find(t=>t.surface==="συνγραφὴν");
+        const words=greek.layers.direct.tokens;
+        assert.ok(highlight(greek,words.find(t=>t.surface==="dealings").id).has(transaction.components[0].id));
+        assert.ok(highlight(greek,words.find(t=>t.surface==="contract").id).has(contract.components[0].id));
+        assert.match(greek.layers.direct.text,/tear up every unjust contract/);
+        assert.match(mt(9).layers.direct.text,/pointing of a finger/);
+        assert.match(gr(9).layers.direct.text,/a hand gesture/);
+        assert.match(mt(12).layers.direct.text,/repairer of the breach, restorer of paths/);
+        assert.match(gr(12).layers.direct.text,/builder of fences/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
