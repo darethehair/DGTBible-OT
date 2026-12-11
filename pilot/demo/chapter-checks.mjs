@@ -13592,6 +13592,35 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(26).layers.direct.text,/incense offerings and manna/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Jer/18/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/18/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/18/"+n);
+        for (let n=1;n<=23;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        for (const [n,k,q] of [[3,"24j9y","24FZn"],[10,"24TKy","24Zvg"],[16,"24k8w","24Jo5"],[22,"24bUa","24L1P"],[23,"24GHd","24CbA"]]) {
+            assert.deepEqual(mt(n).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[[k,q]]);
+        }
+        const oral=mt(3).readings[0].qere;
+        assert.deepEqual(oral.components.map(c=>c.upstream_id),["24FZn","24HhN"]);
+        assert.equal(oral.surface,"וְהִנֵּה־ה֛וּא");
+        for (const [v,stem,word] of [[mt(6),"יוצר","potter"],[mt(6),"יד","hand"],[mt(6),"ישראל","Israel"],[gr(19),"εισακουσον","Listen"]]) {
+            const src=v.source_tokens.flatMap(t=>t.components).filter(c=>c.surface.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase()===stem);
+            const en=v.layers.direct.tokens.filter(t=>t.surface.toLowerCase()===word.toLowerCase());
+            assert.equal(src.length,2);
+            assert.equal(en.length,2);
+            for (const [i,w] of en.entries()) {
+                const active=highlight(v,w.id);
+                for (const [j,c] of src.entries()) assert.equal(active.has(c.id),i===j);
+            }
+        }
+        assert.match(mt(4).layers.direct.text,/in the clay was spoiled/);
+        assert.match(gr(4).layers.direct.text,/fell in his hands/);
+        assert.match(mt(12).layers.direct.text,/It is hopeless/);
+        assert.match(gr(12).layers.direct.text,/We will be bold/);
+        assert.match(mt(18).layers.direct.text,/let us not heed/);
+        assert.match(gr(18).layers.direct.text,/we will hear all his words/);
+        assert.ok(gr(21).source_tokens.some(t=>t.surface==="υεανίσκοι"));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

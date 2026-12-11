@@ -1889,6 +1889,20 @@ def import_mt_readings(cache, book, chapter, number):
             elif original.get("id") != ketiv_ids[1]:
                 raise ValueError("Unexpected additional WLC 2 Kings 6:25 ketiv")
             continue
+        elif (book, chapter, number, original.get("id")) == ("Jer", 18, 3, "24j9y"):
+            # One written word corresponds to two oral words joined by maqqef.
+            reading = note.find("./{*}rdg[@type='x-qere']") if note is not None else None
+            oral = reading.findall("./{*}w") if reading is not None else []
+            if (original.text != "ו/הנ/הו"
+                    or [w.get("id") for w in oral] != ["24FZn", "24HhN"]
+                    or [w.text for w in oral] != ["וְ/הִנֵּה", "ה֛וּא"]
+                    or reading.findtext("./{*}seg[@type='x-maqqef']") != "־"):
+                raise ValueError("Unexpected WLC Jeremiah 18:3 grouped reading")
+            components = [reading_form(w) for w in oral]
+            group = dict(surface="־".join(w["surface"] for w in components),
+                         upstream_id="24FZn", morphology=None, language="hbo", components=components)
+            readings.append(dict(display="ketiv", ketiv=reading_form(original), qere=group))
+            continue
         elif (book, chapter, number, original.get("id")) == ("Ps", 55, 16, "19V7Q"):
             # The pinned oral reading replaces the single written word with two words and a trailing paseq.
             reading = note.find("./{*}rdg[@type='x-qere']") if note is not None else None
