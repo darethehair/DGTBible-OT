@@ -1,0 +1,723 @@
+{
+  "1": {
+    "mt": {
+      "literal": "sin of|Judah|written|with|a stylus of|iron|with|a point of|hard stone|engraved|upon|tablet of|heart of|their|and|upon|horns of|altars of|your",
+      "direct": "1:The sin of|2:Judah|+:is~English copula|3:written|4:with|6:an iron|5:stylus|,|10:engraved|7:with|8:a point of|9:hard stone|11:upon|12:the tablet of|14:their|13:heart|15:and|16:upon|17:the horns of|19:your|18:altars|.",
+      "omit": {},
+      "transliteration": "ḥaṭṭaʾṯ|yəhûḏāh|kəṯûḇāh|bə|ʿēṭ|barzel|bə|UNREVIEWED|šāmîr|UNREVIEWED|ʿal|lûaḥ|libbā|m|û|lə|qarnôṯ|mizbəḥôṯê|ḵem",
+      "notes": [
+        "The sharp stone traditionally rendered diamond or adamant is identified by its hardness here. There is no native Swete counterpart to Hebrew 17:1–4."
+      ]
+    },
+    "mapping_relation": "unmatched",
+    "mapping_provenance": "No corresponding native Swete record in this passage."
+  },
+  "2": {
+    "mt": {
+      "literal": "as|remembering|children of|their|altars of|their|and|Asherah poles of|their|by|tree|flourishing|on|hills|the|high",
+      "direct": "1:As|4:their|3:children|2:remember|6:their|5:altars|7:and|9:their|8:Asherah poles|10:by|12:a flourishing|11:tree|13:on|15:the|16:high|14:hills|.",
+      "omit": {},
+      "transliteration": "ki|zkōr|bənê|hem|UNREVIEWED|m|wa|ʾăšêrê|hem|ʿal|ʿēṣ|raʿănān|ʿal|gəvāʿôt|ha|gəḇōhôṯ"
+    },
+    "mapping_relation": "unmatched",
+    "mapping_provenance": "No corresponding native Swete record in this passage."
+  },
+  "3": {
+    "mt": {
+      "literal": "mountain of|my|in the|field|wealth of|your|all|treasures of|your|as|plunder|I will give|high places of|your|because of|sin|in|all|borders of|your",
+      "direct": "2:My|1:mountain|3:in the|4:field|,|12:I will give|6:your|5:wealth|,|7:all|9:your|8:treasures|,|10:as|11:plunder|;|14:your|13:high places|,|15:because of|16:sin|17:in|18:all|20:your|19:borders|.",
+      "omit": {},
+      "transliteration": "UNREVIEWED|y|ba|śśāḏeh|ḥêl|ḵā|ḵol|UNREVIEWED|ḵā|lā|vaz|ʾettēn|UNREVIEWED|ḵā|bə|ḥaṭṭāʾṯ|bə|ḵol|gəḇûle|ḵā",
+      "notes": [
+        "The compressed opening joins the mountain, the field, and the threatened wealth; the Hebrew gives the high places in the same sentence."
+      ]
+    },
+    "mapping_relation": "unmatched",
+    "mapping_provenance": "No corresponding native Swete record in this passage."
+  },
+  "4": {
+    "mt": {
+      "literal": "and|you will let go|and|in|yourself|from|inheritance of|your|which|I gave|to|you|and|I will make serve|you|[marks the object]|enemies of|your|in the|land|which|not|you knew|because|a fire|you kindled|in|anger of|my|until|eternity|it will burn",
+      "direct": "1:And|2:you will let go|3:even|4:by|5:yourself|6:of|8:your|7:inheritance|9:which|10:I gave|11:to|12:you|,|13:and|14:I will make|15:you|14:serve|18:your|17:enemies|19:in|20:a land|21:which|23:you did|22:not|23:know|,|24:because|26:you kindled|25:a fire|27:in|29:my|28:anger|;|32:it will burn|30,31:forever|.",
+      "omit": {
+        "16": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "wə|UNREVIEWED|û|ḇə|ḵā|mi|UNREVIEWED|ḵā|ʾăšer|nāṯattî|lā|ḵ|wə|UNREVIEWED|ḵā|ʾeṯ|ʾōyəḇê|ḵā|bā|ʾāreṣ|ʾăšer|lōʾ|yāḏāʿtā|kî|ʾēš|UNREVIEWED|bə|ʾappî|y|ʿaḏ|ʿôlām|UNREVIEWED"
+    },
+    "mapping_relation": "unmatched",
+    "mapping_provenance": "No corresponding native Swete record in this passage."
+  },
+  "5": {
+    "mt": {
+      "literal": "thus|says|Yahweh|cursed|the|man|who|trusts|in the|human|and|makes|flesh|arm of|his|and|from|Yahweh|turns aside|heart of|his",
+      "direct": "1:Thus|2:says|3:Yahweh|:|4:Cursed|+:is~English copula|5:the|6:man|7:who|8:trusts|9:in|10:a human being|11:and|12:makes|13:flesh|15:his|14:arm|,|16:and|21:his|20:heart|19:turns aside|17:from|18:Yahweh|.",
+      "omit": {},
+      "transliteration": "kōh|ʾāmar|YHWH|ʾārûr|ha|gever|ʾăšer|yiḇṭaḥ|bā|ʾāḏām|wə|śām|bāśār|zərōʿ|ô|û|min|YHWH|yāsûr|libb|ô"
+    },
+    "lxx": {
+      "literal": "cursed|the|person|who|the|hope|holds|upon|a human|and|will prop up|flesh|of arm|of him|upon|him|and|from|the Lord|turns away|the|heart|of him",
+      "direct": "1:Cursed|+:is~English copula|2:the|3:person|4:who|7:places|5:the|6:hope|8:in|9:a human being|10:and|11:will support|12:the flesh|14:of his|13:arm|15:upon|16:him|,|17:and|23:his|22:heart|20:turns away|18:from|19:the Lord|.",
+      "omit": {
+        "21": "English possessive replaces article"
+      },
+      "transliteration": "⁵epikataratos|ho|anthrōpos|hos|tēn|elpida|echei|epʼ|anthrōpon|kai|stērisei|sarka|brachionos|autou|epʼ|auton|kai|apo|Kyriou|apostēi|hē|kardia|autou",
+      "morphology": [
+        [
+          "ἐπικατάρατος",
+          "A-NSM"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὅς",
+          "REL.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ἐλπίς",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἔχω",
+          "V-PAI-3S"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "στηρίζω",
+          "V-FAI-3S"
+        ],
+        [
+          "σάρξ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "βραχίων",
+          "N-GSM"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἀφίστημι",
+          "V-2AAS-3S"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "καρδία",
+          "N.NOM.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "Preserves the exact leading superscript ⁵ in ⁵Ἐπικατάρατος. The Greek speaks of supporting the flesh of one’s arm on the other person."
+      ],
+      "source_ref": [
+        17,
+        5,
+        null
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "literal": "and|he will be|like|a shrub|in the|steppe|and|not|he will see|when|comes|good|and|he will dwell|parched places|in the|wilderness|land of|salt|and|not|inhabited",
+      "direct": "1:And|2:he will be|3:like|4:a shrub|5:in the|6:steppe|7:and|9:he will|8:not|9:see|10:when|12:good|11:comes|,|13:but|14:he will dwell|15:in parched places|16:in the|17:wilderness|,|18:a land of|19:salt|20:and|22:that is|21:not|22:inhabited|.",
+      "omit": {},
+      "transliteration": "wə|hāyā|kə|ʿarʿār|bā|ʿărāḇāh|wə|lōʾ|yirʾeh|kî|yāḇôʾ|ṭôḇ|wə|šāḵan|UNREVIEWED|ba|mmiḏbār|ʾereṣ|məlēḥā|wə|lōʾ|ṯēšēḇ"
+    },
+    "lxx": {
+      "literal": "and|he will be|as|the|wild tamarisk|the one|in|the|wilderness|not|he will see|when|come|the|good things|and|he will dwell|in|among saltbushes|and|in|a wilderness|in|a land|salty|which|not|is inhabited",
+      "direct": "1:And|2:he will be|3:as|4:the|5:wild tamarisk|6:that is|7:in|8:the|9:wilderness|;|11:he will|10:not|11:see|12:when|14:the|15:good things|13:come|,|16:and|17:he will dwell|18:among|19:saltbushes|20:and|21:in|22:a wilderness|23:in|25:a salty|24:land|26:which|28:is|27:not|28:inhabited|.",
+      "omit": {},
+      "transliteration": "kai|estai|hōs|hē|agriomyrikē|hē|en|tēi|erēmōi|ouk|opsetai|hotan|elthēi|ta|agatha|kai|kataskēnōsei|en|halimois|kai|en|erēmōi|en|gēi|halmyrai|hētis|ou|katoikeitai",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ἀγριομυρίκη",
+          "N-NSF"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "ἔρημος",
+          "N.DAT.SG.F"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ὁράω",
+          "V-FMI-3S"
+        ],
+        [
+          "ὅταν",
+          "CONJ"
+        ],
+        [
+          "ἔρχομαι",
+          "V-2AAS-3S"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἀγαθός",
+          "ADJ.NOM.PL.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κατασκηνόω",
+          "V-FAI-3S"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ἅλιμον",
+          "N-DPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ἔρημος",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "γῆ",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ἁλμυρός",
+          "A-DSF"
+        ],
+        [
+          "ὅστις",
+          "REL.NOM.SG.F"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "κατοικέω",
+          "V-PPI-3S"
+        ]
+      ],
+      "source_ref": [
+        17,
+        6,
+        null
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "literal": "blessed|the|man|who|trusts|in the|Yahweh|and|becomes|Yahweh|confidence of|his",
+      "direct": "1:Blessed|+:is~English copula|2:the|3:man|4:who|5:trusts|6:in|7:Yahweh|,|8:and|10:Yahweh|9:is|12:his|11:confidence|.",
+      "omit": {},
+      "transliteration": "bārûḵ|ha|gever|ʾăšer|yiḇṭaḥ|ba|yəhwāh|wə|hāyā|YHWH|miḇṭaḥ|ô"
+    },
+    "lxx": {
+      "literal": "and|blessed|the|person|who|has trusted|upon|the|Lord|and|will be|the Lord|hope|of him",
+      "direct": "1:And|2:blessed|+:is~English copula|3:the|4:person|5:who|6:has trusted|7:in|8:the|9:Lord|,|10:and|12:the Lord|11:will be|14:his|13:hope|.",
+      "omit": {},
+      "transliteration": "kai|eulogēmenos|ho|anthrōpos|hos|pepoithen|epi|tōi|kyriōi|kai|estai|Kyrios|elpis|autou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εὐλογέω",
+          "V-RPP-NSM"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὅς",
+          "REL.NOM.SG.M"
+        ],
+        [
+          "πείθω",
+          "V-2RAI-3S"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "κύριος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰμί",
+          "V-FMI-3S"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐλπίς",
+          "N.NOM.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        17,
+        7,
+        null
+      ]
+    }
+  },
+  "8": {
+    "mt": {
+      "literal": "and|he will be|like|a tree|planted|by|waters|and|upon|a stream|will send out|roots of|its|and|not|will see|when|comes|heat|and|will be|foliage of|its|green|and|in|year of|drought|not|will be anxious|and|not|will cease|from|producing|fruit",
+      "direct": "1:And|2:he will be|3:like|4:a tree|5:planted|6:by|7:waters|,|8:and|11:it will send out|13:its|12:roots|9:along|10:a stream|.|14:And|16:it will|15:not|16:see|17:when|19:heat|18:comes|;|20:and|23:its|22:foliage|21:will be|24:green|.|25:And|26:in|27:a year of|28:drought|,|30:it will|29:not|30:be anxious|31:and|33:will|32:not|33:cease|34:from|35:producing|36:fruit|.",
+      "omit": {},
+      "transliteration": "wə|hāyā|kə|ʿēṣ|šāṯûl|ʿal|mayim|wə|ʿal|UNREVIEWED|yəšallaḥ|šārāšāy|w|wə|lōʾ|yēreʾ|kî|yāḇōʾ|ḥōm|wə|hāyā|ʿālē|hû|raʿănān|û|ḇi|šnaṯ|UNREVIEWED|lōʾ|UNREVIEWED|wə|lōʾ|yāmîš|mē|ʿăśôṯ|perî",
+      "notes": [
+        "Written ירא and oral יִרְאֶה are both visible. The direct translation follows the oral “see.” Swete twice uses “fear.”"
+      ],
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "and|he will be|like|a tree|flourishing|beside|waters|and|upon|moisture|it will cast|root|of it|not|it will fear|when|comes|heat|and|there will be|upon|it|stems|grove-like|in|a year|of no rain|not|it will fear|and|not|it will cease|making|fruit",
+      "direct": "1:And|2:he will be|3:like|4:a tree|5:flourishing|6:beside|7:waters|,|8:and|11:it will throw|13:its|12:root|9:toward|10:moisture|.|15:It will|14:not|15:fear|16:when|18:heat|17:comes|,|19:and|20:there will be|24:grove-like|23:stems|21:upon|22:it|.|25:In|26:a year|27:of no rain|,|29:it will|28:not|29:fear|30:and|32:will|31:not|32:cease|33:producing|34:fruit|.",
+      "omit": {},
+      "transliteration": "kai|estai|hōs|xylon|euthēnoun|parʼ|hydata|kai|epi|ikmada|balei|rhizan|autou|ou|phobēthēsetai|hotan|elthēi|kauma|kai|estai|epʼ|autōi|stelechē|alsōdē|en|eniautōi|abrochias|ou|phobēthēsetai|kai|ou|dialeipsei|poiōn|karpon",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "ξύλον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "εὐθηνέω",
+          "V-PAP-NSN"
+        ],
+        [
+          "παρά",
+          "PREP"
+        ],
+        [
+          "ὕδωρ",
+          "N.NOM.PL.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ἰκμάς",
+          "N-ASF"
+        ],
+        [
+          "βάλλω",
+          "V-FAI-3S"
+        ],
+        [
+          "ῥίζα",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "φοβέομαι",
+          "V-FPI-3S"
+        ],
+        [
+          "ὅταν",
+          "CONJ"
+        ],
+        [
+          "ἔρχομαι",
+          "V.AOR.ACT.SBJV.3SG"
+        ],
+        [
+          "καῦμα",
+          "N-NSN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ],
+        [
+          "στέλεχος",
+          "N-NPN"
+        ],
+        [
+          "ἀλσώδης",
+          "A-NPN"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ἐνιαυτός",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ἀβροχία",
+          "N-GSF"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "φοβέομαι",
+          "V-FPI-3S"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "διαλείπω",
+          "V-FAI-3S"
+        ],
+        [
+          "ποιέω",
+          "V.PRES.ACT.PTCP.NSM"
+        ],
+        [
+          "καρπός",
+          "N.ACC.SG.M"
+        ]
+      ],
+      "source_ref": [
+        17,
+        8,
+        null
+      ]
+    }
+  },
+  "9": {
+    "mt": {
+      "literal": "deceitful|the|heart|more than|everything|and|incurable|it|who|can know|it",
+      "direct": "2:The|3:heart|+:is~English copula|1:deceitful|4:more than|5:everything|,|6:and|8:it|+:is~English copula|7:incurable|;|9:who|10:can know|11:it|?",
+      "omit": {},
+      "transliteration": "UNREVIEWED|ha|llēḇ|mi|kkōl|wə|UNREVIEWED|hûʾ|mî|UNREVIEWED|nnû"
+    },
+    "lxx": {
+      "literal": "deep|the|heart|beyond|all things|and|a human being|it is|and|who|will know|him",
+      "direct": "2:The|3:heart|+:is~English copula|1:deep|4:beyond|5:all things|,|6:and|8:it is|7:a human being|;|9:and|10:who|11:will know|12:him|?",
+      "omit": {},
+      "transliteration": "batheia|hē|kardia|para|panta|kai|anthrōpos|estin|kai|tis|gnōsetai|auton",
+      "morphology": [
+        [
+          "βαθύς",
+          "A-NSF"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "καρδία",
+          "N.NOM.SG.F"
+        ],
+        [
+          "παρά",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "εἰμί",
+          "V-PAI-3S"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "τις",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "γινώσκω",
+          "V-FMI-3S"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ]
+      ],
+      "notes": [
+        "The Greek wording calls the heart deep, adds “it is a human being,” and then gives a masculine pronoun. The disjunction is preserved rather than harmonized to the Hebrew."
+      ],
+      "source_ref": [
+        17,
+        9,
+        null
+      ]
+    }
+  },
+  "10": {
+    "mt": {
+      "literal": "I|Yahweh|searching|heart|testing|kidneys|and|to|give|to|a man|according to|way of|his|according to|fruit of|deeds of|his",
+      "direct": "1:I|,|2:Yahweh|,|3:search|4:the heart|5:test|6:the kidneys|,|7:and|8:to|9:give|10:to|11:each person|12:according to|14:his|13:ways|,|15:according to|16:the fruit of|18:his|17:deeds|.",
+      "omit": {},
+      "transliteration": "ʾănî|YHWH|UNREVIEWED|lēḇ|bōḥēn|kəlāyôṯ|wə|lā|ṯēṯ|lə|ʾîš|k|drḵ|w|ki|p̄ərî|maʿălālāy|w",
+      "notes": [
+        "Written and oral forms are both preserved. The oral form specifies ways in the plural; kidneys convey the inner person."
+      ],
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "I|the Lord|examining|hearts|and|testing|kidneys|the|to give|to each|according to|the|ways|of him|and|according to|the|fruits|of the|practices|of him",
+      "direct": "1:I|,|2:the Lord|,|3:examine|4:hearts|5:and|6:test|7:kidneys|,|9:to give|10:to each|11:according to|14:his|13:ways|15:and|16:according to|17:the|18:fruits|19:of|21:his|20:practices|.",
+      "omit": {
+        "8": "Greek articular infinitive expressed without article",
+        "12": "English possessive replaces article"
+      },
+      "transliteration": "egō|Kyrios|etazōn|kardias|kai|dokimazōn|nephrous|tou|dounai|hekastōi|kata|tas|hodous|autou|kai|kata|tous|karpous|tōn|epitēdeumatōn|autou",
+      "morphology": [
+        [
+          "ἐγώ",
+          "PRON.NOM.SG.1"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐτάζω",
+          "V-PAP-NSM"
+        ],
+        [
+          "καρδία",
+          "N.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "δοκιμάζω",
+          "V-PAP-NSM"
+        ],
+        [
+          "νεφρός",
+          "N-APM"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "δίδωμι",
+          "V-2AAN"
+        ],
+        [
+          "ἕκαστος",
+          "ADJ.DAT.SG.M"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "ὁδός",
+          "N.ACC.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "καρπός",
+          "N.ACC.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἐπιτήδευμα",
+          "N-GPN"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        17,
+        10,
+        null
+      ]
+    }
+  }
+}
