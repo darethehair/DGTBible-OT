@@ -12650,6 +12650,42 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Isa/52/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/52/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/52/"+n);
+        for (let n=1;n<=15;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n===3?2:n).id]);
+        assert.equal(gr(3),undefined);
+        assert.deepEqual(findMappingForMT(mt(3).id).mt,[mt(2).id,mt(3).id]);
+        assert.match(gr(2).layers.direct.text,/For nothing you were sold.*not be redeemed with silver/);
+        assert.deepEqual(mt(2).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["23125","238eG"]]);
+        const [p,r]=mt(5).readings;
+        assert.deepEqual(p.ketiv.components.map(c=>c.upstream_id),["235WL","23JfN"]);
+        assert.deepEqual(p.qere.components.map(c=>c.upstream_id),["23VCc","23aeF"]);
+        assert.equal(p.ketiv.surface,"מי־לי");
+        assert.equal(p.qere.surface,"מַה־לִּי");
+        assert.deepEqual([r.ketiv.upstream_id,r.qere.upstream_id],["23PsQ","23MNk"]);
+        assert.match(mt(5).layers.direct.text,/who is here for me/);
+        assert.match(gr(5).layers.direct.text,/why are you here/);
+        assert.match(mt(8).layers.direct.text,/Yahweh returns to Zion/);
+        assert.match(gr(8).layers.direct.text,/the Lord has mercy on Zion/);
+        assert.match(mt(12).layers.direct.text,/rear guard/);
+        assert.match(gr(12).layers.direct.text,/one gathering you/);
+        assert.match(mt(14).layers.direct.text,/his appearance was marred/);
+        assert.match(gr(14).layers.direct.text,/your appearance will be without honor/);
+        assert.match(mt(15).layers.direct.text,/he will sprinkle many nations/);
+        assert.match(gr(15).layers.direct.text,/many nations will marvel at him/);
+        const verse=gr(11);
+        const source=verse.source_tokens.filter(t=>t.surface==="ἀπόστητε");
+        const words=verse.layers.direct.tokens.filter(t=>t.surface.toLowerCase()==="depart");
+        assert.equal(source.length,2);
+        assert.equal(words.length,2);
+        for (const [i,word] of words.entries()) {
+            const ids=highlight(verse,word.id);
+            assert.ok(ids.has(source[i].components[0].id));
+            assert.ok(!ids.has(source[1-i].components[0].id));
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
