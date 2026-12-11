@@ -3126,3 +3126,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed 13 Hebrew and 13 native Greek records in 13 one-to-one mappings. Preserved robe hems versus glory filling the temple, seraphim above versus around, “for us” versus “to this people,” the imperative versus descriptive clauses about hearing and understanding, and the Hebrew-only holy seed at 6:13.
 - The two witnesses retain three separately highlightable occurrences of “holy.” The Greek editorial slash at 6:10 is nonlexical, with both occurrences of “ears” intact and independently aligned.
 - Next unfinished translation: **Isaiah 7:1**.
+
+### Isaiah 7 integrated
+
+- Separately reviewed 25 Hebrew and 25 native Swete records with one-to-one verse correspondence. The Immanuel sign preserves Hebrew “young woman” and its pregnancy description versus Greek “virgin” and future conception. The separate English links and the different grammatical persons of the naming are covered by targeted checks and notes.
+- Preserved the differences in the names and location at 7:3, the faith wordplay versus understanding at 7:9, the eating clauses at 7:22 and the Greek monetary unit at 7:23. Intact pinned anomalies are retained.
+- Next unfinished translation: **Isaiah 8:1**. Hebrew 8:22–23 may correspond together to the last native verse of Swete chapter 8 and first native verse of chapter 9.
