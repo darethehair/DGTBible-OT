@@ -980,6 +980,11 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         text, divisions = re.subn(r"περικε\s+χρυσωμένα", "περικεχρυσωμένα", text)
         if divisions != 1:
             raise ValueError("Unexpected pinned lexical boundary in Swete Isaiah 30:22")
+    if (book, chapter, number, paragraph) == ("Isa", 41, 7, None):
+        # The pinned line division falls inside the first word for securing.
+        text, divisions = re.subn(r"(?<!\S)ἰσ\s+χύρωσεν(?!\w)", "ἰσχύρωσεν", text)
+        if divisions != 1:
+            raise ValueError("Unexpected divided verb in Swete Isaiah 41:7")
     chunks = text.split()
     if (book, chapter, number, paragraph) == ("Prov", 22, 17, None):
         # The pinned section siglum sits immediately before the article.
