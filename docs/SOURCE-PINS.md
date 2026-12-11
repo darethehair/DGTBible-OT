@@ -257,3 +257,5 @@ Swete Isaiah 15:2 joins the exact digital split `Μωαβ.` + `είτιδος` a
 Swete Isaiah 16:9–11 and 16:14 retain the pinned lexical letters with exact joins for split forms and one split of the two joined words `καὶτὰ`. The unusual resulting form `ὀλγοστὸς` is left unchanged.
 
 Swete Isaiah has an unnumbered heading before native 15:1, **Τὸ ῥῆμα τὸ κατὰ τῆς Μωαβείτιδος.** (“The word against Moab.”). The inspection note about omitting a heading in Greek 15:1 refers to the numbered text only. Its unnumbered heading is preserved here without adding a verse or altering existing records. Similarly Swete’s **Τὸ ῥῆμα τὸ κατὰ Δαμασκοῦ.** (“The word against Damascus.”) is preserved outside numbered links in the study note to Isaiah 17:1. Swete Isaiah 17:9 joins the precisely split `κατέ.` + newline + `λιπον` without replacing the lexical letters.
+
+Swete Isaiah 18:7 separates the exact pinned lexical join `λαοῦτεθλιμμένου` without changing either word’s letters.
