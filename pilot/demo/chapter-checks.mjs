@@ -11354,6 +11354,22 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(gr(16).layers.direct.text,/beloved/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Song/5/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Song/5/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Song/5/"+n);
+        for(let n=1;n<=16;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        if(gr(17)) assert.ok(verses.some(v=>v.id==="mt/wlc/Song/6/1"));
+        assert.match(mt(1).layers.direct.text,/^I came to my garden.*honeycomb/);
+        assert.match(gr(1).layers.direct.text,/^Let my beloved come down.*I entered the garden.*my bread/);
+        assert.match(gr(1).source_text,/\(¹\)Εἰοῆλθον/u);
+        assert.ok(!gr(1).source_tokens.some(w=>w.kind==="word"&&w.surface.includes("¹")));
+        assert.match(mt(8).layers.direct.text,/sick with love/);
+        assert.match(gr(8).layers.direct.text,/strengths of the field.*wounded with love/);
+        assert.match(mt(11).layers.direct.text,/locks are curls/);
+        assert.match(gr(11).layers.direct.text,/locks are fir trees/);
+        assert.match(gr(12).source_text,/^Ζφθαλμοὶ/u);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
