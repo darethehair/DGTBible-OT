@@ -3114,3 +3114,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed all six Hebrew and six native Greek records, with six one-to-one correspondences. Preserved the Branch and land’s fruit versus God shining forth; daughters versus sons and daughters; the Hebrew canopy and booth versus the Greek cloud’s overshadowing and shelter. Greek contextual morphology and the singular collectives preceding the plural in 4:3 were reviewed.
 - Next unfinished translation: **Isaiah 5:1**.
+
+### Isaiah 5 integrated
+
+- Separately reviewed 30 Hebrew and 30 native Greek verse records in 30 one-to-one mappings. Preserved the bad grapes versus thorns, Hebrew wordplay on justice and outcry, Hebrew and Greek yields and measures, contrasting imagery in 5:14, and the differences in the summoned nations’ description.
+- The pinned joined Greek forms in 5:5, 5:11 and 5:25 have exact narrow guards, while other unusual letters remain in the source and are explained in notes. Hebrew 5:29 has both written and oral forms. The darkness occurrences in Greek 5:20 are independently linked and regression-tested.
+- Next unfinished translation: **Isaiah 6:1**.
