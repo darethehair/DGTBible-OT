@@ -12033,6 +12033,38 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.equal(gr(13).source_tokens.filter(t=>t.surface==="ἀπολόμενοι").length,2);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/28/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/28/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/28/"+n);
+        for (const n of [2,5,27]) {
+            const span=findMappingForMT(mt(n).id);
+            assert.equal(span.relation,"span");
+            assert.deepEqual(span.mt,[mt(n).id,mt(n+1).id]);
+            assert.deepEqual(span.lxx,[gr(n).id,gr(n+1).id]);
+        }
+        for (let n=1;n<=29;n++) if (![2,3,5,6,27,28].includes(n)) {
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        }
+        assert.match(mt(1).layers.direct.text,/drunkards of Ephraim/);
+        assert.match(gr(1).layers.direct.text,/hired people of Ephraim.*drunk without wine/);
+        assert.ok(gr(7).source_tokens.some(t=>t.surface==="κατεπιθησαν"));
+        assert.ok(gr(19).source_tokens.some(t=>t.surface==="νυκτὶ"));
+        for (const n of [10,13]) {
+            assert.equal((mt(n).layers.direct.text.match(/command upon command/g)||[]).length,2);
+            assert.equal((mt(n).layers.direct.text.match(/line upon line/g)||[]).length,2);
+        }
+        assert.match(gr(10).layers.direct.text,/distress upon distress, hope upon hope/);
+        assert.match(gr(13).layers.direct.text,/distress upon distress, hope upon hope/);
+        assert.deepEqual(mt(15).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["23q9y","23VHs"],["23BF8","236WH"]]);
+        assert.match(mt(15).layers.direct.text,/with death.*with Sheol/);
+        assert.match(gr(15).layers.direct.text,/with Hades.*with death/);
+        assert.match(mt(16).layers.direct.text,/will not hurry/);
+        assert.match(gr(16).layers.direct.text,/will by no means be put to shame/);
+        assert.match(gr(27).layers.direct.text,/but the cumin/);
+        assert.match(gr(28).layers.direct.text,/Will be eaten with bread/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

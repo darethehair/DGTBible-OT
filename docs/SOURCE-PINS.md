@@ -273,3 +273,5 @@ Swete Isaiah 23 preserves the unnumbered **Τὸ ῥῆμα Τύρου.** in the
 Swete Isaiah 24 applies two exact lexical boundary guards: `πάνταἔσονται` is split in 24:13 and `ἀποκλεί` plus the separated `σουσιν` is joined in 24:22. All lexical letters and native verse references are unchanged.
 
 Swete Isaiah 25:8 narrowly joins the pinned `θά.` plus line break plus `νατος` to `θάνατος` without changing its lexical letters or native reference. The unusual letter sequences in Swete 25:6 and 25:10 remain intact in source text.
+
+In native Swete Isaiah 28:7, the exactly broken `κατεπι θησαν` is joined to `κατεπιθησαν` with no replacement of its letters. The exact adjacent punctuation/word `:νυκτὶ` at 28:19 is separated, retaining the punctuation and the original accent. Other unusual forms remain exact.
