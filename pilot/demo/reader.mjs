@@ -1,8 +1,8 @@
 import {hebrewId,strongLink,stepLink,renderDictionary} from './lexicon.mjs';
 import { highlight } from "./highlight.mjs";
 import { loadReaderCorpus } from "./corpus.mjs";
-import { syncManuscripts } from "./manuscript-engine/leningrad.mjs";
-import { syncAlexandrinus } from "./manuscript-engine/alexandrinus.mjs";
+import { syncManuscripts, syncLeningradPassage } from "./manuscript-engine/leningrad.mjs";
+import { syncAlexandrinus, syncAlexandrinusPassage } from "./manuscript-engine/alexandrinus.mjs";
 
 const main = document.querySelector("main");
 const titles = ["Hebrew MT", "Greek LXX"];
@@ -297,26 +297,46 @@ function renderControls() {
     updateNavigationButtons();
     updateGrammar();
     const greekToggle=document.querySelector('#show-alexandrinus');
-    const greekEnabled=view==='study'&&mode!=='mt';
+    const toggle=document.querySelector('#show-leningrad');
+    const manuscriptMode=view==='study'||view==='range';
+    const greekEnabled=manuscriptMode&&mode!=='mt',hebrewEnabled=manuscriptMode&&mode!=='lxx';
     greekToggle.closest('label').hidden=!greekEnabled;
+    toggle.closest('label').hidden=!hebrewEnabled;
     const greekSections=visible.flatMap(c=>[...c.querySelectorAll('[data-tradition="lxx"]:not([hidden])')]);
-    syncAlexandrinus(greekSections,greekEnabled&&greekToggle.checked,section=>{
+    const sections=visible.flatMap(c=>[...c.querySelectorAll('[data-tradition="mt"]:not([hidden])')]);
+    const greekRef=section=>{
         const v=cardData.get(section.closest('.study-card'))?.greek.find(v=>v.id===section.dataset.verseId);
         const m=v?.native_reference.match(/^(.*?)\s+(\d+):(\d+)/);
         if(!m)return null;
         return {book:bookByCode.get(m[1])?.name||m[1],chapter:+m[2],verse:+m[3],dgtEligible:v.id.split('/')[1]==='swete'&&/^(.*?)\s+\d+:\d+$/.test(v.native_reference),oldGreek:v.id.split('/')[1]==='swete-old-greek'||m[1]==='Dan'||m[1]==='Daniel'};
-    });
-    const toggle=document.querySelector('#show-leningrad');
-    toggle.closest('label').hidden=view!=='study'||mode==='lxx';
-    const sections=visible.flatMap(c=>[...c.querySelectorAll('[data-tradition="mt"]:not([hidden])')]);
-    syncManuscripts(sections,view==='study'&&mode!=='lxx'&&toggle.checked,section=>{
-        const id=section.dataset.verseId;
-        const card=section.closest('.study-card');
-        const verse=cardData.get(card)?.hebrew.find(v=>v.id===id);
-        const m=verse?.native_reference.match(/^(.*?)\s+(\d+):(\d+)$/);
+    };
+    const hebrewRef=section=>{
+        const v=cardData.get(section.closest('.study-card'))?.hebrew.find(v=>v.id===section.dataset.verseId);
+        const m=v?.native_reference.match(/^(.*?)\s+(\d+):(\d+)$/);
         if(!m)return null;
         return {book:bookByCode.get(m[1])?.name||m[1],chapter:+m[2],verse:+m[3]};
-    });
+    };
+    syncAlexandrinus(greekSections,view==='study'&&greekEnabled&&greekToggle.checked,greekRef);
+    syncManuscripts(sections,view==='study'&&hebrewEnabled&&toggle.checked,hebrewRef);
+    // Aggregate the visible native verses, including the mapped counterpart
+    // in parallel mode. Do not substitute a numeric coordinate for a suffix.
+    const rangeRefs=(nodes,tr,refFor)=>{
+        const seen=new Set(),refs=[];
+        for(const section of nodes){
+            const id=section.dataset.verseId;
+            if(seen.has(id))continue;seen.add(id);
+            const v=cardData.get(section.closest('.study-card'))?.[tr==='mt'?'hebrew':'greek'].find(v=>v.id===id);
+            if(!v)continue;
+            const ref=refFor(section);
+            refs.push({...ref,label:referenceLabel(v),unsupported:!ref||!/^.*?\s+\d+:\d+$/.test(v.native_reference)||!!ref.oldGreek});
+        }
+        return refs;
+    };
+    const rangeGreek=view==='range'&&greekEnabled&&greekToggle.checked;
+    const rangeHebrew=view==='range'&&hebrewEnabled&&toggle.checked;
+    document.querySelector('#manuscript-range').hidden=!(rangeGreek||rangeHebrew);
+    syncAlexandrinusPassage(document.querySelector('#range-alexandrinus'),rangeGreek?rangeRefs(greekSections,'lxx',greekRef):[],rangeGreek);
+    syncLeningradPassage(document.querySelector('#range-leningrad'),rangeHebrew?rangeRefs(sections,'mt',hebrewRef):[],rangeHebrew);
 
 }
 

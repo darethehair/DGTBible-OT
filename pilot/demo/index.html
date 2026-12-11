@@ -162,6 +162,14 @@ html[data-theme=dark] #find-passage{color:#101820}
 .ms-toggle input{width:auto;flex:none}
 .ms-toggle small{font-size:.78rem;opacity:.8}
 .ms-panel{margin-top:.65rem;min-width:0}
+#manuscript-range{max-width:66rem;margin:1rem auto;padding:1rem;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+#manuscript-range h2{font:700 1.2rem Georgia,serif;margin:0 0 .75rem}
+.ms-range-columns{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start}
+.ms-range-columns>section{flex:1 1 25rem;min-width:0;max-width:36rem}
+#manuscript-range[hidden],.ms-range-columns>section[hidden]{display:none!important}
+html[data-width=wide] #manuscript-range{max-width:min(100%,max(66rem,80vw))}
+html[data-width=full] #manuscript-range{max-width:none}
+@media(max-width:600px){.ms-range-columns>section{flex-basis:100%}}
 .ms-panel[hidden]{display:none!important}
 .ms-crop{display:block!important;width:100%;padding:0!important;margin:.3rem 0!important;overflow:hidden;background:#e3d5b6!important;border:0!important;border-radius:4px!important;cursor:zoom-in;color:inherit}
 .ms-picture{position:relative;overflow:hidden;width:100%;background:#e3d5b6;user-select:none}
@@ -256,6 +264,7 @@ University of Leipzig and Digital Divide Data
 Ecclesiastes uses the <a href="https://openlxx.org/data/">OpenLXX transcription</a> of Swete’s third edition, volume II (1907)
 (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>).</small></details></footer>
 </article></div>
+<div id="manuscript-range" hidden><h2>Manuscript passage</h2><div class="ms-range-columns"><section id="range-leningrad" hidden aria-label="Leningrad passage manuscript"></section><section id="range-alexandrinus" hidden aria-label="Alexandrinus passage manuscript"></section></div></div>
 <nav class="passage-nav" hidden><button type="button" data-step="-1">← Previous</button><span data-position></span><button type="button" data-step="1">Next →</button></nav>
 <footer class="project-footer">Experimental study edition · DGTBible-OT · Created by <a href="https://github.com/darethehair" target="_blank" rel="noopener noreferrer">Darethehair</a> with assistance from ChatGPT · <a href="https://github.com/darethehair/DGTBible-OT" target="_blank" rel="noopener noreferrer">GitHub repository</a> · <a href="https://darethehair.github.io/DGTBible/" target="_blank" rel="noopener noreferrer">New Testament app</a></footer>
 <script defer src="./version-check.js"></script>

@@ -41,14 +41,14 @@ function link(label,url){const a=document.createElement('a');a.textContent=label
 export function mountViewer(root,{name='Manuscript',credits:sourceCredits=[]}={}){
  let current=null,index=0,zoom=100,highlight=true,dialog=null,viewport=null,stage=null,previousFocus=null;
  function close(){if(dialog?.open)dialog.close();dialog?.remove();dialog=null;viewport=null;stage=null;previousFocus?.focus?.({preventScroll:true});previousFocus=null}
- function credits(){const n=document.createElement('small');n.className='ms-note';n.append(current?.pages?.some(p=>p.metadata.pageOnly)?'Full-page fallback: page and verse associations are unverified; the selected verse may not be on this page. No verse highlighting on full-page fallbacks. ':current?.pages?.some(p=>p.metadata.coordinateSource==='dgt-gap')?'DGTBible gap recovery: passage located by AI visual review; contextual region includes neighboring text and exact verse boundaries are not certified. No word-level highlighting. ':current?.pages?.some(p=>p.metadata.coordinateSource==='dgt')?'DGTBible alignment: experimental whole-line context; verse may be incomplete or incorrectly located. No word-level highlighting. ':current?.pages?.some(p=>p.metadata.unverifiedAssociation)?'Masoretica HTR verse associations are not independently verified and may identify the wrong text. Neighboring text is dimmed using the supplied zones. ':current?.pages?.some(p=>p.metadata.approximate)?'Estimated area only; the selected verse may be near the crop. No word-level highlighting. ':'Verse zones are approximate; neighboring text is dimmed. ');sourceCredits.forEach(([label,url],i)=>{if(i)n.append(' · ');n.append(link(label,url))});return n}
- function notes(){const missing=current?.metadata?.missing||[];const n=document.createElement('small');n.className='ms-note';const messages=[];if(current?.metadata?.correctionOnly)messages.push('Correction-only reading; not original-hand text.');if(missing.length)messages.push('Photograph unavailable for '+missing.join(', ')+'.');n.textContent=messages.join(' ');return n}
+ function credits(){const n=document.createElement('small');n.className='ms-note';if(current?.metadata?.passage)n.append('Combined indexed passage regions, not a continuous transcription. Source associations and exact boundaries remain approximate; adjacent or unselected text can be visible. ');n.append(current?.pages?.some(p=>p.metadata.pageOnly)?'Full-page fallback: page and verse associations are unverified; the selected verse may not be on this page. No verse highlighting on full-page fallbacks. ':current?.pages?.some(p=>p.metadata.coordinateSource==='dgt-gap')?'DGTBible gap recovery: passage located by AI visual review; contextual region includes neighboring text and exact verse boundaries are not certified. No word-level highlighting. ':current?.pages?.some(p=>p.metadata.coordinateSource==='dgt')?'DGTBible alignment: experimental whole-line context; verse may be incomplete or incorrectly located. No word-level highlighting. ':current?.pages?.some(p=>p.metadata.unverifiedAssociation)?'Masoretica HTR verse associations are not independently verified and may identify the wrong text. Neighboring text is dimmed using the supplied zones. ':current?.pages?.some(p=>p.metadata.approximate)?'Estimated area only; the selected verse may be near the crop. No word-level highlighting. ':'Verse zones are approximate; neighboring text is dimmed. ');sourceCredits.forEach(([label,url],i)=>{if(i)n.append(' · ');n.append(link(label,url))});return n}
+ function notes(){const missing=current?.metadata?.missing||[];const n=document.createElement('small');n.className='ms-note';const messages=[];if(current?.metadata?.correctionOnly)messages.push('Correction-only reading; not original-hand text.');if(missing.length)messages.push('Photograph unavailable for '+missing.join(', ')+'.');if(current?.metadata?.passage){const m=current.metadata;messages.push(m.located+' of '+m.selected+' selected native references have indexed regions.');if(m.missingReferences.length)messages.push('Missing or partial coordinates: '+m.missingReferences.join(', ')+'.');}n.textContent=messages.join(' ');return n}
  function draw(){
   close();root.replaceChildren();if(!current||current.status==='disabled'||current.status==='stale')return;
-  if(current.status!=='ok'){const msg=document.createElement('p');msg.className='ms-note';msg.textContent=current.message||'Manuscript unavailable for this verse.';root.append(msg);return}
+  if(current.status!=='ok'){const msg=document.createElement('p');msg.className='ms-note';msg.textContent=current.message||(current.metadata?.passage?'No indexed manuscript regions for this selection.':'Manuscript unavailable for this verse.');root.append(msg);const n=notes();if(n.textContent)root.append(n);if(current.metadata?.passage)root.append(credits());return}
   for(const [i,p] of current.pages.entries()){
    for(const {box,ratio,maxWidth} of cropLayout(p)){const b=button('',()=>open(i,b));b.className='ms-crop';b.style.width=(100*ratio)+'%';if(maxWidth!=null)b.style.maxWidth=maxWidth+'px';b.setAttribute('aria-label','Explore full manuscript page '+p.id);b.title='Open full manuscript page '+p.id;b.append(photo(p,box,false,name,Math.max(96,Math.round((maxWidth===null?1100:maxWidth*2)*ratio))));root.append(b)}
-   const note=document.createElement('small');note.className='ms-note';note.textContent=p.id+' · '+p.metadata.coordinateMethod;root.append(note)
+   const note=document.createElement('small');note.className='ms-note';note.dataset.manuscriptPage=p.id;note.textContent=p.id+' · '+p.metadata.coordinateMethod;root.append(note)
   }
   const n=notes();if(n.textContent)root.append(n);root.append(credits());
  }
@@ -80,4 +80,28 @@ export function mountViewer(root,{name='Manuscript',credits:sourceCredits=[]}={}
   dialog.append(bar,viewport,meta,credits());
  }
  return {show(r){current=r;draw()},clear(){current=null;draw()}};
+}
+
+// Passage viewer lifecycle: keep unchanged selections mounted, discard stale
+// asynchronous lookups, and close dialogs before changing range or mode.
+const passageActive=new WeakMap();
+export function syncPassageViewer(root,refs,enabled,options,load){
+ const key=enabled?JSON.stringify(refs):null;
+ const old=passageActive.get(root);
+ if(old&&old.key===key)return;
+ if(old){old.viewer?.clear();passageActive.delete(root);}
+ root.replaceChildren();root.hidden=!enabled;
+ if(!enabled)return;
+ const title=document.createElement('h3');title.textContent=options.name+' — selected passage';
+ const body=document.createElement('div');body.className='ms-panel';body.dir='ltr';
+ root.append(title,body);
+ if(!refs.length){body.textContent='No matching native verses.';return;}
+ if(refs.length>50){body.textContent='For manuscript viewing, select at most 50 native verses per tradition.';return;}
+ const viewer=mountViewer(body,options),state={key,viewer};
+ passageActive.set(root,state);body.textContent='Locating passage manuscript regions…';
+ Promise.resolve().then(()=>load(refs)).then(r=>{
+  if(passageActive.get(root)===state)viewer.show(r);
+ }).catch(e=>{
+  if(passageActive.get(root)===state)body.textContent='Manuscript passage unavailable: '+String(e.message||e);
+ });
 }

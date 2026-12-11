@@ -1,5 +1,5 @@
-import {page,result} from './engine.mjs';
-import {mountViewer} from './viewer.mjs';
+import {page,result,collectPassage} from './engine.mjs';
+import {mountViewer,syncPassageViewer} from './viewer.mjs';
 import bundledIndex from './alexandrinus-index.mjs';
 import gapIndex from './alexandrinus-gap-index.mjs';
 import {pageLookup,fullPage} from './alexandrinus-pages.mjs';
@@ -116,4 +116,12 @@ export function syncAlexandrinus(sections,enabled,refFor){
   section.append(root);
   const state={section,root,ref,viewer:mountViewer(root,credits)};active.set(section,state);draw(state);
  }
+}
+
+export function syncAlexandrinusPassage(root,refs,enabled){
+ syncPassageViewer(root,refs,enabled,credits,async rs=>{
+  let index=null;
+  if(rs.some(r=>r.dgtEligible&&!r.oldGreek))try{index=await loadIndependent()}catch{}
+  return collectPassage(rs,ref=>lookup(ref,index));
+ });
 }
