@@ -3057,3 +3057,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 17 Hebrew and 17 native Greek records in 17 mappings. Retained both written/oral Hebrew readings, Sharon versus the plain, raisin cakes versus perfumed oils, the contrasting oath wording, Greek Bethel, and singing versus pruning. Notes distinguish uncertain botanical vocabulary and the pinned Greek spelling of “beloved” from its contextual reading.
 - Next unfinished translation: **Song of Songs 3:1**.
+
+### Song of Songs 3 integrated
+
+- Separately reviewed 11 Hebrew and 11 native Greek records in 11 mappings. Preserved Swete’s added unanswered call, the differing form of the question to the watchmen, the repeated oath wording, and the stone paving in 3:10 without silently resolving the difficult Greek construction. In 3:11, Hebrew names the daughters of Zion; the pinned Greek does not.
+- Next unfinished translation: **Song of Songs 4:1**.
