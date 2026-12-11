@@ -3090,3 +3090,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed the final chapter’s 14 Hebrew and 14 native Greek records in 14 mappings. Greek 8:3 keeps the pomegranate phrase from the corresponding Hebrew 8:2 at its native location. Preserved “a flame of Yah” in Hebrew and the Greek wings of fire, the differing pronouns in 8:10, and the pinned names and difficult spellings in the notes.
 - Whole-book coverage: all eight chapters, 117 Hebrew WLC records and 116 native Swete records linked exactly once. The verified inventory includes the full Greek 6:12 continuation and both Hebrew passages covered by the corresponding Greek spans without adding or duplicating a native verse.
 - Next unfinished translation: **Isaiah 1:1**.
+
+### Isaiah 1 integrated
+
+- Isaiah continues the already-approved WLC and Swete traditions, pinning the exact Hebrew OSHB file and First1KGreek Swete 1905 volume III file with attribution and SHA-256 checks. All 31 Hebrew and 31 native Greek records were separately linguistically reviewed and mapped one-to-one.
+- Preserved the repeated vision clause and mixed-script heading in Swete, the difference between raising and begetting children, the distinct treatment of sacrifices and fasting, and the two separate Greek whitening verbs. Notes also record the uncertainty of Hebrew 1:17, the Greek dealers who dilute the wine, and idols versus Hebrew trees.
+- Targeted checks cover both distinct Greek whitening links, the unlinked supplied objects, and exact correspondence. Required preflight, pinned-source check, corpus and highlight regressions, independent audit, protected Genesis, repeat build and preservation checks are part of this release gate.
+- Next unfinished translation: **Isaiah 2:1**.

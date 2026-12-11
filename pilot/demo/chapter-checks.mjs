@@ -11422,6 +11422,37 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(10).layers.direct.text,/in their eyes/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/1/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/1/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/1/"+n);
+        for (let n=1;n<=31;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(gr(1).source_text,/^OPAΣΙΣ/u);
+        assert.match(gr(1).layers.direct.text,/son of Amoz.*which he saw/);
+        assert.match(mt(2).layers.direct.text,/I raised children/);
+        assert.match(gr(2).layers.direct.text,/I begot sons/);
+        assert.match(gr(13).layers.direct.text,/If you bring fine flour, it is in vain/);
+        assert.match(mt(18).layers.direct.text,/they will become white like snow.*they will be like wool/);
+        const line=gr(18);
+        const white=line.source_tokens.flatMap(token=>token.components).filter(c=>c.surface==="λευκανῶ");
+        const english=line.layers.direct.tokens.filter(token=>token.surface==="whiten");
+        const supplied=line.layers.direct.tokens.filter(token=>token.surface==="them");
+        assert.equal(white.length,2);
+        assert.equal(english.length,2);
+        assert.equal(supplied.length,2);
+        for (let i=0;i<2;i++) {
+            const active=highlight(line,english[i].id);
+            assert.ok(active.has(white[i].id));
+            assert.ok(!active.has(white[1-i].id));
+            const unlinked=highlight(line,supplied[i].id);
+            assert.ok(!white.some(({id})=>unlinked.has(id)));
+        }
+        assert.match(mt(22).layers.direct.text,/wine is diluted/);
+        assert.match(gr(22).layers.direct.text,/dealers mix the wine/);
+        assert.match(mt(29).layers.direct.text,/oaks/);
+        assert.match(gr(29).layers.direct.text,/idols/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
