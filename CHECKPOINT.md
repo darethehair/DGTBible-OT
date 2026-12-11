@@ -3498,3 +3498,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately translated, occurrence-aligned and linguistically reviewed 30 WLC and 30 Swete native verse records in 30 correspondences. Preserved both independent Swete glean commands, “no peace” versus “where is peace?”, rest versus purification, sweet cane versus cinnamon, and every WLC written/oral pair.
 - Added an exact grouped oral reading for WLC 6:29 with both original oral IDs and the unchanged written form. No earlier translation records were changed.
 - Next unfinished translation: **Jeremiah 7:1**.
+
+### Jeremiah 7 integrated
+
+- Separately translated, occurrence-aligned and linguistically reviewed 34 WLC and 32 Swete native verse records across 34 correspondences, including Hebrew-only 7:1 and 7:27. Preserved the three Hebrew and two Greek temple occurrences, the opposite quoted justifications, queen versus host of heaven, the exact WLC written/oral reading in 7:22, and Topheth’s high places versus its altar.
+- Next unfinished translation: **Jeremiah 8:1**.

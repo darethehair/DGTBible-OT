@@ -13272,6 +13272,37 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(29).layers.direct.text,/wickedness was not melted/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Jer/7/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/7/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/7/"+n);
+        for (let n=1;n<=34;n++) {
+            const row=findMappingForMT(mt(n).id);
+            if (n===1 || n===27) {
+                assert.equal(gr(n),undefined);
+                assert.equal(row.relation,"unmatched");
+                assert.deepEqual(row.lxx,[]);
+            } else assert.deepEqual(row.lxx,[gr(n).id]);
+        }
+        for (const [v, count, srcPattern] of [[mt(4),3,/^היכל$/u],[gr(4),2,/^ναὸς$/iu]]) {
+            const src=v.source_tokens.filter(t=>srcPattern.test(v.id.startsWith("mt/")?t.surface.normalize("NFD").replace(/\p{M}/gu,""):t.surface));
+            const en=v.layers.direct.tokens.filter(t=>t.surface==="temple");
+            assert.equal(src.length,count);
+            assert.equal(en.length,count);
+            for (const [i,w] of en.entries()) {
+                const active=highlight(v,w.id);
+                for (const [j,q] of src.entries()) assert.equal(active.has(q.components[0].id),i===j);
+            }
+        }
+        assert.match(mt(10).layers.direct.text,/We are rescued/);
+        assert.match(gr(10).layers.direct.text,/We have held back from doing/);
+        assert.match(mt(18).layers.direct.text,/queen of heaven/);
+        assert.match(gr(18).layers.direct.text,/host of the heaven/);
+        assert.deepEqual(mt(22).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["24L6v","24mn4"]]);
+        assert.match(mt(31).layers.direct.text,/high places of Topheth/);
+        assert.match(gr(31).layers.direct.text,/altar of Topheth/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
