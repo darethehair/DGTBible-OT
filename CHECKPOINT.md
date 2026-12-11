@@ -3474,3 +3474,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 37 WLC and 34 Swete native records in 33 correspondences. Exact spans: WLC 2:1–2 = Swete 2:2; WLC 2:5–6 = Swete 2:5; 2:16–17 has shifted material across both sources’ own boundaries; WLC 2:36–37 = Swete 2:36. No Greek verse label was manufactured.
 - Preserved all seven written/oral Hebrew pairs, orchard land versus Carmel, two Hebrew cistern occurrences versus one Greek cistern noun, the distinct yoke-breaking subjects, and distinct references to Baal and the animal imagery. Retained exact pinned unusual Swete spellings with translation notes.
 - Next unfinished translation: **Jeremiah 3:1**.
+
+### Jeremiah 3 integrated
+
+- Separately translated, occurrence-aligned and linguistically reviewed 25 WLC and 25 Swete native records in 25 correspondences. Preserved the independent subjects of return and defilement, Hebrew lover/Greek shepherd imagery, Hebrew rainfall and Greek stumbling block, all six written/oral pairs, the doubled “I saw” in Swete 3:8 and the different covenant-ark titles.
+- Excluded only the exact non-running OSHB yathir note in 3:5, retaining both forms, and joined the precisely divided Greek verb in 3:20 with all letters unchanged. No earlier translation records were changed.
+- Next unfinished translation: **Jeremiah 4:1**.

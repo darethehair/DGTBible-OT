@@ -153,7 +153,7 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                   ("y", "Yathir readings in L which we have designated as Qeres when both Dothan and BHS list a Qere."),
               }):
             continue  # OSHB editorial metadata, separate from the pinned running text.
-        elif ((book, chapter, number) in {("1Sam", 28, 8), ("1Chr", 25, 1), ("2Chr", 8, 10), ("2Chr", 29, 28), ("2Chr", 31, 12), ("2Chr", 34, 25), ("Ezra", 4, 12), ("Ezra", 7, 18), ("Ezra", 8, 25), ("Neh", 9, 17), ("Neh", 13, 23), ("Esth", 4, 7)} and element.tag.endswith("}note")
+        elif ((book, chapter, number) in {("1Sam", 28, 8), ("1Chr", 25, 1), ("2Chr", 8, 10), ("2Chr", 29, 28), ("2Chr", 31, 12), ("2Chr", 34, 25), ("Ezra", 4, 12), ("Ezra", 7, 18), ("Ezra", 8, 25), ("Neh", 9, 17), ("Neh", 13, 23), ("Esth", 4, 7), ("Jer", 3, 5)} and element.tag.endswith("}note")
               and not list(element) and element.get("n") == "y"
               and (element.text or "").strip() ==
               "Yathir readings in L which we have designated as Qeres when both Dothan and BHS list a Qere."):
@@ -1023,6 +1023,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         text, divisions = re.subn(r"(?<!\S)Ἰ\s+ωσεία(?!\w)", "Ἰωσεία", text)
         if divisions != 1:
             raise ValueError("Unexpected exactly divided name in Swete Jeremiah 1:2")
+    if (book, chapter, number, paragraph) == ("Jer", 3, 20, None):
+        text, divisions = re.subn(r"(?<!\S)ἡθέ\.\s+τησεν(?!\w)", "ἡθέτησεν", text)
+        if divisions != 1:
+            raise ValueError("Unexpected exactly divided verb in Swete Jeremiah 3:20")
     chunks = text.split()
     if (book, chapter, number, paragraph) == ("Prov", 22, 17, None):
         # The pinned section siglum sits immediately before the article.
