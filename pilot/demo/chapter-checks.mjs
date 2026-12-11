@@ -11331,6 +11331,29 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(gr(11).layers.direct.text,/daughters of Zion/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Song/4/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Song/4/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Song/4/"+n);
+        for(let n=1;n<=16;n++) {
+            const map=findMappingForMT(mt(n).id);
+            if(n===7||n===8) {
+                assert.equal(map.relation,"span");
+                assert.deepEqual(map.mt,[mt(7).id,mt(8).id]);
+                assert.deepEqual(map.lxx,[gr(7).id]);
+            } else assert.deepEqual(map.lxx,[gr(n).id]);
+        }
+        assert.equal(gr(8),undefined);
+        assert.match(gr(7).source_text,/ 8 δεῦρο ἀπὸ Λιβάνου/u);
+        assert.ok(!gr(7).source_tokens.some(w=>w.kind==="word"&&w.surface==="8"));
+        assert.match(gr(7).layers.direct.text,/from Lebanon.*beginning of faith.*mountains of leopards/);
+        assert.match(mt(8).layers.direct.text,/summit of Amana/);
+        assert.ok(mt(9).readings.some(x=>x.display==="ketiv"&&x.qere));
+        assert.match(mt(12).layers.direct.text,/a locked spring/);
+        assert.match(gr(12).layers.direct.text,/a shut garden, a shut garden/);
+        assert.match(mt(16).layers.direct.text,/let its spices flow.*Let my beloved come/);
+        assert.doesNotMatch(gr(16).layers.direct.text,/beloved/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
