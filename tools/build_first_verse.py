@@ -1027,6 +1027,14 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         text, divisions = re.subn(r"(?<!\S)ἡθέ\.\s+τησεν(?!\w)", "ἡθέτησεν", text)
         if divisions != 1:
             raise ValueError("Unexpected exactly divided verb in Swete Jeremiah 3:20")
+    if (book, chapter, number, paragraph) == ("Jer", 4, 31, None):
+        fused = "Σειών·ἐκλυθήσεται"
+        if text.count(fused) != 1:
+            raise ValueError("Unexpected Swete Jeremiah 4:31 punctuation boundary")
+        text = text.replace(fused, "Σειών· ἐκλυθήσεται")
+    if (book, chapter, number, paragraph) == ("Jer", 4, 23, None):
+        if text.split()[:2] != ["Ἐ", "ἔβλεψα"]:
+            raise ValueError("Unexpected Swete Jeremiah 4:23 isolated editorial letter")
     chunks = text.split()
     if (book, chapter, number, paragraph) == ("Prov", 22, 17, None):
         # The pinned section siglum sits immediately before the article.
@@ -1035,6 +1043,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         before, _, after = text.partition("§ C §τὴν")
         chunks = before.split() + ["§ C §τὴν"] + after.split()
     for chunk in chunks:
+        if (book, chapter, number, paragraph, chunk) == ("Jer", 4, 23, None, "Ἐ"):
+            # Retain the pinned isolated letter without treating it as an English-bearing word.
+            words.append((None, None, [("Ἐ", None, None)], None))
+            continue
         if (book, chapter, number, paragraph) == ("Isa", 22, 23, None):
             marker = {"24καὶ": "24", "²⁵τῇ": "²⁵"}.get(chunk)
             if marker:
