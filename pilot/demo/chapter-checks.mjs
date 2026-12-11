@@ -13023,6 +13023,41 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(12).layers.direct.text,/you restrained yourself/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/65/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/65/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/65/"+n);
+        for (const n of [...Array.from({length:19},(_,i)=>i+1),23,24,25])
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.deepEqual(mt(4).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["238Zw","23b3J"]]);
+        assert.deepEqual(mt(7).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["23S1J","23WZc"]]);
+        assert.match(mt(17).layers.direct.text,/creating new heavens/);
+        assert.match(gr(17).layers.direct.text,/there will be a new heaven/);
+        const v=gr(20), span=findMappingForMT(mt(20).id);
+        assert.deepEqual(span.mt,[20,21,22].map(n=>mt(n).id));
+        assert.deepEqual(span.lxx,[v.id]);
+        assert.equal(span.relation,"span");
+        assert.equal(gr(21),undefined);
+        assert.equal(gr(22),undefined);
+        const markers=v.source_tokens.filter(t=>["²¹","²²"].includes(t.surface.trim()));
+        assert.deepEqual(markers.map(t=>t.surface.trim()),["²¹","²²"]);
+        for (const t of markers) {
+            assert.deepEqual(t.components,[]);
+            assert.ok(v.edges.every(e=>!e.source_ids.includes(t.id)));
+        }
+        const src=v.source_tokens.filter(t=>t.surface==="ἑκατὸν");
+        const en=v.layers.direct.tokens.filter(t=>t.surface==="hundred");
+        assert.equal(src.length,2);
+        assert.equal(en.length,2);
+        for (const [i,w] of en.entries()) {
+            assert.ok(highlight(v,w.id).has(src[i].components[0].id));
+            assert.ok(!highlight(v,w.id).has(src[1-i].components[0].id));
+        }
+        assert.match(v.layers.direct.text,/tree of life/);
+        assert.match(mt(24).layers.direct.text,/I will hear/);
+        assert.match(gr(24).layers.direct.text,/What is it\?/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
