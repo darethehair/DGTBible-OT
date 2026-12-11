@@ -3138,3 +3138,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed 23 Hebrew and 23 Swete native verse records in 22 correspondence rows. Hebrew 8:22–23 forms a span with Greek 8:22 and 9:1, since the first part of Hebrew 8:23 corresponds to the close of Greek 8:22; neither source was renumbered or duplicated.
 - Preserved the distinct Maher-shalal-hash-baz and Greek imperative readings, Hebrew channels and banks versus Greek ravines and walls, conspiracy versus harshness, sanctuary conditional wording, and the two separate commands versus Greek description in 8:16.
 - Next unfinished translation: **Isaiah 9:1**. Greek authoring resumes at native 9:2; retain printed 10 inside native 9:9 and test the mapping without inventing a separate Greek wrapper.
+
+### Isaiah 9 integrated
+
+- Separately reviewed 20 WLC and 19 native Swete records in 18 correspondence rows. Hebrew 9:8–9 maps to native Greek 9:9, which retains its internal printed 10 without creating a synthetic verse. Hebrew 9:13–14 maps to native Greek 9:14–15 because Greek begins to identify the head one verse earlier. Native Swete 9:1 stays in Isaiah 8 coverage.
+- Hebrew 9:2 and 9:6 export their written and oral readings; the displayed negative in 9:2 is the written form, distinguished from the oral positive alternative. Hebrew 9:5 keeps its title sequence; native Greek 9:6 keeps “Messenger of Great Counsel” and its first-person promise without inserting apparatus readings. Word versus death and Philistines versus Greeks remain distinct.
+- Next unfinished translation: **Isaiah 10:1**.

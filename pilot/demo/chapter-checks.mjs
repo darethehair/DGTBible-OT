@@ -11629,6 +11629,34 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(16).layers.direct.text,/those who seal up the law/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/9/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/9/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/9/"+n);
+        for (const n of [1,2,3,4,5,6,7,10,11,12,15,16,17,18,19,20]) {
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n+1).id]);
+        }
+        const speech=findMappingForMT(mt(8).id);
+        assert.equal(speech.relation,"span");
+        assert.deepEqual(speech.mt,[mt(8).id,mt(9).id]);
+        assert.deepEqual(speech.lxx,[gr(9).id]);
+        const heads=findMappingForMT(mt(13).id);
+        assert.equal(heads.relation,"span");
+        assert.deepEqual(heads.mt,[mt(13).id,mt(14).id]);
+        assert.deepEqual(heads.lxx,[gr(14).id,gr(15).id]);
+        assert.equal(gr(10),undefined);
+        assert.match(gr(9).source_text,/ 10 ΙΙλίνθοι/u);
+        assert.ok(!gr(9).source_tokens.some(w=>w.kind==="word"&&w.surface==="10"));
+        assert.match(mt(2).layers.direct.text,/not increased the joy/);
+        assert.ok(mt(2).readings.some(r=>r.ketiv.upstream_id==="23qch"&&r.qere.upstream_id==="23VmY"));
+        assert.ok(mt(6).readings.some(r=>r.ketiv.upstream_id==="23ssX"&&r.qere.upstream_id==="237TK"));
+        assert.match(mt(5).layers.direct.text,/Wonderful Counselor, Mighty God, Father of Eternity, Prince of Peace/);
+        assert.match(gr(6).layers.direct.text,/Messenger of Great Counsel.*peace upon the rulers/);
+        assert.doesNotMatch(gr(6).layers.direct.text,/Mighty God/);
+        assert.match(mt(7).layers.direct.text,/sent a word/);
+        assert.match(gr(8).layers.direct.text,/sent death/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

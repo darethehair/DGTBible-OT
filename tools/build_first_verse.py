@@ -346,6 +346,12 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                   (5, "Q", "Marks a place where we agree with BHQ against BHS in reading L."),
               }):
             continue  # Exact OSHB WLC editorial annotation, not running text.
+        elif (book, chapter) == ("Isa", 9) and element.tag.endswith("}note") and not list(element) and (
+                (number == 5 and element.attrib == {"type": "exegesis"}
+                 and (element.text or "").strip() == "A single word in the text has been divided for exegesis.")
+                or (number == 6 and element.attrib == {"n": "F"}
+                    and (element.text or "").strip() == "Marks a consonant with an anomalous final form that is word-medial.")):
+            continue  # Non-running WLC annotation; both written and oral forms remain available.
         elif (book == "Song" and element.tag.endswith("}note") and not list(element)
               and (chapter, number, element.get("n"), (element.text or "").strip()) in {
                   (1, 16, "C", "We read one or more accents in L differently from BHQ."),
@@ -869,6 +875,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             # Keep the alternate printed chapter label, not part of the verb.
             words.append((None, None, [(" (¹)", None, None)], None))
             chunk = "Εἰοῆλθον"
+        if (book, chapter, number, paragraph, chunk) == ("Isa", 9, 9, None, "10"):
+            # Printed verse marker, kept at its pinned location without creating a separate record.
+            words.append((None, None, [(" 10", None, None)], None))
+            continue
         if (book, chapter, number, paragraph, chunk) == ("Song", 4, 7, None, "8"):
             # Inline printed verse label within the pinned 4:7 wrapper.
             words.append((None, None, [(" 8", None, None)], None))
