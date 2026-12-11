@@ -71,6 +71,13 @@ def chapter_refs(source_cache, artifacts, book, chapter, corpus):
             native = verse.get("n", "")
             if (chapter < 10 and not native.isdecimal()) or (chapter == 10 and native not in {"1a", "2a", "3a"}):
                 continue
+        if (book, corpus, label) == ("Isa", "lxx", "32:head"):
+            paragraphs = verse.findall("./{*}p")
+            expected = "Τάδε λέγει Κύριος Μακάριος ὃς ἔχει ἐν Σειὼν σπέρμα καὶ οἰκείους ἐν 1Ἰερουσαλήμ."
+            if len(paragraphs) != 1 or " ".join("".join(paragraphs[0].itertext()).split()) != expected:
+                raise ValueError("Unexpected unnumbered Swete Isaiah 32 heading")
+            # The exact heading is preserved in the study note, not promoted to a numbered record.
+            continue
         count = len(verse.findall("./{*}p"))
         if (book, label) == ("Deut", "25:19") and not count and not "".join(verse.itertext()).strip():
             # This numbered Swete container is empty: its running text is inside native 25:18.
