@@ -3563,3 +3563,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately translated, occurrence-aligned and linguistically reviewed 27 Hebrew and 23 native Swete records across 26 correspondences. Hebrew 17:1–4 is unmatched. Verses 22–23 form one correspondence because native Greek 22 ends with the opening clauses of Hebrew 23.
 - Preserved seven Hebrew written/oral pairs and the exact leading Swete superscript at 17:5. Occurrence checks distinguish repeated Sabbath and fear links. Notes preserve see/fear, the distinct descriptions of the heart, inward/outward movement at the gates, and the offerings as each edition lists them.
 - Next unfinished translation: **Jeremiah 18:1**.
+
+### Jeremiah 18 integrated
+
+- Separately translated, occurrence-aligned and linguistically reviewed 23 Hebrew and 23 native Swete records across 23 correspondences. Preserved the five written/oral Hebrew readings, including the two-word reading in 18:3 with its exact maqqef; preserved Swete’s exact spelling at 18:21.
+- Kept the different accounts of the spoiled or fallen vessel, response of the people, and whether Jeremiah’s words are to be heard; notes also distinguish the mountain imagery and the pit from the words spoken against Jeremiah. Repeated Hebrew potter, hand and Israel and Greek “listen” each retain distinct links.
+- Next unfinished translation: **Jeremiah 19:1**.
