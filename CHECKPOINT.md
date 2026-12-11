@@ -3509,3 +3509,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately translated, occurrence-aligned and linguistically reviewed 23 Hebrew and 21 native Swete records in 23 correspondences. Hebrew 8:11–12 is explicitly unmatched in this Greek passage; Swete 8:10 parallels only the first half of Hebrew 8:10. Hebrew 8:23 pairs with native Swete 9:1; no source label is changed or duplicated.
 - Preserved all three written/oral Hebrew pairs, five separately linked occurrences of “bones” in each witness, false pen versus false reed, the different horse and bird imagery, and slain versus wounded in the closing lament.
 - Next unfinished translation: **Jeremiah 9:1** (the next unused native Swete verse is 9:2).
+
+### Jeremiah 9 integrated
+
+- Separately translated, occurrence-aligned and linguistically reviewed 25 Hebrew and 25 Swete native verse records in 25 correspondences. Hebrew 9:1–25 maps to native Swete 9:2–26; native Swete 9:1 remains with Hebrew 8:23.
+- Preserved the WLC written/oral distinction in 9:7, the exact mixed-script Swete token in 9:14, independently linked all three “boast” occurrences, and noted the differences in the jackal/dragon imagery, what one may boast in, and the circumcision and nation lists.
+- Next unfinished translation: **Jeremiah 10:1**.
