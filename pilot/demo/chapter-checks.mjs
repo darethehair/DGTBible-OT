@@ -12208,6 +12208,29 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(gr(16).layers.direct.text,/book/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/35/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/35/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/35/"+n);
+        for (const n of [1,2,5,6,7,8]) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        const middle=findMappingForMT(mt(3).id);
+        assert.equal(middle.relation,"span");
+        assert.deepEqual(middle.mt,[mt(3).id,mt(4).id]);
+        assert.deepEqual(middle.lxx,[gr(3).id]);
+        assert.equal(gr(4),undefined);
+        const end=findMappingForMT(mt(9).id);
+        assert.equal(end.relation,"span");
+        assert.deepEqual(end.mt,[mt(9).id,mt(10).id]);
+        assert.deepEqual(end.lxx,[gr(9).id,gr(10).id]);
+        assert.match(gr(2).layers.direct.text,/wildernesses of the Jordan/);
+        assert.match(mt(2).layers.direct.text,/Carmel and Sharon/);
+        assert.match(mt(6).layers.direct.text,/mute one will shout for joy/);
+        assert.match(gr(6).layers.direct.text,/stammerers will be clear/);
+        assert.match(mt(8).layers.direct.text,/fools will not wander/);
+        assert.match(gr(8).layers.direct.text,/scattered will travel/);
+        assert.match(gr(10).layers.direct.text,/gathered because of the Lord/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
