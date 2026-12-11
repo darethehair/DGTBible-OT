@@ -3431,3 +3431,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 22 WLC and 22 Swete records across 22 native correspondences. Kept Swete’s doubled illumination imperative and the order of kings and nations, Hebrew doves to their roosts versus Greek doves with nestlings, the Greek mixed-script demonstrative, and the Hebrew written “his planting” with oral “my plantings.”
 - Next unfinished translation: **Isaiah 61:1**.
+
+### Isaiah 61 integrated
+
+- Separately reviewed 11 WLC and 11 Swete records across 11 native correspondences. Kept the Hebrew opening for prisoners versus Swete’s recovery of sight, the exact unusual Greek spellings in 61:2 and 61:4, the Hebrew double portion versus Greek second inheritance, and the robe of righteousness versus the tunic of gladness.
+- Next unfinished translation: **Isaiah 62:1**.

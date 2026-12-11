@@ -12919,6 +12919,37 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(22).layers.direct.text,/will gather them at the right time/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/61/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/61/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/61/"+n);
+        for (let n=1;n<=11;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        const opening=mt(1);
+        const openingParts=opening.source_tokens.filter(t=>["פְּקַח","קֽוֹחַ"].includes(t.surface));
+        assert.equal(openingParts.length,2);
+        const openingWord=opening.layers.direct.tokens.find(t=>t.surface==="opening");
+        for (const t of openingParts) assert.ok(highlight(opening,openingWord.id).has(t.components[0].id));
+        assert.match(gr(1).layers.direct.text,/recovery of sight to blind people/);
+        assert.ok(gr(2).source_tokens.some(t=>t.surface==="ἀνταποδόσεαως"));
+        assert.match(mt(3).layers.direct.text,/terebinths of righteousness/);
+        assert.match(gr(3).layers.direct.text,/generations of righteousness/);
+        assert.ok(gr(4).source_tokens.some(t=>t.surface==="ἐξηρημαομένας"));
+        assert.match(mt(7).layers.direct.text,/double portion.*double portion/);
+        assert.match(gr(7).layers.direct.text,/a second time.*over their heads/);
+        assert.match(mt(8).layers.direct.text,/robbery in a burnt offering/);
+        assert.match(gr(8).layers.direct.text,/plunder from injustice/);
+        assert.match(mt(10).layers.direct.text,/a robe of righteousness/);
+        assert.match(gr(10).layers.direct.text,/a tunic of gladness/);
+        const v=gr(11), src=v.source_tokens.filter(t=>t.surface.toLowerCase()==="κύριος");
+        const en=v.layers.direct.tokens.filter(t=>t.surface==="Lord");
+        assert.equal(src.length,2);
+        assert.equal(en.length,2);
+        for (const [i,e] of en.entries()) {
+            assert.ok(highlight(v,e.id).has(src[i].components[0].id));
+            assert.ok(!highlight(v,e.id).has(src[1-i].components[0].id));
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
