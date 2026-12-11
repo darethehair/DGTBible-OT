@@ -265,3 +265,5 @@ Swete Isaiah 19:6, 19:17–18 and 19:20 use narrowly guarded lexical joins or sp
 Swete Isaiah 20:3–4 removes the two exact digital spaces inside `Αἰθίοψιν` and `νεανίοους`; both outputs retain the pinned lexical letters, including the unusual spellings.
 
 Swete Isaiah 21 has an unnumbered wilderness heading preserved in a study note; native 21:10 paragraph 2 is itself the Idumea title, retained as an independent source paragraph paired with 21:11. Precisely scoped guards join the split form in 21:3 and separate the joined noun and its genitive in 21:7.
+
+Swete Isaiah 22:22 joins the exact split `ἀνοί` + newline + `γων`. Swete 22:23 retains internal printed `24` and `²⁵` as nonlexical, corresponding to three numbered WLC verses. The unnumbered Greek heading **Τὸ ῥῆμα τῆς φάραγγος Σειών.** is recorded in the study note.

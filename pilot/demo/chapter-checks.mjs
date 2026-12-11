@@ -11890,6 +11890,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         for (const v of [mt(9),gr(9)]) assert.match(v.layers.direct.text,/Fallen, fallen is Babylon/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/22/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/22/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/22/"+n);
+        for (let n=1;n<=22;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        const span=findMappingForMT(mt(23).id);
+        assert.equal(span.relation,"span");
+        assert.deepEqual(span.mt,[mt(23).id,mt(24).id,mt(25).id]);
+        assert.deepEqual(span.lxx,[gr(23).id]);
+        assert.equal(gr(24),undefined);
+        assert.equal(gr(25),undefined);
+        for (const mark of ["24","²⁵"]) assert.ok(gr(23).source_tokens.some(t=>t.kind==="punctuation"&&t.surface.trim()===mark));
+        assert.doesNotMatch(gr(1).source_text,/Τὸ ῥῆμα/u);
+        assert.match(mt(15).layers.direct.text,/steward.*Shebna/);
+        assert.match(gr(15).layers.direct.text,/Somnas.*treasurer/);
+        assert.match(mt(22).layers.direct.text,/key of the house of David/);
+        assert.match(gr(22).layers.direct.text,/glory of David/);
+        assert.ok(gr(22).source_tokens.some(w=>w.surface==="ἀνοίγων"));
+        assert.match(mt(25).layers.direct.text,/peg.*load/);
+        assert.match(gr(23).layers.direct.text,/man who is established.*glory resting on him/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

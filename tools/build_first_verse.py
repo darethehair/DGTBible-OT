@@ -932,6 +932,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         text, divisions = re.subn('ἀναβάτηνὄνου', 'ἀναβάτην ὄνου', text)
         if divisions != 1:
             raise ValueError("Unexpected pinned lexical boundary in Swete Isaiah 21:7")
+    if (book, chapter, number, paragraph) == ("Isa", 22, 22, None):
+        text, divisions = re.subn('ἀνοί\\s+γων', 'ἀνοίγων', text)
+        if divisions != 1:
+            raise ValueError("Unexpected pinned lexical boundary in Swete Isaiah 22:22")
     chunks = text.split()
     if (book, chapter, number, paragraph) == ("Prov", 22, 17, None):
         # The pinned section siglum sits immediately before the article.
@@ -940,6 +944,11 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         before, _, after = text.partition("§ C §τὴν")
         chunks = before.split() + ["§ C §τὴν"] + after.split()
     for chunk in chunks:
+        if (book, chapter, number, paragraph) == ("Isa", 22, 23, None):
+            marker = {"24καὶ": "24", "²⁵τῇ": "²⁵"}.get(chunk)
+            if marker:
+                words.append((None, None, [(" " + marker, None, None)], None))
+                chunk = chunk[len(marker):]
         if (book, chapter, number, paragraph, chunk) == ("Song", 5, 1, None, "(¹)Εἰοῆλθον"):
             # Keep the alternate printed chapter label, not part of the verb.
             words.append((None, None, [(" (¹)", None, None)], None))

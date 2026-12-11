@@ -3216,3 +3216,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed 17 WLC and 18 native Swete verse or paragraph records in 16 correspondence rows. Hebrew 21:1–2 pairs with both Greek records for the split vision phrase; native Swete 21:10 paragraph 2 is the Idumea heading for the following oracle and pairs with Hebrew 21:11 alongside Greek 21:11.
 - Preserved the variants in the watchman, the messengers and warriors, and the independent wording of the fall announcement, including both repetitions of fallen.
 - Next unfinished translation: **Isaiah 22:1**.
+
+### Isaiah 22 integrated
+
+- Separately reviewed 25 WLC and 23 native Swete records in 23 correspondences. WLC 22:23–25 corresponds to one Swete 22:23 with the internal printed 24 and ²⁵ retained, without new source verse IDs.
+- Kept the independent witnesses to Jerusalem’s defense, the oracle to Shebna or Somnas, and the promise to Eliakim: Hebrew has the key of David’s house, Swete David’s glory. The exact unnumbered Swete heading is in study notes outside lexical layers.
+- Next unfinished translation: **Isaiah 23:1**.
