@@ -246,3 +246,30 @@ assert.deepEqual(lookup({book:'Genesis',chapter:18,verse:16,dgtEligible:true},in
 assert.deepEqual(lookup({book:'1 Samuel',chapter:20,verse:1,dgtEligible:true},independent).pages.map(p=>p.id),['n366','n367']);
 assert.equal(gapLookup({book:'Job',chapter:33,verse:30,dgtEligible:true}).length,0);
 console.log('103 clean adjacent-page recoveries, including 80 split-page lookups');
+
+// Passage union: repeated verses or overlapping line rectangles must not
+// repeat photographs, fill a large missing interval, or cross columns.
+import {combinePassageResults,result as pageResult} from './engine.mjs';
+const pr=(id,regions,metadata={})=>page(id,'https://example.invalid/'+id,4096,6144,regions,metadata);
+const rA={x:.1,y:.1,w:.30,h:.035},rB={x:.1,y:.125,w:.30,h:.035},rC={x:.6,y:.1,w:.30,h:.035};
+const mixed=combinePassageResults([
+ {label:'a',result:pageResult([pr('n1',[rC,rA])])},
+ {label:'b',result:pageResult([pr('n1',[rA,rB],{approximate:true}),pr('n2',[rA])])},
+ {label:'c',result:pageResult([pr('n3',[{x:0,y:0,w:1,h:1}],{pageOnly:true})])}
+]);
+assert.deepEqual(mixed.pages.map(p=>p.id),['n1','n2']);
+assert.equal(mixed.pages[0].regions.length,3);
+assert.equal(mixed.pages[0].metadata.approximate,true);
+assert.equal(cropLayout(mixed.pages[0]).length,2);
+assert.ok(cropLayout(mixed.pages[0])[0].box.x>.5,'Preserve first-occurrence column order');
+assert.deepEqual(mixed.metadata.missingReferences,['c']);
+assert.equal(mixed.metadata.located,2);
+const separated=combinePassageResults([{label:'a',result:pageResult([pr('n1',[rA,{...rA,y:.6}])])}]);
+assert.equal(cropLayout(separated.pages[0]).length,2);
+const actualRefs=[16,17].map(verse=>({book:'Genesis',chapter:18,verse,dgtEligible:true}));
+const actual=combinePassageResults(actualRefs.map(ref=>({label:'Genesis 18:'+ref.verse,result:lookup(ref,independent)})));
+assert.ok(actual.pages.some(p=>p.id==='n39')&&actual.pages.some(p=>p.id==='n40'));
+assert.equal(new Set(actual.pages.map(p=>p.id)).size,actual.pages.length);
+assert.ok(actual.pages.every(p=>cropLayout(p).length));
+assert.ok(html.includes('id="manuscript-range"'));
+console.log('Manuscript passage union, split-page ordering, gap handling and crop deduplication passed');

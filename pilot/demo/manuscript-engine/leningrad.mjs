@@ -1,5 +1,5 @@
-import {page,result,createEngine} from './engine.mjs';
-import {mountViewer} from './viewer.mjs';
+import {page,result,createEngine,collectPassage} from './engine.mjs';
+import {mountViewer,syncPassageViewer} from './viewer.mjs';
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
 const chapters=new Map();
 async function lookup(ref){
@@ -39,4 +39,8 @@ export function syncManuscripts(sections,enabled,refFor){
   root.textContent='Locating manuscript…';
   engine.lookup('leningrad',ref,{enabled:true}).then(r=>{if(active.get(section)===state&&r.status!=='stale')viewer.show(r)});
  }
+}
+
+export function syncLeningradPassage(root,refs,enabled){
+ syncPassageViewer(root,refs,enabled,options,rs=>collectPassage(rs,lookup));
 }

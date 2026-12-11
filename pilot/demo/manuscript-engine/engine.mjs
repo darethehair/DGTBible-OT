@@ -10,7 +10,7 @@ export function result(pages,metadata={}){return {status:pages.length?'ok':'unav
 // fragment as if it were a whole manuscript column. All crops of a page
 // use the same scale, independent of their individual bounding boxes.
 export function cropLayout(p){
- const groups=crops(p);
+ const groups=p.metadata.passage?passageGroups(p):crops(p);
  // Estimate typical glyph/line height from the original zones, not the
  // height of merged multi-line crops. Keep horizontal scaling unchanged.
  const heights=p.regions.map(r=>r.h).filter(h=>h>0&&h<=.065).sort((a,b)=>a-b);
@@ -57,4 +57,65 @@ export function cropVerseRegions(p,b){
   regions.push({x:(x-b.x)/b.w,y:(y-b.y)/b.h,w:(right-x)/b.w,h:(bottom-y)/b.h});
  }
  return regions;
+}
+
+// Combine only supplied locations, never interpolate missing verses or fill
+// entire pages. Original zones remain available for the viewer's union mask.
+// Keep page order by first occurrence in the selected native text.
+export function combinePassageResults(items){
+ const pages=new Map(),missingReferences=[];
+ let located=0;
+ for(const {label,result:r} of items){
+  const valid=(r?.pages||[]).filter(p=>!p.metadata.pageOnly&&p.regions.length);
+  if(!valid.length||valid.length!==(r?.pages||[]).length)missingReferences.push(label);
+  if(valid.length)located++;
+  for(const p of valid){
+   const key=p.url+'|'+p.id;
+   let g=pages.get(key);
+   if(!g){g={page:p,regions:[],seen:new Set(),methods:new Set(),sources:new Set(),approximate:false,unverified:false};pages.set(key,g);}
+   g.methods.add(p.metadata.coordinateMethod||'Indexed zones');
+   if(p.metadata.coordinateSource)g.sources.add(p.metadata.coordinateSource);
+   g.approximate||=!!p.metadata.approximate;
+   g.unverified||=!!p.metadata.unverifiedAssociation;
+   for(const zone of p.regions){
+    const k=[zone.x,zone.y,zone.w,zone.h].join(',');
+    if(!g.seen.has(k)){g.seen.add(k);g.regions.push(zone);}
+   }
+  }
+ }
+ return result([...pages.values()].map(g=>page(g.page.id,g.page.url,g.page.width,g.page.height,g.regions,{
+  ...g.page.metadata,passage:true,coordinateMethod:[...g.methods].join(' / '),
+  coordinateSource:g.sources.has('dgt')?'dgt':g.sources.has('dgt-gap')?'dgt-gap':undefined,
+  approximate:g.approximate,unverifiedAssociation:g.unverified
+ })),{passage:true,selected:items.length,located,missingReferences});
+}
+export async function collectPassage(refs,lookup){
+ const items=[];
+ for(const ref of refs){
+  let r;
+  try{r=ref.unsupported?result([]):await lookup(ref)}catch{r=result([]);}
+  items.push({label:ref.label,result:r});
+ }
+ return combinePassageResults(items);
+}
+// Merge overlapping/nearby same-column boxes for the display crop only.
+// A separate region in another column or a substantial vertical gap remains
+// separate. First-occurrence order preserves right-to-left Hebrew columns.
+function passageGroups(p){
+ const groups=[];
+ for(const r of p.regions){
+  let g={x:r.x,y:r.y,w:r.w,h:r.h},first=groups.length;
+  for(let i=0;i<groups.length;){
+   const a=groups[i];
+   const horizontal=Math.min(a.x+a.w,g.x+g.w)-Math.max(a.x,g.x);
+   const vertical=Math.min(a.y+a.h,g.y+g.h)-Math.max(a.y,g.y);
+   if(horizontal>0&&vertical>=-.012){
+    const x=Math.min(a.x,g.x),y=Math.min(a.y,g.y);
+    g={x,y,w:Math.max(a.x+a.w,g.x+g.w)-x,h:Math.max(a.y+a.h,g.y+g.h)-y};
+    first=Math.min(first,i);groups.splice(i,1);i=0;
+   }else i++;
+  }
+  groups.splice(Math.min(first,groups.length),0,g);
+ }
+ return groups;
 }
