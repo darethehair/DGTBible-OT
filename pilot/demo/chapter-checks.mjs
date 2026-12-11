@@ -11386,6 +11386,27 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(12).layers.direct.text,/Amminadab/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Song/7/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Song/7/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Song/7/"+n);
+        const tail=verses.find(v=>v.id==="lxx/swete/Song/6/12");
+        const span=findMappingForMT(mt(1).id);
+        assert.equal(span.relation,"span");
+        assert.deepEqual(span.mt,[mt(1).id,mt(2).id]);
+        assert.deepEqual(span.lxx,[tail.id,gr(1).id]);
+        for(let n=3;n<=14;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n-1).id]);
+        assert.equal((tail.source_text.match(/ἐπίστρεφε/giu)||[]).length,4);
+        assert.match(tail.source_text,/ἐπίστρεφε, ἐπίστρεφε, καὶ ὀψόμεθα ἐν σοί/u);
+        assert.match(gr(1).source_text,/ \(2\) Ὡραιώθησαν/u);
+        assert.ok(!gr(1).source_tokens.some(w=>w.kind==="word"&&w.surface.includes("2")));
+        assert.match(gr(1).layers.direct.text,/Shulammite.*beautiful in sandals, daughter of Nadab/);
+        assert.match(mt(2).layers.direct.text,/daughter of a noble one/);
+        assert.match(mt(10).layers.direct.text,/lips of sleepers/);
+        assert.match(gr(9).layers.direct.text,/my lips and teeth/);
+        assert.match(mt(11).layers.direct.text,/his desire/);
+        assert.match(gr(10).layers.direct.text,/his turning/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
