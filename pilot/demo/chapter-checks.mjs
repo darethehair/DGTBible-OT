@@ -11986,6 +11986,34 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(gr(11).layers.direct.text,/swim/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/26/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/26/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/26/"+n);
+        for (const [a,b] of [[2,4],[8,9]]) {
+            const span=findMappingForMT(mt(a).id);
+            const ns=Array.from({length:b-a+1},(_,i)=>a+i);
+            assert.equal(span.relation,"span");
+            assert.deepEqual(span.mt,ns.map(n=>mt(n).id));
+            assert.deepEqual(span.lxx,ns.map(n=>gr(n).id));
+        }
+        for (let n=1;n<=21;n++) if (![2,3,4,8,9].includes(n)) {
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        }
+        assert.match(mt(3).layers.direct.text,/peace, peace/);
+        assert.match(mt(4).layers.direct.text,/Yah Yahweh.*rock of ages/);
+        assert.match(gr(4).layers.direct.text,/They hoped.*God.*eternal One/);
+        assert.ok(gr(1).source_tokens.some(t=>t.surface==="Ἰδσὺ"));
+        assert.match(mt(14).layers.direct.text,/shades will not rise/);
+        assert.match(gr(14).layers.direct.text,/physicians.*raise/);
+        assert.match(mt(18).layers.direct.text,/gave birth to wind.*did not bring about deliverances/);
+        assert.match(gr(18).layers.direct.text,/spirit of your salvation/);
+        assert.match(mt(19).layers.direct.text,/Your dead will live.*dew of lights/);
+        assert.match(gr(19).layers.direct.text,/those in the tombs will be raised.*healing/);
+        assert.deepEqual(mt(20).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["23s1q","23L75"],["23bm3","23X1G"]]);
+        assert.equal(gr(20).source_tokens.filter(t=>t.surface==="ὅσον").length,2);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
