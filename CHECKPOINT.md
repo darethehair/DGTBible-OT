@@ -3264,3 +3264,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed 24 WLC and 24 native Swete verses in 24 correspondences. Kept Ariel and the siege, the sealed book and literacy, the Hebrew learned human command and Greek vain worship, and the separate actions of the potter and reversals of judgment.
 - Preserved both registered WLC readings in 29:11 and unusual Greek spellings. The final reference to stammering tongues learning peace is present only in Swete.
 - Next unfinished translation: **Isaiah 30:1**.
+
+### Isaiah 30 integrated
+
+- Separately reviewed 33 WLC and 34 native Swete verses or paragraphs in 33 correspondences. Greek 30:5 paragraph 2 retains its exact native identity and groups with Greek 30:6 against the corresponding Hebrew oracle title and running verse.
+- Preserved Hebrew Rahab, turning and rest, teacher, seven days of light, and Topheth against the distinct Greek scene. Exported the WLC written/oral pairs in 30:5, 30:32 and 30:33.
+- Next unfinished translation: **Isaiah 31:1**.

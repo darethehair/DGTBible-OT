@@ -275,3 +275,5 @@ Swete Isaiah 24 applies two exact lexical boundary guards: `πάνταἔσον�
 Swete Isaiah 25:8 narrowly joins the pinned `θά.` plus line break plus `νατος` to `θάνατος` without changing its lexical letters or native reference. The unusual letter sequences in Swete 25:6 and 25:10 remain intact in source text.
 
 In native Swete Isaiah 28:7, the exactly broken `κατεπι θησαν` is joined to `κατεπιθησαν` with no replacement of its letters. The exact adjacent punctuation/word `:νυκτὶ` at 28:19 is separated, retaining the punctuation and the original accent. Other unusual forms remain exact.
+
+Swete Isaiah 30:6 joins the exact split `ἀσ πίδες` and 30:22 joins `περικε χρυσωμένα`, without changing letters. The wilderness-animal title in Swete 30:5 paragraph 2 is retained as its own native source paragraph and grouped with 30:6.
