@@ -1257,6 +1257,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             # The exact printed numeral is nonlexical inside the native record.
             words.append((None, None, [(" ¹³", None, None)], None))
             chunk = "εὐφραίνεσθε,"
+        if (book, chapter, number, paragraph, chunk) == ("Isa", 53, 3, None, "Γ"):
+            # The exact apparatus sign is not part of the Greek sentence.
+            words.append((None, None, [(" Γ", None, None)], None))
+            continue
         ezra_embedded = {(2, 13): ("14", "υἱοὶ"), (2, 21): ("²²", "υἱοὶ"), (5, 4): ("⁵", "καὶ"), (6, 19): ("20", "ὅτι"), (10, 43): ("⁴⁴", "πάντες")}.get((chapter, number))
         if (book, chapter, number, paragraph, chunk) == ("Neh", 18, 2, None, "³καὶ"):
             # The printed verse 3 is part of this native verse, but not a lexical slot.

@@ -3391,3 +3391,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 15 WLC and 14 Swete records across 14 native correspondences. Preserved the WLC 52:2–3 span against native Swete 52:2, the exact WLC alternate forms at 52:2 and 52:5, the distinction between returning and showing mercy, and the two responses to the servant in 52:15.
 - Next unfinished translation: **Isaiah 53:1**.
+
+### Isaiah 53 integrated
+
+- Separately reviewed 12 WLC and 12 Swete records across 12 native correspondences. Preserved sicknesses versus sins, crushing versus cleansing, the presence of light in Swete, and intercession versus the repeated handing over in the witnesses; the Greek apparatus sign is visible and unlinked.
+- Next unfinished translation: **Isaiah 54:1**.

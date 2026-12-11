@@ -301,3 +301,5 @@ The pinned Swete Isaiah 49:12 retains `¹³` as an unlinked sign before `εὐφ
 The exactly divided `οὐ κ` before `ἦν ὁ ὑπακούων` in Swete Isaiah 50:2 is joined as `οὐκ` without changing letters or scope. The readings `παιδίας` and `παιδία` in 50:4–5 remain exact and are explained as instruction in context.
 
 Swete Isaiah 52:2 includes the speech corresponding to WLC 52:3 without a distinct native 52:3. The WLC 52:5 paired reading retains written `235WL` + `23JfN` and oral `23VCc` + `23aeF`, with the attested maqqef on both sides; the other written/oral pair in the same verse remains separate.
+
+The exact bare `Γ` between `εἰδὼς` and `φέρειν` in Swete Isaiah 53:3 is an apparatus sign, retained without lexical links. Swete 53:5’s exact `παιδία` is preserved and its contextual reading as discipline is explained in the study note.
