@@ -11912,6 +11912,31 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(23).layers.direct.text,/man who is established.*glory resting on him/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/23/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/23/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/23/"+n);
+        for (const n of [...Array.from({length:15},(_,i)=>i+1),18]) {
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        }
+        const span=findMappingForMT(mt(16).id);
+        assert.equal(span.relation,"span");
+        assert.deepEqual(span.mt,[mt(16).id,mt(17).id]);
+        assert.deepEqual(span.lxx,[gr(16).id,gr(17).id]);
+        for (const n of [1,6,14]) {
+            assert.match(mt(n).layers.direct.text,/Tarshish/);
+            assert.match(gr(n).layers.direct.text,/Carthage/);
+        }
+        assert.doesNotMatch(gr(1).source_text,/Τὸ ῥῆμα Τύρου/u);
+        assert.ok(gr(2).source_tokens.some(t=>t.surface==="ἐνοικοῦντες"));
+        assert.ok(gr(9).source_tokens.some(t=>t.surface==="ἔνδοξον"));
+        assert.ok(mt(12).readings.some(r=>r.ketiv.upstream_id==="23Qpi"&&r.qere.upstream_id==="23p6Q"));
+        assert.ok(mt(13).readings.some(r=>r.ketiv.upstream_id==="239MH"&&r.qere.upstream_id==="23k2Q"));
+        assert.match(gr(16).source_text,/Γύρου/u);
+        assert.match(gr(16).layers.direct.text,/God of Gyros/);
+        assert.match(gr(18).layers.direct.text,/memorial contribution/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
