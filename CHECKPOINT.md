@@ -3068,3 +3068,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed 16 Hebrew and 15 native Greek records across 15 mappings. Hebrew 4:7–8 maps to the whole Greek 4:7 wrapper, retaining the printed nonlexical 8 and every line of the Lebanon stanza. The garden invitation at the end of Hebrew 4:16 remains in its native Greek 5:1 wrapper and is noted in both locations.
 - Preserved the 4:9 written/oral reading and source contrasts such as veil versus silence, Amana versus the beginning of faith, and the closed spring versus a repeated garden.
 - Next unfinished translation: **Song of Songs 5:1**.
+
+### Song of Songs 5 integrated
+
+- Separately reviewed 16 Hebrew and 16 native Greek records across 16 mappings. The opening garden invitation in Greek 5:1 parallels the end of Hebrew 4:16 and is translated once. The interior alternate printed heading remains unlinked. Preserved honeycomb versus bread, Swete’s added field-powers oath, curls versus fir trees, and the wording of the gemstone figures and difficult Greek spellings in the notes.
+- Next unfinished translation: **Song of Songs 6:1**. Native Greek 5:17 corresponds to Hebrew 6:1 and has not been included here.
