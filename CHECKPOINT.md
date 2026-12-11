@@ -3180,3 +3180,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed nine WLC and nine native Swete verses in nine one-to-one mappings. Kept the independent place names, the Hebrew disposal of possessions and Greek Arabs, and Hebrew lion versus Greek Ariel.
 - A precisely scoped Greek lexical-boundary guard joins the printed split Moabite name in 15:2; the verse notes distinguish the wording and the differing place-name readings.
 - Next unfinished translation: **Isaiah 16:1**.
+
+### Isaiah 16 integrated
+
+- Separately reviewed 14 WLC and 14 Swete native verse records in 14 one-to-one mappings. Preserved the distinctions in the refuge commands, the throne in David’s tent, the harvest lament, and the remnant prediction.
+- WLC 16:3 exposes the written plural and oral feminine singular. Four exact Swete lexical-boundary safeguards preserve the pinned letters and are covered by regressions.
+- Next unfinished translation: **Isaiah 17:1**.
