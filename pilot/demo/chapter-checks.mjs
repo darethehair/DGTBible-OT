@@ -13339,6 +13339,32 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(22).layers.direct.text,/resin in Gilead/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Jer/9/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/9/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/9/"+n);
+        for (let n=1;n<=25;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n+1).id]);
+        assert.ok(!correspondence.some(r=>r.mt.some(id=>id.startsWith("mt/wlc/Jer/9/")) && r.lxx.includes("lxx/swete/Jer/9/1")));
+        assert.deepEqual(mt(7).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["24ZeR","24hgx"]]);
+        assert.equal(mt(7).readings[0].ketiv.surface,"שוחט");
+        assert.ok(gr(14).source_tokens.some(t=>t.surface==="zxὀπίσω"));
+        for (const [v,source] of [[mt(22),"יתהלל"],[gr(23),"καυχασθω"]]) {
+            const src=v.source_tokens.filter(t=>t.surface.normalize("NFD").replace(/\p{M}/gu,"")===source);
+            const en=v.layers.direct.tokens.filter(t=>t.surface==="boast");
+            assert.equal(src.length,3);
+            assert.equal(en.length,3);
+            for (const [i,w] of en.entries()) {
+                const active=highlight(v,w.id);
+                for (const [j,token] of src.entries()) assert.equal(active.has(token.components[0].id),i===j);
+            }
+        }
+        assert.match(mt(10).layers.direct.text,/dwelling for jackals/);
+        assert.match(gr(11).layers.direct.text,/dwelling of dragons/);
+        assert.match(mt(23).layers.direct.text,/knowing me/);
+        assert.match(gr(24).layers.direct.text,/knowing that I am the Lord/);
+        assert.match(mt(25).layers.direct.text,/upon Judah and upon Edom/);
+        assert.match(gr(26).layers.direct.text,/upon Idumea and upon Edom/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
