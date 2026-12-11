@@ -3533,3 +3533,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately translated, occurrence-aligned and linguistically reviewed 17 Hebrew and 17 native Swete records across 17 correspondences.
 - Preserved the contrast between running with footmen and one's own feet running, the separate instances of the bird/den and plot/portion terms, and the differences in the harvest and final warning. Retained the pinned unusual Greek spellings.
 - Next unfinished translation: **Jeremiah 13:1**.
+
+### Jeremiah 13 integrated
+
+- Separately translated, occurrence-aligned and linguistically reviewed 27 Hebrew and 27 native Swete verse records across 27 correspondences. Preserved the Perath/Euphrates distinction, the different verse for the speech formula, and independent jar/wineskin and pride/arrogance occurrence links.
+- Preserved all three written/oral readings and the native spellings, and noted differences in the addresses, the flock, and the ancient ethnonyms.
+- Next unfinished translation: **Jeremiah 14:1**.
