@@ -3109,3 +3109,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed 26 Hebrew and 26 native Swete records in 26 one-to-one mappings. Preserved the ruined Judean city versus Greek “my food,” the contrasted speech about the righteous in 3:10, the different lists of clothing and ornaments, and the distinct repeated Greek sword occurrences in 3:25.
 - Hebrew 3:16 exports both written and oral forms. The pinned Greek 3:18 division is joined by an exact source guard, and the difficult intact forms at 3:12 and 3:17 are retained with tentative readings in the notes. The chapter regresses native verse identity and those source and alignment cases.
 - Next unfinished translation: **Isaiah 4:1**.
+
+### Isaiah 4 integrated
+
+- Separately reviewed all six Hebrew and six native Greek records, with six one-to-one correspondences. Preserved the Branch and land’s fruit versus God shining forth; daughters versus sons and daughters; the Hebrew canopy and booth versus the Greek cloud’s overshadowing and shelter. Greek contextual morphology and the singular collectives preceding the plural in 4:3 were reviewed.
+- Next unfinished translation: **Isaiah 5:1**.

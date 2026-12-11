@@ -11510,6 +11510,23 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/4/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/4/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/4/"+n);
+        for (let n=1;n<=6;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(1).layers.direct.text,/on that day/);
+        assert.doesNotMatch(gr(1).layers.direct.text,/on that day/);
+        assert.match(mt(2).layers.direct.text,/branch of Yahweh/);
+        assert.match(gr(2).layers.direct.text,/God will shine forth/);
+        assert.doesNotMatch(mt(4).layers.direct.text,/sons and daughters/);
+        assert.match(gr(4).layers.direct.text,/sons and daughters of Zion/);
+        assert.match(mt(5).layers.direct.text,/Yahweh will create.*canopy/);
+        assert.match(gr(5).layers.direct.text,/cloud will overshadow/);
+        assert.match(mt(6).layers.direct.text,/booth for shade.*downpour/);
+        assert.match(gr(6).layers.direct.text,/shade from heat.*harshness/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
