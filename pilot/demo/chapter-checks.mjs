@@ -13526,6 +13526,34 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(19).layers.direct.text,/from what is worthy/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Jer/16/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/16/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/16/"+n);
+        const open=findMappingForMT(mt(1).id);
+        assert.equal(open.relation,"span");
+        assert.equal(open,findMappingForMT(mt(2).id));
+        assert.deepEqual(open.mt,[mt(1).id,mt(2).id]);
+        assert.deepEqual(open.lxx,[gr(1).id,gr(2).id]);
+        for (let n=3;n<=21;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.deepEqual(mt(16).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["24yVJ","24Jp4"]]);
+        for (const [v,stem] of [[mt(9),"קול"],[gr(9),"φωνην"]]) {
+            const src=v.source_tokens.flatMap(t=>t.components).filter(c=>c.surface.normalize("NFD").replace(/\p{M}/gu,"")===stem);
+            const en=v.layers.direct.tokens.filter(t=>t.surface==="sound");
+            assert.equal(src.length,4);
+            assert.equal(en.length,4);
+            for (const [i,w] of en.entries()) {
+                const active=highlight(v,w.id);
+                for (const [j,c] of src.entries()) assert.equal(active.has(c.id),i===j);
+            }
+        }
+        assert.match(mt(13).layers.direct.text,/I will not give/);
+        assert.match(gr(13).layers.direct.text,/who will not give/);
+        assert.match(mt(15).layers.direct.text,/sons of Israel/);
+        assert.match(gr(15).layers.direct.text,/house of Israel/);
+        assert.match(mt(18).layers.direct.text,/repay double/);
+        assert.doesNotMatch(gr(18).layers.direct.text,/double/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

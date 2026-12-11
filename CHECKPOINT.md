@@ -3551,3 +3551,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately translated, occurrence-aligned and linguistically reviewed 21 Hebrew and 21 native Swete records across 21 correspondences.
 - Preserved the four Hebrew written/oral pairs and occurrence links in the repeated words of the judgment formula. Notes distinguish words eaten from words rejected, the two iron/bronze readings, and “worthless” from “worthy.”
 - Next unfinished translation: **Jeremiah 16:1**.
+
+### Jeremiah 16 integrated
+
+- Separately translated, occurrence-aligned and linguistically reviewed 21 Hebrew and 21 native Swete records across 20 correspondences. The opening two verses form a span because the marriage instruction in Hebrew 16:2 starts already in native Swete 16:1.
+- Preserved the written/oral fishers reading and distinct occurrence links for the four sounds and the fishing and hunting language. Notes distinguish who withholds mercy, sons from house of Israel, and Hebrew's first/double repayment from Swete's wording.
+- Next unfinished translation: **Jeremiah 17:1**.
