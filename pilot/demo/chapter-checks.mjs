@@ -11679,6 +11679,25 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(34).source_text,/ιιαχαίρᾳ/u);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/11/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/11/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/11/"+n);
+        for (let n=1;n<=16;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(1).layers.direct.text,/shoot.*stump of Jesse.*branch.*bear fruit/);
+        assert.match(gr(1).layers.direct.text,/rod.*root of Jesse.*flower/);
+        assert.match(mt(4).layers.direct.text,/rod of his mouth/);
+        assert.match(gr(4).layers.direct.text,/word of his mouth/);
+        assert.match(mt(6).layers.direct.text,/calf.*young lion.*fatling/);
+        assert.match(gr(6).layers.direct.text,/calf.*bull.*lion/);
+        assert.match(mt(14).layers.direct.text,/shoulder of the Philistines/);
+        assert.match(gr(14).layers.direct.text,/ships of foreigners/);
+        assert.match(mt(16).layers.direct.text,/his people who will remain from Assyria/);
+        assert.match(gr(16).layers.direct.text,/my remaining people in Egypt/);
+        assert.ok(gr(16).source_tokens.some(w=>w.surface==="¹6"&&w.kind==="punctuation"));
+        assert.ok(!gr(16).source_tokens.some(w=>w.kind==="word"&&w.surface.includes("¹")));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
