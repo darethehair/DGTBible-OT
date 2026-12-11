@@ -279,3 +279,5 @@ In native Swete Isaiah 28:7, the exactly broken `κατεπι θησαν` is joi
 Swete Isaiah 30:6 joins the exact split `ἀσ πίδες` and 30:22 joins `περικε χρυσωμένα`, without changing letters. The wilderness-animal title in Swete 30:5 paragraph 2 is retained as its own native source paragraph and grouped with 30:6.
 
 Swete’s Isaiah 32 unnumbered opening blessing is recorded exactly in the study note to native 32:1 and translated there, including an explanation of the printed `1` adjacent to Jerusalem. It remains outside numbered lexical spans. Unusual words in the numbered text, including `ἄρυβήσεται`, `σεται`, `ὡςς`, and `ἐπὶτες`, remain unmodified.
+
+At WLC Isaiah 36:12 the written forms `23r46` and `23AnP` remain in the running Hebrew. The oral replacement for the first is `233dV`; the second replacement contains **both** `23Qsw` and `23CF2` (“water of their feet”). The reader exports the two oral components as one alternative to the latter written form; neither pinned source file is modified.

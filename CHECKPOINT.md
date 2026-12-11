@@ -3300,3 +3300,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed ten WLC and nine native Swete verses in eight correspondences. Native Swete 35:3 includes both Hebrew 35:3–4 units without a separate Greek number 4. The final return scene at 9–10 is grouped for the Greek continuation of the gathered and redeemed.
 - Retained the Jordan wilderness, the ears hearing, the different clear and joyful speech, and the distinct holy-road descriptions without changing native verse numbering.
 - Next unfinished translation: **Isaiah 36:1**.
+
+### Isaiah 36 integrated
+
+- Separately reviewed 22 WLC and 22 Swete records with 22 native correspondences. Read the two witnesses independently of the parallel in 2 Kings 18.
+- Retained the distinct title/name forms, the missing altar accusation in Swete 36:7, the language request and public reply, both written/oral readings in Hebrew 36:12, and the cistern/bronze vessel and us/you differences.
+- Next unfinished translation: **Isaiah 37:1**.
