@@ -12950,6 +12950,33 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/62/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/62/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/62/"+n);
+        for (let n=1;n<=12;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(1).layers.direct.text,/her salvation/);
+        assert.match(gr(1).layers.direct.text,/my salvation/);
+        assert.deepEqual(mt(3).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["232Hk","23xrM"]]);
+        assert.match(mt(3).layers.direct.text,/a royal turban/);
+        assert.match(gr(3).layers.direct.text,/a royal diadem/);
+        assert.match(mt(4).layers.direct.text,/your land Married/);
+        assert.match(gr(4).layers.direct.text,/your land Inhabited/);
+        assert.match(mt(5).layers.direct.text,/your sons will marry you/);
+        assert.match(gr(5).layers.direct.text,/your sons will dwell/);
+        const v=gr(9);
+        const source=v.source_tokens.filter(t=>t.surface==="συναγαγόντες");
+        const en=v.layers.direct.tokens.filter(t=>t.surface==="gathered");
+        assert.equal(source.length,2);
+        assert.equal(en.length,2);
+        for (const [i,w] of en.entries()) {
+            assert.ok(highlight(v,w.id).has(source[i].components[0].id));
+            assert.ok(!highlight(v,w.id).has(source[1-i].components[0].id));
+        }
+        assert.match(mt(11).layers.direct.text,/your salvation comes/);
+        assert.match(gr(11).layers.direct.text,/the Savior has arrived for you/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
