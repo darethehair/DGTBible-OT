@@ -3381,3 +3381,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 11 WLC and 11 Swete records across 11 native correspondences. Preserved the two divorce formulations, the distinct instruction and hearing language, flint versus solid rock, and the Greek repeated opponent questions with independent links.
 - Next unfinished translation: **Isaiah 51:1**.
+
+### Isaiah 51 integrated
+
+- Separately reviewed 23 WLC and 23 Swete records across 23 native correspondences. Preserved the smoke comparison, Rahab and the sea monster in Hebrew, the Greek continuation across three native verses, and the animals and plants in the distinct street images.
+- Next unfinished translation: **Isaiah 52:1**.

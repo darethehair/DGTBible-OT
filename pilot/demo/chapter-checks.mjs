@@ -12621,6 +12621,35 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(11).layers.direct.text,/because of me/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Isa/51/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/51/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/51/"+n);
+        for (let n=1;n<=23;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(1).layers.direct.text,/from which you were hewn/);
+        assert.match(gr(1).layers.direct.text,/which you quarried/);
+        assert.match(mt(2).layers.direct.text,/I multiplied him/);
+        assert.match(gr(2).layers.direct.text,/I loved him/);
+        assert.match(mt(6).layers.direct.text,/heavens will disperse like smoke/);
+        assert.match(gr(6).layers.direct.text,/heaven was made firm like smoke/);
+        assert.match(gr(8).layers.direct.text,/eaten by time/);
+        assert.match(mt(9).layers.direct.text,/arm of Yahweh.*Rahab/);
+        assert.match(gr(9).layers.direct.text,/Jerusalem.*you the one$/);
+        assert.match(gr(10).layers.direct.text,/^who dried up the sea/);
+        assert.match(gr(11).layers.direct.text,/^and for those redeemed\? For they will be brought back by the Lord/);
+        assert.match(mt(20).layers.direct.text,/wild animal in a net/);
+        assert.match(gr(20).layers.direct.text,/half-boiled beet/);
+        const verse=gr(13);
+        const sources=verse.source_tokens.filter(t=>t.surface==="θλίβοντός");
+        const targets=verse.layers.direct.tokens.filter(t=>t.surface==="oppressing");
+        assert.equal(sources.length,2);
+        assert.equal(targets.length,2);
+        for (const [i,word] of targets.entries()) {
+            const ids=highlight(verse,word.id);
+            assert.ok(ids.has(sources[i].components[0].id));
+            assert.ok(!ids.has(sources[1-i].components[0].id));
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
