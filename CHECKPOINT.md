@@ -3396,3 +3396,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 12 WLC and 12 Swete records across 12 native correspondences. Preserved sicknesses versus sins, crushing versus cleansing, the presence of light in Swete, and intercession versus the repeated handing over in the witnesses; the Greek apparatus sign is visible and unlinked.
 - Next unfinished translation: **Isaiah 54:1**.
+
+### Isaiah 54 integrated
+
+- Separately reviewed 17 WLC and 17 Swete records across 17 native correspondences. Preserved the two witnesses’ contrasting comparisons, the Greek syntax crossing native 54:9–10, the WLC 54:16 alternate particle and the independently linked Greek pair “I created you.”
+- Next unfinished translation: **Isaiah 55:1**.
