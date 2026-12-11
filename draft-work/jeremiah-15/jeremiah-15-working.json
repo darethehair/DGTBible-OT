@@ -1,0 +1,569 @@
+{
+  "1": {
+    "mt": {
+      "literal": "and|said|Yahweh|to|me|if|stands|Moses|and|Samuel|to|face of|my|there is not|soul of|my|toward|the|people|the|this|send away|from|upon|face of|my|and|let them go out",
+      "direct": "1:And|3:Yahweh|2:said|4:to|5:me|,|“|6:Even if|8:Moses|9:and|10:Samuel|7:stood|11,12:before|13:me|,|16:my|15:soul|14:would not be|17:toward|21:this|19:people|.|22:Send them away|23,24,25:from the presence of|26:me|,|27:and|28:let them go out|.",
+      "omit": {
+        "18": "English demonstrative replaces articles",
+        "20": "English demonstrative replaces articles"
+      },
+      "transliteration": "wa|yyōʾmer|YHWH|ʾēla|y|ʾim|yaʿămōḏ|mōšeh|û|šəmûʾēl|lə|p̄ānay|y|ʾên|nap̄šî|y|ʾel|hā|ʿām|ha|zzeh|šallaḥ|mē|ʿal|pānay|y|wə|yēṣēʾû"
+    },
+    "lxx": {
+      "literal": "and|said|the Lord|to|me|if|should stand|Moses|and|Samuel|before|face|of me|not|is|the|soul|of me|toward|them|send away|the|people|this|and|let them go out",
+      "direct": "1:And|3:the Lord|2:said|4:to|5:me|,|“|6:Even if|8:Moses|9:and|10:Samuel|7:stood|11,12:before|13:me|,|18:my|17:soul|15:would|14:not|15:be|19:toward|20:them|.|21:Send away|24:this|23:people|25:and|26:let them go out|.",
+      "omit": {
+        "16": "English possessive replaces article",
+        "22": "English demonstrative replaces article"
+      },
+      "transliteration": "Kai|eipen|Kyrios|pros|me|Ean|stēi|Mōsēs|kai|Samouēl|pro|prosōpou|mou|ouk|estin|hē|psychē|mou|pros|sytous|exaposteilon|ton|laon|touton|kai|exelthetōsan",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V-2AAI-3S"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "ἐγώ",
+          "PRON.ACC.SG.1"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "ἵστημι",
+          "V-2AAS-3S"
+        ],
+        [
+          "Μωσῆς",
+          "N-NSM"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Σαμουήλ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "πρό",
+          "PREP"
+        ],
+        [
+          "πρόσωπον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ψυχή",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "P-APM"
+        ],
+        [
+          "ἐξαποστέλλω",
+          "V-AAM-2S"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "λαός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "οὗτος",
+          "DEM.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐξέρχομαι",
+          "V-2AAM-3P"
+        ]
+      ],
+      "source_ref": [
+        15,
+        1,
+        null
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "and|it will be|when|they say|to|you|where|shall we go|and|you shall say|to|them|thus|says|Yahweh|those who|for the|death|to the|death|and|those who|for the|sword|to the|sword|and|those who|for the|famine|to the|famine|and|those who|for the|captivity|to the|captivity",
+      "direct": "1:And|2:it will be|3:when|4:they say|5:to|6:you|,|‘|7:Where|8:shall we go|?’|9:then|10:you shall say|11:to|12:them|,|‘|13:Thus|14:says|15:Yahweh|:|16:Those|17:for|18:death|,|19:to|20:death|;|21:and|22:those|23:for the|24:sword|,|25:to the|26:sword|;|27:and|28:those|29:for|30:famine|,|31:to|32:famine|;|33:and|34:those|35:for|36:captivity|,|37:to|38:captivity|.’",
+      "omit": {},
+      "transliteration": "wə|hāyā|kî|yōʾmərû|ʾēley|ḵā|ʾānā|nēṣēʾ|wə|ʾāmartā|ʾălēy|hem|kōh|ʾāmar|YHWH|ʾăšer|la|māweṯ|la|māweṯ|wa|ʾăšer|la|ḥereḇ|la|ḥereḇ|wa|ʾăšer|lā|rāʿāḇ|lā|rāʿāḇ|wa|ʾăšer|la|šəḇî|la|ššeḇî"
+    },
+    "lxx": {
+      "literal": "and|it will happen|if|they say|to|you|where|will we go out|and|you shall say|to|them|these things|says|the Lord|as many as|for|death|to|death|and|as many as|for|sword|to|sword|and|as many as|for|famine|to|famine|and|as many as|for|captivity|to|captivity",
+      "direct": "1:And|2:it will happen|3:if|4:they say|5:to|6:you|,|‘|7:Where|8:shall we go|?’|9:then|10:you shall say|11:to|12:them|,|‘|13:Thus|14:says|15:the Lord|:|16:Those|17:for|18:death|,|19:to|20:death|;|21:and|22:those|23:for the|24:sword|,|25:to the|26:sword|;|27:and|28:those|29:for|30:famine|,|31:to|32:famine|;|33:and|34:those|35:for|36:captivity|,|37:to|38:captivity|.’",
+      "omit": {},
+      "transliteration": "kai|estai|ean|eipōsin|pros|se|Pou|exeleusometha|kai|ereis|pros|autous|Tade|legei|Kyrios|Hosoi|eis|thanaton|eis|thanaton|kai|hosoi|eis|machairan|eis|machairan|kai|hosoi|eis|limon|eis|limon|kai|hosoi|eis|aichmalōsian|eis|aichmalōsian",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰμί",
+          "V-FMI-3S"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V-2AAS-3P"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "σύ",
+          "PRON.ACC.SG.2"
+        ],
+        [
+          "ποῦ",
+          "ADV"
+        ],
+        [
+          "ἐξέρχομαι",
+          "V-FMI-1P"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V-FAI-2S"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "ὅδε",
+          "DEM.ACC.PL.N"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὅσος",
+          "REL.NOM.PL.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "θάνατος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "θάνατος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὅσος",
+          "REL.NOM.PL.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "μάχαιρα",
+          "N.ACC.SG.F"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "μάχαιρα",
+          "N.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὅσος",
+          "REL.NOM.PL.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "λιμός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "λιμός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὅσος",
+          "REL.NOM.PL.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "αἰχμαλωσία",
+          "N-ASF"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "αἰχμαλωσία",
+          "N-ASF"
+        ]
+      ],
+      "source_ref": [
+        15,
+        2,
+        null
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "and|I will appoint|over|them|four|kinds|declaration of|Yahweh|[marks the object]|the|sword|to|kill|and|[marks the object]|the|dogs|to|drag off|and|[marks the object]|birds of|the|heavens|and|[marks the object]|beasts of|the|land|to|devour|and|to|destroy",
+      "direct": "1:And|2:I will appoint|3:over|4:them|5:four|6:kinds|,|7:says|8:Yahweh|:|10:the|11:sword|12:to|13:kill|,|14:and|16:the|17:dogs|18:to|19:drag off|,|20:and|22:the birds of|23:the|24:heavens|25:and|27:the beasts of|28:the|29:land|30:to|31:devour|32:and|33:to|34:destroy|.",
+      "omit": {
+        "9": "Direct-object marker not separately expressed in English",
+        "15": "Direct-object marker not separately expressed in English",
+        "21": "Direct-object marker not separately expressed in English",
+        "26": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "û|p̄āqaḏtî|ʿălê|hem|ʾarbaʿ|mišpāḥôṯ|nəʾum|YHWH|ʾeṯ|ha|ḥereḇ|la|hărōḡ|wə|ʾeṯ|ha|kəlāḇîm|li|UNREVIEWED|wə|ʾeṯ|ʿôp̄|ha|ššāmayim|wə|ʾeṯ|behemaṯ|hā|ʾāreṣ|le|ʾĕḵōl|û|lə|hašḥît"
+    },
+    "lxx": {
+      "literal": "and|I will exact vengeance|upon|them|four|kinds|says|the Lord|the|sword|for|slaughter|and|the|dogs|for|tearing apart|and|the|beasts|of the|earth|and|the|birds|of the|heaven|for|devouring|and|destruction",
+      "direct": "1:And|2:I will exact vengeance|3:upon|4:them|+:with~English introduces the means|5:four|6:kinds|,|7:says|8:the Lord|:|9:the|10:sword|11:for|12:slaughter|,|13:and|14:the|15:dogs|16:for|17:tearing apart|,|18:and|19:the|20:beasts|21:of the|22:earth|23:and|24:the|25:birds|26:of the|27:heaven|28:for|29:devouring|30:and|31:destruction|.",
+      "omit": {},
+      "transliteration": "kai|ekdikēsō|epʼ|autous|tessara|eidē|legei|Kyrios|tēn|machairan|eis|sphagēn|kai|tous|kynas|eis|diaspasmon|kai|ta|thēria|tēs|gēs|kai|ta|peteina|tou|ouranou|eis|brōsin|kai|diaphthoran",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐκδικέω",
+          "V-FAI-1S"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "τέσσαρες",
+          "ADJ.NOM.PL.N"
+        ],
+        [
+          "εἶδος",
+          "N-APN"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "μάχαιρα",
+          "N.ACC.SG.F"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "σφαγή",
+          "N-ASF"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "κύων",
+          "N-APM"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "διασπασμός",
+          "N-ASM"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "θηρίον",
+          "N-APN"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "πετεινόν",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οὐρανός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "βρῶσις",
+          "N-ASF"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "διαφθορά",
+          "N-ASF"
+        ]
+      ],
+      "source_ref": [
+        15,
+        3,
+        null
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "literal": "and|I will make|them|into|a horror|to|all|kingdoms of|the|earth|because of|account|Manasseh|son of|Hezekiah|king of|Judah|concerning|what|he did|in|Jerusalem",
+      "direct": "1:And|2:I will make|3:them|4:into|5:a horror|6:to|7:all|8:the kingdoms of|9:the|10:earth|11,12:because of|13:Manasseh|,|14:son of|15:Hezekiah|,|16:king of|17:Judah|,|18:for|19:what|20:he did|21:in|22:Jerusalem|.",
+      "omit": {},
+      "transliteration": "û|nəṯattî|m|l|UNREVIEWED|lə|ḵol|mamləḵôṯ|hā|ʾāreṣ|bi|ḡəlal|mənaššeh|ḇen|yəḥizqiyyāhû|meleḵ|yəhûḏāh|ʿal|ʾăšer|ʿāśā|bi|yərûšālāyim",
+      "notes": [
+        "WLC preserves the written and oral forms in the word for horror. Greek has hardships or constraints."
+      ],
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "and|I will hand over|them|into|hardships|to all|the|kingdoms|of the|earth|because of|Manasseh|son|of Hezekiah|king|of Judah|concerning|all|which|he did|in|Jerusalem",
+      "direct": "1:And|2:I will hand over|3:them|4:to|5:hardships|6:to all|7:the|8:kingdoms|9:of the|10:earth|11:because of|12:Manasseh|,|13:son|14:of Hezekiah|,|15:king|16:of Judah|,|17:for|18:all|19:that|20:he did|21:in|22:Jerusalem|.",
+      "omit": {},
+      "transliteration": "kai|paradōsō|autous|eis|anankas|pasais|tais|basileiais|tēs|gēs|dia|Manassē|hyion|Ezekiou|basilea|Iouda|peri|pantōn|hōn|epoiēsen|en|Ierousalēm",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "παραδίδωμι",
+          "V-FAI-1S"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ἀνάγκη",
+          "N-APF"
+        ],
+        [
+          "πᾶς",
+          "ADJ.DAT.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.F"
+        ],
+        [
+          "βασιλεία",
+          "N.DAT.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "διά",
+          "PREP"
+        ],
+        [
+          "Μανασσής",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "υἱός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "Ἐζεκίας",
+          "N-GSM"
+        ],
+        [
+          "βασιλεύς",
+          "N.ACC.SG.M"
+        ],
+        [
+          "Ἰούδα",
+          "PROPN"
+        ],
+        [
+          "περί",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.GEN.PL.N"
+        ],
+        [
+          "ὅς",
+          "REL.GEN.PL.N"
+        ],
+        [
+          "ποιέω",
+          "V-AAI-3S"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "Ἰερουσαλήμ",
+          "PROPN"
+        ]
+      ],
+      "source_ref": [
+        15,
+        4,
+        null
+      ]
+    }
+  }
+}
