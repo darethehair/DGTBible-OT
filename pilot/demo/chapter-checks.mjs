@@ -12715,6 +12715,35 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Isa/54/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/54/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/54/"+n);
+        for (let n=1;n<=17;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.ok(gr(1).source_tokens.some(t=>t.surface==="ὠίνουσα"));
+        assert.ok(gr(5).source_tokens.some(t=>t.surface==="σαβαλὼθ"));
+        assert.match(mt(5).layers.direct.text,/Maker is your husband/);
+        assert.doesNotMatch(gr(5).layers.direct.text,/husband/);
+        assert.match(mt(6).layers.direct.text,/called you like a woman/);
+        assert.match(gr(6).layers.direct.text,/called you not as a woman/);
+        assert.match(mt(7).layers.direct.text,/I will gather you/);
+        assert.match(gr(7).layers.direct.text,/I will have mercy on you/);
+        assert.match(mt(10).layers.direct.text,/mountains may depart/);
+        assert.match(gr(10).layers.direct.text,/nor will your hills be shifted/);
+        assert.match(gr(15).layers.direct.text,/newcomers will approach you through me/);
+        assert.deepEqual(mt(16).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["23MaM","23HEm"]]);
+        assert.match(mt(16).layers.direct.text,/I created a smith.*I created a destroyer/);
+        const verse=gr(16);
+        const source=verse.source_tokens.filter(t=>t.surface==="ἔκτισά");
+        const words=verse.layers.direct.tokens.filter(t=>t.surface==="created");
+        assert.equal(source.length,2);
+        assert.equal(words.length,2);
+        for (const [i,word] of words.entries()) {
+            const ids=highlight(verse,word.id);
+            assert.ok(ids.has(source[i].components[0].id));
+            assert.ok(!ids.has(source[1-i].components[0].id));
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
