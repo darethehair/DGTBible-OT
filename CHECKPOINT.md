@@ -3228,3 +3228,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed eighteen WLC and eighteen native Swete records in seventeen correspondence rows. The two versions of the restoration at the end of the seventy years cross 23:16–17 differently, so those two records on each side are grouped without changing native verse labels.
 - Preserved Hebrew Tarshish, Greek Carthage, the written/oral WLC pairs, exact unusual Greek spellings and the standalone Swete heading outside lexical layers. The different destination of Tyre’s trade is described in each witness.
 - Next unfinished translation: **Isaiah 24:1**.
+
+### Isaiah 24 integrated
+
+- Separately reviewed 23 WLC and 23 native Swete verses in 22 correspondence rows. The divine identification at the end of Hebrew 24:15 begins native Greek 24:16 as a vocative; the records are grouped across 15–16 without altering any label.
+- Preserved the source-specific language of the ruined city, the vintage conditional and rejoicing remnant, the earth's shaking, and the visitation after days or generations. Hebrew ends with moon and sun humbled; in Swete, the brick melts and the wall falls.
+- Next unfinished translation: **Isaiah 25:1**.
