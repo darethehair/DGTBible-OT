@@ -297,3 +297,5 @@ Swete Isaiah 47:7 has the exact printed `8` before `Νῦν`, displayed as an un
 In Swete Isaiah 48:13, the exact stray Latin `n` before `ἅμα` remains visible but receives no lexical link. Native Swete 48:20 displays its existing printed `20` as unlinked punctuation before `Ἔξελθε`; no new native record is created. The pinned Greek `πυεῦμα` at 48:16 is unchanged and explained in the study note.
 
 The pinned Swete Isaiah 49:12 retains `¹³` as an unlinked sign before `εὐφραίνεσθε` in this same record; no separate native 49:13 is added. The exact divided `Εἶπ εν` in 49:14 is joined as `Εἶπεν` without replacing letters. WLC 49:5, 49:6 and 49:13 export their exact alternate readings while preserving the written forms.
+
+The exactly divided `οὐ κ` before `ἦν ὁ ὑπακούων` in Swete Isaiah 50:2 is joined as `οὐκ` without changing letters or scope. The readings `παιδίας` and `παιδία` in 50:4–5 remain exact and are explained as instruction in context.
