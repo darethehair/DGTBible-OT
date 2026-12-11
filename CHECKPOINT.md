@@ -3103,3 +3103,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed 22 Hebrew and 21 native Swete Greek records in 22 mappings. Greek 2:1 preserves its nested ending concerning Jerusalem; the split spelling of the Greek word for “nations” at 2:3 is joined under an exact source guard. Hebrew 2:22 has no native Greek counterpart and is explicitly unmatched.
 - Preserved the distinct mountain and temple wording, plowshares/pruning hooks versus plows/sickles, the different wording on forgiveness and Tarshish, and the Greek hiding participle spanning the 2:18–19 sense. Passage checks verify these contrasts, native numbering and distinct sword occurrences.
 - Next unfinished translation: **Isaiah 3:1**.
+
+### Isaiah 3 integrated
+
+- Separately reviewed 26 Hebrew and 26 native Swete records in 26 one-to-one mappings. Preserved the ruined Judean city versus Greek “my food,” the contrasted speech about the righteous in 3:10, the different lists of clothing and ornaments, and the distinct repeated Greek sword occurrences in 3:25.
+- Hebrew 3:16 exports both written and oral forms. The pinned Greek 3:18 division is joined by an exact source guard, and the difficult intact forms at 3:12 and 3:17 are retained with tentative readings in the notes. The chapter regresses native verse identity and those source and alignment cases.
+- Next unfinished translation: **Isaiah 4:1**.

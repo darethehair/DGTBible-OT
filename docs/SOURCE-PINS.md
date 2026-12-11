@@ -235,3 +235,5 @@ Each edition has eight native chapters. WLC has 117 verse records and the Swete 
 The TEI has 66 chapters, but wrapper counting alone is not a native textual inventory. The words following the printed 10 inside native Greek 9:9 and the opening running-text wrapper labeled head at Greek chapter 32 require checked extraction and correspondence when those passages are reached. Do not assign new native verse numbers merely from Hebrew or omit running words at such boundaries.
 
 - Isaiah 2:1 retains the nested Greek line “and concerning Jerusalem” in its native verse; 2:3 joins the printed split within ἔθνη by an exact guard. Native Greek chapter 2 ends at 2:21. Hebrew 2:22 is an explicit unmatched row, not a numbered Greek supplement.
+
+- Isaiah 3:18 joins the exact pinned division μηνίσ κους as μηνίσκους. Unusual intact spellings, including Greek 3:12 and 3:17, are not replaced; their tentative interpretations are in the verse notes. WLC Isaiah 3:16 preserves both the written and oral readings.

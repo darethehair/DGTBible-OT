@@ -11482,6 +11482,34 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(mt(22).layers.direct.text,/breath is in his nostrils/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/3/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/3/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/3/"+n);
+        for (let n=1;n<=26;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(6).layers.direct.text,/this ruin.*under your hand/);
+        assert.match(gr(6).layers.direct.text,/my food be under you/);
+        assert.match(mt(10).layers.direct.text,/say of the righteous/i);
+        assert.match(gr(10).layers.direct.text,/bind the righteous/);
+        const variants=mt(16).readings;
+        assert.ok(variants.some(r=>r.ketiv.upstream_id==="23MVx"&&r.qere.upstream_id==="234dp"));
+        assert.match(gr(16).source_text,/νεύμασιυ/u);
+        assert.match(gr(17).source_text,/μρχούσας/u);
+        assert.equal(gr(18).source_tokens.filter(w=>w.surface==="μηνίσκους").length,1);
+        assert.match(mt(21).layers.direct.text,/nose rings/);
+        assert.match(gr(21).layers.direct.text,/purple-bordered garments/);
+        const line=gr(25);
+        const swords=line.source_tokens.flatMap(w=>w.components).filter(c=>c.surface==="μαχαίρᾳ");
+        const words=line.layers.direct.tokens.filter(w=>w.surface==="sword");
+        assert.equal(swords.length,2);
+        assert.equal(words.length,2);
+        for (const [i,word] of words.entries()) {
+            const active=highlight(line,word.id);
+            assert.ok(active.has(swords[i].id));
+            assert.ok(!active.has(swords[1-i].id));
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
