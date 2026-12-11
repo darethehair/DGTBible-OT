@@ -12686,6 +12686,35 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Isa/53/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/53/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/53/"+n);
+        for (let n=1;n<=12;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(gr(1).layers.direct.text,/^Lord, who/);
+        assert.match(mt(1).layers.direct.text,/^Who/);
+        const sign=gr(3).source_tokens.find(t=>t.surface.trim()==="Γ");
+        assert.equal(sign.kind,"punctuation");
+        assert.deepEqual(sign.components,[]);
+        assert.match(mt(4).layers.direct.text,/carried our sicknesses/);
+        assert.match(gr(4).layers.direct.text,/carries our sins/);
+        assert.ok(gr(5).source_tokens.some(t=>t.surface==="παιδία"));
+        assert.match(mt(10).layers.direct.text,/willing to crush him/);
+        assert.match(gr(10).layers.direct.text,/wills to cleanse him/);
+        assert.match(mt(11).layers.direct.text,/my righteous servant will justify the many/);
+        assert.match(gr(11).layers.direct.text,/show him light.*justify a righteous one/);
+        assert.match(mt(12).layers.direct.text,/intercedes for the transgressors/);
+        const verse=gr(12);
+        const source=verse.source_tokens.filter(t=>t.surface==="παρεδόθη");
+        const words=verse.layers.direct.tokens.filter(t=>t.surface==="handed");
+        assert.equal(source.length,2);
+        assert.equal(words.length,2);
+        for (const [i,word] of words.entries()) {
+            const ids=highlight(verse,word.id);
+            assert.ok(ids.has(source[i].components[0].id));
+            assert.ok(!ids.has(source[1-i].components[0].id));
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
