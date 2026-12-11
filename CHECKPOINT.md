@@ -3441,3 +3441,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 12 WLC and 12 Swete records across 12 native correspondences. Preserved her salvation versus my salvation, the written and oral royal turban forms, Married versus Inhabited, the distinct watchman clauses, and salvation coming versus the Savior arriving.
 - Next unfinished translation: **Isaiah 63:1**.
+
+### Isaiah 63 integrated
+
+- Separately reviewed 19 WLC and 20 Swete records across 19 native correspondences. Retained the Hebrew and Greek winepress accounts, the WLC 63:9 written negation and oral alternate, and the different agency of salvation. WLC 63:19 corresponds to two native Swete records, 63:19 and 64:1; neither native reference is renumbered.
+- Next unfinished translation: **Isaiah 64:1** (the next unused native Swete reference is 64:2).
