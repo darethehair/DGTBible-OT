@@ -12526,6 +12526,38 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(14).layers.direct.text,/you have coals of fire/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Isa/48/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/48/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/48/"+n);
+        for (let n=1;n<=22;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(1).layers.direct.text,/waters of Judah/);
+        assert.doesNotMatch(gr(1).layers.direct.text,/waters/);
+        assert.match(mt(10).layers.direct.text,/refined you.*furnace of affliction/);
+        assert.match(gr(10).layers.direct.text,/sold you.*furnace of poverty/);
+        const first=mt(11);
+        const pair=first.source_tokens.slice(0,2);
+        const words=first.layers.direct.tokens.filter(t=>t.surface==="sake");
+        assert.equal(words.length,2);
+        for (const [i,word] of words.entries()) {
+            const ids=highlight(first,word.id);
+            assert.ok(ids.has(pair[i].components[1].id));
+            assert.ok(!ids.has(pair[1-i].components[1].id));
+        }
+        assert.match(mt(12).layers.direct.text,/I am the last/);
+        assert.match(gr(12).layers.direct.text,/I am forever/);
+        for (const [n,sign,form] of [[13,"n","ἅμα"],[20,"20","Ἔξελθε"]]) {
+            const source=gr(n).source_tokens;
+            const marker=source.find(t=>t.surface.trim()===sign);
+            assert.equal(marker.kind,"punctuation");
+            assert.deepEqual(marker.components,[]);
+            assert.ok(source.some(t=>t.surface===form && t.kind==="word"));
+        }
+        assert.ok(gr(16).source_tokens.some(t=>t.surface==="πυεῦμα"));
+        assert.match(gr(21).layers.direct.text,/if they thirst.*my people will drink/);
+        assert.match(mt(22).layers.direct.text,/no peace/);
+        assert.match(gr(22).layers.direct.text,/no rejoicing/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

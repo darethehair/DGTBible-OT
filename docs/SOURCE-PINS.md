@@ -293,3 +293,5 @@ The pinned Swete Isaiah 43:18 includes the printed sign `¹9` before `ἰδοὺ
 WLC Isaiah 44:14 retains the small final nun inside `234cG` (אֹ֖רֶן); only the separate typography annotation is excluded. At 44:24, the pinned oral form `23BvR` (מֵאִתִּֽי) replaces both written components, `23Pzf` and `23yH3`. In Swete 44:12, exact `αὐτοῦκαὶ` is separated at its lexical boundary, without changing any letter or native verse label.
 
 Swete Isaiah 47:7 has the exact printed `8` before `Νῦν`, displayed as an unlinked sign in its existing record. It corresponds to WLC 47:7–8; there is no separate native Swete 47:8. The pinned Greek `υῦν` in native 47:12 is retained and annotated as “now.”
+
+In Swete Isaiah 48:13, the exact stray Latin `n` before `ἅμα` remains visible but receives no lexical link. Native Swete 48:20 displays its existing printed `20` as unlinked punctuation before `Ἔξελθε`; no new native record is created. The pinned Greek `πυεῦμα` at 48:16 is unchanged and explained in the study note.
