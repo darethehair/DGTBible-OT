@@ -3078,3 +3078,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 12 Hebrew and 12 native Greek records in 12 mappings. Hebrew 6:1 uses Greek 5:17; Hebrew 6:2–12 uses native Greek 6:1–11. Preserved Tirzah versus delight, Swete’s added lips and speech image in its 6:5, the additional promise in its 6:10, and Amminadab versus the Hebrew phrase about the speaker’s noble people. Difficult spellings and readings are noted without changing the pinned text.
 - Next unfinished translation: **Song of Songs 7:1**. The remainder of native Greek chapter 6 starts with 6:12 and continues across its chapter boundary.
+
+### Song of Songs 7 integrated
+
+- Separately reviewed 14 Hebrew and 14 native Greek verse records in 13 mappings. Hebrew 7:1–2 maps as a span to native Greek 6:12 and 7:1; the previously unwrapped line is preserved exactly once with Greek 6:12, and the printed (2) stays unlinked in Greek 7:1. Hebrew 7:3–14 maps to Greek 7:2–13.
+- Preserved Nadab versus the Hebrew title, the differing references to the gate, the different palm-tree images, lips and teeth versus sleepers, and turning versus desire.
+- Next unfinished translation: **Song of Songs 8:1**.
