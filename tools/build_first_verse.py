@@ -863,6 +863,15 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         text, divisions = re.subn(r"τεῖ\.\s+χος", "τεῖχος", text)
         if divisions != 1:
             raise ValueError("Unexpected divided wall noun in Swete Isaiah 8:7")
+    if (book, chapter, number, paragraph) == ("Isa", 10, 12, None):
+        for joined, parts in (("ἐπὶτὸν ἄρχοντα", "ἐπὶ τὸν ἄρχοντα"), ("ἐπὶτὸ ὕψος", "ἐπὶ τὸ ὕψος")):
+            if text.count(joined) != 1:
+                raise ValueError("Unexpected preposition/article join in Swete Isaiah 10:12")
+            text = text.replace(joined, parts)
+    if (book, chapter, number, paragraph) == ("Isa", 10, 13, None):
+        if text.count("εἶπ εν") != 1:
+            raise ValueError("Unexpected divided Swete Isaiah 10:13 reporting verb")
+        text = text.replace("εἶπ εν", "εἶπεν")
     chunks = text.split()
     if (book, chapter, number, paragraph) == ("Prov", 22, 17, None):
         # The pinned section siglum sits immediately before the article.
