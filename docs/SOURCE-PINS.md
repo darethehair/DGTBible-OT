@@ -307,3 +307,5 @@ The exact bare `Γ` between `εἰδὼς` and `φέρειν` in Swete Isaiah 53
 In Swete Isaiah 59:17 the pinned transcription divides the noun as `ἐκδι.` at the line break and `κήσεως` at the next line. The importer joins only that exact pair at this reference as `ἐκδικήσεως`, preserving all lexical letters and one linkable occurrence.
 
 In Swete Isaiah 64:5 the pinned text divides the adjective as `δί καιον`. The importer joins this exact division there as `δίκαιον`, without altering its letters. The chapter’s native Swete 64:1 is already paired with WLC 63:19. The following 11 WLC verses pair with Swete 64:2–12 without renumbering either witness.
+
+Swete Isaiah 65:20 retains the exact printed `²¹` before `καὶ` and `²²` before `οὐ` as nonlexical labels in that native record. The single Greek verse corresponds to WLC 65:20–22; no Greek 65:21 or 65:22 native record is manufactured. WLC 65:4 and 65:7 preserve their written and oral forms separately.
