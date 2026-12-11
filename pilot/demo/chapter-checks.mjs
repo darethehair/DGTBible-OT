@@ -12253,6 +12253,35 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(19).source_tokens.some(t=>t.surface==="Ἐπφαρουαίμ"));
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/37/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/37/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/37/"+n);
+        for (let n=1;n<=38;n++) if (![10,11,14,15].includes(n)) {
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        }
+        for (const [n,mark,word] of [[10,"¹¹","σὺ"],[14,"15","καὶ"]]) {
+            const span=findMappingForMT(mt(n).id);
+            assert.equal(span.relation,"span");
+            assert.deepEqual(span.mt,[mt(n).id,mt(n+1).id]);
+            assert.deepEqual(span.lxx,[gr(n).id]);
+            assert.equal(gr(n+1),undefined);
+            assert.ok(gr(n).source_text.includes(mark+" "+word));
+            assert.ok(!gr(n).source_tokens.some(t=>t.surface===mark+word));
+        }
+        assert.match(mt(14).layers.direct.text,/spread it out before Yahweh/);
+        assert.match(gr(14).layers.direct.text,/opened it before the Lord/);
+        assert.equal((gr(17).layers.direct.text.match(/Lord/g)??[]).length,4);
+        assert.match(mt(25).layers.direct.text,/channels of Egypt/);
+        assert.match(gr(25).layers.direct.text,/set up a bridge/);
+        assert.match(gr(26).layers.direct.text,/Did I not hear/);
+        assert.deepEqual(mt(30).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["23vVb","23SPW"]]);
+        assert.match(mt(31).layers.direct.text,/fruit upward/);
+        assert.match(gr(31).layers.direct.text,/seed upward/);
+        assert.match(mt(38).layers.direct.text,/land of Ararat/);
+        assert.match(gr(38).layers.direct.text,/Armenia/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

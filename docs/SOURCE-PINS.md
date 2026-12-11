@@ -281,3 +281,5 @@ Swete Isaiah 30:6 joins the exact split `ἀσ πίδες` and 30:22 joins `π�
 Swete’s Isaiah 32 unnumbered opening blessing is recorded exactly in the study note to native 32:1 and translated there, including an explanation of the printed `1` adjacent to Jerusalem. It remains outside numbered lexical spans. Unusual words in the numbered text, including `ἄρυβήσεται`, `σεται`, `ὡςς`, and `ἐπὶτες`, remain unmodified.
 
 At WLC Isaiah 36:12 the written forms `23r46` and `23AnP` remain in the running Hebrew. The oral replacement for the first is `233dV`; the second replacement contains **both** `23Qsw` and `23CF2` (“water of their feet”). The reader exports the two oral components as one alternative to the latter written form; neither pinned source file is modified.
+
+Swete Isaiah 37:10 and 37:14 contain attached printed labels `¹¹` (before `σὺ`) and `15` (before `καὶ`). The exact signs stay immediately before their following running words in the source display and are unlinked; no independent native Greek 37:11 or 37:15 record is manufactured.
