@@ -3294,3 +3294,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed 17 WLC and 17 native Swete verses in 16 correspondences. Grouped 9–10 for the different phrase attachment of night and day, with native labels unchanged.
 - Preserved the judgment imagery, scroll and stars, Bozrah/Bosor and the distinct sacrificial details, the differing creature lists, and the Hebrew instruction to read the book of Yahweh.
 - Next unfinished translation: **Isaiah 35:1**.
+
+### Isaiah 35 integrated
+
+- Separately reviewed ten WLC and nine native Swete verses in eight correspondences. Native Swete 35:3 includes both Hebrew 35:3–4 units without a separate Greek number 4. The final return scene at 9–10 is grouped for the Greek continuation of the gathered and redeemed.
+- Retained the Jordan wilderness, the ears hearing, the different clear and joyful speech, and the distinct holy-road descriptions without changing native verse numbering.
+- Next unfinished translation: **Isaiah 36:1**.
