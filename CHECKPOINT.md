@@ -3246,3 +3246,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed 21 WLC and 21 native Swete verses in 18 correspondences. Grouped 2–4 for the Greek participial description and hope clause, and 8–9 for remembrance and the soul's relative clause, with all native labels unchanged.
 - Kept Hebrew rock of ages, shades, birth of wind, and dew of lights distinct from the Greek eternal God, physicians, spirit of salvation, and healing dew. Exported both written/oral pairs in Hebrew 26:20 and preserved exact unusual spellings and repetitions in Swete.
 - Next unfinished translation: **Isaiah 27:1**.
+
+### Isaiah 27 integrated
+
+- Separately reviewed thirteen WLC and thirteen native Swete verses in thirteen correspondences. Preserved Hebrew Leviathan, the guarded vineyard and the east wind against Swete's dragon, besieged city and spirit of wrath.
+- Retained the independent language of Jacob's atonement and cult objects, the ruined city or dispersed flock, geographical endpoints, and the two distinct native descriptions of the gathering. Difficult Greek spellings remain exact and are noted.
+- Next unfinished translation: **Isaiah 28:1**.

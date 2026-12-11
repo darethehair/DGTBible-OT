@@ -12014,6 +12014,25 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.equal(gr(20).source_tokens.filter(t=>t.surface==="ὅσον").length,2);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/27/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/27/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/27/"+n);
+        for (let n=1;n<=13;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.equal((mt(1).layers.direct.text.match(/Leviathan/g)||[]).length,2);
+        assert.equal((gr(1).layers.direct.text.match(/dragon/g)||[]).length,3);
+        assert.match(gr(1).layers.direct.text,/holy and great and strong sword/);
+        assert.match(mt(3).layers.direct.text,/night and day.*watch/);
+        assert.match(gr(3).layers.direct.text,/taken at night.*by day a wall will fall/);
+        for (const spelling of ["τοὐκ","ἐπεάβετο","αὐτὴς","πολεμίιν"]) assert.ok(gr(4).source_tokens.some(t=>t.surface===spelling));
+        assert.match(mt(9).layers.direct.text,/Asherim and sun pillars/);
+        assert.match(gr(9).layers.direct.text,/their trees and their idols/);
+        assert.match(mt(12).layers.direct.text,/wadi of Egypt.*will be gathered/);
+        assert.match(gr(12).layers.direct.text,/Rhinocorura.*gather the children/);
+        assert.match(mt(13).layers.direct.text,/those perishing.*those driven away/);
+        assert.equal(gr(13).source_tokens.filter(t=>t.surface==="ἀπολόμενοι").length,2);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
