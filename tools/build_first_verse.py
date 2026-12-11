@@ -964,6 +964,14 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         text, divisions = re.subn(':νυκτὶ', ': νυκτὶ', text)
         if divisions != 1:
             raise ValueError("Unexpected pinned lexical boundary in Swete Isaiah 28:19")
+    if (book, chapter, number, paragraph) == ("Isa", 30, 6, None):
+        text, divisions = re.subn(r"ἀσ\s+πίδες", "ἀσπίδες", text)
+        if divisions != 1:
+            raise ValueError("Unexpected pinned lexical boundary in Swete Isaiah 30:6")
+    if (book, chapter, number, paragraph) == ("Isa", 30, 22, None):
+        text, divisions = re.subn(r"περικε\s+χρυσωμένα", "περικεχρυσωμένα", text)
+        if divisions != 1:
+            raise ValueError("Unexpected pinned lexical boundary in Swete Isaiah 30:22")
     chunks = text.split()
     if (book, chapter, number, paragraph) == ("Prov", 22, 17, None):
         # The pinned section siglum sits immediately before the article.

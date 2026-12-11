@@ -12084,6 +12084,33 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(24).layers.direct.text,/stammering tongues.*speak peace/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/30/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/30/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/30/"+n);
+        for (let n=1;n<=33;n++) if (![5,6].includes(n)) {
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        }
+        assert.deepEqual(findMappingForMT(mt(5).id).lxx,[gr("5/p1").id]);
+        assert.deepEqual(findMappingForMT(mt(6).id).lxx,[gr("5/p2").id,gr(6).id]);
+        assert.match(gr("5/p2").layers.direct.text,/four-footed animals in the wilderness/);
+        assert.ok(gr(6).source_tokens.some(t=>t.surface==="ἀσπίδες"));
+        assert.ok(gr(22).source_tokens.some(t=>t.surface==="περικεχρυσωμένα"));
+        assert.match(mt(7).layers.direct.text,/Rahab, who sits still/);
+        assert.match(gr(7).layers.direct.text,/this appeal of yours is vain/);
+        assert.match(mt(15).layers.direct.text,/In returning and rest you will be saved/);
+        assert.match(gr(15).layers.direct.text,/turn back and you groan/);
+        assert.match(mt(20).layers.direct.text,/your teacher/);
+        assert.match(gr(20).layers.direct.text,/those misleading you/);
+        assert.match(mt(26).layers.direct.text,/seven days/);
+        assert.doesNotMatch(gr(26).layers.direct.text,/seven days/);
+        assert.match(mt(33).layers.direct.text,/Topheth/);
+        assert.match(gr(33).layers.direct.text,/a deep ravine/);
+        for (const [n,ketiv,qere] of [[5,"239CS","23ozE"],[32,"23VTn","231Ff"],[33,"23ShE","23xk4"]]) {
+            assert.deepEqual(mt(n).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[[ketiv,qere]]);
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
