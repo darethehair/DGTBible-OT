@@ -3436,3 +3436,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 11 WLC and 11 Swete records across 11 native correspondences. Kept the Hebrew opening for prisoners versus Swete’s recovery of sight, the exact unusual Greek spellings in 61:2 and 61:4, the Hebrew double portion versus Greek second inheritance, and the robe of righteousness versus the tunic of gladness.
 - Next unfinished translation: **Isaiah 62:1**.
+
+### Isaiah 62 integrated
+
+- Separately reviewed 12 WLC and 12 Swete records across 12 native correspondences. Preserved her salvation versus my salvation, the written and oral royal turban forms, Married versus Inhabited, the distinct watchman clauses, and salvation coming versus the Savior arriving.
+- Next unfinished translation: **Isaiah 63:1**.
