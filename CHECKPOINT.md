@@ -3366,3 +3366,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 15 WLC and 14 Swete records across 14 native correspondences. Swete 47:7 contains the printed marker 8 and covers WLC 47:7–8 without creating a Greek verse. Preserved the no-rival repetitions, the WLC 47:13 written and oral forms, and the contrasting statements about coals.
 - Next unfinished translation: **Isaiah 48:1**.
+
+### Isaiah 48 integrated
+
+- Separately reviewed 22 WLC and 22 Swete records across 22 native correspondences. Preserved refined/sold, first and last/first and forever, and no peace/no rejoicing; kept the two nonlexical Swete signs and noted the ambiguous sender clause in each witness.
+- Next unfinished translation: **Isaiah 49:1**.
