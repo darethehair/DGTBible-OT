@@ -3575,3 +3575,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately translated, occurrence-aligned and linguistically reviewed 15 Hebrew and 15 native Swete records across 15 correspondences. Preserved both written/oral readings and the exact Greek spelling at 19:15.
 - Notes keep the gate and valley/burial-ground names, vessel imagery and related wordplay, and Hebrew-only burial clause distinct. Regression checks cover both repeated Greek counsel links and each of the three flesh links in both languages.
 - Next unfinished translation: **Jeremiah 20:1**.
+
+### Jeremiah 20 integrated
+
+- Separately translated, occurrence-aligned and linguistically reviewed 18 Hebrew and 18 native Swete records across 18 correspondences.
+- Notes preserve the different gates, the renaming of Pashhur and wordplay that follows, the distinct accusations in 20:7–8, and the heart/bones imagery. Regression checks cover both Hebrew report links and both Greek around and name links; the exact Swete spelling ἀνόματι remains visible.
+- Next unfinished translation: **Jeremiah 21:1**.

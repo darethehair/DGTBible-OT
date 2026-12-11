@@ -13646,6 +13646,32 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(15).source_tokens.some(t=>t.surface==="ἀποντα"));
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Jer/20/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/20/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/20/"+n);
+        for (let n=1;n<=18;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(3).layers.direct.text,/Terror on Every Side/);
+        assert.match(gr(3).layers.direct.text,/rather Exile/);
+        assert.match(mt(4).layers.direct.text,/a terror to yourself/);
+        assert.match(gr(4).layers.direct.text,/into exile/);
+        assert.match(mt(7).layers.direct.text,/enticed me.*was enticed/);
+        assert.match(gr(7).layers.direct.text,/deceived me.*was deceived/);
+        for (const [v,pattern,word] of [[mt(10),/^(הגידו|נגיד)$/u,"report"],[gr(10),/^κυκλοθεν$/u,"around"],[gr(9),/^(ονομα|ανοματι)$/u,"name"]]) {
+            const sources=v.source_tokens.flatMap(t=>t.components).filter(t=>pattern.test(t.surface.normalize("NFD").replace(/\p{M}/gu,"")));
+            let en=v.layers.direct.tokens.filter(t=>t.surface.toLowerCase()===word);
+            if (v===gr(9)) en=en.slice(1); // the verb “name” links a different Greek occurrence
+            assert.equal(sources.length,2);
+            assert.equal(en.length,2);
+            for (const [i,w] of en.entries()) {
+                const active=highlight(v,w.id);
+                for (const [j,c] of sources.entries()) assert.equal(active.has(c.id),i===j);
+            }
+        }
+        assert.ok(gr(9).source_tokens.some(t=>t.surface==="ἀνόματι"));
+        assert.match(mt(9).layers.direct.text,/my heart/);
+        assert.doesNotMatch(gr(9).layers.direct.text,/heart/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
