@@ -11607,6 +11607,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(mt(23).layers.direct.text,/shekels/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/8/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/8/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/8/"+n);
+        for (let n=1;n<=21;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        const tail=findMappingForMT(mt(22).id);
+        assert.equal(tail.relation,"span");
+        assert.deepEqual(tail.mt,[mt(22).id,mt(23).id]);
+        assert.deepEqual(tail.lxx,[gr(22).id,"lxx/swete/Isa/9/1"]);
+        assert.equal(gr(23),undefined);
+        assert.match(gr(22).layers.direct.text,/the one who is in distress/);
+        assert.match(verses.find(v=>v.id==="lxx/swete/Isa/9/1").layers.direct.text,/Zebulun.*Naphtali/);
+        assert.match(mt(3).layers.direct.text,/Maher-shalal-hash-baz/);
+        assert.match(gr(3).layers.direct.text,/Take spoil quickly.*take plunder swiftly/);
+        assert.equal(gr(7).source_tokens.filter(w=>w.surface==="τεῖχος").length,1);
+        assert.match(mt(12).layers.direct.text,/calls conspiracy a conspiracy/);
+        assert.match(gr(12).layers.direct.text,/say: Hard.*is hard/);
+        assert.match(gr(14).layers.direct.text,/if you are trusting in him/);
+        assert.match(mt(16).layers.direct.text,/Bind up the testimony/);
+        assert.match(gr(16).layers.direct.text,/those who seal up the law/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

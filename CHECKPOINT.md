@@ -3132,3 +3132,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed 25 Hebrew and 25 native Swete records with one-to-one verse correspondence. The Immanuel sign preserves Hebrew “young woman” and its pregnancy description versus Greek “virgin” and future conception. The separate English links and the different grammatical persons of the naming are covered by targeted checks and notes.
 - Preserved the differences in the names and location at 7:3, the faith wordplay versus understanding at 7:9, the eating clauses at 7:22 and the Greek monetary unit at 7:23. Intact pinned anomalies are retained.
 - Next unfinished translation: **Isaiah 8:1**. Hebrew 8:22–23 may correspond together to the last native verse of Swete chapter 8 and first native verse of chapter 9.
+
+### Isaiah 8 integrated
+
+- Separately reviewed 23 Hebrew and 23 Swete native verse records in 22 correspondence rows. Hebrew 8:22–23 forms a span with Greek 8:22 and 9:1, since the first part of Hebrew 8:23 corresponds to the close of Greek 8:22; neither source was renumbered or duplicated.
+- Preserved the distinct Maher-shalal-hash-baz and Greek imperative readings, Hebrew channels and banks versus Greek ravines and walls, conspiracy versus harshness, sanctuary conditional wording, and the two separate commands versus Greek description in 8:16.
+- Next unfinished translation: **Isaiah 9:1**. Greek authoring resumes at native 9:2; retain printed 10 inside native 9:9 and test the mapping without inventing a separate Greek wrapper.
