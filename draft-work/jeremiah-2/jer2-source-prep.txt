@@ -1,0 +1,9 @@
+Jeremiah 2 source-only prep while 1 is verifying. After 1 is on main, announce Jeremiah 2 start once. The two witnesses remember Israel's early devotion differently: in Hebrew Israel follows Yahweh through an unsown wilderness, while in Swete Israel follows the Holy One of Israel. No translation authored yet.
+
+Cache prep-jeremiah/jeremiah-2-slots-3170ecbbaec0c454.json has zero source errors and contains exact 37 WLC and 34 Swete native verse records from pinned sources. Greek native refs 2:2–5 and 2:7–36. No numbered Swete 2:1, 2:6 or 2:37. Checked exact running text (not apparatus):
+- Anchor WLC 2:1–2 under native Greek 2:2, relation span, with note Greek “and he said” is shorter than the full MT word-event/obligation to speak to Jerusalem and Greek has its own wording. Greek 2:3 resumes normal pairing.
+- WLC 2:5–6 corresponds to the one Greek native 2:5, with question by God's people about the Exodus at 5's end. Greek 2:7 resumes normal pairing.
+- Greek 2:16 finishes with the first content of WLC 2:17 (“did not these things ... by abandoning me?”). Greek 2:17 contains only “says the Lord your God.” Pair the 16–17 spans across both sources without moving any text or manufacturing a Greek token.
+- WLC 2:36–37 corresponds to the one Greek native 2:36, which includes going out with hands on head.
+- Preserve exact unusual lexical spellings; there are no ASCII apparatus tokens in the 34 cached records. In Greek 2:7 Κάρμηλον names Carmel; MT has the garden/orchard land (karmel). Greek 2:23–24 images and pronouns diverge from Hebrew; review closely. Greek 2:16 Memphis and Taphōas vs Hebrew Noph/Tahpanhes; check WLC written/oral variants in raw XML.
+Check the chapter source package fingerprint against the integrated importer before reuse. Four expected merged spans give 33 correspondence rows (37 MT minus four grouped base anchors); compute/verify actual.
