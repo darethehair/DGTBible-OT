@@ -253,3 +253,5 @@ Swete Isaiah 11:16 retains the pinned leading printed `¹6` outside lexical toke
 Swete Isaiah 13:1 and 13:19 retain the pinned printed labels `¹` and `20` outside lexical tokenization. The visible mixed-script negative in 13:19 is left unchanged.
 
 Swete Isaiah 15:2 joins the exact digital split `Μωαβ.` + `είτιδος` as one lexical occurrence `Μωαβείτιδος`, preserving the pinned letters.
+
+Swete Isaiah 16:9–11 and 16:14 retain the pinned lexical letters with exact joins for split forms and one split of the two joined words `καὶτὰ`. The unusual resulting form `ὀλγοστὸς` is left unchanged.

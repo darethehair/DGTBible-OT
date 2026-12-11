@@ -11774,6 +11774,26 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(9).layers.direct.text,/Ariel.*Adama/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/16/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/16/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/16/"+n);
+        for (let n=1;n<=14;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(1).layers.direct.text,/Send a lamb.*Sela/);
+        assert.match(gr(1).layers.direct.text,/I will send them like creeping things/);
+        assert.ok(mt(3).readings.some(r=>r.ketiv.upstream_id==="23LXv"&&r.qere.upstream_id==="23YrG"));
+        assert.match(mt(4).layers.direct.text,/my outcasts.*Moab/);
+        assert.match(gr(4).layers.direct.text,/fugitives of Moab/);
+        assert.match(mt(5).layers.direct.text,/established in steadfast love.*tent of David/);
+        assert.match(gr(5).layers.direct.text,/established with mercy.*tent of David/);
+        assert.match(mt(7).layers.direct.text,/raisin cakes of Kir-hareseth/);
+        assert.match(gr(7).layers.direct.text,/those inhabiting Deseth/);
+        for (const [n,w] of [[9,"καταπατήσω"],[10,"ἀγαλλίαμα"],[14,"ὀλγοστὸς"]]) {
+            assert.equal(gr(n).source_tokens.filter(t=>t.kind==="word"&&t.surface===w).length,1);
+        }
+        assert.ok(!gr(11).source_tokens.some(w=>w.surface==="καὶτὰ"));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
