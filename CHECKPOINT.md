@@ -3345,3 +3345,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed 28 WLC and 27 Swete records in 27 native correspondences. Swete 43:18 carries its internal printed label for the new-things passage; Hebrew 43:18–19 keep both native records.
 - Preserved the distinct ransom place names, witness constructions, signs in the wilderness, change in speaker at 43:22, and different agent and objects of the profanation at the close.
 - Next unfinished translation: **Isaiah 44:1**.
+
+### Isaiah 44 integrated
+
+- Separately reviewed 28 WLC and 28 Swete native records with 28 correspondences. Exact WLC small nun and the distinct oral alternates at 44:17 and 44:24 are preserved; Swete’s joined Greek words in 44:12 each retain their own lexical links.
+- Retained the separate speeches of the woodworker and the distinction between Israel not being forgotten and the command not to forget. Kept the exact town and Cyrus wording of each source.
+- Next unfinished translation: **Isaiah 45:1**.

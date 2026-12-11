@@ -76,6 +76,14 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                         or children[0].get("type") != "x-suspended" or children[0].text != "נַ"):
                     raise ValueError("Unexpected suspended-letter source markup")
                 parts = "".join(element.itertext()).split("/")
+            elif (book, chapter, number, element.get("id")) == ("Isa", 44, 14, "234cG"):
+                children = list(element)
+                if (len(children) != 1 or not children[0].tag.endswith("}seg")
+                        or children[0].attrib != {"type": "x-small"}
+                        or children[0].text != "ן" or (children[0].tail or "").strip()
+                        or element.text != "אֹ֖רֶ"):
+                    raise ValueError("Unexpected WLC Isaiah 44:14 small-letter markup")
+                parts = "".join(element.itertext()).split("/")
             elif (book, chapter, number, element.get("id")) == ("Ps", 80, 14, "193SD"):
                 children = list(element)
                 if (len(children) != 1 or not children[0].tag.endswith("}seg")
@@ -346,6 +354,10 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                   (5, "Q", "Marks a place where we agree with BHQ against BHS in reading L."),
               }):
             continue  # Exact OSHB WLC editorial annotation, not running text.
+        elif ((book, chapter, number) == ("Isa", 44, 14) and element.tag.endswith("}note")
+              and element.attrib == {"n": "6"} and not list(element)
+              and (element.text or "").strip() == "Small letter(s). Shown as small letters without a superscript note number."):
+            continue  # WLC typography note; retain the letter in word 234cG.
         elif (book, chapter) == ("Isa", 9) and element.tag.endswith("}note") and not list(element) and (
                 (number == 5 and element.attrib == {"type": "exegesis"}
                  and (element.text or "").strip() == "A single word in the text has been divided for exegesis.")
@@ -985,6 +997,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         text, divisions = re.subn(r"(?<!\S)ἰσ\s+χύρωσεν(?!\w)", "ἰσχύρωσεν", text)
         if divisions != 1:
             raise ValueError("Unexpected divided verb in Swete Isaiah 41:7")
+    if (book, chapter, number, paragraph) == ("Isa", 44, 12, None):
+        if text.count("αὐτοῦκαὶ") != 1:
+            raise ValueError("Unexpected joined words in Swete Isaiah 44:12")
+        text = text.replace("αὐτοῦκαὶ", "αὐτοῦ καὶ")
     chunks = text.split()
     if (book, chapter, number, paragraph) == ("Prov", 22, 17, None):
         # The pinned section siglum sits immediately before the article.
@@ -1741,6 +1757,26 @@ def import_mt_readings(cache, book, chapter, number):
             if [w.get("id") for w in oral] != ["18xRA", "18CvE"]:
                 raise ValueError("Unexpected WLC Job 38:12 paired reading")
             alternate = oral[{"18ZpB": 0, "181bx": 1}[original.get("id")]]
+        elif note is None and (book, chapter, number) == ("Isa", 44, 24):
+            # Two written words are replaced by one expressly attested oral word.
+            written_ids = ["23Pzf", "23yH3"]
+            shared = next((n for n in notes if n.findtext("./{*}catchWord") == "מי את/י"), None)
+            oral = shared.findall("./{*}rdg[@type='x-qere']/{*}w") if shared is not None else []
+            written = entry.findall("./{*}w[@type='x-ketiv']")
+            if ([w.get("id") for w in written] != written_ids
+                    or [w.text for w in written] != ["מי", "את/י"]
+                    or [w.get("id") for w in oral] != ["23BvR"]
+                    or [w.text for w in oral] != ["מֵ/אִתִּֽ/י"]):
+                raise ValueError("Unexpected WLC Isaiah 44:24 grouped reading")
+            if original.get("id") == written_ids[0]:
+                components = [reading_form(w) for w in written]
+                group = dict(surface=" ".join(w["surface"] for w in components),
+                             upstream_id=written_ids[0], morphology=None, language="hbo",
+                             components=components)
+                readings.append(dict(display="ketiv", ketiv=group, qere=reading_form(oral[0])))
+            elif original.get("id") != written_ids[1]:
+                raise ValueError("Unexpected additional WLC Isaiah 44:24 ketiv")
+            continue
         elif note is None and (book, chapter, number) == ("2Kgs", 6, 25):
             # OSHB divides one ketiv into two lexical records for exegesis.
             # Its single qere replaces the whole joined written expression.
