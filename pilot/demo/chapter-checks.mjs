@@ -12977,6 +12977,26 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(11).layers.direct.text,/the Savior has arrived for you/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/63/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/63/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/63/"+n);
+        for (let n=1;n<=18;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(3).layers.direct.text,/I trod a winepress alone/);
+        assert.doesNotMatch(gr(3).layers.direct.text,/I trod a winepress alone/);
+        assert.deepEqual(mt(9).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["23jyx","23vWE"]]);
+        assert.match(mt(9).layers.direct.text,/messenger of his presence saved them/);
+        assert.match(gr(9).layers.direct.text,/Not an envoy nor an angel but he himself saved them/);
+        assert.match(mt(11).layers.direct.text,/Moses/);
+        assert.doesNotMatch(gr(11).layers.direct.text,/Moses/);
+        assert.match(mt(18).layers.direct.text,/adversaries have trampled your sanctuary/);
+        assert.match(gr(18).layers.direct.text,/a little of your holy mountain/);
+        const last=findMappingForMT(mt(19).id);
+        assert.equal(last.relation,"span");
+        assert.deepEqual(last.lxx,["lxx/swete/Isa/63/19","lxx/swete/Isa/64/1"]);
+        assert.match(verses.find(v=>v.id==="lxx/swete/Isa/64/1").layers.direct.text,/^If you open the heaven/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
