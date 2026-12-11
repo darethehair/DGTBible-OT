@@ -3062,3 +3062,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 11 Hebrew and 11 native Greek records in 11 mappings. Preserved Swete’s added unanswered call, the differing form of the question to the watchmen, the repeated oath wording, and the stone paving in 3:10 without silently resolving the difficult Greek construction. In 3:11, Hebrew names the daughters of Zion; the pinned Greek does not.
 - Next unfinished translation: **Song of Songs 4:1**.
+
+### Song of Songs 4 integrated
+
+- Separately reviewed 16 Hebrew and 15 native Greek records across 15 mappings. Hebrew 4:7–8 maps to the whole Greek 4:7 wrapper, retaining the printed nonlexical 8 and every line of the Lebanon stanza. The garden invitation at the end of Hebrew 4:16 remains in its native Greek 5:1 wrapper and is noted in both locations.
+- Preserved the 4:9 written/oral reading and source contrasts such as veil versus silence, Amana versus the beginning of faith, and the closed spring versus a repeated garden.
+- Next unfinished translation: **Song of Songs 5:1**.
