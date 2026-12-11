@@ -12558,6 +12558,41 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(22).layers.direct.text,/no rejoicing/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Isa/49/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/49/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/49/"+n);
+        for (let n=1;n<=26;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n===13?12:n).id]);
+        assert.equal(gr(13),undefined);
+        assert.deepEqual(findMappingForMT(mt(13).id).mt,[mt(12).id,mt(13).id]);
+        for (const [n,a,b] of [[5,"234WA","23Xmm"],[6,"23k88","23PiS"],[13,"23VKZ","23ruf"]])
+            assert.deepEqual(mt(n).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[[a,b]]);
+        assert.match(mt(5).layers.direct.text,/Israel will not be gathered/);
+        assert.match(gr(5).layers.direct.text,/I shall be gathered/);
+        assert.match(mt(6).layers.direct.text,/too slight/);
+        assert.match(gr(6).layers.direct.text,/great thing.*covenant of a people/);
+        const marker=gr(12).source_tokens.find(t=>t.surface.trim()==="¹³");
+        assert.equal(marker.kind,"punctuation");
+        assert.deepEqual(marker.components,[]);
+        assert.ok(gr(12).source_tokens.some(t=>t.surface==="εὐφραίνεσθε"));
+        assert.match(mt(12).layers.direct.text,/land of Sinim/);
+        assert.match(gr(12).layers.direct.text,/land of the Persians/);
+        assert.equal(gr(14).source_tokens[0].surface,"Εἶπεν");
+        assert.match(mt(16).layers.direct.text,/inscribed you/);
+        assert.match(gr(16).layers.direct.text,/drawn your walls/);
+        const verse=gr(18);
+        const source=verse.source_tokens.filter(t=>t.surface==="κόσμον");
+        const words=verse.layers.direct.tokens.filter(t=>t.surface==="ornament");
+        assert.equal(source.length,2);
+        assert.equal(words.length,2);
+        for (const [i,word] of words.entries()) {
+            const ids=highlight(verse,word.id);
+            assert.ok(ids.has(source[i].components[0].id));
+            assert.ok(!ids.has(source[1-i].components[0].id));
+        }
+        assert.match(mt(24).layers.direct.text,/a righteous one/);
+        assert.match(gr(24).layers.direct.text,/unjustly/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
