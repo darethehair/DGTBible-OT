@@ -3252,3 +3252,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed thirteen WLC and thirteen native Swete verses in thirteen correspondences. Preserved Hebrew Leviathan, the guarded vineyard and the east wind against Swete's dragon, besieged city and spirit of wrath.
 - Retained the independent language of Jacob's atonement and cult objects, the ruined city or dispersed flock, geographical endpoints, and the two distinct native descriptions of the gathering. Difficult Greek spellings remain exact and are noted.
 - Next unfinished translation: **Isaiah 28:1**.
+
+### Isaiah 28 integrated
+
+- Separately reviewed 29 WLC and 29 native Swete records in 26 correspondences. Grouped 2–3 for the hands/feet, 5–6 for the Greek remnant phrases and judgment, and 27–28 for Greek cumin eaten with bread; all native labels remain intact.
+- Kept the repeated Hebrew commands and lines and Greek distress and hope, the opposite order of the bargains in 28:15, and Hebrew not hurrying versus the Greek not being put to shame. Preserved both WLC written/oral pairs and the separate agricultural imagery.
+- Next unfinished translation: **Isaiah 29:1**.
