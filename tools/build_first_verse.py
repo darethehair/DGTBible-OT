@@ -524,6 +524,15 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
                 or not (gaps[0].tail or "").startswith(chronicles_gap_prefix)):
             raise ValueError(f"Unexpected Swete 2 Chronicles {chapter}:{number} opening gap")
         text_elements.add("gap")
+    isaiah_title_line = (book, chapter, number, paragraph) == ("Isa", 2, 1, None)
+    if isaiah_title_line:
+        groups = verse.findall("./{*}lg")
+        if (len(groups) != 1 or len(groups[0]) != 1 or list(groups[0][0])
+                or not groups[0][0].tag.endswith("}l")
+                or (groups[0][0].text or "").strip() != "καὶ περὶ Ἰερουσαλήμ."
+                or (groups[0].text or "").strip() or (groups[0][0].tail or "").strip()):
+            raise ValueError("Unexpected Swete Isaiah 2:1 title line")
+        text_elements.add("lg")
     if any(child.tag.rsplit("}", 1)[-1] not in text_elements | allowed_markers | {"lb", "pb", "note", "milestone"} for child in verse):
         raise ValueError(f"Unexpected {book} {chapter}:{number} TEI markup")
     fragments = [verse.text or ""]
@@ -821,6 +830,11 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         text = re.sub(r"ἠδυνή-?\s+θησαν", "ἠδυνήθησαν", text)
     if (book, chapter, number, paragraph) == ("Job", 42, "17d", None):
         text = re.sub(r"θαιμι\s+νείτιδος", "θαιμινείτιδος", text)
+    if (book, chapter, number, paragraph) == ("Isa", 2, 3, None):
+        # Join the printed digital separation within the Greek word for nations.
+        if text.count("ἔ θνη") != 1:
+            raise ValueError("Unexpected divided nation token in Swete Isaiah 2:3")
+        text = text.replace("ἔ θνη", "ἔθνη")
     chunks = text.split()
     if (book, chapter, number, paragraph) == ("Prov", 22, 17, None):
         # The pinned section siglum sits immediately before the article.
