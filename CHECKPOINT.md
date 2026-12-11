@@ -3282,3 +3282,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed twenty WLC and twenty native Swete verses in eighteen correspondences. Grouped 13–15 for the continuation into the until clause while retaining each native reference. Preserved Swete’s unnumbered opening blessing in a study note outside lexical layers.
 - Retained the different kinds of speech, the wilderness and Chermel contrast, the hail and closing livestock imagery. Exported both WLC written/oral pairs at 32:7 and 32:15.
 - Next unfinished translation: **Isaiah 33:1**.
+
+### Isaiah 33 integrated
+
+- Separately reviewed 24 WLC and 24 native Swete verses in 22 correspondences. Grouped native 5–6 for the Greek justice/righteousness clause and 18–19 for the Greek counting question; labels are unchanged.
+- Preserved the separate locust and moth imagery, desert versus marshland, the questions about fire, city of feasts versus salvation, the lawgiver/ruler distinction and sick versus weary.
+- Next unfinished translation: **Isaiah 34:1**.
