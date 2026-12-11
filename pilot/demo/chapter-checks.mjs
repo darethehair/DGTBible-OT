@@ -13621,6 +13621,31 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(21).source_tokens.some(t=>t.surface==="υεανίσκοι"));
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Jer/19/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/19/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/19/"+n);
+        for (let n=1;n<=15;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.deepEqual(mt(2).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["24sBg","24mtF"]]);
+        assert.deepEqual(mt(15).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["24w2K","24NL7"]]);
+        for (const [v,stem,word,count] of [[mt(9),"בשר","flesh",3],[gr(9),"σαρκας","flesh",3],[gr(7),"βουλην","counsel",2]]) {
+            const src=v.source_tokens.flatMap(t=>t.components).filter(c=>c.surface.normalize("NFD").replace(/\p{M}/gu,"")===stem);
+            const en=v.layers.direct.tokens.filter(t=>t.surface===word);
+            assert.equal(src.length,count);
+            assert.equal(en.length,count);
+            for (const [i,w] of en.entries()) {
+                const active=highlight(v,w.id);
+                for (const [j,c] of src.entries()) assert.equal(active.has(c.id),i===j);
+            }
+        }
+        assert.match(mt(2).layers.direct.text,/Potsherd Gate/);
+        assert.match(gr(2).layers.direct.text,/Tharseis Gate/);
+        assert.match(mt(7).layers.direct.text,/empty out the counsel/);
+        assert.match(gr(7).layers.direct.text,/slaughter the counsel/);
+        assert.match(mt(11).layers.direct.text,/bury the dead in Topheth/);
+        assert.doesNotMatch(gr(11).layers.direct.text,/bury/);
+        assert.ok(gr(15).source_tokens.some(t=>t.surface==="ἀποντα"));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

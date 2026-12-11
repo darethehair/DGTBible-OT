@@ -3569,3 +3569,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately translated, occurrence-aligned and linguistically reviewed 23 Hebrew and 23 native Swete records across 23 correspondences. Preserved the five written/oral Hebrew readings, including the two-word reading in 18:3 with its exact maqqef; preserved Swete’s exact spelling at 18:21.
 - Kept the different accounts of the spoiled or fallen vessel, response of the people, and whether Jeremiah’s words are to be heard; notes also distinguish the mountain imagery and the pit from the words spoken against Jeremiah. Repeated Hebrew potter, hand and Israel and Greek “listen” each retain distinct links.
 - Next unfinished translation: **Jeremiah 19:1**.
+
+### Jeremiah 19 integrated
+
+- Separately translated, occurrence-aligned and linguistically reviewed 15 Hebrew and 15 native Swete records across 15 correspondences. Preserved both written/oral readings and the exact Greek spelling at 19:15.
+- Notes keep the gate and valley/burial-ground names, vessel imagery and related wordplay, and Hebrew-only burial clause distinct. Regression checks cover both repeated Greek counsel links and each of the three flesh links in both languages.
+- Next unfinished translation: **Jeremiah 20:1**.
