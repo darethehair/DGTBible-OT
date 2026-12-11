@@ -3446,3 +3446,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 19 WLC and 20 Swete records across 19 native correspondences. Retained the Hebrew and Greek winepress accounts, the WLC 63:9 written negation and oral alternate, and the different agency of salvation. WLC 63:19 corresponds to two native Swete records, 63:19 and 64:1; neither native reference is renumbered.
 - Next unfinished translation: **Isaiah 64:1** (the next unused native Swete reference is 64:2).
+
+### Isaiah 64 integrated
+
+- Separately reviewed 11 WLC and 11 Swete records across 11 native correspondences. Hebrew 64:1–11 corresponds to native Swete 64:2–12; Swete 64:1 remains paired under Hebrew 63:19. Kept the contrasting fire images, the Hebrew potter, and the different final questions and statements.
+- Next unfinished translation: **Isaiah 65:1**.

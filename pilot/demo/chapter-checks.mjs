@@ -12997,6 +12997,32 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(verses.find(v=>v.id==="lxx/swete/Isa/64/1").layers.direct.text,/^If you open the heaven/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/64/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/64/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/64/"+n);
+        for (let n=1;n<=11;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n+1).id]);
+        assert.match(mt(1).layers.direct.text,/fire kindles brushwood.*fire boils waters/);
+        assert.match(gr(2).layers.direct.text,/wax melts from fire/);
+        const v=mt(1), src=v.source_tokens.filter(t=>["אֵ֣שׁ","אֵ֔שׁ"].includes(t.surface));
+        const en=v.layers.direct.tokens.filter(t=>t.surface==="fire");
+        assert.equal(src.length,2);
+        assert.equal(en.length,2);
+        for (const [i,w] of en.entries()) {
+            assert.ok(highlight(v,w.id).has(src[i].components[0].id));
+            assert.ok(!highlight(v,w.id).has(src[1-i].components[0].id));
+        }
+        const greek=gr(5), just=greek.source_tokens.find(t=>t.surface==="δίκαιον");
+        assert.ok(just);
+        assert.ok(!greek.source_tokens.some(t=>["δί","καιον"].includes(t.surface)));
+        assert.ok(highlight(greek,greek.layers.direct.tokens.find(t=>t.surface==="just").id).has(just.components[0].id));
+        assert.match(mt(7).layers.direct.text,/you are our potter/);
+        assert.doesNotMatch(gr(8).layers.direct.text,/potter/);
+        assert.match(gr(8).layers.direct.text,/works of your hands/);
+        assert.match(mt(11).layers.direct.text,/Will you restrain yourself/);
+        assert.match(gr(12).layers.direct.text,/you restrained yourself/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
