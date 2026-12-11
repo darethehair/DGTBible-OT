@@ -3240,3 +3240,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed twelve WLC and twelve native Swete verses in twelve correspondences. Preserved the separate banquet and anointing motifs, death as Hebrew object and Greek subject, distinct waiting and salvation wording, and the Hebrew swimmer absent from Swete.
 - Exported the written and oral readings separately at Hebrew 25:10. Greek preserves the threshing floor and wagons and its pinned unusual spellings; one exactly split word is joined in 25:8.
 - Next unfinished translation: **Isaiah 26:1**.
+
+### Isaiah 26 integrated
+
+- Separately reviewed 21 WLC and 21 native Swete verses in 18 correspondences. Grouped 2–4 for the Greek participial description and hope clause, and 8–9 for remembrance and the soul's relative clause, with all native labels unchanged.
+- Kept Hebrew rock of ages, shades, birth of wind, and dew of lights distinct from the Greek eternal God, physicians, spirit of salvation, and healing dew. Exported both written/oral pairs in Hebrew 26:20 and preserved exact unusual spellings and repetitions in Swete.
+- Next unfinished translation: **Isaiah 27:1**.
