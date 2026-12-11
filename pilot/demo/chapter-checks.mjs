@@ -12065,6 +12065,25 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(28).layers.direct.text,/Will be eaten with bread/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/29/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/29/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/29/"+n);
+        for (let n=1;n<=24;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(1).layers.direct.text,/Ariel, Ariel.*David camped/);
+        assert.match(gr(1).layers.direct.text,/David fought.*with Moab/);
+        assert.match(gr(3).layers.direct.text,/like David/);
+        assert.ok(gr(11).source_tokens.some(t=>t.surface==="Ἀωάγνωθι"));
+        assert.deepEqual(mt(11).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["23o7T","238B7"]]);
+        assert.match(mt(13).layers.direct.text,/fear of me.*a taught command of people/);
+        assert.match(gr(13).layers.direct.text,/revere me in vain.*human commandments and teachings/);
+        assert.match(mt(14).layers.direct.text,/a wonder and a wonder/);
+        assert.match(gr(14).layers.direct.text,/move this people/);
+        assert.match(mt(23).layers.direct.text,/work of my hands/);
+        assert.match(gr(23).layers.direct.text,/my works because of me/);
+        assert.match(gr(24).layers.direct.text,/stammering tongues.*speak peace/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -3258,3 +3258,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed 29 WLC and 29 native Swete records in 26 correspondences. Grouped 2–3 for the hands/feet, 5–6 for the Greek remnant phrases and judgment, and 27–28 for Greek cumin eaten with bread; all native labels remain intact.
 - Kept the repeated Hebrew commands and lines and Greek distress and hope, the opposite order of the bargains in 28:15, and Hebrew not hurrying versus the Greek not being put to shame. Preserved both WLC written/oral pairs and the separate agricultural imagery.
 - Next unfinished translation: **Isaiah 29:1**.
+
+### Isaiah 29 integrated
+
+- Separately reviewed 24 WLC and 24 native Swete verses in 24 correspondences. Kept Ariel and the siege, the sealed book and literacy, the Hebrew learned human command and Greek vain worship, and the separate actions of the potter and reversals of judgment.
+- Preserved both registered WLC readings in 29:11 and unusual Greek spellings. The final reference to stammering tongues learning peace is present only in Swete.
+- Next unfinished translation: **Isaiah 30:1**.
