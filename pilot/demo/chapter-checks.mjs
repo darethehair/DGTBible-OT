@@ -11453,6 +11453,35 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(29).layers.direct.text,/idols/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/2/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/2/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/2/"+n);
+        for (let n=1;n<=21;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        const tail=findMappingForMT(mt(22).id);
+        assert.equal(tail.relation,"unmatched");
+        assert.deepEqual(tail.lxx,[]);
+        assert.equal(gr(22),undefined);
+        assert.match(gr(1).source_text,/καὶ περὶ Ἰερουσαλήμ/u);
+        assert.match(gr(1).layers.direct.text,/and concerning Jerusalem/);
+        assert.equal(gr(3).source_tokens.filter(w=>w.surface==="ἔθνη").length,1);
+        assert.match(mt(4).layers.direct.text,/swords into plowshares.*spears into pruning hooks/);
+        assert.match(gr(4).layers.direct.text,/swords into plows.*spears into sickles/);
+        const swords=gr(4).source_tokens.flatMap(w=>w.components).find(c=>c.surface==="μαχαίρας");
+        const sword=gr(4).source_tokens.flatMap(w=>w.components).find(c=>c.surface==="μάχαιραν");
+        const words=gr(4).layers.direct.tokens.filter(w=>/^(swords|sword)$/.test(w.surface));
+        assert.equal(words.length,2);
+        assert.ok(highlight(gr(4),words[0].id).has(swords.id));
+        assert.ok(!highlight(gr(4),words[0].id).has(sword.id));
+        assert.ok(highlight(gr(4),words[1].id).has(sword.id));
+        assert.ok(!highlight(gr(4),words[1].id).has(swords.id));
+        assert.match(gr(9).layers.direct.text,/I will never forgive/);
+        assert.match(mt(9).layers.direct.text,/do not forgive/);
+        assert.match(mt(16).layers.direct.text,/ships of Tarshish/);
+        assert.doesNotMatch(gr(16).layers.direct.text,/Tarshish/);
+        assert.match(mt(22).layers.direct.text,/breath is in his nostrils/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

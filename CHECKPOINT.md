@@ -3097,3 +3097,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Preserved the repeated vision clause and mixed-script heading in Swete, the difference between raising and begetting children, the distinct treatment of sacrifices and fasting, and the two separate Greek whitening verbs. Notes also record the uncertainty of Hebrew 1:17, the Greek dealers who dilute the wine, and idols versus Hebrew trees.
 - Targeted checks cover both distinct Greek whitening links, the unlinked supplied objects, and exact correspondence. Required preflight, pinned-source check, corpus and highlight regressions, independent audit, protected Genesis, repeat build and preservation checks are part of this release gate.
 - Next unfinished translation: **Isaiah 2:1**.
+
+### Isaiah 2 integrated
+
+- Separately reviewed 22 Hebrew and 21 native Swete Greek records in 22 mappings. Greek 2:1 preserves its nested ending concerning Jerusalem; the split spelling of the Greek word for “nations” at 2:3 is joined under an exact source guard. Hebrew 2:22 has no native Greek counterpart and is explicitly unmatched.
+- Preserved the distinct mountain and temple wording, plowshares/pruning hooks versus plows/sickles, the different wording on forgiveness and Tarshish, and the Greek hiding participle spanning the 2:18–19 sense. Passage checks verify these contrasts, native numbering and distinct sword occurrences.
+- Next unfinished translation: **Isaiah 3:1**.
