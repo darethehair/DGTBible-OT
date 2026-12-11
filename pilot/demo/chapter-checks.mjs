@@ -12184,6 +12184,30 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(24).layers.direct.text,/I am weary/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/34/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/34/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/34/"+n);
+        for (let n=1;n<=17;n++) if (![9,10].includes(n)) {
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        }
+        const span=findMappingForMT(mt(9).id);
+        assert.equal(span.relation,"span");
+        assert.deepEqual(span.mt,[mt(9).id,mt(10).id]);
+        assert.deepEqual(span.lxx,[gr(9).id,gr(10).id]);
+        assert.match(mt(3).layers.direct.text,/mountains will melt/);
+        assert.match(gr(3).layers.direct.text,/mountains will be drenched/);
+        assert.match(mt(4).layers.direct.text,/host of the heavens/);
+        assert.match(gr(4).layers.direct.text,/all the stars will fall/);
+        assert.match(mt(6).layers.direct.text,/kidneys of rams/);
+        assert.match(gr(6).layers.direct.text,/Bosor/);
+        assert.doesNotMatch(gr(6).layers.direct.text,/kidneys/);
+        assert.match(mt(14).layers.direct.text,/Lilith/);
+        assert.match(gr(14).layers.direct.text,/donkey-centaurs/);
+        assert.match(mt(16).layers.direct.text,/book of Yahweh/);
+        assert.doesNotMatch(gr(16).layers.direct.text,/book/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
