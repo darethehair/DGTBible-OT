@@ -11370,6 +11370,22 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(12).source_text,/^Ζφθαλμοὶ/u);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Song/6/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Song/6/"+n);
+        const gr=n=>verses.find(v=>v.id===(n===1?"lxx/swete/Song/5/17":"lxx/swete/Song/6/"+(n-1)));
+        for(let n=1;n<=12;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(2).layers.direct.text,/My beloved.*beds of balsam/);
+        assert.match(gr(2).layers.direct.text,/My brother.*bowls of spice/);
+        assert.match(mt(4).layers.direct.text,/like Tirzah/);
+        assert.match(gr(4).layers.direct.text,/like delight/);
+        assert.doesNotMatch(mt(6).layers.direct.text,/scarlet cord/);
+        assert.match(gr(6).layers.direct.text,/scarlet cord/);
+        assert.doesNotMatch(mt(11).layers.direct.text,/my breasts/);
+        assert.match(gr(11).layers.direct.text,/There I will give my breasts to you/);
+        assert.match(mt(12).layers.direct.text,/my noble people/);
+        assert.match(gr(12).layers.direct.text,/Amminadab/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
