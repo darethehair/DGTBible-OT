@@ -3198,3 +3198,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed seven WLC and seven native Swete records in seven one-to-one mappings. Preserved the independent papyrus imagery, the Hebrew quiet watch versus Greek safety in the city, and distinctions among the harvest and gift passages.
 - WLC 18:4 exports its exact written and oral forms. A narrowly scoped Greek lexical guard preserves both joined source words in 18:7 as separate occurrences.
 - Next unfinished translation: **Isaiah 19:1**.
+
+### Isaiah 19 integrated
+
+- Separately reviewed 25 WLC and 25 native Swete verse records in 25 one-to-one mappings. Preserved the different lists of practitioners and rulers, water and occupation scenes, city names, and wording of the final blessing.
+- The exact unnumbered Swete heading is preserved in the study note, not in numbered links. Exact lexical boundaries in four Greek verses are handled without replacing any lexical letters. Hebrew and Greek identities and the different relation expressed in the highway passage remain explicit.
+- Next unfinished translation: **Isaiah 20:1**.

@@ -11828,6 +11828,27 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(7).source_text,/λαοῦ τεθλιμμένου/u);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/19/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/19/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/19/"+n);
+        for (let n=1;n<=25;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(1).layers.direct.text,/riding upon a swift cloud/);
+        assert.match(gr(1).layers.direct.text,/sits upon a light cloud/);
+        assert.doesNotMatch(gr(1).source_text,/Ὅρασις Αἰγύπτου/u);
+        assert.match(gr(5).layers.direct.text,/Egyptians will drink water/);
+        assert.match(gr(10).layers.direct.text,/making the beer/);
+        assert.match(mt(18).layers.direct.text,/City of Destruction/);
+        assert.match(gr(18).layers.direct.text,/City Asedek/);
+        assert.ok(gr(6).source_tokens.some(w=>w.surface==="συναγωγὴ"));
+        assert.ok(gr(18).source_tokens.some(w=>w.surface==="Αἰγύπτῳ"));
+        assert.match(mt(23).layers.direct.text,/Egyptians will worship with Assyria/);
+        assert.match(gr(23).layers.direct.text,/Egyptians will serve the Assyrians/);
+        assert.match(mt(25).layers.direct.text,/Egypt, my people.*Assyria, the work of my hands/);
+        assert.match(gr(25).layers.direct.text,/my people, those in Egypt and those among the Assyrians/);
+        assert.doesNotMatch(gr(25).layers.direct.text,/work of my hands/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
