@@ -12776,6 +12776,34 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(13).layers.direct.text,/the Lord will be for a name/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/56/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/56/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/56/"+n);
+        for (let n=1;n<=11;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(1).layers.direct.text,/my righteousness to be revealed/);
+        assert.match(gr(1).layers.direct.text,/my mercy to be revealed/);
+        assert.match(mt(5).layers.direct.text,/a monument and a name/);
+        const verse=gr(5);
+        assert.match(verse.layers.direct.text,/a renowned place/);
+        const source=verse.source_tokens.filter(t=>t.surface==="αὐτοῖς");
+        const words=verse.layers.direct.tokens.filter(t=>t.surface==="them");
+        assert.equal(source.length,2);
+        assert.equal(words.length,2);
+        for (const [i,w] of words.entries()) {
+            assert.ok(highlight(verse,w.id).has(source[i].components[0].id));
+            assert.ok(!highlight(verse,w.id).has(source[1-i].components[0].id));
+        }
+        assert.match(gr(6).layers.direct.text,/male servants and female servants/);
+        assert.deepEqual(mt(10).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["23va8","237Pb"]]);
+        assert.match(mt(10).layers.direct.text,/^They watched/);
+        assert.match(gr(10).layers.direct.text,/^See that they have all been blinded/);
+        assert.ok(gr(11).source_tokens.some(t=>t.surface==="πλησμοήν"));
+        const final=findMappingForMT(mt(12).id);
+        assert.equal(final.relation,"unmatched");
+        assert.deepEqual(final.lxx,[]);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

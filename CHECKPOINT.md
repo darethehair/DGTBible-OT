@@ -3406,3 +3406,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 13 WLC and 13 Swete records across 13 native correspondences. Kept Hebrew wine and milk versus Swete wine and fat, the reversed agency of the call to nations, rain and snow versus rain or snow, and peace versus instruction in joy. Preserved the two components of Swete’s second comparison in 55:8 with their own link, the exact 55:12 digital clapping form, and the one WLC written/oral reading in 55:13.
 - Next unfinished translation: **Isaiah 56:1**.
+
+### Isaiah 56 integrated
+
+- Separately reviewed 12 WLC and 11 Swete records across 12 native correspondences. Preserved righteousness versus mercy, monument and name versus renowned place, the Greek pair of male and female servants, and WLC 56:10 “they watched” with its oral “his watchmen” alternative. The final Hebrew verse is unmatched in Swete; no artificial mapping into Greek 57:1.
+- Next unfinished translation: **Isaiah 57:1**.
