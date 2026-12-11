@@ -3492,3 +3492,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately translated, occurrence-aligned and linguistically reviewed 31 WLC and 31 Swete native records in 30 correspondences. Swete 5:16 begins the harvest clause numbered 5:17 in Hebrew; both native verse boundaries are preserved in the 5:16–17 passage.
 - Retained all three written/oral Hebrew readings, the opposite commands about branches/supports, the two cases of orphan and widow/poor, and priests ruling at the prophets’ direction versus clapping their hands. Exact irregular Greek digital forms are retained with notes.
 - Next unfinished translation: **Jeremiah 6:1**.
+
+### Jeremiah 6 integrated
+
+- Separately translated, occurrence-aligned and linguistically reviewed 30 WLC and 30 Swete native verse records in 30 correspondences. Preserved both independent Swete glean commands, “no peace” versus “where is peace?”, rest versus purification, sweet cane versus cinnamon, and every WLC written/oral pair.
+- Added an exact grouped oral reading for WLC 6:29 with both original oral IDs and the unchanged written form. No earlier translation records were changed.
+- Next unfinished translation: **Jeremiah 7:1**.

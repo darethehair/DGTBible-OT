@@ -1937,6 +1937,19 @@ def import_mt_readings(cache, book, chapter, number):
                          components=components)
             readings.append(dict(display="ketiv", ketiv=reading_form(original), qere=group))
             continue
+        elif (book, chapter, number, original.get("id")) == ("Jer", 6, 29, "24qeA"):
+            # The exact single written form has two words in its oral reading.
+            oral = note.findall("./{*}rdg[@type='x-qere']/{*}w") if note is not None else []
+            if (original.text != "מ/אשת/ם" or note is None
+                    or note.findtext("./{*}catchWord") != original.text
+                    or [(w.get("id"), w.text) for w in oral] != [("243Hf", "מֵ/אֵ֖שׁ"), ("247G6", "תַּ֣ם")]):
+                raise ValueError("Unexpected WLC Jeremiah 6:29 grouped qere")
+            components = [reading_form(w) for w in oral]
+            group = dict(surface=" ".join(w["surface"] for w in components),
+                         upstream_id="243Hf", morphology=None, language="hbo",
+                         components=components)
+            readings.append(dict(display="ketiv", ketiv=reading_form(original), qere=group))
+            continue
         elif (book, chapter, number, original.get("id")) == ("1Chr", 9, 4, "1339a"):
             # The single joined written word has two explicitly attested oral words.
             oral = note.findall("./{*}rdg[@type='x-qere']/{*}w") if note is not None else []
