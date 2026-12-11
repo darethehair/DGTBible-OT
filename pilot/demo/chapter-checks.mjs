@@ -12156,6 +12156,34 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(20).source_tokens.some(t=>t.surface==="ἐπὶτες"));
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/33/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/33/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/33/"+n);
+        for (let n=1;n<=24;n++) if (![5,6,18,19].includes(n)) {
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        }
+        for (const n of [5,18]) {
+            const span=findMappingForMT(mt(n).id);
+            assert.equal(span.relation,"span");
+            assert.deepEqual(span.mt,[mt(n).id,mt(n+1).id]);
+            assert.deepEqual(span.lxx,[gr(n).id,gr(n+1).id]);
+        }
+        assert.match(gr(1).layers.direct.text,/moth upon a garment/);
+        assert.match(mt(6).layers.direct.text,/fear of Yahweh.*treasure/);
+        assert.match(gr(6).layers.direct.text,/treasuries of righteousness/);
+        assert.match(mt(9).layers.direct.text,/Sharon has become like a desert plain/);
+        assert.match(gr(9).layers.direct.text,/Sharon became marshes/);
+        assert.match(mt(14).layers.direct.text,/dwell with devouring fire/);
+        assert.match(gr(14).layers.direct.text,/announce to you that fire is burning/);
+        assert.match(mt(18).layers.direct.text,/counting the towers/);
+        assert.match(gr(18).layers.direct.text,/counting those being fed/);
+        assert.match(mt(22).layers.direct.text,/our judge.*our lawgiver.*our king/);
+        assert.match(gr(22).layers.direct.text,/our judge.*our ruler.*our king/);
+        assert.match(mt(24).layers.direct.text,/I am sick/);
+        assert.match(gr(24).layers.direct.text,/I am weary/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
