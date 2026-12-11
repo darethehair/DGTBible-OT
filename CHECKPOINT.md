@@ -3323,3 +3323,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed eight WLC and eight Swete records, all paired once. Retained the extended Greek message party and lists, the written and oral storage-word suffixes in Hebrew 39:2, the separate wording of the judgment, and Hezekiah’s different final responses.
 - Next unfinished translation: **Isaiah 40:1**.
+
+### Isaiah 40 integrated
+
+- Separately reviewed 31 WLC and 31 Swete records, paired once. Each comfort imperative links only to its own occurrence in both English layers.
+- Kept the independent wilderness clause boundaries, Greek priests and salvation wording, distinct grass and flower clauses, the spelling of Greek difficult readings, and the Hebrew fainting versus Greek hunger at the close.
+- Next unfinished translation: **Isaiah 41:1**.
