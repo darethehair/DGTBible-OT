@@ -3174,3 +3174,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed 32 WLC and 32 native Swete records in 32 one-to-one mappings. Preserved the two witnesses’ independent wording in the taunt against Babylon’s king, the oath or declaration about Assyria, and the oracle dated to the death of Ahaz.
 - Source-specific notes distinguish Sheol and the shades from Hades and the giants; the Hebrew shining one, son of dawn from Greek morning star rising at dawn; and the messengers of a nation from the kings of nations. No pinned source spelling is silently modernized.
 - Next unfinished translation: **Isaiah 15:1**.
+
+### Isaiah 15 integrated
+
+- Separately reviewed nine WLC and nine native Swete verses in nine one-to-one mappings. Kept the independent place names, the Hebrew disposal of possessions and Greek Arabs, and Hebrew lion versus Greek Ariel.
+- A precisely scoped Greek lexical-boundary guard joins the printed split Moabite name in 15:2; the verse notes distinguish the wording and the differing place-name readings.
+- Next unfinished translation: **Isaiah 16:1**.

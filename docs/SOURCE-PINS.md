@@ -251,3 +251,5 @@ The TEI has 66 chapters, but wrapper counting alone is not a native textual inve
 Swete Isaiah 11:16 retains the pinned leading printed `¹6` outside lexical tokenization; the version does not create a new verse or alignment target.
 
 Swete Isaiah 13:1 and 13:19 retain the pinned printed labels `¹` and `20` outside lexical tokenization. The visible mixed-script negative in 13:19 is left unchanged.
+
+Swete Isaiah 15:2 joins the exact digital split `Μωαβ.` + `είτιδος` as one lexical occurrence `Μωαβείτιδος`, preserving the pinned letters.
