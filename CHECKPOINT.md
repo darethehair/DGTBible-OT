@@ -3401,3 +3401,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 17 WLC and 17 Swete records across 17 native correspondences. Preserved the two witnesses’ contrasting comparisons, the Greek syntax crossing native 54:9–10, the WLC 54:16 alternate particle and the independently linked Greek pair “I created you.”
 - Next unfinished translation: **Isaiah 55:1**.
+
+### Isaiah 55 integrated
+
+- Separately reviewed 13 WLC and 13 Swete records across 13 native correspondences. Kept Hebrew wine and milk versus Swete wine and fat, the reversed agency of the call to nations, rain and snow versus rain or snow, and peace versus instruction in joy. Preserved the two components of Swete’s second comparison in 55:8 with their own link, the exact 55:12 digital clapping form, and the one WLC written/oral reading in 55:13.
+- Next unfinished translation: **Isaiah 56:1**.
