@@ -3371,3 +3371,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 22 WLC and 22 Swete records across 22 native correspondences. Preserved refined/sold, first and last/first and forever, and no peace/no rejoicing; kept the two nonlexical Swete signs and noted the ambiguous sender clause in each witness.
 - Next unfinished translation: **Isaiah 49:1**.
+
+### Isaiah 49 integrated
+
+- Separately reviewed 26 WLC and 25 Swete records across 25 native correspondences. Swete 49:12 contains the printed sign for 13, so WLC 49:12–13 correspond to that single Greek record. Preserved the three WLC alternate readings, Sinim versus the Persians, and the distinct pictures of Zion and her walls.
+- Next unfinished translation: **Isaiah 50:1**.
