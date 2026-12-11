@@ -11584,6 +11584,29 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(gr(13).layers.direct.text,/holy seed/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/7/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/7/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/7/"+n);
+        for (let n=1;n<=25;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(3).layers.direct.text,/Shear-jashub/);
+        assert.match(gr(3).layers.direct.text,/one left behind, Jasub/);
+        assert.match(mt(9).layers.direct.text,/not believe.*not stand firm/);
+        assert.match(gr(9).layers.direct.text,/not believe.*not understand/);
+        assert.match(mt(14).layers.direct.text,/young woman is pregnant.*she will call his name Immanuel/);
+        assert.match(gr(14).layers.direct.text,/virgin will conceive.*you will call his name Immanuel/);
+        for (const [row,form,english] of [[mt(14),"עלמה","woman"],[gr(14),"παρθενος","virgin"]]) {
+            const norm=s=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
+            const source=row.source_tokens.flatMap(w=>w.components).find(c=>norm(c.surface)===form);
+            const target=row.layers.direct.tokens.find(w=>w.surface===english);
+            assert.ok(highlight(row,target.id).has(source.id));
+        }
+        assert.match(mt(22).layers.direct.text,/eat curds.*eat curds and honey/);
+        assert.match(gr(22).layers.direct.text,/eat butter and honey/);
+        assert.match(gr(23).layers.direct.text,/shekels/);
+        assert.doesNotMatch(mt(23).layers.direct.text,/shekels/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
