@@ -12744,6 +12744,38 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/55/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/55/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/55/"+n);
+        for (let n=1;n<=13;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(1).layers.direct.text,/wine and milk/);
+        assert.match(gr(1).layers.direct.text,/wine and fat/);
+        assert.match(mt(5).layers.direct.text,/you will call a nation/);
+        assert.match(gr(5).layers.direct.text,/Nations which do not know you will call upon you/);
+        const verse=gr(8);
+        const halves=verse.source_tokens.filter(t=>["ὥστ","περ"].includes(t.surface));
+        const single=verse.source_tokens.find(t=>t.surface==="ὥσπερ");
+        const english=verse.layers.direct.tokens.filter(t=>t.surface==="like");
+        assert.deepEqual(halves.map(t=>t.surface),["ὥστ","περ"]);
+        assert.equal(english.length,2);
+        const [first,second]=english.map(t=>highlight(verse,t.id));
+        assert.ok(first.has(single.components[0].id));
+        assert.ok(!second.has(single.components[0].id));
+        for (const t of halves) {
+            assert.ok(second.has(t.components[0].id));
+            assert.ok(!first.has(t.components[0].id));
+        }
+        assert.match(mt(10).layers.direct.text,/rain and the snow/);
+        assert.match(gr(10).layers.direct.text,/rain or snow/);
+        assert.match(mt(12).layers.direct.text,/led in peace/);
+        assert.match(gr(12).layers.direct.text,/taught in joy/);
+        assert.ok(gr(12).source_tokens.some(t=>t.surface==="ἐπικροἰήσει"));
+        assert.deepEqual(mt(13).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["23wFK","23tZn"]]);
+        assert.match(mt(13).layers.direct.text,/it will be for Yahweh/);
+        assert.match(gr(13).layers.direct.text,/the Lord will be for a name/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
