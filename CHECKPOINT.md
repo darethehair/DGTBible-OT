@@ -3480,3 +3480,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately translated, occurrence-aligned and linguistically reviewed 25 WLC and 25 Swete native records in 25 correspondences. Preserved the independent subjects of return and defilement, Hebrew lover/Greek shepherd imagery, Hebrew rainfall and Greek stumbling block, all six written/oral pairs, the doubled “I saw” in Swete 3:8 and the different covenant-ark titles.
 - Excluded only the exact non-running OSHB yathir note in 3:5, retaining both forms, and joined the precisely divided Greek verb in 3:20 with all letters unchanged. No earlier translation records were changed.
 - Next unfinished translation: **Jeremiah 4:1**.
+
+### Jeremiah 4 integrated
+
+- Separately translated, occurrence-aligned and linguistically reviewed 31 WLC and 31 Swete native verse records in 31 correspondences. Preserved the Hebrew/Greek heart imagery, the differing sound of warning and behavior of birds, the four exact written/oral Hebrew pairs, the Hebrew Genesis echo versus Greek “nothing,” and killers versus the slain.
+- Guarded the exact 4:23 nonlexical mark and 4:31 word boundary without changing pinned source letters. No earlier chapter records were changed.
+- Next unfinished translation: **Jeremiah 5:1**.

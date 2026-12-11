@@ -320,3 +320,5 @@ Jeremiah retains the approved Westminster Leningrad Codex and Swete edition fami
 In Swete Jeremiah 1:2, the importer rejoins only the exact typographical division `Ἰ ωσεία`, retaining all letters. It leaves the pinned `ούδα` in 1:2 and `Χελκίουυ` in 1:1 intact and glosses them contextually. The marginal capital B in verse 1 is TEI apparatus, not a running word.
 
 Jeremiah 3:5 retains the exact written and oral readings while excluding the separate OSHB yathir explanation from the running Hebrew. In Swete 3:20 the precisely delimited digital division `ἡθέ. τησεν` is rejoined as `ἡθέτησεν`, retaining every letter; only the internal line-division mark and whitespace are removed.
+
+Swete Jeremiah 4:23 preserves the exact isolated initial `Ἐ` before `ἔβλεψα` as a nonlexical source mark rather than assigning it an invented gloss. In 4:31, the exact sequence `Σειών·ἐκλυθήσεται` is separated at its existing Greek punctuation; both words and the punctuation remain unchanged. No other letter or grammar anomaly is silently regularized.

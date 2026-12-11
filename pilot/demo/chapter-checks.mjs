@@ -13186,6 +13186,35 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(22).layers.direct.text,/we will be your servants/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Jer/4/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/4/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/4/"+n);
+        for (let n=1;n<=31;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        for (const [n,pairs] of [[5,[["24Lz7","24C5b"]]],[19,[["24ikx","245Xt"],["24abv","249XH"]]],
+            [30,[["24Bi2","24DdX"]]]]) {
+            assert.deepEqual(mt(n).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),pairs);
+        }
+        assert.match(mt(4).layers.direct.text,/foreskins of your hearts/);
+        assert.match(gr(4).layers.direct.text,/circumcise your hardness of heart/);
+        assert.match(mt(8).layers.direct.text,/from us/);
+        assert.match(gr(8).layers.direct.text,/from you/);
+        assert.match(mt(11).layers.direct.text,/not to winnow and not to cleanse/);
+        assert.match(gr(11).layers.direct.text,/spirit of wandering/);
+        assert.match(mt(23).layers.direct.text,/formlessness and emptiness/);
+        assert.match(gr(23).layers.direct.text,/nothing/);
+        const fragment=gr(23).source_tokens.find(t=>t.surface==="Ἐ");
+        assert.equal(fragment.kind,"punctuation");
+        assert.deepEqual(fragment.components,[]);
+        assert.ok(gr(23).edges.every(e=>!e.source_ids.includes(fragment.id)));
+        const v=gr(31);
+        assert.ok(v.source_tokens.some(t=>t.surface==="Σειών"));
+        assert.ok(v.source_tokens.some(t=>t.surface==="ἐκλυθήσεται"));
+        assert.match(v.source_text,/Σειών·/u);
+        assert.match(mt(31).layers.direct.text,/because of killers/);
+        assert.match(gr(31).layers.direct.text,/over the slain/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
