@@ -3334,3 +3334,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed both 29-record native inventories and all 29 correspondences. Kept distinct wording for the opening court scene, Abraham, not fearing or going astray, the paired forms at Hebrew 41:23, and the separate pictures of Zion and the idols.
 - Next unfinished translation: **Isaiah 42:1**.
+
+### Isaiah 42 integrated
+
+- Separately reviewed 25 WLC and 25 Swete records with 25 native correspondences. Preserved Jacob and Israel only where named, distinct servant imagery and response, written/oral readings in Hebrew 42:20 and 42:24, and Swete’s exact forms and different wording of the song and judgment.
+- Next unfinished translation: **Isaiah 43:1**.
