@@ -539,6 +539,14 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
                 or (groups[0].text or "").strip() or (groups[0][0].tail or "").strip()):
             raise ValueError("Unexpected Swete Isaiah 2:1 title line")
         text_elements.add("lg")
+    if (book, chapter, number, paragraph) == ("Isa", 38, 9, None):
+        groups = verse.findall("./{*}lg")
+        if (len(groups) != 1 or len(groups[0]) != 1 or list(groups[0][0])
+                or not groups[0][0].tag.endswith("}l")
+                or (groups[0][0].text or "").strip() != "τῆς μαλακίας αὐτοῦ."
+                or (groups[0].text or "").strip() or (groups[0][0].tail or "").strip()):
+            raise ValueError("Unexpected Swete Isaiah 38:9 title line")
+        text_elements.add("lg")
     if any(child.tag.rsplit("}", 1)[-1] not in text_elements | allowed_markers | {"lb", "pb", "note", "milestone"} for child in verse):
         raise ValueError(f"Unexpected {book} {chapter}:{number} TEI markup")
     fragments = [verse.text or ""]

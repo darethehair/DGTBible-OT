@@ -3312,3 +3312,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed 38 WLC and 36 Swete records in 36 native correspondences. Greek 37:10 and 37:14 carry internal printed numerals, visible without lexical links; Hebrew 10–11 and 14–15 retain both numbered labels in the grouped correspondences.
 - Retained both written and oral forms at Hebrew 37:30, and the differences in the letter and prayer, the waters and bridge, the year-by-year food, and the account of the escape to Ararat or Armenia.
 - Next unfinished translation: **Isaiah 38:1**.
+
+### Isaiah 38 integrated
+
+- Separately reviewed 22 WLC and 21 Swete records in 21 native correspondences. Swete 38:9 preserves the full title, including its nested last line. Swete 38:16 is grouped against Hebrew 38:16–17 without inventing a Greek verse 17.
+- Preserved the independent wording of the steps and sign, the writing/prayer heading, the difficult images in the song, the two placements of the sins, and the differing form of the closing instructions and question.
+- Next unfinished translation: **Isaiah 39:1**.
