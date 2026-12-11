@@ -3468,3 +3468,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately translated, occurrence-aligned and linguistically reviewed 19 WLC and 19 Swete verse records with 19 native correspondences. The Hebrew heading gives Jeremiah’s words; Swete gives God’s word. Preserved the different father’s names for Josiah, the WLC written/oral 1:5, Hebrew almond/watching wordplay, and the absence of the Hebrew iron pillar and priests from the Greek 1:18.
 - Pinned the same WLC and Swete editions used for Isaiah. An exact importer guard rejoins a typographical division in Swete’s Josiah in 1:2, without adding or deleting letters. Preserved and documented source spellings in 1:1–2. No earlier chapter records were changed.
 - Next unfinished translation: **Jeremiah 2:1**.
+
+### Jeremiah 2 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 37 WLC and 34 Swete native records in 33 correspondences. Exact spans: WLC 2:1–2 = Swete 2:2; WLC 2:5–6 = Swete 2:5; 2:16–17 has shifted material across both sources’ own boundaries; WLC 2:36–37 = Swete 2:36. No Greek verse label was manufactured.
+- Preserved all seven written/oral Hebrew pairs, orchard land versus Carmel, two Hebrew cistern occurrences versus one Greek cistern noun, the distinct yoke-breaking subjects, and distinct references to Baal and the animal imagery. Retained exact pinned unusual Swete spellings with translation notes.
+- Next unfinished translation: **Jeremiah 3:1**.
