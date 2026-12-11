@@ -3186,3 +3186,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed 14 WLC and 14 Swete native verse records in 14 one-to-one mappings. Preserved the distinctions in the refuge commands, the throne in David’s tent, the harvest lament, and the remnant prediction.
 - WLC 16:3 exposes the written plural and oral feminine singular. Four exact Swete lexical-boundary safeguards preserve the pinned letters and are covered by regressions.
 - Next unfinished translation: **Isaiah 17:1**.
+
+### Isaiah 17 integrated
+
+- Separately reviewed fourteen WLC and fourteen native Swete records in fourteen one-to-one mappings. Kept the independent images of harvest and olive gleaning, the different names in the abandoned-cities passage, and the Hebrew terror versus Greek mourning.
+- Swete’s unnumbered heading is preserved in the first verse’s study notes, outside numbered text and links. The precise split in Greek 17:9 is joined without replacing lexical letters.
+- Next unfinished translation: **Isaiah 18:1**.

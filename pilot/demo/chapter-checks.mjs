@@ -11794,6 +11794,23 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(!gr(11).source_tokens.some(w=>w.surface==="καὶτὰ"));
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/17/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/17/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/17/"+n);
+        for (let n=1;n<=14;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(1).layers.direct.text,/oracle concerning Damascus/);
+        assert.doesNotMatch(gr(1).source_text,/Τὸ ῥῆμα/u);
+        assert.match(mt(2).layers.direct.text,/cities of Aroer/);
+        assert.match(mt(7).layers.direct.text,/look toward his Maker/);
+        assert.match(gr(7).layers.direct.text,/will trust in the one who made him/);
+        assert.match(mt(8).layers.direct.text,/Asherah poles.*incense altars/);
+        assert.match(gr(8).layers.direct.text,/trees.*abominations/);
+        assert.ok(gr(9).source_tokens.some(t=>t.kind==="word"&&t.surface==="κατέλιπον"));
+        assert.match(mt(14).layers.direct.text,/terror/);
+        assert.match(gr(14).layers.direct.text,/mourning/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
