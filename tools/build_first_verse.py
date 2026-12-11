@@ -884,6 +884,9 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             # Keep the alternate printed chapter label, not part of the verb.
             words.append((None, None, [(" (¹)", None, None)], None))
             chunk = "Εἰοῆλθον"
+        if (book, chapter, number, paragraph, chunk) == ("Isa", 11, 16, None, "¹6"):
+            words.append((None, None, [("¹6", None, None)], None))
+            continue
         if (book, chapter, number, paragraph, chunk) == ("Isa", 9, 9, None, "10"):
             # Printed verse marker, kept at its pinned location without creating a separate record.
             words.append((None, None, [(" 10", None, None)], None))

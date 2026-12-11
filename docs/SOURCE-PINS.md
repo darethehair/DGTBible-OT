@@ -247,3 +247,5 @@ The TEI has 66 chapters, but wrapper counting alone is not a native textual inve
 - Swete Isaiah 9:9 includes a printed 10 before the bricks stanza. It stays at its native location as a nonlexical marker; the pinned file has no standalone 9:10 wrapper. Apparatus readings in 9:6 are not running text. WLC 9:5–6 exclude two exact editorial annotations without changing their running words; 9:2 and 9:6 export paired readings.
 
 - Isaiah 10:12 splits the two jammed Greek preposition/article pairs under an exact guard, and 10:13 joins the exact split reporting verb εἶπ εν. This changes neither lexical letters nor native numbering. WLC 10:6, 10:13 and 10:32 export their written/oral readings.
+
+Swete Isaiah 11:16 retains the pinned leading printed `¹6` outside lexical tokenization; the version does not create a new verse or alignment target.

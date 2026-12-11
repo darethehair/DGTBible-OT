@@ -3150,3 +3150,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed 34 WLC and 34 Swete native verse records in 34 one-to-one mappings. Preserved the language of unjust decrees, Hebrew sending the Assyrian versus Greek sending anger, contrasts in the city lists, the remainder of Jacob, and the Hebrew oil versus Greek shoulders in the yoke passage.
 - Three WLC written/oral pairs are exported. Exact source guards separate two jammed Greek forms in 10:12 and join the reporting verb in 10:13; other unusual spelled forms stay unchanged and have contextual notes.
 - Next unfinished translation: **Isaiah 11:1**.
+
+### Isaiah 11 integrated
+
+- Separately reviewed 16 WLC and 16 Swete native verse records in 16 one-to-one mappings. Preserved shoot/stump versus rod/root/flower, the fear and piety clauses, differences in the animal and country lists, and the distinct Hebrew and Greek remnant passages.
+- The exact printed marker in native Greek 11:16 is retained as nonlexical punctuation, not an English alignment target. Textual and linguistic observations are available in the verse notes.
+- Next unfinished translation: **Isaiah 12:1**.
