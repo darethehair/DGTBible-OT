@@ -1,0 +1,4 @@
+# Isaiah 3 interrupted draft
+Base is 7ffdf631cd714638ee2e6c79655a780c41a20f73.
+The standalone canonical-format working rows for verses 1–11 in both pinned traditions are saved as pilot/isaiah-3-authoring-1-11.json. This is a draft branch only; no chapter completion is claimed. Next unfinished Isaiah 3:12. The final 26+26 native chapter needs one separate linguistic review, complete preflight, targeted regressions, full verification, and main/preview confirmation. In the accompanying local workspace, isaiah-3.py restores the actual expanded rows and isaiah-3-source-guards.py is already applied. Do not copy the partial filename into a final batch or promote this draft branch as-is.
+The exact Greek 3:18 source guard joins the split μηνίσ κους; do not change other anomalous spellings away from the pin. Keep Hebrew and Greek words, meaning, and native numbers independent.

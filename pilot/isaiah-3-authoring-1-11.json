@@ -1,0 +1,1099 @@
+{
+  "1": {
+    "mt": {
+      "literal": "for|look|the|Master|Yahweh|of hosts|is removing|from|Jerusalem|and|from|Judah|support|and|a stay|every|support of|bread|and|every|support of|water",
+      "direct": "1:For|2:look|,|3:the|4:Master|,|5:Yahweh|6:of hosts|,|7:is removing|8:from|9:Jerusalem|10:and|11:from|12:Judah|13:support|14:and|15:a stay|:|16:every|17:support of|18:bread|19:and|20:every|21:support of|22:water|,",
+      "omit": {},
+      "transliteration": "kî|hinnēh|hā|ʾāḏôn|YHWH|ṣəḇāʾôṯ|mēsîr|mi|yrûšālayim|û|mi|yəhûḏāh|mašʿēn|û|mašʿēnâ|kol|mišʿan|leḥem|wə|ḵol|mišʿan|māyim"
+    },
+    "lxx": {
+      "literal": "look|indeed|the|Master|Lord|Sabaoth|will remove|from|Jerusalem|and|from|the|Judea|a strong man|and|a strong woman|strength|of bread|and|strength|of water",
+      "direct": "1:Look|,|2:indeed|,|3:the|4:Master|,|5:the Lord|6:Sabaoth|,|7:will remove|8:from|9:Jerusalem|10:and|11:from|12,13:Judea|14:a strong man|15:and|16:a strong woman|,|17:strength|18:of bread|19:and|20:strength|21:of water|,",
+      "omit": {},
+      "transliteration": "Idou|dē|ho|despotēs|Kyrios|sabaōth|aphelei|apo|Ierousalēm|kai|apo|tēs|Ioudaias|ischyonta|kai|ischyousan|ischyn|artou|kai|ischyn|hydatos",
+      "morphology": [
+        [
+          "ἰδού",
+          "PRT"
+        ],
+        [
+          "δή",
+          "PARTICLE"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "δεσπότης",
+          "N-NSM"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "σαβαώθ",
+          "N.INDECL"
+        ],
+        [
+          "ἀφαιρέω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "Ἰερουσαλήμ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "Ἰουδαία",
+          "N.GEN.SG.F"
+        ],
+        [
+          "ἰσχύω",
+          "V-PAP-ASM"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἰσχύω",
+          "V-PAP-ASF"
+        ],
+        [
+          "ἰσχύς",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἄρτος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἰσχύς",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὕδωρ",
+          "N.GEN.SG.N"
+        ]
+      ],
+      "notes": [
+        "Greek makes the first pair a strong man and a strong woman; Hebrew has masculine and feminine nouns for support."
+      ],
+      "source_ref": [
+        3,
+        1,
+        null
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "a mighty man|and|a man of|war|a judge|and|a prophet|and|a diviner|and|an elder",
+      "direct": "1:A mighty man|2:and|3:a man of|4:war|,|5:a judge|6:and|7:a prophet|8:and|9:a diviner|10:and|11:an elder|,",
+      "omit": {},
+      "transliteration": "gibbôr|wə|ʾîš|milḥāmā|šôp̄ēṭ|wə|nāḇîʾ|wə|qōsēm|wə|zāqēn"
+    },
+    "lxx": {
+      "literal": "a giant|and|a strong man|and|a man|of war|and|a judge|and|a prophet|and|a conjecturer|and|an elder",
+      "direct": "1:A giant|2:and|3:a strong man|4:and|5:a man|6:of war|7:and|8:a judge|9:and|10:a prophet|11:and|12:a conjecturer|13:and|14:an elder|,",
+      "omit": {},
+      "transliteration": "giganta|kai|ischyonta|kai|anthrōpon|polemistēn|kai|dikastēn|kai|prophētēn|kai|stochastēn|kai|presbyteron",
+      "morphology": [
+        [
+          "γίγας",
+          "N-ASM"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἰσχύω",
+          "V-PAP-ASM"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "πολεμιστής",
+          "N.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "δικαστής",
+          "N.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "προφήτης",
+          "N.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "στοχαστής",
+          "N-ASM"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πρεσβύτερος",
+          "ADJ.ACC.SG.M"
+        ]
+      ],
+      "notes": [
+        "Greek lists a giant and a strong man before the man of war. Hebrew lacks the added distinction; Greek also uses a word for a conjecturer where Hebrew names a diviner."
+      ],
+      "source_ref": [
+        3,
+        2,
+        null
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "a captain of|fifty|and|lifted up of|face|and|a counselor|and|one wise in|crafts|and|one skilled in|whispered charms",
+      "direct": "1:A captain of|2:fifty|3:and|4,5:a man of standing|6:and|7:a counselor|8:and|9:one wise in|10:crafts|11:and|12:one skilled in|13:whispered charms|.",
+      "omit": {},
+      "transliteration": "śar|ḥămiššîm|û|nəśûʾ|p̄ānîm|wə|yôʿēṣ|wa|ḥăḵam|ḥărāšîm|û|nəḇôn|lāḥaš"
+    },
+    "lxx": {
+      "literal": "and|a captain of fifty|and|a remarkable|counselor|and|a wise|master craftsman|and|a discerning|listener",
+      "direct": "1:And|2:a captain of fifty|3:and|4:a remarkable|5:counselor|6:and|7:a wise|8:master craftsman|9:and|10:a discerning|11:listener|.",
+      "omit": {},
+      "transliteration": "kai|pentēkontarchon|kai|thaumaston|symboulon|kai|sophon|architektona|kai|syneton|akroatēn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πεντηκόνταρχος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "θαυμαστός",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "σύμβουλος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "σοφός",
+          "ADJ.ACC.SG.M"
+        ],
+        [
+          "ἀρχιτέκτων",
+          "N-ASM"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "συνετός",
+          "ADJ.ACC.SG.M"
+        ],
+        [
+          "ἀκροατής",
+          "N-ASM"
+        ]
+      ],
+      "notes": [
+        "Hebrew includes a person of standing and a specialist in whispered charms. Greek describes a remarkable counselor and ends with a discerning listener."
+      ],
+      "source_ref": [
+        3,
+        3,
+        null
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "literal": "and|I will appoint|boys|rulers|their|and|capricious ones|will rule|over|them",
+      "direct": "1:And|2:I will appoint|3:boys|+:as~Supplied for English syntax|5:their|4:rulers|,|6:and|7:capricious ones|8:will rule|9:over|10:them|.",
+      "omit": {},
+      "transliteration": "wə|nāṯattî|neʿārîm|śārê|hem|wə|taʿălûlîm|yimšəlû|ḇā|m",
+      "notes": [
+        "Hebrew taʿălûlîm may describe capricious people or caprices personified; Greek names mockers."
+      ]
+    },
+    "lxx": {
+      "literal": "and|I will appoint|young men|rulers|their|and|mockers|will rule|over them",
+      "direct": "1:And|2:I will appoint|3:young men|+:as~Supplied for English syntax|5:their|4:rulers|,|6:and|7:mockers|8:will rule|9:over them|.",
+      "omit": {},
+      "transliteration": "kai|epistēsō|neaniskous|archontas|autōn|kai|empaiktai|kyrieusousin|autōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐφίστημι",
+          "V.FUT.ACT.IND.1SG"
+        ],
+        [
+          "νεανίσκος",
+          "N.ACC.PL.M"
+        ],
+        [
+          "ἄρχων",
+          "N.ACC.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐμπαίκτης",
+          "N-NPM"
+        ],
+        [
+          "κυριεύω",
+          "V.FUT.ACT.IND.3PL"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ]
+      ],
+      "source_ref": [
+        3,
+        4,
+        null
+      ]
+    }
+  },
+  "5": {
+    "mt": {
+      "literal": "and|will be oppressed|the|people|a man|by|a man|and|a man|by|neighbor|his|will act insolently|the|youth|against the|elder|and|the|despised one|against the|honored one",
+      "direct": "1:And|3:the|4:people|2:will be oppressed|,|5:each man|6:by|7:another|8:and|9:each man|10:by|12:his|11:neighbor|.|14:The|15:youth|13:will act insolently|16:against the|17:elder|,|18:and|19:the|20:despised one|21:against the|22:honored one|.",
+      "omit": {},
+      "transliteration": "wə|niggaś|hā|ʿām|ʾîš|bə|ʾîš|wə|ʾîš|bə|rēʿē|hû|yirhăḇû|ha|nnaʿar|ba|zāqēn|wə|ha|niqleh|ba|nniḵbāḏ"
+    },
+    "lxx": {
+      "literal": "and|will fall upon one another|the|people|a man|against|a man|and|a man|against|the|neighbor|his|will clash|the|child|against|the|elder|the|dishonored one|against|the|honored one",
+      "direct": "1:And|3:the|4:people|2:will fall upon one another|,|5:one man|6:against|7:another|8:and|9:a man|10:against|11,13:his|12:neighbor|.|15:The|16:child|14:will clash|17:against|18:the|19:elder|,|20:the|21:dishonored one|22:against|23:the|24:honored one|.",
+      "omit": {},
+      "transliteration": "kai|sympeseitai|ho|laos|anthrōpos|pros|anthrōpon|kai|anthrōpos|pros|ton|plēsion|autou|proskopsei|to|paidion|pros|ton|presbytēn|ho|atimos|pros|ton|entimou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "συμπίπτω",
+          "V-FMI-3S"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "λαός",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "πλησίον",
+          "N.ACC.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "προσκόπτω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "παιδίον",
+          "N.NOM.SG.N"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "πρεσβύτης",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "ἄτιμος",
+          "A-NSM"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "ἔντιμος",
+          "A-ASM"
+        ]
+      ],
+      "notes": [
+        "The pin prints ἔντιμου where the preceding article and construction call for the accusative “honored one”; the exact form remains in the source."
+      ],
+      "source_ref": [
+        3,
+        5,
+        null
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "literal": "for|will seize|a man|by|brother|his|the household of|father|his|a garment|to|you|a leader|you will be|for|us|and|the|ruin|the|this|under|hand|your",
+      "direct": "1:For|3:a man|2:will seize|4,6:his|5:brother|+:in~Supplied for English syntax|7:the household of|9:his|8:father|,|+:saying~Supplied for English syntax|11,12:You have|10:a garment|;|14:be|15:for|16:us|13:a leader|,|17:and|20,21:let this|18,19:ruin|+:be~Supplied for English syntax|22:under|24:your|23:hand|.",
+      "omit": {},
+      "transliteration": "kî|yitpōś|ʾîš|bə|ʾāḥî|w|bêṯ|ʾāḇî|w|śimlāh|lə|ḵā|qāṣîn|tihye|llā|nū|wə|ha|maḵšēlâ|ha|zzōʾṯ|taḥaṯ|yāḏe|ḵā"
+    },
+    "lxx": {
+      "literal": "for|will take hold|a man|of the|brother|his|or|of the|relative|of the|father|his|saying|a garment|you have|a leader|our|become|and|the|food|the|mine|under|you|let it be",
+      "direct": "1:For|3:a man|2:will take hold|4,6:of his|5:brother|7:or|8:of the|9:relative|10,12:of his|11:father|,|13:saying|:|15:You have|14:a garment|;|18:become|17:our|16:a leader|,|19:and|26:let|20,22,23:my|21:food|26:be|24:under|25:you|.",
+      "omit": {},
+      "transliteration": "hoti|epilēmpsetai|anthrōpos|tou|adelphou|autou|ē|tou|oikeiou|tou|patros|autou|legōn|Himation|echeis|archēgos|hēmōn|genou|kai|to|brōma|to|emon|hypo|se|estō",
+      "morphology": [
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ἐπιλαμβάνομαι",
+          "V-FMI-3S"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ἀδελφός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οἰκεῖος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "πατήρ",
+          "N.GEN.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ],
+        [
+          "ἱμάτιον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ἔχω",
+          "V.PRES.ACT.IND.2SG"
+        ],
+        [
+          "ἀρχηγός",
+          "N-NSM"
+        ],
+        [
+          "ἡμεῖς",
+          "PRON.GEN.PL.1"
+        ],
+        [
+          "γίνομαι",
+          "V-2AMM-2S"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "βρῶμα",
+          "N.NOM.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ἐμός",
+          "POSS.NOM.SG.N"
+        ],
+        [
+          "ὑπό",
+          "PREP"
+        ],
+        [
+          "σύ",
+          "PRON.ACC.SG.2"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IMP.3SG"
+        ]
+      ],
+      "notes": [
+        "Swete says “my food” under your charge. Hebrew says “this ruin” under your hand."
+      ],
+      "source_ref": [
+        3,
+        6,
+        null
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "literal": "he will lift up|on the|day|that|one|to|say|not|I will be|one who binds up|and|in|house|my|there is not|bread|and|there is not|a garment|not|you shall set|me|a leader of|people",
+      "direct": "2:On|3,4,5:that day|1:he will raise his voice|6:to|7:say|:|9:I will|8:not|9:be|10:one who binds wounds|,|11:and|12:in|14:my|13:house|15:there is no|16:bread|17:and|18:no|19:a garment|.|21:Do|20:not|21:set|22:me|+:as~Supplied for English syntax|23:a leader of|24:people|.",
+      "omit": {},
+      "transliteration": "yiśśāʾ|ḇa|yyôm|ha|hûʾ|lē|ʾmōr|lōʾ|ʾehyeh|ḥōḇēš|û|ḇə|ḇêṯî|y|ʾên|leḥem|wə|ʾên|śimlāh|lōʾ|təśîmû|nî|qəṣîn|ʿām"
+    },
+    "lxx": {
+      "literal": "and|answering|he will say|on|the|day|that|not|I will be|your|leader|not|for|there is|in|the|house|my|bread|nor|a garment|not|I will be|leader|of the|people|this",
+      "direct": "1:And|4:on|5,7:that|6:day|2:he will answer|3:he will say|:|9:I will|8:not|9:be|10:your|11:leader|,|13:for|14:there is|12:no|19:bread|20:nor|21:a garment|15:in|16,18:my|17:house|.|23:I will|22:not|23:be|24:leader|25,27:of this|26:people|.",
+      "omit": {},
+      "transliteration": "kai|apokritheis|erei|en|tēi|hēmerai|ekeinēi|Ouk|esomai|sou|archēgos|ou|gar|estin|en|tōi|oikōi|mou|artos|oude|himation|ouk|esomai|archēgos|tou|laou|toutou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀποκρίνομαι",
+          "V.AOR.PASS.PTCP.NOM.SG.M"
+        ],
+        [
+          "λέγω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "ἡμέρα",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ἐκεῖνος",
+          "DEM.DAT.SG.F"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.1SG"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἀρχηγός",
+          "N-NSM"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "γάρ",
+          "CONJ"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "οἶκος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ἄρτος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "οὐδέ",
+          "CONJ"
+        ],
+        [
+          "ἱμάτιον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.1SG"
+        ],
+        [
+          "ἀρχηγός",
+          "N-NSM"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "λαός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "οὗτος",
+          "DEM.GEN.SG.N"
+        ]
+      ],
+      "notes": [
+        "The Hebrew refusal uses a figure of binding up wounds. Swete has the straightforward “I will not be your leader.”"
+      ],
+      "source_ref": [
+        3,
+        7,
+        null
+      ]
+    }
+  },
+  "8": {
+    "mt": {
+      "literal": "for|has stumbled|Jerusalem|and|Judah|has fallen|because|tongue|their|and|deeds|their|against|Yahweh|to|defy|the eyes of|glory|his",
+      "direct": "1:For|3:Jerusalem|2:has stumbled|4:and|5:Judah|6:has fallen|,|7:because|9:their|8:tongue|10:and|12:their|11:deeds|+:are~Supplied for English syntax|13:against|14:Yahweh|,|15:to|16:defy|17:the eyes of|19:his|18:glory|.",
+      "omit": {},
+      "transliteration": "kî|ḵāšəlâ|yərûšālayim|wi|yəhûḏāh|nāp̄al|kî|ləšônā|m|û|maʿaləlê|hem|ʾel|YHWH|la|mərôṯ|ʿênê|ḵəḇôḏ|ô"
+    },
+    "lxx": {
+      "literal": "for|has given way|Jerusalem|and|the|Judea|has collapsed|and|the|tongues|their|with|lawlessness|the things|that concern|the Lord|disobeying|because|now|has been humbled|the|glory|their",
+      "direct": "1:For|3:Jerusalem|2:has given way|4:and|5,6:Judea|7:has collapsed|,|8:and|9,11:their|10:tongues|+:are~Supplied for English syntax|12:full of|13:lawlessness|,|17:disobeying|14:the things|15:that concern|16:the Lord|,|18:because|19:now|21,23:their|22:glory|20:has been humbled|.",
+      "omit": {},
+      "transliteration": "hoti|aneitai|Ierousalēm|kai|hē|Ioudaia|sympeptoiken|kai|hai|glōssai|autōn|meta|anomias|ta|pros|Kyrion|apeithountes|dioti|nyn|etapeinōthē|hē|doxa|autōn",
+      "morphology": [
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ἀνίημι",
+          "V-RMI-3S"
+        ],
+        [
+          "Ἰερουσαλήμ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "Ἰουδαία",
+          "N.PROPER.DAT.SG.F"
+        ],
+        [
+          "συμπίπτω",
+          "V-RAI-3S"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.F"
+        ],
+        [
+          "γλῶσσα",
+          "N.NOM.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "μετά",
+          "PREP"
+        ],
+        [
+          "ἀνομία",
+          "N.ACC.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "κύριος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἀπειθέω",
+          "V.PRES.ACT.PTCP.NOM.PL.M"
+        ],
+        [
+          "διότι",
+          "CONJ"
+        ],
+        [
+          "νῦν",
+          "ADV"
+        ],
+        [
+          "ταπεινόω",
+          "V.AOR.PASS.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "δόξα",
+          "N.NOM.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ]
+      ],
+      "notes": [
+        "Greek closes with their glory being brought low; Hebrew mentions the eyes of Yahweh’s glory instead."
+      ],
+      "source_ref": [
+        3,
+        8,
+        null
+      ]
+    }
+  },
+  "9": {
+    "mt": {
+      "literal": "the look of|faces|their|testifies|against|them|and|sin|their|like|Sodom|they declare|not|they conceal|woe|to|soul|their|for|they brought|on|themselves|evil",
+      "direct": "1:The look on|3:their|2:faces|4:testifies|5:against|6:them|,|7:and|12:they declare|9:their|8:sin|10:like|11:Sodom|;|14:they do|13:not|14:conceal it|.|15:Woe|16:to|18:their|17:soul|,|19:for|20:they brought|23:evil|21:on|22:themselves|.",
+      "omit": {},
+      "transliteration": "hakkāraṯ|pənê|hem|ʿānəṯāh|bā|m|wə|ḥaṭṭāʾṯā|m|ki|səḏōm|higgîḏû|lōʾ|ḵiḥēḏû|ʾôy|lə|nap̄šā|m|kî|ḡāməlû|lā|hem|rāʿāh"
+    },
+    "lxx": {
+      "literal": "and|the|shame|of the|face|their|stood against|them|the|but|sin|their|like|of Sodom|they announced|and|they revealed|woe|to the|soul|their|because|they have planned|a plan|evil|against|themselves",
+      "direct": "1:And|2:the|3:shame|4:of|6:their|5:face|7:stood against|8:them|;|10:but|15:they announced|16:and|17:they revealed|9,12:their|11:sin|13:like|14:like Sodom’s|.|18:Woe|19:to|21:their|20:soul|,|22:because|23:they have planned|25:an evil|24:plan|26:against|27:themselves|.",
+      "omit": {},
+      "transliteration": "kai|hē|aischynē|tou|prosōpou|autōn|antestē|autois|tēn|de|hamartian|autōn|hōs|Sodomōn|anēngeilan|kai|enephanisan|ouai|tēi|psychēi|autōn|dioti|bebouleuntai|boulēn|ponēran|kathʼ|heautōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "αἰσχύνη",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.N"
+        ],
+        [
+          "πρόσωπον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ἀνθίστημι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "ἁμαρτία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "Σοδόμων",
+          "PROPN"
+        ],
+        [
+          "ἀναγγέλλω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐμφανίζω",
+          "V-AAI-3P"
+        ],
+        [
+          "οὐαί",
+          "INTJ"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "ψυχή",
+          "N.DAT.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "διότι",
+          "CONJ"
+        ],
+        [
+          "βουλεύω",
+          "V-RMI-3P"
+        ],
+        [
+          "βουλή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "πονηρός",
+          "ADJ.ACC.SG.F"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "ἑαυτοῦ",
+          "F-GPM"
+        ]
+      ],
+      "notes": [
+        "Hebrew speaks of evil brought on themselves. Greek speaks of an evil plan they devised against themselves and continues that plan in the following verse."
+      ],
+      "source_ref": [
+        3,
+        9,
+        null
+      ]
+    }
+  },
+  "10": {
+    "mt": {
+      "literal": "say|of the righteous|that|good|for|the fruit of|deeds|their|they will eat",
+      "direct": "1:Say|2:of the righteous|3:that|+:it is~Supplied for English syntax|4:good|+:well for him~The Hebrew leaves the beneficiary implicit|,|5:for|9:they will eat|6:the fruit of|8:their|7:deeds|.",
+      "omit": {},
+      "transliteration": "ʾimrû|ṣaddîq|kî|ṭôḇ|kî|p̄ərî|maʿaləlê|hem|yōʾḵēlû",
+      "notes": [
+        "Hebrew describes good for the righteous. Swete instead gives the opponents' speech proposing to bind the righteous person."
+      ]
+    },
+    "lxx": {
+      "literal": "saying|let us bind|the|righteous one|because|troublesome|to us|he is|therefore|the|produce|of the|works|their|they will eat",
+      "direct": "1:Saying|,|2:Let us bind|3:the|4:righteous one|,|5:because|8:he is|6:troublesome|7:to us|.|9:Therefore|15:they will eat|10:the|11:produce|12:of|14:their|13:works|.",
+      "omit": {},
+      "transliteration": "eipontes|Dēsōmen|ton|dikaion|hoti|dyschrēstos|hēmin|estin|toinyn|ta|genēmata|tōn|ergōn|autōn|phagontai",
+      "morphology": [
+        [
+          "λέγω",
+          "V-2AAP-NPM"
+        ],
+        [
+          "δέω",
+          "V-AAS-1P"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "δίκαιος",
+          "ADJ.ACC.SG.M"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "δύσχρηστος",
+          "A-NSM"
+        ],
+        [
+          "ἡμεῖς",
+          "PRON.DAT.PL"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "τοίνυν",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "γένημα",
+          "N-APN"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.N"
+        ],
+        [
+          "ἔργον",
+          "N.GEN.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "ἐσθίω",
+          "V.FUT.MID.IND.3PL"
+        ]
+      ],
+      "source_ref": [
+        3,
+        10,
+        null
+      ]
+    }
+  },
+  "11": {
+    "mt": {
+      "literal": "woe|to|a wicked one|evil|for|the recompense of|hands|his|will be done|to|him",
+      "direct": "1:Woe|2:to|3:a wicked one|!|4:Disaster|+:awaits him~Supplied for English syntax|,|5:for|6:the recompense of|8:his|7:hands|9:will be done|10:to|11:him|.",
+      "omit": {},
+      "transliteration": "ʾôy|lə|rāšāʿ|rāʿ|kî|ḡəmûl|yāḏāy|w|yēʿāśeh|ll|ô"
+    },
+    "lxx": {
+      "literal": "woe|to the|lawless one|evil things|according to|the|works|of the|hands|his|will happen|to him",
+      "direct": "1:Woe|2:to the|3:lawless one|!|4:Evil things|11:will happen|12:to him|5:according to|6:the|7:works|8:of|10:his|9:hands|.",
+      "omit": {},
+      "transliteration": "ouai|tōi|anomōi|ponēra|kata|ta|erga|tōn|cheirōn|autou|symbēsetai|autōi",
+      "morphology": [
+        [
+          "οὐαί",
+          "INTJ"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "ἄνομος",
+          "ADJ.DAT.SG.M"
+        ],
+        [
+          "πονηρός",
+          "A-NPN"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἔργον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.F"
+        ],
+        [
+          "χείρ",
+          "N.GEN.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "συμβαίνω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.M"
+        ]
+      ],
+      "source_ref": [
+        3,
+        11,
+        null
+      ]
+    }
+  }
+}

@@ -835,6 +835,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         if text.count("ἔ θνη") != 1:
             raise ValueError("Unexpected divided nation token in Swete Isaiah 2:3")
         text = text.replace("ἔ θνη", "ἔθνη")
+    if (book, chapter, number, paragraph) == ("Isa", 3, 18, None):
+        if text.count("μηνίσ κους") != 1:
+            raise ValueError("Unexpected divided crescent ornament in Swete Isaiah 3:18")
+        text = text.replace("μηνίσ κους", "μηνίσκους")
     chunks = text.split()
     if (book, chapter, number, paragraph) == ("Prov", 22, 17, None):
         # The pinned section siglum sits immediately before the article.
