@@ -13118,6 +13118,43 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(gr(18).layers.direct.text,/pillar|priest/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Jer/2/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/2/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/2/"+n);
+        for (const [n, end, greekNumbers] of [[1,2,[2]],[5,6,[5]],[16,17,[16,17]],[36,37,[36]]]) {
+            const row=findMappingForMT(mt(n).id);
+            assert.equal(row.relation,"span");
+            assert.deepEqual(row.mt,[mt(n).id,mt(end).id]);
+            assert.deepEqual(row.lxx,greekNumbers.map(g=>gr(g).id));
+            assert.equal(row,findMappingForMT(mt(end).id));
+        }
+        for (const n of [1,6,37]) assert.equal(gr(n),undefined);
+        assert.match(mt(2).layers.direct.text,/wilderness in a land not sown/);
+        assert.match(gr(2).layers.direct.text,/Holy One of Israel/);
+        assert.match(mt(7).layers.direct.text,/land of orchards/);
+        assert.match(gr(7).layers.direct.text,/Carmel/);
+        for (const [n,k,q] of [[15,"24idA","24Z4D"],[16,"24gcK","24p7s"],[20,"24irW","24x72"],
+            [24,"24CqN","24Cpt"],[25,"24ifL","24LZU"],[27,"24yXK","24hDf"],[33,"24WVH","24WMK"]]) {
+            assert.deepEqual(mt(n).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[[k,q]]);
+        }
+        const cisterns=mt(13);
+        const src=cisterns.source_tokens.filter(t=>["בֹּאר֔וֹת","בֹּארֹת֙"].includes(t.surface));
+        const en=cisterns.layers.direct.tokens.filter(t=>t.surface==="cisterns");
+        assert.equal(en.length,2);
+        assert.equal(src.length,2);
+        for (const [i,w] of en.entries()) {
+            const active=highlight(cisterns,w.id);
+            assert.ok(active.has(src[i].components[0].id));
+            assert.ok(!active.has(src[1-i].components[0].id));
+        }
+        assert.equal(gr(13).layers.direct.tokens.filter(t=>t.surface==="cisterns").length,1);
+        assert.match(gr(17).layers.direct.text,/^Says the Lord, your God\.$/);
+        assert.match(mt(20).layers.direct.text,/I broke your yoke/);
+        assert.match(gr(20).layers.direct.text,/you shattered your yoke/);
+        assert.match(gr(36).layers.direct.text,/your hands upon your head/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
