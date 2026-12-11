@@ -3356,3 +3356,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 25 WLC and 25 Swete records across 25 native correspondences. Preserved the written and oral forms at 45:2, the titles and speech to Cyrus, independent wording for creation and restoration, and the oath at 45:23, which names its divine object only in Greek.
 - Next unfinished translation: **Isaiah 46:1**.
+
+### Isaiah 46 integrated
+
+- Separately reviewed 13 WLC and 13 Swete records across 13 native correspondences. Preserved the carrying contrasts, the Greek dative continuation across 46:1–2, the separate Greek negations, and the exact written “his counsel” and oral “my counsel” at 46:11.
+- Next unfinished translation: **Isaiah 47:1**.
