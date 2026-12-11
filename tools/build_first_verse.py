@@ -896,6 +896,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         text, divisions = re.subn('κατέ\\.\\s+λιπον', 'κατέλιπον', text)
         if divisions != 1:
             raise ValueError("Unexpected pinned lexical boundary in Swete Isaiah 17:9")
+    if (book, chapter, number, paragraph) == ("Isa", 18, 7, None):
+        text, divisions = re.subn('λαοῦτεθλιμμένου', 'λαοῦ τεθλιμμένου', text)
+        if divisions != 1:
+            raise ValueError("Unexpected pinned lexical boundary in Swete Isaiah 18:7")
     chunks = text.split()
     if (book, chapter, number, paragraph) == ("Prov", 22, 17, None):
         # The pinned section siglum sits immediately before the article.
