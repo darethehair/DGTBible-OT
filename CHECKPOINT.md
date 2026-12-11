@@ -3386,3 +3386,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 23 WLC and 23 Swete records across 23 native correspondences. Preserved the smoke comparison, Rahab and the sea monster in Hebrew, the Greek continuation across three native verses, and the animals and plants in the distinct street images.
 - Next unfinished translation: **Isaiah 52:1**.
+
+### Isaiah 52 integrated
+
+- Separately reviewed 15 WLC and 14 Swete records across 14 native correspondences. Preserved the WLC 52:2–3 span against native Swete 52:2, the exact WLC alternate forms at 52:2 and 52:5, the distinction between returning and showing mercy, and the two responses to the servant in 52:15.
+- Next unfinished translation: **Isaiah 53:1**.

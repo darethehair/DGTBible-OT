@@ -1783,6 +1783,32 @@ def import_mt_readings(cache, book, chapter, number):
             if [w.get("id") for w in oral] != ["18xRA", "18CvE"]:
                 raise ValueError("Unexpected WLC Job 38:12 paired reading")
             alternate = oral[{"18ZpB": 0, "181bx": 1}[original.get("id")]]
+        elif note is None and (book, chapter, number) == ("Isa", 52, 5):
+            # This ordered written/oral pair has a maqqef in both forms.
+            ketiv_ids = ["235WL", "23JfN"]
+            qere_ids = ["23VCc", "23aeF"]
+            written = [w for w in entry.findall("./{*}w[@type='x-ketiv']") if w.get("id") in ketiv_ids]
+            shared = next((n for n in notes if n.findtext("./{*}catchWord") == "מי־ל/י"), None)
+            rdg = shared.find("./{*}rdg[@type='x-qere']") if shared is not None else None
+            oral = rdg.findall("./{*}w") if rdg is not None else []
+            if ([w.get("id") for w in written] != ketiv_ids
+                    or [w.text for w in written] != ["מי", "ל/י"]
+                    or [w.get("id") for w in oral] != qere_ids
+                    or [w.text for w in oral] != ["מַה", "לִּ/י"]
+                    or entry.findtext("./{*}seg[@type='x-maqqef'][@subType='x-ketiv']") != "־"
+                    or rdg.findtext("./{*}seg[@type='x-maqqef']") != "־"):
+                raise ValueError("Unexpected WLC Isaiah 52:5 paired reading")
+            if original.get("id") == ketiv_ids[0]:
+                forms = []
+                for group in (written, oral):
+                    items = [reading_form(w) for w in group]
+                    forms.append(dict(surface="־".join(w["surface"] for w in items),
+                                      upstream_id=items[0]["upstream_id"], morphology=None,
+                                      language="hbo", components=items))
+                readings.append(dict(display="ketiv", ketiv=forms[0], qere=forms[1]))
+            elif original.get("id") != ketiv_ids[1]:
+                raise ValueError("Unexpected additional WLC Isaiah 52:5 ketiv")
+            continue
         elif note is None and (book, chapter, number) == ("Isa", 44, 24):
             # Two written words are replaced by one expressly attested oral word.
             written_ids = ["23Pzf", "23yH3"]
