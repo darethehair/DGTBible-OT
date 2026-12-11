@@ -12398,6 +12398,31 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(24).source_tokens.some(t=>t.surface==="αὐτόυ"));
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/43/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/43/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/43/"+n);
+        for (let n=1;n<=28;n++) if (![18,19].includes(n)) {
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        }
+        const span=findMappingForMT(mt(18).id);
+        assert.equal(span.relation,"span");
+        assert.deepEqual(span.mt,[mt(18).id,mt(19).id]);
+        assert.deepEqual(span.lxx,[gr(18).id]);
+        assert.equal(gr(19),undefined);
+        assert.ok(gr(18).source_text.includes("¹9 ἰδοὺ"));
+        assert.ok(!gr(18).source_tokens.some(t=>t.surface==="¹9ἰδοὺ"));
+        assert.match(mt(3).layers.direct.text,/Cush and Seba/);
+        assert.match(gr(3).layers.direct.text,/Ethiopia and Soene/);
+        assert.match(gr(10).layers.direct.text,/I am a witness/);
+        assert.match(mt(19).layers.direct.text,/will you not recognize it/);
+        assert.match(gr(18).layers.direct.text,/you will know them/);
+        assert.match(mt(22).layers.direct.text,/you did not call on me/);
+        assert.match(gr(22).layers.direct.text,/did I call you/);
+        assert.match(mt(28).layers.direct.text,/I profaned the princes/);
+        assert.match(gr(28).layers.direct.text,/the rulers defiled my holy things/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
