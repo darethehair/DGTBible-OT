@@ -285,3 +285,5 @@ At WLC Isaiah 36:12 the written forms `23r46` and `23AnP` remain in the running 
 Swete Isaiah 37:10 and 37:14 contain attached printed labels `¹¹` (before `σὺ`) and `15` (before `καὶ`). The exact signs stay immediately before their following running words in the source display and are unlinked; no independent native Greek 37:11 or 37:15 record is manufactured.
 
 Swete Isaiah 38:9 contains the exact nested title line `τῆς μαλακίας αὐτοῦ.`. The importer accepts that checked element and line under native 38:9 only, without adding an unnumbered or newly numbered record. The source’s `ἐπί λοιπον` in 38:12, `κἵλου` at 38:16, and `θιὲ` at 38:20 are retained.
+
+Swete Isaiah 41:7 contains the exact line division `ἰσ χύρωσεν`. Only this identified division is normalized, giving the single lexical occurrence `ἰσχύρωσεν`; no Greek letter or native verse label is substituted.

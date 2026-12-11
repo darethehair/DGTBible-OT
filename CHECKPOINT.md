@@ -3329,3 +3329,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed 31 WLC and 31 Swete records, paired once. Each comfort imperative links only to its own occurrence in both English layers.
 - Kept the independent wilderness clause boundaries, Greek priests and salvation wording, distinct grass and flower clauses, the spelling of Greek difficult readings, and the Hebrew fainting versus Greek hunger at the close.
 - Next unfinished translation: **Isaiah 41:1**.
+
+### Isaiah 41 integrated
+
+- Separately reviewed both 29-record native inventories and all 29 correspondences. Kept distinct wording for the opening court scene, Abraham, not fearing or going astray, the paired forms at Hebrew 41:23, and the separate pictures of Zion and the idols.
+- Next unfinished translation: **Isaiah 42:1**.
