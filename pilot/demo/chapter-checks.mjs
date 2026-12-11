@@ -11738,6 +11738,26 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(22).layers.direct.text,/donkey-centaurs.*hedgehogs/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/14/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/14/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/14/"+n);
+        for (let n=1;n<=32;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(4).layers.direct.text,/taunt against the king of Babylon/);
+        assert.match(gr(4).layers.direct.text,/lament against the king of Babylon/);
+        assert.match(mt(9).layers.direct.text,/Sheol.*shades/);
+        assert.match(gr(9).layers.direct.text,/Hades.*giants/);
+        assert.match(mt(12).layers.direct.text,/shining one, son of dawn/);
+        assert.match(gr(12).layers.direct.text,/morning star.*rising at dawn/);
+        assert.match(mt(13).layers.direct.text,/stars of God/);
+        assert.match(gr(13).layers.direct.text,/stars of the heaven/);
+        for (const v of [mt(14),gr(14)]) assert.match(v.layers.direct.text,/the Most High/);
+        assert.match(mt(21).layers.direct.text,/with cities/);
+        assert.match(gr(21).layers.direct.text,/with wars/);
+        assert.match(mt(32).layers.direct.text,/messengers of a nation/);
+        assert.match(gr(32).layers.direct.text,/kings of nations/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
