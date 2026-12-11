@@ -13365,6 +13365,40 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(26).layers.direct.text,/upon Idumea and upon Edom/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Jer/10/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/10/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/10/"+n);
+        const row=findMappingForMT(mt(5).id);
+        assert.equal(row.relation,"span");
+        assert.deepEqual(row.mt,[5,6,7,8,9].map(n=>mt(n).id));
+        assert.deepEqual(row.lxx,["5a",9,"5b"].map(n=>gr(n).id));
+        assert.deepEqual(verses.filter(v=>row.lxx.includes(v.id)).map(v=>v.id),row.lxx);
+        assert.ok(gr("5a").source_tokens.some(t=>t.surface==="aἀργύριον"));
+        assert.ok(gr("5b").source_tokens.some(t=>t.surface==="bαἰρόμενα"));
+        for (const n of [6,7,8,10]) assert.equal(gr(n),undefined);
+        assert.equal(findMappingForMT(mt(10).id).relation,"unmatched");
+        assert.deepEqual(findMappingForMT(mt(10).id).lxx,[]);
+        const aramaic=mt(11).source_tokens.flatMap(t=>t.components);
+        assert.equal(aramaic.length,25);
+        assert.ok(aramaic.every(c=>c.language==="arc"));
+        for (const n of [10,12]) assert.ok(mt(n).source_tokens.flatMap(t=>t.components).every(c=>c.language==="hbo"));
+        for (const [n,k,q] of [[13,"24Yth","24fZb"],[17,"24yxB","24EMh"]]) {
+            assert.deepEqual(mt(n).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[[k,q]]);
+        }
+        const c=gr("5b"), tokens=c.source_tokens.filter(t=>["bαἰρόμενα","ἀρθήσονται"].includes(t.surface));
+        assert.equal(tokens.length,2);
+        for (const [w,i] of [["indeed",0],["carried",1]]) {
+            const token=c.layers.direct.tokens.find(t=>t.surface===w);
+            const active=highlight(c,token.id);
+            assert.ok(active.has(tokens[i].components[0].id));
+            assert.ok(!active.has(tokens[1-i].components[0].id));
+        }
+        assert.match(mt(13).layers.direct.text,/out the wind/);
+        assert.match(gr(13).layers.direct.text,/out light/);
+        assert.match(mt(24).layers.direct.text,/Correct me/);
+        assert.match(gr(24).layers.direct.text,/Discipline us/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
