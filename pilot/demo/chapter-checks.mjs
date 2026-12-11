@@ -12861,6 +12861,35 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(12).layers.direct.text,/builder of fences/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/59/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/59/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/59/"+n);
+        for (let n=1;n<=21;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(5).layers.direct.text,/will die/);
+        assert.match(gr(5).layers.direct.text,/a wind egg.*a basilisk/);
+        for (const [verse, patt] of [[mt(8),/^שָׁל/],[gr(8),/^εἰρήν/]]) {
+            const source=verse.source_tokens.filter(t=>patt.test(t.surface));
+            const english=verse.layers.direct.tokens.filter(t=>t.surface==="peace");
+            assert.equal(source.length,2);
+            assert.equal(english.length,2);
+            for (const [i,e] of english.entries()) {
+                assert.ok(highlight(verse,e.id).has(source[i].components[0].id));
+                assert.ok(!highlight(verse,e.id).has(source[1-i].components[0].id));
+            }
+        }
+        assert.match(mt(16).layers.direct.text,/his arm brought salvation for him/);
+        assert.match(gr(16).layers.direct.text,/he defended them with his arm/);
+        const vengeance=gr(17).source_tokens.find(t=>t.surface==="ἐκδικήσεως");
+        assert.ok(vengeance);
+        assert.ok(!gr(17).source_tokens.some(t=>["ἐκδι","κήσεως"].includes(t.surface)));
+        assert.ok(highlight(gr(17),gr(17).layers.direct.tokens.find(t=>t.surface==="vengeance").id).has(vengeance.components[0].id));
+        assert.match(mt(20).layers.direct.text,/come to Zion and to those turning back from rebellion/);
+        assert.match(gr(20).layers.direct.text,/come for the sake of Zion, and will turn away ungodliness/);
+        assert.equal(mt(21).layers.direct.tokens.filter(t=>t.surface==="mouth").length,4);
+        assert.equal(gr(21).layers.direct.tokens.filter(t=>t.surface==="mouth").length,3);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

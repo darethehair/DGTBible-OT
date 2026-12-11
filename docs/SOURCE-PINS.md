@@ -303,3 +303,5 @@ The exactly divided `οὐ κ` before `ἦν ὁ ὑπακούων` in Swete Isa
 Swete Isaiah 52:2 includes the speech corresponding to WLC 52:3 without a distinct native 52:3. The WLC 52:5 paired reading retains written `235WL` + `23JfN` and oral `23VCc` + `23aeF`, with the attested maqqef on both sides; the other written/oral pair in the same verse remains separate.
 
 The exact bare `Γ` between `εἰδὼς` and `φέρειν` in Swete Isaiah 53:3 is an apparatus sign, retained without lexical links. Swete 53:5’s exact `παιδία` is preserved and its contextual reading as discipline is explained in the study note.
+
+In Swete Isaiah 59:17 the pinned transcription divides the noun as `ἐκδι.` at the line break and `κήσεως` at the next line. The importer joins only that exact pair at this reference as `ἐκδικήσεως`, preserving all lexical letters and one linkable occurrence.

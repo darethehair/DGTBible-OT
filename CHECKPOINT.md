@@ -3421,3 +3421,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 14 WLC and 14 Swete records across 14 native correspondences. Kept reed and head versus ring and neck, the distinct Hebrew yoke occurrences versus the Greek unjust contract, the Greek digital spellings in 58:6, and the different Sabbath promises. No change to earlier translations.
 - Next unfinished translation: **Isaiah 59:1**.
+
+### Isaiah 59 integrated
+
+- Separately reviewed 21 WLC and 21 Swete records across 21 native correspondences. Preserved the distinct eggs and reptiles, the separate peace links, the contrasting arm/mercy clauses, the guarded Greek divided vengeance noun, and the different agency in the redeemer’s coming. Hebrew includes the offspring’s offspring; Swete does not.
+- Next unfinished translation: **Isaiah 60:1**.

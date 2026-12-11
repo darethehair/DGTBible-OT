@@ -1011,6 +1011,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         text, divisions = re.subn(r"(?<!\S)οὐ\s+κ(?=\s+ἦν\s+ὁ\s+ὑπακούων)", "οὐκ", text)
         if divisions != 1:
             raise ValueError("Unexpected divided negation in Swete Isaiah 50:2")
+    if (book, chapter, number, paragraph) == ("Isa", 59, 17, None):
+        text, divisions = re.subn(r"(?<!\S)ἐκδι\.\s+κήσεως(?!\w)", "ἐκδικήσεως", text)
+        if divisions != 1:
+            raise ValueError("Unexpected divided noun in Swete Isaiah 59:17")
     chunks = text.split()
     if (book, chapter, number, paragraph) == ("Prov", 22, 17, None):
         # The pinned section siglum sits immediately before the article.
