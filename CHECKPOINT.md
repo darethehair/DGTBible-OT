@@ -3521,3 +3521,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately translated, occurrence-aligned and linguistically reviewed 25 MT and 22 native Swete records across 21 correspondences. Kept the native Swete 10:5a, 10:9, 10:5b order in the span corresponding to MT 10:5–9; Hebrew 10:6–8 have no direct equivalents there, and Hebrew 10:10 is explicitly unmatched.
 - Preserved the Aramaic source and morphology in MT 10:11, both written/oral readings, and individual links in the doubled carrying verb. Notes distinguish wind from light, jackals from ostriches, and the singular Hebrew prayer from the plural Greek prayer.
 - Next unfinished translation: **Jeremiah 11:1**.
+
+### Jeremiah 11 integrated
+
+- Separately translated, occurrence-aligned and linguistically reviewed 23 Hebrew and 22 native Swete records across 23 correspondences. Hebrew 11:7 is explicitly unmatched; native Swete 11:8 preserves only a short counterpart to the longer Hebrew verse.
+- Preserved the different locations of the covenant proclamation, the distinct altar occurrences, the exact Greek form αἶκος, the tree/bread readings, and the “your life” versus “my life” contrast at Anathoth.
+- Next unfinished translation: **Jeremiah 12:1**.

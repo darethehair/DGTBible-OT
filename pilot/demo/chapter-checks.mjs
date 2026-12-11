@@ -13399,6 +13399,33 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(24).layers.direct.text,/Discipline us/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Jer/11/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/11/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/11/"+n);
+        for (let n=1;n<=23;n++) if (n!==7) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.equal(gr(7),undefined);
+        assert.equal(findMappingForMT(mt(7).id).relation,"unmatched");
+        assert.deepEqual(findMappingForMT(mt(7).id).lxx,[]);
+        assert.equal(gr(8).layers.direct.text,"And they did not do it.");
+        assert.match(mt(6).layers.direct.text,/streets of Jerusalem/);
+        assert.match(gr(6).layers.direct.text,/outside Jerusalem/);
+        const v=mt(13);
+        const src=v.source_tokens.filter(t=>t.surface.normalize("NFD").replace(/\p{M}/gu,"")==="מזבחות");
+        const words=v.layers.direct.tokens.filter(t=>t.surface==="altars");
+        assert.equal(src.length,2);
+        assert.equal(words.length,2);
+        for (const [i,w] of words.entries()) {
+            const active=highlight(v,w.id);
+            for (const [j,t] of src.entries()) assert.equal(active.has(t.components[0].id),i===j);
+        }
+        assert.equal(gr(13).layers.direct.tokens.filter(t=>t.surface==="altars").length,1);
+        assert.ok(gr(10).source_tokens.some(t=>t.surface==="αἶκος"));
+        assert.match(mt(19).layers.direct.text,/destroy the tree with its bread/);
+        assert.match(gr(19).layers.direct.text,/put wood into his bread/);
+        assert.match(mt(21).layers.direct.text,/seeking your life/);
+        assert.match(gr(21).layers.direct.text,/seeking my life/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
