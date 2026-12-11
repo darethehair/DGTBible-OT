@@ -3503,3 +3503,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately translated, occurrence-aligned and linguistically reviewed 34 WLC and 32 Swete native verse records across 34 correspondences, including Hebrew-only 7:1 and 7:27. Preserved the three Hebrew and two Greek temple occurrences, the opposite quoted justifications, queen versus host of heaven, the exact WLC written/oral reading in 7:22, and Topheth’s high places versus its altar.
 - Next unfinished translation: **Jeremiah 8:1**.
+
+### Jeremiah 8 integrated
+
+- Separately translated, occurrence-aligned and linguistically reviewed 23 Hebrew and 21 native Swete records in 23 correspondences. Hebrew 8:11–12 is explicitly unmatched in this Greek passage; Swete 8:10 parallels only the first half of Hebrew 8:10. Hebrew 8:23 pairs with native Swete 9:1; no source label is changed or duplicated.
+- Preserved all three written/oral Hebrew pairs, five separately linked occurrences of “bones” in each witness, false pen versus false reed, the different horse and bird imagery, and slain versus wounded in the closing lament.
+- Next unfinished translation: **Jeremiah 9:1** (the next unused native Swete verse is 9:2).
