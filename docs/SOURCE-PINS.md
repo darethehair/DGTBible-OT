@@ -243,3 +243,5 @@ The TEI has 66 chapters, but wrapper counting alone is not a native textual inve
 - In Swete Isaiah 6:10 an editorial slash is retained as punctuation directly before the second word for “ears,” not as part of its lexical occurrence. Other unusual intact spellings are kept and discussed in the notes.
 
 - Swete Isaiah 8:7 joins the exact divided noun τεῖ. plus the line break and χος; the internal mark is treated as a non-running division mark. Native Greek 8:22 and 9:1 are kept intact and jointly correspond to Hebrew 8:22–23. Greek 9:1 is not repeated in the next chapter’s correspondence.
+
+- Swete Isaiah 9:9 includes a printed 10 before the bricks stanza. It stays at its native location as a nonlexical marker; the pinned file has no standalone 9:10 wrapper. Apparatus readings in 9:6 are not running text. WLC 9:5–6 exclude two exact editorial annotations without changing their running words; 9:2 and 9:6 export paired readings.
