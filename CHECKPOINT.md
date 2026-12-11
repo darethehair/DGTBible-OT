@@ -3210,3 +3210,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed six WLC and six native Swete records in six one-to-one mappings. Preserved the independent names in the Ashdod episode, command versus narrated obedience, repeated Greek time span, and different statements about covered and exposed bodies.
 - Exact Swete joins preserve the unusual spellings and are covered by chapter regressions.
 - Next unfinished translation: **Isaiah 21:1**.
+
+### Isaiah 21 integrated
+
+- Separately reviewed 17 WLC and 18 native Swete verse or paragraph records in 16 correspondence rows. Hebrew 21:1–2 pairs with both Greek records for the split vision phrase; native Swete 21:10 paragraph 2 is the Idumea heading for the following oracle and pairs with Hebrew 21:11 alongside Greek 21:11.
+- Preserved the variants in the watchman, the messengers and warriors, and the independent wording of the fall announcement, including both repetitions of fallen.
+- Next unfinished translation: **Isaiah 22:1**.

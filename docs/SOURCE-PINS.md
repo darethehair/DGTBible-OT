@@ -263,3 +263,5 @@ Swete Isaiah 18:7 separates the exact pinned lexical join `λαοῦτεθλιμ
 Swete Isaiah 19:6, 19:17–18 and 19:20 use narrowly guarded lexical joins or splits. The chapter-level unnumbered **Ὅρασις Αἰγύπτου.** (“A vision of Egypt.”) stays outside verse text and alignments and is recorded in a study note.
 
 Swete Isaiah 20:3–4 removes the two exact digital spaces inside `Αἰθίοψιν` and `νεανίοους`; both outputs retain the pinned lexical letters, including the unusual spellings.
+
+Swete Isaiah 21 has an unnumbered wilderness heading preserved in a study note; native 21:10 paragraph 2 is itself the Idumea title, retained as an independent source paragraph paired with 21:11. Precisely scoped guards join the split form in 21:3 and separate the joined noun and its genitive in 21:7.

@@ -11867,6 +11867,29 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(6).layers.direct.text,/island/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/21/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/21/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/21/"+n);
+        const lead=findMappingForMT(mt(1).id);
+        assert.equal(lead.relation,"span");
+        assert.deepEqual(lead.mt,[mt(1).id,mt(2).id]);
+        assert.deepEqual(lead.lxx,[gr(1).id,gr(2).id]);
+        for (const n of [3,4,5,6,7,8,9,12,13,14,15,16,17]) {
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        }
+        assert.deepEqual(findMappingForMT(mt(10).id).lxx,[gr("10/p1").id]);
+        assert.deepEqual(findMappingForMT(mt(11).id).lxx,[gr("10/p2").id,gr(11).id]);
+        assert.equal(gr(10),undefined);
+        assert.match(gr("10/p2").layers.direct.text,/vision of Idumea/);
+        assert.doesNotMatch(gr(1).source_text,/Τὸ ὅραμα/u);
+        assert.ok(gr(3).source_tokens.some(w=>w.surface==="ἐσπούδασα"));
+        assert.match(gr(7).source_text,/ἀναβάτην ὄνου/u);
+        assert.match(mt(8).layers.direct.text,/called out like a lion/);
+        assert.match(gr(8).layers.direct.text,/call Ourias/);
+        for (const v of [mt(9),gr(9)]) assert.match(v.layers.direct.text,/Fallen, fallen is Babylon/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
