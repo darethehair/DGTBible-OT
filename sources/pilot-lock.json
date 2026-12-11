@@ -290,6 +290,18 @@
       "sha256": "0c9cbad97585c5eb8927867d9ce6de6f612bc48b5f13fb0a2ef70a4801e2dca5",
       "license": "CC BY-SA 4.0",
       "attribution": "H. B. Swete (1905), volume III, digitized by First1KGreek/Open Greek and Latin and the University of Leipzig, corrected and encoded by Digital Divide Data; see TEI header for contributor credits"
+    },
+    "wlc-jeremiah.xml": {
+      "url": "https://raw.githubusercontent.com/openscriptures/morphhb/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Jer.xml",
+      "sha256": "1a7ad7bc26a2cae1d3964230e8eb73043bc1f32505cb86cd69a25261dc39f493",
+      "license": "Public domain text; CC BY 4.0 annotations",
+      "attribution": "Original work of the Open Scriptures Hebrew Bible available at https://github.com/openscriptures/morphhb"
+    },
+    "swete-jeremiah.xml": {
+      "url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg049/tlg0527.tlg049.1st1K-grc1.xml",
+      "sha256": "6beecdc05482e53bd899d49274e323c234ccad9e6aadd1d89dc98c4f5ee1c6d5",
+      "license": "CC BY-SA 4.0",
+      "attribution": "H. B. Swete (1905), volume III, digitized by First1KGreek/Open Greek and Latin and the University of Leipzig, corrected and encoded by Digital Divide Data; see TEI header for contributor credits"
     }
   }
 }

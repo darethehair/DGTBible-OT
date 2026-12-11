@@ -3462,3 +3462,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed 24 WLC and 24 Swete records across 24 native correspondences. Preserved Hebrew plural heavens and Greek singular heaven, the different birth and comfort clauses, the written and oral forms in 66:17, clean vessel versus psalms, and Greek Jerusalem in 66:23.
 - Independently verified exact native coverage and correspondence for all 66 chapters: 1,291 WLC records and 1,278 native Swete records, each present and mapped exactly once. The unnumbered Greek opening blessing remains separately preserved in the Isaiah 32 study note.
 - Next unfinished translation: **Jeremiah 1:1**.
+
+### Jeremiah 1 integrated
+
+- Separately translated, occurrence-aligned and linguistically reviewed 19 WLC and 19 Swete verse records with 19 native correspondences. The Hebrew heading gives Jeremiah’s words; Swete gives God’s word. Preserved the different father’s names for Josiah, the WLC written/oral 1:5, Hebrew almond/watching wordplay, and the absence of the Hebrew iron pillar and priests from the Greek 1:18.
+- Pinned the same WLC and Swete editions used for Isaiah. An exact importer guard rejoins a typographical division in Swete’s Josiah in 1:2, without adding or deleting letters. Preserved and documented source spellings in 1:1–2. No earlier chapter records were changed.
+- Next unfinished translation: **Jeremiah 2:1**.

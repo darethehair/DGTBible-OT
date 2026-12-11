@@ -311,3 +311,10 @@ In Swete Isaiah 64:5 the pinned text divides the adjective as `δί καιον`.
 Swete Isaiah 65:20 retains the exact printed `²¹` before `καὶ` and `²²` before `οὐ` as nonlexical labels in that native record. The single Greek verse corresponds to WLC 65:20–22; no Greek 65:21 or 65:22 native record is manufactured. WLC 65:4 and 65:7 preserve their written and oral forms separately.
 
 The whole-Isaiah source inventory leaves the exact unnumbered Swete 32 opening blessing outside numbered coverage, matching its existing study-note treatment. The narrow inventory guard checks the whole heading text at `32:head` before skipping that unnumbered element. No numbered source record is excluded.
+
+
+## Jeremiah source lock — 2026-12-11
+
+Jeremiah retains the approved Westminster Leningrad Codex and Swete edition families and the immutable OSHB and First1KGreek revisions already used for Isaiah. WLC `wlc/Jer.xml` is Git blob `de440367b576a694094ab7c6e6a861481c8c7f0d`, SHA-256 `1a7ad7bc26a2cae1d3964230e8eb73043bc1f32505cb86cd69a25261dc39f493`; the underlying text is public domain and OSHB annotations are CC BY 4.0. Swete 1905 volume III Jeremiah, `tlg0527.tlg049.1st1K-grc1.xml`, is Git blob `a9a6d49374808e6fc2437b72e0a3beac81bf95c7`, SHA-256 `6beecdc05482e53bd899d49274e323c234ccad9e6aadd1d89dc98c4f5ee1c6d5`; its TEI header identifies CC BY-SA 4.0. Both pinned sources contain 52 chapter divisions. Keep the native witnesses separate; the Greek oracle ordering is not the Hebrew ordering, and the counts of raw verse elements are not used as correspondence. The range becomes available only as reviewed and verified.
+
+In Swete Jeremiah 1:2, the importer rejoins only the exact typographical division `Ἰ ωσεία`, retaining all letters. It leaves the pinned `ούδα` in 1:2 and `Χελκίουυ` in 1:1 intact and glosses them contextually. The marginal capital B in verse 1 is TEI apparatus, not a running word.

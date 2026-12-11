@@ -1019,6 +1019,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         text, divisions = re.subn(r"(?<!\S)δί\s+καιον(?!\w)", "δίκαιον", text)
         if divisions != 1:
             raise ValueError("Unexpected precisely divided adjective in Swete Isaiah 64:5")
+    if (book, chapter, number, paragraph) == ("Jer", 1, 2, None):
+        text, divisions = re.subn(r"(?<!\S)Ἰ\s+ωσεία(?!\w)", "Ἰωσεία", text)
+        if divisions != 1:
+            raise ValueError("Unexpected exactly divided name in Swete Jeremiah 1:2")
     chunks = text.split()
     if (book, chapter, number, paragraph) == ("Prov", 22, 17, None):
         # The pinned section siglum sits immediately before the article.
