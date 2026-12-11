@@ -3351,3 +3351,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed 28 WLC and 28 Swete native records with 28 correspondences. Exact WLC small nun and the distinct oral alternates at 44:17 and 44:24 are preserved; Swete’s joined Greek words in 44:12 each retain their own lexical links.
 - Retained the separate speeches of the woodworker and the distinction between Israel not being forgotten and the command not to forget. Kept the exact town and Cyrus wording of each source.
 - Next unfinished translation: **Isaiah 45:1**.
+
+### Isaiah 45 integrated
+
+- Separately reviewed 25 WLC and 25 Swete records across 25 native correspondences. Preserved the written and oral forms at 45:2, the titles and speech to Cyrus, independent wording for creation and restoration, and the oath at 45:23, which names its divine object only in Greek.
+- Next unfinished translation: **Isaiah 46:1**.

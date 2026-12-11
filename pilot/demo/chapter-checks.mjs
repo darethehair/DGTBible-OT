@@ -12446,6 +12446,27 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(28).layers.direct.text,/Cyrus to be prudent/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/45/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/45/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/45/"+n);
+        for (let n=1;n<=25;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(1).layers.direct.text,/his anointed one, to Cyrus/);
+        assert.match(gr(1).layers.direct.text,/my anointed one, Cyrus/);
+        assert.match(mt(1).layers.direct.text,/gates will not be shut/);
+        assert.match(gr(1).layers.direct.text,/cities will not be shut/);
+        assert.deepEqual(mt(2).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["23xi7","23woV"]]);
+        assert.match(mt(4).layers.direct.text,/by your name/);
+        assert.match(gr(4).layers.direct.text,/by my name/);
+        assert.match(mt(8).layers.direct.text,/created it/);
+        assert.match(gr(8).layers.direct.text,/created you/);
+        assert.ok(gr(14).source_tokens.some(t=>t.surface==="Κύριρς"));
+        assert.match(mt(15).layers.direct.text,/hiding yourself/);
+        assert.match(gr(15).layers.direct.text,/we did not know/);
+        assert.match(mt(23).layers.direct.text,/every tongue will swear\.$/);
+        assert.match(gr(23).layers.direct.text,/every tongue will swear by God/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
