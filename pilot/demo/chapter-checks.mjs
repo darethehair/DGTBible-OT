@@ -13086,6 +13086,38 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(24).layers.direct.text,/a sight to all flesh/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Jer/1/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/1/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/1/"+n);
+        for (let n=1;n<=19;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(1).layers.direct.text,/^The words of Jeremiah/);
+        assert.match(gr(1).layers.direct.text,/^The word of God/);
+        assert.ok(gr(1).source_tokens.some(t=>t.surface==="Χελκίουυ"));
+        assert.ok(gr(1).source_tokens.every(t=>t.surface!=="B"));
+        for (const exact of ["Ἰωσεία","Ἀμὼς","ούδα"]) assert.ok(gr(2).source_tokens.some(t=>t.surface===exact));
+        assert.match(mt(2).layers.direct.text,/son of Amon/);
+        assert.match(gr(2).layers.direct.text,/son of Amos/);
+        assert.match(mt(4).layers.direct.text,/to me/);
+        assert.match(gr(4).layers.direct.text,/to him/);
+        assert.deepEqual(mt(5).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["24hh7","24BsK"]]);
+        const sw=gr(9), source=sw.source_tokens.filter(t=>t.surface==="μέ");
+        const english=sw.layers.direct.tokens.filter(t=>t.surface==="me");
+        assert.equal(source.length,2);
+        assert.equal(english.length,2);
+        for (const [i,en] of english.entries()) {
+            const active=highlight(sw,en.id);
+            assert.ok(active.has(source[i].components[0].id));
+            assert.ok(!active.has(source[1-i].components[0].id));
+        }
+        assert.match(mt(11).layers.direct.text,/almond branch/);
+        assert.match(gr(11).layers.direct.text,/staff of nut wood/);
+        assert.match(mt(17).layers.direct.text,/lest I dismay you/);
+        assert.match(gr(17).layers.direct.text,/to rescue you/);
+        assert.match(mt(18).layers.direct.text,/pillar of iron/);
+        assert.doesNotMatch(gr(18).layers.direct.text,/pillar|priest/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
