@@ -12593,6 +12593,34 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(24).layers.direct.text,/unjustly/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Isa/50/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/50/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/50/"+n);
+        for (let n=1;n<=11;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(1).layers.direct.text,/your mother was sent away/);
+        assert.match(gr(1).layers.direct.text,/I sent away your mother/);
+        assert.match(mt(2).layers.direct.text,/hand grown too short.*fish stink/);
+        assert.match(gr(2).layers.direct.text,/hand not strong enough.*fish will dry up/);
+        assert.equal(gr(2).source_tokens.filter(t=>t.surface==="οὐκ").length,4);
+        assert.ok(!gr(2).source_tokens.some(t=>t.surface==="κ"));
+        assert.ok(gr(4).source_tokens.some(t=>t.surface==="παιδίας"));
+        assert.ok(gr(5).source_tokens.some(t=>t.surface==="παιδία"));
+        assert.match(mt(7).layers.direct.text,/face like flint/);
+        assert.match(gr(7).layers.direct.text,/face as a solid rock/);
+        const verse=gr(8);
+        const source=verse.source_tokens.filter(t=>t.surface==="κρινόμενός");
+        const words=verse.layers.direct.tokens.filter(t=>t.surface==="disputing");
+        assert.equal(source.length,2);
+        assert.equal(words.length,2);
+        for (const [i,word] of words.entries()) {
+            const ids=highlight(verse,word.id);
+            assert.ok(ids.has(source[i].components[0].id));
+            assert.ok(!ids.has(source[1-i].components[0].id));
+        }
+        assert.match(mt(11).layers.direct.text,/from my hand/);
+        assert.match(gr(11).layers.direct.text,/because of me/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
