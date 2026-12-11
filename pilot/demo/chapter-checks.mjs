@@ -12133,6 +12133,29 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(9).source_tokens.some(t=>t.surface==="χὰυακι"));
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/32/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/32/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/32/"+n);
+        for (let n=1;n<=20;n++) if (![13,14,15].includes(n)) {
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        }
+        const span=findMappingForMT(mt(13).id);
+        assert.equal(span.relation,"span");
+        assert.deepEqual(span.mt,[mt(13).id,mt(14).id,mt(15).id]);
+        assert.deepEqual(span.lxx,[gr(13).id,gr(14).id,gr(15).id]);
+        assert.doesNotMatch(gr(1).source_text,/Μακάριος/u);
+        assert.ok(gr(1).source_tokens.some(t=>t.surface==="ἄρυβήσεται"));
+        assert.match(mt(4).layers.direct.text,/speak clearly/);
+        assert.match(gr(4).layers.direct.text,/learn to speak peace/);
+        assert.deepEqual(mt(7).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["23Nac","237qo"]]);
+        assert.deepEqual(mt(15).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["23X8a","23N8o"]]);
+        assert.match(mt(15).layers.direct.text,/wilderness will become fruitful land/);
+        assert.match(gr(15).layers.direct.text,/Chermel will be a wilderness/);
+        assert.match(gr(19).layers.direct.text,/will not come upon you/);
+        assert.ok(gr(20).source_tokens.some(t=>t.surface==="ἐπὶτες"));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -277,3 +277,5 @@ Swete Isaiah 25:8 narrowly joins the pinned `θά.` plus line break plus `νατ
 In native Swete Isaiah 28:7, the exactly broken `κατεπι θησαν` is joined to `κατεπιθησαν` with no replacement of its letters. The exact adjacent punctuation/word `:νυκτὶ` at 28:19 is separated, retaining the punctuation and the original accent. Other unusual forms remain exact.
 
 Swete Isaiah 30:6 joins the exact split `ἀσ πίδες` and 30:22 joins `περικε χρυσωμένα`, without changing letters. The wilderness-animal title in Swete 30:5 paragraph 2 is retained as its own native source paragraph and grouped with 30:6.
+
+Swete’s Isaiah 32 unnumbered opening blessing is recorded exactly in the study note to native 32:1 and translated there, including an explanation of the printed `1` adjacent to Jerusalem. It remains outside numbered lexical spans. Unusual words in the numbered text, including `ἄρυβήσεται`, `σεται`, `ὡςς`, and `ἐπὶτες`, remain unmodified.
