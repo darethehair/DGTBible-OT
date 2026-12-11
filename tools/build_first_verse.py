@@ -853,6 +853,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         if text.count("/ὠσὶν") != 1:
             raise ValueError("Unexpected slash in Swete Isaiah 6:10")
         text = text.replace("/ὠσὶν", "/ ὠσὶν")
+    if (book, chapter, number, paragraph) == ("Isa", 8, 7, None):
+        text, divisions = re.subn(r"τεῖ\.\s+χος", "τεῖχος", text)
+        if divisions != 1:
+            raise ValueError("Unexpected divided wall noun in Swete Isaiah 8:7")
     chunks = text.split()
     if (book, chapter, number, paragraph) == ("Prov", 22, 17, None):
         # The pinned section siglum sits immediately before the article.
