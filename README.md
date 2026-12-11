@@ -20,9 +20,9 @@ DGTBible-OT is a free, open-source study Bible for readers who want to examine S
 
 <!-- BEGIN GENERATED PROGRESS -->
 
-![Translation progress: 691 of 929 chapters, 23 of 39 books](docs/assets/translation-progress.svg)
+![Translation progress: 692 of 929 chapters, 23 of 39 books](docs/assets/translation-progress.svg)
 
-**691 of 929 chapters (74.4%) · 23 of 39 books complete** as reviewed drafts.
+**692 of 929 chapters (74.5%) · 23 of 39 books complete** as reviewed drafts.
 
 <details>
 <summary>Book-by-book progress</summary>
@@ -51,9 +51,10 @@ DGTBible-OT is a free, open-source study Bible for readers who want to examine S
 | Proverbs | 31 / 31 | Complete |
 | Ecclesiastes | 12 / 12 | Complete |
 | Song of Songs | 8 / 8 | Complete |
+| Isaiah | 1 / 66 | In progress |
 | Daniel | 12 / 12 | Complete |
 
-16 books not yet started. Progress uses the standard 929-chapter Protestant OT count, with native MT/LXX verse numbering retained within each passage. Daniel was translated out of sequence.
+15 books not yet started. Progress uses the standard 929-chapter Protestant OT count, with native MT/LXX verse numbering retained within each passage. Daniel was translated out of sequence.
 
 </details>
 
