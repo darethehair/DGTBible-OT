@@ -191,7 +191,7 @@ console.log('Independent Alexandrinus index, provenance, contextual crop and fal
 import gap from './alexandrinus-gap-index.mjs';
 import {gapLookup} from './alexandrinus.mjs';
 assert.equal(gap.referencePin,independent.referencePin);
-assert.equal(Object.keys(gap.verses).length,554);
+assert.equal(Object.keys(gap.verses).length,657);
 const existingMas=new Set(bundledIndex.flatMap(p=>Object.keys(p.verses)));
 for(const [key,entries] of Object.entries(gap.verses)){
  assert.ok(!existingMas.has(key)&&!Object.hasOwn(independent.verses,key));
@@ -218,7 +218,7 @@ for(const key of [...gap.gpu.pilot.keys,...gap.gpu.expansion.keys,...gap.gpu.exp
  assert.ok(Object.hasOwn(gap.verses,key));
  assert.ok(gap.gpu.characterAgreement[key]>=0&&gap.gpu.characterAgreement[key]<=1);
 }
-console.log('554 supplemental visually reviewed gap locations; no existing keys replaced');
+console.log('657 supplemental visually reviewed gap locations; no existing keys replaced');
 
 assert.equal(gap.multiGap.cpu.keys.length,29);
 assert.equal(gap.multiGap.gpu.keys.length,14);
@@ -228,3 +228,21 @@ for(const key of [...gap.multiGap.cpu.keys,...gap.multiGap.gpu.keys]){assert.ok(
 assert.equal(gap.multiGap.expansion.keys.length,103);
 assert.equal(new Set([...gap.multiGap.cpu.keys,...gap.multiGap.gpu.keys,...gap.multiGap.expansion.keys]).size,146);
 for(const key of gap.multiGap.expansion.keys){assert.ok(Object.hasOwn(gap.verses,key));assert.ok(gap.multiGap.characterAgreement[key]>=0&&gap.multiGap.characterAgreement[key]<=1);}
+
+// Adjacent-page recovery: preserve every page in reading order, contextual crop geometry and eligibility.
+assert.equal(gap.crossPage.keys.length,103);
+assert.equal(new Set(gap.crossPage.keys).size,103);
+let splitPageCount=0;
+for(const key of gap.crossPage.keys){
+ const [book,c,v]=key.split('|'),ref={book,chapter:+c,verse:+v,dgtEligible:true};
+ const entries=gap.verses[key],r=lookup(ref,independent);
+ assert.deepEqual(r.pages.map(p=>p.id),entries.map(e=>'n'+e[0]),key);
+ assert.equal(r.pages.length,entries.length,key);
+ if(entries.length===2){splitPageCount++;assert.equal(entries[1][0],entries[0][0]+1,key);}
+ for(const p of r.pages){assert.equal(p.metadata.coordinateSource,'dgt-gap');assert.ok(p.metadata.approximate);assert.ok(cropLayout(p).length>0,key);}
+}
+assert.equal(splitPageCount,80);
+assert.deepEqual(lookup({book:'Genesis',chapter:18,verse:16,dgtEligible:true},independent).pages.map(p=>p.id),['n39','n40']);
+assert.deepEqual(lookup({book:'1 Samuel',chapter:20,verse:1,dgtEligible:true},independent).pages.map(p=>p.id),['n366','n367']);
+assert.equal(gapLookup({book:'Job',chapter:33,verse:30,dgtEligible:true}).length,0);
+console.log('103 clean adjacent-page recoveries, including 80 split-page lookups');
