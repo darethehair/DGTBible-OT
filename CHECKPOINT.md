@@ -3426,3 +3426,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 21 WLC and 21 Swete records across 21 native correspondences. Preserved the distinct eggs and reptiles, the separate peace links, the contrasting arm/mercy clauses, the guarded Greek divided vengeance noun, and the different agency in the redeemer’s coming. Hebrew includes the offspring’s offspring; Swete does not.
 - Next unfinished translation: **Isaiah 60:1**.
+
+### Isaiah 60 integrated
+
+- Separately reviewed 22 WLC and 22 Swete records across 22 native correspondences. Kept Swete’s doubled illumination imperative and the order of kings and nations, Hebrew doves to their roosts versus Greek doves with nestlings, the Greek mixed-script demonstrative, and the Hebrew written “his planting” with oral “my plantings.”
+- Next unfinished translation: **Isaiah 61:1**.

@@ -12890,6 +12890,35 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.equal(gr(21).layers.direct.tokens.filter(t=>t.surface==="mouth").length,3);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/60/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/60/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/60/"+n);
+        for (let n=1;n<=22;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(1).layers.direct.text,/^Arise, shine/);
+        const verse=gr(1);
+        const source=verse.source_tokens.filter(t=>t.surface.toLowerCase()==="φωτίζου");
+        const english=verse.layers.direct.tokens.filter(t=>t.surface==="illumined");
+        assert.equal(source.length,2);
+        assert.equal(english.length,2);
+        for (const [i,e] of english.entries()) {
+            assert.ok(highlight(verse,e.id).has(source[i].components[0].id));
+            assert.ok(!highlight(verse,e.id).has(source[1-i].components[0].id));
+        }
+        assert.match(mt(3).layers.direct.text,/nations will go to your light/);
+        assert.match(gr(3).layers.direct.text,/kings will go by your light/);
+        assert.ok(gr(8).source_tokens.some(t=>t.surface==="oἵδε"));
+        assert.match(mt(8).layers.direct.text,/doves to their roosts/);
+        assert.match(gr(8).layers.direct.text,/doves with nestlings to me/);
+        assert.match(mt(18).layers.direct.text,/gates Praise/);
+        assert.match(gr(18).layers.direct.text,/gates Carving/);
+        assert.deepEqual(mt(21).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["23eDf","23ML6"]]);
+        assert.match(mt(21).layers.direct.text,/his planting, a work of my hands/);
+        assert.match(gr(21).layers.direct.text,/the planting, works of his hands/);
+        assert.match(mt(22).layers.direct.text,/I, Yahweh, will hasten it/);
+        assert.match(gr(22).layers.direct.text,/will gather them at the right time/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
