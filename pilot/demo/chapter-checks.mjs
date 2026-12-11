@@ -13426,6 +13426,29 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(21).layers.direct.text,/seeking my life/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Jer/12/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/12/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/12/"+n);
+        for (let n=1;n<=17;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        for (const [v,stem,word] of [[mt(9),"עיט","prey"],[gr(9),"σπηλαιον","den"],[mt(10),"חלקת","plot"],[gr(10),"μεριδα","portion"]]) {
+            const sources=v.source_tokens.flatMap(t=>t.components).filter(c=>c.surface.normalize("NFD").replace(/\p{M}/gu,"")===stem);
+            const terms=v.layers.direct.tokens.filter(t=>t.surface===word);
+            assert.equal(sources.length,2);
+            assert.equal(terms.length,2);
+            for (const [i,w] of terms.entries()) {
+                const active=highlight(v,w.id);
+                for (const [j,c] of sources.entries()) assert.equal(active.has(c.id),i===j);
+            }
+        }
+        assert.match(mt(5).layers.direct.text,/run with footmen/);
+        assert.match(gr(5).layers.direct.text,/Your feet run/);
+        assert.match(mt(9).layers.direct.text,/speckled bird of prey/);
+        assert.match(gr(9).layers.direct.text,/den of a hyena/);
+        assert.ok(gr(12).source_tokens.some(t=>t.surface==="καταφάγιται"));
+        assert.match(mt(17).layers.direct.text,/says Yahweh/);
+        assert.doesNotMatch(gr(17).layers.direct.text,/says the Lord/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
