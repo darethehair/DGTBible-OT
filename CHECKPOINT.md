@@ -3222,3 +3222,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed 25 WLC and 23 native Swete records in 23 correspondences. WLC 22:23–25 corresponds to one Swete 22:23 with the internal printed 24 and ²⁵ retained, without new source verse IDs.
 - Kept the independent witnesses to Jerusalem’s defense, the oracle to Shebna or Somnas, and the promise to Eliakim: Hebrew has the key of David’s house, Swete David’s glory. The exact unnumbered Swete heading is in study notes outside lexical layers.
 - Next unfinished translation: **Isaiah 23:1**.
+
+### Isaiah 23 integrated
+
+- Separately reviewed eighteen WLC and eighteen native Swete records in seventeen correspondence rows. The two versions of the restoration at the end of the seventy years cross 23:16–17 differently, so those two records on each side are grouped without changing native verse labels.
+- Preserved Hebrew Tarshish, Greek Carthage, the written/oral WLC pairs, exact unusual Greek spellings and the standalone Swete heading outside lexical layers. The different destination of Tyre’s trade is described in each witness.
+- Next unfinished translation: **Isaiah 24:1**.
