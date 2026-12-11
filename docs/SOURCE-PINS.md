@@ -305,3 +305,5 @@ Swete Isaiah 52:2 includes the speech corresponding to WLC 52:3 without a distin
 The exact bare `Γ` between `εἰδὼς` and `φέρειν` in Swete Isaiah 53:3 is an apparatus sign, retained without lexical links. Swete 53:5’s exact `παιδία` is preserved and its contextual reading as discipline is explained in the study note.
 
 In Swete Isaiah 59:17 the pinned transcription divides the noun as `ἐκδι.` at the line break and `κήσεως` at the next line. The importer joins only that exact pair at this reference as `ἐκδικήσεως`, preserving all lexical letters and one linkable occurrence.
+
+In Swete Isaiah 64:5 the pinned text divides the adjective as `δί καιον`. The importer joins this exact division there as `δίκαιον`, without altering its letters. The chapter’s native Swete 64:1 is already paired with WLC 63:19. The following 11 WLC verses pair with Swete 64:2–12 without renumbering either witness.
