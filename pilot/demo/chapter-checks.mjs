@@ -13243,6 +13243,35 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Jer/6/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/6/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/6/"+n);
+        for (let n=1;n<=30;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        for (const [n,pairs] of [[7,[["249Nr","24FSa"]]],[21,[["24uoD","24vu4"]]],
+            [25,[["24VR2","24MrQ"],["24YS7","24ST2"]]],[29,[["24qeA","243Hf"]]]]) {
+            assert.deepEqual(mt(n).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),pairs);
+        }
+        assert.deepEqual(mt(29).readings[0].qere.components.map(c=>c.upstream_id),["243Hf","247G6"]);
+        assert.equal(mt(29).readings[0].ketiv.surface,"מאשתם");
+        const v=gr(9), src=v.source_tokens.filter(t=>["Καλαμάσθε","καλαμᾶσθε"].includes(t.surface));
+        const en=v.layers.direct.tokens.filter(t=>t.surface.toLowerCase()==="glean");
+        assert.equal(src.length,2);
+        assert.equal(en.length,2);
+        for (const [i,w] of en.entries()) {
+            const active=highlight(v,w.id);
+            assert.ok(active.has(src[i].components[0].id));
+            assert.ok(!active.has(src[1-i].components[0].id));
+        }
+        assert.match(mt(14).layers.direct.text,/there is no peace/);
+        assert.match(gr(14).layers.direct.text,/where is peace\?/);
+        assert.match(mt(16).layers.direct.text,/rest for your souls/);
+        assert.match(gr(16).layers.direct.text,/purification for your souls/);
+        assert.match(mt(20).layers.direct.text,/sweet cane/);
+        assert.match(gr(20).layers.direct.text,/cinnamon/);
+        assert.match(gr(29).layers.direct.text,/wickedness was not melted/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

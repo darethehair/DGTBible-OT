@@ -322,3 +322,5 @@ In Swete Jeremiah 1:2, the importer rejoins only the exact typographical divisio
 Jeremiah 3:5 retains the exact written and oral readings while excluding the separate OSHB yathir explanation from the running Hebrew. In Swete 3:20 the precisely delimited digital division `ἡθέ. τησεν` is rejoined as `ἡθέτησεν`, retaining every letter; only the internal line-division mark and whitespace are removed.
 
 Swete Jeremiah 4:23 preserves the exact isolated initial `Ἐ` before `ἔβλεψα` as a nonlexical source mark rather than assigning it an invented gloss. In 4:31, the exact sequence `Σειών·ἐκλυθήσεται` is separated at its existing Greek punctuation; both words and the punctuation remain unchanged. No other letter or grammar anomaly is silently regularized.
+
+In Jeremiah 6:29 the WLC written word `מ/אשת/ם` (24qeA) has two oral words `מֵ/אֵ֖שׁ` (243Hf) and `תַּ֣ם` (247G6). The guarded exporter retains both oral components with their individual source IDs and preserves the written word as the running source. No part of either reading is discarded.
