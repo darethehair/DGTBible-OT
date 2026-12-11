@@ -3318,3 +3318,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed 22 WLC and 21 Swete records in 21 native correspondences. Swete 38:9 preserves the full title, including its nested last line. Swete 38:16 is grouped against Hebrew 38:16–17 without inventing a Greek verse 17.
 - Preserved the independent wording of the steps and sign, the writing/prayer heading, the difficult images in the song, the two placements of the sins, and the differing form of the closing instructions and question.
 - Next unfinished translation: **Isaiah 39:1**.
+
+### Isaiah 39 integrated
+
+- Separately reviewed eight WLC and eight Swete records, all paired once. Retained the extended Greek message party and lists, the written and oral storage-word suffixes in Hebrew 39:2, the separate wording of the judgment, and Hezekiah’s different final responses.
+- Next unfinished translation: **Isaiah 40:1**.

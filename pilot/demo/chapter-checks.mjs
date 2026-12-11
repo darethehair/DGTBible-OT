@@ -12309,6 +12309,26 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(20).source_tokens.some(t=>t.surface==="θιὲ"));
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/39/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/39/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/39/"+n);
+        for (let n=1;n<=8;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(gr(1).layers.direct.text,/letters and envoys and gifts/);
+        assert.doesNotMatch(mt(1).layers.direct.text,/envoys/);
+        const reading=mt(2).readings[0];
+        assert.deepEqual([reading.ketiv.upstream_id,reading.qere.upstream_id],["23Dza","23X3B"]);
+        assert.match(reading.ketiv.morphology,/Sp3fs$/);
+        assert.match(reading.qere.morphology,/Sp3ms$/);
+        assert.ok(gr(2).source_tokens.some(t=>t.surface==="νεχωθὰ"));
+        assert.match(mt(2).layers.direct.text,/all his domain/);
+        assert.ok(gr(5).source_tokens.some(t=>t.surface==="κἶπεν"));
+        assert.match(mt(7).layers.direct.text,/will become eunuchs/);
+        assert.match(gr(7).layers.direct.text,/will make them eunuchs/);
+        assert.match(mt(8).layers.direct.text,/which you spoke.*peace and faithfulness/);
+        assert.match(gr(8).layers.direct.text,/which he spoke.*let there be peace and righteousness/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
