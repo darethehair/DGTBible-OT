@@ -3276,3 +3276,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed nine WLC and nine native Swete records in eight correspondences. Grouped 2–3 to preserve the Greek opening accusatives with the preceding vain hope, retaining all native verse numbers.
 - Retained the independent Egyptian help, lion, flying birds, fleeing, and final fire/furnace or capture imagery. Exact Swete spellings remain unchanged.
 - Next unfinished translation: **Isaiah 32:1**.
+
+### Isaiah 32 integrated
+
+- Separately reviewed twenty WLC and twenty native Swete verses in eighteen correspondences. Grouped 13–15 for the continuation into the until clause while retaining each native reference. Preserved Swete’s unnumbered opening blessing in a study note outside lexical layers.
+- Retained the different kinds of speech, the wilderness and Chermel contrast, the hail and closing livestock imagery. Exported both WLC written/oral pairs at 32:7 and 32:15.
+- Next unfinished translation: **Isaiah 33:1**.
