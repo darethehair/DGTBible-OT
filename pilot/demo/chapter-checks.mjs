@@ -11527,6 +11527,33 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(6).layers.direct.text,/shade from heat.*harshness/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/5/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/5/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/5/"+n);
+        for (let n=1;n<=30;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        for (const n of [2,4]) {
+            assert.match(mt(n).layers.direct.text,/bad grapes/);
+            assert.match(gr(n).layers.direct.text,/thorns/);
+        }
+        assert.match(mt(7).layers.direct.text,/justice.*bloodshed/);
+        assert.match(gr(7).layers.direct.text,/justice.*lawlessness/);
+        assert.match(gr(5).source_text,/ἔστιι/u);
+        assert.equal(gr(11).source_tokens.filter(w=>w.surface==="σίκερα").length,1);
+        assert.equal(gr(25).source_tokens.filter(w=>w.surface==="ἐπάταξεν").length,1);
+        assert.ok(mt(29).readings.some(r=>r.ketiv.upstream_id==="23yrZ"&&r.qere.upstream_id==="23cpd"));
+        const row=gr(20);
+        const dark=row.source_tokens.flatMap(w=>w.components).filter(c=>c.surface==="σκότος");
+        const words=row.layers.direct.tokens.filter(w=>w.surface==="darkness");
+        assert.equal(dark.length,2);
+        assert.equal(words.length,2);
+        for (let i=0;i<2;i++) {
+            const active=highlight(row,words[i].id);
+            assert.ok(active.has(dark[i].id));
+            assert.ok(!active.has(dark[1-i].id));
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

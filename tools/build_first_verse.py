@@ -839,6 +839,16 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         if text.count("μηνίσ κους") != 1:
             raise ValueError("Unexpected divided crescent ornament in Swete Isaiah 3:18")
         text = text.replace("μηνίσ κους", "μηνίσκους")
+    if (book, chapter, number, paragraph) in {("Isa", 5, 5, None), ("Isa", 5, 11, None)}:
+        pieces, joined = {5: ("ἔστ ιι", "ἔστιι"), 11: ("σί κερα", "σίκερα")}[number]
+        pattern = r"\s+".join(re.escape(part) for part in pieces.split())
+        text, divisions = re.subn(pattern, joined, text)
+        if divisions != 1:
+            raise ValueError("Unexpected lexical division in Swete Isaiah 5")
+    if (book, chapter, number, paragraph) == ("Isa", 5, 25, None):
+        text, divisions = re.subn(r"ἐπά\.\s+ταξεν", "ἐπάταξεν", text)
+        if divisions != 1:
+            raise ValueError("Unexpected divided striking verb in Swete Isaiah 5:25")
     chunks = text.split()
     if (book, chapter, number, paragraph) == ("Prov", 22, 17, None):
         # The pinned section siglum sits immediately before the article.

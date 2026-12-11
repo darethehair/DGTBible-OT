@@ -237,3 +237,5 @@ The TEI has 66 chapters, but wrapper counting alone is not a native textual inve
 - Isaiah 2:1 retains the nested Greek line “and concerning Jerusalem” in its native verse; 2:3 joins the printed split within ἔθνη by an exact guard. Native Greek chapter 2 ends at 2:21. Hebrew 2:22 is an explicit unmatched row, not a numbered Greek supplement.
 
 - Isaiah 3:18 joins the exact pinned division μηνίσ κους as μηνίσκους. Unusual intact spellings, including Greek 3:12 and 3:17, are not replaced; their tentative interpretations are in the verse notes. WLC Isaiah 3:16 preserves both the written and oral readings.
+
+- Isaiah 5 joins the exact divided forms ἔστ ιι (as ἔστιι) and σί plus a line break plus κερα; 5:25 joins the two sides of ἐπά. followed by ταξεν, treating its internal period as a non-running division mark. Other unusual intact spellings remain unchanged. The § Ζ at 5:2 is tagged marginal and stays out of running text. Hebrew 5:29 exports its written and oral forms.
