@@ -3486,3 +3486,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately translated, occurrence-aligned and linguistically reviewed 31 WLC and 31 Swete native verse records in 31 correspondences. Preserved the Hebrew/Greek heart imagery, the differing sound of warning and behavior of birds, the four exact written/oral Hebrew pairs, the Hebrew Genesis echo versus Greek “nothing,” and killers versus the slain.
 - Guarded the exact 4:23 nonlexical mark and 4:31 word boundary without changing pinned source letters. No earlier chapter records were changed.
 - Next unfinished translation: **Jeremiah 5:1**.
+
+### Jeremiah 5 integrated
+
+- Separately translated, occurrence-aligned and linguistically reviewed 31 WLC and 31 Swete native records in 30 correspondences. Swete 5:16 begins the harvest clause numbered 5:17 in Hebrew; both native verse boundaries are preserved in the 5:16–17 passage.
+- Retained all three written/oral Hebrew readings, the opposite commands about branches/supports, the two cases of orphan and widow/poor, and priests ruling at the prophets’ direction versus clapping their hands. Exact irregular Greek digital forms are retained with notes.
+- Next unfinished translation: **Jeremiah 6:1**.
