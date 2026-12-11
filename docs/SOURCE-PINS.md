@@ -239,3 +239,5 @@ The TEI has 66 chapters, but wrapper counting alone is not a native textual inve
 - Isaiah 3:18 joins the exact pinned division μηνίσ κους as μηνίσκους. Unusual intact spellings, including Greek 3:12 and 3:17, are not replaced; their tentative interpretations are in the verse notes. WLC Isaiah 3:16 preserves both the written and oral readings.
 
 - Isaiah 5 joins the exact divided forms ἔστ ιι (as ἔστιι) and σί plus a line break plus κερα; 5:25 joins the two sides of ἐπά. followed by ταξεν, treating its internal period as a non-running division mark. Other unusual intact spellings remain unchanged. The § Ζ at 5:2 is tagged marginal and stays out of running text. Hebrew 5:29 exports its written and oral forms.
+
+- In Swete Isaiah 6:10 an editorial slash is retained as punctuation directly before the second word for “ears,” not as part of its lexical occurrence. Other unusual intact spellings are kept and discussed in the notes.

@@ -11554,6 +11554,36 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/6/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/6/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/6/"+n);
+        for (let n=1;n<=13;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(1).layers.direct.text,/robe hems filled the temple/);
+        assert.match(gr(1).layers.direct.text,/house was full of his glory/);
+        for (const [row,form] of [[mt(3),"קדוש"],[gr(3),"αγιος"]]) {
+            const norm=s=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
+            const source=row.source_tokens.flatMap(w=>w.components).filter(c=>norm(c.surface)===form);
+            const words=row.layers.direct.tokens.filter(w=>w.surface.toLowerCase()==="holy");
+            assert.equal(source.length,3);
+            assert.equal(words.length,3);
+            for (let i=0;i<3;i++) {
+                const active=highlight(row,words[i].id);
+                assert.ok(active.has(source[i].id));
+                for (const j of [0,1,2].filter(j=>j!==i)) assert.ok(!active.has(source[j].id));
+            }
+        }
+        assert.match(mt(8).layers.direct.text,/go for us/);
+        assert.match(gr(8).layers.direct.text,/go to this people/);
+        const g=gr(10);
+        assert.match(g.source_text,/τοῖς\/ ὠσὶν/u);
+        assert.equal(g.source_tokens.filter(w=>w.kind==="word"&&w.surface==="ὠσὶν").length,2);
+        assert.ok(!g.source_tokens.some(w=>w.kind==="word"&&w.surface.includes("/")));
+        assert.match(g.layers.direct.text,/I will heal them/);
+        assert.match(mt(13).layers.direct.text,/holy seed/);
+        assert.doesNotMatch(gr(13).layers.direct.text,/holy seed/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
