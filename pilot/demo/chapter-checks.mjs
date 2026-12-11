@@ -13554,6 +13554,44 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(gr(18).layers.direct.text,/double/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Jer/17/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/17/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/17/"+n);
+        for (let n=1;n<=27;n++) {
+            const map=findMappingForMT(mt(n).id);
+            if (n<=4) {
+                assert.equal(map.relation,"unmatched");
+                assert.deepEqual(map.lxx,[]);
+                assert.equal(gr(n),undefined);
+            } else if (n===22 || n===23) {
+                assert.equal(map.relation,"span");
+                assert.deepEqual(map.mt,[mt(22).id,mt(23).id]);
+                assert.deepEqual(map.lxx,[gr(22).id,gr(23).id]);
+            } else assert.deepEqual(map.lxx,[gr(n).id]);
+        }
+        for (const [n,k,q] of [[8,"24xRk","24agE"],[10,"24VMR","24nHt"],[11,"245Q5","24qJK"],[13,"24Qsp","24q5z"],[19,"249WF","24Ddt"],[23,"248ms","244aE"],[24,"24M4p","248MU"]]) {
+            assert.deepEqual(mt(n).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[[k,q]]);
+        }
+        assert.equal(gr(5).source_tokens[0].surface,"⁵Ἐπικατάρατος");
+        for (const [v,stem,word] of [[gr(8),"φοβηθησεται","fear"],[mt(22),"שבת","Sabbath"],[gr(22),"σαββατων","Sabbaths"]]) {
+            const src=v.source_tokens.flatMap(t=>t.components).filter(c=>c.surface.normalize("NFD").replace(/\p{M}/gu,"")===stem);
+            const en=v.layers.direct.tokens.filter(t=>t.surface===word);
+            assert.equal(src.length,2);
+            assert.equal(en.length,2);
+            for (const [i,w] of en.entries()) {
+                const active=highlight(v,w.id);
+                for (const [j,c] of src.entries()) assert.equal(active.has(c.id),i===j);
+            }
+        }
+        assert.match(mt(8).layers.direct.text,/not see when heat comes/);
+        assert.match(mt(9).layers.direct.text,/deceitful.*incurable/);
+        assert.match(gr(9).layers.direct.text,/deep.*it is a human being/);
+        assert.match(mt(21).layers.direct.text,/bring it through the gates/);
+        assert.match(gr(21).layers.direct.text,/go out through the gates/);
+        assert.match(mt(26).layers.direct.text,/grain offering/);
+        assert.match(gr(26).layers.direct.text,/incense offerings and manna/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
