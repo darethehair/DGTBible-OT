@@ -3168,3 +3168,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed 22 WLC and 21 native Swete records in 21 correspondence rows. WLC 13:19–20 maps to Greek 13:19, in whose continuous text the printed 20 is retained as nonlexical punctuation. No Greek 13:20 record is fabricated.
 - Preserved the independent heavenly, gold and desolation imagery and the Hebrew and Greek creature lists. The written and oral WLC readings at 13:16 are exported. Notes record the distinctive wording and unusual source forms.
 - Next unfinished translation: **Isaiah 14:1**.
+
+### Isaiah 14 integrated
+
+- Separately reviewed 32 WLC and 32 native Swete records in 32 one-to-one mappings. Preserved the two witnesses’ independent wording in the taunt against Babylon’s king, the oath or declaration about Assyria, and the oracle dated to the death of Ahaz.
+- Source-specific notes distinguish Sheol and the shades from Hades and the giants; the Hebrew shining one, son of dawn from Greek morning star rising at dawn; and the messengers of a nation from the kings of nations. No pinned source spelling is silently modernized.
+- Next unfinished translation: **Isaiah 15:1**.
