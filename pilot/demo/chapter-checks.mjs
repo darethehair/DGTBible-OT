@@ -13449,6 +13449,29 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(gr(17).layers.direct.text,/says the Lord/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Jer/13/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/13/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/13/"+n);
+        for (let n=1;n<=27;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(7).layers.direct.text,/to Perath/);
+        assert.match(gr(7).layers.direct.text,/Euphrates river/);
+        assert.match(mt(18).layers.direct.text,/queen mother/);
+        assert.match(gr(18).layers.direct.text,/ones in power/);
+        assert.deepEqual(mt(16).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["242K9","24Xqr"]]);
+        assert.deepEqual(mt(20).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["24yqG","246ev"],["24gZp","24dmq"]]);
+        assert.ok(gr(17).source_tokens.some(t=>t.surface==="κεκρυμμέναως"));
+        for (const [v,src,word] of [[mt(12),"נבל","jar"],[gr(12),"ασκος","wineskin"],[mt(9),"גאון","pride"],[gr(9),"υβριν","arrogance"]]) {
+            const source=v.source_tokens.flatMap(t=>t.components).filter(c=>c.surface.normalize("NFD").replace(/\p{M}/gu,"")===src);
+            const terms=v.layers.direct.tokens.filter(t=>t.surface===word);
+            assert.equal(source.length,2);
+            assert.equal(terms.length,2);
+            for (const [i,w] of terms.entries()) {
+                const active=highlight(v,w.id);
+                for (const [j,c] of source.entries()) assert.equal(active.has(c.id),i===j);
+            }
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
