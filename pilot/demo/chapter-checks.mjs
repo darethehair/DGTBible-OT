@@ -13215,6 +13215,34 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(31).layers.direct.text,/over the slain/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Jer/5/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/5/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/5/"+n);
+        for (let n=1;n<=31;n++) if (n!==16 && n!==17) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        const pair=findMappingForMT(mt(16).id);
+        assert.equal(pair.relation,"span");
+        assert.deepEqual(pair.mt,[mt(16).id,mt(17).id]);
+        assert.deepEqual(pair.lxx,[gr(16).id,gr(17).id]);
+        assert.equal(pair,findMappingForMT(mt(17).id));
+        assert.match(mt(16).layers.direct.text,/quiver/);
+        assert.doesNotMatch(gr(16).layers.direct.text,/quiver/);
+        assert.match(gr(16).layers.direct.text,/devour your harvest/);
+        assert.match(gr(17).layers.direct.text,/olive orchards/);
+        for (const [n,k,q] of [[6,"24txJ","24pBm"],[7,"24rPn","24BPG"],[24,"24qex","24GE5"]]) {
+            assert.deepEqual(mt(n).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[[k,q]]);
+        }
+        assert.ok(gr(6).source_tokens.some(t=>t.surface==="sἴσχυσαν"));
+        assert.match(mt(10).layers.direct.text,/Remove her branches/);
+        assert.match(gr(10).layers.direct.text,/Leave behind her supports/);
+        assert.match(mt(31).layers.direct.text,/priests ruled at their direction/);
+        assert.match(gr(31).layers.direct.text,/priests clapped their hands/);
+        for (const n of [9,29]) {
+            assert.match(mt(n).layers.direct.text,/call to account/);
+            assert.match(gr(n).layers.direct.text,/take vengeance/);
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
