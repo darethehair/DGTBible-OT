@@ -12423,6 +12423,29 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(28).layers.direct.text,/the rulers defiled my holy things/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/44/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/44/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/44/"+n);
+        for (let n=1;n<=28;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(2).layers.direct.text,/Jeshurun/);
+        assert.match(gr(2).layers.direct.text,/beloved Israel/);
+        assert.match(mt(6).layers.direct.text,/I am the last/);
+        assert.match(gr(6).layers.direct.text,/I am after these things/);
+        assert.ok(!gr(12).source_tokens.some(t=>t.surface==="αὐτοῦκαὶ"));
+        assert.ok(mt(14).source_tokens.some(t=>t.surface==="אֹ֖רֶן"));
+        assert.deepEqual(mt(17).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["23mdJ","23ZkF"]]);
+        assert.match(mt(21).layers.direct.text,/will not be forgotten by me/);
+        assert.match(gr(21).layers.direct.text,/do not forget me/);
+        const group=mt(24).readings[0];
+        assert.deepEqual(group.ketiv.components.map(c=>c.upstream_id),["23Pzf","23yH3"]);
+        assert.equal(group.qere.upstream_id,"23BvR");
+        assert.match(mt(24).layers.direct.text,/Who was with me/);
+        assert.match(gr(26).layers.direct.text,/Idumaea/);
+        assert.match(mt(28).layers.direct.text,/Cyrus, My shepherd/);
+        assert.match(gr(28).layers.direct.text,/Cyrus to be prudent/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
