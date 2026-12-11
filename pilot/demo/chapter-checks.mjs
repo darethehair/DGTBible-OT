@@ -13058,6 +13058,34 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(24).layers.direct.text,/What is it\?/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/66/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/66/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/66/"+n);
+        for (let n=1;n<=24;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(2).layers.direct.text,/all these came to be/);
+        assert.match(gr(2).layers.direct.text,/all these things are mine/);
+        for (const [v, pattern] of [[mt(6),/^ק[֤֖֣]?וֹל$/],[gr(6),/^φωνὴ$/]]) {
+            const src=v.source_tokens.filter(t=>pattern.test(t.surface));
+            const en=v.layers.direct.tokens.filter(t=>t.surface.toLowerCase()==="sound");
+            assert.equal(src.length,3);
+            assert.equal(en.length,3);
+            for (const [i,w] of en.entries()) {
+                const linked=highlight(v,w.id);
+                for(const [j,t] of src.entries()) assert.equal(linked.has(t.components[0].id),i===j);
+            }
+        }
+        assert.deepEqual(mt(17).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["232Tq","23RUH"]]);
+        assert.match(mt(20).layers.direct.text,/a clean vessel/);
+        assert.match(gr(20).layers.direct.text,/with psalms/);
+        assert.match(mt(22).layers.direct.text,/new heavens/);
+        assert.match(gr(22).layers.direct.text,/new heaven and/);
+        assert.doesNotMatch(mt(23).layers.direct.text,/Jerusalem/);
+        assert.match(gr(23).layers.direct.text,/before me in Jerusalem/);
+        assert.match(mt(24).layers.direct.text,/an abhorrence to all flesh/);
+        assert.match(gr(24).layers.direct.text,/a sight to all flesh/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

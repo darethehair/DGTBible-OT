@@ -309,3 +309,5 @@ In Swete Isaiah 59:17 the pinned transcription divides the noun as `ἐκδι.` 
 In Swete Isaiah 64:5 the pinned text divides the adjective as `δί καιον`. The importer joins this exact division there as `δίκαιον`, without altering its letters. The chapter’s native Swete 64:1 is already paired with WLC 63:19. The following 11 WLC verses pair with Swete 64:2–12 without renumbering either witness.
 
 Swete Isaiah 65:20 retains the exact printed `²¹` before `καὶ` and `²²` before `οὐ` as nonlexical labels in that native record. The single Greek verse corresponds to WLC 65:20–22; no Greek 65:21 or 65:22 native record is manufactured. WLC 65:4 and 65:7 preserve their written and oral forms separately.
+
+The whole-Isaiah source inventory leaves the exact unnumbered Swete 32 opening blessing outside numbered coverage, matching its existing study-note treatment. The narrow inventory guard checks the whole heading text at `32:head` before skipping that unnumbered element. No numbered source record is excluded.

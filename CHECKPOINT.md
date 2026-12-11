@@ -3456,3 +3456,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 25 WLC and 23 Swete records across 23 native correspondences. Kept exact written/oral forms in 65:4 and 65:7, plural Hebrew heavens versus singular in Swete, and distinct divine replies. One native Greek verse carries the content of WLC 65:20–22 and both printed labels, without manufacturing native Greek 65:21 or 65:22.
 - Next unfinished translation: **Isaiah 66:1**.
+
+### Isaiah 66 and book boundary
+
+- Separately reviewed 24 WLC and 24 Swete records across 24 native correspondences. Preserved Hebrew plural heavens and Greek singular heaven, the different birth and comfort clauses, the written and oral forms in 66:17, clean vessel versus psalms, and Greek Jerusalem in 66:23.
+- Independently verified exact native coverage and correspondence for all 66 chapters: 1,291 WLC records and 1,278 native Swete records, each present and mapped exactly once. The unnumbered Greek opening blessing remains separately preserved in the Isaiah 32 study note.
+- Next unfinished translation: **Jeremiah 1:1**.
