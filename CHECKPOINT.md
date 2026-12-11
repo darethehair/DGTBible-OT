@@ -3270,3 +3270,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed 33 WLC and 34 native Swete verses or paragraphs in 33 correspondences. Greek 30:5 paragraph 2 retains its exact native identity and groups with Greek 30:6 against the corresponding Hebrew oracle title and running verse.
 - Preserved Hebrew Rahab, turning and rest, teacher, seven days of light, and Topheth against the distinct Greek scene. Exported the WLC written/oral pairs in 30:5, 30:32 and 30:33.
 - Next unfinished translation: **Isaiah 31:1**.
+
+### Isaiah 31 integrated
+
+- Separately reviewed nine WLC and nine native Swete records in eight correspondences. Grouped 2–3 to preserve the Greek opening accusatives with the preceding vain hope, retaining all native verse numbers.
+- Retained the independent Egyptian help, lion, flying birds, fleeing, and final fire/furnace or capture imagery. Exact Swete spellings remain unchanged.
+- Next unfinished translation: **Isaiah 32:1**.

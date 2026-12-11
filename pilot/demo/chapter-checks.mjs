@@ -12111,6 +12111,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/31/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/31/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/31/"+n);
+        for (const n of [1,4,5,6,7,8,9]) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        const span=findMappingForMT(mt(2).id);
+        assert.equal(span.relation,"span");
+        assert.deepEqual(span.mt,[mt(2).id,mt(3).id]);
+        assert.deepEqual(span.lxx,[gr(2).id,gr(3).id]);
+        assert.match(mt(3).layers.direct.text,/horses are flesh and not spirit/);
+        assert.match(gr(3).layers.direct.text,/flesh of horses, and there is no help/);
+        assert.match(mt(4).layers.direct.text,/company of shepherds/);
+        assert.match(gr(4).layers.direct.text,/hills are filled/);
+        assert.match(mt(5).layers.direct.text,/passing over and rescuing/);
+        assert.match(gr(5).layers.direct.text,/preserve and he will save/);
+        assert.match(mt(8).layers.direct.text,/forced labor/);
+        assert.match(gr(8).layers.direct.text,/flee not from/);
+        assert.match(mt(9).layers.direct.text,/a fire in Zion.*a furnace in Jerusalem/);
+        assert.match(gr(9).layers.direct.text,/one fleeing will be captured/);
+        assert.ok(gr(9).source_tokens.some(t=>t.surface==="χὰυακι"));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
