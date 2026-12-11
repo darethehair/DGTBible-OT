@@ -3515,3 +3515,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately translated, occurrence-aligned and linguistically reviewed 25 Hebrew and 25 Swete native verse records in 25 correspondences. Hebrew 9:1–25 maps to native Swete 9:2–26; native Swete 9:1 remains with Hebrew 8:23.
 - Preserved the WLC written/oral distinction in 9:7, the exact mixed-script Swete token in 9:14, independently linked all three “boast” occurrences, and noted the differences in the jackal/dragon imagery, what one may boast in, and the circumcision and nation lists.
 - Next unfinished translation: **Jeremiah 10:1**.
+
+### Jeremiah 10 integrated
+
+- Separately translated, occurrence-aligned and linguistically reviewed 25 MT and 22 native Swete records across 21 correspondences. Kept the native Swete 10:5a, 10:9, 10:5b order in the span corresponding to MT 10:5–9; Hebrew 10:6–8 have no direct equivalents there, and Hebrew 10:10 is explicitly unmatched.
+- Preserved the Aramaic source and morphology in MT 10:11, both written/oral readings, and individual links in the doubled carrying verb. Notes distinguish wind from light, jackals from ostriches, and the singular Hebrew prayer from the plural Greek prayer.
+- Next unfinished translation: **Jeremiah 11:1**.
