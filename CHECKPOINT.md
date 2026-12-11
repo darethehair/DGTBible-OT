@@ -3411,3 +3411,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Separately reviewed 12 WLC and 11 Swete records across 12 native correspondences. Preserved righteousness versus mercy, monument and name versus renowned place, the Greek pair of male and female servants, and WLC 56:10 “they watched” with its oral “his watchmen” alternative. The final Hebrew verse is unmatched in Swete; no artificial mapping into Greek 57:1.
 - Next unfinished translation: **Isaiah 57:1**.
+
+### Isaiah 57 integrated
+
+- Separately reviewed 21 WLC and 21 Swete records across 21 native correspondences. Preserved Hebrew rest on beds versus Greek burial, the distinct rendering of the High One and care for the crushed, the exact Greek spellings in 57:10 and 57:19, and the Hebrew written/oral form for the fruit of lips. Both occurrences of peace have their own links in each witness.
+- Next unfinished translation: **Isaiah 58:1**.

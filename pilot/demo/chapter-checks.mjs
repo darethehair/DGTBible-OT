@@ -12804,6 +12804,34 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(final.lxx,[]);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/57/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/57/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/57/"+n);
+        for (let n=1;n<=21;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(2).layers.direct.text,/rest on their beds/);
+        assert.match(gr(2).layers.direct.text,/His burial will be in peace/);
+        assert.match(mt(10).layers.direct.text,/It is hopeless/);
+        assert.ok(gr(10).source_tokens.some(t=>t.surface==="ΙΙαύσομαι"));
+        assert.match(gr(10).layers.direct.text,/I will stop/);
+        assert.match(mt(15).layers.direct.text,/I dwell.*with the crushed/);
+        assert.match(gr(15).layers.direct.text,/giving patience to the fainthearted/);
+        assert.deepEqual(mt(19).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["23MQX","23UMC"]]);
+        assert.ok(gr(19).source_tokens.some(t=>t.surface==="Ἰἀσομαι"));
+        for (const [verse, form] of [[mt(19),/^שָׁל/],[gr(19),/^εἰρήνην$/]]) {
+            const source=verse.source_tokens.filter(t=>form.test(t.surface));
+            const english=verse.layers.direct.tokens.filter(t=>t.surface.toLowerCase()==="peace");
+            assert.equal(source.length,2);
+            assert.equal(english.length,2);
+            for (const [i,e] of english.entries()) {
+                assert.ok(highlight(verse,e.id).has(source[i].components[0].id));
+                assert.ok(!highlight(verse,e.id).has(source[1-i].components[0].id));
+            }
+        }
+        assert.match(mt(21).layers.direct.text,/no peace/);
+        assert.match(gr(21).layers.direct.text,/no rejoicing/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
