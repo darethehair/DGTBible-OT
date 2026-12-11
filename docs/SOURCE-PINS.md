@@ -269,3 +269,5 @@ Swete Isaiah 21 has an unnumbered wilderness heading preserved in a study note; 
 Swete Isaiah 22:22 joins the exact split `ἀνοί` + newline + `γων`. Swete 22:23 retains internal printed `24` and `²⁵` as nonlexical, corresponding to three numbered WLC verses. The unnumbered Greek heading **Τὸ ῥῆμα τῆς φάραγγος Σειών.** is recorded in the study note.
 
 Swete Isaiah 23 preserves the unnumbered **Τὸ ῥῆμα Τύρου.** in the first study note. Exactly scoped joins cover split Greek forms in 23:2 and 23:9. The pinned spelling `Γύρου` in 23:16 remains unchanged.
+
+Swete Isaiah 24 applies two exact lexical boundary guards: `πάνταἔσονται` is split in 24:13 and `ἀποκλεί` plus the separated `σουσιν` is joined in 24:22. All lexical letters and native verse references are unchanged.

@@ -11937,6 +11937,32 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(18).layers.direct.text,/memorial contribution/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/24/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/24/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/24/"+n);
+        for (let n=1;n<=23;n++) if (n!==15 && n!==16) {
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        }
+        const span=findMappingForMT(mt(15).id);
+        assert.equal(span.relation,"span");
+        assert.deepEqual(span.mt,[mt(15).id,mt(16).id]);
+        assert.deepEqual(span.lxx,[gr(15).id,gr(16).id]);
+        assert.match(mt(6).layers.direct.text,/are scorched/);
+        assert.match(gr(6).layers.direct.text,/will be poor/);
+        assert.match(mt(12).layers.direct.text,/gate has been smashed/);
+        assert.match(gr(12).layers.direct.text,/abandoned houses will perish/);
+        assert.match(mt(16).layers.direct.text,/I waste away, I waste away/);
+        assert.match(gr(16).layers.direct.text,/O Lord, the God of Israel.*hope for the devout/);
+        assert.ok(gr(13).source_tokens.some(t=>t.surface==="πάντα"));
+        assert.ok(gr(13).source_tokens.some(t=>t.surface==="ἔσονται"));
+        assert.ok(gr(22).source_tokens.some(t=>t.surface==="ἀποκλείσουσιν"));
+        assert.match(mt(22).layers.direct.text,/after many days/);
+        assert.match(gr(22).layers.direct.text,/after many generations/);
+        assert.match(mt(23).layers.direct.text,/moon will be abashed.*sun will be ashamed/);
+        assert.match(gr(23).layers.direct.text,/brick will melt.*wall will fall/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
