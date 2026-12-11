@@ -11758,6 +11758,22 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(32).layers.direct.text,/kings of nations/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/15/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/15/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/15/"+n);
+        for (let n=1;n<=9;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(1).layers.direct.text,/Ar of Moab.*Kir of Moab/);
+        assert.match(gr(1).layers.direct.text,/the wall of Moab/);
+        assert.equal(gr(2).source_tokens.filter(w=>w.surface==="Μωαβείτιδος"&&w.kind==="word").length,1);
+        assert.match(mt(5).layers.direct.text,/Eglath-shelishiyah/);
+        assert.match(gr(5).layers.direct.text,/three-year-old heifer/);
+        assert.match(mt(7).layers.direct.text,/wadi of the willows/);
+        assert.match(gr(7).layers.direct.text,/Arabs against the ravine/);
+        assert.match(mt(9).layers.direct.text,/a lion for the survivors/);
+        assert.match(gr(9).layers.direct.text,/Ariel.*Adama/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

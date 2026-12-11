@@ -872,6 +872,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         if text.count("εἶπ εν") != 1:
             raise ValueError("Unexpected divided Swete Isaiah 10:13 reporting verb")
         text = text.replace("εἶπ εν", "εἶπεν")
+    if (book, chapter, number, paragraph) == ("Isa", 15, 2, None):
+        text, divisions = re.subn(r"Μωαβ\.\s+είτιδος", "Μωαβείτιδος", text)
+        if divisions != 1:
+            raise ValueError("Unexpected split Moab noun in Swete Isaiah 15:2")
     chunks = text.split()
     if (book, chapter, number, paragraph) == ("Prov", 22, 17, None):
         # The pinned section siglum sits immediately before the article.
