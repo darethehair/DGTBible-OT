@@ -3204,3 +3204,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed 25 WLC and 25 native Swete verse records in 25 one-to-one mappings. Preserved the different lists of practitioners and rulers, water and occupation scenes, city names, and wording of the final blessing.
 - The exact unnumbered Swete heading is preserved in the study note, not in numbered links. Exact lexical boundaries in four Greek verses are handled without replacing any lexical letters. Hebrew and Greek identities and the different relation expressed in the highway passage remain explicit.
 - Next unfinished translation: **Isaiah 20:1**.
+
+### Isaiah 20 integrated
+
+- Separately reviewed six WLC and six native Swete records in six one-to-one mappings. Preserved the independent names in the Ashdod episode, command versus narrated obedience, repeated Greek time span, and different statements about covered and exposed bodies.
+- Exact Swete joins preserve the unusual spellings and are covered by chapter regressions.
+- Next unfinished translation: **Isaiah 21:1**.

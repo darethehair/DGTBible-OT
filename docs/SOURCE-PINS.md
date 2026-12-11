@@ -261,3 +261,5 @@ Swete Isaiah has an unnumbered heading before native 15:1, **Τὸ ῥῆμα τ
 Swete Isaiah 18:7 separates the exact pinned lexical join `λαοῦτεθλιμμένου` without changing either word’s letters.
 
 Swete Isaiah 19:6, 19:17–18 and 19:20 use narrowly guarded lexical joins or splits. The chapter-level unnumbered **Ὅρασις Αἰγύπτου.** (“A vision of Egypt.”) stays outside verse text and alignments and is recorded in a study note.
+
+Swete Isaiah 20:3–4 removes the two exact digital spaces inside `Αἰθίοψιν` and `νεανίοους`; both outputs retain the pinned lexical letters, including the unusual spellings.
