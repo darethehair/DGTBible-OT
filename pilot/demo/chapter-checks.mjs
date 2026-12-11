@@ -11714,6 +11714,30 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(6).layers.direct.text,/inhabitants of Zion.*was exalted in her midst/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/13/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/13/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/13/"+n);
+        for (const n of [...Array.from({length:18},(_,i)=>i+1),21,22]) {
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        }
+        const joined=findMappingForMT(mt(19).id);
+        assert.equal(joined.relation,"span");
+        assert.deepEqual(joined.mt,[mt(19).id,mt(20).id]);
+        assert.deepEqual(joined.lxx,[gr(19).id]);
+        assert.equal(gr(20),undefined);
+        assert.ok(gr(19).source_tokens.some(w=>w.surface.trim()==="20"&&w.kind==="punctuation"));
+        assert.ok(gr(1).source_tokens.some(w=>w.surface.trim()==="¹"&&w.kind==="punctuation"));
+        assert.match(gr(19).source_text,/20 oὐ/u);
+        assert.match(mt(10).layers.direct.text,/their constellations/);
+        assert.match(gr(10).layers.direct.text,/Orion/);
+        assert.match(mt(12).layers.direct.text,/gold of Ophir/);
+        assert.match(gr(12).layers.direct.text,/stone in Sophir/);
+        assert.ok(mt(16).readings.some(r=>r.ketiv.upstream_id==="231pu"&&r.qere.upstream_id==="23fNB"));
+        assert.match(gr(21).layers.direct.text,/sirens.*demons/);
+        assert.match(gr(22).layers.direct.text,/donkey-centaurs.*hedgehogs/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

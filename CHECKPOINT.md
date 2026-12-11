@@ -3162,3 +3162,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed six WLC and six native Swete verses in six one-to-one mappings. Preserved Hebrew Yah Yahweh and its strength and song against Greek Lord, glory and praise; preserved differences in the response to anger, the commands, and the address to Zion.
 - WLC 12:5 exposes the exact written and oral readings; the unusual Greek spellings are retained and read contextually in the translations.
 - Next unfinished translation: **Isaiah 13:1**.
+
+### Isaiah 13 integrated
+
+- Separately reviewed 22 WLC and 21 native Swete records in 21 correspondence rows. WLC 13:19–20 maps to Greek 13:19, in whose continuous text the printed 20 is retained as nonlexical punctuation. No Greek 13:20 record is fabricated.
+- Preserved the independent heavenly, gold and desolation imagery and the Hebrew and Greek creature lists. The written and oral WLC readings at 13:16 are exported. Notes record the distinctive wording and unusual source forms.
+- Next unfinished translation: **Isaiah 14:1**.

@@ -249,3 +249,5 @@ The TEI has 66 chapters, but wrapper counting alone is not a native textual inve
 - Isaiah 10:12 splits the two jammed Greek preposition/article pairs under an exact guard, and 10:13 joins the exact split reporting verb εἶπ εν. This changes neither lexical letters nor native numbering. WLC 10:6, 10:13 and 10:32 export their written/oral readings.
 
 Swete Isaiah 11:16 retains the pinned leading printed `¹6` outside lexical tokenization; the version does not create a new verse or alignment target.
+
+Swete Isaiah 13:1 and 13:19 retain the pinned printed labels `¹` and `20` outside lexical tokenization. The visible mixed-script negative in 13:19 is left unchanged.

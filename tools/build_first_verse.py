@@ -887,6 +887,11 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         if (book, chapter, number, paragraph, chunk) == ("Isa", 11, 16, None, "¹6"):
             words.append((None, None, [("¹6", None, None)], None))
             continue
+        if (book, chapter, paragraph) == ("Isa", 13, None):
+            marker = {(1, "¹Αμὼς"): "¹", (19, "20oὐ"): "20"}.get((number, chunk))
+            if marker:
+                words.append((None, None, [(" " + marker, None, None)], None))
+                chunk = chunk[len(marker):]
         if (book, chapter, number, paragraph, chunk) == ("Isa", 9, 9, None, "10"):
             # Printed verse marker, kept at its pinned location without creating a separate record.
             words.append((None, None, [(" 10", None, None)], None))
