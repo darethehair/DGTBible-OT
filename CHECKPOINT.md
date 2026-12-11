@@ -3084,3 +3084,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately reviewed 14 Hebrew and 14 native Greek verse records in 13 mappings. Hebrew 7:1–2 maps as a span to native Greek 6:12 and 7:1; the previously unwrapped line is preserved exactly once with Greek 6:12, and the printed (2) stays unlinked in Greek 7:1. Hebrew 7:3–14 maps to Greek 7:2–13.
 - Preserved Nadab versus the Hebrew title, the differing references to the gate, the different palm-tree images, lips and teeth versus sleepers, and turning versus desire.
 - Next unfinished translation: **Song of Songs 8:1**.
+
+### Song of Songs complete as reviewed pilot drafts
+
+- Separately reviewed the final chapter’s 14 Hebrew and 14 native Greek records in 14 mappings. Greek 8:3 keeps the pomegranate phrase from the corresponding Hebrew 8:2 at its native location. Preserved “a flame of Yah” in Hebrew and the Greek wings of fire, the differing pronouns in 8:10, and the pinned names and difficult spellings in the notes.
+- Whole-book coverage: all eight chapters, 117 Hebrew WLC records and 116 native Swete records linked exactly once. The verified inventory includes the full Greek 6:12 continuation and both Hebrew passages covered by the corresponding Greek spans without adding or duplicating a native verse.
+- Next unfinished translation: **Isaiah 1:1**.
