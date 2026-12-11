@@ -12282,6 +12282,33 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(38).layers.direct.text,/Armenia/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/38/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/38/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/38/"+n);
+        for (let n=1;n<=22;n++) if (![16,17].includes(n)) {
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        }
+        const span=findMappingForMT(mt(16).id);
+        assert.equal(span.relation,"span");
+        assert.deepEqual(span.mt,[mt(16).id,mt(17).id]);
+        assert.deepEqual(span.lxx,[gr(16).id]);
+        assert.equal(gr(17),undefined);
+        assert.match(mt(8).layers.direct.text,/steps of Ahaz/);
+        assert.match(gr(8).layers.direct.text,/steps of the house of your father/);
+        assert.match(mt(9).layers.direct.text,/A writing of Hezekiah/);
+        assert.match(gr(9).layers.direct.text,/A prayer of Hezekiah/);
+        assert.ok(gr(9).source_text.includes("τῆς μαλακίας αὐτοῦ."));
+        assert.ok(gr(12).source_tokens.some(t=>t.surface==="ἐπί"));
+        assert.ok(gr(12).source_tokens.some(t=>t.surface==="λοιπον"));
+        assert.ok(gr(16).source_tokens.some(t=>t.surface==="κἵλου"));
+        assert.match(gr(16).layers.direct.text,/sins behind me/);
+        assert.match(mt(17).layers.direct.text,/sins behind your back/);
+        assert.match(mt(20).layers.direct.text,/our lives/);
+        assert.match(gr(20).layers.direct.text,/my life/);
+        assert.ok(gr(20).source_tokens.some(t=>t.surface==="θιὲ"));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
