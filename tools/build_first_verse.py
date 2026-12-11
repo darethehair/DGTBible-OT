@@ -1761,6 +1761,18 @@ def import_mt_readings(cache, book, chapter, number):
                          morphology=None, language="hbo", components=components)
             readings.append(dict(display="ketiv", ketiv=reading_form(original), qere=group))
             continue
+        elif (book, chapter, number, original.get("id")) == ("Isa", 36, 12, "23AnP"):
+            # The written term has one two-word oral euphemism; preserve both oral components.
+            oral = note.findall("./{*}rdg[@type='x-qere']/{*}w") if note is not None else []
+            if (original.text != "שיני/הם" or [w.get("id") for w in oral] != ["23Qsw", "23CF2"]
+                    or [w.text for w in oral] != ["מֵימֵ֥י", "רַגְלֵי/הֶ֖ם"]):
+                raise ValueError("Unexpected WLC Isaiah 36:12 grouped qere")
+            components = [reading_form(w) for w in oral]
+            group = dict(surface=" ".join(w["surface"] for w in components),
+                         upstream_id="23Qsw", morphology=None, language="hbo",
+                         components=components)
+            readings.append(dict(display="ketiv", ketiv=reading_form(original), qere=group))
+            continue
         elif (book, chapter, number, original.get("id")) == ("2Kgs", 18, 27, "12AsV"):
             # The oral euphemism is two words; both replace the whole written word.
             oral = note.findall("./{*}rdg[@type='x-qere']/{*}w") if note is not None else []

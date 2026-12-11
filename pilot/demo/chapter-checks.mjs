@@ -12231,6 +12231,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(10).layers.direct.text,/gathered because of the Lord/);
     }
 
+
+    if (verses.some(v=>v.id==="mt/wlc/Isa/36/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/36/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/36/"+n);
+        for (let n=1;n<=22;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(7).layers.direct.text,/high places and whose altars/);
+        assert.doesNotMatch(gr(7).layers.direct.text,/altars/);
+        assert.ok(gr(8).source_tokens.some(t=>t.surface==="κυρίη"));
+        const readings=mt(12).readings;
+        assert.deepEqual(readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["23r46","233dV"],["23AnP","23Qsw"]]);
+        assert.deepEqual(readings[1].qere.components.map(c=>c.upstream_id),["23Qsw","23CF2"]);
+        assert.match(readings[1].qere.surface,/^מֵימֵ֥י רַגְלֵיהֶ֖ם$/u);
+        assert.match(mt(12).layers.direct.text,/their excrement.*their urine/);
+        assert.match(gr(12).layers.direct.text,/eat dung and drink urine/);
+        assert.ok(gr(13).source_tokens.some(t=>t.surface==="Ῥαψάκης"));
+        assert.match(mt(16).layers.direct.text,/water from your own cistern/);
+        assert.match(gr(16).layers.direct.text,/water from your bronze vessel/);
+        assert.match(mt(18).layers.direct.text,/Yahweh will deliver us/);
+        assert.match(gr(18).layers.direct.text,/God will rescue you/);
+        assert.ok(gr(19).source_tokens.some(t=>t.surface==="Ἐπφαρουαίμ"));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
