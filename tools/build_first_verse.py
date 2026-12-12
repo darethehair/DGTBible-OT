@@ -1122,6 +1122,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         text, count = re.subn(r"πλα-?\s+τείαις", "πλατείαις", text)
         if count != 1:
             raise ValueError("Unexpected Swete Lamentations 4:18 printed word division")
+    if (book, chapter, number, paragraph) == ("Ezek", 9, 3, None):
+        if text.count("τὸ—αἴθριον") != 1:
+            raise ValueError("Unexpected Swete Ezekiel 9:3 joined article and noun")
+        text = text.replace("τὸ—αἴθριον", "τὸ— αἴθριον")
     if (book, chapter, number, paragraph) == ("Ezek", 8, 16, None):
         if text.count("εἴκοσιἄνδρες") != 1:
             raise ValueError("Unexpected Swete Ezekiel 8:16 joined words")
@@ -1668,6 +1672,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
             and not (corpus == "lxx" and book == "Ezek" and chapter == 3 and paragraph is None
                      and ((number == 3 and surface == "μου" and source_text.endswith("στόματί"))
                           or (number == 12 and surface == "ἤκουσα" and source_text.endswith("κατόπισθέν μου, καὶ"))))
+            and not (corpus == "lxx" and (book, chapter, number, paragraph, surface) == ("Ezek", 9, 3, None, "αἴθριον")
+                     and source_text.endswith("τὸ—"))
             and not (corpus == "lxx" and (book, chapter, number, paragraph, surface) == ("Ezek", 8, 1, None, "καὶ")
                      and source_text.endswith(" ²"))
             and not (corpus == "lxx" and (book, chapter, number, paragraph, surface) == ("Ezek", 8, 16, None, "ἄνδρες")
@@ -2177,6 +2183,19 @@ def import_mt_readings(cache, book, chapter, number):
             components = [reading_form(w) for w in oral]
             group = dict(surface=" ".join(w["surface"] for w in components),
                          upstream_id="12cPo", morphology=None, language="hbo",
+                         components=components)
+            readings.append(dict(display="ketiv", ketiv=reading_form(original), qere=group))
+            continue
+        elif (book, chapter, number, original.get("id")) == ("Ezek", 9, 11, "26zuk"):
+            # The oral form adds "all" in a two-word reading; keep both exact components.
+            oral = note.findall("./{*}rdg[@type='x-qere']/{*}w") if note is not None else []
+            if (original.text != "כ/אשר" or note is None
+                    or note.findtext("./{*}catchWord") != original.text
+                    or [(w.get("id"), w.text) for w in oral] != [("265hm", "כְּ/כֹ֖ל"), ("26a8a", "אֲשֶׁ֥ר")]):
+                raise ValueError("Unexpected WLC Ezekiel 9:11 grouped qere")
+            components = [reading_form(w) for w in oral]
+            group = dict(surface=" ".join(w["surface"] for w in components),
+                         upstream_id="265hm", morphology=None, language="hbo",
                          components=components)
             readings.append(dict(display="ketiv", ketiv=reading_form(original), qere=group))
             continue
