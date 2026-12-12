@@ -4032,3 +4032,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 18 Hebrew MT and 18 native Swete records in 18 correspondences. Preserved the Hebrew cedar and thick boughs versus Swete’s cypress and clouds, and the different agencies in the mourning and consolation passages.
 - Exported the distinct Hebrew written and oral forms in 31:5. Retained Hebrew’s image of the fallen tree’s arm versus Greek offspring, without harmonizing the oracle’s final commands.
 - Next unfinished translation: **Ezekiel 32:1**.
+
+### Ezekiel 32 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 32 Hebrew MT and 31 native Swete records in 28 correspondences. Preserved the two dates, net and hook imagery, different agencies and burial descriptions, and the contrast between Hebrew Edom and Swete's Assyrian rulers.
+- Native Greek has no 32:19. Spans across 32:19–21, 22–23 and 24–25 preserve relocated or abbreviated content without inventing Greek text or changing native labels.
+- Exported the Hebrew written and oral readings at 32:31–32, including the difference between written “his terror” and read “my terror” in 32:32. Retained the embedded non-letter mark in the pinned Greek text of 32:3, with normal transliteration for the underlying word.
+- Next unfinished translation: **Ezekiel 33:1**.
