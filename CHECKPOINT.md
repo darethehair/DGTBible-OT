@@ -3944,3 +3944,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 24 Hebrew MT and 24 native Swete records in 24 correspondences. Preserved distinct descriptions of the eagles, the planting and withering of the vine, and the different tense and ownership in the interpretation of the covenant.
 - Kept Hebrew's additional Babylon and judgment clauses at 17:20, the written and oral fugitive forms in 17:21, and Swete's extra hanging and restoration clauses in 17:23. Both witnesses' repeated escape verbs are checked occurrence by occurrence.
 - Next unfinished translation: **Ezekiel 18:1**.
+
+### Ezekiel 18 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 32 Hebrew MT and 32 native Swete records in 32 correspondences. Kept the different wording and tense of the sour-grapes proverb, the contrast between Hebrew justice and righteousness and Greek righteousness and mercy, and the individual responsibility statements.
+- Preserved four written and oral readings at 18:20–21, 18:24 and 18:28; Hebrew's repeated seeing versus Greek fearing in 18:14; and Hebrew's final “turn away and live,” absent from Swete.
+- Next unfinished translation: **Ezekiel 19:1**.
