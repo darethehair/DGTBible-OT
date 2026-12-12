@@ -4058,3 +4058,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 15 Hebrew MT and 15 native Swete records in 15 correspondences. Preserved the repeated pursuit of blood in Hebrew, differing descriptions of Seir’s desolation, and the distinct reported claim and divine-presence clauses in 35:10.
 - Exported WLC’s written and oral forms at 35:9 and 35:12. Retained the two Greek print splits at 35:2 and 35:11 with occurrence-specific links to both fragments. Greek 35:15 is partial, with no equivalent for the opening comparison to Israel’s inheritance.
 - Next unfinished translation: **Ezekiel 36:1**.
+
+### Ezekiel 36 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 38 Hebrew MT and 38 native Swete records in 36 correspondences. Preserved the branches versus grapes contrast, the cleansing and new-heart promises, Eden versus a garden of delight, and Swete’s distinct future “I will do it.”
+- Exported five written/oral WLC readings across 36:13–15. Marked native Greek 36:15 as partial. The spans at 36:17–18 and 36:29–30 preserve shifts in idolatry and grain/famine wording without changing any native verse label. Retained Swete’s distinct, sometimes irregular spellings.
+- Next unfinished translation: **Ezekiel 37:1**.

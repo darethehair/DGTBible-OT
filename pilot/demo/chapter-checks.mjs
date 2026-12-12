@@ -16072,6 +16072,31 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(10).layers.direct.text,/I will inherit them.*the Lord is there/);
         assert.equal(findMappingForMT(mt(15).id).relation,"partial");
     }
+    if (verses.some(v=>v.id==="mt/wlc/Ezek/36/1")) {
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/36/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/36/${n}`);
+        assert.match(mt(8).layers.direct.text,/branches.*fruit.*will soon come/);
+        assert.match(gr(8).layers.direct.text,/eat your grapes and fruit.*hope to come/);
+        assert.deepEqual(mt(13).readings.map(r=>[r.ketiv.surface,r.qere.surface]),[["אתי","אָ֑תְּ"],["גויך","גּוֹיַ֖יִךְ"]]);
+        assert.deepEqual(mt(14).readings.map(r=>[r.ketiv.surface,r.qere.surface]),[["וגויך","וְגוֹיַ֖יִךְ"],["תכשלי","תְשַׁכְּלִי"]]);
+        assert.deepEqual(mt(15).readings.map(r=>[r.ketiv.surface,r.qere.surface]),[["וגויך","וְגוֹיַ֨יִךְ֙"]]);
+        assert.equal(findMappingForMT(mt(15).id).relation,"partial");
+        for (const n of [17,29]) {
+            const s=findMappingForMT(mt(n).id);
+            assert.equal(s.relation,"span");
+            assert.deepEqual(s.mt,[mt(n).id,mt(n+1).id]);
+            assert.deepEqual(s.lxx,[gr(n).id,gr(n+1).id]);
+        }
+        assert.match(mt(18).layers.direct.text,/blood which they shed/);
+        assert.doesNotMatch(gr(18).layers.direct.text,/blood/);
+        assert.match(mt(26).layers.direct.text,/heart of stone.*heart of flesh/);
+        assert.match(gr(26).layers.direct.text,/stony heart.*heart made of flesh/);
+        assert.match(gr(30).layers.direct.text,/multiply it.*famine/);
+        assert.match(mt(35).layers.direct.text,/garden of Eden/);
+        assert.match(gr(35).layers.direct.text,/garden of delight/);
+        assert.match(mt(36).layers.direct.text,/have done it/);
+        assert.match(gr(36).layers.direct.text,/will do it/);
+    }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
