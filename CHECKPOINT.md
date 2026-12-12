@@ -3920,3 +3920,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 23 Hebrew MT and 23 native Swete records in 23 correspondences. Retained foxes in ruins versus deserted places and the different breach, flock and wall expressions.
 - Preserved the visible division of the Greek seeing verb in 13:6 and tested the separate peace occurrences in 13:10. The uncertain sewn objects and the Hebrew flying expression are documented without replacing either with the Greek cushions and dispersal.
 - Next unfinished translation: **Ezekiel 14:1**.
+
+### Ezekiel 14 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 23 Hebrew MT and 23 native Swete records in 22 correspondences. Retained Hebrew idols and a stumbling block versus Greek thoughts and punishment, and the differences in the four judgments and descriptions of the surviving children.
+- Preserved the written and oral Hebrew forms at 14:4, 14:14 and 14:20. Aligned 14:22–23 as a span without renumbering or combining the verse records: Swete 14:23 begins by completing the preceding statement about what the survivors' observers will see.
+- Next unfinished translation: **Ezekiel 15:1**.

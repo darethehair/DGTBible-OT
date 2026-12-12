@@ -15476,6 +15476,33 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(23).layers.direct.text,/they will know/);
     }
 
+
+    const ezek14=verses.find(v=>v.id==="mt/wlc/Ezek/14/1");
+    if(ezek14){
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/14/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/14/${n}`);
+        for(let n=1;n<=21;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        const span=findMappingForMT(mt(22).id);
+        assert.equal(span.relation,"span");
+        assert.deepEqual(span.mt,[mt(22).id,mt(23).id]);
+        assert.deepEqual(span.lxx,[gr(22).id,gr(23).id]);
+        assert.match(mt(3).layers.direct.text,/their idols/);
+        assert.match(gr(3).layers.direct.text,/their thoughts/);
+        assert.match(gr(22).layers.direct.text,/their ways$/);
+        assert.match(gr(23).layers.direct.text,/^and their thoughts/);
+        for(const [n,ketiv,qere] of [[4,"בה","בָ֖א"],[14,"דנאל","דָּנִיֵּ֣אל"],[20,"דנאל","דָּנִיֵּ֣אל"]]){
+            assert.equal(mt(n).readings.length,1);
+            assert.equal(mt(n).readings[0].display,"ketiv");
+            assert.equal(mt(n).readings[0].ketiv.surface,ketiv);
+            assert.equal(mt(n).readings[0].qere.surface,qere);
+        }
+        for(const [v,english,hebrew] of [[mt(3),"idols","גִלּֽוּלֵי"],[gr(3),"thoughts","διανοήματα"]]){
+            const en=v.layers.direct.tokens.find(t=>t.surface===english);
+            const src=v.source_tokens.flatMap(t=>t.components).find(t=>t.surface===hebrew);
+            assert.ok(highlight(v,en.id).has(src.id));
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
