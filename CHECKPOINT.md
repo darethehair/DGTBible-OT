@@ -3758,3 +3758,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Preserved the Hebrew first-person written versus second-person oral reading at 46:11, the split Greek royal title, the separate place names, the Greek reference to Apis and the Greek sword, and the distinct Hebrew and Greek epithets and judgments.
 - Verified both separate Hebrew Pharaoh occurrences in 46:25 and kept the extra feminine sentence in native Swete 26:28.
 - Next unfinished translation: **Jeremiah 47:1**.
+
+### Jeremiah 47 integrated
+
+- Independently translated, occurrence-aligned and linguistically reviewed seven Hebrew MT and eight native Swete records (29:1 paragraphs 1 and 2, then 29:2–7), across six correspondences. Preserved the separate Greek heading and speech formula, and the different cutting-question boundary shared across verses 5–6.
+- Kept the Hebrew reference to Pharaoh and Gaza in the heading, the distinct Tyre and Sidon wording, Caphtor versus unnamed islands, and the remaining Enakeim and differing commands to the sword in Swete. Verified the two separate Greek “how long” links.
+- Separated the two printed Greek markers from their following lexical words without changing the visible source characters or their adjacency; tested both exact native locations.
+- Next unfinished translation: **Jeremiah 48:1**.
