@@ -4001,3 +4001,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 21 Hebrew MT and 21 native Swete records in 21 correspondences. Preserved Jerusalem's shattered gates versus Swete's perishing nations; the Hebrew plural agents versus Greek singular in 26:12; and the positive Hebrew splendor in the land of the living versus Greek's prohibition against rising there.
 - Kept the two printed Greek fragments of the verb “said” at 26:2 aligned together without changing the source display. Repeated Greek verbs at 26:4 remain independently linked.
 - Next unfinished translation: **Ezekiel 27:1**.
+
+### Ezekiel 27 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 36 Hebrew MT and 35 native Swete records in 36 correspondences. Preserved Tarshish versus Carthaginians, Swete's additional gold, east versus south wind, and the separate vocabulary of Tyre's ship and trade catalogue.
+- Greek native 27:18 keeps the embedded printed (19) outside lexical alignment; native 27:19 remains separate. Hebrew 27:31 has no Swete counterpart and remains unmatched. Preserved all three exported written/oral Hebrew readings.
+- Indexed the already-parsed source for first-match WLC verses and Swete chapters without changing source pins, native verse or paragraph selection, or release checks.
+- Next unfinished translation: **Ezekiel 28:1**.

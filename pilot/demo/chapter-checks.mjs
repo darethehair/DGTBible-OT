@@ -15852,6 +15852,29 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(mt(21).layers.direct.text,/will be sought/);
         assert.doesNotMatch(gr(21).layers.direct.text,/sought/);
     }
+    if (verses.some(v=>v.id==="mt/wlc/Ezek/27/1")) {
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/27/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/27/${n}`);
+        assert.match(mt(12).layers.direct.text,/Tarshish/);
+        assert.match(gr(12).layers.direct.text,/Carthaginians/);
+        assert.doesNotMatch(mt(12).layers.direct.text,/gold/);
+        assert.match(gr(12).layers.direct.text,/gold/);
+        for (const [n,written,oral] of [[3,"הישבתי","הַיֹּשֶׁ֨בֶת֙"],[6,"כתים","כִּתִּיִּֽים"],[15,"והובנים","וְהָבְנִ֔ים"]])
+            assert.deepEqual(mt(n).readings.map(r=>[r.ketiv.surface,r.qere.surface]),[[written,oral]]);
+        const marker=gr(18).source_tokens.find(t=>t.surface.trim()==="(19)");
+        assert.equal(marker.kind,"punctuation");
+        assert.deepEqual(marker.components,[]);
+        assert.match(gr(18).source_text,/\(19\) καὶ/);
+        assert.deepEqual(findMappingForMT(mt(19).id).lxx,[gr(19).id]);
+        assert.match(mt(26).layers.direct.text,/east wind/);
+        assert.match(gr(26).layers.direct.text,/south wind/);
+        assert.equal(gr(31),undefined);
+        assert.equal(findMappingForMT(mt(31).id).relation,"unmatched");
+        assert.deepEqual(findMappingForMT(mt(31).id).lxx,[]);
+        assert.match(gr(32).layers.direct.text,/their sons/);
+        assert.match(mt(36).layers.direct.text,/hissed over you/);
+        assert.match(gr(36).layers.direct.text,/hissed at you/);
+    }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
