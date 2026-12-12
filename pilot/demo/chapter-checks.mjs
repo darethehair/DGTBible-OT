@@ -14027,6 +14027,49 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(35).layers.direct.text, /I do not reject/);
     }
 
+    const jer32 = verses.find(v => v.id === "mt/wlc/Jer/32/1");
+    if (jer32) {
+        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/32/${n}`);
+        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/39/${n}`);
+        for (let n = 1; n <= 44; n++) {
+            const row = findMappingForMT(mt(n).id);
+            if (n === 21 || n === 22) {
+                assert.equal(row.relation, "span");
+                assert.deepEqual(row.mt, [mt(21).id, mt(22).id]);
+                assert.deepEqual(row.lxx, [gr(21).id, gr(22).id]);
+            } else {
+                assert.equal(row.relation, "equivalent");
+                assert.deepEqual(row.lxx, [gr(n).id]);
+            }
+        }
+        assert.equal(jer32.readings[0].qere.upstream_id,"24mRt");
+        assert.equal(mt(4).readings[0].qere.upstream_id,"24Gnb");
+        assert.equal(mt(23).readings[0].qere.upstream_id,"24qeu");
+        assert.equal(mt(35).readings[0].qere.upstream_id,"24jmt");
+        assert.match(mt(11).layers.direct.text, /open copy/);
+        assert.doesNotMatch(gr(11).layers.direct.text, /open/);
+        assert.match(mt(14).layers.direct.text, /open deed.*put them/);
+        assert.match(gr(14).layers.direct.text, /document that was read.*put it/);
+        assert.match(mt(21).layers.direct.text, /great terror/);
+        assert.match(gr(22).layers.direct.text, /^and with great visions/);
+        assert.match(mt(24).layers.direct.text, /siege ramps.*pestilence/);
+        assert.match(gr(24).layers.direct.text, /a crowd/);
+        assert.doesNotMatch(gr(24).layers.direct.text, /pestilence/);
+        assert.match(gr(25).layers.direct.text, /I wrote a document/);
+        const teaching = gr(33);
+        const src = teaching.source_tokens.flatMap(t => t.components).filter(c => c.surface.normalize("NFC") === "ἐδίδαξα");
+        const en = teaching.layers.direct.tokens.filter(t => t.surface === "taught");
+        assert.equal(src.length, 2);
+        assert.equal(en.length, 2);
+        for (const [i, token] of en.entries()) {
+            const active = highlight(teaching, token.id);
+            assert.ok(active.has(src[i].id));
+            assert.ok(!active.has(src[1-i].id));
+        }
+        assert.match(mt(39).layers.direct.text, /one heart and one way/);
+        assert.match(gr(39).layers.direct.text, /another way and another heart/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
