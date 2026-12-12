@@ -46,11 +46,29 @@ def parse_source(path, modified_at):
     return ET.parse(path)
 
 
+@lru_cache(maxsize=3)
+def wlc_verse_index(root):
+    """Index this parsed tree, retaining ElementPath's first match."""
+    index = {}
+    for verse in root.iterfind(".//{*}verse"):
+        index.setdefault(verse.get("osisID"), verse)
+    return index
+
+
+@lru_cache(maxsize=3)
+def swete_chapter_index(root):
+    """Index chapter divs without changing native verse or paragraph lookup."""
+    index = {}
+    for chapter in root.iterfind(".//{*}div[@subtype='chapter']"):
+        index.setdefault(chapter.get("n"), chapter)
+    return index
+
+
 def import_mt(cache, number=1, chapter=1, book="Gen"):
     filename = artifact_name(book, "mt")
     path = cache / filename
     root = parse_source(path, path.stat().st_mtime_ns)
-    verse = root.find(f".//{{*}}verse[@osisID='{book}.{chapter}.{number}']")
+    verse = wlc_verse_index(root).get(f"{book}.{chapter}.{number}")
     words = []
     for element in verse:
         if element.tag.endswith("}w"):
@@ -451,7 +469,7 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
 def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen", edition=None):
     path = cache / artifact_name(book, "lxx", edition)
     root = parse_source(path, path.stat().st_mtime_ns)
-    chapter_node = root.find(f".//{{*}}div[@subtype='chapter'][@n='{chapter}']")
+    chapter_node = swete_chapter_index(root).get(str(chapter))
     verse_node = chapter_node.find(f"./{{*}}div[@subtype='verse'][@n='{number}']")
     if verse_node is None and book == "Ps" and chapter == 129 and number in {4, 5, 6, 7, 8}:
         verse_node = chapter_node.find(f"./{{*}}div[@subtype='verse'][@n='3']/{{*}}div[@subtype='verse'][@n='{number}']")
@@ -1432,6 +1450,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             # Preserve Swete’s embedded verse numeral as nonlexical text.
             words.append((None, None, [(" 3", None, None)], None))
             chunk = "καὶ"
+        if (book, chapter, number, paragraph, chunk) == ("Ezek", 27, 18, None, "(19)"):
+            # Swete prints this reference inside native verse 18, independent of native verse 19.
+            words.append((None, None, [(" (19)", None, None)], None))
+            continue
         ezra_embedded = {(2, 13): ("14", "υἱοὶ"), (2, 21): ("²²", "υἱοὶ"), (5, 4): ("⁵", "καὶ"), (6, 19): ("20", "ὅτι"), (10, 43): ("⁴⁴", "πάντες")}.get((chapter, number))
         if (book, chapter, number, paragraph, chunk) == ("Neh", 18, 2, None, "³καὶ"):
             # The printed verse 3 is part of this native verse, but not a lexical slot.
@@ -1988,7 +2010,7 @@ def import_mt_readings(cache, book, chapter, number):
     filename = artifact_name(book, "mt")
     path = cache / filename
     root = parse_source(path, path.stat().st_mtime_ns)
-    entry = root.find(f".//{{*}}verse[@osisID='{book}.{chapter}.{number}']")
+    entry = wlc_verse_index(root).get(f"{book}.{chapter}.{number}")
     readings = []
     for original in entry.findall("./{*}w[@type='x-ketiv']"):
         notes = entry.findall("./{*}note[@type='variant']")
@@ -2410,6 +2432,8 @@ def append_book(cache, manifest, book, drafts, verses, correspondence):
 def build(cache, chapter_batch=False):
     fetch(cache, verify_only=True)
     parse_source.cache_clear()
+    wlc_verse_index.cache_clear()
+    swete_chapter_index.cache_clear()
     draft = json.loads((ROOT / "pilot/genesis-1-1.json").read_text(encoding="utf-8"))
     mt = build_verse("mt", draft["mt"], import_mt(cache))
     lxx = build_verse("lxx", draft["lxx"], import_lxx(cache, draft["lxx"]["morphology"]))
