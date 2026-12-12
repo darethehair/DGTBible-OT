@@ -15265,6 +15265,42 @@ export function checkChapterRegressions({ verses, correspondence }) {
         for(let i=0;i<2;i++) assert.deepEqual(exclamations.filter(t=>highlight(gv,tokens[i].id).has(t.id)).map(t=>t.id),[exclamations[i].id]);
     }
 
+    const ezek7=verses.find(v=>v.id==="mt/wlc/Ezek/7/1");
+    if(ezek7){
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/7/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/7/${n}`);
+        const ordered=[1,2,7,8,null,3,4,5,6,9,"11s",12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27];
+        for(const [i,g] of ordered.entries()){
+            const mapping=findMappingForMT(mt(i+1).id);
+            assert.deepEqual(mapping.lxx,g===null?[]:[gr(g).id]);
+        }
+        assert.equal(findMappingForMT(mt(5).id).relation,"unmatched");
+        assert.equal(gr(10),undefined);
+        assert.equal(gr("11s").native_reference,"Ezek 7:11s");
+        assert.equal(mt(2).readings[0].ketiv.surface,"ארבעת");
+        assert.equal(mt(2).readings[0].qere.surface,"אַרְבַּ֖ע");
+        assert.equal(mt(21).readings[0].ketiv.surface,"וחללה");
+        assert.equal(mt(21).readings[0].qere.surface,"וְחִלְּלֽוּהוּ");
+        const v=gr(9), mark=v.source_tokens.find(t=>t.surface===" ¹0");
+        const first=v.source_tokens.find(t=>t.surface==="᾿δοὺ");
+        const second=v.source_tokens.find(t=>t.surface==="ἰδοὺ");
+        assert.equal(mark.kind,"punctuation");
+        assert.equal(mark.end,first.start);
+        assert.equal(mark.components.length,0);
+        assert.deepEqual(highlight(v,mark.id),new Set([mark.id]));
+        const looks=v.layers.direct.tokens.filter(t=>t.surface==="Look");
+        assert.equal(looks.length,2);
+        for(const [i,t] of [first,second].entries()){
+            assert.ok(highlight(v,t.components[0].id).has(looks[i].id));
+            assert.ok(!highlight(v,t.components[0].id).has(looks[1-i].id));
+        }
+        const eye=gr(8), eyeWord=eye.layers.direct.tokens.find(t=>t.surface==="eye");
+        for(const token of ["ὀφθαλ","μός"]){
+            const frag=eye.source_tokens.find(t=>t.surface===token);
+            assert.ok(highlight(eye,eyeWord.id).has(frag.components[0].id));
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
