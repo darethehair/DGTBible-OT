@@ -3660,3 +3660,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Preserved the WLC written/oral readings at 32:1, 4, 23 and 35 and separate links for repeated source occurrences, including Swete’s twice-stated “I taught.”
 - Preserved the independent accounts of the sealed/open versus sealed/read deed, the respective purchase formulae, and the covenant contrast “one heart and one way” versus “another way and another heart.”
 - Next unfinished translation: **Jeremiah 33:1**.
+
+### Jeremiah 33 integrated
+
+- Separately translated, occurrence-aligned and linguistically reviewed 26 Hebrew and 13 native Swete records across 26 correspondences. Hebrew 33:14–26, including the Davidic Branch and Levite promises, have no running counterpart in native Swete Jeremiah 40.
+- Kept the WLC written and oral readings at 33:8 and 26; preserved the Greek forgiveness wording, the separate possessive occurrence links, and the respective thanksgiving and gifts.
+- Verified independent highlighting of all five occurrences of “sound” in each edition at Hebrew 33:11 / Greek 40:11.
+- Next unfinished translation: **Jeremiah 34:1**.
