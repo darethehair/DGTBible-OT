@@ -4052,3 +4052,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 31 Hebrew MT and 31 native Swete records in 31 correspondences. Preserved Hebrew fat versus Swete milk, destruction of the fat and strong versus guarding the strong, and the covenant with the flock versus the covenant explicitly with David.
 - Native Greek 34:9 is a partial correspondence. Retained the irregular Greek spellings in 34:1, 4 and 12, including both linked printed fragments of “were scattered.” Preserved Hebrew's planting for renown, Swete's plant of peace, and Hebrew’s explicit identification of the flock as humans.
 - Next unfinished translation: **Ezekiel 35:1**.
+
+### Ezekiel 35 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 15 Hebrew MT and 15 native Swete records in 15 correspondences. Preserved the repeated pursuit of blood in Hebrew, differing descriptions of Seir’s desolation, and the distinct reported claim and divine-presence clauses in 35:10.
+- Exported WLC’s written and oral forms at 35:9 and 35:12. Retained the two Greek print splits at 35:2 and 35:11 with occurrence-specific links to both fragments. Greek 35:15 is partial, with no equivalent for the opening comparison to Israel’s inheritance.
+- Next unfinished translation: **Ezekiel 36:1**.

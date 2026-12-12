@@ -16049,6 +16049,29 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(mt(31).layers.direct.text,/You are humans/);
         assert.doesNotMatch(gr(31).layers.direct.text,/humans/);
     }
+    if (verses.some(v=>v.id==="mt/wlc/Ezek/35/1")) {
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/35/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/35/${n}`);
+        for (const [n,phrase,english,parts] of [[2,/ἐπί στρεψον/,"turn",["ἐπί","στρεψον"]],[11,/γνωσθή\. σομαί/,"known",["γνωσθή","σομαί"]]]) {
+            const v=gr(n);
+            assert.match(v.source_text,phrase);
+            const token=v.layers.direct.tokens.find(t=>t.surface===english);
+            const active=highlight(v,token.id);
+            for (const part of parts)
+                assert.ok(active.has(v.source_tokens.find(w=>w.surface===part).components[0].id));
+        }
+        assert.equal((mt(6).layers.direct.text.match(/blood will pursue you/g)||[]).length,2);
+        assert.equal((gr(6).layers.direct.text.match(/blood will pursue you/g)||[]).length,1);
+        assert.match(mt(7).layers.direct.text,/passing through.*returning/);
+        assert.match(gr(7).layers.direct.text,/people and livestock/);
+        for (const [n,written,oral] of [[9,"תישבנה","תָשֹׁ֑בְנָה"],[12,"שממה","שָׁמֵ֑מוּ"]])
+            assert.deepEqual(mt(n).readings.map(r=>[r.ketiv.surface,r.qere.surface]),[[written,oral]]);
+        assert.match(mt(9).layers.direct.text,/will not be restored/);
+        assert.match(gr(9).layers.direct.text,/will never again be inhabited/);
+        assert.match(mt(10).layers.direct.text,/we shall possess it.*Yahweh was there/);
+        assert.match(gr(10).layers.direct.text,/I will inherit them.*the Lord is there/);
+        assert.equal(findMappingForMT(mt(15).id).relation,"partial");
+    }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
