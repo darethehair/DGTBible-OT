@@ -13837,6 +13837,36 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Jer/27/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/27/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/34/"+n);
+        const expected={2:1,3:2,4:3,5:4,6:5,8:6,9:7,10:8,11:9,12:10,14:11,15:12,18:15,19:16,20:17};
+        for (let n=1;n<=22;n++) {
+            const m=findMappingForMT(mt(n).id);
+            if ([1,7,13,17].includes(n)) {
+                assert.equal(m.relation,"unmatched");
+                assert.deepEqual(m.lxx,[]);
+            } else if (n===16) {
+                assert.equal(m.relation,"span");
+                assert.deepEqual(m.lxx,[gr(13).id,gr(14).id]);
+            } else if (n===21 || n===22) {
+                assert.equal(m.relation,"span");
+                assert.deepEqual(m.mt,[mt(21).id,mt(22).id]);
+                assert.deepEqual(m.lxx,[gr(18).id]);
+            } else assert.deepEqual(m.lxx,[gr(expected[n]).id]);
+        }
+        const neck=gr(1);
+        const components=neck.source_tokens.flatMap(t=>t.components);
+        const put=neck.layers.direct.tokens.find(t=>t.surface==="put");
+        const active=highlight(neck,put.id);
+        for (const form of ["περί","θου"]) assert.ok(active.has(components.find(c=>c.surface===form).id));
+        assert.ok(neck.source_tokens.some(t=>t.surface==="Ποἰησον"));
+        assert.match(mt(8).layers.direct.text,/plague/);
+        assert.doesNotMatch(gr(6).layers.direct.text,/plague/);
+        assert.match(mt(22).layers.direct.text,/bring them back/);
+        assert.doesNotMatch(gr(18).layers.direct.text,/back/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
