@@ -15826,6 +15826,32 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(16).layers.direct.text,/Cretans/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Ezek/26/1")) {
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/26/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/26/${n}`);
+        assert.match(mt(2).layers.direct.text,/gates of the peoples were broken/);
+        assert.match(gr(2).layers.direct.text,/nations have perished/);
+        const gr2=gr(2), said=gr2.layers.direct.tokens.find(t=>t.surface==="said");
+        for (const form of ["εἶπ","εν"]) {
+            assert.ok(highlight(gr2,said.id).has(gr2.source_tokens.find(w=>w.surface===form).components[0].id));
+        }
+        const v=gr(4), cast=v.layers.direct.tokens.filter(t=>t.surface==="cast");
+        const source=v.source_tokens.filter(w=>["καταβαλοῦσιν","καταβαλοῦσι"].includes(w.surface));
+        assert.equal(cast.length,2);
+        assert.equal(source.length,2);
+        for (const [i,t] of cast.entries()) {
+            const active=highlight(v,t.id);
+            assert.ok(active.has(source[i].components[0].id));
+            assert.ok(!active.has(source[1-i].components[0].id));
+        }
+        assert.match(mt(12).layers.direct.text,/they will plunder your wealth/);
+        assert.match(gr(12).layers.direct.text,/he will plunder your strength/);
+        assert.match(mt(20).layers.direct.text,/set splendor in the land of the living/);
+        assert.match(gr(20).layers.direct.text,/nor rise on the land of life/);
+        assert.equal(findMappingForMT(mt(20).id).relation,"partial");
+        assert.match(mt(21).layers.direct.text,/will be sought/);
+        assert.doesNotMatch(gr(21).layers.direct.text,/sought/);
+    }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
