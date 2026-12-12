@@ -15999,6 +15999,34 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(mt(32).layers.direct.text,/my terror/);
         assert.match(gr(32).layers.direct.text,/his terror/);
     }
+    if (verses.some(v=>v.id==="mt/wlc/Ezek/33/1")) {
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/33/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/33/${n}`);
+        assert.match(mt(7).layers.direct.text,/warn them on my behalf/);
+        assert.doesNotMatch(gr(7).layers.direct.text,/warn/);
+        const v=mt(11), calls=v.layers.direct.tokens.filter(t=>t.surface==="Turn");
+        const verbs=v.source_tokens.filter(t=>t.surface==="שׁ֣וּבוּ"||t.surface==="שׁ֜וּבוּ");
+        assert.equal(calls.length,2);
+        assert.equal(verbs.length,2);
+        for (const [i,word] of calls.entries()) {
+            const active=highlight(v,word.id);
+            assert.ok(active.has(verbs[i].components[0].id));
+            assert.ok(!active.has(verbs[1-i].components[0].id));
+        }
+        for (const [n,written,oral] of [[13,"צדקתו","צִדְקֹתָיו֙"],[16,"חטאתו","חַטֹּאתָיו֙"]])
+            assert.deepEqual(mt(n).readings.map(r=>[r.ketiv.surface,r.qere.surface]),[[written,oral]]);
+        assert.match(mt(21).layers.direct.text,/tenth month.*fugitive from Jerusalem/);
+        assert.match(gr(21).layers.direct.text,/twelfth month.*one who escaped from Jerusalem/);
+        assert.match(gr(21).source_text,/πέμπτῃ τοῖ μηνός/);
+        assert.equal(gr(26),undefined);
+        assert.equal(findMappingForMT(mt(25).id).relation,"partial");
+        assert.equal(findMappingForMT(mt(26).id).relation,"unmatched");
+        assert.deepEqual(findMappingForMT(mt(26).id).lxx,[]);
+        assert.match(mt(31).layers.direct.text,/their own unjust gain/);
+        assert.match(gr(31).layers.direct.text,/falsehood.*defilements/);
+        assert.match(mt(32).layers.direct.text,/song of love/);
+        assert.match(gr(32).layers.direct.text,/stringed instrument/);
+    }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
