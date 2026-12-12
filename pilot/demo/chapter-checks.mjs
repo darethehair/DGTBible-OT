@@ -13904,6 +13904,51 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(gr(17).layers.direct.text, /that year/);
     }
 
+    const jer29 = verses.find(v => v.id === "mt/wlc/Jer/29/1");
+    if (jer29) {
+        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/29/${n}`);
+        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/36/${n}`);
+        for (let n = 1; n <= 32; n++) {
+            const map = findMappingForMT(mt(n).id);
+            if (n >= 16 && n <= 20) {
+                assert.equal(map.relation, "unmatched");
+                assert.deepEqual(map.lxx, []);
+                assert.equal(gr(n), undefined);
+            } else {
+                assert.equal(map.relation, "equivalent");
+                assert.deepEqual(map.lxx, [gr(n).id]);
+            }
+        }
+        assert.equal(mt(14).readings[0].qere.upstream_id, "24pPf");
+        assert.equal(mt(18).readings[0].qere.upstream_id, "24J16");
+        const read23 = mt(23).readings[0];
+        assert.deepEqual(read23.ketiv.components.map(c => c.upstream_id), ["24pmm", "24ATv"]);
+        assert.equal(read23.qere.upstream_id, "24xzj");
+        assert.match(mt(7).layers.direct.text, /city.*on behalf of it/);
+        assert.match(gr(7).layers.direct.text, /land.*for them/);
+        const normalized = s => s.normalize("NFD").replace(/\p{M}/gu, "");
+        const peace = gr(7);
+        const sourcePeace = peace.source_tokens.flatMap(t => t.components)
+            .filter(c => ["ειρηνην","ειρηνη"].includes(normalized(c.surface)));
+        const englishPeace = peace.layers.direct.tokens.filter(t => t.surface === "peace");
+        assert.equal(sourcePeace.length, 3);
+        assert.equal(englishPeace.length, 3);
+        for (const [i, token] of englishPeace.entries()) {
+            const active = highlight(peace, token.id);
+            assert.deepEqual(sourcePeace.map(c => active.has(c.id)), sourcePeace.map((_, j) => i === j));
+        }
+        assert.match(mt(11).layers.direct.text, /a future and a hope/);
+        assert.match(gr(11).layers.direct.text, /a plan of peace/);
+        assert.doesNotMatch(gr(11).layers.direct.text, /a future/);
+        assert.match(mt(14).layers.direct.text, /restore your fortunes/);
+        assert.match(gr(14).layers.direct.text, /^And I will appear to you/);
+        assert.match(gr(25).layers.direct.text, /I did not send you in my name/);
+        assert.match(mt(25).layers.direct.text, /you sent letters in your own name/);
+        assert.match(gr(32).layers.direct.text, /they will not see/);
+        assert.ok(gr(6).source_tokens.some(t => t.surface === "καὶ|"));
+        assert.ok(gr(23).source_tokens.some(t => normalized(t.surface) === "συνεταξζ"));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

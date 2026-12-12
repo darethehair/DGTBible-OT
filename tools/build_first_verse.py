@@ -396,7 +396,7 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
         elif (element.tag.endswith("}note") and element.get("type") == "alternative"
               and element.find("./{*}rdg[@type='x-accent']") is not None):
             continue  # Alternate accents do not replace the pinned running text.
-        elif ((book, chapter, number) in {("2Kgs", 6, 25), ("1Chr", 15, 13), ("1Chr", 20, 4), ("2Chr", 20, 1), ("2Chr", 20, 35), ("2Chr", 24, 4), ("2Chr", 30, 3), ("Ezra", 3, 5), ("Ps", 106, 1)}
+        elif ((book, chapter, number) in {("2Kgs", 6, 25), ("1Chr", 15, 13), ("1Chr", 20, 4), ("2Chr", 20, 1), ("2Chr", 20, 35), ("2Chr", 24, 4), ("2Chr", 30, 3), ("Ezra", 3, 5), ("Ps", 106, 1), ("Jer", 29, 23)}
               and element.tag.endswith("}note")
               and element.attrib == {"type": "exegesis"} and not list(element)
               and (element.text or "").strip() == "A single word in the text has been divided for exegesis."):
@@ -1898,6 +1898,26 @@ def import_mt_readings(cache, book, chapter, number):
                 readings.append(dict(display="ketiv", ketiv=group, qere=reading_form(oral[0])))
             elif original.get("id") != ketiv_ids[1]:
                 raise ValueError("Unexpected additional WLC 2 Kings 6:25 ketiv")
+            continue
+        elif note is None and (book, chapter, number) == ("Jer", 29, 23):
+            # OSHB divides the joined ketiv for exegesis; the qere is one word.
+            written_ids = ["24pmm", "24ATv"]
+            shared = next((n for n in notes if n.findtext("./{*}catchWord") == "הוידע"), None)
+            oral = shared.findall("./{*}rdg[@type='x-qere']/{*}w") if shared is not None else []
+            written = entry.findall("./{*}w[@type='x-ketiv']")
+            if ([w.get("id") for w in written] != written_ids
+                    or [w.text for w in written] != ["הו", "ידע"]
+                    or [w.get("id") for w in oral] != ["24xzj"]
+                    or [w.text for w in oral] != ["הַ/יּוֹדֵ֥עַ"]):
+                raise ValueError("Unexpected WLC Jeremiah 29:23 grouped reading")
+            if original.get("id") == written_ids[0]:
+                components = [reading_form(w) for w in written]
+                group = dict(surface="".join(w["surface"] for w in components),
+                             upstream_id=written_ids[0], morphology=None, language="hbo",
+                             components=components)
+                readings.append(dict(display="ketiv", ketiv=group, qere=reading_form(oral[0])))
+            elif original.get("id") != written_ids[1]:
+                raise ValueError("Unexpected additional WLC Jeremiah 29:23 ketiv")
             continue
         elif (book, chapter, number, original.get("id")) == ("Jer", 18, 3, "24j9y"):
             # One written word corresponds to two oral words joined by maqqef.
