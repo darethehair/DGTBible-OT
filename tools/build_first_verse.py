@@ -1140,6 +1140,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         text, count = re.subn(r"πλα-?\s+τείαις", "πλατείαις", text)
         if count != 1:
             raise ValueError("Unexpected Swete Lamentations 4:18 printed word division")
+    if (book, chapter, number, paragraph) == ("Ezek", 28, 26, None):
+        if text.count("Ἰακώβ,(26)καὶ") != 1:
+            raise ValueError("Unexpected Swete Ezekiel 28:26 joined printed reference")
+        text = text.replace("Ἰακώβ,(26)καὶ", "Ἰακώβ, (26)καὶ")
     if (book, chapter, number, paragraph) == ("Ezek", 24, 25, None):
         if not text.startswith("Καὶσύ,") or text.count("Καὶσύ") != 1:
             raise ValueError("Unexpected Swete Ezekiel 24:25 joined opening")
@@ -1454,6 +1458,9 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             # Swete prints this reference inside native verse 18, independent of native verse 19.
             words.append((None, None, [(" (19)", None, None)], None))
             continue
+        if (book, chapter, number, paragraph, chunk) == ("Ezek", 28, 26, None, "(26)καὶ"):
+            words.append((None, None, [("(26)", None, None)], None))
+            chunk = "καὶ"
         ezra_embedded = {(2, 13): ("14", "υἱοὶ"), (2, 21): ("²²", "υἱοὶ"), (5, 4): ("⁵", "καὶ"), (6, 19): ("20", "ὅτι"), (10, 43): ("⁴⁴", "πάντες")}.get((chapter, number))
         if (book, chapter, number, paragraph, chunk) == ("Neh", 18, 2, None, "³καὶ"):
             # The printed verse 3 is part of this native verse, but not a lexical slot.
@@ -1855,6 +1862,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith("Νάγεβ"))
             and not (corpus == "lxx" and (book, chapter, number, surface) == ("Ezek", 21, 20, "δοῦ")
                      and source_text.endswith(" ²⁵"))
+            and not (corpus == "lxx" and (book, chapter, number, surface) == ("Ezek", 28, 26, "καὶ")
+                     and source_text.endswith("Ἰακώβ,(26)"))
             and not (corpus == "lxx" and (book, chapter, number, surface) == ("Ezek", 24, 25, "σύ")
                      and source_text == "Καὶ")
             and not (corpus == "lxx" and (book, chapter, number, surface) == ("Ezek", 23, 2, "καὶ")

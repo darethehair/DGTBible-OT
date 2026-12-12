@@ -4008,3 +4008,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Greek native 27:18 keeps the embedded printed (19) outside lexical alignment; native 27:19 remains separate. Hebrew 27:31 has no Swete counterpart and remains unmatched. Preserved all three exported written/oral Hebrew readings.
 - Indexed the already-parsed source for first-match WLC verses and Swete chapters without changing source pins, native verse or paragraph selection, or release checks.
 - Next unfinished translation: **Ezekiel 28:1**.
+
+### Ezekiel 28 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 26 Hebrew MT and 26 native Swete records in 24 correspondences. Preserved the Hebrew guardian cherub versus Swete’s cherub accompanying and leading the ruler; the distinct gemstone lists and agency; and Hebrew safety versus Swete hope.
+- Exported written and oral readings at 28:3 and retained two spans at 13–14 and 25–26 for the differing verse breaks. Preserved the native Greek 28:26 joined Jacob, printed numeral and conjunction display, and linked the split Greek ash and swords forms without altering source wording.
+- Next unfinished translation: **Ezekiel 29:1**.
