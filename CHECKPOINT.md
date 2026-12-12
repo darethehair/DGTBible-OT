@@ -3817,3 +3817,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Preserved the printed Swete acrostic labels, separated the superscript from its verb at 2:2 without changing adjacency, and rejoined six printed end-of-line divisions without changing their letters.
 - Notes preserve the cut-off versus called-together horns, garden versus vine, inward parts and liver versus heart and glory, sea versus cup, differing appeals, and the Greek gleaning and cooking images rather than harmonizing them with the Hebrew.
 - Next unfinished translation: **Lamentations 3:1**.
+
+### Lamentations 3 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 66 Hebrew MT and 62 native Swete records across 65 correspondences. Hebrew 22–24 and 29 have no running Greek counterparts in pinned Swete; preserved the actual Greek number gaps.
+- Kept the independently placed Greek acrostic labels and the native 45–46 span. Swete 46 begins with material from Hebrew 45, then carries a separate printed superscript 46 before the next clause, outside the lexical links.
+- Retained all four WLC written/oral pairs and tested both Hebrew remembering links individually. Notes preserve the Hebrew first-person plural in 22, the distinct mercies and hope of 22–24, contrasting ash imagery, and Hebrew’s plea “Judge my case” versus Swete’s statement “you judged my case.”
+- Next unfinished translation: **Lamentations 4:1**.

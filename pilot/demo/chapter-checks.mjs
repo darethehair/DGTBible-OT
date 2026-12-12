@@ -14978,6 +14978,48 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.deepEqual(lexical.map(c=>highlight(he,t.id).has(c.id)),lexical.map((_,j)=>i===j));
     }
 
+    const lam3=verses.find(v=>v.id==="mt/wlc/Lam/3/1");
+    if (lam3) {
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Lam/3/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Lam/3/${n}`);
+        assert.equal(verses.filter(v=>v.id.startsWith("lxx/swete/Lam/3/")).length,62);
+        for (let n=1;n<=66;n++) {
+            const row=findMappingForMT(mt(n).id);
+            if ([22,23,24,29].includes(n)) {
+                assert.equal(gr(n),undefined);
+                assert.equal(row.relation,"unmatched");
+                assert.deepEqual(row.lxx,[]);
+            } else if (n===45||n===46) {
+                assert.equal(row.relation,"span");
+                assert.deepEqual(row.mt,[mt(45).id,mt(46).id]);
+                assert.deepEqual(row.lxx,[gr(45).id,gr(46).id]);
+            } else assert.deepEqual(row.lxx,[gr(n).id]);
+        }
+        assert.match(mt(22).layers.direct.text,/we are not consumed/);
+        assert.match(mt(23).layers.direct.text,/new every morning/);
+        assert.match(mt(24).layers.direct.text,/Yahweh is my portion/);
+        assert.match(gr(46).source_text,/λαῶν, ⁴⁶ διήνοιξαν/);
+        const marker=gr(46).source_tokens.find(t=>t.surface.endsWith("⁴⁶"));
+        assert.equal(marker.kind,"punctuation");
+        assert.deepEqual(marker.components,[]);
+        assert.match(gr(46).layers.direct.text,/You set us in the midst of the peoples/);
+        for (const [n,ids] of [[10,["25bvs","25Gxe"]],[20,["25twL","253MS"]],
+            [32,["25zkf","25941"]],[39,["257Jo","25wKF"]]])
+            assert.deepEqual(mt(n).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[ids]);
+        for (const [n,label] of [[1,"Ἅλεφ."],[5,"Βή."],[8,"Γμελ."],[9,"Δάλεθ."],[25,"Ἥθ."]]) {
+            const first=gr(n).source_tokens[0];
+            assert.equal(first.surface,label);
+            assert.deepEqual(first.components,[]);
+        }
+        const he=mt(20), en=he.layers.direct.tokens.filter(t=>["Remembering","remembers"].includes(t.surface));
+        const es=he.source_tokens.filter(t=>t.kind==="word").slice(0,2).map(t=>t.components[0]);
+        assert.equal(en.length,2);
+        for (const [i,t] of en.entries())
+            assert.deepEqual(es.map(c=>highlight(he,t.id).has(c.id)),es.map((_,j)=>i===j));
+        assert.match(mt(59).layers.direct.text,/Judge my case/);
+        assert.match(gr(59).layers.direct.text,/you judged my case/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
