@@ -13799,8 +13799,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
         // This native Greek record opens the Elam oracle, not MT Jeremiah 25.
         // It was absent until chapter 49 was translated, but may now be present.
-        if (gr(25,14)) {
-            const elam = correspondence.find(row => row.lxx.includes(gr(25,14).id));
+        // Resolve the verse once rather than rescanning the full corpus for each mapping.
+        const elamOpening = gr(25,14);
+        if (elamOpening) {
+            const elam = correspondence.find(row => row.lxx.includes(elamOpening.id));
             assert.ok(elam);
             assert.equal(elam.mt[0],"mt/wlc/Jer/49/34");
             assert.equal(elam.mt.at(-1),"mt/wlc/Jer/49/39");
@@ -15807,6 +15809,23 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(!highlight(intro,and.components[0].id).has(direct[1].id));
         assert.ok(highlight(intro,you.components[0].id).has(direct[1].id));
     }
+    if (verses.some(v=>v.id==="mt/wlc/Ezek/25/1")) {
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/25/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/25/${n}`);
+        assert.match(mt(3).layers.direct.text,/Aha/);
+        assert.match(gr(3).layers.direct.text,/you rejoiced/);
+        assert.match(mt(4).layers.direct.text,/your milk/);
+        assert.match(gr(4).layers.direct.text,/your richness/);
+        assert.match(mt(5).layers.direct.text,/Rabbah/);
+        assert.match(gr(5).layers.direct.text,/city of Ammon/);
+        for (const [n,written,oral] of [[7,"לבג","לְבַז֙"],[9,"וקריתמה","וְקִרְיָתָֽיְמָה"]])
+            assert.deepEqual(mt(n).readings.map(r=>[r.ketiv.surface,r.qere.surface]),[[written,oral]]);
+        assert.match(mt(8).layers.direct.text,/Moab and Seir/);
+        assert.doesNotMatch(gr(8).layers.direct.text,/Seir/);
+        assert.match(mt(16).layers.direct.text,/Cherethites/);
+        assert.match(gr(16).layers.direct.text,/Cretans/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
