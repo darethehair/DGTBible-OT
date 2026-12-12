@@ -13867,6 +13867,43 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(gr(18).layers.direct.text,/back/);
     }
 
+    const jer28 = verses.find(v => v.id === "mt/wlc/Jer/28/1");
+    if (jer28) {
+        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/28/${n}`);
+        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/35/${n}`);
+        for (let n = 1; n <= 17; n++) {
+            const map = findMappingForMT(mt(n).id);
+            assert.equal(map.relation, "equivalent");
+            assert.deepEqual(map.lxx, [gr(n).id]);
+        }
+        const firstReading = jer28.readings[0];
+        assert.equal(firstReading.ketiv.upstream_id, "24KKj");
+        assert.equal(firstReading.qere.upstream_id, "24wRc");
+        assert.doesNotMatch(jer28.layers.direct.text, /false prophet/);
+        assert.match(gr(1).layers.direct.text, /false prophet/);
+        assert.match(mt(5).layers.direct.text, /priests.*people/);
+        assert.match(gr(5).layers.direct.text, /people.*priests/);
+        assert.match(mt(10).layers.direct.text, /the yoke bar.*broke it/);
+        assert.match(gr(10).layers.direct.text, /the collars.*broke them/);
+        const contrast = gr(13);
+        const grCollars = contrast.source_tokens.flatMap(token => token.components)
+            .filter(c => c.surface.toLowerCase() === "κλοιοὺς");
+        const enCollars = contrast.layers.direct.tokens.filter(t => t.surface === "collars");
+        assert.equal(grCollars.length, 2);
+        assert.equal(enCollars.length, 2);
+        for (const [i, word] of enCollars.entries()) {
+            const active = highlight(contrast, word.id);
+            assert.ok(active.has(grCollars[i].id));
+            assert.ok(!active.has(grCollars[1-i].id));
+        }
+        assert.match(mt(13).layers.direct.text, /you shall make iron bars/);
+        assert.match(contrast.layers.direct.text, /I will make iron collars/);
+        assert.match(mt(16).layers.direct.text, /spoken rebellion against Yahweh/);
+        assert.doesNotMatch(gr(16).layers.direct.text, /rebellion/);
+        assert.match(mt(17).layers.direct.text, /that year, in the seventh month/);
+        assert.doesNotMatch(gr(17).layers.direct.text, /that year/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -3625,3 +3625,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Swete 34:14 is a Greek-only continuation of the correspondence for MT 27:16. Hebrew 27:21–22 and Swete 34:18 form one correspondence about the vessels; the explicit return promise remains Hebrew-only.
 - Preserved the pinned reading of Jehoiakim in the Hebrew heading and the two distinct source pieces of the Greek imperative in 34:1; both highlight to the single English “put.”
 - Next unfinished translation: **Jeremiah 28:1**.
+
+### Jeremiah 28 integrated
+
+- Separately translated, occurrence-aligned and linguistically reviewed 17 Hebrew and 17 native Swete records, retaining all 17 correspondences from MT Jeremiah 28 to Swete Jeremiah 35.
+- Preserved WLC’s written and oral fourth-year reading, Swete’s explicit “false prophet,” the reversed order of people and priests in the reply, and independent singular/plural yoke details. The two occurrences of “collars” in Greek 35:13 are independently linked.
+- Preserved the change of subject in the iron-bar reply (Hebrew “you shall make,” Greek “I will make”) and the explicitly Hebrew reason for Hananiah’s death. Swete’s ending gives the month without repeating the year and name.
+- Next unfinished translation: **Jeremiah 29:1**.
