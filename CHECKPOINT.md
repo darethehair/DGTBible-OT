@@ -3709,3 +3709,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Preserved the ninth year/tenth month versus ninth month contrast, the two Hebrew Nergal-sharezer occurrences, the separate Greek names, and the differing wording of Jeremiah’s release and Ebed-melech’s rescue.
 - Kept the written-only form at 39:12 and the paired written/oral forms at 39:16. Retained the small final nun in Nebushazban at 39:13, excluding only the exact pinned typographic annotation.
 - Next unfinished translation: **Jeremiah 40:1**.
+
+### Jeremiah 40 integrated
+
+- Independently translated, occurrence-aligned and linguistically reviewed 16 Hebrew and 16 native Swete records (47:1–16), across 15 correspondences. The shared 40:4–5 / 47:4–5 span preserves both native divisions of the alternatives offered to Jeremiah.
+- Preserved the WLC written/oral forms at 40:3, 8 and 16. Verified separate occurrence links in the Greek fused Juda/preposition form at 47:5 and for all four Hebrew instances of “eyes” at 40:4.
+- Kept the independent place names, official title, instructions about the Chaldeans, and produce lists. Only Swete adds oil to the returning Judeans’ harvest in verse 12.
+- Next unfinished translation: **Jeremiah 41:1**.
