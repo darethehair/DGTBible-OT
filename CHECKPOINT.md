@@ -3600,3 +3600,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Native Swete 23:7–8 appears after 23:40 in the pinned source; the correspondences retain the source’s verse labels. The carefully guarded import retains the heading “Among the prophets” where the pinned text places it at the end of native 23:6.
 - Preserved the Hebrew written/oral reading at 23:18, the distinction between “Yahweh Our Righteousness” and “Iosedek,” repeated dreams and burdens, hammer versus axe, and the contrasting response in 23:33.
 - Next unfinished translation: **Jeremiah 24:1**.
+
+### Jeremiah 24 integrated
+
+- Separately translated, occurrence-aligned and linguistically reviewed 10 Hebrew and 10 native Swete records across 10 correspondences. Preserved the Hebrew written/oral reading in 24:9.
+- Kept both baskets and their repeated fig qualities distinct, as well as the two promises for good in Swete 24:6. Notes distinguish the lists of exiles, horror from scattering, the judgments and the Hebrew reference to the ancestors.
+- Next unfinished translation: **Jeremiah 25:1**.
