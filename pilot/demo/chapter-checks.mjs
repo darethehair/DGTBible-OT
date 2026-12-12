@@ -15244,6 +15244,27 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(11).layers.direct.text,/my holy things/);
     }
 
+    const ezek6=verses.find(v=>v.id==="mt/wlc/Ezek/6/1");
+    if(ezek6){
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/6/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/6/${n}`);
+        for (let n=1;n<=14;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        const readings=mt(3).readings;
+        assert.equal(readings.length,1);
+        assert.equal(readings[0].display,"ketiv");
+        assert.equal(readings[0].ketiv.surface,"ולגאית");
+        assert.equal(readings[0].qere.surface,"וְלַגֵּאָי֗וֹת");
+        assert.match(mt(10).layers.direct.text,/did not speak in vain/);
+        assert.match(gr(10).layers.direct.text,/have spoken/);
+        assert.doesNotMatch(gr(10).layers.direct.text,/vain|calamity/);
+        const gv=gr(11);
+        const exclamations=gv.source_tokens.flatMap(t=>t.components).filter(t=>["Εὐγε","εὗγε"].includes(t.surface));
+        const tokens=gv.layers.direct.tokens.filter(t=>t.surface==="Well");
+        assert.equal(exclamations.length,2);
+        assert.equal(tokens.length,2);
+        for(let i=0;i<2;i++) assert.deepEqual(exclamations.filter(t=>highlight(gv,tokens[i].id).has(t.id)).map(t=>t.id),[exclamations[i].id]);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
