@@ -3860,3 +3860,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 27 Hebrew MT and 27 native Swete records across 27 correspondences. Separated the joined Greek words in 3:3 and the second hearing clause in 3:12 without changing the source’s visible adjacency. Verified both Hebrew “eat” and both Greek “heard” occurrences independently.
 - Preserved the written “and where” and oral “and I sat” at 3:15, Hebrew Tel-abib versus the unnamed Greek location, and distinct scroll, watchman and speech imagery, including Hebrew’s stumbling block versus Greek torment.
 - Next unfinished translation: **Ezekiel 4:1**.
+
+### Ezekiel 4 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 17 Hebrew MT and 17 native Swete records in 17 correspondences. Preserved 390 in Hebrew 4:5 and 4:9, 190 at the parallel Greek locations and Swete’s separate 150 in 4:4; both the Hebrew and Greek retain 40 in 4:6.
+- Preserved the two WLC written/oral pairs and tested both separate Hebrew “day” occurrences in the repeated day-for-year formula. Notes distinguish figures of confinement, the differing arm imagery, and the two explanations of the symbolic ration without harmonizing them.
+- Next unfinished translation: **Ezekiel 5:1**.
