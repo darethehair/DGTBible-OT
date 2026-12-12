@@ -3854,3 +3854,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed ten Hebrew MT and ten native Swete records across ten correspondences. Native Swete 2:1 retains the vision’s conclusion before its printed (1); the command follows in the same native record. The corresponding Hebrew opening remains a partial match and the closing lines stay at Hebrew 1:28.
 - Preserved the independent lifting verbs, sons versus house of Israel, Hebrew briars and thorns, and the different wording about the scroll’s song or moaning. Verified all three Hebrew “afraid” links independently.
 - Next unfinished translation: **Ezekiel 3:1**.
+
+### Ezekiel 3 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 27 Hebrew MT and 27 native Swete records across 27 correspondences. Separated the joined Greek words in 3:3 and the second hearing clause in 3:12 without changing the source’s visible adjacency. Verified both Hebrew “eat” and both Greek “heard” occurrences independently.
+- Preserved the written “and where” and oral “and I sat” at 3:15, Hebrew Tel-abib versus the unnamed Greek location, and distinct scroll, watchman and speech imagery, including Hebrew’s stumbling block versus Greek torment.
+- Next unfinished translation: **Ezekiel 4:1**.
