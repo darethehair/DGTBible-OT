@@ -13991,6 +13991,42 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    const jer31 = verses.find(v => v.id === "mt/wlc/Jer/31/1");
+    if (jer31) {
+        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/31/${n}`);
+        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/38/${n}`);
+        const reordered = new Map([[35,36],[36,37],[37,35]]);
+        for (let n = 1; n <= 40; n++) {
+            const row = findMappingForMT(mt(n).id);
+            assert.equal(row.relation, "equivalent");
+            assert.deepEqual(row.lxx, [gr(reordered.get(n) ?? n).id]);
+        }
+        const first = gr(1);
+        const marker = first.source_tokens.find(t => t.surface === "(24)");
+        assert.equal(marker.kind, "punctuation");
+        assert.deepEqual(marker.components, []);
+        const at = first.layers.direct.tokens.find(t => t.surface === "At");
+        const atLinks = highlight(first, at.id);
+        assert.ok(atLinks.has(first.source_tokens.find(t => t.surface === "Ἐν").components[0].id));
+        assert.ok(!atLinks.has(marker.id));
+        assert.match(mt(7).layers.direct.text, /Save, Yahweh/);
+        assert.match(gr(7).layers.direct.text, /Lord has saved/);
+        assert.doesNotMatch(mt(8).layers.direct.text, /Passover/);
+        assert.match(gr(8).layers.direct.text, /feast of Passover/);
+        assert.match(mt(22).layers.direct.text, /woman will surround a man/);
+        assert.match(gr(22).layers.direct.text, /new planting/);
+        assert.match(mt(32).layers.direct.text, /I was their husband/);
+        assert.match(gr(32).layers.direct.text, /I disregarded them/);
+        assert.match(mt(33).layers.direct.text, /my instruction within them/);
+        assert.match(gr(33).layers.direct.text, /my laws into their mind/);
+        assert.equal(mt(21).readings[0].qere.upstream_id,"24fUh");
+        assert.equal(mt(39).readings[0].qere.upstream_id,"24KUc");
+        assert.equal(mt(40).readings[0].qere.upstream_id,"24s5d");
+        assert.ok(mt(38).source_tokens.every(t => t.upstream_id !== "24hu2"));
+        assert.match(mt(37).layers.direct.text, /I will reject/);
+        assert.match(gr(35).layers.direct.text, /I do not reject/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
