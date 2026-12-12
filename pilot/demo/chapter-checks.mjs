@@ -14766,6 +14766,43 @@ export function checkChapterRegressions({ verses, correspondence }) {
         ]) assert.deepEqual(mt(n).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),ids);
     }
 
+
+    const jer50 = verses.find(v => v.id === "mt/wlc/Jer/50/1");
+    if (jer50) {
+        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/50/${n}`);
+        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/27/${n}`);
+        for (let n=1;n<=46;n++) {
+            const row=findMappingForMT(mt(n).id);
+            if (n>=36 && n<=38) {
+                assert.equal(row.relation,"span");
+                assert.deepEqual(row.mt,[36,37,38].map(n=>mt(n).id));
+                assert.deepEqual(row.lxx,[36,37,38].map(n=>gr(n).id));
+            } else assert.deepEqual(row.lxx,[gr(n).id]);
+        }
+        for (const [n,ids] of [
+            [6,[["24Wn3","24K4p"],["24eGE","24sjy"]]],[8,[["244nj","24BBy"]]],
+            [11,[["24xuL","24Pdb"],["249cJ","24Tum"],["247M5","24zT5"],["244tT","24EJj"]]],
+            [15,[["24Euc","24bRx"]]],[44,[["24pkp","24eYS"]]]
+        ]) assert.deepEqual(mt(n).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),ids);
+        assert.ok(mt(29).notes.some(note=>note.includes("24CRs")));
+        assert.ok(!mt(29).source_tokens.some(t=>t.upstream_id==="24CRs"));
+        assert.match(mt(8).layers.direct.text,/he-goats/);
+        assert.match(gr(8).layers.direct.text,/serpents/);
+        assert.match(mt(19).layers.direct.text,/Bashan/);
+        assert.doesNotMatch(gr(19).layers.direct.text,/Bashan/);
+        assert.match(mt(28).layers.direct.text,/vengeance for his temple/);
+        assert.doesNotMatch(gr(28).layers.direct.text,/temple/);
+        assert.match(mt(38).layers.direct.text,/A drought/);
+        assert.match(gr(38).layers.direct.text,/Upon her water/);
+        const en=mt(2).layers.direct.tokens.filter(t=>t.surface==="heard");
+        const src=mt(2).source_tokens.flatMap(t=>t.components)
+            .filter(c=>c.surface.normalize("NFD").replace(/\p{M}/gu,"")==="השמיעו");
+        assert.equal(en.length,2);
+        assert.equal(src.length,2);
+        for (const [i,t] of en.entries())
+            assert.deepEqual(src.map(c=>highlight(mt(2),t.id).has(c.id)),src.map((_,j)=>i===j));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -3779,3 +3779,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Preserved the Edom orphan-clause continuation, the intact Elam oracle across Swete 25:14–19 and 26:1 (its date follows the oracle), and all six WLC written/oral pairs, including the shift of addressee and the written last word at 49:36.
 - Kept Gad versus Galaad, the names of the rulers and settlements, the different hearing clauses at the sea, the exact pinned Greek anomalies, and jackals versus birds. Tests preserve exact native references and source differences.
 - Next unfinished translation: **Jeremiah 50:1**.
+
+### Jeremiah 50 integrated
+
+- Independently translated, occurrence-aligned and linguistically reviewed 46 Hebrew MT and 46 native Swete records, across 44 correspondences. A shared 36–38 passage preserves independently ordered sword targets and the transition to water, without creating or renumbering native verses.
+- Preserved all nine WLC paired readings, the oral-only 50:29 form as an explicit note without a fabricated written token, and exact native Greek spellings.
+- Kept the different Babylon headings, departure imagery, pasture lists, temple vengeance and drought, and tested both separate Hebrew “make it heard” occurrences.
+- Next unfinished translation: **Jeremiah 51:1**.
