@@ -302,6 +302,18 @@
       "sha256": "6beecdc05482e53bd899d49274e323c234ccad9e6aadd1d89dc98c4f5ee1c6d5",
       "license": "CC BY-SA 4.0",
       "attribution": "H. B. Swete (1905), volume III, digitized by First1KGreek/Open Greek and Latin and the University of Leipzig, corrected and encoded by Digital Divide Data; see TEI header for contributor credits"
+    },
+    "wlc-lamentations.xml": {
+      "url": "https://raw.githubusercontent.com/openscriptures/morphhb/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Lam.xml",
+      "sha256": "be68fc6a913313367280c2596e28733ee8cf877c12a65227237733b40d0248c4",
+      "license": "Public domain text; CC BY 4.0 annotations",
+      "attribution": "Original work of the Open Scriptures Hebrew Bible available at https://github.com/openscriptures/morphhb"
+    },
+    "swete-lamentations.xml": {
+      "url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg051/tlg0527.tlg051.1st1K-grc1.xml",
+      "sha256": "b2c2712ff7668f1b1a9bd85e548f3dd01e10f70d14c7e8a26a17f96c9b8de998",
+      "license": "CC BY-SA 4.0",
+      "attribution": "H. B. Swete (1905), volume III, digitized by First1KGreek/Open Greek and Latin and the University of Leipzig, corrected and encoded by Digital Divide Data; see TEI header for contributor credits"
     }
   }
 }

@@ -14897,6 +14897,52 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    const lam1 = verses.find(v => v.id === "mt/wlc/Lam/1/1");
+    if (lam1) {
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Lam/1/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Lam/1/${n}`);
+        const labels=["Ἄλεφ.","Ἄλεφ.","Γἱμελ","Δάλεθ.","Ἥ","Οὐαύ","Ζάιν.",
+            "Ἤθ.","Τήθ.","Ἰώθ.","Χάφ.","Αάμεδ.","Μήμ.","Nούν.","Σάμχ.",
+            "Ἅιν.","Φή.","Γωδή.","Κώφ.","Ῥήχς.","Χσέν.","Θαύ."];
+        assert.equal(verses.filter(v=>v.id.startsWith("lxx/swete/Lam/1/")).length,22);
+        for (let n=1;n<=22;n++) {
+            const greek=gr(n), row=findMappingForMT(mt(n).id);
+            const actual=greek.source_tokens[0];
+            assert.equal(actual.surface,labels[n-1]);
+            assert.equal(actual.start,0);
+            assert.equal(actual.kind,"punctuation");
+            assert.deepEqual(actual.components,[]);
+            assert.ok(greek.layers.direct.tokens.every(t=>!highlight(greek,t.id).has(actual.id)));
+            if (n===15||n===16) {
+                assert.equal(row.relation,"span");
+                assert.deepEqual(row.mt,[mt(15).id,mt(16).id]);
+                assert.deepEqual(row.lxx,[gr(15).id,gr(16).id]);
+            } else assert.deepEqual(row.lxx,[greek.id]);
+        }
+        assert.match(gr(1).notes.join(" "),/ΚAI ἐγένετο.*καὶ εἶπεν.*Jeremiah sat weeping/);
+        assert.doesNotMatch(gr(1).source_text,/αἰχμαλωτισθῆναι/);
+        assert.match(mt(1).layers.direct.text,/forced labor/);
+        assert.match(gr(1).layers.direct.text,/tribute/);
+        assert.match(mt(6).layers.direct.text,/like deer/);
+        assert.match(gr(6).layers.direct.text,/like rams/);
+        const grouped=mt(6).readings[0];
+        assert.equal(grouped.ketiv.surface,"מן־בת");
+        assert.deepEqual(grouped.ketiv.components.map(c=>c.upstream_id),["25fQr","25L7t"]);
+        assert.equal(grouped.qere.upstream_id,"25A74");
+        for (const [n,ids] of [[11,["25FMU","25SaV"]],[18,["25LAe","25qK3"]]])
+            assert.deepEqual(mt(n).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[ids]);
+        assert.match(gr(15).layers.direct.text,/Over these things I weep/);
+        assert.match(mt(16).layers.direct.text,/Over these things I am weeping/);
+        const he=mt(16), eye=he.layers.direct.tokens.filter(t=>t.surface==="eye");
+        const src=he.source_tokens.flatMap(t=>t.components).filter(c=>c.surface==="עֵינִ֤"||c.surface==="עֵינִ");
+        assert.equal(eye.length,2);
+        assert.equal(src.length,2);
+        for (const [i,t] of eye.entries())
+            assert.deepEqual(src.map(c=>highlight(he,t.id).has(c.id)),src.map((_,j)=>i===j));
+        assert.equal(gr(16).layers.direct.tokens.filter(t=>t.surface==="eye").length,1);
+        assert.match(gr(22).layers.direct.text,/they did a gleaning/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -372,6 +372,13 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                 or (number == 6 and element.attrib == {"n": "F"}
                     and (element.text or "").strip() == "Marks a consonant with an anomalous final form that is word-medial.")):
             continue  # Non-running WLC annotation; both written and oral forms remain available.
+        elif (book == "Lam" and chapter == 1 and element.tag.endswith("}note") and not list(element)
+              and (number, element.get("n"), (element.text or "").strip()) in {
+                  (1, "Q", "Marks a place where we agree with BHQ against BHS in reading L."),
+                  (4, "Q", "Marks a place where we agree with BHQ against BHS in reading L."),
+                  (11, "y", "Yathir readings in L which we have designated as Qeres when both Dothan and BHS list a Qere."),
+              }):
+            continue  # Pinned OSHB editorial notes; the written and oral forms remain available.
         elif (book == "Song" and element.tag.endswith("}note") and not list(element)
               and (chapter, number, element.get("n"), (element.text or "").strip()) in {
                   (1, 16, "C", "We read one or more accents in L differently from BHQ."),
@@ -439,7 +446,13 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         paragraphs = [verse_node]
     if paragraph is None and len(paragraphs) != 1:
         raise ValueError(f"{book} {chapter}:{number} needs an explicit paragraph selection")
-    mixed_verse = (book, chapter, number, paragraph) == ("Exod", 15, 19, None)
+    lam_acrostic = book == "Lam" and paragraph is None and bool(verse_node.findall("./{*}p"))
+    if lam_acrostic:
+        if (len(paragraphs) != 1 or list(verse_node)[0] is not paragraphs[0]
+                or list(paragraphs[0]) or not re.fullmatch(r"[^\s]+", (paragraphs[0].text or "").strip())
+                or not verse_node.findall("./{*}l")):
+            raise ValueError(f"Unexpected Swete Lamentations {chapter}:{number} acrostic structure")
+    mixed_verse = (book, chapter, number, paragraph) == ("Exod", 15, 19, None) or lam_acrostic
     verse = verse_node if mixed_verse else paragraphs[0 if paragraph is None else paragraph - 1]
     text_elements = {"l", "p"} if mixed_verse else {"l"}
     if (book, chapter, number) == ("Dan", 4, "34c"):
@@ -1081,6 +1094,11 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             raise ValueError("Unexpected Swete Proverbs 22:17 section siglum")
         before, _, after = text.partition("§ C §τὴν")
         chunks = before.split() + ["§ C §τὴν"] + after.split()
+    if lam_acrostic:
+        label = (paragraphs[0].text or "").strip()
+        if not chunks or chunks[0] != label:
+            raise ValueError(f"Unaccounted Swete Lamentations {chapter}:{number} acrostic heading")
+        words.append((None, None, [(chunks.pop(0), None, None)], None))
     for chunk in chunks:
         if (book, chapter, number, paragraph, chunk) == ("Jer", 4, 23, None, "Ἐ"):
             # Retain the pinned isolated letter without treating it as an English-bearing word.
@@ -1962,6 +1980,26 @@ def import_mt_readings(cache, book, chapter, number):
                 readings.append(dict(display="ketiv", ketiv=group, qere=reading_form(oral[0])))
             elif original.get("id") != ketiv_ids[1]:
                 raise ValueError("Unexpected additional WLC 2 Kings 6:25 ketiv")
+            continue
+        elif (book, chapter, number) == ("Lam", 1, 6):
+            # Two written words joined by maqqef correspond to a single oral word.
+            written_ids = ["25fQr", "25L7t"]
+            written = entry.findall("./{*}w[@type='x-ketiv']")
+            shared = next((n for n in notes if n.findtext("./{*}catchWord") == "מן־בת"), None)
+            oral = shared.findall("./{*}rdg[@type='x-qere']/{*}w") if shared is not None else []
+            marks = entry.findall("./{*}seg[@subType='x-ketiv']")
+            if ([w.get("id") for w in written] != written_ids or [w.text for w in written] != ["מן", "בת"]
+                    or [w.get("id") for w in oral] != ["25A74"] or [w.text for w in oral] != ["מִ/בַּת"]
+                    or [m.text for m in marks] != ["־"]):
+                raise ValueError("Unexpected WLC Lamentations 1:6 grouped reading")
+            if original.get("id") == written_ids[0]:
+                components = [reading_form(w) for w in written]
+                group = dict(surface="־".join(w["surface"] for w in components),
+                             upstream_id=written_ids[0], morphology=None, language="hbo",
+                             components=components)
+                readings.append(dict(display="ketiv", ketiv=group, qere=reading_form(oral[0])))
+            elif original.get("id") != written_ids[1]:
+                raise ValueError("Unexpected additional WLC Lamentations 1:6 ketiv")
             continue
         elif note is None and (book, chapter, number) == ("Jer", 29, 23):
             # OSHB divides the joined ketiv for exegesis; the qere is one word.
