@@ -15339,6 +15339,33 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(mt(16).layers.direct.text,/twenty-five men/);
     }
 
+    const ezek9=verses.find(v=>v.id==="mt/wlc/Ezek/9/1");
+    if(ezek9){
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/9/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/9/${n}`);
+        for(let n=1;n<=11;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        const first=gr(1),rec=first.layers.direct.tokens.find(t=>t.surface==="reckoning");
+        for(const form of ["ἐκδί","κησις"]){
+            const part=first.source_tokens.find(t=>t.surface===form).components[0];
+            assert.ok(highlight(first,rec.id).has(part.id));
+        }
+        assert.match(mt(2).layers.direct.text,/scribe’s writing kit/);
+        assert.match(gr(2).layers.direct.text,/sapphire belt/);
+        const v=gr(3),dash=v.source_tokens.find(t=>t.surface==="—");
+        assert.equal(v.source_tokens.find(t=>t.end===dash.start).surface,"τὸ");
+        assert.equal(v.source_tokens.find(t=>t.start===dash.end).surface,"αἴθριον");
+        assert.deepEqual(highlight(v,dash.id),new Set([dash.id]));
+        assert.equal(mt(4).readings[0].ketiv.surface,"אלו");
+        assert.deepEqual(mt(5).readings.map(r=>[r.ketiv.surface,r.qere.surface]),[["על","אַל"],["עיניכם","עֵינְכֶ֖ם"]]);
+        for(const [x,surfaces,english] of [[mt(9),["מְאֹ֣ד","מְאֹ֔ד"],"very"],[gr(9),["σφόδρα","σφόδρα"],"exceedingly"]]){
+            const occ=x.source_tokens.flatMap(t=>t.components).filter(t=>surfaces.includes(t.surface));
+            const words=x.layers.direct.tokens.filter(t=>t.surface===english);
+            assert.equal(occ.length,2);
+            assert.equal(words.length,2);
+            for(let i=0;i<2;i++) assert.deepEqual(occ.filter(t=>highlight(x,words[i].id).has(t.id)).map(t=>t.id),[occ[i].id]);
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -3890,3 +3890,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 18 Hebrew MT and 17 native Swete records in 17 correspondences. Hebrew 8:1–2 maps to native Swete 8:1, where the vision begins after embedded printed ². Preserved the sixth/fifth month difference and checked both Greek “fifth” occurrences individually.
 - Preserved both oral words for the single Hebrew written form at 8:6, the distinct names in 8:11, and Hebrew about twenty-five versus Greek about twenty at 8:16. In Greek, twenty and men are separately linked without erasing their printed adjacency.
 - Next unfinished translation: **Ezekiel 9:1**.
+
+### Ezekiel 9 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 11 Hebrew MT and 11 native Swete records in 11 correspondences. Retained the distinct writing kit and sapphire belt, threshold and open courtyard, and the two repeated intensifiers in each witness.
+- Preserved the written and oral forms in 9:4–5, documented the direct English’s use of the oral prohibition, and retained the Greek printed dash and separated reckoning fragments without giving the punctuation lexical links.
+- Next unfinished translation: **Ezekiel 10:1**.
