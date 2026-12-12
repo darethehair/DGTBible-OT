@@ -15226,6 +15226,24 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(gr(13).layers.direct.text,/banish them/);
     }
 
+    const ezek5=verses.find(v=>v.id==="mt/wlc/Ezek/5/1");
+    if(ezek5){
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/5/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/5/${n}`);
+        for (let n=1;n<=17;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        for (const [v,word,form,count] of [[mt(2),"third",/^שלשית$/u,3],[gr(2),"fourth",/^τεταρτον$/u,4]]){
+            const src=v.source_tokens.flatMap(t=>t.components).filter(t=>form.test(t.surface.normalize("NFD").replace(/\p{M}/gu,"")));
+            const en=v.layers.direct.tokens.filter(t=>t.surface===word);
+            assert.equal(src.length,count);
+            assert.equal(en.length,count);
+            for (let i=0;i<count;i++) assert.deepEqual(src.filter(t=>highlight(v,en[i].id).has(t.id)).map(t=>t.id),[src[i].id]);
+        }
+        assert.match(mt(13).layers.direct.text,/they will know/);
+        assert.match(gr(13).layers.direct.text,/you will know/);
+        assert.match(mt(11).layers.direct.text,/my sanctuary/);
+        assert.match(gr(11).layers.direct.text,/my holy things/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
