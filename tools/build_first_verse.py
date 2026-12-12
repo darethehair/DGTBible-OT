@@ -1839,6 +1839,13 @@ def import_mt_readings(cache, book, chapter, number):
     for original in entry.findall("./{*}w[@type='x-ketiv']"):
         notes = entry.findall("./{*}note[@type='variant']")
         note = next((note for note in notes if note.findtext("./{*}catchWord") == original.text), None)
+        if note is None and (book, chapter, number, original.get("id")) == ("Jer", 48, 44, "24PtS"):
+            # The pinned catchword omits the component separator present in OSHB's written word.
+            matches = [n for n in notes if n.findtext("./{*}catchWord") == "הניס"]
+            oral = matches[0].find("./{*}rdg[@type='x-qere']/{*}w") if len(matches) == 1 else None
+            if original.text != "ה/ניס" or oral is None or oral.get("id") != "24Rwm" or oral.text != "הַ/נָּ֞ס":
+                raise ValueError("Unexpected WLC Jeremiah 48:44 divided written reading")
+            note = matches[0]
         if note is None and (book, chapter, number) == ("2Sam", 21, 12):
             # This one source note spans two adjacent written words and two oral words.
             shared = next(n for n in notes if n.findtext("./{*}catchWord") == "שם ה/פלשתים")

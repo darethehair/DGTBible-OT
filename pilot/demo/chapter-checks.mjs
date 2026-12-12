@@ -14688,6 +14688,42 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.deepEqual(src.map(c=>highlight(gr(6),t.id).has(c.id)),src.map((_,j)=>i===j));
     }
 
+
+    const jer48 = verses.find(v => v.id === "mt/wlc/Jer/48/1");
+    if (jer48) {
+        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/48/${n}`);
+        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/31/${n}`);
+        assert.deepEqual(findMappingForMT(mt(1).id).lxx,[gr("1/p1").id,gr("1/p2").id]);
+        for (let n=2;n<=44;n++)
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        for (const n of [45,46,47]) {
+            assert.equal(findMappingForMT(mt(n).id).relation,"unmatched");
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[]);
+        }
+        for (const [n,ids] of [
+            [4,[["24qG7","24zaA"]]],[5,[["248sB","24Khg"]]],
+            [7,[["24bWA","24snw"],["24M3t","24Ydf"]]],[18,[["246LG","24MLT"]]],
+            [20,[["246JY","247z2"],["24oLj","24cLh"]]],[21,[["249oa","24Hdc"]]],
+            [27,[["24xX6","24teg"]]],[44,[["24PtS","24Rwm"]]],
+        ]) assert.deepEqual(mt(n).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),ids);
+        assert.match(mt(6).layers.direct.text,/shrub/);
+        assert.match(gr(6).layers.direct.text,/wild donkey/);
+        assert.match(mt(11).layers.direct.text,/rested upon his lees/);
+        assert.match(gr(11).layers.direct.text,/trusting in his glory/);
+        assert.match(mt(26).layers.direct.text,/wallow in his vomit/);
+        assert.match(gr(26).layers.direct.text,/strike with his hand/);
+        assert.match(gr(33).layers.direct.text,/morning.*evening/);
+        assert.match(mt(43).layers.direct.text,/Terror and pit and snare/);
+        assert.match(gr(43).layers.direct.text,/snare and terror and pit/);
+        const en=mt(33).layers.direct.tokens.filter(t=>t.surface==="shout");
+        const src=mt(33).source_tokens.flatMap(t=>t.components)
+            .filter(c=>c.surface.normalize("NFD").replace(/\p{M}/gu,"")==="הידד");
+        assert.equal(en.length,3);
+        assert.equal(src.length,3);
+        for (const [i,t] of en.entries())
+            assert.deepEqual(src.map(c=>highlight(mt(33),t.id).has(c.id)),src.map((_,j)=>i===j));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
