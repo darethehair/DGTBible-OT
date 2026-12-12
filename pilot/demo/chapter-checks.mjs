@@ -14538,6 +14538,50 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    const jer44 = verses.find(v => v.id === "mt/wlc/Jer/44/1");
+    if (jer44) {
+        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/44/${n}`);
+        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/51/${n}`);
+        for (let n = 1; n <= 30; n++) {
+            const row = findMappingForMT(mt(n).id);
+            if (n === 11 || n === 12) {
+                assert.equal(row.relation,"span");
+                assert.deepEqual(row.mt,[mt(11).id,mt(12).id]);
+                assert.deepEqual(row.lxx,[gr(11).id,gr(12).id]);
+            } else {
+                assert.equal(row.relation,"equivalent");
+                assert.deepEqual(row.lxx,[gr(n).id]);
+            }
+        }
+        assert.match(mt(1).layers.direct.text,/Memphis/);
+        assert.doesNotMatch(gr(1).layers.direct.text,/Memphis/);
+        assert.match(mt(6).layers.direct.text,/cities of Judah.*streets of Jerusalem/);
+        assert.match(gr(6).layers.direct.text,/gates of Juda.*outside Jerusalem/);
+        assert.match(mt(13).layers.direct.text,/plague/);
+        assert.doesNotMatch(gr(13).layers.direct.text,/plague/);
+        assert.match(mt(19).layers.direct.text,/form an image of her/);
+        assert.doesNotMatch(gr(19).layers.direct.text,/form an image/);
+        assert.match(mt(25).layers.direct.text,/You and your wives/);
+        assert.match(gr(25).layers.direct.text,/You women/);
+        assert.match(mt(28).layers.direct.text,/mine or theirs/);
+        assert.doesNotMatch(gr(28).layers.direct.text,/mine or theirs/);
+        assert.match(mt(30).layers.direct.text,/his enemies/);
+        assert.match(gr(30).layers.direct.text,/his enemy/);
+        for (const [verse,forms,count] of [
+            [mt(25),["נדרי"],3],
+            [gr(25),["ομολογιας","ομολογιαις"],2],
+        ]) {
+            const norm=s=>s.normalize("NFD").replace(/\p{M}/gu,"");
+            const src=verse.source_tokens.flatMap(t=>t.components).filter(c=>forms.includes(norm(c.surface)));
+            const en=verse.layers.direct.tokens.filter(t=>t.surface==="vows");
+            assert.equal(src.length,count);
+            assert.equal(en.length,count);
+            for (const [i,t] of en.entries()) {
+                assert.deepEqual(src.map(c=>highlight(verse,t.id).has(c.id)),src.map((_,j)=>i===j));
+            }
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

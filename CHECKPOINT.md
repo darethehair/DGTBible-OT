@@ -3737,3 +3737,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Preserved the different place spellings, the throne and stones’ distinct subjects, the Hebrew canopy versus the Greek arms, and the distinct comparisons of wrapping a garment and delousing it.
 - Checked the separate occurrences in the parallel outcomes in verse 11 and the Hebrew Beth-shemesh versus the Greek City of the Sun and On.
 - Next unfinished translation: **Jeremiah 44:1**.
+
+### Jeremiah 44 integrated
+
+- Independently translated, occurrence-aligned and linguistically reviewed 30 Hebrew MT and 30 native Swete records (51:1–30), across 29 correspondences. The 11–12 span preserves the Greek native continuation, and native Swete 51:31–35 remains reserved for Jeremiah 45.
+- Preserved the different places, the plague present in Hebrew but not the matching Greek list, the cake-shaping clause and divergent addressees and verb forms in the vows passage.
+- Tested three separate Hebrew vow occurrences and two separate Greek occurrences at verse 25. Kept the shorter Greek sign in verse 29, distinct enemy number in verse 30 and all contextual renderings of pinned Greek spellings.
+- Next unfinished translation: **Jeremiah 45:1**.
