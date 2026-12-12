@@ -14111,6 +14111,46 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(11).layers.direct.text,/bring in gifts/);
     }
 
+    const jer34 = verses.find(v => v.id === "mt/wlc/Jer/34/1");
+    if (jer34) {
+        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/34/${n}`);
+        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/41/${n}`);
+        for (let n = 1; n <= 22; n++) {
+            const row = findMappingForMT(mt(n).id);
+            if (n === 10 || n === 11) {
+                assert.equal(row.relation,"span");
+                assert.deepEqual(row.mt,[mt(10).id,mt(11).id]);
+                assert.deepEqual(row.lxx,[gr(10).id,gr(11).id]);
+            } else {
+                assert.equal(row.relation,"equivalent");
+                assert.deepEqual(row.lxx,[gr(n).id]);
+            }
+        }
+        assert.equal(mt(11).readings[0].ketiv.upstream_id,"24a1E");
+        assert.equal(mt(11).readings[0].qere.upstream_id,"249Ga");
+        assert.equal(mt(17).readings[0].qere.upstream_id,"24L7e");
+        assert.match(mt(14).layers.direct.text,/end of seven years.*serve you six years/);
+        assert.match(gr(14).layers.direct.text,/When six years.*serves you six years/);
+        assert.match(mt(18).layers.direct.text,/cut into two.*between its pieces/);
+        assert.doesNotMatch(gr(18).layers.direct.text,/cut into two/);
+        assert.ok(gr(16).source_tokens.some(t => t.surface === "ἐβεβηλώσατε"));
+        assert.ok(gr(18).source_tokens.some(t => t.surface === "παρεληλυθότας"));
+        for (const [verse,word,form] of [[mt(17),"liberty","דרור"],[gr(17),"release","αφεσιν"]]) {
+            const normalize = s => s.normalize("NFD").replace(/\p{M}/gu,"");
+            const src = verse.source_tokens.flatMap(t => t.components).filter(c => normalize(c.surface) === form);
+            const en = verse.layers.direct.tokens.filter(t => t.surface === word);
+            assert.equal(src.length,2);
+            assert.equal(en.length,2);
+            for (const [i, token] of en.entries()) {
+                const active = highlight(verse,token.id);
+                assert.ok(active.has(src[i].id));
+                assert.ok(!active.has(src[1-i].id));
+            }
+        }
+        assert.match(mt(22).layers.direct.text,/back to this city/);
+        assert.match(gr(22).layers.direct.text,/back to this land/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

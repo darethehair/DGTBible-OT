@@ -1042,6 +1042,15 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         if text.count(fused) != 1:
             raise ValueError("Unexpected Swete Jeremiah 4:31 punctuation boundary")
         text = text.replace(fused, "Σειών· ἐκλυθήσεται")
+    if book == "Jer" and chapter == 41 and paragraph is None and number in (16, 18):
+        # Rejoin these exact Swete print line breaks inside individual words.
+        split, word = {
+            16: (r"ἐβεβη-\s+λώσατε", "ἐβεβηλώσατε"),
+            18: (r"παρε-\s+ληλυθότας", "παρεληλυθότας"),
+        }[number]
+        text, count = re.subn(split, word, text)
+        if count != 1:
+            raise ValueError(f"Unexpected Swete Jeremiah 41:{number} lexical boundary")
     if (book, chapter, number, paragraph) == ("Jer", 4, 23, None):
         if text.split()[:2] != ["Ἐ", "ἔβλεψα"]:
             raise ValueError("Unexpected Swete Jeremiah 4:23 isolated editorial letter")
