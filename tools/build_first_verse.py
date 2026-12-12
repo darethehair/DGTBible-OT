@@ -1389,6 +1389,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             # Keep the attached Swete reference mark as nonlexical source punctuation.
             words.append((None, None, [(" ¹", None, None)], None))
             chunk = chunk[1:]
+        if (book, chapter, number, paragraph, chunk) == ("Jer", 38, 1, None, "(24)Ἐν"):
+            # Preserve the attached print marker without changing the native verse or lexical link.
+            words.append((None, None, [("(24)", None, None)], None))
+            chunk = "Ἐν"
         if (book, chapter, number, paragraph, chunk) == ("Ps", 16, 4, None, "(4)τὰ"):
             # Retain the printed reference marker without giving it a lexical link.
             words.append((None, None, [(" (4)", None, None)], None))

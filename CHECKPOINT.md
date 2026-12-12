@@ -3646,3 +3646,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Mapped MT 30:7–8 to Swete 37:7–8 without moving the Greek rescue clause out of its native verse. Mapped MT 30:15–16 to Swete 37:16, keeping the reordered material.
 - Kept the independent yoke possessives, the enemy reversals and the difference between the Hebrew palace and the Greek people in the rebuilt city. Preserved and separately linked both Greek occurrences of “anger” in 37:23.
 - Next unfinished translation: **Jeremiah 31:1**.
+
+### Jeremiah 31 integrated
+
+- Separately translated, occurrence-aligned and linguistically reviewed 40 Hebrew and 40 native Swete records across 40 correspondences. MT 31:35, 36 and 37 correspond respectively to Swete 38:36, 37 and 35. Both editions retain all native labels.
+- Preserved Swete’s print marker (24) as source-only punctuation, documented the oral-only WLC word at 31:38 without inventing a written link, and verified the written/oral pairs at 31:21, 39 and 40.
+- Preserved the contrasts in Rachel’s lament, the Passover reference, the new planting, and the new covenant: Hebrew “I was their husband” and “my instruction within them”; Swete “I disregarded them” and “my laws into their mind.”
+- Next unfinished translation: **Jeremiah 32:1**.
