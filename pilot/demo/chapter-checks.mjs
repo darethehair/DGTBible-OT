@@ -16097,6 +16097,37 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(mt(36).layers.direct.text,/have done it/);
         assert.match(gr(36).layers.direct.text,/will do it/);
     }
+    if (verses.some(v=>v.id==="mt/wlc/Ezek/37/1")) {
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/37/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/37/${n}`);
+        assert.match(gr(4).source_text,/ΙΙροφήτευσον.*Tὰ ὀστᾶ/);
+        assert.match(gr(5).layers.direct.text,/breath of life/);
+        assert.match(mt(6).layers.direct.text,/put breath into you/);
+        assert.match(gr(6).layers.direct.text,/put my spirit into you/);
+        assert.match(mt(9).layers.direct.text,/from the four winds, O breath/);
+        assert.match(gr(9).layers.direct.text,/from the four winds and breathe/);
+        assert.match(mt(10).layers.direct.text,/a very great army/);
+        assert.match(gr(10).layers.direct.text,/an exceedingly great gathering/);
+        assert.deepEqual(mt(16).readings.map(r=>[r.ketiv.upstream_id,r.ketiv.surface,r.qere.upstream_id,r.qere.surface]),[
+            ["26XHX","חברו","26HZ4","חֲבֵרָ֑יו"],
+            ["267E1","חברו","26uQs","חֲבֵרָֽיו"]
+        ]);
+        const v=mt(16), mates=v.layers.direct.tokens.filter(t=>t.surface==="companions");
+        assert.equal(mates.length,2);
+        for (const [i,t] of mates.entries()) {
+            const current=v.source_tokens.find(w=>w.upstream_id===v.readings[i].ketiv.upstream_id);
+            const sibling=v.source_tokens.find(w=>w.upstream_id===v.readings[1-i].ketiv.upstream_id);
+            const h=highlight(v,t.id);
+            assert.ok(h.has(current.components[0].id));
+            assert.ok(!h.has(sibling.components[0].id));
+        }
+        assert.deepEqual(mt(19).readings.map(r=>[r.ketiv.surface,r.qere.surface]),[["חברו","חֲבֵרָ֑יו"]]);
+        assert.match(mt(19).layers.direct.text,/one in my hand/);
+        assert.match(gr(19).layers.direct.text,/one rod in the hand of Judah/);
+        assert.deepEqual(mt(22).readings.map(r=>[r.ketiv.surface,r.qere.surface]),[["יהיה","יִֽהְיוּ"]]);
+        assert.match(mt(23).layers.direct.text,/dwelling places where they sinned/);
+        assert.match(gr(23).layers.direct.text,/lawless deeds in which they sinned/);
+    }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
