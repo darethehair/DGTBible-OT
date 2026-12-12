@@ -14274,6 +14274,57 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    const jer38 = verses.find(v => v.id === "mt/wlc/Jer/38/1");
+    if (jer38) {
+        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/38/${n}`);
+        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/45/${n}`);
+        for (let n = 1; n <= 28; n++) {
+            const row = findMappingForMT(mt(n).id);
+            if (n === 6 || n === 7) {
+                assert.equal(row.relation,"span");
+                assert.deepEqual(row.mt,[mt(6).id,mt(7).id]);
+                assert.deepEqual(row.lxx,[gr(6).id,gr(7).id]);
+            } else {
+                assert.equal(row.relation,"equivalent");
+                assert.deepEqual(row.lxx,[gr(n).id]);
+            }
+        }
+        assert.equal(mt(2).readings[0].ketiv.upstream_id,"24bXn");
+        assert.equal(mt(2).readings[0].qere.upstream_id,"2411s");
+        assert.equal(mt(11).readings[0].ketiv.upstream_id,"24htK");
+        assert.equal(mt(11).readings[0].qere.upstream_id,"24srU");
+        assert.equal(mt(16).readings[0].ketiv.upstream_id,"24Xr8");
+        assert.equal(mt(16).readings[0].qere,null);
+        assert.equal(mt(16).readings[0].display,"ketiv");
+        const written = mt(16).source_tokens.find(t => t.upstream_id === "24Xr8");
+        assert.equal(written.surface,"את");
+        assert.ok(written.components.every(c => !mt(16).edges.some(e =>
+            e.target_layer === "direct" && e.source_ids.includes(c.id))));
+        assert.match(gr(7).source_text,/⁷/);
+        assert.ok(!gr(7).source_tokens.flatMap(t => t.components).some(c => c.surface.includes("⁷")));
+        assert.match(mt(2).layers.direct.text,/by plague/);
+        assert.doesNotMatch(gr(2).layers.direct.text,/plague/);
+        assert.match(mt(12).layers.direct.text,/under your armpits/);
+        assert.doesNotMatch(gr(12).layers.direct.text,/armpits/);
+        assert.match(mt(23).layers.direct.text,/you will burn this city/);
+        assert.match(gr(23).layers.direct.text,/this city will be burned/);
+        assert.match(mt(25).layers.direct.text,/you spoke to the king.*the king say to you/);
+        assert.match(gr(25).layers.direct.text,/the king spoke to you.*the king say to you/);
+        assert.match(gr(27).layers.direct.text,/a word of the Lord had not been heard/);
+        const verse = gr(25);
+        const src = verse.source_tokens.flatMap(t => t.components)
+            .filter(c => c.surface.normalize("NFD").replace(/\p{M}/gu,"") === "ελαλησεν");
+        const en = verse.layers.direct.tokens.filter(t => ["spoke","say"].includes(t.surface) &&
+            src.some(c => highlight(verse,t.id).has(c.id)));
+        assert.equal(src.length,2);
+        assert.equal(en.length,2);
+        for (const [i,token] of en.entries()) {
+            const active = highlight(verse,token.id);
+            assert.ok(active.has(src[i].id));
+            assert.ok(!active.has(src[1-i].id));
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

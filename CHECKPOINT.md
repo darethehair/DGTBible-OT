@@ -3695,3 +3695,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Preserved the differing predecessors in verse 1, the contrasting movement of the Chaldeans in verse 5, and Hebrew taking a share versus Swete buying in verse 12.
 - Kept the differing confinement accounts and the Hebrew plea versus the Greek question at 37:20. Both Hebrew occurrences of the guard court have independently tested court and guard links in 37:21.
 - Next unfinished translation: **Jeremiah 38:1**.
+
+### Jeremiah 38 integrated
+
+- Independently translated, occurrence-aligned and linguistically reviewed 28 Hebrew MT and 28 native Swete records (45:1–28), across 27 correspondences. Hebrew 38:6–7 shares a span with native Swete 45:6–7; the latter begins with the continuation in the mud before its nonlexical printed marker.
+- Kept the paired MT written/oral forms at 38:2 and 11, and the explicitly written-only object marker at 38:16. The reader labels the oral omission without adding a spoken word or English gloss to that occurrence.
+- Preserved the different rags and ropes instructions, the second-person versus passive burning of the city, and the reversed/repeated directions of the two speech questions. Both Greek occurrences in 45:25 are independently linked and tested.
+- Next unfinished translation: **Jeremiah 39:1**.

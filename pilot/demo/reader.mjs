@@ -146,10 +146,15 @@ function renderVerse(verse, index) {
             written.lang = reading.ketiv.language;
             written.dir = "rtl";
             written.textContent = reading.ketiv.surface;
-            const read = written.cloneNode();
-            read.lang = reading.qere.language;
-            read.textContent = reading.qere.surface;
-            alternate.append(written, " · Read (qere): ", read);
+            alternate.append(written, " · Read (qere): ");
+            if (reading.qere) {
+                const read = written.cloneNode();
+                read.lang = reading.qere.language;
+                read.textContent = reading.qere.surface;
+                alternate.append(read);
+            } else {
+                alternate.append("omitted");
+            }
             details.append(alternate);
         }
         section.append(details);
