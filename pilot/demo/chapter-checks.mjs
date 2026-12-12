@@ -14803,6 +14803,50 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.deepEqual(src.map(c=>highlight(mt(2),t.id).has(c.id)),src.map((_,j)=>i===j));
     }
 
+
+    const jer51 = verses.find(v => v.id === "mt/wlc/Jer/51/1");
+    if (jer51) {
+        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/51/${n}`);
+        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/28/${n}`);
+        for (let n=1;n<=64;n++) {
+            const row=findMappingForMT(mt(n).id);
+            if (n>=45&&n<=48) {
+                assert.equal(row.relation,"unmatched");
+                assert.deepEqual(row.lxx,[]);
+                assert.equal(gr(n),undefined);
+            } else if ([21,22,31,32].includes(n)) {
+                const first=n<30?21:31;
+                assert.equal(row.relation,"span");
+                assert.deepEqual(row.mt,[mt(first).id,mt(first+1).id]);
+                assert.deepEqual(row.lxx,[gr(first).id,gr(first+1).id]);
+            } else assert.deepEqual(row.lxx,[gr(n).id]);
+        }
+        const repeat=mt(3).readings[0];
+        assert.equal(repeat.ketiv.upstream_id,"24ooM");
+        assert.equal(repeat.ketiv.surface,"ידרך");
+        assert.equal(repeat.qere,null);
+        for (const [n,ids] of [
+            [9,[["24XAv","24snx"]]],[13,[["24wKv","24Xh2"]]],
+            [34,[["24VBi","24fqc"],["24uEY","24QAy"],["24KaQ","24BMJ"],["244yn","24GLM"],["24Eok","2464g"]]],
+        ]) assert.deepEqual(mt(n).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),ids);
+        for (const [v,english,source,count] of [[mt(34),"us","נו",5],[gr(34),"me","με",4]]) {
+            const en=v.layers.direct.tokens.filter(t=>t.surface===english);
+            const src=v.source_tokens.flatMap(t=>t.components).filter(c=>c.surface===source);
+            assert.equal(en.length,count);
+            assert.equal(src.length,count);
+            for (const [i,t] of en.entries())
+                assert.deepEqual(src.map(c=>highlight(v,t.id).has(c.id)),src.map((_,j)=>i===j));
+        }
+        assert.match(mt(11).layers.direct.text,/vengeance for his temple/);
+        assert.match(gr(11).layers.direct.text,/vengeance for his people/);
+        assert.match(mt(16).layers.direct.text,/wind from his stores/);
+        assert.match(gr(16).layers.direct.text,/light from his stores/);
+        assert.match(mt(59).layers.direct.text,/official of lodging/);
+        assert.match(gr(59).layers.direct.text,/official of gifts/);
+        assert.match(mt(64).layers.direct.text,/Thus far are the words of Jeremiah/);
+        assert.doesNotMatch(gr(64).layers.direct.text,/words of Jeremiah/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

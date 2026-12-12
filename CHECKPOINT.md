@@ -3786,3 +3786,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Preserved all nine WLC paired readings, the oral-only 50:29 form as an explicit note without a fabricated written token, and exact native Greek spellings.
 - Kept the different Babylon headings, departure imagery, pasture lists, temple vengeance and drought, and tested both separate Hebrew “make it heard” occurrences.
 - Next unfinished translation: **Jeremiah 51:1**.
+
+### Jeremiah 51 integrated
+
+- Independently translated, occurrence-aligned and linguistically reviewed 64 Hebrew MT and 60 native Swete records, across 62 correspondences. Shared spans at 21–22 and 31–32 preserve shifted clause boundaries; MT 51:45–48 remains unmatched.
+- Preserved the WLC written-only repeated bend form at 51:3 without inventing an oral form, the paired readings at 9 and 13, and the five written “us” versus oral “me” pairs at 34. Verified the five Hebrew “us” and four Greek “me” occurrences independently.
+- Kept the distinct signals, recipients of vengeance, lists, Seraiah’s office, and the independent endings of the Hebrew and Greek oracle.
+- Next unfinished translation: **Jeremiah 52:1**.
