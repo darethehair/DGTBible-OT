@@ -15056,6 +15056,36 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.deepEqual(src.map(c=>highlight(he,t.id).has(c.id)),src.map((_,j)=>i===j));
     }
 
+    const lam5=verses.find(v=>v.id==="mt/wlc/Lam/5/1");
+    if (lam5) {
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Lam/5/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Lam/5/${n}`);
+        for (let n=1;n<=22;n++) {
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+            assert.equal(gr(n).source_tokens[0].kind,"word");
+        }
+        for (const [n,ids] of [[1,[["25dhD","256uw"]]],[3,[["25MWU","25vD2"]]],
+            [5,[["255AY","25HUX"]]],[7,[["25fqZ","257ev"],["25eWV","25DUZ"]]],[21,[["251SP","25TZB"]]]])
+            assert.deepEqual(mt(n).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),ids);
+        assert.match(mt(4).layers.direct.text,/water for silver/);
+        assert.doesNotMatch(gr(4).layers.direct.text,/water|silver/);
+        assert.match(mt(6).layers.direct.text,/We gave our hand to Egypt/);
+        assert.match(gr(6).layers.direct.text,/Egypt gave a hand/);
+        assert.match(mt(13).layers.direct.text,/grinding work/);
+        assert.match(gr(13).layers.direct.text,/weeping/);
+        assert.match(mt(21).layers.direct.text,/we will return/);
+        assert.match(gr(21).layers.direct.text,/we shall be turned back/);
+        assert.match(mt(22).layers.direct.text,/^Unless/);
+        assert.match(gr(22).layers.direct.text,/^For/);
+        const v=gr(22);
+        const repeated=v.layers.direct.tokens.filter(t=>["rejecting","rejected"].includes(t.surface.toLowerCase()));
+        const words=v.source_tokens.filter(t=>["ἀπωθούμενος","ἀπώσω"].includes(t.surface)).map(t=>t.components[0]);
+        assert.equal(repeated.length,2);
+        assert.equal(words.length,2);
+        for (const [i,t] of repeated.entries())
+            assert.deepEqual(words.map(c=>highlight(v,t.id).has(c.id)),words.map((_,j)=>i===j));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

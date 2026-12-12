@@ -372,6 +372,10 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                 or (number == 6 and element.attrib == {"n": "F"}
                     and (element.text or "").strip() == "Marks a consonant with an anomalous final form that is word-medial.")):
             continue  # Non-running WLC annotation; both written and oral forms remain available.
+        elif ((book, chapter, number) == ("Lam", 5, 5) and element.tag.endswith("}note")
+              and not list(element) and element.attrib == {"n": "Q"}
+              and (element.text or "").strip() == "Marks a place where we agree with BHQ against BHS in reading L."):
+            continue  # Exact pinned editorial annotation, outside running text.
         elif ((book, chapter, number) == ("Lam", 4, 4) and element.tag.endswith("}note")
               and not list(element) and element.attrib == {"n": "Q"}
               and (element.text or "").strip() == "Marks a place where we agree with BHQ against BHS in reading L."):
