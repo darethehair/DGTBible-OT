@@ -3581,3 +3581,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately translated, occurrence-aligned and linguistically reviewed 18 Hebrew and 18 native Swete records across 18 correspondences.
 - Notes preserve the different gates, the renaming of Pashhur and wordplay that follows, the distinct accusations in 20:7–8, and the heart/bones imagery. Regression checks cover both Hebrew report links and both Greek around and name links; the exact Swete spelling ἀνόματι remains visible.
 - Next unfinished translation: **Jeremiah 21:1**.
+
+### Jeremiah 21 integrated
+
+- Separately translated, occurrence-aligned and linguistically reviewed 14 Hebrew and 14 native Swete records across 14 correspondences. Preserved both Hebrew written/oral readings and unusual Greek forms without silent correction.
+- Kept the two ways and Swete’s two “will live” occurrences separately linked. Notes distinguish the envoy from the previous Pashhur, the different names and judgments, and Hebrew’s rock of the level ground from Swete’s valley of Sor.
+- Next unfinished translation: **Jeremiah 22:1**.

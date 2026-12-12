@@ -13672,6 +13672,30 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(gr(9).layers.direct.text,/heart/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Jer/21/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/21/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/21/"+n);
+        for (let n=1;n<=14;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.deepEqual(mt(9).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["24AcS","24Ui1"]]);
+        assert.deepEqual(mt(12).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["24phZ","24ytA"]]);
+        for (const [v,stem,word] of [[mt(8),"דרך","way"],[gr(8),"οδον","way"],[gr(9),"ζησεται","live"]]) {
+            const src=v.source_tokens.flatMap(t=>t.components).filter(c=>c.surface.normalize("NFD").replace(/\p{M}/gu,"")===stem);
+            const en=v.layers.direct.tokens.filter(t=>t.surface===word);
+            assert.equal(src.length,2);
+            assert.equal(en.length,2);
+            for (const [i,w] of en.entries()) {
+                const active=highlight(v,w.id);
+                for (const [j,c] of src.entries()) assert.equal(active.has(c.id),i===j);
+            }
+        }
+        for (const [n,form] of [[1,"ὀ"],[4,"συνκεκλεικότας"],[5,"ἀργῆς"],[9,"ἐκπορευὀμενος"],[11,"οἰκος"]])
+            assert.ok(gr(n).source_tokens.some(t=>t.surface===form));
+        assert.match(mt(7).layers.direct.text,/He will not spare/);
+        assert.match(gr(7).layers.direct.text,/I will not spare/);
+        assert.match(mt(13).layers.direct.text,/rock of the level ground/);
+        assert.match(gr(13).layers.direct.text,/valley of Sor/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
