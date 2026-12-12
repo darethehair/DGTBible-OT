@@ -3681,3 +3681,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Retained the different chamber/court wording, the respective name chains, Hebrew bowls filled with wine versus Swete's earthen jar, Hebrew Aram versus Greek Assyrians, and the differing address and conclusion of the promise.
 - Checked both distinct occurrences of speech at 35:14 / 42:14, and the two independently linked Hebrew speech verbs in 35:17. The Greek omission of the latter verse's Hebrew explanation remains explicit in its note.
 - Next unfinished translation: **Jeremiah 36:1**.
+
+### Jeremiah 36 integrated
+
+- Independently translated, occurrence-aligned and linguistically reviewed 32 Hebrew MT and 32 native Swete records (43:1–32), across 32 correspondences. The Hebrew dates the ninth-month fast to Jehoiakim's fifth year; Swete dates it to his eighth.
+- Preserved the differences in the source list of nations, the where/how question to Baruch, the officials' contrasting advice about burning the scroll, and who took the replacement sheet. Both sources' repeated fire and brazier occurrences remain separately linked.
+- Joined the exact pinned Greek break within ἠρώτησαν in 43:17 and both separated prefixes at 43:29 without changing the running letters or verse numbering. Added focused tests for these boundaries and separately linked repeated readings at 43:6.
+- Next unfinished translation: **Jeremiah 37:1**.
