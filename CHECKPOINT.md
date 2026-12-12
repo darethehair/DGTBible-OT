@@ -3803,3 +3803,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Whole-book coverage: all 52 chapters, 1,364 Hebrew WLC records and 1,299 native Swete records. The boundary verification checks both pinned inventories and every native record's single participation in the correspondence table, including independent Greek order, paragraph splits, spans and Hebrew-only records.
 - Next unfinished translation: **Lamentations 1:1**.
+
+### Lamentations 1 integrated
+
+- Pinned OSHB WLC and Swete independently and translated, occurrence-aligned and separately reviewed 22 native Hebrew and 22 native Greek records across 21 correspondences. A shared 15–16 correspondence preserves Swete’s earlier weeping clause without altering either reference.
+- Retained the printed Greek acrostic labels, including the duplicate Aleph in verses 1 and 2, outside the lexical links. The complete unnumbered Greek prologue and its independent translation are preserved in the Greek 1:1 study note, not assigned a new verse number or a Hebrew match.
+- Preserved the three written/oral pairs, including the two written words joined by maqqef at 1:6; tested both repetitions of “my eye” in Hebrew separately. Notes distinguish forced labor and tribute, deer and rams, differing descriptions of uncleanness, and the Greek gleaning image in the closing petition.
+- Next unfinished translation: **Lamentations 2:1**.

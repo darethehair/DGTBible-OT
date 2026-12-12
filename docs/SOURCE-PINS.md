@@ -324,3 +324,7 @@ Jeremiah 3:5 retains the exact written and oral readings while excluding the sep
 Swete Jeremiah 4:23 preserves the exact isolated initial `Ἐ` before `ἔβλεψα` as a nonlexical source mark rather than assigning it an invented gloss. In 4:31, the exact sequence `Σειών·ἐκλυθήσεται` is separated at its existing Greek punctuation; both words and the punctuation remain unchanged. No other letter or grammar anomaly is silently regularized.
 
 In Jeremiah 6:29 the WLC written word `מ/אשת/ם` (24qeA) has two oral words `מֵ/אֵ֖שׁ` (243Hf) and `תַּ֣ם` (247G6). The guarded exporter retains both oral components with their individual source IDs and preserves the written word as the running source. No part of either reading is discarded.
+
+## Lamentations source lock
+
+The [OSHB WLC Lamentations](https://github.com/openscriptures/morphhb/blob/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Lam.xml) is Git blob `c971eb03fbe9562c19e206e013bf657cfba948e8`, public-domain Hebrew with CC BY 4.0 annotations. The [First1KGreek Swete Lamentations](https://github.com/OpenGreekAndLatin/First1KGreek/blob/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg051/tlg0527.tlg051.1st1K-grc1.xml) is Git blob `e2c02ab1441d7890b28053d6144edf43d2abced2`, 1905 volume III, with CC BY-SA 4.0 transcription. SHA-256 pins are recorded in the manifest. The Greek prologue before native 1:1 is independent of the Hebrew acrostic opening. Preserve it separately and do not silently assign it a verse label.
