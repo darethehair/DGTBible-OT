@@ -3618,3 +3618,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately translated, occurrence-aligned and linguistically reviewed 24 Hebrew and 24 native Swete records across 24 correspondences. The trial is native Swete Jeremiah 33:1–24; both editions’ original labels remain distinct.
 - Preserved both Hebrew written/oral readings, the exact unusual Greek form in the hearing formula, and separate occurrences of the giving/making verbs. Notes distinguish the prophets from the false prophets, the shape of Jerusalem’s ruin, and the details of Uriah’s arrest.
 - Next unfinished translation: **Jeremiah 27:1**.
+
+### Jeremiah 27 integrated
+
+- Separately translated, occurrence-aligned and linguistically reviewed 22 Hebrew and 18 native Swete records across 21 correspondences. Native Swete Jeremiah 34 begins with Hebrew 27:2’s yoke instruction. Hebrew 27:1, 7, 13 and 17 have no corresponding running Greek verse.
+- Swete 34:14 is a Greek-only continuation of the correspondence for MT 27:16. Hebrew 27:21–22 and Swete 34:18 form one correspondence about the vessels; the explicit return promise remains Hebrew-only.
+- Preserved the pinned reading of Jehoiakim in the Hebrew heading and the two distinct source pieces of the Greek imperative in 34:1; both highlight to the single English “put.”
+- Next unfinished translation: **Jeremiah 28:1**.
