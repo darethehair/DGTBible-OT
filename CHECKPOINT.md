@@ -3995,3 +3995,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Exported the two written/oral Hebrew readings at 25:7 and 25:9 without changing the pinned written display. Preserved the distinct names and phrases in the Moab oracle.
 - Reused the Greek Elam verse lookup in the Jeremiah regression without changing any assertion or first-match behavior.
 - Next unfinished translation: **Ezekiel 26:1**.
+
+### Ezekiel 26 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 21 Hebrew MT and 21 native Swete records in 21 correspondences. Preserved Jerusalem's shattered gates versus Swete's perishing nations; the Hebrew plural agents versus Greek singular in 26:12; and the positive Hebrew splendor in the land of the living versus Greek's prohibition against rising there.
+- Kept the two printed Greek fragments of the verb “said” at 26:2 aligned together without changing the source display. Repeated Greek verbs at 26:4 remain independently linked.
+- Next unfinished translation: **Ezekiel 27:1**.
