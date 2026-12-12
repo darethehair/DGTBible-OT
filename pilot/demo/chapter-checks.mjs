@@ -13949,6 +13949,48 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(23).source_tokens.some(t => normalized(t.surface) === "συνεταξζ"));
     }
 
+    const jer30 = verses.find(v => v.id === "mt/wlc/Jer/30/1");
+    if (jer30) {
+        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/30/${n}`);
+        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/37/${n}`);
+        for (let n = 1; n <= 24; n++) {
+            const m = findMappingForMT(mt(n).id);
+            if ([10, 11, 22].includes(n)) {
+                assert.equal(m.relation, "unmatched");
+                assert.deepEqual(m.lxx, []);
+                assert.equal(gr(n), undefined);
+            } else if ([7, 8].includes(n)) {
+                assert.equal(m.relation, "span");
+                assert.deepEqual(m.mt, [mt(7).id, mt(8).id]);
+                assert.deepEqual(m.lxx, [gr(7).id, gr(8).id]);
+            } else if ([15, 16].includes(n)) {
+                assert.equal(m.relation, "span");
+                assert.deepEqual(m.mt, [mt(15).id, mt(16).id]);
+                assert.deepEqual(m.lxx, [gr(16).id]);
+                assert.equal(gr(15), undefined);
+            } else {
+                assert.equal(m.relation, "equivalent");
+                assert.deepEqual(m.lxx, [gr(n).id]);
+            }
+        }
+        assert.match(mt(7).layers.direct.text, /saved from it/);
+        assert.match(gr(8).layers.direct.text, /^but he will be saved from this/);
+        assert.match(mt(16).layers.direct.text, /captivity/);
+        assert.match(gr(16).layers.direct.text, /eat all their flesh/);
+        assert.match(mt(18).layers.direct.text, /palace/);
+        assert.match(gr(18).layers.direct.text, /the people will settle/);
+        const fury = gr(23);
+        const src = fury.source_tokens.flatMap(t => t.components).filter(c => c.surface === "ὀργὴ");
+        const en = fury.layers.direct.tokens.filter(t => t.surface === "anger");
+        assert.equal(src.length, 2);
+        assert.equal(en.length, 2);
+        for (const [i, token] of en.entries()) {
+            const active = highlight(fury, token.id);
+            assert.ok(active.has(src[i].id));
+            assert.ok(!active.has(src[1-i].id));
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
