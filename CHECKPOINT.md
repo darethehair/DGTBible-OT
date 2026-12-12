@@ -3810,3 +3810,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Retained the printed Greek acrostic labels, including the duplicate Aleph in verses 1 and 2, outside the lexical links. The complete unnumbered Greek prologue and its independent translation are preserved in the Greek 1:1 study note, not assigned a new verse number or a Hebrew match.
 - Preserved the three written/oral pairs, including the two written words joined by maqqef at 1:6; tested both repetitions of “my eye” in Hebrew separately. Notes distinguish forced labor and tribute, deer and rams, differing descriptions of uncleanness, and the Greek gleaning image in the closing petition.
 - Next unfinished translation: **Lamentations 2:1**.
+
+### Lamentations 2 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 22 Hebrew MT and 22 native Swete records, in 22 correspondences. Retained the three WLC written/oral pairs and verified the two occurrences of Hebrew “swallowed” independently.
+- Preserved the printed Swete acrostic labels, separated the superscript from its verb at 2:2 without changing adjacency, and rejoined six printed end-of-line divisions without changing their letters.
+- Notes preserve the cut-off versus called-together horns, garden versus vine, inward parts and liver versus heart and glory, sea versus cup, differing appeals, and the Greek gleaning and cooking images rather than harmonizing them with the Hebrew.
+- Next unfinished translation: **Lamentations 3:1**.
