@@ -1403,6 +1403,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             # The exact printed numeral is nonlexical inside the native record.
             words.append((None, None, [(" ²²", None, None)], None))
             chunk = "οὐ"
+        if (book, chapter, number, paragraph, chunk) == ("Ezek", 16, 45, None, "(⁴⁵)θυγάτηρ"):
+            # Keep the printed reference in native 16:45 without adding a Greek word.
+            words.append((None, None, [(" (⁴⁵)", None, None)], None))
+            chunk = "θυγάτηρ"
         ezra_embedded = {(2, 13): ("14", "υἱοὶ"), (2, 21): ("²²", "υἱοὶ"), (5, 4): ("⁵", "καὶ"), (6, 19): ("20", "ὅτι"), (10, 43): ("⁴⁴", "πάντες")}.get((chapter, number))
         if (book, chapter, number, paragraph, chunk) == ("Neh", 18, 2, None, "³καὶ"):
             # The printed verse 3 is part of this native verse, but not a lexical slot.
@@ -1800,6 +1804,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith(" 20"))
             and not ((book, chapter, number, surface) == ("Ezra", 5, 4, "καὶ")
                      and source_text.endswith(" ⁵"))
+            and not (corpus == "lxx" and (book, chapter, number, surface) == ("Ezek", 16, 45, "θυγάτηρ")
+                     and source_text.endswith(" (⁴⁵)"))
             and not ((book, chapter, number, surface) == ("Ezra", 4, 19, "καὶ")
                      and source_text.endswith("ἐπαίρεται,"))
             and not ((book, chapter, number, surface) in {("Ezra", 2, 13, "υἱοὶ"), ("Ezra", 2, 21, "υἱοὶ")}
@@ -1950,6 +1956,14 @@ def import_mt_readings(cache, book, chapter, number):
     for original in entry.findall("./{*}w[@type='x-ketiv']"):
         notes = entry.findall("./{*}note[@type='variant']")
         note = next((note for note in notes if note.findtext("./{*}catchWord") == original.text), None)
+        if (book, chapter, number, original.get("id")) == ("Ezek", 16, 53, "26yhT"):
+            # Sodom and Samaria have identical written catchwords but distinct oral occurrences.
+            matches = [n for n in notes if n.findtext("./{*}catchWord") == "שבית"]
+            oral = [n.find("./{*}rdg[@type='x-qere']/{*}w") for n in matches]
+            if ([w.get("id") if w is not None else None for w in oral] != ["26UXx", "26PxD"]
+                    or [w.text for w in oral] != ["שְׁב֤וּת", "שְׁב֥וּת"] or original.text != "שבית"):
+                raise ValueError("Unexpected WLC Ezekiel 16:53 duplicate catchword")
+            note = matches[1]
         if note is None and (book, chapter, number, original.get("id")) == ("Jer", 48, 44, "24PtS"):
             # The pinned catchword omits the component separator present in OSHB's written word.
             matches = [n for n in notes if n.findtext("./{*}catchWord") == "הניס"]

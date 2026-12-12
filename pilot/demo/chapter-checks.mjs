@@ -15528,6 +15528,45 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+
+    const ezek16=verses.find(v=>v.id==="mt/wlc/Ezek/16/1");
+    if(ezek16){
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/16/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/16/${n}`);
+        for(let n=1;n<=63;n++) {
+            if(n!==44&&n!==45) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        }
+        const span=findMappingForMT(mt(44).id);
+        assert.equal(span.relation,"span");
+        assert.deepEqual(span.mt,[mt(44).id,mt(45).id]);
+        assert.deepEqual(span.lxx,[gr(44).id,gr(45).id]);
+        assert.match(gr(45).source_text,/θυγάτηρ· \(⁴⁵\)θυγάτηρ/u);
+        assert.equal(gr(45).source_tokens.filter(t=>t.kind==="punctuation"&&t.surface===" (⁴⁵)").length,1);
+        assert.match(mt(4).layers.direct.text,/your cord was not cut/);
+        assert.match(gr(4).layers.direct.text,/you did not bind your breasts/);
+        assert.match(gr(6).layers.direct.text,/From your blood, life/);
+        for(const [v,enWord,forms] of [[mt(6),"live",["חֲיִ֔י","חֲיִֽי"]],[gr(45),"daughter",["θυγάτηρ"]]]){
+            const src=v.source_tokens.flatMap(t=>t.components).filter(t=>forms.includes(t.surface));
+            const en=v.layers.direct.tokens.filter(t=>t.surface===enWord);
+            assert.equal(src.length,2);
+            assert.equal(en.length,2);
+            for(let i=0;i<2;i++) assert.deepEqual(src.filter(t=>highlight(v,en[i].id).has(t.id)).map(t=>t.id),[src[i].id]);
+        }
+        assert.equal([13,18,20,22,25,31,43,47,51,53,59].flatMap(n=>mt(n).readings).length,17);
+        assert.deepEqual(mt(53).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id,r.qere.surface]),[
+            ["26k15","26UXx","שְׁב֤וּת"],["26yhT","26PxD","שְׁב֥וּת"],["26RHd","26LYs","וּשְׁב֥וּת"],
+        ]);
+        for(const [n,word,forms] of [[40,"stone",["λιθοβολή","σουσίν"]],[63,"did",["ἐποί","ησας"]]]){
+            const v=gr(n), tgt=v.layers.direct.tokens.find(t=>t.surface===word);
+            const links=highlight(v,tgt.id);
+            const parts=v.source_tokens.flatMap(t=>t.components).filter(t=>forms.includes(t.surface));
+            assert.equal(parts.length,2);
+            for(const part of parts) assert.ok(links.has(part.id));
+        }
+        assert.match(mt(61).layers.direct.text,/as daughters/);
+        assert.match(gr(61).layers.direct.text,/for building up/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
