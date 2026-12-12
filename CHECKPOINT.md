@@ -3587,3 +3587,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately translated, occurrence-aligned and linguistically reviewed 14 Hebrew and 14 native Swete records across 14 correspondences. Preserved both Hebrew written/oral readings and unusual Greek forms without silent correction.
 - Kept the two ways and Swete’s two “will live” occurrences separately linked. Notes distinguish the envoy from the previous Pashhur, the different names and judgments, and Hebrew’s rock of the level ground from Swete’s valley of Sor.
 - Next unfinished translation: **Jeremiah 22:1**.
+
+### Jeremiah 22 integrated
+
+- Separately translated, occurrence-aligned and linguistically reviewed 30 Hebrew and 30 native Swete records across 30 correspondences.
+- Preserved four Hebrew written/oral readings and the exact unusual Swete spellings. Kept the cedar/Ahaz contrast, the different verdict about justice for the poor, and the Coniah/Iechonias decree distinct. Each call to the land has its own occurrence link: three in Hebrew, two in Swete.
+- Next unfinished translation: **Jeremiah 23:1**.
