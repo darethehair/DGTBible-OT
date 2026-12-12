@@ -372,6 +372,10 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                 or (number == 6 and element.attrib == {"n": "F"}
                     and (element.text or "").strip() == "Marks a consonant with an anomalous final form that is word-medial.")):
             continue  # Non-running WLC annotation; both written and oral forms remain available.
+        elif ((book, chapter, number) == ("Lam", 4, 4) and element.tag.endswith("}note")
+              and not list(element) and element.attrib == {"n": "Q"}
+              and (element.text or "").strip() == "Marks a place where we agree with BHQ against BHS in reading L."):
+            continue  # Exact pinned editorial annotation, outside running text.
         elif (book == "Lam" and chapter == 3 and element.tag.endswith("}note") and not list(element)
               and ((number in {12, 25, 33} and element.attrib == {"n": "Q"}
                     and (element.text or "").strip() == "Marks a place where we agree with BHQ against BHS in reading L.")
@@ -1106,6 +1110,14 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             text, count = re.subn(pattern, left + right, text)
             if count != 1:
                 raise ValueError(f"Unexpected Swete Lamentations 2:{number} printed word division")
+    if (book, chapter, number, paragraph) == ("Lam", 4, 12, None):
+        text, count = re.subn(r"Ἰε[.]\s+ρουσαλήμ", "Ἰερουσαλήμ", text)
+        if count != 1:
+            raise ValueError("Unexpected Swete Lamentations 4:12 divided place name")
+    if (book, chapter, number, paragraph) == ("Lam", 4, 18, None):
+        text, count = re.subn(r"πλα-?\s+τείαις", "πλατείαις", text)
+        if count != 1:
+            raise ValueError("Unexpected Swete Lamentations 4:18 printed word division")
     chunks = text.split()
     if (book, chapter, number, paragraph) == ("Prov", 22, 17, None):
         # The pinned section siglum sits immediately before the article.
@@ -2008,6 +2020,22 @@ def import_mt_readings(cache, book, chapter, number):
                 readings.append(dict(display="ketiv", ketiv=group, qere=reading_form(oral[0])))
             elif original.get("id") != ketiv_ids[1]:
                 raise ValueError("Unexpected additional WLC 2 Kings 6:25 ketiv")
+            continue
+        elif (book, chapter, number) == ("Lam", 4, 3) and original.get("id") in ("257vQ", "25JoL"):
+            # The two written words in this pair are one written catchphrase, distinct from the jackal pair.
+            written_ids = ["257vQ", "25JoL"]
+            written = [x for x in entry.findall("./{*}w[@type='x-ketiv']") if x.get("id") in written_ids]
+            shared = next((n for n in notes if n.findtext("./{*}catchWord") == "כי ענים"), None)
+            oral = shared.findall("./{*}rdg[@type='x-qere']/{*}w") if shared is not None else []
+            if ([w.get("id") for w in written] != written_ids or [w.text for w in written] != ["כי", "ענים"]
+                    or [w.get("id") for w in oral] != ["25Zzg"] or [w.text for w in oral] != ["כַּ/יְעֵנִ֖ים"]):
+                raise ValueError("Unexpected WLC Lamentations 4:3 grouped reading")
+            if original.get("id") == written_ids[0]:
+                components = [reading_form(w) for w in written]
+                group = dict(surface=" ".join(w["surface"] for w in components),
+                             upstream_id=written_ids[0], morphology=None, language="hbo",
+                             components=components)
+                readings.append(dict(display="ketiv", ketiv=group, qere=reading_form(oral[0])))
             continue
         elif (book, chapter, number) == ("Lam", 1, 6):
             # Two written words joined by maqqef correspond to a single oral word.
