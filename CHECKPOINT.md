@@ -3667,3 +3667,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Kept the WLC written and oral readings at 33:8 and 26; preserved the Greek forgiveness wording, the separate possessive occurrence links, and the respective thanksgiving and gifts.
 - Verified independent highlighting of all five occurrences of “sound” in each edition at Hebrew 33:11 / Greek 40:11.
 - Next unfinished translation: **Jeremiah 34:1**.
+
+### Jeremiah 34 integrated
+
+- Separately translated, occurrence-aligned and linguistically reviewed 22 Hebrew and 22 native Swete records across 21 correspondences. Greek 41:11 is a short continuation of 41:10; the span with Hebrew 34:10–11 preserves both native records and their distinct narratives.
+- Preserved Hebrew seven years and six years of service, versus six years at both points in Swete. Verified the two independent occurrences of release or liberty at 34:17 / 41:17 and preserved the WLC written/oral readings at 34:11 and 17.
+- Kept the Hebrew description of cutting the calf and passing between its pieces distinct from Swete, and checked the two exact Greek line-break joins.
+- Next unfinished translation: **Jeremiah 35:1**.
