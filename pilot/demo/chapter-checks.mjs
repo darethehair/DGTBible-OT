@@ -14151,6 +14151,46 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(22).layers.direct.text,/back to this land/);
     }
 
+    const jer35 = verses.find(v => v.id === "mt/wlc/Jer/35/1");
+    if (jer35) {
+        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/35/${n}`);
+        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/42/${n}`);
+        for (let n = 1; n <= 19; n++) {
+            const row = findMappingForMT(mt(n).id);
+            assert.equal(row.relation,"equivalent");
+            assert.deepEqual(row.lxx,[gr(n).id]);
+        }
+        assert.match(mt(5).layers.direct.text,/bowls filled with wine and cups/);
+        assert.match(gr(5).layers.direct.text,/an earthen jar of wine and cups/);
+        assert.match(mt(7).layers.direct.text,/plant a vineyard/);
+        assert.doesNotMatch(gr(7).layers.direct.text,/plant a vineyard/);
+        assert.match(mt(11).layers.direct.text,/of Aram/);
+        assert.match(gr(11).layers.direct.text,/of the Assyrians/);
+        assert.match(mt(14).layers.direct.text,/to this day/);
+        assert.doesNotMatch(gr(14).layers.direct.text,/to this day/);
+        assert.match(mt(18).layers.direct.text,/you listened/);
+        assert.match(gr(18).layers.direct.text,/the sons of Jonadab.*listened/);
+        assert.match(mt(19).layers.direct.text,/all the days\./);
+        assert.match(gr(19).layers.direct.text,/all the days of the earth/);
+        for (const [verse,forms,english] of [
+            [mt(14),["דברתי","דבר"],["spoke","speaking"]],
+            [gr(14),["ελαλησα","ελαλησα"],["spoke","spoke"]],
+            [mt(17),["דברתי","דברתי"],["pronounced","spoke"]],
+        ]) {
+            const normalize = s => s.normalize("NFD").replace(/\p{M}/gu,"");
+            const src = verse.source_tokens.flatMap(t => t.components)
+                .filter(c => forms.includes(normalize(c.surface)));
+            const en = verse.layers.direct.tokens.filter(t => english.includes(t.surface));
+            assert.deepEqual(src.map(c => normalize(c.surface)),forms);
+            assert.deepEqual(en.map(t => t.surface),english);
+            for (const [i,token] of en.entries()) {
+                const active = highlight(verse,token.id);
+                assert.ok(active.has(src[i].id));
+                assert.ok(!active.has(src[1-i].id));
+            }
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
