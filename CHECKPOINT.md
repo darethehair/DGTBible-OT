@@ -3772,3 +3772,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Preserved the WLC written/oral pairs, including the exact divided word and oral form at 48:44. Kept separate Greek place names, the shrub/wild donkey contrast, wine lees versus glory, the related but distinct jar passages, and the different wording of the three dangers.
 - Tested all three Hebrew “shout” occurrences independently, the Greek morning/evening contrast, and the native Hebrew and Greek verse inventories for this oracle.
 - Next unfinished translation: **Jeremiah 49:1**.
+
+### Jeremiah 49 integrated
+
+- Independently translated, occurrence-aligned and linguistically reviewed 39 Hebrew MT and 43 native Swete records, across 33 correspondences. Retained all four native Greek paragraph title pairs, the separate Ammon restoration in Hebrew, and Swete's independent order of the five oracles.
+- Preserved the Edom orphan-clause continuation, the intact Elam oracle across Swete 25:14–19 and 26:1 (its date follows the oracle), and all six WLC written/oral pairs, including the shift of addressee and the written last word at 49:36.
+- Kept Gad versus Galaad, the names of the rulers and settlements, the different hearing clauses at the sea, the exact pinned Greek anomalies, and jackals versus birds. Tests preserve exact native references and source differences.
+- Next unfinished translation: **Jeremiah 50:1**.
