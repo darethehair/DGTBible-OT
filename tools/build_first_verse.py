@@ -1422,6 +1422,14 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             # Keep the printed marker in the native wrapper after the opening continuation.
             words.append((None, None, [(" ⁷", None, None)], None))
             chunk = "καὶ"
+        if (book, chapter, number, paragraph, chunk) == ("Jer", 29, 1, 2, "(2)Τάδε"):
+            # Keep the printed marker in paragraph 2, outside the lexical word.
+            words.append((None, None, [("(2)", None, None)], None))
+            chunk = "Τάδε"
+        if (book, chapter, number, paragraph, chunk) == ("Jer", 29, 6, None, "(⁶)ἡ"):
+            # Keep the attached marker in its native verse without giving it a link.
+            words.append((None, None, [(" (⁶)", None, None)], None))
+            chunk = "ἡ"
         if (book, chapter, number, paragraph, chunk) == ("Jer", 38, 1, None, "(24)Ἐν"):
             # Preserve the attached print marker without changing the native verse or lexical link.
             words.append((None, None, [("(24)", None, None)], None))
@@ -1563,6 +1571,10 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and (number, surface, source_text) in {("21a", "ἐὰν", "a")})
             and not (corpus == "lxx" and book == "Prov" and chapter == 7
                      and (number, surface, source_text) in {("1a", "υἱέ", "a")})
+            and not (corpus == "lxx" and (book, chapter, number, paragraph, surface) == ("Jer", 29, 1, 2, "Τάδε")
+                     and source_text == "(2)")
+            and not (corpus == "lxx" and (book, chapter, number, paragraph, surface) == ("Jer", 29, 6, None, "ἡ")
+                     and source_text.endswith(" (⁶)"))
             and not ((book, chapter, number, surface) == ("Ps", 98, 6, "Μωυσῆς")
                      and source_text.endswith(" (6)"))
             and not ((book, chapter, number, surface) == ("Ps", 71, 12, "φείσεται")

@@ -14650,6 +14650,44 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.deepEqual(source.map(c=>highlight(mt(25),t.id).has(c.id)),source.map((_,j)=>i===j));
     }
 
+
+    const jer47 = verses.find(v => v.id === "mt/wlc/Jer/47/1");
+    if (jer47) {
+        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/47/${n}`);
+        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/29/${n}`);
+        assert.deepEqual(findMappingForMT(mt(1).id).lxx,[gr("1/p1").id]);
+        assert.deepEqual(findMappingForMT(mt(2).id).lxx,[gr("1/p2").id,gr(2).id]);
+        for (const n of [5,6]) {
+            const row = findMappingForMT(mt(n).id);
+            assert.equal(row.relation,"span");
+            assert.deepEqual(row.mt,[mt(5).id,mt(6).id]);
+            assert.deepEqual(row.lxx,[gr(5).id,gr(6).id]);
+        }
+        for (const [verse,marker,word] of [[gr("1/p2"),"(2)","Τάδε"],[gr(6),"(⁶)","ἡ"]]) {
+            assert.ok(verse.source_text.includes(marker+word));
+            const label = verse.source_tokens.find(t=>t.surface.trim()===marker);
+            const lex = verse.source_tokens.find(t=>t.surface===word);
+            assert.equal(label.kind,"punctuation");
+            assert.equal(lex.kind,"word");
+            assert.equal(label.end,lex.start);
+            assert.deepEqual(label.components,[]);
+        }
+        assert.match(mt(1).layers.direct.text,/before Pharaoh struck Gaza/);
+        assert.doesNotMatch(gr("1/p1").layers.direct.text,/Pharaoh|Gaza/);
+        assert.match(mt(4).layers.direct.text,/Caphtor/);
+        assert.doesNotMatch(gr(4).layers.direct.text,/Caphtor/);
+        assert.match(gr(4).layers.direct.text,/I will destroy Tyre and Sidon/);
+        assert.match(gr(5).layers.direct.text,/Enakeim/);
+        assert.match(mt(6).layers.direct.text,/be still/);
+        assert.match(gr(6).layers.direct.text,/be lifted/);
+        const en=gr(6).layers.direct.tokens.filter(t=>/^how$/i.test(t.surface));
+        const src=gr(6).source_tokens.flatMap(t=>t.components).filter(c=>c.surface==="ἕως");
+        assert.equal(en.length,2);
+        assert.equal(src.length,2);
+        for (const [i,t] of en.entries())
+            assert.deepEqual(src.map(c=>highlight(gr(6),t.id).has(c.id)),src.map((_,j)=>i===j));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
