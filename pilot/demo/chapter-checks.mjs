@@ -14582,6 +14582,35 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+
+    const jer45 = verses.find(v => v.id === "mt/wlc/Jer/45/1");
+    if (jer45) {
+        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/45/${n}`);
+        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/51/${n}`);
+        for (let n = 1; n <= 5; n++) {
+            const row = findMappingForMT(mt(n).id);
+            assert.equal(row.relation,"equivalent");
+            assert.deepEqual(row.lxx,[gr(n+30).id]);
+        }
+        for (const word of ["λγγος","δν","λθγους","Ἰοόδα"])
+            assert.ok(gr(31).source_tokens.some(t => t.surface === word));
+        assert.match(mt(2).layers.direct.text,/God of Israel/);
+        assert.doesNotMatch(gr(32).layers.direct.text,/God of Israel/);
+        assert.match(mt(3).layers.direct.text,/I am weary with my groaning/);
+        assert.match(gr(33).layers.direct.text,/I slept amid groans/);
+        assert.match(mt(4).layers.direct.text,/the whole land/);
+        assert.doesNotMatch(gr(34).layers.direct.text,/the whole land/);
+        assert.match(mt(5).layers.direct.text,/as plunder/);
+        assert.match(gr(35).layers.direct.text,/as a gain/);
+        const alas = gr(33).layers.direct.tokens.filter(t => /^alas$/i.test(t.surface));
+        const cries = gr(33).source_tokens.flatMap(t => t.components)
+            .filter(c => ["Οἶμοι","ομιοι"].includes(c.surface));
+        assert.equal(alas.length,2);
+        assert.equal(cries.length,2);
+        for (const [i,t] of alas.entries())
+            assert.deepEqual(cries.map(c=>highlight(gr(33),t.id).has(c.id)),cries.map((_,j)=>i===j));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
