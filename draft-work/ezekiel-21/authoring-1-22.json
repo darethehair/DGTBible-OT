@@ -1,0 +1,2331 @@
+{
+  "1": {
+    "mt": {
+      "literal": "and|it came|word of|Yahweh|to|me|for|saying",
+      "direct": "1:And|3:the word of|4:Yahweh|2:came|5:to|6:me|,|8:saying|:",
+      "omit": {
+        "7": "English speech introduction uses one participle without for"
+      },
+      "transliteration": "wa|yəhî|dəḇar|YHWH|ʾēla|y|lē|ʾmōr"
+    },
+    "lxx": {
+      "literal": "and|it came|word of|the Lord|to|me|saying",
+      "direct": "1:And|3:the word of|4:the Lord|2:came|5:to|6:me|,|7:saying|:",
+      "omit": {},
+      "transliteration": "Kai|egeneto|logos|Kyriou|pros|me|legōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "λόγος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "ἐγώ",
+          "PRON.ACC.SG.1"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ]
+      ],
+      "source_ref": [
+        20,
+        45,
+        null
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "son of|a human|set|face of|your|toward|Teman|toward|and|drop speech|toward|Darom|and|prophesy|to|forest of|the|field of|the Negev",
+      "direct": "“|1:Son of|2:a human|,|3:set|5:your|4:face|6,8:toward|7:Teman|,|9:and|10:preach|11:toward|12:Darom|,|13:and|14:prophesy|15:to|16:the forest of|17:the|18:field of|19:the Negev|.",
+      "omit": {},
+      "transliteration": "ben|ʾāḏām|śîm|pāne|ḵā|dereḵ|têmānā|h|wə|haṭṭēp̄|ʾel|dārôm|wə|hinnāḇēʾ|ʾel|yaʿar|ha|śśāḏeh|neḡeḇ",
+      "notes": [
+        "Teman, Darom and Negev can each denote the south. Their distinct Hebrew terms are kept. Swete preserves Thaiman and Nageb but has Dagon in the middle position."
+      ]
+    },
+    "lxx": {
+      "literal": "son of|a human|set firmly|the|face of|your|against|Thaiman|and|look upon|against|Dagon|and|prophesy|against|forest|leading|Nageb",
+      "direct": "“|1:Son of|2:a human|,|3:set|6:your|5:face|7:against|8:Thaiman|,|9:and|10:look upon|11:against|12:Dagon|,|13:and|14:prophesy|15:against|16:the forest|17:leading|+:to~English introduces the directional complement|18:Nageb|.",
+      "omit": {
+        "4": "English possessive replaces article"
+      },
+      "transliteration": "Hyie|anthrōpou|stērison|to|prosōpon|sou|epi|Thaiman|kai|epiblepson|epi|Dagōn|kai|prophēteuson|epi|drymon|hēgoumenon|Nageb",
+      "morphology": [
+        [
+          "υἱός",
+          "N.VOC.SG.M"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "στηρίζω",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "πρόσωπον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "Θαιμὰν",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπιβλέπω",
+          "V.AOR.ACT.IMPV.2SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "Δαγών",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "προφητεύω",
+          "V-AAM-2S"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "δρυμός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἡγέομαι",
+          "V.PRES.MID.PTCP.ACC.SG.M"
+        ],
+        [
+          "Νάγεβ",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "source_ref": [
+        20,
+        46,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Hebrew south names and Greek place-name readings differ."
+  },
+  "3": {
+    "mt": {
+      "literal": "and|you shall say|to|forest of|the|Negev|hear|word of|Yahweh|thus|says|Lord|~Divine title ending|Yahweh|look|I|am kindling|in|you|a fire|and|it will consume|in|you|every|tree|moist|and|every|tree|dry|not|will go out|flame of|blaze|and|will be scorched|by|it|all|faces|from|Negev|north|toward",
+      "direct": "1:And|2:you shall say|3:to|4:the forest of|5:the|6:Negev|,|‘|7:Hear|8:the word of|9:Yahweh|:|10:Thus|11:says|12:Lord|14:Yahweh|:|15:Look|,|16:I|17:am kindling|20:a fire|18:in|19:you|,|21:and|22:it will consume|25:every|27:moist|26:tree|28:and|29:every|31:dry|30:tree|23:in|24:you|.|34:The flame of|35:the blaze|33:will|32:not|33:go out|,|36:and|40:all|41:faces|37:will be scorched|38:by|39:it|42:from|43:Negev|45:to|44:north|.",
+      "omit": {
+        "13": "English renders Adonai as one title"
+      },
+      "transliteration": "wə|ʾāmartā|lə|yaʿar|ha|nneḡeḇ|šəmaʿ|dəḇar|YHWH|kōh|ʾāmar|ʾăḏōnā|y|YHWH|hin|nî|maṣṣîṯ|bə|ḵā|ʾēš|wə|ʾāḵlāh|ḇə|ḵā|ḵol|ʿēṣ|laḥ|wə|ḵol|ʿēṣ|yāḇēš|lōʾ|tiḵbeh|laheḇeṯ|šalheḇeṯ|wə|niṣrəḇû|ḇā|h|kol|pānîm|mi|nneḡeḇ|ṣāp̄ônā|h",
+      "notes": [
+        "Hebrew uses a doubled fire expression and repeats “every” for the moist and dry trees; Greek uses a participle for the ignited flame and specifies “every” only for the dry trees."
+      ]
+    },
+    "lxx": {
+      "literal": "and|you shall say|to the|forest|Nageb|hear|word of|the Lord|these things|says|Lord|Lord|look|I|kindle|in|you|a fire|and|it will devour|in|you|a tree|green|and|every|tree|dry|not|will be quenched|the|flame|the|being kindled|and|will be scorched|in|it|every|face|from|the east|as far as|the north",
+      "direct": "1:And|2:you shall say|3:to the|4:forest|5:Nageb|,|‘|6:Hear|7:the word of|8:the Lord|:|9:Thus|10:says|11:Lord|12:Lord|:|13:Look|,|14:I|15:kindle|18:a fire|16:in|17:you|,|19:and|20:it will devour|24:a green|23:tree|25:and|26:every|28:dry|27:tree|21:in|22:you|.|31:The|32:flame|34:that was kindled|30:will|29:not|30:be quenched|,|35:and|39:every|40:face|36:will be scorched|37:in|38:it|41:from|42:the east|43:as far as|44:the north|.",
+      "omit": {
+        "33": "English relative phrase does not repeat article"
+      },
+      "transliteration": "kai|ereis|tōi|drymōi|Nageb|Akoue|logon|Kyriou|Tade|legei|kyrios|Kyrios|Idou|egō|anaptō|en|soi|pyr|kai|kataphagetai|en|soi|xylon|chlōron|kai|pan|xylon|xēron|ou|sbesthēsetai|hē|phlox|hē|exaphtheisa|kai|katakauthēsetai|en|autēi|pan|prosōpon|apo|apēliōtou|heōs|borra",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "δρυμός",
+          "N.DAT.SG.M"
+        ],
+        [
+          "Νάγεβ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ἀκούω",
+          "V.PRES.ACT.IMP.2SG"
+        ],
+        [
+          "λόγος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὅδε",
+          "DEM.ACC.PL.N"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἰδού",
+          "PRT"
+        ],
+        [
+          "ἐγώ",
+          "PRON.NOM.SG.1"
+        ],
+        [
+          "ἀνάπτω",
+          "V-PAI-1S"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "σύ",
+          "PRON.DAT.SG.2"
+        ],
+        [
+          "πῦρ",
+          "N.ACC.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κατεσθίω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "σύ",
+          "PRON.DAT.SG.2"
+        ],
+        [
+          "ξύλον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "χλωρός",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "ξύλον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ξηρός",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "σβέννυμι",
+          "V.FUT.PASS.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "φλόξ",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ἐξάπτω",
+          "V-APP-NSF"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κατακαίω",
+          "V.FUT.PASS.IND.3SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.F"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "πρόσωπον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ἀπηλιώτης",
+          "N-GSM"
+        ],
+        [
+          "ἕως",
+          "PREP"
+        ],
+        [
+          "βορρᾶς",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "The source joins Νάγεβ and Ἄκουε in the written line; both are retained and independently linked. Swete’s extent is east to north, unlike Hebrew’s south to north."
+      ],
+      "source_ref": [
+        20,
+        47,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Greek east and Hebrew Negev; Greek has joined place name and imperative."
+  },
+  "4": {
+    "mt": {
+      "literal": "and|they will see|all|flesh|that|I|Yahweh|have kindled|it|not|it will go out",
+      "direct": "1:And|3:all|4:flesh|2:will see|5:that|6:I|,|7:Yahweh|,|8:have kindled|9:it|;|11:it will|10:not|11:go out|.’”",
+      "omit": {},
+      "transliteration": "wə|rāʾû|kol|bāśār|kî|ʾănî|YHWH|biʿartî|hā|lōʾ|tiḵbe"
+    },
+    "lxx": {
+      "literal": "and|they will recognize|all|flesh|that|I|the Lord|have ignited|it|not|it will be quenched",
+      "direct": "1:And|3:all|4:flesh|2:will recognize|5:that|6:I|,|7:the Lord|,|8:have ignited|9:it|;|11:it will|10:not|11:be quenched|.’”",
+      "omit": {},
+      "transliteration": "kai|epignōsontai|pasa|sarx|hoti|egō|Kyrios|exekausa|auto|ou|sbesthēsetai",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπιγινώσκω",
+          "V.FUT.MID.IND.3PL"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "σάρξ",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ἐγώ",
+          "PRON.NOM.SG.1"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐκκαίω",
+          "V-AAI-1S"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.N"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "σβέννυμι",
+          "V.FUT.PASS.IND.3SG"
+        ]
+      ],
+      "source_ref": [
+        20,
+        48,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Hebrew sees, Greek recognizes."
+  },
+  "5": {
+    "mt": {
+      "literal": "and|I said|ah|Lord|~Divine title ending|Yahweh|they|are saying|to|me|whether|not|one using proverbs|proverbs|he",
+      "direct": "1:And|2:I said|,|“|3:Ah|,|4:Lord|6:Yahweh|!|7:They|8:are saying|9:to|10:me|,|‘|11,12:Is|15:he|11,12:not|13:one who utters|14:proverbs|?’”",
+      "omit": {
+        "5": "English renders Adonai as one title"
+      },
+      "transliteration": "wā|ʾōmar|ʾăhāh|ʾăḏōnā|y|YHWH|hēmmā|ʾōmərîm|li|y|hă|lōʾ|məmaššēl|məšālîm|hûʾ",
+      "notes": [
+        "Hebrew asks whether the speaker is a maker of proverbs. Greek questions whether the message itself is a parable."
+      ]
+    },
+    "lxx": {
+      "literal": "and|I said|by no means|lord|Lord|they|say|to|me|is it not|a parable|it is|being said|this",
+      "direct": "1:And|2:I said|,|“|3:By no means|,|4:Lord|5:Lord|!|6:They|7:say|8:to|9:me|,|‘|10:Is not|14:this|11:a parable|13:being spoken|?’”",
+      "omit": {
+        "12": "English does not repeat copula after the interrogative"
+      },
+      "transliteration": "kai|eipa|Mēdamōs|kyrie|Kyrie|autoi|legousin|pros|me|Ouchi|parabolē|estin|legomenē|hautē",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "μηδαμῶς",
+          "ADV"
+        ],
+        [
+          "κύριος",
+          "N.VOC.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.VOC.SG.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.NOM.PL.M"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.IND.3PL"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "ἐγώ",
+          "PRON.ACC.SG.1"
+        ],
+        [
+          "οὐχί",
+          "PARTICLE"
+        ],
+        [
+          "παραβολή",
+          "N-NSF"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "λέγω",
+          "V-PPP-NSF"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.SG.F"
+        ]
+      ],
+      "source_ref": [
+        20,
+        49,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Hebrew asks about the speaker, Greek about the parable."
+  },
+  "6": {
+    "mt": {
+      "literal": "and|it came|word of|Yahweh|to|me|for|saying",
+      "direct": "1:And|3:the word of|4:Yahweh|2:came|5:to|6:me|,|8:saying|:",
+      "omit": {
+        "7": "English speech introduction uses one participle without for"
+      },
+      "transliteration": "wa|yəhî|dəḇar|YHWH|ʾēla|y|lē|ʾmōr"
+    },
+    "lxx": {
+      "literal": "and|it came|word of|the Lord|to|me|saying",
+      "direct": "1:And|3:the word of|4:the Lord|2:came|5:to|6:me|,|7:saying|:",
+      "omit": {},
+      "transliteration": "Kai|egeneto|logos|Kyriou|pros|me|legōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "λόγος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "ἐγώ",
+          "PRON.ACC.SG.1"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ]
+      ],
+      "source_ref": [
+        21,
+        1,
+        null
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "literal": "son of|a human|set|face of|your|toward|Jerusalem|and|drop speech|toward|sanctuaries|and|prophesy|to|soil of|Israel",
+      "direct": "“|1:Son of|2:a human|,|3:set|5:your|4:face|6:toward|7:Jerusalem|,|8:and|9:preach|10:toward|11:the sanctuaries|,|12:and|13:prophesy|14:to|15:the soil of|16:Israel|.",
+      "omit": {},
+      "transliteration": "ben|ʾāḏām|śîm|pāne|ḵā|ʾel|yərûšālayim|wə|haṭṭēp̄|ʾel|miqdāšîm|wə|hinnāḇēʾ|ʾel|ʾaḏmaṯ|yiśrāʾēl"
+    },
+    "lxx": {
+      "literal": "because of|this|prophesy|son of|a human|set firmly|the|face of|your|against|Jerusalem|and|look upon|against|the|holy places of|their|and|you will prophesy|against|the|land of|the|Israel",
+      "direct": "“|1,2:Therefore|3:prophesy|,|4:son of|5:a human|:|6:Set|9:your|8:face|10:against|11:Jerusalem|,|12:and|13:look upon|14:against|17:their|16:holy places|,|18:and|19:you will prophesy|20:against|21:the|22:land of|24:Israel|.",
+      "omit": {
+        "7": "English possessives replace articles",
+        "15": "English possessives replace articles",
+        "23": "English proper name does not take article"
+      },
+      "transliteration": "Dia|touto|prophēteuson|hyie|anthrōpou|stērison|to|prosōpon|sou|epi|Ierousalēm|kai|epiblepson|epi|ta|hagia|autōn|kai|prophēteuseis|epi|tēn|gēn|tou|Israēl",
+      "morphology": [
+        [
+          "διά",
+          "PREP"
+        ],
+        [
+          "οὗτος",
+          "DEM.ACC.SG.N"
+        ],
+        [
+          "προφητεύω",
+          "V-AAM-2S"
+        ],
+        [
+          "υἱός",
+          "N.VOC.SG.M"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "στηρίζω",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "πρόσωπον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "Ἰερουσαλήμ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπιβλέπω",
+          "V.AOR.ACT.IMPV.2SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ἅγιος",
+          "ADJ.NOM.PL.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "προφητεύω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ]
+      ],
+      "source_ref": [
+        21,
+        2,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Different commands at the beginning and different sanctuary phrasing."
+  },
+  "8": {
+    "mt": {
+      "literal": "and|you shall say|to|soil of|Israel|thus|says|Yahweh|look|I|against|you|and|I will draw out|sword of|my|from|sheath of|its|and|I will cut off|from|you|a righteous one|and|a wicked one",
+      "direct": "1:And|2:you shall say|3:to|4:the soil of|5:Israel|,|‘|6:Thus|7:says|8:Yahweh|:|9,10:Look, I|+:am~English copula|11:against|12:you|,|13:and|14:I will draw out|16:my|15:sword|17:from|19:its|18:sheath|,|20:and|21:I will cut off|24:a righteous one|25:and|26:a wicked one|22:from|23:you|.",
+      "omit": {},
+      "transliteration": "wə|ʾāmartā|lə|ʾaḏmaṯ|yiśrāʾēl|kōh|ʾāmar|YHWH|hin|nî|ʾēlayi|ḵ|wə|hôṣēʾṯî|ḥarb|y|mi|taʿrā|h|wə|hiḵrattî|mimmē|ḵ|ṣaddîq|wə|rāšāʿ",
+      "notes": [
+        "Hebrew names righteous and wicked; Greek names unrighteous and lawless."
+      ]
+    },
+    "lxx": {
+      "literal": "and|you shall say|to|the|land of|the|Israel|look|I|against|you|and|I will draw out|the|short sword of|my|from|the|sheath of|its|and|I will destroy|from|you|an unrighteous one|and|a lawless one",
+      "direct": "1:And|2:you shall say|3:to|4:the|5:land of|7:Israel|,|‘|8:Look|,|9:I|+:am~English copula|10:against|11:you|,|12:and|13:I will draw out|16:my|15:short sword|17:from|20:its|19:sheath|,|21:and|22:I will destroy|25:an unrighteous one|26:and|27:a lawless one|23:from|24:you|.",
+      "omit": {
+        "6": "English proper name does not take article",
+        "14": "English possessives replace articles",
+        "18": "English possessives replace articles"
+      },
+      "transliteration": "kai|ereis|pros|tēn|gēn|tou|Israēl|Idou|egō|pros|se|kai|ekspasō|to|encheiridion|mou|ek|tou|koleou|autou|kai|exolethreusō|ek|sou|adikon|kai|anomon",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "ἰδού",
+          "PRT"
+        ],
+        [
+          "ἐγώ",
+          "PRON.NOM.SG.1"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "σύ",
+          "PRON.ACC.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐκσπάω",
+          "V-FAI-1S"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ἐγχειρίδιον",
+          "N-ASN"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "κολεός",
+          "N-GSM"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐξολεθρεύω",
+          "V.FUT.ACT.IND.1SG"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἄδικος",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἄνομος",
+          "ADJ.ACC.SG.M"
+        ]
+      ],
+      "source_ref": [
+        21,
+        3,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Righteous and wicked in MT versus unrighteous and lawless in Greek."
+  },
+  "9": {
+    "mt": {
+      "literal": "because of|which|I have cut off|from|you|a righteous one|and|a wicked one|for|so|will come out|sword of|my|from|sheath of|its|against|all|flesh|from|Negev|north",
+      "direct": "1,2:Because|3:I have cut off|6:a righteous one|7:and|8:a wicked one|4:from|5:you|,|9,10:therefore|13:my|12:sword|11:will come out|14:from|16:its|15:sheath|17:against|18:all|19:flesh|20:from|21:Negev|+:to~English introduces the second endpoint|22:north|.",
+      "omit": {},
+      "transliteration": "yaʿan|ʾăšer|hiḵrattî|mimmē|ḵ|ṣaddîq|wə|rāšāʿ|lā|ḵēn|tēṣēʾ|ḥarb|y|mi|taʿrā|h|ʾel|kol|bāśār|mi|nneḡeḇ|ṣāp̄ôn"
+    },
+    "lxx": {
+      "literal": "because of|which things|I will destroy|from|you|an unrighteous one|and|a lawless one|so|will come out|the|short sword of|my|from|the|sheath of|its|against|all|flesh|from|the east|to|the north",
+      "direct": "1,2:Because|3:I will destroy|6:an unrighteous one|7:and|8:a lawless one|4:from|5:you|,|9:so|13:my|12:short sword|10:will come out|14:from|17:its|16:sheath|18:against|19:all|20:flesh|21:from|22:the east|23:to|24:the north|.",
+      "omit": {
+        "11": "English possessives replace articles",
+        "15": "English possessives replace articles"
+      },
+      "transliteration": "anthʼ|hōn|exolethreusō|ek|sou|adikon|kai|anomon|houtōs|exeleusetai|to|encheiridion|mou|ek|tou|koleou|oitou|epi|pasan|sarka|apo|apēliōtou|heōs|borra",
+      "morphology": [
+        [
+          "ἀντί",
+          "PREP"
+        ],
+        [
+          "ὅς",
+          "REL.GEN.PL.N"
+        ],
+        [
+          "ἐξολεθρεύω",
+          "V.FUT.ACT.IND.1SG"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἄδικος",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἄνομος",
+          "ADJ.ACC.SG.M"
+        ],
+        [
+          "οὕτως",
+          "ADV"
+        ],
+        [
+          "ἐξέρχομαι",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ἐγχειρίδιον",
+          "N-NSN"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "κολεός",
+          "N-GSM"
+        ],
+        [
+          "αὐτός",
+          "P-GSN"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.SG.F"
+        ],
+        [
+          "σάρξ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ἀπηλιώτης",
+          "N-GSM"
+        ],
+        [
+          "ἕως",
+          "PREP"
+        ],
+        [
+          "βορρᾶς",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "Pinned οἰτοῦ is understood as αὐτοῦ. Greek again says east to north, Hebrew Negev to north."
+      ],
+      "source_ref": [
+        21,
+        4,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Different labels for those cut off and geographic endpoints."
+  },
+  "10": {
+    "mt": {
+      "literal": "and|they will know|all|flesh|that|I|Yahweh|have drawn out|sword of|my|from|sheath of|its|not|will it return|again",
+      "direct": "1:And|3:all|4:flesh|2:will know|5:that|6:I|,|7:Yahweh|,|8:have drawn out|10:my|9:sword|11:from|13:its|12:sheath|;|15:it will|14:not|15:return|16:again|.’”",
+      "omit": {},
+      "transliteration": "wə|yāḏəʿū|kol|bāśār|kî|ʾănî|YHWH|hôṣēʾṯî|ḥarb|y|mi|taʿrā|h|lōʾ|ṯāšûḇ|ʿôḏ"
+    },
+    "lxx": {
+      "literal": "and|will recognize|all|flesh|because|I|the Lord|have drawn out|the|short sword of|my|from|the|sheath of|its|not|will it return|any longer",
+      "direct": "1:And|3:all|4:flesh|2:will recognize|5:that|6:I|,|7:the Lord|,|8:have drawn out|11:my|10:short sword|12:from|15:its|14:sheath|;|17:it will|16:not|17:return|18:any longer|.’”",
+      "omit": {
+        "9": "English possessives replace articles",
+        "13": "English possessives replace articles"
+      },
+      "transliteration": "kai|epignōsetai|pasa|sarx|dioti|egō|Kyrios|exespasa|to|encheiridion|mou|ek|tou|koleou|autou|ouk|apostrepsei|ouketi",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐπιγινώσκω",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "σάρξ",
+          "N.NOM.SG.F"
+        ],
+        [
+          "διότι",
+          "CONJ"
+        ],
+        [
+          "ἐγώ",
+          "PRON.NOM.SG.1"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐκσπάω",
+          "V.AOR.ACT.IND.1SG"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ἐγχειρίδιον",
+          "N-ASN"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "κολεός",
+          "N-GSM"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἀποστρέφω",
+          "V.FUT.ACT.IND.3SG"
+        ],
+        [
+          "οὐκέτι",
+          "ADV"
+        ]
+      ],
+      "source_ref": [
+        21,
+        5,
+        null
+      ]
+    }
+  },
+  "11": {
+    "mt": {
+      "literal": "and|you|son of|a human|groan|with|breaking of|loins|and|in|bitterness|you shall groan|before|eyes of|their",
+      "direct": "1:And|2:you|,|3:son of|4:a human|,|5:groan|6:with|7:breaking of|8:the loins|,|9:and|10:in|11:bitterness|12:you shall groan|13,14:in|15:their sight|.",
+      "omit": {},
+      "transliteration": "wə|ʾattā|ḇen|ʾāḏām|hēʾānaḥ|bə|šiḇrôn|māṯnayim|û|ḇi|mərîrûṯ|tēʾānaḥ|lə|ʿênê|hem"
+    },
+    "lxx": {
+      "literal": "and|you|son of|a human|groan deeply|in|breaking of|loins of|your|and|in|pains|you will groan|before|eyes of|their",
+      "direct": "1:And|2:you|,|3:son of|4:a human|,|5:groan deeply|6:in|7:the breaking of|9:your|8:loins|,|10:and|11:in|12:pains|13:you will groan|14,15:before|16:their eyes|.",
+      "omit": {},
+      "transliteration": "kai|sy|hyie|anthrōpou|katastenaxon|en|syntribēi|osphyos|sou|kai|en|odynais|stenaxeis|katʼ|ophthalmous|autōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "σύ",
+          "PRON.NOM.SG.2"
+        ],
+        [
+          "υἱός",
+          "N.VOC.SG.M"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καταστενάζω",
+          "V-AAM-2S"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "συντρίβω",
+          "V.AOR.PASS.SUBJ.3SG"
+        ],
+        [
+          "ὀσφύς",
+          "N.GEN.SG.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὀδύνη",
+          "N.DAT.PL.F"
+        ],
+        [
+          "στενάζω",
+          "V-FAI-2S"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "ὀφθαλμός",
+          "N.ACC.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ]
+      ],
+      "source_ref": [
+        21,
+        6,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Greek adds your loins and pain."
+  },
+  "12": {
+    "mt": {
+      "literal": "and|it will happen|when|they say|to|you|on account of|what|you|are groaning|and|you shall say|because of|a report|because|it comes|and|will melt|every|heart|and|will go slack|all|hands|and|will faint|every|spirit|and|all|knees|will go|water|look|it is coming|and|it is happening|declaration of|Lord|~Divine title ending|Yahweh",
+      "direct": "1:And|2:it will happen|3:when|4:they say|5:to|6:you|,|“|7,8:Why|10:are|9:you|10:groaning|?”|11:and|12:you shall say|,|“|13:Because of|14:a report|,|15:for|16:it comes|,|17:and|19:every|20:heart|18:will melt|,|21:and|23:all|24:hands|22:will go slack|,|25:and|27:every|28:spirit|26:will faint|,|29:and|30:all|31:knees|32:will run with|33:water|.|34:Look|,|35:it is coming|36:and|37:it is happening|,|38:declares|39:Lord|41:Yahweh|.”",
+      "omit": {
+        "40": "English renders Adonai as one title"
+      },
+      "transliteration": "wə|hāyā|kî|yōʾmərû|ʾēley|ḵā|ʿal|māh|ʾattā|neʾĕnāḥ|wə|ʾāmartā|ʾel|šəmûʿâ|ḵî|ḇāʾāh|wə|nāmēs|kol|lēḇ|wə|rāp̄û|ḵol|yāḏayim|wə|ḵihăṯāh|ḵol|rûaḥ|wə|ḵol|birkayim|tēlaḵnāh|mmayim|hinnēh|ḇāʾāh|wə|nihyāṯāh|nəʾum|ʾăḏōnā|y|YHWH",
+      "notes": [
+        "Hebrew says knees will go with water, a bodily image of terror. Greek instead includes fainting flesh and thighs stained with moisture."
+      ]
+    },
+    "lxx": {
+      "literal": "and|it will happen|if|they say|to|you|on account of|what|you|are groaning|and|you shall say|because of|the|report|because|it is coming|and|will be broken|every|heart|and|all|hands|will be paralyzed|and|will faint|all|flesh|and|every|spirit|and|all|thighs|will be stained|with moisture|look|it is coming|says|Lord|Lord",
+      "direct": "1:And|2:it will happen|3:if|4:they say|5:to|6:you|,|“|7,8:Why|10:are|9:you|10:groaning|?”|11:and|12:you shall say|,|“|13:because of|14:the|15:report|,|16:for|17:it is coming|,|18:and|20:every|21:heart|19:will be broken|,|22:and|23:all|24:hands|25:will be paralyzed|,|26:and|28:all|29:flesh|30:and|31:every|32:spirit|27:will faint|,|33:and|34:all|35:thighs|36:will be stained|37:with moisture|.|38:Look|,|39:it is coming|,|40:says|41:Lord|42:Lord|.”",
+      "omit": {},
+      "transliteration": "kai|estai|ean|eipōsin|pros|se|Heneka|tinos|sy|stenazeis|kai|ereis|Epi|tēi|angeliai|dioti|erchetai|kai|thrausthēsetai|pasa|kardia|kai|pasai|cheires|paralythēsontai|kai|ekpsyxei|pasa|sarx|kai|pan|pneuma|kai|pantes|mēroi|molynthēsontai|hygrasiai|idou|erchetai|legei|kyrios|Kyrios",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "ἐάν",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.SBJV.3PL"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "σύ",
+          "PRON.ACC.SG.2"
+        ],
+        [
+          "ἕνεκα",
+          "PREP"
+        ],
+        [
+          "τίς",
+          "REL.GEN.SG.M"
+        ],
+        [
+          "σύ",
+          "PRON.NOM.SG.2"
+        ],
+        [
+          "στενάζω",
+          "V-PAI-2S"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.F"
+        ],
+        [
+          "ἀγγελία",
+          "N-DSF"
+        ],
+        [
+          "διότι",
+          "CONJ"
+        ],
+        [
+          "ἔρχομαι",
+          "V.PRES.MID.IND.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "θραύω",
+          "V-FPI-3S"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "καρδία",
+          "N.NOM.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.PL.F"
+        ],
+        [
+          "χείρ",
+          "N.NOM.PL.F"
+        ],
+        [
+          "παραλύω",
+          "V-FPI-3P"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐκψύχω",
+          "V-FAI-3S"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "σάρξ",
+          "N.NOM.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "πνεῦμα",
+          "N.NOM.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "μηρός",
+          "N.NOM.PL.M"
+        ],
+        [
+          "μολύνω",
+          "V-FPI-3P"
+        ],
+        [
+          "ὑγρασία",
+          "N-DSF"
+        ],
+        [
+          "ἰδού",
+          "PRT"
+        ],
+        [
+          "ἔρχομαι",
+          "V.PRES.MID.IND.3SG"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ]
+      ],
+      "notes": [
+        "Swete mentions flesh and spirit together and changes knees to thighs. The Hebrew repeats that the event comes and happens; Greek names only its coming at the end."
+      ],
+      "source_ref": [
+        21,
+        7,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Different details of terror and the closing formula."
+  },
+  "13": {
+    "mt": {
+      "literal": "and|it came|word of|Yahweh|to|me|for|saying",
+      "direct": "1:And|3:the word of|4:Yahweh|2:came|5:to|6:me|,|8:saying|:",
+      "omit": {
+        "7": "English speech introduction uses one participle without for"
+      },
+      "transliteration": "wa|yəhî|dəḇar|YHWH|ʾēla|y|lē|ʾmōr"
+    },
+    "lxx": {
+      "literal": "and|it came|word of|the Lord|to|me|saying",
+      "direct": "1:And|3:the word of|4:the Lord|2:came|5:to|6:me|,|7:saying|:",
+      "omit": {},
+      "transliteration": "Kai|egeneto|logos|Kyriou|pros|me|legōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "λόγος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "ἐγώ",
+          "PRON.ACC.SG.1"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ]
+      ],
+      "source_ref": [
+        21,
+        8,
+        null
+      ]
+    }
+  },
+  "14": {
+    "mt": {
+      "literal": "son of|a human|prophesy|and|you shall say|thus|says|Lord|~Divine title ending|say|a sword|a sword|has been sharpened|and|also|polished",
+      "direct": "“|1:Son of|2:a human|,|3:prophesy|4:and|5:you shall say|,|‘|6:Thus|7:says|8:Lord|:|10:Say|,|“|11:A sword|,|12:a sword|13:has been sharpened|,|14:and|15:also|16:polished|.",
+      "omit": {
+        "9": "English renders Adonai as one title"
+      },
+      "transliteration": "ben|ʾāḏām|hinnāḇēʾ|wə|ʾāmartā|kōh|ʾāmar|ʾăḏōnā|y|ʾĕmōr|ḥereḇ|ḥereḇ|hûḥaddāh|wə|ḡam|mərûṭāh",
+      "notes": [
+        "Hebrew describes sharpening and polishing. Swete addresses the sword with imperatives for sharpening and fury."
+      ]
+    },
+    "lxx": {
+      "literal": "son of|a human|prophesy|and|you shall say|these things|says|the Lord|say|sword|sword|be sharpened|and|be enraged",
+      "direct": "“|1:Son of|2:a human|,|3:prophesy|4:and|5:you shall say|,|‘|6:Thus|7:says|8:the Lord|:|9:Say|,|“|10:Sword|,|11:sword|,|12:be sharpened|13:and|14:be enraged|.",
+      "omit": {},
+      "transliteration": "Hyie|anthrōpou|prophēteuson|kai|ereis|Tade|legei|Kyrios|Eipon|Rhomphaia|rhomphaia|oxynou|kai|thymōthēti",
+      "morphology": [
+        [
+          "υἱός",
+          "N.VOC.SG.M"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "προφητεύω",
+          "V-AAM-2S"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "ὅδε",
+          "DEM.ACC.PL.N"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IMP.2SG"
+        ],
+        [
+          "ῥομφαία",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ῥομφαία",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ὀξύνω",
+          "V-PMM-2S"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "θυμόω",
+          "V-APM-2S"
+        ]
+      ],
+      "source_ref": [
+        21,
+        9,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Different descriptions of sharpening and the other action."
+  },
+  "15": {
+    "mt": {
+      "literal": "so as|to slaughter|a slaughter|it has been sharpened|so as|being|to|it|lightning|it has been polished|or|shall we rejoice|rod of|son of|my|despising|all|wood",
+      "direct": "1:So as|2:to slaughter|3:a slaughter|,|4:it has been sharpened|,|5:so that|6:there might be|7:to|8:it|9:a flash|,|10:it has been polished|.|11:Or|12:shall we rejoice|?|13:The rod of|15:my|14:son|,|16:it despises|17:all|18:wood|.",
+      "omit": {},
+      "transliteration": "ləmaʿan|ṭəḇōaḥ|ṭeḇaḥ|hûḥaddāh|ləmaʿan|hĕyēh|lā|h|bārāq|mōrāṭṭāh|ʾô|nāśîś|šēḇeṭ|bənî|y|mōʾeseṯ|kol|ʿēṣ",
+      "notes": [
+        "The Hebrew closes with a difficult sequence about rejoicing, my son’s rod and despising all wood. The feminine despising form likely refers to the sword; the sequence is retained without emendation."
+      ]
+    },
+    "lxx": {
+      "literal": "so that|you may slaughter|slaughtered offerings|be sharpened|so that|you become|for|flashing|ready|for|weakening|slaughter|despise|reject|all|wood",
+      "direct": "1:So that|2:you may slaughter|3:slaughtered offerings|,|4:be sharpened|,|5:so that|6:you become|7:fit for|8:flashing|,|9:ready|10:for|11:weakening|.|12:Slaughter|,|13:despise|,|14:reject|15:all|16:wood|.",
+      "omit": {},
+      "transliteration": "hopōs|sphaxēis|sphagia|oxynou|hopōs|genēi|eis|stilbōsin|hetoimē|eis|paralysin|sphaze|exoudenei|apōthou|pan|xylon",
+      "morphology": [
+        [
+          "ὅπως",
+          "CONJ"
+        ],
+        [
+          "σφάζω",
+          "V-AAS-2S"
+        ],
+        [
+          "σφάγιον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ὀξύνω",
+          "V-PMM-2S"
+        ],
+        [
+          "ὅπως",
+          "CONJ"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.SUBJ.2SG"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "στίλβωσις",
+          "N-ASF"
+        ],
+        [
+          "ἕτοιμος",
+          "A-NSF"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "παράλυσις",
+          "N-ASF"
+        ],
+        [
+          "σφάζω",
+          "V-PAM-2S"
+        ],
+        [
+          "ἐξουδενέω",
+          "V-PAM-2S"
+        ],
+        [
+          "ἀπωθέω",
+          "V-PMM-2S"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "ξύλον",
+          "N.ACC.SG.N"
+        ]
+      ],
+      "notes": [
+        "Greek has weakening and imperatives of slaughter, despising and rejecting, but neither the Hebrew question about rejoicing nor the rod of my son."
+      ],
+      "source_ref": [
+        21,
+        10,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Hebrew question and rod clause not in Greek."
+  },
+  "16": {
+    "mt": {
+      "literal": "and|he gave|[marks the object]|it|to|polishing|to|grasp|in the|palm|it|has been sharpened|a sword|and|it|has been polished|to|give|[marks the object]|it|into|hand of|a slayer",
+      "direct": "1:And|2:he gave|4:it|5:to|6:be polished|7:to|8:grasp|+:it~English supplies the object of grasping|9:in the|10:palm|.|13:The sword|,|11:it|12:has been sharpened|,|14:and|15:it|16:has been polished|,|17:to|18:give|20:it|21:into|22:the hand of|23:a slayer|.",
+      "omit": {
+        "3": "Direct-object marker not separately expressed in English",
+        "19": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "wa|yyittēn|ʾōṯā|h|lə|mārəṭāh|li|ṯəpōś|ba|kaf|hîʾ|hûḥaddāh|ḥereḇ|wə|hîʾ|mōrāṭṭāh|lā|ṯēṯ|ʾôṯā|h|bə|yaḏ|hôrēḡ",
+      "notes": [
+        "The Hebrew repeats sharpening and polishing in relation to the sword. Greek explicitly names the hand of the first taker and describes the sword as ready."
+      ]
+    },
+    "lxx": {
+      "literal": "and|he gave|it|ready|for the|grasping|hand of|his|it was sharpened|the|sword|it is|ready|for the|giving|it|into|hand of|one stabbing",
+      "direct": "1:And|2:he gave|3:it|4:ready|5:for|6:grasping|+:by~English introduces the grasping hand|8:his|7:hand|.|10:The|11:sword|9:it was sharpened|,|12:it is|13:ready|14:to|15:give|16:it|17:into|18:the hand of|19:one stabbing|.",
+      "omit": {},
+      "transliteration": "kai|edōken|autēn|hetoimēn|tou|kratein|cheira|autou|exēkonēthē|hē|rhomphaia|estin|hetoimē|tou|dounai|autēn|eis|cheira|apokentountos",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "δίδωμι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ],
+        [
+          "ἕτοιμος",
+          "ADJ.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "κρατέω",
+          "V-PAN"
+        ],
+        [
+          "χείρ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ἐξακονάω",
+          "V-API-3S"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ῥομφαία",
+          "N.NOM.SG.F"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "ἕτοιμος",
+          "A-NSF"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "δίδωμι",
+          "V.AOR.ACT.INF"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "χείρ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἀποκεντέω",
+          "V-PAP-GSM"
+        ]
+      ],
+      "source_ref": [
+        21,
+        11,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Greek emphasizes readiness instead of repeated polishing."
+  },
+  "17": {
+    "mt": {
+      "literal": "cry out|and|howl|son of|a human|because|it|has come|against|people of|my|it|against|all|princes of|Israel|ones handed over|to|a sword|there were|with|people of|my|for|so|strike|upon|a thigh",
+      "direct": "1:Cry out|2:and|3:howl|,|4:son of|5:a human|,|6:because|7:it|8:has come|9:against|11:my|10:people|,|12:it|+:has come~English supplies the repeated verb|13:against|14:all|15:the princes of|16:Israel|.|20:They were|17:ones handed over|18:to|19:a sword|21:with|23:my|22:people|.|24,25:Therefore|26:strike|27:upon|28:a thigh|.",
+      "omit": {},
+      "transliteration": "zəʿaq|wə|hêlēl|ben|ʾāḏām|kî|hîʾ|hāyəṯāh|ḇə|ʿammî|y|hîʾ|bə|ḵol|nəśîʾê|yiśrāʾēl|məḡûrê|ʾel|ḥereḇ|hāyû|ʾeṯ|ʿammî|y|lā|ḵēn|səp̄ōq|ʾel|yārēḵ",
+      "notes": [
+        "The difficult Hebrew phrase is understood as ones handed over to the sword. The closing gesture strikes a thigh; Greek claps or beats upon the hand."
+      ]
+    },
+    "lxx": {
+      "literal": "cry out|and|howl|son of|a human|because|this one|came|among|the|people of|my|this one|among|all|the|leaders of|the|Israel|they will dwell|by|a sword|it came|among|the|people of|my|because of|this|clap|upon|the|hand of|your",
+      "direct": "1:Cry out|2:and|3:howl|,|4:son of|5:a human|,|6:because|7:this one|8:came|9:among|12:my|11:people|,|13:this one|+:came~English supplies the repeated verb|14:among|15:all|16:the|17:leaders of|19:Israel|.|20:they will dwell|21:by|22:a sword|;|23:it came|24:among|27:my|26:people|.|28,29:Therefore|30:clap|31:upon|34:your|33:hand|.",
+      "omit": {
+        "10": "English possessives replace articles",
+        "25": "English possessives replace articles",
+        "32": "English possessives replace articles",
+        "18": "English proper name does not take article"
+      },
+      "transliteration": "anakrage|kai|ololyxon|hyie|anthrōpou|hoti|hautē|egeneto|en|tōi|laōi|mou|hautē|en|pasin|tois|aphēgoumenois|tou|Israēl|paroikēsousin|epi|rhomphaiai|egeneto|en|tōi|laōi|mou|dia|touto|krotēson|epi|tēn|cheira|sou",
+      "morphology": [
+        [
+          "ἀνακράζω",
+          "V-AAM-2S"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὀλολύζω",
+          "V-AAM-2S"
+        ],
+        [
+          "υἱός",
+          "N.VOC.SG.M"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.SG.F"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "λαός",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "οὗτος",
+          "DEM.NOM.SG.F"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.DAT.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "ἀφηγέομαι",
+          "V-PMP-DPM"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "παροικέω",
+          "V-FAI-3P"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ῥομφαία",
+          "N.DAT.SG.F"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "λαός",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "διά",
+          "PREP"
+        ],
+        [
+          "οὗτος",
+          "DEM.ACC.SG.N"
+        ],
+        [
+          "κροτέω",
+          "V-AAM-2S"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "χείρ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ]
+      ],
+      "source_ref": [
+        21,
+        12,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Different concluding gestures."
+  },
+  "18": {
+    "mt": {
+      "literal": "for|a testing|and|what|if|also|a rod|despising|not|it will be|declaration of|Lord|~Divine title ending|Yahweh",
+      "direct": "1:For|+:it is~English copula|2:a testing|;|3:and|4:what|5:if|6:also|7:a rod|8:despising|10:will|9:not|10:be|,|11:declares|12:Lord|14:Yahweh|?",
+      "omit": {
+        "13": "English renders Adonai as one title"
+      },
+      "transliteration": "kî|ḇōḥan|û|māh|ʾim|gam|šēḇeṭ|mōʾeseṯ|lōʾ|yihye|nəʾum|ʾăḏōnā|y|YHWH",
+      "notes": [
+        "The Hebrew question about testing and a despising rod is difficult. Greek has been justified and the possible rejection of a tribe."
+      ]
+    },
+    "lxx": {
+      "literal": "because|it has been justified|and|a tribe|may be rejected|not|it will be|says|Lord|Lord",
+      "direct": "1:Because|2:it has been justified|,|3:and|4:a tribe|5:may be rejected|;|7:it will|6:not|7:be|,|8:says|9:Lord|10:Lord|.",
+      "omit": {},
+      "transliteration": "hoti|dedikaiōtai|kai|phylē|apōsthēi|ouk|estai|legei|kyrios|Kyrios",
+      "morphology": [
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "δικαιόω",
+          "V.PERF.PASS.IND.3SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "φυλή",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ἀπωθέω",
+          "V-APS-3S"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "εἰμί",
+          "V.FUT.MID.IND.3SG"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ]
+      ],
+      "notes": [
+        "The subject of the first Greek clause remains implicit, and the rejection verb is subjunctive."
+      ],
+      "source_ref": [
+        21,
+        13,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "The two difficult clauses differ."
+  },
+  "19": {
+    "mt": {
+      "literal": "and|you|son of|a human|prophesy|and|strike|palm|to|palm|and|let it be doubled|a sword|a third time|~Third-time ending|a sword of|slain ones|it is|the sword of|a slain one|the|great|the one|penetrating|to|them",
+      "direct": "1:And|2:you|,|3:son of|4:a human|,|5:prophesy|6:and|7:strike|8:palm|9:to|10:palm|,|11:and|13:let the sword|12:be doubled|14:a third time|.|18:It is|16:the sword of|17:slain ones|,|19:the sword of|21:the|22:great|20:slain one|,|23:the one|24:penetrating|25:through to|26:them|.",
+      "omit": {
+        "15": "English renders the third-time expression as one phrase"
+      },
+      "transliteration": "wə|ʾattā|ḇen|ʾāḏām|hinnāḇēʾ|wə|haḵ|kap̄|ʾel|kaf|wə|ṯikkāp̄ēl|ḥereḇ|šəlîšîṯā|h|ḥereḇ|ḥălālîm|hîʾ|ḥereḇ|ḥālāl|ha|gāḏôl|ha|ḥōḏereṯ|lā|hem",
+      "notes": [
+        "Hebrew speaks of the doubled sword a third time and the sword of a great slain one; Greek changes the syntax and ends “you will bewilder them.”"
+      ]
+    },
+    "lxx": {
+      "literal": "and|you|son of|a human|prophesy|and|clap|hand|upon|hand|and|double|a sword|the|third|a sword of|wounded ones|is|a sword of|wounded ones|the|great|and|you will bewilder|them",
+      "direct": "1:And|2:you|,|3:son of|4:a human|,|5:prophesy|6:and|7:clap|8:hand|9:upon|10:hand|,|11:and|12:double|13:a sword|.|14:The|15:third|+:is~English copula introduced by the apposition|16:a sword of|17:wounded ones|;|18:it is|21:the|22:great|19:sword of|20:wounded ones|,|23:and|24:you will bewilder|25:them|.",
+      "omit": {},
+      "transliteration": "kai|sy|hyie|anthrōpou|prophēteuson|kai|krotēson|cheira|epi|cheira|kai|diplasiason|rhomphaian|hē|tritē|rhomphaia|traumatiōn|estin|rhomphaia|traumatiōn|hē|megalē|kai|ekstēseis|autous",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "σύ",
+          "PRON.NOM.SG.2"
+        ],
+        [
+          "υἱός",
+          "N.VOC.SG.M"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "προφητεύω",
+          "V-AAM-2S"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "κροτέω",
+          "V-AAM-2S"
+        ],
+        [
+          "χείρ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "χείρ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "διπλασιάζω",
+          "V-AAM-2S"
+        ],
+        [
+          "ῥομφαία",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "τρίτος",
+          "ADJ.DAT.SG.F"
+        ],
+        [
+          "ῥομφαία",
+          "N.NOM.SG.F"
+        ],
+        [
+          "τραυματίας",
+          "N.GEN.PL.M"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "ῥομφαία",
+          "N.NOM.SG.F"
+        ],
+        [
+          "τραυματίας",
+          "N.GEN.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "μέγας",
+          "ADJ.NOM.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐξίστημι",
+          "V-FAI-2S"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ]
+      ],
+      "notes": [
+        "Swete makes the third the subject in its second clause and repeats the sword of wounded people."
+      ],
+      "source_ref": [
+        21,
+        14,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Different clause structure and closing."
+  },
+  "20": {
+    "mt": {
+      "literal": "so as|for|melting of|heart|and|multiplying of|the|stumbling blocks|at|all|gates of|their|I have set|thrust of|a sword|ah|it was made|for|lightning|it is wrapped|for|slaughter",
+      "direct": "1:So as|2:for|3:melt|4:the heart|5:and|6:multiplying of|7:the|8:stumbling blocks|,|13:I have set|14:the thrust of|15:a sword|9:at|10:all|12:their|11:gates|.|16:Ah|,|17:it was made|18:for|19:a flash|;|20:it is wrapped|21:for|22:slaughter|.",
+      "omit": {},
+      "transliteration": "ləmaʿan|lā|mûḡ|lēḇ|wə|harbē|ha|mmiḵšōlîm|ʿal|kol|šaʿărê|hem|nāṯattî|ʾiḇḥaṯ|ḥāreḇ|ʾāḥ|ʿăśûyā|lə|ḇārāq|məʿuṭṭāh|lə|tavaḥ",
+      "notes": [
+        "The rare Hebrew terms for the sword’s stroke and its being wrapped or readied are difficult. Greek speaks of those who are weak instead of stumbling blocks."
+      ]
+    },
+    "lxx": {
+      "literal": "so that|not|may be broken|the|heart|and|may be multiplied|the|weakening ones|at|every|gate|they have been handed over|for|slaughter of|a sword|well|it has become|for|slaughter|well|it has become|for|flashing",
+      "direct": "1:So that|4:the|5:heart|3:may|2:not|3:be broken|6:and|8:the|9:weakening ones|7:may be multiplied|,|10:at|11:every|12:gate|13:they have been handed over|14:for|15:slaughter of|16:a sword|.|17:Well|18:it has become|19:for|20:slaughter|;|21:well|22:it has become|23:for|24:flashing|.",
+      "omit": {},
+      "transliteration": "hopōs|mē|thrausthēi|hē|kardia|kai|plēthynthōsin|hoi|asthenountes|epi|pasan|pylēn|paradedontai|eis|sphagia|rhomphaias|eu|gegonen|eis|sphagēn|heu|gegonen|eis|stilbōsin",
+      "morphology": [
+        [
+          "ὅπως",
+          "CONJ"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "θραύω",
+          "V.AOR.PASS.SUBJ.3SG"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "καρδία",
+          "N.NOM.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πληθύνω",
+          "V-APS-3P"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ἀσθενέω",
+          "V.PRES.ACT.PTCP.NOM.PL.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.SG.F"
+        ],
+        [
+          "πύλη",
+          "N.ACC.SG.F"
+        ],
+        [
+          "παραδίδωμι",
+          "V.PERF.PASS.IND.3PL"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "σφάγιον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ῥομφαία",
+          "N.GEN.SG.F"
+        ],
+        [
+          "εὖ",
+          "ADV"
+        ],
+        [
+          "γίνομαι",
+          "V.PERF.ACT.IND.3SG"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "σφαγή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "εὖ",
+          "ADV"
+        ],
+        [
+          "γίνομαι",
+          "V.PERF.ACT.IND.3SG"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "στίλβωσις",
+          "N-ASF"
+        ]
+      ],
+      "notes": [
+        "Greek has a negative before breaking the heart. Pinned εὗ is understood as the repeated εὖ; the order of slaughter and flashing is reversed compared with Hebrew."
+      ],
+      "source_ref": [
+        21,
+        15,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Different heart statements, ordering and final juxtaposition."
+  },
+  "21": {
+    "mt": {
+      "literal": "gather yourself|turn right|set yourself|turn left|where|faces of|your|are directed",
+      "direct": "1:Gather yourself|,|2:turn right|;|3:set yourself|,|4:turn left|,|5:wherever|7:your|6:face|8:are directed|.",
+      "omit": {},
+      "transliteration": "hiṯʾaḥăḏî|hêmînî|hāśîmî|haśmîlî|ʾānā|pānayi|ḵ|muʿāḏôṯ",
+      "notes": [
+        "The imperatives address the sword in feminine singular. Greek has commands of proceeding and sharpening followed by right and left as directions."
+      ]
+    },
+    "lxx": {
+      "literal": "pass through|be sharpened|from|right parts|and|from|left parts|where|ever|the|face of|your|may rise",
+      "direct": "1:Pass through|,|2:be sharpened|3:from|4:the right|5:and|6:from|7:the left|,|8,9:wherever|12:your|11:face|13:may rise|.",
+      "omit": {
+        "10": "English possessive replaces article"
+      },
+      "transliteration": "diaporeuou|oxynou|ek|dexiōn|kai|ex|euōnymōn|hou|an|to|prosōpon|sou|exegeirētai",
+      "morphology": [
+        [
+          "διαπορεύομαι",
+          "V-PMM-2S"
+        ],
+        [
+          "ὀξύνω",
+          "V-PMM-2S"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "δεξιός",
+          "ADJ.GEN.PL.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "εὐώνυμος",
+          "ADJ.GEN.PL.N"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἄν",
+          "PARTICLE"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "πρόσωπον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "ἐξεγείρω",
+          "V-PMS-3S"
+        ]
+      ],
+      "source_ref": [
+        21,
+        16,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Different imperatives."
+  },
+  "22": {
+    "mt": {
+      "literal": "and|also|I|I will strike|palm of|my|to|palm of|my|and|I will let rest|wrath of|my|I|Yahweh|have spoken",
+      "direct": "1:And|2:also|3:I|4:will strike|6:my|5:palm|7:to|9:my|8:palm|,|10:and|11:I will let|13:my|12:wrath|11:rest|.|14:I|,|15:Yahweh|,|16:have spoken|.”’”",
+      "omit": {},
+      "transliteration": "wə|ḡam|ʾănî|ʾakkeh|ḵappî|y|ʾel|kappî|y|wa|hăniḥōṯî|ḥămāt|y|ʾănî|YHWH|dibbartî"
+    },
+    "lxx": {
+      "literal": "and|I|also|I will clap|hand of|my|against|hand of|my|and|I will let loose|wrath of|my|I|the Lord|have spoken",
+      "direct": "1:And|2:I|3:also|4:will clap|6:my|5:hand|7:against|9:my|8:hand|,|10:and|11:I will let loose|13:my|12:wrath|.|14:I|,|15:the Lord|,|16:have spoken|.”’”",
+      "omit": {},
+      "transliteration": "kai|egō|de|krotēsaō|cheira|mou|pros|cheira|mou|kai|enaphēsō|thymon|mou|egō|Kyrios|lelalēka",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐγώ",
+          "PRON.NOM.SG.1"
+        ],
+        [
+          "δέ",
+          "CONJ"
+        ],
+        [
+          "κροτέω",
+          "V-FAI-1S"
+        ],
+        [
+          "χείρ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "χείρ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐναφίημι",
+          "V-FAI-1S"
+        ],
+        [
+          "θυμός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ἐγώ",
+          "PRON.NOM.SG.1"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "λαλέω",
+          "V.PERF.ACT.IND.1SG"
+        ]
+      ],
+      "notes": [
+        "Pinned κροτήσαω is understood as the future κροτήσω. Hebrew makes wrath rest, while Swete lets it loose."
+      ],
+      "source_ref": [
+        21,
+        17,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Hebrew lets wrath rest; Greek lets it loose."
+  }
+}

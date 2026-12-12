@@ -1,0 +1,36 @@
+diff --git a/tools/build_first_verse.py b/tools/build_first_verse.py
+index 1789795..8fc7621 100644
+--- a/tools/build_first_verse.py
++++ b/tools/build_first_verse.py
+@@ -1122,6 +1122,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
+         text, count = re.subn(r"πλα-?\s+τείαις", "πλατείαις", text)
+         if count != 1:
+             raise ValueError("Unexpected Swete Lamentations 4:18 printed word division")
++    if (book, chapter, number, paragraph) == ("Ezek", 20, 47, None):
++        if text.count("ΝάγεβἌκουε") != 1:
++            raise ValueError("Unexpected Swete Ezekiel 20:47 joined words")
++        text = text.replace("ΝάγεβἌκουε", "Νάγεβ Ἄκουε")
+     if (book, chapter, number, paragraph) == ("Ezek", 20, 26, None):
+         # The pinned infinitive and its subject touch in the running text.
+         if text.count("διαπορεύεσθαίμε") != 1:
+@@ -1417,6 +1421,9 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
+             # Keep the printed reference in native 16:45 without adding a Greek word.
+             words.append((None, None, [(" (⁴⁵)", None, None)], None))
+             chunk = "θυγάτηρ"
++        if (book, chapter, number, paragraph, chunk) == ("Ezek", 21, 20, None, "²⁵δοῦ"):
++            words.append((None, None, [(" ²⁵", None, None)], None))
++            chunk = "δοῦ"
+         ezra_embedded = {(2, 13): ("14", "υἱοὶ"), (2, 21): ("²²", "υἱοὶ"), (5, 4): ("⁵", "καὶ"), (6, 19): ("20", "ὅτι"), (10, 43): ("⁴⁴", "πάντες")}.get((chapter, number))
+         if (book, chapter, number, paragraph, chunk) == ("Neh", 18, 2, None, "³καὶ"):
+             # The printed verse 3 is part of this native verse, but not a lexical slot.
+@@ -1814,6 +1821,10 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
+                      and source_text.endswith(" 20"))
+             and not ((book, chapter, number, surface) == ("Ezra", 5, 4, "καὶ")
+                      and source_text.endswith(" ⁵"))
++            and not (corpus == "lxx" and (book, chapter, number, surface) == ("Ezek", 20, 47, "Ἄκουε")
++                     and source_text.endswith("Νάγεβ"))
++            and not (corpus == "lxx" and (book, chapter, number, surface) == ("Ezek", 21, 20, "δοῦ")
++                     and source_text.endswith(" ²⁵"))
+             and not (corpus == "lxx" and (book, chapter, number, surface) == ("Ezek", 20, 26, "με")
+                      and source_text.endswith("διαπορεύεσθαί"))
+             and not (corpus == "lxx" and (book, chapter, number, surface) == ("Ezek", 19, 14, "θρῆνον")
