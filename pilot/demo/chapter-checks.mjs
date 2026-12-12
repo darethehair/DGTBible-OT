@@ -15197,6 +15197,35 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(26).layers.direct.text,/bind your tongue/);
     }
 
+    const ezek4=verses.find(v=>v.id==="mt/wlc/Ezek/4/1");
+    if (ezek4) {
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/4/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/4/${n}`);
+        for (let n=1;n<=17;n++)
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        for (const n of [5,9]) {
+            assert.match(mt(n).layers.direct.text,/three hundred ninety days/);
+            assert.match(gr(n).layers.direct.text,/one hundred ninety days/);
+        }
+        assert.match(gr(4).layers.direct.text,/one hundred fifty/);
+        assert.doesNotMatch(mt(4).layers.direct.text,/hundred/);
+        assert.match(mt(6).layers.direct.text,/forty days/);
+        assert.match(gr(6).layers.direct.text,/forty days/);
+        for (const [n,ids] of [[6,["26TMW","26KvW"]],[15,["26DK9","267vQ"]]])
+            assert.deepEqual(mt(n).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[ids]);
+        const v=mt(6), en=v.layers.direct.tokens.filter(t=>t.surface.toLowerCase()==="day");
+        const src=v.source_tokens.flatMap(t=>t.components).filter(c=>["י֧וֹם","י֥וֹם"].includes(c.surface));
+        assert.equal(en.length,2);
+        assert.equal(src.length,2);
+        for (const [i,t] of en.entries())
+            assert.deepEqual(src.map(c=>highlight(v,t.id).has(c.id)),src.map((_,j)=>i===j));
+        assert.equal(gr(6).layers.direct.tokens.filter(t=>t.surface.toLowerCase()==="day").length,1);
+        assert.match(mt(7).layers.direct.text,/your arm shall be uncovered/);
+        assert.match(gr(7).layers.direct.text,/make firm your arm/);
+        assert.match(mt(13).layers.direct.text,/I will banish them/);
+        assert.doesNotMatch(gr(13).layers.direct.text,/banish them/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
