@@ -14724,6 +14724,41 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.deepEqual(src.map(c=>highlight(mt(33),t.id).has(c.id)),src.map((_,j)=>i===j));
     }
 
+
+    const jer49 = verses.find(v => v.id === "mt/wlc/Jer/49/1");
+    if (jer49) {
+        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/49/${n}`);
+        const gr = (c,n) => verses.find(v => v.id === `lxx/swete/Jer/${c}/${n}`);
+        for (const [n,c,v] of [[1,30,1],[7,29,8],[23,30,12],[28,30,6]]) {
+            const row=findMappingForMT(mt(n).id);
+            assert.equal(row.relation,"span");
+            assert.deepEqual(row.lxx,[gr(c,`${v}/p1`).id,gr(c,`${v}/p2`).id]);
+        }
+        assert.equal(findMappingForMT(mt(6).id).relation,"unmatched");
+        assert.deepEqual(findMappingForMT(mt(6).id).lxx,[]);
+        const edom = findMappingForMT(mt(10).id);
+        assert.deepEqual(edom.mt,[mt(10).id,mt(11).id]);
+        assert.deepEqual(edom.lxx,[gr(29,11).id,gr(29,12).id]);
+        const elam = findMappingForMT(mt(34).id);
+        assert.equal(elam.relation,"span");
+        assert.deepEqual(elam.mt,[34,35,36,37,38,39].map(n=>mt(n).id));
+        assert.deepEqual(elam.lxx,[14,15,16,17,18,19].map(n=>gr(25,n).id).concat(gr(26,1).id));
+        assert.match(gr(26,1).layers.direct.text,/Zedekiah/);
+        assert.match(mt(1).layers.direct.text,/Gad/);
+        assert.match(gr(30,"1/p2").layers.direct.text,/Melchol.*Galaad/);
+        assert.match(mt(3).layers.direct.text,/Ai is devastated/);
+        assert.doesNotMatch(gr(30,3).layers.direct.text,/\bAi\b/);
+        assert.match(mt(21).layers.direct.text,/was heard at the Sea of Reeds/);
+        assert.match(gr(29,22).layers.direct.text,/was not heard/);
+        assert.match(mt(33).layers.direct.text,/jackals/);
+        assert.match(gr(30,11).layers.direct.text,/birds/);
+        for (const [n,ids] of [
+            [25,[["24kPH","249XL"]]],[28,[["24awP","249Xm"]]],
+            [30,[["24fNd","24e1F"]]],[36,[["24dWq","246gu"]]],
+            [39,[["247YJ","249Jg"],["24ETP","241No"]]],
+        ]) assert.deepEqual(mt(n).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),ids);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
