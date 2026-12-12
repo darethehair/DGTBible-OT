@@ -1424,6 +1424,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         if (book, chapter, number, paragraph, chunk) == ("Ezek", 21, 20, None, "²⁵δοῦ"):
             words.append((None, None, [(" ²⁵", None, None)], None))
             chunk = "δοῦ"
+        if (book, chapter, number, paragraph, chunk) == ("Ezek", 23, 2, None, "3καὶ"):
+            # Preserve Swete’s embedded verse numeral as nonlexical text.
+            words.append((None, None, [(" 3", None, None)], None))
+            chunk = "καὶ"
         ezra_embedded = {(2, 13): ("14", "υἱοὶ"), (2, 21): ("²²", "υἱοὶ"), (5, 4): ("⁵", "καὶ"), (6, 19): ("20", "ὅτι"), (10, 43): ("⁴⁴", "πάντες")}.get((chapter, number))
         if (book, chapter, number, paragraph, chunk) == ("Neh", 18, 2, None, "³καὶ"):
             # The printed verse 3 is part of this native verse, but not a lexical slot.
@@ -1825,6 +1829,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith("Νάγεβ"))
             and not (corpus == "lxx" and (book, chapter, number, surface) == ("Ezek", 21, 20, "δοῦ")
                      and source_text.endswith(" ²⁵"))
+            and not (corpus == "lxx" and (book, chapter, number, surface) == ("Ezek", 23, 2, "καὶ")
+                     and source_text.endswith(" 3"))
             and not (corpus == "lxx" and (book, chapter, number, surface) == ("Ezek", 20, 26, "με")
                      and source_text.endswith("διαπορεύεσθαί"))
             and not (corpus == "lxx" and (book, chapter, number, surface) == ("Ezek", 19, 14, "θρῆνον")

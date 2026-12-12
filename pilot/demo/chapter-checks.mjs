@@ -15735,6 +15735,44 @@ export function checkChapterRegressions({ verses, correspondence }) {
         for(let i=0;i<2;i++) assert.deepEqual(src.filter(t=>highlight(v,en[i].id).has(t.id)).map(t=>t.id),[src[i].id]);
     }
 
+    const ezek23=verses.find(v=>v.id==="mt/wlc/Ezek/23/1");
+    if (ezek23) {
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/23/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/23/${n}`);
+        const first=findMappingForMT(mt(3).id);
+        assert.equal(first.relation,"span");
+        assert.deepEqual(first.mt,[mt(2).id,mt(3).id]);
+        assert.deepEqual(first.lxx,[gr(2).id]);
+        assert.equal(gr(3),undefined);
+        assert.match(gr(2).source_text,/3καὶ/);
+        const marker=gr(2).source_tokens.find(w=>w.surface.trim()==="3");
+        assert.equal(marker.kind,"punctuation");
+        assert.deepEqual(marker.components,[]);
+        for (const [n,fragments,target] of [[5,["ἐπέ","θετο"],"attached"],[12,["ἐνδεδυ","κοτας"],"clothed"]]) {
+            const v=gr(n), t=v.layers.direct.tokens.find(q=>q.surface===target);
+            const active=highlight(v,t.id);
+            assert.ok(fragments.every(f=>active.has(v.source_tokens.find(w=>w.surface===f).components[0].id)));
+        }
+        assert.match(mt(7).layers.direct.text,/their idols/);
+        assert.match(gr(7).layers.direct.text,/her thoughts/);
+        assert.match(mt(24).layers.direct.text,/set judgment before them/);
+        assert.match(gr(25).layers.direct.text,/^And I will give judgment/);
+        assert.deepEqual(findMappingForMT(mt(25).id).lxx,[gr(24).id,gr(25).id]);
+        for (const [n,readings] of [[14,[["כשדיים","כַשְׂדִּ֔ים"]]],
+            [16,[["ותעגב","וַתַּעְגְּבָ֥ה"]]],[42,[["סובאים","סָבָאִ֖ים"]]],
+            [43,[["עת","עַתָּ֛ה"],["יזנה","יִזְנ֥וּ"]]]]) {
+            assert.deepEqual(mt(n).readings.map(r=>[r.ketiv.surface,r.qere.surface]),readings);
+        }
+        const v=gr(25), remnant=v.layers.direct.tokens.filter(t=>t.surface==="survivors");
+        const originals=v.source_tokens.filter(w=>w.surface==="καταλοίπους");
+        assert.equal(remnant.length,2);
+        assert.equal(originals.length,2);
+        for (let i=0;i<2;i++) {
+            const active=highlight(v,remnant[i].id);
+            assert.ok(active.has(originals[i].components[0].id));
+            assert.ok(!active.has(originals[1-i].components[0].id));
+        }
+    }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
