@@ -16027,6 +16027,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(mt(32).layers.direct.text,/song of love/);
         assert.match(gr(32).layers.direct.text,/stringed instrument/);
     }
+    if (verses.some(v=>v.id==="mt/wlc/Ezek/34/1")) {
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/34/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/34/${n}`);
+        assert.match(mt(3).layers.direct.text,/eat the fat/);
+        assert.match(gr(3).layers.direct.text,/consume the milk/);
+        assert.equal(findMappingForMT(mt(9).id).relation,"partial");
+        const v=gr(12);
+        assert.match(v.source_text,/^Xώσπερ .*διεσ πάρησαν/);
+        assert.match(v.layers.transliteration.text,/^hōsper /);
+        const word=v.layers.direct.tokens.find(t=>t.surface==="scattered"&&highlight(v,t.id).has(v.source_tokens.find(w=>w.surface==="διεσ").components[0].id));
+        assert.ok(word);
+        for (const s of ["διεσ","πάρησαν"])
+            assert.ok(highlight(v,word.id).has(v.source_tokens.find(w=>w.surface===s).components[0].id));
+        assert.match(mt(16).layers.direct.text,/destroy the fat one and the strong one/);
+        assert.match(gr(16).layers.direct.text,/guard the strong one/);
+        assert.match(mt(25).layers.direct.text,/covenant of peace with them/);
+        assert.match(gr(25).layers.direct.text,/covenant of peace with David/);
+        assert.match(mt(29).layers.direct.text,/a planting for renown/);
+        assert.match(gr(29).layers.direct.text,/a plant of peace/);
+        assert.match(mt(31).layers.direct.text,/You are humans/);
+        assert.doesNotMatch(gr(31).layers.direct.text,/humans/);
+    }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
