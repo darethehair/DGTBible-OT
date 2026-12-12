@@ -1,0 +1,1 @@
+First draft, not reviewed: Hebrew MT and Swete through 25:13 plus Hebrew-only 25:14. Next 25:15 / Swete 32:1; the cup passage will finish at Greek 32:24. Do not translate or map Elam records here. Resolve diagnostics, do separate linguistic review and all release checks. Chapter already announced; main at 24.
