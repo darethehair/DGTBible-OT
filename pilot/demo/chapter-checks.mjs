@@ -15135,6 +15135,36 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    const ezek2=verses.find(v=>v.id==="mt/wlc/Ezek/2/1");
+    if (ezek2) {
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/2/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/2/${n}`);
+        for (let n=1;n<=10;n++) {
+            const row=findMappingForMT(mt(n).id);
+            assert.deepEqual(row.lxx,[gr(n).id]);
+            if(n===1) assert.equal(row.relation,"partial");
+        }
+        const v=gr(1), mark=v.source_tokens.find(t=>t.surface===" (1)");
+        assert.ok(mark);
+        assert.deepEqual(mark.components,[]);
+        assert.match(v.source_text,/λαλοῦντος, \(1\) καὶ εἶπεν/);
+        assert.match(v.layers.direct.text,/I fall upon my face.*stand on your feet/);
+        assert.doesNotMatch(mt(1).layers.direct.text,/fall upon my face/);
+        assert.match(gr(2).layers.direct.text,/took me up and raised me/);
+        assert.match(mt(3).layers.direct.text,/the sons of Israel.*rebellious nations/);
+        assert.match(gr(3).layers.direct.text,/the house of Israel/);
+        assert.match(mt(6).layers.direct.text,/briars and thorns/);
+        assert.doesNotMatch(gr(6).layers.direct.text,/briars or thorns|briars and thorns/);
+        assert.match(mt(10).layers.direct.text,/laments and moaning and woe/);
+        assert.match(gr(10).layers.direct.text,/a lament and a song and woe/);
+        const he=mt(6), en=he.layers.direct.tokens.filter(t=>t.surface==="afraid");
+        const src=he.source_tokens.flatMap(t=>t.components).filter(c=>["תִּירָ֨א","תִּירָ֗א","תִּירָא֙"].includes(c.surface));
+        assert.equal(en.length,3);
+        assert.equal(src.length,3);
+        for (const [i,t] of en.entries())
+            assert.deepEqual(src.map(c=>highlight(he,t.id).has(c.id)),src.map((_,j)=>i===j));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

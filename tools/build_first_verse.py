@@ -1486,6 +1486,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             # Keep the printed marker in the native wrapper after the opening continuation.
             words.append((None, None, [(" ⁷", None, None)], None))
             chunk = "καὶ"
+        if (book, chapter, number, paragraph, chunk) == ("Ezek", 2, 1, None, "(1)"):
+            # Retain the unaligned printed (1) with its original intervening spaces.
+            words.append((None, None, [(" (1)", None, None)], None))
+            continue
         if (book, chapter, number, paragraph, chunk) == ("Ezek", 1, 2, None, "(3)καὶ"):
             # Preserve the printed native verse number and original adjacency outside the lexical word.
             words.append((None, None, [(" (3)", None, None)], None))

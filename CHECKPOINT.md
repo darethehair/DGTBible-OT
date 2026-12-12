@@ -3848,3 +3848,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Hebrew 1:14 has no native Swete counterpart. The ending of Hebrew 1:28 begins native Greek 2:1, so 1:28 is marked partial rather than making a new Greek verse or moving the text.
 - Preserved the WLC written/oral reading in 1:8 and the source-specific hand pronouns, feet, wheel imagery, and spirit phrasing. Tested both “fifth” occurrences independently in each witness.
 - Next unfinished translation: **Ezekiel 2:1**.
+
+### Ezekiel 2 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed ten Hebrew MT and ten native Swete records across ten correspondences. Native Swete 2:1 retains the vision’s conclusion before its printed (1); the command follows in the same native record. The corresponding Hebrew opening remains a partial match and the closing lines stay at Hebrew 1:28.
+- Preserved the independent lifting verbs, sons versus house of Israel, Hebrew briars and thorns, and the different wording about the scroll’s song or moaning. Verified all three Hebrew “afraid” links independently.
+- Next unfinished translation: **Ezekiel 3:1**.
