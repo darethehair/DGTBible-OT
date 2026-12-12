@@ -14191,6 +14191,50 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    const jer36 = verses.find(v => v.id === "mt/wlc/Jer/36/1");
+    if (jer36) {
+        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/36/${n}`);
+        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/43/${n}`);
+        for (let n = 1; n <= 32; n++) {
+            const row = findMappingForMT(mt(n).id);
+            assert.equal(row.relation,"equivalent");
+            assert.deepEqual(row.lxx,[gr(n).id]);
+        }
+        assert.match(mt(2).layers.direct.text,/concerning Israel/);
+        assert.match(gr(2).layers.direct.text,/concerning Jerusalem/);
+        assert.match(mt(9).layers.direct.text,/fifth year.*ninth month/);
+        assert.match(gr(9).layers.direct.text,/eighth year.*ninth month/);
+        assert.match(mt(17).layers.direct.text,/How did you write/);
+        assert.match(gr(17).layers.direct.text,/Where did you write/);
+        assert.ok(gr(17).source_tokens.some(t => t.surface === "ἠρώτησαν"));
+        for (const word of ["Εἰσπορευόμενος","εἰσπορεύσεται"]) {
+            assert.ok(gr(29).source_tokens.some(t => t.surface === word));
+        }
+        assert.match(mt(25).layers.direct.text,/not to burn/);
+        assert.match(gr(25).layers.direct.text,/suggested burning up/);
+        assert.match(mt(26).layers.direct.text,/Yahweh hid them/);
+        assert.match(gr(26).layers.direct.text,/they were hidden/);
+        assert.match(mt(32).layers.direct.text,/Jeremiah took another scroll/);
+        assert.match(gr(32).layers.direct.text,/Baruch took another sheet/);
+        for (const [verse,form,word] of [
+            [mt(23),"אש","fire"],[mt(23),"אח","brazier"],
+            [gr(23),"πυρ","fire"],[gr(23),"εσχαρας","brazier"],
+            [gr(6),"αναγνωση","read"],
+        ]) {
+            const normalize = s => s.normalize("NFD").replace(/\p{M}/gu,"");
+            const src = verse.source_tokens.flatMap(t => t.components)
+                .filter(c => normalize(c.surface) === form);
+            const en = verse.layers.direct.tokens.filter(t => t.surface === word);
+            assert.equal(src.length,2);
+            assert.equal(en.length,2);
+            for (const [i,token] of en.entries()) {
+                const active = highlight(verse,token.id);
+                assert.ok(active.has(src[i].id));
+                assert.ok(!active.has(src[1-i].id));
+            }
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

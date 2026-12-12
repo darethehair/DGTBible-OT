@@ -1051,6 +1051,18 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         text, count = re.subn(split, word, text)
         if count != 1:
             raise ValueError(f"Unexpected Swete Jeremiah 41:{number} lexical boundary")
+    if (book, chapter, number, paragraph) == ("Jer", 43, 17, None):
+        # The line break falls within the single reporting verb.
+        text, count = re.subn(r"(?<!\S)ἠρώ\s+τησαν(?!\w)", "ἠρώτησαν", text)
+        if count != 1:
+            raise ValueError("Unexpected Swete Jeremiah 43:17 divided verb")
+    if (book, chapter, number, paragraph) == ("Jer", 43, 29, None):
+        # The pinned transcription separates the same prefix from both forms.
+        for split, word in (("Εἰσ πορευόμενος", "Εἰσπορευόμενος"),
+                            ("εἰσ πορεύσεται", "εἰσπορεύσεται")):
+            if text.count(split) != 1:
+                raise ValueError("Unexpected Swete Jeremiah 43:29 divided compound")
+            text = text.replace(split, word)
     if (book, chapter, number, paragraph) == ("Jer", 4, 23, None):
         if text.split()[:2] != ["Ἐ", "ἔβλεψα"]:
             raise ValueError("Unexpected Swete Jeremiah 4:23 isolated editorial letter")
