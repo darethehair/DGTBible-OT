@@ -14235,6 +14235,45 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    const jer37 = verses.find(v => v.id === "mt/wlc/Jer/37/1");
+    if (jer37) {
+        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/37/${n}`);
+        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/44/${n}`);
+        for (let n = 1; n <= 21; n++) {
+            const row = findMappingForMT(mt(n).id);
+            assert.equal(row.relation,"equivalent");
+            assert.deepEqual(row.lxx,[gr(n).id]);
+        }
+        assert.equal(mt(4).readings[0].ketiv.upstream_id,"242Kx");
+        assert.equal(mt(4).readings[0].qere.upstream_id,"24fJr");
+        assert.equal(mt(19).readings[0].ketiv.upstream_id,"24EvC");
+        assert.equal(mt(19).readings[0].qere.upstream_id,"24sQJ");
+        assert.match(mt(1).layers.direct.text,/in place of Coniah/);
+        assert.match(gr(1).layers.direct.text,/instead of Joakim/);
+        assert.match(mt(5).layers.direct.text,/withdrew from Jerusalem/);
+        assert.match(gr(5).layers.direct.text,/went up against Jerusalem/);
+        assert.match(gr(11).layers.direct.text,/went up away from Jerusalem/);
+        assert.match(mt(12).layers.direct.text,/to take a share/);
+        assert.match(gr(12).layers.direct.text,/to buy/);
+        assert.match(mt(20).layers.direct.text,/do not send me back/);
+        assert.match(gr(20).layers.direct.text,/why do you send me back/);
+        assert.match(gr(21).layers.direct.text,/house of detention.*court of the guard/);
+        const verse = mt(21);
+        const normalize = s => s.normalize("NFD").replace(/\p{M}/gu,"");
+        for (const [form,word] of [["חצר","court"],["מטרה","guard"]]) {
+            const src = verse.source_tokens.flatMap(t => t.components)
+                .filter(c => normalize(c.surface) === form);
+            const en = verse.layers.direct.tokens.filter(t => t.surface === word);
+            assert.equal(src.length,2);
+            assert.equal(en.length,2);
+            for (const [i,token] of en.entries()) {
+                const active = highlight(verse,token.id);
+                assert.ok(active.has(src[i].id));
+                assert.ok(!active.has(src[1-i].id));
+            }
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
