@@ -3723,3 +3723,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Preserved Shiloh and a grain offering versus Salem and manna, the different weeping subjects, and the separate Hebrew taking-captive occurrences. Kept both WLC readings at 41:17 and the distinct Greek place name.
 - Preserved the exact Greek continuation label 48:11s and the trailing nonlexical mark at 48:15 without giving either an English word.
 - Next unfinished translation: **Jeremiah 42:1**.
+
+### Jeremiah 42 integrated
+
+- Independently translated, occurrence-aligned and linguistically reviewed 22 Hebrew MT and 22 native Swete records (49:1–22), across 20 correspondences. The 1–2 and 19–20 spans retain the native divisions and the different continuation clauses. The truncated Greek 49:19 word remains as pinned.
+- Preserved WLC written/oral forms at 42:6 and 20; verified separate links for the two occurrences of “voice” in both sources at verse 6.
+- Kept the separate names, the distinct verb of relenting or rest, the subject of the promise of mercy, the different lists of consequences, and the Hebrew plague not named in Swete's warnings.
+- Next unfinished translation: **Jeremiah 43:1**.
