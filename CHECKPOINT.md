@@ -3606,3 +3606,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately translated, occurrence-aligned and linguistically reviewed 10 Hebrew and 10 native Swete records across 10 correspondences. Preserved the Hebrew written/oral reading in 24:9.
 - Kept both baskets and their repeated fig qualities distinct, as well as the two promises for good in Swete 24:6. Notes distinguish the lists of exiles, horror from scattering, the judgments and the Hebrew reference to the ancestors.
 - Next unfinished translation: **Jeremiah 25:1**.
+
+### Jeremiah 25 integrated
+
+- Separately translated, occurrence-aligned and linguistically reviewed 38 Hebrew and 37 native Swete records across 36 correspondences. Native Swete 25:1–13 corresponds to the chapter’s opening; Hebrew 25:14 is unmatched. The cup passage in Hebrew 25:15–38 is native Swete 32:1–24. The two spans preserve displaced wording without duplicating records.
+- Reserved native Swete 25:14–19 and 26:1 for the Elam passage associated with Hebrew 49. Preserved both Hebrew written/oral readings, the exact Swete superscript, separate sound links, and differences including millstones versus perfume and wrath wine versus undiluted wine.
+- Next unfinished translation: **Jeremiah 26:1**.

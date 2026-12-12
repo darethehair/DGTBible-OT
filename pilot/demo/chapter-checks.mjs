@@ -13776,6 +13776,42 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(gr(10).layers.direct.text,/ancestors/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Jer/25/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/25/"+n);
+        const gr=(c,n)=>verses.find(v=>v.id==="lxx/swete/Jer/"+c+"/"+n);
+        for (let n=1;n<=38;n++) {
+            const row=findMappingForMT(mt(n).id);
+            if (n===14) {
+                assert.equal(row.relation,"unmatched");
+                assert.deepEqual(row.lxx,[]);
+            } else if ([19,20,30,31].includes(n)) {
+                const start=n<25?19:30;
+                assert.equal(row.relation,"span");
+                assert.deepEqual(row.mt,[mt(start).id,mt(start+1).id]);
+                assert.deepEqual(row.lxx,[gr(32,start-14).id,gr(32,start-13).id]);
+            } else assert.deepEqual(row.lxx,[n<=13?gr(25,n).id:gr(32,n-14).id]);
+        }
+        assert.equal(gr(25,14),undefined);
+        assert.deepEqual(mt(7).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["24L7y","24nu8"]]);
+        assert.deepEqual(mt(13).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["24oD3","24FpP"]]);
+        assert.ok(gr(25,1).source_tokens.some(t=>t.surface==="¹Ἰούδα"));
+        assert.match(mt(10).layers.direct.text,/sound of millstones/);
+        assert.match(gr(25,10).layers.direct.text,/scent of perfumed oil/);
+        assert.match(mt(15).layers.direct.text,/wine of wrath/);
+        assert.match(gr(32,1).layers.direct.text,/undiluted wine/);
+        assert.match(gr(32,2).layers.direct.text,/vomit/);
+        for (const [v,stem,count] of [[mt(10),"קול",5],[gr(25,10),"φωνην",4]]) {
+            const src=v.source_tokens.flatMap(t=>t.components).filter(c=>c.surface.normalize("NFD").replace(/\p{M}/gu,"")===stem);
+            const en=v.layers.direct.tokens.filter(t=>t.surface==="sound");
+            assert.equal(src.length,count);
+            assert.equal(en.length,count);
+            for (const [i,w] of en.entries()) {
+                const active=highlight(v,w.id);
+                for (const [j,c] of src.entries()) assert.equal(active.has(c.id),i===j);
+            }
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
