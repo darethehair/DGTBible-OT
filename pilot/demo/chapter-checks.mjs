@@ -15911,6 +15911,26 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(mt(26).layers.direct.text,/in safety/);
         assert.match(v.layers.direct.text,/God of their fathers/);
     }
+    if (verses.some(v=>v.id==="mt/wlc/Ezek/29/1")) {
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/29/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/29/${n}`);
+        assert.match(mt(1).layers.direct.text,/tenth year.*twelfth day/);
+        assert.match(gr(1).layers.direct.text,/twelfth year.*first day/);
+        assert.match(mt(3).layers.direct.text,/I made myself/);
+        assert.match(gr(3).layers.direct.text,/I made them/);
+        assert.match(mt(4).layers.direct.text,/scales/);
+        assert.match(gr(4).layers.direct.text,/wings/);
+        for (const [n,written,oral] of [[4,"חחיים","חַחִים֙"],[7,"בכפך","בַכַּף֙"]])
+            assert.deepEqual(mt(n).readings.map(r=>[r.ketiv.surface,r.qere.surface]),[[written,oral]]);
+        assert.match(mt(7).layers.direct.text,/stiffened/);
+        assert.match(gr(7).layers.direct.text,/you broke/);
+        const v=gr(18), son=v.layers.direct.tokens.find(t=>t.surface==="Son");
+        assert.match(v.source_text,/^Υἱ ἱὲ/);
+        for (const fragment of ["Υἱ","ἱὲ"])
+            assert.ok(highlight(v,son.id).has(v.source_tokens.find(w=>w.surface===fragment).components[0].id));
+        assert.match(mt(21).layers.direct.text,/I will make a horn sprout/);
+        assert.match(gr(21).layers.direct.text,/a horn will spring up/);
+    }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
