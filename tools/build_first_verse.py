@@ -84,6 +84,14 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                         or element.text != "אֹ֖רֶ"):
                     raise ValueError("Unexpected WLC Isaiah 44:14 small-letter markup")
                 parts = "".join(element.itertext()).split("/")
+            elif (book, chapter, number, element.get("id")) == ("Jer", 39, 13, "24T8V"):
+                children = list(element)
+                if (len(children) != 1 or not children[0].tag.endswith("}seg")
+                        or children[0].attrib != {"type": "x-small"}
+                        or children[0].text != "ן֙" or (children[0].tail or "").strip()
+                        or element.text != "וּ/נְבֽוּשַׁזְבָּ"):
+                    raise ValueError("Unexpected WLC Jeremiah 39:13 small-letter markup")
+                parts = "".join(element.itertext()).split("/")
             elif (book, chapter, number, element.get("id")) == ("Ps", 80, 14, "193SD"):
                 children = list(element)
                 if (len(children) != 1 or not children[0].tag.endswith("}seg")
@@ -354,10 +362,10 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                   (5, "Q", "Marks a place where we agree with BHQ against BHS in reading L."),
               }):
             continue  # Exact OSHB WLC editorial annotation, not running text.
-        elif ((book, chapter, number) == ("Isa", 44, 14) and element.tag.endswith("}note")
+        elif ((book, chapter, number) in {("Isa", 44, 14), ("Jer", 39, 13)} and element.tag.endswith("}note")
               and element.attrib == {"n": "6"} and not list(element)
               and (element.text or "").strip() == "Small letter(s). Shown as small letters without a superscript note number."):
-            continue  # WLC typography note; retain the letter in word 234cG.
+            continue  # WLC typography note; retain the marked letter in its running word.
         elif (book, chapter) == ("Isa", 9) and element.tag.endswith("}note") and not list(element) and (
                 (number == 5 and element.attrib == {"type": "exegesis"}
                  and (element.text or "").strip() == "A single word in the text has been divided for exegesis.")
@@ -2068,11 +2076,13 @@ def import_mt_readings(cache, book, chapter, number):
             elif original.get("id") != ketiv_ids[1]:
                 raise ValueError("Unexpected additional WLC 2 Chronicles 34:6 ketiv")
             continue
-        elif (book, chapter, number, original.get("id")) == ("Jer", 38, 16, "24Xr8"):
-            # This pinned object marker is written but has an explicitly empty oral reading.
+        elif (book, chapter, number, original.get("id")) in {
+                ("Jer", 38, 16, "24Xr8"), ("Jer", 39, 12, "249iA")}:
+            # These pinned forms are written but have an explicitly empty oral reading.
             oral = note.find("./{*}rdg[@type='x-qere']") if note is not None else None
-            if original.text != "את" or oral is None or len(oral) or (oral.text or "").strip():
-                raise ValueError("Unexpected WLC Jeremiah 38:16 written-only object marker")
+            expected = {"24Xr8": "את", "249iA": "אם"}[original.get("id")]
+            if original.text != expected or oral is None or len(oral) or (oral.text or "").strip():
+                raise ValueError(f"Unexpected WLC Jeremiah {chapter}:{number} written-only form")
             readings.append(dict(display="ketiv", ketiv=reading_form(original), qere=None))
             continue
         elif note is None:

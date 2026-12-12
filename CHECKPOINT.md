@@ -3702,3 +3702,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Kept the paired MT written/oral forms at 38:2 and 11, and the explicitly written-only object marker at 38:16. The reader labels the oral omission without adding a spoken word or English gloss to that occurrence.
 - Preserved the different rags and ropes instructions, the second-person versus passive burning of the city, and the reversed/repeated directions of the two speech questions. Both Greek occurrences in 45:25 are independently linked and tested.
 - Next unfinished translation: **Jeremiah 39:1**.
+
+### Jeremiah 39 integrated
+
+- Independently translated, occurrence-aligned and linguistically reviewed all 18 Hebrew MT and 8 native Swete records, across 18 correspondences. Native Swete 46:1–3 and 46:14–18 remain in sequence; MT 39:4–13 is unmatched rather than assigned fabricated Greek verses.
+- Preserved the ninth year/tenth month versus ninth month contrast, the two Hebrew Nergal-sharezer occurrences, the separate Greek names, and the differing wording of Jeremiah’s release and Ebed-melech’s rescue.
+- Kept the written-only form at 39:12 and the paired written/oral forms at 39:16. Retained the small final nun in Nebushazban at 39:13, excluding only the exact pinned typographic annotation.
+- Next unfinished translation: **Jeremiah 40:1**.
