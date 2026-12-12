@@ -3612,3 +3612,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately translated, occurrence-aligned and linguistically reviewed 38 Hebrew and 37 native Swete records across 36 correspondences. Native Swete 25:1–13 corresponds to the chapter’s opening; Hebrew 25:14 is unmatched. The cup passage in Hebrew 25:15–38 is native Swete 32:1–24. The two spans preserve displaced wording without duplicating records.
 - Reserved native Swete 25:14–19 and 26:1 for the Elam passage associated with Hebrew 49. Preserved both Hebrew written/oral readings, the exact Swete superscript, separate sound links, and differences including millstones versus perfume and wrath wine versus undiluted wine.
 - Next unfinished translation: **Jeremiah 26:1**.
+
+### Jeremiah 26 integrated
+
+- Separately translated, occurrence-aligned and linguistically reviewed 24 Hebrew and 24 native Swete records across 24 correspondences. The trial is native Swete Jeremiah 33:1–24; both editions’ original labels remain distinct.
+- Preserved both Hebrew written/oral readings, the exact unusual Greek form in the hearing formula, and separate occurrences of the giving/making verbs. Notes distinguish the prophets from the false prophets, the shape of Jerusalem’s ruin, and the details of Uriah’s arrest.
+- Next unfinished translation: **Jeremiah 27:1**.

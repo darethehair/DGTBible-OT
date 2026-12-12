@@ -13812,6 +13812,31 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Jer/26/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/26/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/33/"+n);
+        for (let n=1;n<=24;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.deepEqual(mt(6).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["24PyF","24h7X"]]);
+        assert.deepEqual(mt(18).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["24fjn","24CTb"]]);
+        assert.match(mt(8).layers.direct.text,/the priests and the prophets/);
+        assert.match(gr(8).layers.direct.text,/the priests and the false prophets/);
+        assert.ok(gr(11).source_tokens.some(t=>t.surface==="ὑσὶν"));
+        assert.match(mt(18).layers.direct.text,/heaps of rubble/);
+        assert.match(gr(18).layers.direct.text,/untrodden place/);
+        assert.match(mt(22).layers.direct.text,/Elnathan/);
+        assert.doesNotMatch(gr(22).layers.direct.text,/Elnathan/);
+        for (const [v,pattern,word] of [[mt(6),/^(נתתי|אתן)$/u,"make"],[gr(6),/^δωσω$/u,"will"]]) {
+            const src=v.source_tokens.flatMap(t=>t.components).filter(c=>pattern.test(c.surface.normalize("NFD").replace(/\p{M}/gu,"")));
+            const en=v.layers.direct.tokens.filter(t=>t.surface===word);
+            assert.equal(src.length,2);
+            assert.equal(en.length,2);
+            for (const [i,w] of en.entries()) {
+                const active=highlight(v,w.id);
+                for (const [j,c] of src.entries()) assert.equal(active.has(c.id),i===j);
+            }
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
