@@ -15086,6 +15086,55 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.deepEqual(words.map(c=>highlight(v,t.id).has(c.id)),words.map((_,j)=>i===j));
     }
 
+    const ezek1=verses.find(v=>v.id==="mt/wlc/Ezek/1/1");
+    if (ezek1) {
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/1/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/1/${n}`);
+        assert.equal(verses.filter(v=>v.id.startsWith("lxx/swete/Ezek/1/")).length,27);
+        for (let n=1;n<=28;n++) {
+            const row=findMappingForMT(mt(n).id);
+            if (n===2||n===3) {
+                assert.equal(row.relation,"span");
+                assert.deepEqual(row.mt,[mt(2).id,mt(3).id]);
+                assert.deepEqual(row.lxx,[gr(2).id,gr(3).id]);
+            } else if (n===14) {
+                assert.equal(row.relation,"unmatched");
+                assert.deepEqual(row.lxx,[]);
+                assert.equal(gr(n),undefined);
+            } else {
+                assert.deepEqual(row.lxx,[gr(n).id]);
+                if (n===28) assert.equal(row.relation,"partial");
+            }
+        }
+        const markerVerse=gr(2);
+        const i=markerVerse.source_tokens.findIndex(t=>t.surface.endsWith("(3)"));
+        assert.ok(i>=0);
+        const mark=markerVerse.source_tokens[i], next=markerVerse.source_tokens[i+1];
+        assert.deepEqual(mark.components,[]);
+        assert.equal(mark.kind,"punctuation");
+        assert.equal(next.surface,"καὶ");
+        assert.equal(mark.end,next.start);
+        assert.match(markerVerse.source_text,/\(3\)καὶ/);
+        assert.match(mt(3).layers.direct.text,/upon him there/);
+        assert.match(gr(3).layers.direct.text,/upon me/);
+        assert.deepEqual(mt(8).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["26PzC","26NPq"]]);
+        assert.match(mt(7).layers.direct.text,/sole of the foot of a calf/);
+        assert.match(gr(7).layers.direct.text,/feet were winged/);
+        assert.match(mt(20).layers.direct.text,/spirit of the living creature/);
+        assert.match(gr(20).layers.direct.text,/Wherever the cloud was/);
+        assert.match(gr(20).layers.direct.text,/spirit of life/);
+        assert.match(mt(28).layers.direct.text,/I fell upon my face/);
+        assert.doesNotMatch(gr(28).layers.direct.text,/fell upon my face/);
+        for (const [v,forms] of [[mt(2),["חֲמִשָּׁ֖ה","חֲמִישִׁ֔ית"]],[gr(2),["πέμπτῃ","πέμπτον"]]]) {
+            const src=v.source_tokens.flatMap(t=>t.components).filter(c=>forms.includes(c.surface));
+            const en=v.layers.direct.tokens.filter(t=>t.surface==="fifth");
+            assert.equal(src.length,2);
+            assert.equal(en.length,2);
+            for (const [j,t] of en.entries())
+                assert.deepEqual(src.map(c=>highlight(v,t.id).has(c.id)),src.map((_,k)=>j===k));
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
