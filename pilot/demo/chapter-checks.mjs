@@ -14325,6 +14325,47 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    const jer39 = verses.find(v => v.id === "mt/wlc/Jer/39/1");
+    if (jer39) {
+        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/39/${n}`);
+        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/46/${n}`);
+        for (let n = 1; n <= 18; n++) {
+            const row = findMappingForMT(mt(n).id);
+            if (n >= 4 && n <= 13) {
+                assert.equal(row.relation,"unmatched");
+                assert.deepEqual(row.lxx,[]);
+                assert.equal(gr(n),undefined);
+            } else {
+                assert.equal(row.relation,"equivalent");
+                assert.deepEqual(row.lxx,[gr(n).id]);
+            }
+        }
+        assert.equal(mt(12).readings[0].ketiv.upstream_id,"249iA");
+        assert.equal(mt(12).readings[0].qere,null);
+        assert.equal(mt(16).readings[0].ketiv.upstream_id,"24LMb");
+        assert.equal(mt(16).readings[0].qere.upstream_id,"24tzm");
+        const small = mt(13).source_tokens.find(t => t.upstream_id === "24T8V");
+        assert.match(small.surface,/ן֙$/u);
+        assert.match(mt(1).layers.direct.text,/ninth year.*tenth month/);
+        assert.match(gr(1).layers.direct.text,/ninth month/);
+        assert.doesNotMatch(gr(1).layers.direct.text,/ninth year/);
+        assert.match(mt(14).layers.direct.text,/to the house/);
+        assert.doesNotMatch(gr(14).layers.direct.text,/to the house/);
+        assert.match(mt(18).layers.direct.text,/as plunder/);
+        assert.match(gr(18).layers.direct.text,/as a gain/);
+        const verse = mt(3);
+        const src = verse.source_tokens.flatMap(t => t.components)
+            .filter(c=>c.surface.normalize("NFD").replace(/\p{M}/gu,"")==="נרגל");
+        const en = verse.layers.direct.tokens.filter(t=>t.surface==="Nergal-sharezer");
+        assert.equal(src.length,2);
+        assert.equal(en.length,2);
+        for (const [i,token] of en.entries()) {
+            const active = highlight(verse,token.id);
+            assert.ok(active.has(src[i].id));
+            assert.ok(!active.has(src[1-i].id));
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
