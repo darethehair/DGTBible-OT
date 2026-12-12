@@ -328,3 +328,7 @@ In Jeremiah 6:29 the WLC written word `מ/אשת/ם` (24qeA) has two oral words 
 ## Lamentations source lock
 
 The [OSHB WLC Lamentations](https://github.com/openscriptures/morphhb/blob/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Lam.xml) is Git blob `c971eb03fbe9562c19e206e013bf657cfba948e8`, public-domain Hebrew with CC BY 4.0 annotations. The [First1KGreek Swete Lamentations](https://github.com/OpenGreekAndLatin/First1KGreek/blob/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg051/tlg0527.tlg051.1st1K-grc1.xml) is Git blob `e2c02ab1441d7890b28053d6144edf43d2abced2`, 1905 volume III, with CC BY-SA 4.0 transcription. SHA-256 pins are recorded in the manifest. The Greek prologue before native 1:1 is independent of the Hebrew acrostic opening. Preserve it separately and do not silently assign it a verse label.
+
+## Ezekiel source lock
+
+The [OSHB WLC Ezekiel](https://github.com/openscriptures/morphhb/blob/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Ezek.xml) is Git blob `2b9cdaab9f434201f69d5a0d747d8a567f4b9432`, public-domain Hebrew with CC BY 4.0 annotations. The [First1KGreek Swete Ezekiel](https://github.com/OpenGreekAndLatin/First1KGreek/blob/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg053/tlg0527.tlg053.1st1K-grc1.xml) is Git blob `a2b50dcb20a314663c8020a29838434f12c3f6a6`, 1905 volume III, with CC BY-SA 4.0 transcription. SHA-256 pins are recorded in the manifest. Retain the independent native verse numbers.

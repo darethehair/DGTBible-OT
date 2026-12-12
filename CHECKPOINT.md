@@ -3841,3 +3841,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Whole-book coverage: five chapters, 154 Hebrew WLC records and 150 native Swete records. The boundary gate checks each native record against the pinned inventory and ensures each is mapped exactly once, including the Hebrew-only verses, shifted spans, and unnumbered Greek prologue retained in a study note.
 - Next unfinished translation: **Ezekiel 1:1**.
+
+### Ezekiel 1 integrated
+
+- Pinned OSHB WLC and Swete independently and translated, aligned and separately reviewed 28 Hebrew MT and 27 native Swete records across 27 correspondences. The shared 1:2–3 correspondence preserves the printed (3) within Swete 1:2, separated from its word but with original adjacency.
+- Hebrew 1:14 has no native Swete counterpart. The ending of Hebrew 1:28 begins native Greek 2:1, so 1:28 is marked partial rather than making a new Greek verse or moving the text.
+- Preserved the WLC written/oral reading in 1:8 and the source-specific hand pronouns, feet, wheel imagery, and spirit phrasing. Tested both “fifth” occurrences independently in each witness.
+- Next unfinished translation: **Ezekiel 2:1**.
