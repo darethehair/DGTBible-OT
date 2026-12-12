@@ -3632,3 +3632,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Preserved WLC’s written and oral fourth-year reading, Swete’s explicit “false prophet,” the reversed order of people and priests in the reply, and independent singular/plural yoke details. The two occurrences of “collars” in Greek 35:13 are independently linked.
 - Preserved the change of subject in the iron-bar reply (Hebrew “you shall make,” Greek “I will make”) and the explicitly Hebrew reason for Hananiah’s death. Swete’s ending gives the month without repeating the year and name.
 - Next unfinished translation: **Jeremiah 29:1**.
+
+### Jeremiah 29 integrated
+
+- Separately translated, occurrence-aligned and linguistically reviewed 32 Hebrew and 27 native Swete records across 32 correspondences. Hebrew 29:16–20 have no equivalent numbered Swete text; native Greek 36:15 is followed by 36:21.
+- Preserved Hebrew “city” versus Greek “land” at 29:7 / 36:7, the plural Greek object of prayer, and separate links for all three Greek peace occurrences. Kept Hebrew “a future and a hope” and the fuller restoration account distinct from Greek 36:11 and 36:14.
+- Preserved the WLC alternatives at 29:14, 18 and 23, including the joined written reading at 29:23 and its single oral counterpart. Kept the separate Hebrew and Greek accounts of Shemaiah’s letter and the exact anomalous Swete spellings in the running source.
+- Next unfinished translation: **Jeremiah 30:1**.
