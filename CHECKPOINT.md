@@ -3744,3 +3744,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Preserved the different places, the plague present in Hebrew but not the matching Greek list, the cake-shaping clause and divergent addressees and verb forms in the vows passage.
 - Tested three separate Hebrew vow occurrences and two separate Greek occurrences at verse 25. Kept the shorter Greek sign in verse 29, distinct enemy number in verse 30 and all contextual renderings of pinned Greek spellings.
 - Next unfinished translation: **Jeremiah 45:1**.
+
+### Jeremiah 45 integrated
+
+- Independently translated, occurrence-aligned and linguistically reviewed five Hebrew MT and five native Swete records (51:31–35), across five correspondences.
+- Preserved the form of the Greek heading, including anomalous pinned spellings and the dative son/name phrase; checked the separate “Alas” links in 51:33.
+- Kept the Hebrew weariness versus Greek sleeping, the Hebrew whole-land clause, and Baruch's life as plunder versus a gain.
+- Next unfinished translation: **Jeremiah 46:1**.
