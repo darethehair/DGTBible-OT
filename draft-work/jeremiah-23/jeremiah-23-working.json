@@ -1,0 +1,1701 @@
+{
+  "1": {
+    "mt": {
+      "literal": "woe|shepherds|destroying|and|scattering|[marks the object]|the flock of|pasture of|my|declaration of|Yahweh",
+      "direct": "1:Woe|+:to~English supplies the target of woe|2:the shepherds|3:destroying|4:and|5:scattering|7:the flock of|9:my|8:pasture|,|10:declares|11:Yahweh|.",
+      "omit": {
+        "6": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "hôy|rōʿîm|UNREVIEWED|û|UNREVIEWED|ʾeṯ|ṣōʾn|UNREVIEWED|y|nəʾum|YHWH"
+    },
+    "lxx": {
+      "literal": "woe|shepherds|the ones|destroying|and|scattering|the|sheep|of the|pasture|of them",
+      "direct": "1:Woe|+:to~English supplies the target of woe|2:the shepherds|3:who|4:destroy|5:and|6:scatter|7:the|8:sheep|11:of their|10:pasture|.",
+      "omit": {
+        "9": "English possessive replaces article"
+      },
+      "transliteration": "Ō|poimenes|hoi|apollyontes|kai|diaskorpizontes|ta|probata|tēs|nomēs|autōn",
+      "morphology": [
+        [
+          "ὦ",
+          "PARTICLE"
+        ],
+        [
+          "ποιμήν",
+          "N-NPM"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ἀπόλλυμι",
+          "V-PAP-NPM"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "διασκορπίζω",
+          "V-PAP-NPM"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "πρόβατον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "νομή",
+          "N-GSF"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ]
+      ],
+      "notes": [
+        "Hebrew says “my pasture” and closes with the speech formula; Swete says “their pasture.”"
+      ],
+      "source_ref": [
+        23,
+        1,
+        null
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "to|thus|thus|says|Yahweh|God of|Israel|against|the|shepherds|the ones|shepherding|[marks the object]|people of|my|you|you scattered|[marks the object]|flock of|my|and|you drove away|them|and|not|you attended to|[marks the object]|them|look|I|attend to|upon|you|[marks the object]|evil of|deeds of|your|declaration of|Yahweh",
+      "direct": "1,2:Therefore|3:thus|4:says|5:Yahweh|,|6:the God of|7:Israel|,|8:against|9:the|10:shepherds|11:who|12:shepherd|15:my|14:people|:|16:You|17:have scattered|20:my|19:flock|21:and|22:you drove away|23:them|24:and|26:did|25:not|26:attend to|28:them|.|29:Look|,|30:I|+:am~English auxiliary|31:attending to|35:the evil of|37:your|36:deeds|32:on|33:you|,|38:declares|39:Yahweh|.",
+      "omit": {
+        "13": "Direct-object marker not separately expressed in English",
+        "18": "Direct-object marker not separately expressed in English",
+        "27": "Direct-object marker not separately expressed in English",
+        "34": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "lā|ḵēn|kōh|ʾāmar|YHWH|ʾĕlōhê|yiśrāʾēl|ʿal|hā|rōʿîm|hā|rōʿîm|ʾeṯ|ʿammî|y|ʾattem|UNREVIEWED|ʾeṯ|ṣōʾnî|y|wa|UNREVIEWED|m|wə|lōʾ|p̄əqaḏtem|ʾōṯā|m|hin|nî|UNREVIEWED|ʿălê|ḵem|ʾeṯ|rōʿa|maʿaləlê|ḵem|nəʾum|YHWH",
+      "notes": [
+        "The same Hebrew verb refers to the shepherds not attending to the flock and Yahweh attending to their evil; the repeated verb is retained."
+      ]
+    },
+    "lxx": {
+      "literal": "on account of|this|these things|says|the Lord|against|those|shepherding|the|people|of me|you|you scattered|the|sheep|of me|and|you drove away|them|and|not|you visited|them|look|I|am exacting justice|upon|you|according to|the|evil|practices|of you",
+      "direct": "1,2:Therefore|3:thus|4:says|5:the Lord|6:against|7:those|8:shepherding|11:my|10:people|:|12:You|13:have scattered|16:my|15:sheep|17:and|18:you drove away|19:them|20:and|22:did|21:not|22:look after|23:them|.|24:Look|,|25:I|26:am exacting justice|27:upon|28:you|29:according to|33:your|31:evil|32:practices|.",
+      "omit": {
+        "9": "English possessives replace articles",
+        "14": "English possessives replace articles",
+        "30": "English possessives replace articles"
+      },
+      "transliteration": "dia|touto|tade|legei|Kyrios|epi|tous|poimainontas|ton|laon|mou|Hymeis|dieskorpisate|ta|probata|mou|kai|exōsate|auta|kai|ouk|epeskepsasthe|auta|idou|egō|ekdikō|ephʼ|hymas|kata|ta|ponēra|epitēdeumata|hymōn",
+      "morphology": [
+        [
+          "διά",
+          "PREP"
+        ],
+        [
+          "οὗτος",
+          "DEM.ACC.SG.N"
+        ],
+        [
+          "ὅδε",
+          "DEM.ACC.PL.N"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "ποιμαίνω",
+          "V-PAP-APM"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "λαός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.NOM.PL.2"
+        ],
+        [
+          "διασκορπίζω",
+          "V-AAI-2P"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "πρόβατον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐξωθέω",
+          "V-AAI-2P"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἐπισκέπτομαι",
+          "V-AMI-2P"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.N"
+        ],
+        [
+          "ἰδού",
+          "PRT"
+        ],
+        [
+          "ἐγώ",
+          "PRON.NOM.SG.1"
+        ],
+        [
+          "ἐκδικέω",
+          "V-PAI-1S"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.ACC.PL.2"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "πονηρός",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "ἐπιτήδευμα",
+          "N-APN"
+        ],
+        [
+          "ὑμεῖς",
+          "PRON.GEN.PL.2"
+        ]
+      ],
+      "source_ref": [
+        23,
+        2,
+        null
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "and|I|will gather|[marks the object]|remnant of|flock of|my|from|all|the|lands|where|I drove|[marks the object]|them|there|and|I will bring back|[marks the object]|them|to|pastures of|their|and|they will be fruitful|and|they will multiply",
+      "direct": "1:And|2:I|3:will gather|5:the remnant of|7:my|6:flock|8:from|9:all|10:the|11:lands|12:where|13:I drove|15:them|,|17:and|18:I will bring|20:them|18:back|21:to|23:their|22:pastures|24:and|25:they will be fruitful|26:and|27:they will multiply|.",
+      "omit": {
+        "16": "English relative absorbs resumptive adverb",
+        "4": "Direct-object marker not separately expressed in English",
+        "14": "Direct-object marker not separately expressed in English",
+        "19": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "wa|ʾănî|UNREVIEWED|ʾeṯ|šəʾērîṯ|ṣōʾnî|y|mi|kol|hā|ʾărāṣôṯ|ʾăšer|UNREVIEWED|ʾōṯā|m|šām|wa|hăšiḇōṯî|ʾeṯ|hen|ʿal|UNREVIEWED|hen|û|p̄ārû|wə|rāḇû"
+    },
+    "lxx": {
+      "literal": "and|I|will welcome in|the|remnants|of the|people|of me|over|all|the|land|where|I drove away|them|there|and|I will establish|them|into|the|pasture|of them|and|they will increase|and|they will multiply",
+      "direct": "1:And|2:I|3:will welcome in|4:the|5:remnants|8:of my|7:people|9:throughout|10:all|11:the|12:land|13:where|14:I drove away|15:them|,|17:and|18:I will establish|19:them|20:in|23:their|22:pasture|24:and|25:they will increase|26:and|27:they will multiply|.",
+      "omit": {
+        "6": "English possessives replace articles",
+        "21": "English possessives replace articles",
+        "16": "English relative absorbs resumptive adverb"
+      },
+      "transliteration": "kai|egō|eisdexomai|tous|kataloipous|tou|laou|mou|epi|pasēs|tēs|gēs|hou|exōsa|autous|ekei|kai|katastēsō|autous|eis|tēn|nomēn|autōn|kai|auxēthēsontai|kai|plēthynthēsontai",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐγώ",
+          "PRON.NOM.SG.1"
+        ],
+        [
+          "εἰσδέχομαι",
+          "V-FMI-1S"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "κατάλοιπος",
+          "A-APM"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "λαός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.GEN.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἐξωθέω",
+          "V-AAI-1S"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "ἐκεῖ",
+          "ADV"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "καθίστημι",
+          "V-FAI-1S"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "νομή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "αὐξάνω",
+          "V-FPI-3P"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πληθύνω",
+          "V-FPI-3P"
+        ]
+      ],
+      "source_ref": [
+        23,
+        3,
+        null
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "literal": "and|I will raise up|over|them|shepherds|and|they will shepherd|them|and|not|they will fear|anymore|and|not|they will be terrified|and|not|they will be missing|declaration of|Yahweh",
+      "direct": "1:And|2:I will raise up|5:shepherds|3:over|4:them|,|6:and|7:they will shepherd|8:them|.|9:And|11:they will|10:not|11:fear|12:anymore|,|13:and|15:will|14:not|15:be terrified|,|16:and|18:will|17:not|18:be missing|,|19:declares|20:Yahweh|.",
+      "omit": {},
+      "transliteration": "wa|hăqimōṯî|ʿălê|hem|rōʿîm|wə|UNREVIEWED|m|wə|lōʾ|yîrəʾû|ʿôḏ|wə|lōʾ|yēḥattû|wə|lōʾ|UNREVIEWED|nəʾum|YHWH",
+      "notes": [
+        "The missing-sheep clause has no counterpart in Swete’s running verse."
+      ]
+    },
+    "lxx": {
+      "literal": "and|I will raise up|for them|shepherds|who|will shepherd|them|and|not|they will fear|anymore|nor|will they be terrified|says|the Lord",
+      "direct": "1:And|2:I will raise up|4:shepherds|3:for them|5:who|6:will shepherd|7:them|,|8:and|10:they will|9:not|10:fear|11:anymore|12:nor|13:will they be terrified|,|14:says|15:the Lord|.",
+      "omit": {},
+      "transliteration": "kai|anastēsō|autois|poimenas|hoi|poimanousin|autous|kai|ou|phobēthēsontai|eti|oude|ptoēthēsontai|legei|Kyrios",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀνίστημι",
+          "V-FAI-1S"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.PL.M"
+        ],
+        [
+          "ποιμήν",
+          "N-APM"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "ποιμαίνω",
+          "V-FAI-3P"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "φοβέομαι",
+          "V-FPI-3P"
+        ],
+        [
+          "ἔτι",
+          "ADV"
+        ],
+        [
+          "οὐδέ",
+          "CONJ"
+        ],
+        [
+          "πτοέω",
+          "V-FPI-3P"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ]
+      ],
+      "source_ref": [
+        23,
+        4,
+        null
+      ]
+    }
+  },
+  "5": {
+    "mt": {
+      "literal": "look|days|coming|declaration of|Yahweh|and|I will raise up|for|David|a shoot|righteous|and|will reign|a king|and|will act wisely|and|will do|justice|and|righteousness|in the|land",
+      "direct": "1:Look|,|2:days|+:are~English auxiliary|3:coming|,|4:declares|5:Yahweh|,|6:and|7:I will raise up|11:a righteous|10:shoot|8:for|9:David|,|12:and|14:a king|13:will reign|15:and|16:will act wisely|17:and|18:will do|19:justice|20:and|21:righteousness|22:in the|23:land|.",
+      "omit": {},
+      "transliteration": "hinnēh|yāmîm|bāʾîm|nəʾum|YHWH|wa|hăqimōṯî|lə|ḏāwiḏ|ṣemaḥ|ṣaddîq|û|mālaḵ|meleḵ|wə|hiśkîl|wə|ʿāśā|mišpāṭ|û|ṣəḏāqā|bā|ʾāreṣ",
+      "notes": [
+        "The Hebrew image uses a plant shoot; Swete’s word for a rising is used of growth in this context."
+      ]
+    },
+    "lxx": {
+      "literal": "look|days|are coming|says|the Lord|and|I will raise|for the|David|a rising|righteous|and|will reign|a king|and|will understand|and|will do|justice|and|righteousness|upon|the|land",
+      "direct": "1:Look|,|2:days|3:are coming|,|4:says|5:the Lord|,|6:and|7:I will raise|11:a righteous|10:rising|8:for|9:David|,|12:and|14:a king|13:will reign|15:and|16:will understand|17:and|18:will do|19:justice|20:and|21:righteousness|22:in|23:the|24:land|.",
+      "omit": {},
+      "transliteration": "Idou|hēmerai|erchontai|legei|Kyrios|kai|anastēsō|tōi|Daueid|anatolēn|dikaian|kai|basileusei|basileus|kai|synēsei|kai|poiēsei|krima|kai|dikaiosynēn|epi|tēs|gēs",
+      "morphology": [
+        [
+          "ἰδού",
+          "PRT"
+        ],
+        [
+          "ἡμέρα",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ἔρχομαι",
+          "V.PRES.MID.IND.3PL"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀνίστημι",
+          "V-FAI-1S"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "Δαυείδ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ἀνατολή",
+          "N-ASF"
+        ],
+        [
+          "δίκαιος",
+          "A-ASF"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "βασιλεύω",
+          "V-FAI-3S"
+        ],
+        [
+          "βασιλεύς",
+          "N.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "συνίημι",
+          "V-FAI-3S"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ποιέω",
+          "V-FAI-3S"
+        ],
+        [
+          "κρίμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "δικαιοσύνη",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.GEN.SG.F"
+        ]
+      ],
+      "source_ref": [
+        23,
+        5,
+        null
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "literal": "in|days of|his|will be saved|Judah|and|Israel|will dwell|in|safety|and|this|name of|his|which|will call|him|Yahweh|righteousness of|our",
+      "direct": "1:In|3:his|2:days|5:Judah|4:will be saved|6:and|7:Israel|8:will dwell|9:in|10:safety|.|11:And|12:this|+:is~English copula|14:his|13:name|,|15:which|16:one will call|17:him|:|18:Yahweh|20:Our|19:Righteousness|.",
+      "omit": {},
+      "transliteration": "bə|yāmāy|w|UNREVIEWED|yəhûḏāh|wə|yiśrāʾēl|yiškōn|lā|ḇeṭaḥ|wə|zeh|ššəm|ô|ʾăšer|UNREVIEWED|ô|YHWH|UNREVIEWED|nū",
+      "notes": [
+        "The direct line keeps Yahweh Our Righteousness as the name. The transcribed Swete line instead has the Lord name him Iosedek."
+      ]
+    },
+    "lxx": {
+      "literal": "in|the|days|of him|and|will be saved|Judas|and|Israel|will dwell|trusting|and|this|the|name|of him|which|will call|him|the Lord|Iosedek|among|the|prophets",
+      "direct": "1:In|4:his|3:days|,|5:and|7:Judas|6:will be saved|8:and|9:Israel|10:will dwell|11:in confidence|.|12:And|13:this|+:is~English copula|16:his|15:name|,|17:which|20:the Lord|18:will call|19:him|:|21:Iosedek|.|22:Among|23:the|24:prophets|.",
+      "omit": {
+        "2": "English possessives replace articles",
+        "14": "English possessives replace articles"
+      },
+      "transliteration": "en|tais|hēmerais|autou|kai|sōthēsetai|Ioudas|kai|Israēl|kataskēnōsei|pepoithōs|kai|touto|to|onoma|autou|ho|kalesei|auton|Kyrios|Iōsedek|En|tois|prophētais",
+      "morphology": [
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.F"
+        ],
+        [
+          "ἡμέρα",
+          "N.DAT.PL.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "σῴζω",
+          "V-FPI-3S"
+        ],
+        [
+          "Ἰούδας",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "κατασκηνόω",
+          "V-FAI-3S"
+        ],
+        [
+          "πείθω",
+          "V-2RAP-NSM"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὗτος",
+          "DEM.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ὄνομα",
+          "N.NOM.SG.N"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "καλέω",
+          "V-FAI-3S"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "Ἰωσεδέκ",
+          "N.PROPER.INDECL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "προφήτης",
+          "N.DAT.PL.M"
+        ]
+      ],
+      "notes": [
+        "Iosedek is the Greek name given by the Lord. “Among the prophets” is the next section’s heading, physically at the end of native Swete 23:6 in the pinned text."
+      ],
+      "source_ref": [
+        23,
+        6,
+        null
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "literal": "to|thus|look|days|coming|declaration of|Yahweh|and|not|they will say|anymore|lives|Yahweh|who|brought up|[marks the object]|sons of|Israel|from|land of|Egypt",
+      "direct": "1,2:Therefore|3:look|,|4:days|+:are~English auxiliary|5:coming|,|6:declares|7:Yahweh|,|8:and|10:they will|9:not|11:anymore|10:say|,|“|12:As|13:Yahweh|12:lives|,|14:who|15:brought up|17:the sons of|18:Israel|19:from|20:the land of|21:Egypt|,”",
+      "omit": {
+        "16": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "lā|ḵēn|hinnēh|yāmîm|bāʾîm|nəʾum|YHWH|wə|lōʾ|yōʾmərû|ʿôḏ|ḥay|YHWH|ʾăšer|heʿĕlâ|ʾeṯ|bənê|yiśrāʾēl|mē|ʾereṣ|miṣrāyim"
+    },
+    "lxx": {
+      "literal": "on account of|this|look|days|are coming|says|the Lord|and|not|they will say|anymore|lives|the Lord|who|brought up|the|house|of Israel|from|land|of Egypt",
+      "direct": "1,2:Therefore|3:look|,|4:days|5:are coming|,|6:says|7:the Lord|,|8:and|10:they will|9:not|11:anymore|10:say|,|“|12:As|13:the Lord|12:lives|,|14:who|15:brought up|16:the|17:house|18:of Israel|19:from|20:the land|21:of Egypt|,”",
+      "omit": {},
+      "transliteration": "dia|touto|idou|hēmerai|erchontai|legei|Kyrios|kai|ouk|erousin|eti|Zēi|Kyrios|hos|anēgagen|ton|oikon|Israēl|ek|gēs|Aigyptou",
+      "morphology": [
+        [
+          "διά",
+          "PREP"
+        ],
+        [
+          "οὗτος",
+          "DEM.ACC.SG.N"
+        ],
+        [
+          "ἰδού",
+          "PRT"
+        ],
+        [
+          "ἡμέρα",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ἔρχομαι",
+          "V-PMI-3P"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "λέγω",
+          "V-FAI-3P"
+        ],
+        [
+          "ἔτι",
+          "ADV"
+        ],
+        [
+          "ζάω",
+          "V-PAI-3S"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὅς",
+          "REL.NOM.SG.M"
+        ],
+        [
+          "ἀνάγω",
+          "V-2AAI-3S"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "γῆ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "Αἰγύπτου",
+          "PROPN"
+        ]
+      ],
+      "notes": [
+        "Native Swete 23:7–8 appears after 23:40. Greek says house of Israel here; Hebrew says sons of Israel."
+      ],
+      "source_ref": [
+        23,
+        7,
+        null
+      ]
+    },
+    "mapping_provenance": "The native Swete verse is printed after 23:40 in the pinned source; this correspondence retains its native number."
+  },
+  "8": {
+    "mt": {
+      "literal": "but|~part of Hebrew contrast expression|lives|Yahweh|who|brought up|and|who|brought|[marks the object]|seed of|house of|Israel|from|land of|north|~directional suffix expressed in north|and|from|all|the|lands|where|I drove|them|there|and|they will dwell|upon|land of|their",
+      "direct": "1:but|“|3:As|4:Yahweh|3:lives|,|5:who|6:brought up|7:and|8:who|9:brought|11:the seed of|12:the house of|13:Israel|14:from|15:the land of|16:the north|18:and|19:from|20:all|21:the|22:lands|23:where|24:I drove|25:them|.”|27:And|28:they will dwell|29:on|31:their|30:land|.",
+      "omit": {
+        "26": "English relative absorbs resumptive adverb",
+        "2": "part of Hebrew contrast expression",
+        "10": "Direct-object marker not separately expressed in English",
+        "17": "directional suffix expressed in north"
+      },
+      "transliteration": "kî|ʾim|ḥay|YHWH|ʾăšer|heʿĕlâ|wa|ʾăšer|hēḇîʾ|ʾeṯ|zeraʿ|bêṯ|yiśrāʾēl|mē|ʾereṣ|ṣāp̄ônā|h|û|mi|kol|hā|ʾărāṣôṯ|ʾăšer|UNREVIEWED|m|šām|wə|yāšəḇû|ʿal|ʾaḏmāṯā|m"
+    },
+    "lxx": {
+      "literal": "but|lives|the Lord|who|gathered|all|the|seed|of Israel|from|land|of north|and|from|all|the|countries|where|he drove out|them|there|and|he restored|them|to|the|land|of them",
+      "direct": "1:but|“|2:As|3:the Lord|2:lives|,|4:who|5:gathered|6:all|7:the|8:seed|9:of Israel|10:from|11:the land|12:of the north|13:and|14:from|15:all|16:the|17:countries|18:where|19:he drove out|20:them|22:and|23:he restored|24:them|25:to|28:their|27:land|.”",
+      "omit": {
+        "21": "English relative absorbs resumptive adverb",
+        "26": "English possessive replaces article"
+      },
+      "transliteration": "alla|Zēi|Kyrios|hos|synēgagen|hapan|to|sperma|Israēl|apo|gēs|borra|kai|apo|pasōn|tōn|chōrōn|hou|exōsen|autous|ekei|kai|apekatestēsen|autous|eis|tēn|gēn|autōn",
+      "morphology": [
+        [
+          "ἀλλά",
+          "CONJ"
+        ],
+        [
+          "ζάω",
+          "V-PAI-3S"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "ὅς",
+          "REL.NOM.SG.M"
+        ],
+        [
+          "συνάγω",
+          "V-2AAI-3S"
+        ],
+        [
+          "ἅπας",
+          "ADJ.NOM.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "σπέρμα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "γῆ",
+          "N.GEN.SG.F"
+        ],
+        [
+          "βορρᾶς",
+          "N-GSM"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.GEN.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "χώρα",
+          "N.GEN.PL.F"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἐξωθέω",
+          "V-AAI-3S"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "ἐκεῖ",
+          "ADV"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀποκαθίστημι",
+          "V-AAI-3S"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.ACC.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ]
+      ],
+      "notes": [
+        "Native 23:7–8 stands after 23:40 in Swete. Greek speaks in third person (“he drove out”) and closes with restoration, while Hebrew includes first person and then dwelling in their land."
+      ],
+      "source_ref": [
+        23,
+        8,
+        null
+      ]
+    },
+    "mapping_provenance": "The native Swete verse is printed after 23:40 in the pinned source; this correspondence retains its native number."
+  },
+  "9": {
+    "mt": {
+      "literal": "concerning the|prophets|is broken|heart of|my|in|midst of|my|they tremble|all|bones of|my|I have become|like|a man|drunk|and|like|a man|has overcome|him|wine|from|face of|Yahweh|and|from|face of|words of|holiness of|his",
+      "direct": "1:Concerning|2:the prophets|:|5:my|4:heart|3:is broken|6:in|8:my|7:midst|;|10:all|12:my|11:bones|9:they tremble|.|13:I have become|14:like|16:a drunken|15:man|17:and|18:like|19:a man|+:whom~English supplies relative|22:wine|20:has overcome|,|23,24:because of|25:Yahweh|26:and|27,28:because of|31:his|30:holy|29:words|.",
+      "omit": {
+        "21": "English relative absorbs resumptive object"
+      },
+      "transliteration": "la|nəḇiʾîm|nišbar|libbî|y|ḇə|qirbî|y|UNREVIEWED|kol|ʿaṣmôṯa|y|hāyîṯî|kə|ʾîš|šikkôr|û|ḵə|ḡeḇer|ʿăḇār|ô|yāyin|mi|pənê|YHWH|û|mi|pənê|diḇrê|qāḏəš|ô"
+    },
+    "lxx": {
+      "literal": "has been crushed|the|heart|of me|in|me|have been shaken|all|the|bones|of me|I became|like|a man|crushed|and|like|a person|overpowered|by|wine|from|the face|of the Lord|and|from|the face|of splendor|of glory|of him",
+      "direct": "4:My|3:heart|1:has been crushed|5:in|6:me|;|8:all|11:my|10:bones|7:have been shaken|.|12:I became|13:like|15:a crushed|14:man|16:and|17:like|18:a person|19:overpowered|20:by|21:wine|22,23:before|24:of the Lord|25:and|26,27:before|28:the splendor|30:of his|29:glory|.",
+      "omit": {
+        "2": "English possessives replace articles",
+        "9": "English possessives replace articles"
+      },
+      "transliteration": "Synetribē|hē|kardia|mou|en|emoi|esaleuthē|panta|ta|osta|mou|egenēthēn|hōs|anēr|syntetrimmenos|kai|hōs|anthrōpos|synechomenos|apo|oinou|apo|prosōpou|Kyriou|kai|apo|prosōpou|euprepeias|doxēs|autou",
+      "morphology": [
+        [
+          "συντρίβω",
+          "V-2API-3S"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "καρδία",
+          "N.NOM.SG.F"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ἐγώ",
+          "PRON.DAT.SG.1"
+        ],
+        [
+          "σαλεύω",
+          "V-API-3S"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ὀστέον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "γίνομαι",
+          "V-API-1S"
+        ],
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "ἀνήρ",
+          "N-NSM"
+        ],
+        [
+          "συντρίβω",
+          "V-RPP-NSM"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "συνέχω",
+          "V-PPP-NSM"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "οἶνος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "πρόσωπον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "πρόσωπον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "εὐπρέπεια",
+          "N-GSF"
+        ],
+        [
+          "δόξα",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ]
+      ],
+      "source_ref": [
+        23,
+        9,
+        null
+      ]
+    }
+  },
+  "10": {
+    "mt": {
+      "literal": "for|adulterers|is full|the|land|for|from|the face of|a curse|mourns|the|land|have dried up|pastures of|the wilderness|and|has become|course of|their|evil|and|might of|their|not|right",
+      "direct": "1:For|4:the|5:land|3:is full|+:of~English supplies complement marker|2:adulterers|;|6:for|7,8:because of|9:a curse|11:the|12:land|10:mourns|,|14:the pastures of|15:the wilderness|13:have dried up|,|16:and|19:their|18:course|17:has become|20:evil|21:and|23:their|22:might|+:is~English copula|24:not|25:right|.",
+      "omit": {},
+      "transliteration": "kî|mənāʾăp̄îm|māləʾā|hā|ʾāreṣ|kî|mi|pənê|ʾālāh|UNREVIEWED|hā|ʾāreṣ|UNREVIEWED|nəʾôṯ|miḏbār|wa|təhî|UNREVIEWED|m|rāʿāh|û|UNREVIEWED|m|lōʾ|ḵēn",
+      "notes": [
+        "The first clause on adulterers is Hebrew. Swete opens with consequences “because of these” and says thicket rather than course."
+      ]
+    },
+    "lxx": {
+      "literal": "for|from|the face of|these things|mourned|the|land|dried up|the|pastures|of the|wilderness|and|became|the|thicket|of them|evil|and|the|strength|of them|likewise",
+      "direct": "1:For|2,3:because of|4:these things|6:the|7:land|5:mourned|,|9:the|10:pastures|11:of the|12:wilderness|8:dried up|,|13:and|17:their|16:thicket|14:became|18:evil|19:and|22:their|21:strength|23:likewise|.",
+      "omit": {
+        "15": "English possessives replace articles",
+        "20": "English possessives replace articles"
+      },
+      "transliteration": "hoti|apo|prosōpou|toutōn|epenthēsen|hē|gē|exēranthēsan|hai|nomai|tēs|erēmou|kai|egeneto|ho|drymos|autōn|ponēros|kai|hē|ischys|autōn|houtōs",
+      "morphology": [
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "πρόσωπον",
+          "N.GEN.SG.N"
+        ],
+        [
+          "οὗτος",
+          "DEM.GEN.PL.N"
+        ],
+        [
+          "πενθέω",
+          "V-AAI-3S"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "γῆ",
+          "N.DAT.SG.F"
+        ],
+        [
+          "ξηραίνω",
+          "V-API-3P"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.F"
+        ],
+        [
+          "νομή",
+          "N-NPF"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "ἔρημος",
+          "N.GEN.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γίνομαι",
+          "V-2AMI-3S"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.M"
+        ],
+        [
+          "δρυμός",
+          "N-NSM"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "πονηρός",
+          "ADJ.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ἰσχύς",
+          "N.NOM.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "οὕτως",
+          "ADV"
+        ]
+      ],
+      "source_ref": [
+        23,
+        10,
+        null
+      ]
+    }
+  },
+  "11": {
+    "mt": {
+      "literal": "for|both|prophet|also|priest|are profane|even|in|house of|my|I found|evil of|their|declaration of|Yahweh",
+      "direct": "1:For|2:both|3:prophet|4:and|5:priest|6:are profane|;|7:even|8:in|10:my|9:house|11:I found|13:their|12:evil|,|14:declares|15:Yahweh|.",
+      "omit": {},
+      "transliteration": "kî|ḡam|nāḇîʾ|ḡam|kōhēn|UNREVIEWED|gam|bə|ḇêṯî|y|māṣāʾṯî|rāʿāṯā|m|nəʾum|YHWH"
+    },
+    "lxx": {
+      "literal": "for|priest|and|prophet|have become defiled|and|in|the|house|of me|I saw|evils|of them",
+      "direct": "1:For|2:priest|3:and|4:prophet|5:have become defiled|,|6:and|7:in|10:my|9:house|11:I saw|13:their|12:evils|.",
+      "omit": {
+        "8": "English possessive replaces article"
+      },
+      "transliteration": "hoti|hiereus|kai|prophētēs|emolynthēsan|kai|en|tōi|oikōi|mou|eidon|ponērias|autōn",
+      "morphology": [
+        [
+          "ὅτι",
+          "CONJ"
+        ],
+        [
+          "ἱερεύς",
+          "N.NOM.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "προφήτης",
+          "N.NOM.SG.M"
+        ],
+        [
+          "μολύνω",
+          "V-API-3P"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "οἶκος",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "ὁράω",
+          "V-2AAI-1S"
+        ],
+        [
+          "πονηρία",
+          "N-APF"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ]
+      ],
+      "source_ref": [
+        23,
+        11,
+        null
+      ]
+    }
+  },
+  "12": {
+    "mt": {
+      "literal": "to|thus|will be|way of|their|to|them|like the|slippery places|in the|darkness|they will be driven|and|will fall|in|it|for|I will bring|upon|them|disaster|year of|visitation of|their|declaration of|Yahweh",
+      "direct": "1,2:Therefore|5:their|4:way|3:will be|6:to|7:them|8:like|9:slippery places|10:in the|11:darkness|;|12:they will be driven|13:and|14:will fall|15:in|16:it|.|17:For|18:I will bring|21:disaster|19:upon|20:them|+:in~English supplies temporal marker|22:the year of|24:their|23:visitation|,|25:declares|26:Yahweh|.",
+      "omit": {},
+      "transliteration": "lā|ḵēn|yihye|ḏarkā|m|lā|hem|ka|ḥălaqlaqqôṯ|bā|ʾăp̄ēlāh|UNREVIEWED|wə|nāp̄əlû|ḇā|h|kî|ʾāḇîʾ|ʿălê|hem|rāʿāh|šnaṯ|pəquddāṯā|m|nəʾum|YHWH"
+    },
+    "lxx": {
+      "literal": "on account of|this|let become|the|way|of them|to them|into|a slipping place|in|gloom|and|they will be tripped up|and|will fall|in|it|for|I will bring|upon|them|disasters|in|a year|of visitation|of them",
+      "direct": "1,2:Therefore|3:Let|6:their|5:way|3:become|7:for them|9:a slipping place|10:in|11:gloom|;|12:and|13:they will be tripped up|14:and|15:will fall|16:in|17:it|.|18:For|19:I will bring|22:disasters|20:upon|21:them|23:in|24:the year|26:of their|25:of visitation|.",
+      "omit": {
+        "4": "English possessive replaces article",
+        "8": "English become takes no preposition"
+      },
+      "transliteration": "dia|touto|genesthō|hē|hodos|autōn|autois|eis|olisthēma|en|gnophōi|kai|hyposkelisthēsontai|kai|pesountai|en|autēi|dioti|epaxō|epʼ|autous|kaka|en|eniautōi|episkepseōs|autōn",
+      "morphology": [
+        [
+          "διά",
+          "PREP"
+        ],
+        [
+          "οὗτος",
+          "DEM.ACC.SG.N"
+        ],
+        [
+          "γίνομαι",
+          "V-2AMM-3S"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.SG.F"
+        ],
+        [
+          "ὁδός",
+          "N.NOM.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.PL.M"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὀλίσθημα",
+          "N-ASN"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "γνόφος",
+          "N-DSM"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὑποσκελίζω",
+          "V-FPI-3P"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πίπτω",
+          "V-FMI-3P"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.DAT.SG.F"
+        ],
+        [
+          "διότι",
+          "CONJ"
+        ],
+        [
+          "ἐπάγω",
+          "V-FAI-1S"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "κακός",
+          "ADJ.NOM.PL.N"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ἐνιαυτός",
+          "N.DAT.SG.M"
+        ],
+        [
+          "ἐπίσκεψις",
+          "N-GSF"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ]
+      ],
+      "source_ref": [
+        23,
+        12,
+        null
+      ]
+    }
+  },
+  "13": {
+    "mt": {
+      "literal": "and|in|prophets of|Samaria|I saw|folly|they prophesied|by the|Baal|and|they led astray|[marks the object]|people of|my|[marks the object]|Israel",
+      "direct": "1:And|2:in|3:the prophets of|4:Samaria|5:I saw|6:folly|:|7:they prophesied|8:by|9:Baal|10:and|11:they led astray|14:my|13:people|,|16:Israel|.",
+      "omit": {
+        "12": "Direct-object marker not separately expressed in English",
+        "15": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "û|ḇi|nəḇîʾê|šōmərôn|rāʾîṯî|UNREVIEWED|UNREVIEWED|ḇa|baʿal|wa|UNREVIEWED|ʾeṯ|ʿammî|y|ʾeṯ|yiśrāʾēl"
+    },
+    "lxx": {
+      "literal": "and|in|the|prophets|of Samaria|I saw|lawless acts|they prophesied|through|the|Baal|and|they led astray|the|people|of me|Israel",
+      "direct": "1:And|2:in|3:the|4:prophets|5:of Samaria|6:I saw|7:lawless acts|:|8:they prophesied|9:through|11:Baal|12:and|13:they led astray|16:my|15:people|,|17:Israel|.",
+      "omit": {
+        "10": "English deity name takes no article",
+        "14": "English possessive replaces article"
+      },
+      "transliteration": "kai|en|tois|prophētais|Samareias|eidon|anomēmata|eprophēteusan|dia|tēs|Baal|kai|eplanēsan|ton|laon|mou|Israēl",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "προφήτης",
+          "N.DAT.PL.M"
+        ],
+        [
+          "Σαμάρεια",
+          "N.PROPER.GEN.SG.F"
+        ],
+        [
+          "ὁράω",
+          "V-2AAI-1S"
+        ],
+        [
+          "ἀνόμημα",
+          "N-APN"
+        ],
+        [
+          "προφητεύω",
+          "V-AAI-3P"
+        ],
+        [
+          "διά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "Βάαλ",
+          "PN.INDECL"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πλανάω",
+          "V-AAI-3P"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "λαός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ἐγώ",
+          "PRON.GEN.SG.1"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ]
+      ],
+      "source_ref": [
+        23,
+        13,
+        null
+      ]
+    }
+  },
+  "14": {
+    "mt": {
+      "literal": "and|in|prophets of|Jerusalem|I saw|an appalling thing|committing adultery|and|walking|in the|falsehood|and|they strengthened|hands of|evildoers|so as|not|turn back|each person|from|evil of|his|they became|to|me|all of|them|like|Sodom|and|inhabitants of|its|like|Gomorrah",
+      "direct": "1:And|2:in|3:the prophets of|4:Jerusalem|5:I saw|6:an appalling thing|:|7:committing adultery|8:and|9:walking|10:in|11:falsehood|12:and|13:they strengthen|14:the hands of|15:evildoers|,|16:so as|19:no one|17:not|18:turns back|20:from|22:his|21:evil|.|26:All|27:of them|23:they became|24:to|25:me|28:like|29:Sodom|,|30:and|32:its|31:inhabitants|33:like|34:Gomorrah|.",
+      "omit": {},
+      "transliteration": "û|ḇi|UNREVIEWED|yərûšālayim|rāʾîṯî|UNREVIEWED|UNREVIEWED|wə|hālōḵ|ba|ššeqer|wə|ḥizzəqû|yəḏê|mərēʿîm|lə|ḇiltî|šāḇû|ʾîš|mē|rāʿāṯ|ô|hāyû|li|y|ḵullā|m|ki|səḏōm|wə|yōšḇê|hā|ka|ʿămōrā"
+    },
+    "lxx": {
+      "literal": "and|in|the|prophets|of Jerusalem|I have seen|horrible things|committing adultery|and|walking|in|lies|and|taking hold|of hands|of many|the|not|to turn away|each one|from|the|way|of him|the|evil|they became|to me|all|like|Sodoma|and|the ones|dwelling in|it|just as|Gomorrah",
+      "direct": "1:And|2:in|3:the|4:prophets|5:of Jerusalem|6:I have seen|7:horrible things|:|8:committing adultery|9:and|10:walking|11:in|12:lies|13:and|14:taking hold|15:of hands|16:of many|,|17:so as|18:not|19:to turn away|20:each one|21:from|24:his|26:evil|23:way|.|27:They became|28:to me|29:all|30:like|31:Sodoma|,|32:and|33:those|34:dwelling in|35:it|36:just as|37:Gomorrah|.",
+      "omit": {
+        "22": "English possessive replaces articles",
+        "25": "English possessive replaces articles"
+      },
+      "transliteration": "kai|en|tois|prophētais|Ierousalēm|heōraka|phrikta|moichōmenous|kai|poreuomenous|en|pseudesi|kai|antilambanomenous|cheirōn|pollōn|tou|mē|apostraphēnai|hekaston|apo|tēs|hodou|autou|tēs|ponēras|egenēthēsan|moi|pantes|hōs|Sodoma|kai|hoi|katoikountes|autēn|hōsper|Phomorra",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "προφήτης",
+          "N.DAT.PL.M"
+        ],
+        [
+          "Ἰερουσαλήμ",
+          "PROPN"
+        ],
+        [
+          "ὁράω",
+          "V-RAI-1S"
+        ],
+        [
+          "φρικτός",
+          "A-APN"
+        ],
+        [
+          "μοιχάομαι",
+          "V-PMP-APM"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πορεύομαι",
+          "V-PMP-APM"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "UNREVIEWED",
+          "FRAG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἀντιλαμβάνομαι",
+          "V-PMP-APM"
+        ],
+        [
+          "χείρ",
+          "N.GEN.PL.F"
+        ],
+        [
+          "πολύς",
+          "ADJ.GEN.PL.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "ἀποστρέφω",
+          "V-2APN"
+        ],
+        [
+          "ἕκαστος",
+          "FRAGMENT"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "ὁδός",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "πονηρός",
+          "ADJ.GEN.SG.F"
+        ],
+        [
+          "γίνομαι",
+          "V-2AMI-3P"
+        ],
+        [
+          "ἐγώ",
+          "PRON.DAT.SG.1"
+        ],
+        [
+          "πᾶς",
+          "ADJ.NOM.PL.M"
+        ],
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "Σόδομα",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "κατοικέω",
+          "V-PAP-NPM"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.SG.F"
+        ],
+        [
+          "ὥσπερ",
+          "CONJ"
+        ],
+        [
+          "Γόμορρα",
+          "N.PROPER.INDECL"
+        ]
+      ],
+      "notes": [
+        "The Greek source’s Φόμορρα is left exact, with the lexical identification as Gomorrah."
+      ],
+      "source_ref": [
+        23,
+        14,
+        null
+      ]
+    }
+  }
+}
