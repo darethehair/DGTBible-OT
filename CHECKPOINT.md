@@ -3716,3 +3716,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Preserved the WLC written/oral forms at 40:3, 8 and 16. Verified separate occurrence links in the Greek fused Juda/preposition form at 47:5 and for all four Hebrew instances of “eyes” at 40:4.
 - Kept the independent place names, official title, instructions about the Chaldeans, and produce lists. Only Swete adds oil to the returning Judeans’ harvest in verse 12.
 - Next unfinished translation: **Jeremiah 41:1**.
+
+### Jeremiah 41 integrated
+
+- Independently translated, occurrence-aligned and linguistically reviewed 18 Hebrew MT and 18 native Swete records (48:1–10, 11s, 12–18), across 16 correspondences. Shared spans preserve both native record divisions at 2–3 and 13–14, including the Greek continuation clauses.
+- Preserved Shiloh and a grain offering versus Salem and manna, the different weeping subjects, and the separate Hebrew taking-captive occurrences. Kept both WLC readings at 41:17 and the distinct Greek place name.
+- Preserved the exact Greek continuation label 48:11s and the trailing nonlexical mark at 48:15 without giving either an English word.
+- Next unfinished translation: **Jeremiah 42:1**.
