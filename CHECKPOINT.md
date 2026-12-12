@@ -3674,3 +3674,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Preserved Hebrew seven years and six years of service, versus six years at both points in Swete. Verified the two independent occurrences of release or liberty at 34:17 / 41:17 and preserved the WLC written/oral readings at 34:11 and 17.
 - Kept the Hebrew description of cutting the calf and passing between its pieces distinct from Swete, and checked the two exact Greek line-break joins.
 - Next unfinished translation: **Jeremiah 35:1**.
+
+### Jeremiah 35 integrated
+
+- Independently translated, occurrence-aligned and linguistically reviewed 19 Hebrew MT and 19 native Swete records across 19 correspondences, preserving the native Greek numbering at Jeremiah 42:1–19.
+- Retained the different chamber/court wording, the respective name chains, Hebrew bowls filled with wine versus Swete's earthen jar, Hebrew Aram versus Greek Assyrians, and the differing address and conclusion of the promise.
+- Checked both distinct occurrences of speech at 35:14 / 42:14, and the two independently linked Hebrew speech verbs in 35:17. The Greek omission of the latter verse's Hebrew explanation remains explicit in its note.
+- Next unfinished translation: **Jeremiah 36:1**.
