@@ -3730,3 +3730,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Preserved WLC written/oral forms at 42:6 and 20; verified separate links for the two occurrences of “voice” in both sources at verse 6.
 - Kept the separate names, the distinct verb of relenting or rest, the subject of the promise of mercy, the different lists of consequences, and the Hebrew plague not named in Swete's warnings.
 - Next unfinished translation: **Jeremiah 43:1**.
+
+### Jeremiah 43 integrated
+
+- Independently translated, occurrence-aligned and linguistically reviewed 13 Hebrew MT and 13 native Swete records (50:1–13), across 13 correspondences. Kept both Hebrew written/oral readings at 43:10–11 and the exact anomalous Greek letters without normalizing the source.
+- Preserved the different place spellings, the throne and stones’ distinct subjects, the Hebrew canopy versus the Greek arms, and the distinct comparisons of wrapping a garment and delousing it.
+- Checked the separate occurrences in the parallel outcomes in verse 11 and the Hebrew Beth-shemesh versus the Greek City of the Sun and On.
+- Next unfinished translation: **Jeremiah 44:1**.
