@@ -20,9 +20,9 @@ DGTBible-OT is a free, open-source study Bible for readers who want to examine S
 
 <!-- BEGIN GENERATED PROGRESS -->
 
-![Translation progress: 816 of 929 chapters, 26 of 39 books](docs/assets/translation-progress.svg)
+![Translation progress: 817 of 929 chapters, 26 of 39 books](docs/assets/translation-progress.svg)
 
-**816 of 929 chapters (87.8%) · 26 of 39 books complete** as reviewed drafts.
+**817 of 929 chapters (87.9%) · 26 of 39 books complete** as reviewed drafts.
 
 <details>
 <summary>Book-by-book progress</summary>
@@ -54,7 +54,7 @@ DGTBible-OT is a free, open-source study Bible for readers who want to examine S
 | Isaiah | 66 / 66 | Complete |
 | Jeremiah | 52 / 52 | Complete |
 | Lamentations | 5 / 5 | Complete |
-| Ezekiel | 2 / 48 | In progress |
+| Ezekiel | 3 / 48 | In progress |
 | Daniel | 12 / 12 | Complete |
 
 12 books not yet started. Progress uses the standard 929-chapter Protestant OT count, with native MT/LXX verse numbering retained within each passage. Daniel was translated out of sequence.

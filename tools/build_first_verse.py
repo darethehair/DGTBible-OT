@@ -1122,6 +1122,12 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         text, count = re.subn(r"πλα-?\s+τείαις", "πλατείαις", text)
         if count != 1:
             raise ValueError("Unexpected Swete Lamentations 4:18 printed word division")
+    if book == "Ezek" and chapter == 3 and paragraph is None and number in (3, 12):
+        joined, parts = {3: ("στόματίμου", "στόματί μου"),
+                         12: ("καὶἤκουσα", "καὶ ἤκουσα")}[number]
+        if text.count(joined) != 1:
+            raise ValueError(f"Unexpected Swete Ezekiel 3:{number} joined words")
+        text = text.replace(joined, parts)
     chunks = text.split()
     if (book, chapter, number, paragraph) == ("Prov", 22, 17, None):
         # The pinned section siglum sits immediately before the article.
@@ -1647,6 +1653,9 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith("¹"))
             and not (corpus == "lxx" and (book, chapter, number, paragraph, surface) == ("Jer", 52, 8, None, "καὶ")
                      and source_text.endswith(" ⁹"))
+            and not (corpus == "lxx" and book == "Ezek" and chapter == 3 and paragraph is None
+                     and ((number == 3 and surface == "μου" and source_text.endswith("στόματί"))
+                          or (number == 12 and surface == "ἤκουσα" and source_text.endswith("κατόπισθέν μου, καὶ"))))
             and not (corpus == "lxx" and (book, chapter, number, paragraph, surface) == ("Ezek", 1, 2, None, "καὶ")
                      and source_text.endswith(" (3)"))
             and not (corpus == "lxx" and (book, chapter, number, paragraph, surface) == ("Jer", 29, 1, 2, "Τάδε")

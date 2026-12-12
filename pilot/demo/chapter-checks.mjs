@@ -15165,6 +15165,38 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.deepEqual(src.map(c=>highlight(he,t.id).has(c.id)),src.map((_,j)=>i===j));
     }
 
+    const ezek3=verses.find(v=>v.id==="mt/wlc/Ezek/3/1");
+    if (ezek3) {
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/3/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/3/${n}`);
+        for (let n=1;n<=27;n++)
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        const gv=gr(3);
+        assert.match(gv.source_text,/στόματίμου/);
+        const st=gv.source_tokens.find(t=>t.surface==="στόματί");
+        const after=gv.source_tokens.find(t=>t.start===st.end&&t.surface==="μου");
+        assert.ok(after);
+        const heard=gr(12);
+        assert.match(heard.source_text,/καὶ ἤκουσα κατόπισθέν μου, καὶἤκουσα/);
+        for (const [v,word,source] of [[mt(1),"eat",["אֱכ֑וֹל","אֱכוֹל֙"]],[heard,"heard",["ἤκουσα"]]]) {
+            const en=v.layers.direct.tokens.filter(t=>t.surface.toLowerCase()===word);
+            const src=v.source_tokens.flatMap(t=>t.components).filter(c=>source.includes(c.surface));
+            assert.equal(en.length,2);
+            assert.equal(src.length,2);
+            for (const [i,t] of en.entries())
+                assert.deepEqual(src.map(c=>highlight(v,t.id).has(c.id)),src.map((_,j)=>i===j));
+        }
+        assert.match(mt(3).layers.direct.text,/feed your belly/);
+        assert.match(gr(3).layers.direct.text,/your mouth will eat and your belly will be filled/);
+        assert.deepEqual(mt(15).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["26Gbx","26H82"]]);
+        assert.match(mt(15).layers.direct.text,/Tel-abib.*appalled/);
+        assert.doesNotMatch(gr(15).layers.direct.text,/Tel-abib/);
+        assert.match(mt(20).layers.direct.text,/stumbling block/);
+        assert.match(gr(20).layers.direct.text,/torment/);
+        assert.match(mt(26).layers.direct.text,/stick to your palate/);
+        assert.match(gr(26).layers.direct.text,/bind your tongue/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
