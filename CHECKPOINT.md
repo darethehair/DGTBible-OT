@@ -4039,3 +4039,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Native Greek has no 32:19. Spans across 32:19–21, 22–23 and 24–25 preserve relocated or abbreviated content without inventing Greek text or changing native labels.
 - Exported the Hebrew written and oral readings at 32:31–32, including the difference between written “his terror” and read “my terror” in 32:32. Retained the embedded non-letter mark in the pinned Greek text of 32:3, with normal transliteration for the underlying word.
 - Next unfinished translation: **Ezekiel 33:1**.
+
+### Ezekiel 33 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 33 Hebrew MT and 32 native Swete records in 33 correspondences. Preserved the watchman's warning clause absent in Greek, Hebrew's two “turn back” imperatives, and the tenth-month versus twelfth-month date for the fugitive from Jerusalem.
+- Native Swete 33:25 is partial and 33:26 is unmatched; the Greek oracle formula is preserved at native 33:27. Kept the different accusations, images of listening without acting, and distinction between Hebrew's song of love and Swete's sound of a tuned instrument.
+- Exported the distinct Hebrew written and oral readings in 33:13 and 33:16; preserved the irregular pinned Greek surfaces without assimilating the source to the contextual morphology.
+- Next unfinished translation: **Ezekiel 34:1**.
