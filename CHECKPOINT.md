@@ -3932,3 +3932,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed eight Hebrew MT and eight native Swete records in eight correspondences. Preserved Hebrew's burning of both ends and charring of the middle alongside Swete's distinct annual pruning or clearing.
 - Kept the passive opening of the Hebrew questions and the active Greek pair, and the separate tense, person and spelling features in 15:7. The two face occurrences in each witness are tested individually.
 - Next unfinished translation: **Ezekiel 16:1**.
+
+### Ezekiel 16 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed all 63 Hebrew MT and 63 native Swete records in 62 correspondence groups. Kept the Hebrew's two separate imperatives in 16:6, Swete's single nominal saying, Hebrew's ornaments versus Greek cities, and the distinct restoration clauses and covenant language.
+- Preserved the two separate Greek occurrences of daughter at 16:45, the attached printed verse number as nonlexical text, and the Greek proverb's continuation across the 44–45 span. The repaired occurrence pairing at Hebrew 16:53 preserves the different oral accents and IDs for identical written catchwords. All 17 written/oral findings in the chapter are retained. On the longer feminine forms and the first-person written form without final yod at 16:59, see [Gesenius, §44g](https://bohuslav.me/gesenius/gesenius/44.html).
+- Next unfinished translation: **Ezekiel 17:1**.
