@@ -15931,6 +15931,28 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(mt(21).layers.direct.text,/I will make a horn sprout/);
         assert.match(gr(21).layers.direct.text,/a horn will spring up/);
     }
+    if (verses.some(v=>v.id==="mt/wlc/Ezek/30/1")) {
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/30/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/30/${n}`);
+        assert.match(mt(3).layers.direct.text,/day of cloud/);
+        assert.match(gr(3).layers.direct.text,/end of nations/);
+        assert.doesNotMatch(gr(3).layers.direct.text,/cloud/);
+        const v=gr(4), come=v.layers.direct.tokens.find(t=>t.surface==="come");
+        assert.match(v.source_text,/ἤ ξει/);
+        for (const fragment of ["ἤ","ξει"])
+            assert.ok(highlight(v,come.id).has(v.source_tokens.find(w=>w.surface===fragment).components[0].id));
+        assert.match(mt(9).layers.direct.text,/in ships/);
+        assert.doesNotMatch(gr(9).layers.direct.text,/ships/);
+        assert.match(mt(13).layers.direct.text,/destroy idols/);
+        assert.match(gr(13).layers.direct.text,/destroy magnates/);
+        assert.deepEqual(mt(16).readings.map(r=>[r.ketiv.surface,r.qere.surface]),[["תחיל","תָּחוּל֙"]]);
+        assert.match(mt(18).layers.direct.text,/yokes of Egypt/);
+        assert.match(gr(18).layers.direct.text,/scepters of Egypt/);
+        assert.match(mt(21).layers.direct.text,/the arm of Pharaoh/);
+        assert.match(gr(21).layers.direct.text,/the arms of Pharaoh/);
+        assert.match(mt(24).layers.direct.text,/groan/);
+        assert.match(gr(24).layers.direct.text,/he will plunder/);
+    }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

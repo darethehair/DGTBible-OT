@@ -4020,3 +4020,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 21 Hebrew MT and 21 native Swete records in 21 correspondences. Preserved the tenth year/twelfth day versus Swete’s twelfth year/first day, the river monster's scales versus Swete’s wings, and the distinction between Yahweh making a horn sprout and Greek’s horn springing up.
 - Exported the two written/oral Hebrew readings at 29:4 and 29:7, and kept the anomalous Greek forms visible with separate occurrence accounting, including the printed vocative fragments in 29:18.
 - Next unfinished translation: **Ezekiel 30:1**.
+
+### Ezekiel 30 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 26 Hebrew MT and 26 native Swete records in 26 correspondences. Preserved Hebrew day of cloud versus Greek end of nations, ships versus hastening messengers, idols versus magnates, and the different arm and judgment imagery.
+- Exported the written and oral Hebrew forms in 30:16. Both printed Greek fragments in 30:4 link to the same English verb without altering the display.
+- Next unfinished translation: **Ezekiel 31:1**.
