@@ -3902,3 +3902,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 22 Hebrew MT and 21 native Swete records in 22 correspondences. The Hebrew list of faces in 10:14 has no native Swete counterpart. Preserved the independent wheel designation and the distinct imagery at the departure of the glory.
 - Verified both repeated “turn” occurrences in each witness and the distinct Hebrew numerical links in 10:21. Hebrew has four wings per cherub; Swete has eight. Retained the distinct sapphire, Tarshish stone and Greek carbuncle comparisons.
 - Next unfinished translation: **Ezekiel 11:1**.
+
+### Ezekiel 11 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 25 Hebrew MT and 23 native Swete records in 25 correspondences. Hebrew 11:11–12 has no distinct Swete counterpart. Retained the different names at the gate, the two forms of the house-building saying, and the differing tense and person of the dispersal and return promises.
+- Verified each repeated command to prophesy and all three separate giving verbs at 11:19. Hebrew “one heart” and “in the midst of you” remain distinct from Swete “a different heart” and “in them.”
+- Next unfinished translation: **Ezekiel 12:1**.

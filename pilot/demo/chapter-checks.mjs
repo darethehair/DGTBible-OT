@@ -15398,6 +15398,35 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    const ezek11=verses.find(v=>v.id==="mt/wlc/Ezek/11/1");
+    if(ezek11){
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/11/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/11/${n}`);
+        for(let n=1;n<=25;n++){
+            const m=findMappingForMT(mt(n).id);
+            assert.deepEqual(m.lxx,[11,12].includes(n)?[]:[gr(n).id]);
+            if([11,12].includes(n)){
+                assert.equal(gr(n),undefined);
+                assert.equal(m.relation,"unmatched");
+            }
+        }
+        assert.match(mt(19).layers.direct.text,/one heart.*midst of you/);
+        assert.match(gr(19).layers.direct.text,/a different heart.*spirit in them/);
+        const groups=[
+            [mt(4),["הִנָּבֵ֣א","הִנָּבֵ֖א"],"prophesy",2],
+            [gr(4),["προφήτευσον"],"prophesy",2],
+            [mt(19),["נָתַתִּ֤י","אֶתֵּ֣ן","נָתַתִּ֥י"],"give",3],
+            [gr(19),["δώσω"],"give",3],
+        ];
+        for(const [v,forms,term,count] of groups){
+            const src=v.source_tokens.flatMap(t=>t.components).filter(t=>forms.includes(t.surface));
+            const en=v.layers.direct.tokens.filter(t=>t.surface.toLowerCase()===term);
+            assert.equal(src.length,count);
+            assert.equal(en.length,count);
+            for(let i=0;i<count;i++) assert.deepEqual(src.filter(t=>highlight(v,en[i].id).has(t.id)).map(t=>t.id),[src[i].id]);
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
