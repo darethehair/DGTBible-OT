@@ -3969,3 +3969,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 37 Hebrew MT and 37 native Swete records in 35 correspondence groups. Hebrew 21:1–5 corresponds to native Swete 20:45–49; the remaining Swete records retain 21:1–32. Two spans preserve the different breaks at Hebrew 21:24–25 and 21:26–27.
 - Preserved the joined place name and listening imperative in Swete 20:47 and the attached printed number in 21:20 without turning it into an aligned word. Kept the written and oral Hebrew 21:28 readings and the separate threefold phrases of ruin and injustice.
 - Next unfinished translation: **Ezekiel 22:1**.
+
+### Ezekiel 22 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 31 Hebrew MT and 31 native Swete records in 31 correspondences. Preserved the two Hebrew judging verbs versus one Greek occurrence, the Hebrew dross versus Swete's mixture, and the Hebrew wall and breach versus Swete's upright conduct.
+- Kept the written and oral dross forms separate at 22:18. Notes identify the truncated Greek form at 22:4 without replacing its pinned display. Repeated distinguishing verbs in Swete 22:26 stay independently linked.
+- Next unfinished translation: **Ezekiel 23:1**.
