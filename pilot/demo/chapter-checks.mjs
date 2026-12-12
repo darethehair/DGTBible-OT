@@ -15875,6 +15875,42 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(mt(36).layers.direct.text,/hissed over you/);
         assert.match(gr(36).layers.direct.text,/hissed at you/);
     }
+    if (verses.some(v=>v.id==="mt/wlc/Ezek/28/1")) {
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/28/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/28/${n}`);
+        assert.deepEqual(mt(3).readings.map(r=>[r.ketiv.surface,r.qere.surface]),[["מדנאל","מִדָּֽנִיֵּ֑אל"]]);
+        assert.match(mt(14).layers.direct.text,/an anointed cherub, the guardian/);
+        assert.match(gr(14).layers.direct.text,/you were created with the cherub/);
+        assert.match(gr(16).layers.direct.text,/the cherub led you/);
+        for (const [n,fragments,target] of [[18,["σ","ποθὸν"],"ash"],[23,["μα","χαίροις"],"swords"]]) {
+            const v=gr(n), t=v.layers.direct.tokens.find(q=>q.surface===target);
+            const active=highlight(v,t.id);
+            for (const fragment of fragments)
+                assert.ok(active.has(v.source_tokens.find(w=>w.surface===fragment).components[0].id));
+        }
+        for (const n of [13,25]) {
+            const span=findMappingForMT(mt(n+1).id);
+            assert.equal(span.relation,"span");
+            assert.deepEqual(span.mt,[mt(n).id,mt(n+1).id]);
+            assert.deepEqual(span.lxx,[gr(n).id,gr(n+1).id]);
+        }
+        const v=gr(26);
+        assert.match(v.source_text,/Ἰακώβ,\(26\)καὶ/);
+        const marker=v.source_tokens.find(w=>w.surface==="(26)");
+        assert.equal(marker.kind,"punctuation");
+        assert.deepEqual(marker.components,[]);
+        const hope=v.layers.direct.tokens.filter(t=>t.surface==="hope");
+        const source=v.source_tokens.filter(w=>w.surface==="ἐλπίδι");
+        assert.equal(hope.length,2);
+        assert.equal(source.length,2);
+        for (const [i,t] of hope.entries()) {
+            const active=highlight(v,t.id);
+            assert.ok(active.has(source[i].components[0].id));
+            assert.ok(!active.has(source[1-i].components[0].id));
+        }
+        assert.match(mt(26).layers.direct.text,/in safety/);
+        assert.match(v.layers.direct.text,/God of their fathers/);
+    }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
