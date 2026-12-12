@@ -3982,3 +3982,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Kept the Hebrew idols versus Swete's thoughts in the notes and preserved the cup's distinct ending. All five Hebrew written/oral readings remain visible. The split Greek forms in 23:5 and 23:12 retain the printed fragments and their occurrence links.
 - Made the Unicode regression reuse each text's code-point list for all its token assertions. This changes no rendering, alignment, or validation coverage.
 - Next unfinished translation: **Ezekiel 24:1**.
+
+### Ezekiel 24 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 27 Hebrew MT and 27 native Swete records in 27 correspondences. The notes preserve Hebrew choice bones versus Swete's meat stripped from bones, Hebrew fire pile versus Swete's people, and Hebrew's explicit report of the death of Ezekiel's wife versus Swete's evening command.
+- Preserved the written and oral forms in Hebrew 24:2, the repeated Greek boiling and judging verbs with distinct links, and the exact joined Καὶσύ display in Greek 24:25 with independent conjunction and pronoun links.
+- Next unfinished translation: **Ezekiel 25:1**.

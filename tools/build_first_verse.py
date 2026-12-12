@@ -1122,6 +1122,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         text, count = re.subn(r"πλα-?\s+τείαις", "πλατείαις", text)
         if count != 1:
             raise ValueError("Unexpected Swete Lamentations 4:18 printed word division")
+    if (book, chapter, number, paragraph) == ("Ezek", 24, 25, None):
+        if not text.startswith("Καὶσύ,") or text.count("Καὶσύ") != 1:
+            raise ValueError("Unexpected Swete Ezekiel 24:25 joined opening")
+        text = text.replace("Καὶσύ", "Καὶ σύ", 1)
     if (book, chapter, number, paragraph) == ("Ezek", 20, 47, None):
         if text.count("ΝάγεβἌκουε") != 1:
             raise ValueError("Unexpected Swete Ezekiel 20:47 joined words")
@@ -1829,6 +1833,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith("Νάγεβ"))
             and not (corpus == "lxx" and (book, chapter, number, surface) == ("Ezek", 21, 20, "δοῦ")
                      and source_text.endswith(" ²⁵"))
+            and not (corpus == "lxx" and (book, chapter, number, surface) == ("Ezek", 24, 25, "σύ")
+                     and source_text == "Καὶ")
             and not (corpus == "lxx" and (book, chapter, number, surface) == ("Ezek", 23, 2, "καὶ")
                      and source_text.endswith(" 3"))
             and not (corpus == "lxx" and (book, chapter, number, surface) == ("Ezek", 20, 26, "με")
