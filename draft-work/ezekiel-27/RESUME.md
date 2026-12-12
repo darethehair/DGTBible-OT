@@ -1,0 +1,3 @@
+# Ezekiel 27 authored draft
+Base c3dd9be3ec89afa46822b7c2822b79e082d8c093 (Ezekiel 26 on main).
+Both traditions authored 1–36, with native Greek 27:31 absent and MT-only unmatched. Pinned Greek 27:18 retains standalone (19) as nonlexical, and native 27:19 is separate. Three written/oral Hebrew variants exported. The full chapter passed focused preflight and structural audit; the separate full linguistic review, targeted passage regressions, full release proof, integration and deploy are outstanding. First untranslated verse after this draft is Ezekiel 28:1; next work is the separate review of Ezekiel 27, not reauthoring. Apply pinned-marker.patch against base before regenerating chapter slots. See authoring Python and hints alongside the working JSON.

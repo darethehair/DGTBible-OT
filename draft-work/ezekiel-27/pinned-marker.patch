@@ -1,0 +1,15 @@
+diff --git a/tools/build_first_verse.py b/tools/build_first_verse.py
+index b488abc..b1faa13 100644
+--- a/tools/build_first_verse.py
++++ b/tools/build_first_verse.py
+@@ -1432,6 +1432,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
+             # Preserve Swete’s embedded verse numeral as nonlexical text.
+             words.append((None, None, [(" 3", None, None)], None))
+             chunk = "καὶ"
++        if (book, chapter, number, paragraph, chunk) == ("Ezek", 27, 18, None, "(19)"):
++            # Swete prints this reference inside native verse 18, independent of native verse 19.
++            words.append((None, None, [(" (19)", None, None)], None))
++            continue
+         ezra_embedded = {(2, 13): ("14", "υἱοὶ"), (2, 21): ("²²", "υἱοὶ"), (5, 4): ("⁵", "καὶ"), (6, 19): ("20", "ὅτι"), (10, 43): ("⁴⁴", "πάντες")}.get((chapter, number))
+         if (book, chapter, number, paragraph, chunk) == ("Neh", 18, 2, None, "³καὶ"):
+             # The printed verse 3 is part of this native verse, but not a lexical slot.
