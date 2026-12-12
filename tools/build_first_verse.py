@@ -372,6 +372,12 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                 or (number == 6 and element.attrib == {"n": "F"}
                     and (element.text or "").strip() == "Marks a consonant with an anomalous final form that is word-medial.")):
             continue  # Non-running WLC annotation; both written and oral forms remain available.
+        elif (book == "Lam" and chapter == 3 and element.tag.endswith("}note") and not list(element)
+              and ((number in {12, 25, 33} and element.attrib == {"n": "Q"}
+                    and (element.text or "").strip() == "Marks a place where we agree with BHQ against BHS in reading L.")
+                   or (number == 14 and element.attrib == {"n": "P"}
+                       and (element.text or "").strip() == "We read the punctuation in L differently from BHQ."))):
+            continue  # Exact pinned editorial annotations, outside running text.
         elif ((book, chapter, number) == ("Lam", 2, 3) and element.tag.endswith("}note")
               and element.attrib == {"n": "Q"} and not list(element)
               and (element.text or "").strip() == "Marks a place where we agree with BHQ against BHS in reading L."):
@@ -1449,6 +1455,9 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             # Keep the attached Swete reference mark as nonlexical source punctuation.
             words.append((None, None, [(" ¹", None, None)], None))
             chunk = chunk[1:]
+        if (book, chapter, number, paragraph, chunk) == ("Lam", 3, 46, None, "⁴⁶"):
+            words.append((None, None, [(" ⁴⁶", None, None)], None))
+            continue
         if (book, chapter, number, paragraph, chunk) == ("Lam", 2, 2, None, "¹κατεπόντισεν"):
             # Keep the printed superscript outside the word without altering its adjacency.
             words.append((None, None, [("¹", None, None)], None))
