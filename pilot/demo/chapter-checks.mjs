@@ -15617,6 +15617,30 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+
+    const ezek19=verses.find(v=>v.id==="mt/wlc/Ezek/19/1");
+    if(ezek19){
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/19/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/19/${n}`);
+        for(let n=1;n<=14;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(1).layers.direct.text,/princes of Israel/);
+        assert.match(gr(1).layers.direct.text,/ruler of Israel/);
+        assert.match(mt(10).layers.direct.text,/in your blood/);
+        assert.match(gr(10).layers.direct.text,/a flower on a pomegranate tree/);
+        const gv=gr(14);
+        assert.match(gv.source_text,/εἰςθρῆνον\.$/u);
+        const last=gv.source_tokens.filter(t=>t.kind==="word").at(-1);
+        const prev=gv.source_tokens.filter(t=>t.kind==="word").at(-2);
+        assert.equal(prev.surface,"εἰς");
+        assert.equal(last.surface,"θρῆνον");
+        assert.equal(prev.end,last.start);
+        const lament=gv.layers.direct.tokens.filter(t=>t.surface==="lament").at(-1);
+        const as=gv.layers.direct.tokens.filter(t=>t.surface==="as").at(-1);
+        assert.ok(highlight(gv,lament.id).has(last.components[0].id));
+        assert.ok(!highlight(gv,lament.id).has(prev.components[0].id));
+        assert.ok(highlight(gv,as.id).has(prev.components[0].id));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

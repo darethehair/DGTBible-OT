@@ -3950,3 +3950,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 32 Hebrew MT and 32 native Swete records in 32 correspondences. Kept the different wording and tense of the sour-grapes proverb, the contrast between Hebrew justice and righteousness and Greek righteousness and mercy, and the individual responsibility statements.
 - Preserved four written and oral readings at 18:20–21, 18:24 and 18:28; Hebrew's repeated seeing versus Greek fearing in 18:14; and Hebrew's final “turn away and live,” absent from Swete.
 - Next unfinished translation: **Ezekiel 19:1**.
+
+### Ezekiel 19 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 14 Hebrew MT and 14 native Swete records in 14 correspondences. Kept the Hebrew princes and lioness separate from Swete's ruler and cub, and the distinct losses, means of restraint, vine imagery, and closing lament.
+- Preserved the difficult Hebrew widows and blood expressions without harmonizing them to the Greek. Swete's final joined preposition and lament noun still display together, with separate links to their English occurrences.
+- Next unfinished translation: **Ezekiel 20:1**.

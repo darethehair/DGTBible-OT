@@ -1122,6 +1122,11 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         text, count = re.subn(r"πλα-?\s+τείαις", "πλατείαις", text)
         if count != 1:
             raise ValueError("Unexpected Swete Lamentations 4:18 printed word division")
+    if (book, chapter, number, paragraph) == ("Ezek", 19, 14, None):
+        # Split the last preposition and noun for alignment; retain their joined source display.
+        if text.count("εἰςθρῆνον") != 1:
+            raise ValueError("Unexpected Swete Ezekiel 19:14 joined words")
+        text = text.replace("εἰςθρῆνον", "εἰς θρῆνον")
     if (book, chapter, number, paragraph) == ("Ezek", 9, 3, None):
         if text.count("τὸ—αἴθριον") != 1:
             raise ValueError("Unexpected Swete Ezekiel 9:3 joined article and noun")
@@ -1804,6 +1809,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith(" 20"))
             and not ((book, chapter, number, surface) == ("Ezra", 5, 4, "καὶ")
                      and source_text.endswith(" ⁵"))
+            and not (corpus == "lxx" and (book, chapter, number, surface) == ("Ezek", 19, 14, "θρῆνον")
+                     and source_text.endswith("ἔσται εἰς"))
             and not (corpus == "lxx" and (book, chapter, number, surface) == ("Ezek", 16, 45, "θυγάτηρ")
                      and source_text.endswith(" (⁴⁵)"))
             and not ((book, chapter, number, surface) == ("Ezra", 4, 19, "καὶ")
