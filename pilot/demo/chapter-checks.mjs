@@ -15773,6 +15773,40 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.ok(!active.has(originals[1-i].components[0].id));
         }
     }
+    const ezek24=verses.find(v=>v.id==="mt/wlc/Ezek/24/1");
+    if (ezek24) {
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/24/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/24/${n}`);
+        assert.deepEqual(mt(2).readings.map(r=>[r.ketiv.surface,r.qere.surface]),[["כתוב","כְּתָב"]]);
+        assert.match(mt(4).layers.direct.text,/choice bones/);
+        assert.match(gr(4).layers.direct.text,/stripped from the bones/);
+        assert.match(mt(9).layers.direct.text,/fire pile/);
+        assert.match(gr(9).layers.direct.text,/the people/);
+        assert.match(mt(18).layers.direct.text,/my wife died in the evening/);
+        assert.match(gr(18).layers.direct.text,/commanded me in the evening/);
+        assert.doesNotMatch(gr(18).layers.direct.text,/wife|died/);
+        assert.equal(findMappingForMT(mt(18).id).relation,"partial");
+        assert.match(mt(23).layers.direct.text,/each one will groan/);
+        assert.match(gr(23).layers.direct.text,/each one will comfort/);
+        for (const [n,source,target,count] of [[5,"ἔζεσεν","boiled",2],[14,"κρινῶ","judge",3]]) {
+            const v=gr(n), originals=v.source_tokens.filter(w=>w.surface===source);
+            const outputs=v.layers.direct.tokens.filter(t=>t.surface===target).slice(0,count);
+            assert.equal(originals.length,count);
+            assert.equal(outputs.length,count);
+            for (const [i,t] of outputs.entries()) {
+                const active=highlight(v,t.id);
+                for (const [j,w] of originals.entries()) assert.equal(active.has(w.components[0].id),i===j);
+            }
+        }
+        const intro=gr(25);
+        assert.match(intro.source_text,/^Καὶσύ,/);
+        const [and,you]=intro.source_tokens;
+        assert.deepEqual([and.surface,you.surface],["Καὶ","σύ"]);
+        const direct=intro.layers.direct.tokens.filter(t=>t.kind==="word");
+        assert.ok(highlight(intro,and.components[0].id).has(direct[0].id));
+        assert.ok(!highlight(intro,and.components[0].id).has(direct[1].id));
+        assert.ok(highlight(intro,you.components[0].id).has(direct[1].id));
+    }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
