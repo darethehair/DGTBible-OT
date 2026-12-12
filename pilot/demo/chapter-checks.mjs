@@ -14847,6 +14847,56 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(gr(64).layers.direct.text,/words of Jeremiah/);
     }
 
+    const jer52 = verses.find(v => v.id === "mt/wlc/Jer/52/1");
+    if (jer52) {
+        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/52/${n}`);
+        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/52/${n}`);
+        for (let n=1;n<=34;n++) {
+            const row=findMappingForMT(mt(n).id);
+            if ([2,3,15,28,29,30].includes(n)) {
+                assert.equal(row.relation,"unmatched");
+                assert.deepEqual(row.lxx,[]);
+                assert.equal(gr(n),undefined);
+            } else if (n===8||n===9) {
+                assert.equal(row.relation,"span");
+                assert.deepEqual(row.mt,[mt(8).id,mt(9).id]);
+                assert.deepEqual(row.lxx,[gr(8).id]);
+                assert.equal(gr(9),undefined);
+            } else assert.deepEqual(row.lxx,[gr(n).id]);
+        }
+        const markIndex=gr(8).source_tokens.findIndex(t=>t.surface.endsWith("⁹"));
+        assert.ok(markIndex>=0);
+        const mark=gr(8).source_tokens[markIndex], next=gr(8).source_tokens[markIndex+1];
+        assert.equal(mark.kind,"punctuation");
+        assert.deepEqual(mark.components,[]);
+        assert.equal(next.surface,"καὶ");
+        assert.equal(mark.end,next.start);
+        assert.match(gr(8).source_text,/⁹καὶ/);
+        for (const [n,ids] of [
+            [1,["242Pm","24v3H"]],[11,["24nWx","24JoE"]],[21,["24kWd","24GkJ"]],
+            [31,["24ph4","24Bxf"]],[32,["24vD8","24chJ"]],
+        ]) assert.deepEqual(mt(n).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[ids]);
+        for (const [v,word] of [[mt(21),"eighteen"],[gr(21),"thirty-five"]]) {
+            assert.ok(v.layers.direct.text.includes(word+" cubits"));
+            assert.match(v.layers.direct.text,/cord of twelve cubits/);
+        }
+        assert.match(mt(11).layers.direct.text,/house of custody/);
+        assert.match(gr(11).layers.direct.text,/house of a mill/);
+        assert.match(mt(31).layers.direct.text,/twenty-fifth/);
+        assert.match(gr(31).layers.direct.text,/twenty-fourth/);
+        assert.match(gr(31).layers.direct.text,/sheared him/);
+        assert.match(mt(34).layers.direct.text,/all the days of his life/);
+        assert.doesNotMatch(gr(34).layers.direct.text,/all the days of his life/);
+        for (const [v,english,slot] of [[mt(19),"gold",["24bRz","24hx7"]],[mt(19),"silver",["242L2","24ruh"]],
+            [gr(19),"gold",[21,22]],[gr(19),"silver",[26,27]]]) {
+            const en=v.layers.direct.tokens.filter(t=>t.surface===english);
+            const src=slot.map(k=>v.source_tokens.find(t=>t.id===`${v.id}/src/${k}`).components[0]);
+            assert.equal(en.length,2);
+            for (const [i,t] of en.entries())
+                assert.deepEqual(src.map(c=>highlight(v,t.id).has(c.id)),src.map((_,j)=>i===j));
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

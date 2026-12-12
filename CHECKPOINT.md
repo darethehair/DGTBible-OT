@@ -3793,3 +3793,13 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Preserved the WLC written-only repeated bend form at 51:3 without inventing an oral form, the paired readings at 9 and 13, and the five written “us” versus oral “me” pairs at 34. Verified the five Hebrew “us” and four Greek “me” occurrences independently.
 - Kept the distinct signals, recipients of vengeance, lists, Seraiah’s office, and the independent endings of the Hebrew and Greek oracle.
 - Next unfinished translation: **Jeremiah 52:1**.
+
+### Jeremiah 52 and book boundary
+
+- Independently translated, occurrence-aligned and linguistically reviewed 34 Hebrew MT and 27 native Swete records, across 33 correspondences. The printed superscript at Swete 52:8 stays adjacent to its word and outside the lexical slot; Hebrew 52:8–9 maps to that single native Greek verse. Six separate Hebrew records remain unmatched.
+- Preserved the different regnal and calendar wording, WLC written/oral forms, custody house versus mill-house, the distinct lists and pillar measurements, and the independent release accounts and allowance formulas. Tested the two gold and two silver links in each source independently.
+
+### Jeremiah complete as reviewed pilot drafts
+
+- Whole-book coverage: all 52 chapters, 1,364 Hebrew WLC records and 1,299 native Swete records. The boundary verification checks both pinned inventories and every native record's single participation in the correspondence table, including independent Greek order, paragraph splits, spans and Hebrew-only records.
+- Next unfinished translation: **Lamentations 1:1**.
