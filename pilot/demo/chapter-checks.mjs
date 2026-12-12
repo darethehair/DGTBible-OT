@@ -15968,6 +15968,37 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(mt(18).layers.direct.text,/you will be brought down/);
         assert.match(gr(18).layers.direct.text,/Go down and be brought down/);
     }
+    if (verses.some(v=>v.id==="mt/wlc/Ezek/32/1")) {
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/32/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/32/${n}`);
+        assert.match(mt(1).layers.direct.text,/twelfth year.*twelfth month/);
+        assert.match(gr(1).layers.direct.text,/twelfth year.*tenth month/);
+        assert.match(mt(17).layers.direct.text,/fifteenth day of the month/);
+        assert.match(gr(17).layers.direct.text,/fifteenth day of the first month/);
+        assert.match(mt(3).layers.direct.text,/my net.*my dragnet/);
+        const v=gr(3);
+        const word=v.source_tokens.find(t=>t.surface==="τά\u009aδε");
+        assert.match(v.source_text,/τά\u009aδε/);
+        const thus=v.layers.direct.tokens.find(t=>t.surface==="Thus");
+        assert.ok(highlight(v,thus.id).has(word.components[0].id));
+        assert.match(v.layers.transliteration.text,/^tade /);
+        assert.match(v.layers.direct.text,/nets of many peoples.*my hook/);
+        assert.equal(gr(19),undefined);
+        for (const [start,m,g] of [[19,[19,20,21],[20,21]],[22,[22,23],[22,23]],[24,[24,25],[24,25]]]) {
+            const span=findMappingForMT(mt(start).id);
+            assert.equal(span.relation,"span");
+            assert.deepEqual(span.mt,m.map(n=>mt(n).id));
+            assert.deepEqual(span.lxx,g.map(n=>gr(n).id));
+        }
+        assert.match(mt(27).layers.direct.text,/will not lie/);
+        assert.match(gr(27).layers.direct.text,/lay down.*long ago/);
+        assert.match(mt(29).layers.direct.text,/Edom/);
+        assert.match(gr(29).layers.direct.text,/Assyria/);
+        for (const [n,written,oral] of [[31,"המונה","הֲמוֹנ֑וֹ"],[32,"חתיתו","חִתִּיתִ֖י"]])
+            assert.deepEqual(mt(n).readings.map(r=>[r.ketiv.surface,r.qere.surface]),[[written,oral]]);
+        assert.match(mt(32).layers.direct.text,/my terror/);
+        assert.match(gr(32).layers.direct.text,/his terror/);
+    }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
