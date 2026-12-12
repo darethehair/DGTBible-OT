@@ -3975,3 +3975,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 31 Hebrew MT and 31 native Swete records in 31 correspondences. Preserved the two Hebrew judging verbs versus one Greek occurrence, the Hebrew dross versus Swete's mixture, and the Hebrew wall and breach versus Swete's upright conduct.
 - Kept the written and oral dross forms separate at 22:18. Notes identify the truncated Greek form at 22:4 without replacing its pinned display. Repeated distinguishing verbs in Swete 22:26 stay independently linked.
 - Next unfinished translation: **Ezekiel 23:1**.
+
+### Ezekiel 23 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 49 Hebrew MT and 48 native Swete records in 47 correspondences. Swete 23:2 includes Hebrew 23:3, with its attached printed numeral kept as nonlexical text. Hebrew 23:24–25 and Swete 23:24–25 are also a span because the judgment clause breaks differently.
+- Kept the Hebrew idols versus Swete's thoughts in the notes and preserved the cup's distinct ending. All five Hebrew written/oral readings remain visible. The split Greek forms in 23:5 and 23:12 retain the printed fragments and their occurrence links.
+- Made the Unicode regression reuse each text's code-point list for all its token assertions. This changes no rendering, alignment, or validation coverage.
+- Next unfinished translation: **Ezekiel 24:1**.

@@ -70,8 +70,10 @@ for (const verse of language_fixture ? [...verses, language_fixture] : verses) {
             [word, ...word.components])],
         ...Object.values(verse.layers).map(layer => [layer.text, layer.tokens]),
     ]) {
+        // Offsets count Unicode code points, not UTF-16 code units.
+        const codePoints = Array.from(text);
         for (const { start, end, surface } of tokens) {
-            assert.equal(Array.from(text).slice(start, end).join(""), surface);
+            assert.equal(codePoints.slice(start, end).join(""), surface);
         }
     }
 }
