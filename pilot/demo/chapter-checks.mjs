@@ -15301,6 +15301,44 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    const ezek8=verses.find(v=>v.id==="mt/wlc/Ezek/8/1");
+    if(ezek8){
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/8/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/8/${n}`);
+        const span=findMappingForMT(ezek8.id);
+        assert.deepEqual(span.mt,[mt(1).id,mt(2).id]);
+        assert.deepEqual(span.lxx,[gr(1).id]);
+        assert.equal(span.relation,"span");
+        assert.equal(gr(2),undefined);
+        for(let n=3;n<=18;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(1).layers.direct.text,/sixth month/);
+        const v=gr(1);
+        assert.match(v.layers.direct.text,/fifth month/);
+        const mark=v.source_tokens.find(t=>t.surface===" ²");
+        const next=v.source_tokens.find(t=>t.start===mark.end);
+        assert.equal(next.surface,"καὶ");
+        assert.equal(mark.components.length,0);
+        assert.deepEqual(highlight(v,mark.id),new Set([mark.id]));
+        const fifths=v.layers.direct.tokens.filter(t=>t.surface==="fifth");
+        assert.equal(fifths.length,2);
+        for(const [i,form] of ["πέμπτῳ","πέμπτῃ"].entries()){
+            const slot=v.source_tokens.find(t=>t.surface===form).components[0];
+            assert.ok(highlight(v,slot.id).has(fifths[i].id));
+            assert.ok(!highlight(v,slot.id).has(fifths[1-i].id));
+        }
+        const reading=mt(6).readings[0];
+        assert.equal(reading.display,"ketiv");
+        assert.equal(reading.ketiv.surface,"מהם");
+        assert.deepEqual(reading.qere.components.map(t=>t.surface),["מָ֣ה","הֵ֣ם"]);
+        const g16=gr(16),twenty=g16.source_tokens.find(t=>t.surface==="εἴκοσι"),men=g16.source_tokens.find(t=>t.surface==="ἄνδρες");
+        assert.equal(twenty.end,men.start);
+        const twentyWord=g16.layers.direct.tokens.find(t=>t.surface==="twenty"),menWord=g16.layers.direct.tokens.find(t=>t.surface==="men");
+        assert.ok(highlight(g16,twenty.components[0].id).has(twentyWord.id));
+        assert.ok(!highlight(g16,twenty.components[0].id).has(menWord.id));
+        assert.ok(highlight(g16,men.components[0].id).has(menWord.id));
+        assert.match(mt(16).layers.direct.text,/twenty-five men/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
