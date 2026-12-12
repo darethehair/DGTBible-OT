@@ -4046,3 +4046,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Native Swete 33:25 is partial and 33:26 is unmatched; the Greek oracle formula is preserved at native 33:27. Kept the different accusations, images of listening without acting, and distinction between Hebrew's song of love and Swete's sound of a tuned instrument.
 - Exported the distinct Hebrew written and oral readings in 33:13 and 33:16; preserved the irregular pinned Greek surfaces without assimilating the source to the contextual morphology.
 - Next unfinished translation: **Ezekiel 34:1**.
+
+### Ezekiel 34 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 31 Hebrew MT and 31 native Swete records in 31 correspondences. Preserved Hebrew fat versus Swete milk, destruction of the fat and strong versus guarding the strong, and the covenant with the flock versus the covenant explicitly with David.
+- Native Greek 34:9 is a partial correspondence. Retained the irregular Greek spellings in 34:1, 4 and 12, including both linked printed fragments of “were scattered.” Preserved Hebrew's planting for renown, Swete's plant of peace, and Hebrew’s explicit identification of the flock as humans.
+- Next unfinished translation: **Ezekiel 35:1**.
