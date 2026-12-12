@@ -14366,6 +14366,55 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    const jer40 = verses.find(v => v.id === "mt/wlc/Jer/40/1");
+    if (jer40) {
+        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/40/${n}`);
+        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/47/${n}`);
+        for (let n = 1; n <= 16; n++) {
+            const row = findMappingForMT(mt(n).id);
+            if (n === 4 || n === 5) {
+                assert.equal(row.relation,"span");
+                assert.deepEqual(row.mt,[mt(4).id,mt(5).id]);
+                assert.deepEqual(row.lxx,[gr(4).id,gr(5).id]);
+            } else {
+                assert.equal(row.relation,"equivalent");
+                assert.deepEqual(row.lxx,[gr(n).id]);
+            }
+        }
+        for (const [n,k,q] of [[3,"24DfV","242Lg"],[8,"24MkT","24sir"],[16,"24QRV","249Tk"]]) {
+            assert.equal(mt(n).readings[0].ketiv.upstream_id,k);
+            assert.equal(mt(n).readings[0].qere.upstream_id,q);
+        }
+        assert.match(mt(1).layers.direct.text,/from Ramah/);
+        assert.match(gr(1).layers.direct.text,/from Daman/);
+        assert.match(mt(5).layers.direct.text,/a ration and a gift/);
+        assert.match(gr(5).layers.direct.text,/gifts/);
+        assert.match(mt(9).layers.direct.text,/fear serving the Chaldeans/);
+        assert.match(gr(9).layers.direct.text,/fear the servants of the Chaldeans/);
+        assert.doesNotMatch(mt(12).layers.direct.text,/oil/);
+        assert.match(gr(12).layers.direct.text,/oil/);
+        const verse = gr(5);
+        const fused = verse.source_tokens.find(t=>t.surface==="Ἰούδαεἰς");
+        assert.deepEqual(fused.components.map(c=>c.surface),["Ἰούδα","εἰς"]);
+        const ja = verse.layers.direct.tokens.filter(t=>t.surface==="Juda");
+        assert.equal(ja.length,2);
+        assert.ok(!highlight(verse,ja[0].id).has(fused.components[0].id));
+        assert.ok(highlight(verse,ja[1].id).has(fused.components[0].id));
+        assert.ok(!highlight(verse,ja[1].id).has(fused.components[1].id));
+        const ta = verse.layers.direct.tokens.filter(t=>t.surface==="to" && highlight(verse,t.id).has(fused.components[1].id));
+        assert.equal(ta.length,1);
+        assert.ok(!highlight(verse,ta[0].id).has(fused.components[0].id));
+        const eye = mt(4);
+        const norm=s=>s.normalize("NFD").replace(/\p{M}/gu,"");
+        const src=eye.source_tokens.flatMap(t=>t.components).filter(c=>["עיני","עינ"].includes(norm(c.surface)));
+        const en=eye.layers.direct.tokens.filter(t=>t.surface==="eyes");
+        assert.equal(src.length,4);
+        assert.equal(en.length,4);
+        for (const [i,t] of en.entries()) {
+            assert.deepEqual(src.map(c=>highlight(eye,t.id).has(c.id)),src.map((_,j)=>i===j));
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
