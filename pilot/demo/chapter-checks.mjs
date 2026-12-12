@@ -13722,6 +13722,37 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(30).layers.direct.text,/banished/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Jer/23/1")) {
+        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/23/"+n);
+        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/23/"+n);
+        for (let n=1;n<=40;n++) {
+            const mapping=findMappingForMT(mt(n).id);
+            if (n===30 || n===31) {
+                assert.equal(mapping.relation,"unmatched");
+                assert.deepEqual(mapping.lxx,[]);
+                assert.equal(gr(n),undefined);
+            } else assert.deepEqual(mapping.lxx,[gr(n).id]);
+            if (n===7 || n===8) assert.match(mapping.provenance,/after 23:40/);
+        }
+        assert.deepEqual(mt(18).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["246EF","24ght"]]);
+        assert.deepEqual(gr(6).source_tokens.slice(-4).map(t=>t.surface),["Ἐν","τοῖς","προφήταις","."]);
+        assert.match(mt(6).layers.direct.text,/Yahweh Our Righteousness/);
+        assert.match(gr(6).layers.direct.text,/Iosedek. Among the prophets/);
+        for (const [v,pattern,word] of [[mt(25),/^חלמתי$/u,"dreamed"],[gr(33),/^λημμα$/u,"burden"],[mt(33),/^משא$/u,"burden"]]) {
+            const src=v.source_tokens.flatMap(t=>t.components).filter(c=>pattern.test(c.surface.normalize("NFD").replace(/\p{M}/gu,"")));
+            const en=v.layers.direct.tokens.filter(t=>t.surface.toLowerCase()===word);
+            assert.equal(src.length,2);
+            assert.equal(en.length,2);
+            for (const [i,w] of en.entries()) {
+                const active=highlight(v,w.id);
+                for (const [j,c] of src.entries()) assert.equal(active.has(c.id),i===j);
+            }
+        }
+        assert.match(mt(29).layers.direct.text,/hammer/);
+        assert.match(gr(29).layers.direct.text,/axe/);
+        assert.match(gr(33).layers.direct.text,/You are the burden/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
