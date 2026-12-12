@@ -3914,3 +3914,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 28 Hebrew MT and 28 native Swete records in 28 correspondences. Retained the active Hebrew and passive Greek descriptions in the sign, and the Hebrew written “her help” versus oral “his help” at 12:14.
 - Kept the independent proverbs and distinctly linked repeated speaking verbs. At 12:28 Hebrew says the spoken word will be done; Swete uses the active “I will do it.” Both preserve separate wording and alignments, not a harmonized rendering.
 - Next unfinished translation: **Ezekiel 13:1**.
+
+### Ezekiel 13 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 23 Hebrew MT and 23 native Swete records in 23 correspondences. Retained foxes in ruins versus deserted places and the different breach, flock and wall expressions.
+- Preserved the visible division of the Greek seeing verb in 13:6 and tested the separate peace occurrences in 13:10. The uncertain sewn objects and the Hebrew flying expression are documented without replacing either with the Greek cushions and dispersal.
+- Next unfinished translation: **Ezekiel 14:1**.
