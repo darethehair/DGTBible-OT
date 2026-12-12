@@ -3831,3 +3831,13 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Retained all six WLC written/oral pairs, including the grouped wilderness comparison and independent nearby jackal reading. The divided Swete name Jerusalem and word for squares are rejoined as single words with their exact letters. Tested both Hebrew occurrences of “end” separately.
 - Notes preserve the separate gold versus silver, jackals versus serpents, elders versus prophets, and Edom with or without a named land of Uz, separately from the Greek cup of the Lord.
 - Next unfinished translation: **Lamentations 5:1**.
+
+### Lamentations 5 and book boundary
+
+- Independently translated, occurrence-aligned and separately reviewed 22 Hebrew MT and 22 native Swete records in 22 correspondences. The final poem retains its 22-verse length without alphabetic headings.
+- Preserved six written/oral pairs and distinguished Hebrew water purchased with silver and grinding labor from Swete’s shorter wood clause and weeping. Kept the active versus passive return and the different force of the final conjunction; verified both Greek rejection expressions independently.
+
+### Lamentations complete as reviewed pilot drafts
+
+- Whole-book coverage: five chapters, 154 Hebrew WLC records and 150 native Swete records. The boundary gate checks each native record against the pinned inventory and ensures each is mapped exactly once, including the Hebrew-only verses, shifted spans, and unnumbered Greek prologue retained in a study note.
+- Next unfinished translation: **Ezekiel 1:1**.
