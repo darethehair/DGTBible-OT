@@ -3751,3 +3751,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Preserved the form of the Greek heading, including anomalous pinned spellings and the dative son/name phrase; checked the separate “Alas” links in 51:33.
 - Kept the Hebrew weariness versus Greek sleeping, the Hebrew whole-land clause, and Baruch's life as plunder versus a gain.
 - Next unfinished translation: **Jeremiah 46:1**.
+
+### Jeremiah 46 integrated
+
+- Independently translated, occurrence-aligned and linguistically reviewed 28 Hebrew MT and 25 native Swete records, across 26 correspondences. The unmatched Hebrew heading and 46:26 retain no invented counterpart. Swete 26:1 belongs to Elam; 26:6 combines the Greek river question with its preceding passage, and the 22–23 span retains the different woodcutter clause boundaries.
+- Preserved the Hebrew first-person written versus second-person oral reading at 46:11, the split Greek royal title, the separate place names, the Greek reference to Apis and the Greek sword, and the distinct Hebrew and Greek epithets and judgments.
+- Verified both separate Hebrew Pharaoh occurrences in 46:25 and kept the extra feminine sentence in native Swete 26:28.
+- Next unfinished translation: **Jeremiah 47:1**.
