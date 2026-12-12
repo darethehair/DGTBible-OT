@@ -14457,6 +14457,50 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    const jer42 = verses.find(v => v.id === "mt/wlc/Jer/42/1");
+    if (jer42) {
+        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/42/${n}`);
+        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/49/${n}`);
+        for (let n = 1; n <= 22; n++) {
+            const row = findMappingForMT(mt(n).id);
+            const span = n === 1 || n === 2 ? [1,2] : n === 19 || n === 20 ? [19,20] : null;
+            if (span) {
+                assert.equal(row.relation,"span");
+                assert.deepEqual(row.mt,span.map(i=>mt(i).id));
+                assert.deepEqual(row.lxx,span.map(i=>gr(i).id));
+            } else {
+                assert.equal(row.relation,"equivalent");
+                assert.deepEqual(row.lxx,[gr(n).id]);
+            }
+        }
+        assert.equal(mt(6).readings[0].ketiv.upstream_id,"248yL");
+        assert.equal(mt(6).readings[0].qere.upstream_id,"24JrR");
+        assert.equal(mt(20).readings[0].ketiv.upstream_id,"24mjk");
+        assert.equal(mt(20).readings[0].qere.upstream_id,"24NKg");
+        assert.match(mt(1).layers.direct.text,/Jezaniah/);
+        assert.match(gr(1).layers.direct.text,/Azarias/);
+        assert.match(mt(10).layers.direct.text,/I have relented/);
+        assert.match(gr(10).layers.direct.text,/I am at rest/);
+        assert.match(mt(12).layers.direct.text,/he will return you/);
+        assert.match(gr(12).layers.direct.text,/I will return you/);
+        assert.match(gr(17).layers.direct.text,/foreigners/);
+        for (const n of [17,22]) {
+            assert.match(mt(n).layers.direct.text,/plague/);
+            assert.doesNotMatch(gr(n).layers.direct.text,/plague/);
+        }
+        assert.ok(gr(19).source_tokens.some(t=>t.surface==="γνώσεσθ"));
+        for (const [verse,forms] of [[mt(6),["קול"]],[gr(6),["φωνην","φωνης"]]]) {
+            const norm=s=>s.normalize("NFD").replace(/\p{M}/gu,"");
+            const src=verse.source_tokens.flatMap(t=>t.components).filter(c=>forms.includes(norm(c.surface)));
+            const en=verse.layers.direct.tokens.filter(t=>t.surface==="voice");
+            assert.equal(src.length,2);
+            assert.equal(en.length,2);
+            for (const [i,t] of en.entries()) {
+                assert.deepEqual(src.map(c=>highlight(verse,t.id).has(c.id)),src.map((_,j)=>i===j));
+            }
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
