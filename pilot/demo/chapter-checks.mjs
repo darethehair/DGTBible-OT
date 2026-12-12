@@ -14070,6 +14070,47 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(39).layers.direct.text, /another way and another heart/);
     }
 
+    const jer33 = verses.find(v => v.id === "mt/wlc/Jer/33/1");
+    if (jer33) {
+        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/33/${n}`);
+        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/40/${n}`);
+        for (let n = 1; n <= 26; n++) {
+            const row = findMappingForMT(mt(n).id);
+            if (n <= 13) {
+                assert.equal(row.relation, "equivalent");
+                assert.deepEqual(row.lxx, [gr(n).id]);
+            } else {
+                assert.equal(row.relation, "unmatched");
+                assert.deepEqual(row.lxx, []);
+                assert.equal(gr(n), undefined);
+            }
+        }
+        assert.equal(mt(8).readings[0].qere.upstream_id,"24HJr");
+        assert.equal(mt(26).readings[0].ketiv.upstream_id,"24enK");
+        assert.equal(mt(26).readings[0].qere.upstream_id,"24K5U");
+        assert.match(mt(3).layers.direct.text, /inaccessible things/);
+        assert.match(gr(3).layers.direct.text, /strong things/);
+        assert.match(mt(8).layers.direct.text, /I will forgive/);
+        assert.match(gr(8).layers.direct.text, /certainly not remember/);
+        assert.match(mt(15).layers.direct.text, /a righteous Branch/);
+        assert.match(mt(18).layers.direct.text, /the Levites/);
+        for (const verse of [mt(11),gr(11)]) {
+            const normalize = s => s.normalize("NFD").replace(/\p{M}/gu,"");
+            const forms = ["קול","φωνη"];
+            const src = verse.source_tokens.flatMap(t => t.components)
+                .filter(c => forms.includes(normalize(c.surface)));
+            const en = verse.layers.direct.tokens.filter(t => t.surface === "sound");
+            assert.equal(src.length,5);
+            assert.equal(en.length,5);
+            for (const [i,token] of en.entries()) {
+                const active = highlight(verse,token.id);
+                assert.deepEqual(src.map(c => active.has(c.id)),src.map((_,j) => i === j));
+            }
+        }
+        assert.match(mt(11).layers.direct.text,/bring thanksgiving/);
+        assert.match(gr(11).layers.direct.text,/bring in gifts/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
