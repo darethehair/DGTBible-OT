@@ -3688,3 +3688,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Preserved the differences in the source list of nations, the where/how question to Baruch, the officials' contrasting advice about burning the scroll, and who took the replacement sheet. Both sources' repeated fire and brazier occurrences remain separately linked.
 - Joined the exact pinned Greek break within ἠρώτησαν in 43:17 and both separated prefixes at 43:29 without changing the running letters or verse numbering. Added focused tests for these boundaries and separately linked repeated readings at 43:6.
 - Next unfinished translation: **Jeremiah 37:1**.
+
+### Jeremiah 37 integrated
+
+- Independently translated, occurrence-aligned and linguistically reviewed 21 Hebrew MT and 21 native Swete records (44:1–21), across 21 correspondences. Kept the WLC written/oral variants at 37:4 and 19.
+- Preserved the differing predecessors in verse 1, the contrasting movement of the Chaldeans in verse 5, and Hebrew taking a share versus Swete buying in verse 12.
+- Kept the differing confinement accounts and the Hebrew plea versus the Greek question at 37:20. Both Hebrew occurrences of the guard court have independently tested court and guard links in 37:21.
+- Next unfinished translation: **Jeremiah 38:1**.
