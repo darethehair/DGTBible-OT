@@ -15567,6 +15567,30 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(61).layers.direct.text,/for building up/);
     }
 
+
+    const ezek17=verses.find(v=>v.id==="mt/wlc/Ezek/17/1");
+    if(ezek17){
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/17/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/17/${n}`);
+        for(let n=1;n<=24;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(3).layers.direct.text,/full of plumage/);
+        assert.match(gr(3).layers.direct.text,/full of talons/);
+        assert.match(mt(16).layers.direct.text,/whose oath.*whose covenant/);
+        assert.match(gr(16).layers.direct.text,/my curse.*my covenant/);
+        assert.match(mt(20).layers.direct.text,/bring him to Babylon/);
+        assert.doesNotMatch(gr(20).layers.direct.text,/Babylon/);
+        assert.match(gr(23).layers.direct.text,/I will hang it.*Its branches will be restored/);
+        assert.equal(mt(21).readings[0].ketiv.surface,"מברחו");
+        assert.equal(mt(21).readings[0].qere.surface,"מִבְרָחָ֤יו");
+        for(const [v,word,forms] of [[mt(15),"escape",["יִמָּלֵט֙","נִמְלָֽט"]],[gr(15),"rescued",["διασωθήσεται"]]]){
+            const src=v.source_tokens.flatMap(t=>t.components).filter(t=>forms.includes(t.surface));
+            const en=v.layers.direct.tokens.filter(t=>t.surface===word);
+            assert.equal(src.length,2);
+            assert.equal(en.length,2);
+            for(let i=0;i<2;i++) assert.deepEqual(src.filter(t=>highlight(v,en[i].id).has(t.id)).map(t=>t.id),[src[i].id]);
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
