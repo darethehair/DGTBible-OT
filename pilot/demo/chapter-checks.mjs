@@ -15020,6 +15020,42 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(59).layers.direct.text,/you judged my case/);
     }
 
+    const lam4=verses.find(v=>v.id==="mt/wlc/Lam/4/1");
+    if (lam4) {
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Lam/4/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Lam/4/${n}`);
+        for (let n=1;n<=22;n++) {
+            const row=findMappingForMT(mt(n).id);
+            if (n>=17&&n<=19) {
+                assert.equal(row.relation,"span");
+                assert.deepEqual(row.mt,[17,18,19].map(k=>mt(k).id));
+                assert.deepEqual(row.lxx,[17,18,19].map(k=>gr(k).id));
+            } else assert.deepEqual(row.lxx,[gr(n).id]);
+        }
+        assert.match(mt(1).layers.direct.text,/fine gold/);
+        assert.match(gr(1).layers.direct.text,/good silver/);
+        assert.match(mt(3).layers.direct.text,/jackals/);
+        assert.match(gr(3).layers.direct.text,/serpents/);
+        assert.deepEqual(mt(3).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),
+            [["25f13","255on"],["257vQ","25Zzg"]]);
+        assert.equal(mt(3).readings[1].ketiv.surface,"כי ענים");
+        assert.deepEqual(mt(3).readings[1].ketiv.components.map(c=>c.upstream_id),["257vQ","25JoL"]);
+        for (const [n,ids] of [[12,["25Vfr","25tkY"]],[16,["25P5E","25yrH"]],
+            [17,["25rbK","25fQG"]],[21,["25FrL","25q3X"]]])
+            assert.deepEqual(mt(n).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[ids]);
+        assert.equal(gr(12).source_tokens.filter(t=>t.kind==="word"&&t.surface==="Ἰερουσαλήμ").length,1);
+        assert.equal(gr(18).source_tokens.filter(t=>t.kind==="word"&&t.surface==="πλατείαις").length,1);
+        assert.match(mt(21).layers.direct.text,/land of Uz/);
+        assert.doesNotMatch(gr(21).layers.direct.text,/Uz/);
+        assert.match(gr(21).layers.direct.text,/cup of the Lord/);
+        const he=mt(18), words=he.layers.direct.tokens.filter(t=>t.surface==="end");
+        const src=he.source_tokens.flatMap(t=>t.components).filter(c=>["קִצֵּ֛י","קִצֵּֽי"].includes(c.surface));
+        assert.equal(words.length,2);
+        assert.equal(src.length,2);
+        for (const [i,t] of words.entries())
+            assert.deepEqual(src.map(c=>highlight(he,t.id).has(c.id)),src.map((_,j)=>i===j));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

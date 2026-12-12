@@ -3824,3 +3824,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Kept the independently placed Greek acrostic labels and the native 45–46 span. Swete 46 begins with material from Hebrew 45, then carries a separate printed superscript 46 before the next clause, outside the lexical links.
 - Retained all four WLC written/oral pairs and tested both Hebrew remembering links individually. Notes preserve the Hebrew first-person plural in 22, the distinct mercies and hope of 22–24, contrasting ash imagery, and Hebrew’s plea “Judge my case” versus Swete’s statement “you judged my case.”
 - Next unfinished translation: **Lamentations 4:1**.
+
+### Lamentations 4 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 22 Hebrew MT and 22 native Swete records across 20 correspondences. The 17–19 span preserves the two shifts in clause boundaries without renumbering either witness.
+- Retained all six WLC written/oral pairs, including the grouped wilderness comparison and independent nearby jackal reading. The divided Swete name Jerusalem and word for squares are rejoined as single words with their exact letters. Tested both Hebrew occurrences of “end” separately.
+- Notes preserve the separate gold versus silver, jackals versus serpents, elders versus prophets, and Edom with or without a named land of Uz, separately from the Greek cup of the Lord.
+- Next unfinished translation: **Lamentations 5:1**.
