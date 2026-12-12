@@ -3765,3 +3765,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Kept the Hebrew reference to Pharaoh and Gaza in the heading, the distinct Tyre and Sidon wording, Caphtor versus unnamed islands, and the remaining Enakeim and differing commands to the sword in Swete. Verified the two separate Greek “how long” links.
 - Separated the two printed Greek markers from their following lexical words without changing the visible source characters or their adjacency; tested both exact native locations.
 - Next unfinished translation: **Jeremiah 48:1**.
+
+### Jeremiah 48 integrated
+
+- Independently translated, occurrence-aligned and linguistically reviewed 47 Hebrew MT and 45 native Swete records, across 47 correspondences. Retained the two native Moab-opening Greek paragraphs and the three unmatched closing Hebrew records, including the restoration promise.
+- Preserved the WLC written/oral pairs, including the exact divided word and oral form at 48:44. Kept separate Greek place names, the shrub/wild donkey contrast, wine lees versus glory, the related but distinct jar passages, and the different wording of the three dangers.
+- Tested all three Hebrew “shout” occurrences independently, the Greek morning/evening contrast, and the native Hebrew and Greek verse inventories for this oracle.
+- Next unfinished translation: **Jeremiah 49:1**.
