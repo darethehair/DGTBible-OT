@@ -1418,6 +1418,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             # Keep the attached Swete reference mark as nonlexical source punctuation.
             words.append((None, None, [(" ¹", None, None)], None))
             chunk = chunk[1:]
+        if (book, chapter, number, paragraph, chunk) == ("Jer", 52, 8, None, "⁹καὶ"):
+            # A printed 9 begins the embedded continuation inside native verse 8.
+            words.append((None, None, [(" ⁹", None, None)], None))
+            chunk = "καὶ"
         if (book, chapter, number, paragraph, chunk) == ("Jer", 45, 7, None, "⁷καὶ"):
             # Keep the printed marker in the native wrapper after the opening continuation.
             words.append((None, None, [(" ⁷", None, None)], None))
@@ -1571,6 +1575,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and (number, surface, source_text) in {("21a", "ἐὰν", "a")})
             and not (corpus == "lxx" and book == "Prov" and chapter == 7
                      and (number, surface, source_text) in {("1a", "υἱέ", "a")})
+            and not (corpus == "lxx" and (book, chapter, number, paragraph, surface) == ("Jer", 52, 8, None, "καὶ")
+                     and source_text.endswith(" ⁹"))
             and not (corpus == "lxx" and (book, chapter, number, paragraph, surface) == ("Jer", 29, 1, 2, "Τάδε")
                      and source_text == "(2)")
             and not (corpus == "lxx" and (book, chapter, number, paragraph, surface) == ("Jer", 29, 6, None, "ἡ")
