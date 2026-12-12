@@ -3908,3 +3908,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 25 Hebrew MT and 23 native Swete records in 25 correspondences. Hebrew 11:11–12 has no distinct Swete counterpart. Retained the different names at the gate, the two forms of the house-building saying, and the differing tense and person of the dispersal and return promises.
 - Verified each repeated command to prophesy and all three separate giving verbs at 11:19. Hebrew “one heart” and “in the midst of you” remain distinct from Swete “a different heart” and “in them.”
 - Next unfinished translation: **Ezekiel 12:1**.
+
+### Ezekiel 12 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 28 Hebrew MT and 28 native Swete records in 28 correspondences. Retained the active Hebrew and passive Greek descriptions in the sign, and the Hebrew written “her help” versus oral “his help” at 12:14.
+- Kept the independent proverbs and distinctly linked repeated speaking verbs. At 12:28 Hebrew says the spoken word will be done; Swete uses the active “I will do it.” Both preserve separate wording and alignments, not a harmonized rendering.
+- Next unfinished translation: **Ezekiel 13:1**.
