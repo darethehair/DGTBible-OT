@@ -3866,3 +3866,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 17 Hebrew MT and 17 native Swete records in 17 correspondences. Preserved 390 in Hebrew 4:5 and 4:9, 190 at the parallel Greek locations and Swete’s separate 150 in 4:4; both the Hebrew and Greek retain 40 in 4:6.
 - Preserved the two WLC written/oral pairs and tested both separate Hebrew “day” occurrences in the repeated day-for-year formula. Notes distinguish figures of confinement, the differing arm imagery, and the two explanations of the symbolic ration without harmonizing them.
 - Next unfinished translation: **Ezekiel 5:1**.
+
+### Ezekiel 5 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 17 Hebrew MT and 17 native Swete records in 17 correspondences. Preserved the Hebrew thirds and Greek fourths in 5:2 and 5:12. Tested all seven occurrences in 5:2 individually.
+- Preserved sanctuary versus holy things in 5:11, plural “they will know” versus singular “you will know” in 5:13, and the split Greek form in 5:4. Notes flag apparent transcription anomalies without changing the pinned text.
+- Next unfinished translation: **Ezekiel 6:1**.
