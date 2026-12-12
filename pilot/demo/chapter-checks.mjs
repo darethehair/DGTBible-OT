@@ -4,8 +4,14 @@ import { pathToFileURL } from "node:url";
 import { highlight } from "./highlight.mjs";
 
 export function checkChapterRegressions({ verses, correspondence }) {
-    // Evaluate the verse lookup once, not inside the full correspondence scan.
-    const findMappingForMT = verseId => correspondence.find(row => row.mt.includes(verseId));
+    // Preserve Array.find's first matching row, including where MT spans overlap.
+    const firstMappingByMT = new Map();
+    for (const row of correspondence) {
+        for (const id of row.mt) {
+            if (!firstMappingByMT.has(id)) firstMappingByMT.set(id, row);
+        }
+    }
+    const findMappingForMT = verseId => firstMappingByMT.get(verseId);
     const levSix18 = verses.find(verse => verse.id === "mt/wlc/Lev/6/18");
     if (levSix18) {
         const norm = s => s.normalize("NFD").replace(/\p{M}/gu, "");
@@ -15500,6 +15506,25 @@ export function checkChapterRegressions({ verses, correspondence }) {
             const en=v.layers.direct.tokens.find(t=>t.surface===english);
             const src=v.source_tokens.flatMap(t=>t.components).find(t=>t.surface===hebrew);
             assert.ok(highlight(v,en.id).has(src.id));
+        }
+    }
+
+
+    const ezek15=verses.find(v=>v.id==="mt/wlc/Ezek/15/1");
+    if(ezek15){
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/15/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/15/${n}`);
+        for(let n=1;n<=8;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.match(mt(4).layers.direct.text,/both its ends.*its middle was charred/);
+        assert.match(gr(4).layers.direct.text,/annual pruning/);
+        assert.match(mt(7).layers.direct.text,/you will know/);
+        assert.match(gr(7).layers.direct.text,/they will know/);
+        for(const [v,forms] of [[mt(7),["פָּנַ","פָּנַ֖"]],[gr(7),["πρόσαοπόν","πρόσωπόν"]]]){
+            const src=v.source_tokens.flatMap(t=>t.components).filter(t=>forms.includes(t.surface));
+            const en=v.layers.direct.tokens.filter(t=>t.surface==="face");
+            assert.equal(src.length,2);
+            assert.equal(en.length,2);
+            for(let i=0;i<2;i++) assert.deepEqual(src.filter(t=>highlight(v,en[i].id).has(t.id)).map(t=>t.id),[src[i].id]);
         }
     }
 

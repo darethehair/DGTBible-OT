@@ -3926,3 +3926,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 23 Hebrew MT and 23 native Swete records in 22 correspondences. Retained Hebrew idols and a stumbling block versus Greek thoughts and punishment, and the differences in the four judgments and descriptions of the surviving children.
 - Preserved the written and oral Hebrew forms at 14:4, 14:14 and 14:20. Aligned 14:22–23 as a span without renumbering or combining the verse records: Swete 14:23 begins by completing the preceding statement about what the survivors' observers will see.
 - Next unfinished translation: **Ezekiel 15:1**.
+
+### Ezekiel 15 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed eight Hebrew MT and eight native Swete records in eight correspondences. Preserved Hebrew's burning of both ends and charring of the middle alongside Swete's distinct annual pruning or clearing.
+- Kept the passive opening of the Hebrew questions and the active Greek pair, and the separate tense, person and spelling features in 15:7. The two face occurrences in each witness are tested individually.
+- Next unfinished translation: **Ezekiel 16:1**.
