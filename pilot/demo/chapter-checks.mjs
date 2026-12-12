@@ -15641,6 +15641,43 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(highlight(gv,as.id).has(prev.components[0].id));
     }
 
+
+    const ezek20=verses.find(v=>v.id==="mt/wlc/Ezek/20/1");
+    if(ezek20){
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/20/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/20/${n}`);
+        for(let n=1;n<=44;n++) {
+            if(n!==31&&n!==32) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        }
+        const span=findMappingForMT(mt(31).id);
+        assert.equal(span.relation,"span");
+        assert.deepEqual(span.mt,[mt(31).id,mt(32).id]);
+        assert.deepEqual(span.lxx,[gr(31).id,gr(32).id]);
+        assert.match(mt(1).layers.direct.text,/fifth month.*tenth/);
+        assert.match(gr(1).layers.direct.text,/fifteenth of the month/);
+        assert.doesNotMatch(gr(1).layers.direct.text,/fifth month/);
+        assert.match(mt(37).layers.direct.text,/bond of the covenant/);
+        assert.match(gr(37).layers.direct.text,/my rod.*by number/);
+        const g26=gr(26);
+        assert.match(g26.source_text,/διαπορεύεσθαίμε/u);
+        const pass=g26.source_tokens.find(t=>t.surface==="διαπορεύεσθαί");
+        const me=g26.source_tokens.find(t=>t.surface==="με");
+        assert.equal(pass.end,me.start);
+        const en=g26.layers.direct.tokens;
+        const targetPass=en.find(t=>t.surface==="pass");
+        const targetMe=en.filter(t=>t.surface==="I")[1];
+        assert.ok(highlight(g26,targetPass.id).has(pass.components[0].id));
+        assert.ok(highlight(g26,targetMe.id).has(me.components[0].id));
+        assert.ok(!highlight(g26,targetMe.id).has(pass.components[0].id));
+        for(const [v,forms,count] of [[mt(28),["שָׁ֤ם","שָׁם֙","שָׁ֗ם","שָׁ֖ם"],4],[gr(28),["ἐκεῖ"],3]]){
+            const src=v.source_tokens.flatMap(t=>t.components).filter(t=>forms.includes(t.surface));
+            const words=v.layers.direct.tokens.filter(t=>t.surface==="there");
+            assert.equal(src.length,count);
+            assert.equal(words.length,count);
+            for(let i=0;i<count;i++) assert.deepEqual(src.filter(t=>highlight(v,words[i].id).has(t.id)).map(t=>t.id),[src[i].id]);
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

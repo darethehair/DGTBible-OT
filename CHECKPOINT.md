@@ -3956,3 +3956,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 14 Hebrew MT and 14 native Swete records in 14 correspondences. Kept the Hebrew princes and lioness separate from Swete's ruler and cub, and the distinct losses, means of restraint, vine imagery, and closing lament.
 - Preserved the difficult Hebrew widows and blood expressions without harmonizing them to the Greek. Swete's final joined preposition and lament noun still display together, with separate links to their English occurrences.
 - Next unfinished translation: **Ezekiel 20:1**.
+
+### Ezekiel 20 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 44 Hebrew MT and 44 native Swete records in 43 correspondence groups. Matched Hebrew and Greek 20:1–44; Swete's native 20:45–49 belongs with Hebrew 21:1–5 and remains for the next chapter.
+- Preserved the tenth day of the fifth month versus Swete's fifteenth day without a month ordinal; two kinds of oath or hand language, and the rod and covenant-bond contrast. Kept the opening of Greek 20:32's thought in native 20:31 and used a 31–32 span without renumbering.
+- Retained the joined display of the Swete infinitive and its subject at 20:26, with separate occurrence links, and tested the repeated offerings in 20:28.
+- Next unfinished translation: **Ezekiel 21:1**.

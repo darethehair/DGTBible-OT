@@ -1122,6 +1122,11 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         text, count = re.subn(r"πλα-?\s+τείαις", "πλατείαις", text)
         if count != 1:
             raise ValueError("Unexpected Swete Lamentations 4:18 printed word division")
+    if (book, chapter, number, paragraph) == ("Ezek", 20, 26, None):
+        # The pinned infinitive and its subject touch in the running text.
+        if text.count("διαπορεύεσθαίμε") != 1:
+            raise ValueError("Unexpected Swete Ezekiel 20:26 joined words")
+        text = text.replace("διαπορεύεσθαίμε", "διαπορεύεσθαί με")
     if (book, chapter, number, paragraph) == ("Ezek", 19, 14, None):
         # Split the last preposition and noun for alignment; retain their joined source display.
         if text.count("εἰςθρῆνον") != 1:
@@ -1809,6 +1814,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith(" 20"))
             and not ((book, chapter, number, surface) == ("Ezra", 5, 4, "καὶ")
                      and source_text.endswith(" ⁵"))
+            and not (corpus == "lxx" and (book, chapter, number, surface) == ("Ezek", 20, 26, "με")
+                     and source_text.endswith("διαπορεύεσθαί"))
             and not (corpus == "lxx" and (book, chapter, number, surface) == ("Ezek", 19, 14, "θρῆνον")
                      and source_text.endswith("ἔσται εἰς"))
             and not (corpus == "lxx" and (book, chapter, number, surface) == ("Ezek", 16, 45, "θυγάτηρ")
