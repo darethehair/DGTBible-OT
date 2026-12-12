@@ -1122,6 +1122,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         text, count = re.subn(r"πλα-?\s+τείαις", "πλατείαις", text)
         if count != 1:
             raise ValueError("Unexpected Swete Lamentations 4:18 printed word division")
+    if (book, chapter, number, paragraph) == ("Ezek", 8, 16, None):
+        if text.count("εἴκοσιἄνδρες") != 1:
+            raise ValueError("Unexpected Swete Ezekiel 8:16 joined words")
+        text = text.replace("εἴκοσιἄνδρες", "εἴκοσι ἄνδρες")
     if book == "Ezek" and chapter == 3 and paragraph is None and number in (3, 12):
         joined, parts = {3: ("στόματίμου", "στόματί μου"),
                          12: ("καὶἤκουσα", "καὶ ἤκουσα")}[number]
@@ -1492,6 +1496,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             # Keep the printed marker in the native wrapper after the opening continuation.
             words.append((None, None, [(" ⁷", None, None)], None))
             chunk = "καὶ"
+        if (book, chapter, number, paragraph, chunk) == ("Ezek", 8, 1, None, "²καὶ"):
+            # Preserve the embedded printed 2 separately from the adjacent word.
+            words.append((None, None, [(" ²", None, None)], None))
+            chunk = "καὶ"
         if (book, chapter, number, paragraph, chunk) == ("Ezek", 7, 9, None, "¹0᾿δοὺ"):
             # Preserve the attached printed 10 inside the pinned native verse 9.
             words.append((None, None, [(" ¹0", None, None)], None))
@@ -1660,6 +1668,10 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
             and not (corpus == "lxx" and book == "Ezek" and chapter == 3 and paragraph is None
                      and ((number == 3 and surface == "μου" and source_text.endswith("στόματί"))
                           or (number == 12 and surface == "ἤκουσα" and source_text.endswith("κατόπισθέν μου, καὶ"))))
+            and not (corpus == "lxx" and (book, chapter, number, paragraph, surface) == ("Ezek", 8, 1, None, "καὶ")
+                     and source_text.endswith(" ²"))
+            and not (corpus == "lxx" and (book, chapter, number, paragraph, surface) == ("Ezek", 8, 16, None, "ἄνδρες")
+                     and source_text.endswith("εἴκοσι"))
             and not (corpus == "lxx" and (book, chapter, number, paragraph, surface) == ("Ezek", 7, 9, None, "᾿δοὺ")
                      and source_text.endswith(" ¹0"))
             and not (corpus == "lxx" and (book, chapter, number, paragraph, surface) == ("Ezek", 1, 2, None, "καὶ")
@@ -2165,6 +2177,19 @@ def import_mt_readings(cache, book, chapter, number):
             components = [reading_form(w) for w in oral]
             group = dict(surface=" ".join(w["surface"] for w in components),
                          upstream_id="12cPo", morphology=None, language="hbo",
+                         components=components)
+            readings.append(dict(display="ketiv", ketiv=reading_form(original), qere=group))
+            continue
+        elif (book, chapter, number, original.get("id")) == ("Ezek", 8, 6, "26ML5"):
+            # Keep each attested word of the oral reading for the single written form.
+            oral = note.findall("./{*}rdg[@type='x-qere']/{*}w") if note is not None else []
+            if (original.text != "מ/הם" or note is None
+                    or note.findtext("./{*}catchWord") != original.text
+                    or [(w.get("id"), w.text) for w in oral] != [("26vua", "מָ֣ה"), ("26v3n", "הֵ֣ם")]):
+                raise ValueError("Unexpected WLC Ezekiel 8:6 grouped qere")
+            components = [reading_form(w) for w in oral]
+            group = dict(surface=" ".join(w["surface"] for w in components),
+                         upstream_id="26vua", morphology=None, language="hbo",
                          components=components)
             readings.append(dict(display="ketiv", ketiv=reading_form(original), qere=group))
             continue

@@ -3884,3 +3884,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 27 Hebrew MT and 26 native Swete records in 27 correspondences. MT 7:3–4 corresponds to native Swete 7:7–8; MT 7:6–9 to Swete 7:3–6. MT 7:5 lacks a Greek running counterpart. Greek’s printed 10 is still inside native 7:9 and remains nonlexical; the next Greek record retains native 7:11s.
 - Verified the two WLC written/oral pairs, both independently linked Greek “Look” occurrences, and the joint link for the two pinned Greek eye fragments. Recorded the distinct buyer/seller wording, silver and gold clauses, and Greek atonement versus Hebrew anguish without harmonizing the witnesses.
 - Next unfinished translation: **Ezekiel 8:1**.
+
+### Ezekiel 8 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 18 Hebrew MT and 17 native Swete records in 17 correspondences. Hebrew 8:1–2 maps to native Swete 8:1, where the vision begins after embedded printed ². Preserved the sixth/fifth month difference and checked both Greek “fifth” occurrences individually.
+- Preserved both oral words for the single Hebrew written form at 8:6, the distinct names in 8:11, and Hebrew about twenty-five versus Greek about twenty at 8:16. In Greek, twenty and men are separately linked without erasing their printed adjacency.
+- Next unfinished translation: **Ezekiel 9:1**.
