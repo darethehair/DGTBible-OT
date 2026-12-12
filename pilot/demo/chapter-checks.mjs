@@ -14611,6 +14611,45 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.deepEqual(cries.map(c=>highlight(gr(33),t.id).has(c.id)),cries.map((_,j)=>i===j));
     }
 
+
+    const jer46 = verses.find(v => v.id === "mt/wlc/Jer/46/1");
+    if (jer46) {
+        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/46/${n}`);
+        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/26/${n}`);
+        for (const n of [1,26]) {
+            const row = findMappingForMT(mt(n).id);
+            assert.equal(row.relation,"unmatched");
+            assert.deepEqual(row.lxx,[]);
+        }
+        for (const [first,last,greek] of [[6,7,[6]],[22,23,[22,23]]]) {
+            for (const n of [first,last]) {
+                const row = findMappingForMT(mt(n).id);
+                assert.equal(row.relation,"span");
+                assert.deepEqual(row.mt,[mt(first).id,mt(last).id]);
+                assert.deepEqual(row.lxx,greek.map(n=>gr(n).id));
+            }
+        }
+        assert.ok(gr(2).source_tokens.some(t=>t.surface==="βασι"));
+        assert.ok(gr(2).source_tokens.some(t=>t.surface==="λεὺς"));
+        assert.equal(mt(11).readings[0].ketiv.upstream_id,"24Uzp");
+        assert.equal(mt(11).readings[0].qere.upstream_id,"24RTA");
+        assert.match(mt(11).layers.direct.text,/I multiplied/);
+        assert.match(gr(11).layers.direct.text,/you multiplied/);
+        assert.doesNotMatch(mt(15).layers.direct.text,/Apis/);
+        assert.match(gr(15).layers.direct.text,/Apis/);
+        assert.match(gr(16).layers.direct.text,/the Greek sword/);
+        assert.match(mt(20).layers.direct.text,/gadfly/);
+        assert.match(gr(20).layers.direct.text,/detachment/);
+        assert.match(gr(28).layers.direct.text,/The fearless and delicate one was handed over/);
+        const pharaoh = mt(25).layers.direct.tokens.filter(t => t.surface==="Pharaoh");
+        const source = mt(25).source_tokens.flatMap(t => t.components)
+            .filter(c => c.surface.normalize("NFD").replace(/\p{M}/gu,"")==="פרעה");
+        assert.equal(pharaoh.length,2);
+        assert.equal(source.length,2);
+        for (const [i,t] of pharaoh.entries())
+            assert.deepEqual(source.map(c=>highlight(mt(25),t.id).has(c.id)),source.map((_,j)=>i===j));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
