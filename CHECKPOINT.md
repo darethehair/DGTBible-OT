@@ -4014,3 +4014,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 26 Hebrew MT and 26 native Swete records in 24 correspondences. Preserved the Hebrew guardian cherub versus Swete’s cherub accompanying and leading the ruler; the distinct gemstone lists and agency; and Hebrew safety versus Swete hope.
 - Exported written and oral readings at 28:3 and retained two spans at 13–14 and 25–26 for the differing verse breaks. Preserved the native Greek 28:26 joined Jacob, printed numeral and conjunction display, and linked the split Greek ash and swords forms without altering source wording.
 - Next unfinished translation: **Ezekiel 29:1**.
+
+### Ezekiel 29 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 21 Hebrew MT and 21 native Swete records in 21 correspondences. Preserved the tenth year/twelfth day versus Swete’s twelfth year/first day, the river monster's scales versus Swete’s wings, and the distinction between Yahweh making a horn sprout and Greek’s horn springing up.
+- Exported the two written/oral Hebrew readings at 29:4 and 29:7, and kept the anomalous Greek forms visible with separate occurrence accounting, including the printed vocative fragments in 29:18.
+- Next unfinished translation: **Ezekiel 30:1**.
