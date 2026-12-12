@@ -1486,6 +1486,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             # Keep the printed marker in the native wrapper after the opening continuation.
             words.append((None, None, [(" ⁷", None, None)], None))
             chunk = "καὶ"
+        if (book, chapter, number, paragraph, chunk) == ("Ezek", 1, 2, None, "(3)καὶ"):
+            # Preserve the printed native verse number and original adjacency outside the lexical word.
+            words.append((None, None, [(" (3)", None, None)], None))
+            chunk = "καὶ"
         if (book, chapter, number, paragraph, chunk) == ("Jer", 29, 1, 2, "(2)Τάδε"):
             # Keep the printed marker in paragraph 2, outside the lexical word.
             words.append((None, None, [("(2)", None, None)], None))
@@ -1639,6 +1643,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith("¹"))
             and not (corpus == "lxx" and (book, chapter, number, paragraph, surface) == ("Jer", 52, 8, None, "καὶ")
                      and source_text.endswith(" ⁹"))
+            and not (corpus == "lxx" and (book, chapter, number, paragraph, surface) == ("Ezek", 1, 2, None, "καὶ")
+                     and source_text.endswith(" (3)"))
             and not (corpus == "lxx" and (book, chapter, number, paragraph, surface) == ("Jer", 29, 1, 2, "Τάδε")
                      and source_text == "(2)")
             and not (corpus == "lxx" and (book, chapter, number, paragraph, surface) == ("Jer", 29, 6, None, "ἡ")
