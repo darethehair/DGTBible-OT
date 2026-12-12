@@ -1492,6 +1492,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             # Keep the printed marker in the native wrapper after the opening continuation.
             words.append((None, None, [(" ⁷", None, None)], None))
             chunk = "καὶ"
+        if (book, chapter, number, paragraph, chunk) == ("Ezek", 7, 9, None, "¹0᾿δοὺ"):
+            # Preserve the attached printed 10 inside the pinned native verse 9.
+            words.append((None, None, [(" ¹0", None, None)], None))
+            chunk = "᾿δοὺ"
         if (book, chapter, number, paragraph, chunk) == ("Ezek", 2, 1, None, "(1)"):
             # Retain the unaligned printed (1) with its original intervening spaces.
             words.append((None, None, [(" (1)", None, None)], None))
@@ -1656,6 +1660,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
             and not (corpus == "lxx" and book == "Ezek" and chapter == 3 and paragraph is None
                      and ((number == 3 and surface == "μου" and source_text.endswith("στόματί"))
                           or (number == 12 and surface == "ἤκουσα" and source_text.endswith("κατόπισθέν μου, καὶ"))))
+            and not (corpus == "lxx" and (book, chapter, number, paragraph, surface) == ("Ezek", 7, 9, None, "᾿δοὺ")
+                     and source_text.endswith(" ¹0"))
             and not (corpus == "lxx" and (book, chapter, number, paragraph, surface) == ("Ezek", 1, 2, None, "καὶ")
                      and source_text.endswith(" (3)"))
             and not (corpus == "lxx" and (book, chapter, number, paragraph, surface) == ("Jer", 29, 1, 2, "Τάδε")
