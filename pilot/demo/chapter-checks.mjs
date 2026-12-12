@@ -14943,6 +14943,41 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(22).layers.direct.text,/they did a gleaning/);
     }
 
+    const lam2=verses.find(v=>v.id==="mt/wlc/Lam/2/1");
+    if (lam2) {
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Lam/2/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Lam/2/${n}`);
+        for (let n=1;n<=22;n++)
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        for (const [n,ids] of [[2,["25xkK","25rGa"]],[14,["25pYb","25g5u"]],[19,["25dWm","25BYg"]]])
+            assert.deepEqual(mt(n).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[ids]);
+        const verse=gr(2), pos=verse.source_tokens.findIndex(t=>t.surface.endsWith("¹"));
+        assert.ok(pos>=0);
+        const mark=verse.source_tokens[pos], following=verse.source_tokens[pos+1];
+        assert.equal(mark.kind,"punctuation");
+        assert.deepEqual(mark.components,[]);
+        assert.equal(following.surface,"κατεπόντισεν");
+        assert.equal(mark.end,following.start);
+        assert.match(verse.source_text,/¹κατεπόντισεν/);
+        for (const [n,forms] of [[8,["καταπατήματος","ἡσθένησεν"]],[18,["ὀφθαλμός"]],
+            [19,["ἐκλυομένων"]],[20,["θηλάζοντα"]],[21,["αίχμαλωσία"]]]) {
+            for (const form of forms)
+                assert.equal(gr(n).source_tokens.filter(t=>t.kind==="word"&&t.surface===form).length,1);
+        }
+        assert.match(mt(3).layers.direct.text,/cut off every horn/);
+        assert.match(gr(3).layers.direct.text,/called together every horn/);
+        assert.match(mt(11).layers.direct.text,/my liver/);
+        assert.match(gr(11).layers.direct.text,/my glory/);
+        assert.match(mt(13).layers.direct.text,/like the sea/);
+        assert.match(gr(13).layers.direct.text,/the cup of your breaking/);
+        const he=mt(5), en=he.layers.direct.tokens.filter(t=>t.surface==="swallowed");
+        const lexical=he.source_tokens.flatMap(t=>t.components).filter(c=>["בִּלַּ֣ע","בִּלַּע֙"].includes(c.surface));
+        assert.equal(en.length,2);
+        assert.equal(lexical.length,2);
+        for (const [i,t] of en.entries())
+            assert.deepEqual(lexical.map(c=>highlight(he,t.id).has(c.id)),lexical.map((_,j)=>i===j));
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

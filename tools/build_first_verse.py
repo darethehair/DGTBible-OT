@@ -372,6 +372,10 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                 or (number == 6 and element.attrib == {"n": "F"}
                     and (element.text or "").strip() == "Marks a consonant with an anomalous final form that is word-medial.")):
             continue  # Non-running WLC annotation; both written and oral forms remain available.
+        elif ((book, chapter, number) == ("Lam", 2, 3) and element.tag.endswith("}note")
+              and element.attrib == {"n": "Q"} and not list(element)
+              and (element.text or "").strip() == "Marks a place where we agree with BHQ against BHS in reading L."):
+            continue  # Exact pinned editorial annotation, outside the running text.
         elif (book == "Lam" and chapter == 1 and element.tag.endswith("}note") and not list(element)
               and (number, element.get("n"), (element.text or "").strip()) in {
                   (1, "Q", "Marks a place where we agree with BHQ against BHS in reading L."),
@@ -1087,6 +1091,15 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ("Jer", 4, 23, None):
         if text.split()[:2] != ["Ἐ", "ἔβλεψα"]:
             raise ValueError("Unexpected Swete Jeremiah 4:23 isolated editorial letter")
+    if book == "Lam" and chapter == 2 and paragraph is None:
+        # Rejoin only the six pinned printed end-of-line divisions in this chapter.
+        for left, right in {8: [("κατα", "πατήματος"), ("ἡσθέ", "νησεν")],
+                            18: [("ὀφθαλ", "μός")], 19: [("ἐκλυο", "μένων")],
+                            20: [("θηλά", "ζοντα")], 21: [("αίχμα", "λωσία")]}.get(number, []):
+            pattern = re.escape(left) + r"-?\s+" + re.escape(right)
+            text, count = re.subn(pattern, left + right, text)
+            if count != 1:
+                raise ValueError(f"Unexpected Swete Lamentations 2:{number} printed word division")
     chunks = text.split()
     if (book, chapter, number, paragraph) == ("Prov", 22, 17, None):
         # The pinned section siglum sits immediately before the article.
@@ -1436,6 +1449,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             # Keep the attached Swete reference mark as nonlexical source punctuation.
             words.append((None, None, [(" ¹", None, None)], None))
             chunk = chunk[1:]
+        if (book, chapter, number, paragraph, chunk) == ("Lam", 2, 2, None, "¹κατεπόντισεν"):
+            # Keep the printed superscript outside the word without altering its adjacency.
+            words.append((None, None, [("¹", None, None)], None))
+            chunk = "κατεπόντισεν"
         if (book, chapter, number, paragraph, chunk) == ("Jer", 52, 8, None, "⁹καὶ"):
             # A printed 9 begins the embedded continuation inside native verse 8.
             words.append((None, None, [(" ⁹", None, None)], None))
@@ -1593,6 +1610,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and (number, surface, source_text) in {("21a", "ἐὰν", "a")})
             and not (corpus == "lxx" and book == "Prov" and chapter == 7
                      and (number, surface, source_text) in {("1a", "υἱέ", "a")})
+            and not (corpus == "lxx" and (book, chapter, number, paragraph, surface) == ("Lam", 2, 2, None, "κατεπόντισεν")
+                     and source_text.endswith("¹"))
             and not (corpus == "lxx" and (book, chapter, number, paragraph, surface) == ("Jer", 52, 8, None, "καὶ")
                      and source_text.endswith(" ⁹"))
             and not (corpus == "lxx" and (book, chapter, number, paragraph, surface) == ("Jer", 29, 1, 2, "Τάδε")
