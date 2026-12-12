@@ -2098,10 +2098,10 @@ def import_mt_readings(cache, book, chapter, number):
                 raise ValueError("Unexpected additional WLC 2 Chronicles 34:6 ketiv")
             continue
         elif (book, chapter, number, original.get("id")) in {
-                ("Jer", 38, 16, "24Xr8"), ("Jer", 39, 12, "249iA")}:
+                ("Jer", 38, 16, "24Xr8"), ("Jer", 39, 12, "249iA"), ("Jer", 51, 3, "24ooM")}:
             # These pinned forms are written but have an explicitly empty oral reading.
             oral = note.find("./{*}rdg[@type='x-qere']") if note is not None else None
-            expected = {"24Xr8": "את", "249iA": "אם"}[original.get("id")]
+            expected = {"24Xr8": "את", "249iA": "אם", "24ooM": "ידרך"}[original.get("id")]
             if original.text != expected or oral is None or len(oral) or (oral.text or "").strip():
                 raise ValueError(f"Unexpected WLC Jeremiah {chapter}:{number} written-only form")
             readings.append(dict(display="ketiv", ketiv=reading_form(original), qere=None))
