@@ -3593,3 +3593,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Separately translated, occurrence-aligned and linguistically reviewed 30 Hebrew and 30 native Swete records across 30 correspondences.
 - Preserved four Hebrew written/oral readings and the exact unusual Swete spellings. Kept the cedar/Ahaz contrast, the different verdict about justice for the poor, and the Coniah/Iechonias decree distinct. Each call to the land has its own occurrence link: three in Hebrew, two in Swete.
 - Next unfinished translation: **Jeremiah 23:1**.
+
+### Jeremiah 23 integrated
+
+- Separately translated, occurrence-aligned and linguistically reviewed 40 Hebrew and 38 native Swete records across 40 correspondences. Hebrew 23:30–31 is unmatched: these Greek lines occur only in the apparatus, not the running text.
+- Native Swete 23:7–8 appears after 23:40 in the pinned source; the correspondences retain the source’s verse labels. The carefully guarded import retains the heading “Among the prophets” where the pinned text places it at the end of native 23:6.
+- Preserved the Hebrew written/oral reading at 23:18, the distinction between “Yahweh Our Righteousness” and “Iosedek,” repeated dreams and burdens, hammer versus axe, and the contrasting response in 23:33.
+- Next unfinished translation: **Jeremiah 24:1**.
