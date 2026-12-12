@@ -15712,6 +15712,29 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+
+    const ezek22=verses.find(v=>v.id==="mt/wlc/Ezek/22/1");
+    if(ezek22){
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/22/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/22/${n}`);
+        for(let n=1;n<=31;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        assert.equal(mt(2).layers.direct.tokens.filter(t=>t.surface==="judge").length,2);
+        assert.equal(gr(2).layers.direct.tokens.filter(t=>t.surface==="judge").length,1);
+        assert.equal(mt(18).readings[0].ketiv.surface,"לסוג");
+        assert.equal(mt(18).readings[0].qere.surface,"לְסִ֑יג");
+        assert.match(mt(18).layers.direct.text,/dross/);
+        assert.match(gr(18).layers.direct.text,/mingled/);
+        assert.match(mt(30).layers.direct.text,/building a wall.*in the breach/);
+        assert.match(gr(30).layers.direct.text,/living uprightly/);
+        assert.ok(gr(4).source_tokens.some(t=>t.surface==="μασιν"));
+        const v=gr(26);
+        const src=v.source_tokens.flatMap(t=>t.components).filter(t=>t.surface==="διέστελλον");
+        const en=v.layers.direct.tokens.filter(t=>t.surface==="distinguish");
+        assert.equal(src.length,2);
+        assert.equal(en.length,2);
+        for(let i=0;i<2;i++) assert.deepEqual(src.filter(t=>highlight(v,en[i].id).has(t.id)).map(t=>t.id),[src[i].id]);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
