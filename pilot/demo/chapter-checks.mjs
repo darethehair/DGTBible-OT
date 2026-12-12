@@ -14501,6 +14501,43 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    const jer43 = verses.find(v => v.id === "mt/wlc/Jer/43/1");
+    if (jer43) {
+        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/43/${n}`);
+        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/50/${n}`);
+        for (let n = 1; n <= 13; n++) {
+            const row = findMappingForMT(mt(n).id);
+            assert.equal(row.relation,"equivalent");
+            assert.deepEqual(row.lxx,[gr(n).id]);
+        }
+        for (const [n,k,q] of [[10,"24yxi","24GLo"],[11,"24cPQ","24cbW"]]) {
+            assert.equal(mt(n).readings[0].ketiv.upstream_id,k);
+            assert.equal(mt(n).readings[0].qere.upstream_id,q);
+        }
+        assert.match(mt(10).layers.direct.text,/I will set his throne.*I hid.*his canopy/);
+        assert.match(gr(10).layers.direct.text,/he will set his throne.*you hid.*raise the arms/);
+        assert.match(mt(12).layers.direct.text,/I will kindle.*wrap the land of Egypt around himself/);
+        assert.match(gr(12).layers.direct.text,/he will kindle.*delouse the land of Egypt/);
+        assert.match(mt(13).layers.direct.text,/Beth-shemesh/);
+        assert.match(gr(13).layers.direct.text,/City of the Sun.*On/);
+        assert.ok(gr(8).source_tokens.some(t=>t.surface==="λθγος"));
+        assert.ok(gr(9).source_tokens.some(t=>t.surface==="oύδα"));
+        assert.ok(gr(11).source_tokens.some(t=>t.surface==="όομφαίαν"));
+        const norm=s=>s.normalize("NFD").replace(/\p{M}/gu,"");
+        for (const [verse,form,word] of [
+            [mt(11),/^מות$/,"death"],[gr(11),/^θανατον$/,"death"],
+            [mt(11),/^חרב$/,"sword"],[gr(11),/ομφαιαν$/,"sword"],
+        ]) {
+            const src=verse.source_tokens.flatMap(t=>t.components).filter(c=>form.test(norm(c.surface)));
+            const en=verse.layers.direct.tokens.filter(t=>t.surface===word);
+            assert.equal(src.length,2);
+            assert.equal(en.length,2);
+            for (const [i,t] of en.entries()) {
+                assert.deepEqual(src.map(c=>highlight(verse,t.id).has(c.id)),src.map((_,j)=>i===j));
+            }
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
