@@ -3639,3 +3639,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Preserved Hebrew “city” versus Greek “land” at 29:7 / 36:7, the plural Greek object of prayer, and separate links for all three Greek peace occurrences. Kept Hebrew “a future and a hope” and the fuller restoration account distinct from Greek 36:11 and 36:14.
 - Preserved the WLC alternatives at 29:14, 18 and 23, including the joined written reading at 29:23 and its single oral counterpart. Kept the separate Hebrew and Greek accounts of Shemaiah’s letter and the exact anomalous Swete spellings in the running source.
 - Next unfinished translation: **Jeremiah 30:1**.
+
+### Jeremiah 30 integrated
+
+- Separately translated, occurrence-aligned and linguistically reviewed 24 Hebrew and 20 native Swete records across 22 correspondences. Hebrew 30:10–11 and 22 have no counterpart in Swete’s running text at this point.
+- Mapped MT 30:7–8 to Swete 37:7–8 without moving the Greek rescue clause out of its native verse. Mapped MT 30:15–16 to Swete 37:16, keeping the reordered material.
+- Kept the independent yoke possessives, the enemy reversals and the difference between the Hebrew palace and the Greek people in the rebuilt city. Preserved and separately linked both Greek occurrences of “anger” in 37:23.
+- Next unfinished translation: **Jeremiah 31:1**.
