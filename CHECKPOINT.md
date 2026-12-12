@@ -3988,3 +3988,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 27 Hebrew MT and 27 native Swete records in 27 correspondences. The notes preserve Hebrew choice bones versus Swete's meat stripped from bones, Hebrew fire pile versus Swete's people, and Hebrew's explicit report of the death of Ezekiel's wife versus Swete's evening command.
 - Preserved the written and oral forms in Hebrew 24:2, the repeated Greek boiling and judging verbs with distinct links, and the exact joined Καὶσύ display in Greek 24:25 with independent conjunction and pronoun links.
 - Next unfinished translation: **Ezekiel 25:1**.
+
+### Ezekiel 25 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 17 Hebrew MT and 17 native Swete records in 17 correspondences. Preserved the Hebrew cry “Aha!” versus Greek rejoicing, Hebrew Rabbah versus Swete's city of Ammon, milk versus richness, and Cherethites versus Cretans.
+- Exported the two written/oral Hebrew readings at 25:7 and 25:9 without changing the pinned written display. Preserved the distinct names and phrases in the Moab oracle.
+- Reused the Greek Elam verse lookup in the Jeremiah regression without changing any assertion or first-match behavior.
+- Next unfinished translation: **Ezekiel 26:1**.
