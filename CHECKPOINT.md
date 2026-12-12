@@ -3653,3 +3653,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Preserved Swete’s print marker (24) as source-only punctuation, documented the oral-only WLC word at 31:38 without inventing a written link, and verified the written/oral pairs at 31:21, 39 and 40.
 - Preserved the contrasts in Rachel’s lament, the Passover reference, the new planting, and the new covenant: Hebrew “I was their husband” and “my instruction within them”; Swete “I disregarded them” and “my laws into their mind.”
 - Next unfinished translation: **Jeremiah 32:1**.
+
+### Jeremiah 32 integrated
+
+- Separately translated, occurrence-aligned and linguistically reviewed 44 Hebrew and 44 native Swete records across 43 correspondences. MT 32:21–22 ↔ Swete 39:21–22 is a span; the Greek exodus list continues with great visions at the start of native 39:22.
+- Preserved the WLC written/oral readings at 32:1, 4, 23 and 35 and separate links for repeated source occurrences, including Swete’s twice-stated “I taught.”
+- Preserved the independent accounts of the sealed/open versus sealed/read deed, the respective purchase formulae, and the covenant contrast “one heart and one way” versus “another way and another heart.”
+- Next unfinished translation: **Jeremiah 33:1**.
