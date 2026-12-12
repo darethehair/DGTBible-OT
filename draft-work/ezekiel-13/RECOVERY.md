@@ -1,0 +1,1 @@
+Base: aab2798ff2c6e87329dc70af67ec69cdc005e706. Authored aligned 13:1–5 in WLC and Swete; partial preflight and structural audit pass. Final separate linguistic review not yet done. Next unfinished: 13:6 in both witnesses. Continue in Ezekiel native numbering; no verses missing.

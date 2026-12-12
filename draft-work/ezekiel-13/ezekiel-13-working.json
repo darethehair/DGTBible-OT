@@ -1,0 +1,407 @@
+{
+  "1": {
+    "mt": {
+      "literal": "and|it came|word of|Yahweh|to|me|for|saying",
+      "direct": "1:And|3:the word of|4:Yahweh|2:came|5:to|6:me|,|8:saying|:",
+      "omit": {
+        "7": "English speech introduction uses one participle without for"
+      },
+      "transliteration": "wa|yəhî|dəḇar|YHWH|ʾēla|y|lē|ʾmōr"
+    },
+    "lxx": {
+      "literal": "and|it came|word of|the Lord|to|me|saying",
+      "direct": "1:And|3:the word of|4:the Lord|2:came|5:to|6:me|,|7:saying|:",
+      "omit": {},
+      "transliteration": "Kai|egeneto|logos|Kyriou|pros|me|legōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "γίνομαι",
+          "V.AOR.MID.IND.3SG"
+        ],
+        [
+          "λόγος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "ἐγώ",
+          "PRON.ACC.SG.1"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.PTCP.NOM.SG.M"
+        ]
+      ],
+      "source_ref": [
+        13,
+        1,
+        null
+      ]
+    }
+  },
+  "2": {
+    "mt": {
+      "literal": "son of|a human|prophesy|against|prophets of|Israel|the|prophesying|and|you shall say|to|prophets of|from|heart of|their|hear|word of|Yahweh",
+      "direct": "“|1:Son of|2:a human|,|3:prophesy|4:against|5:the prophets of|6:Israel|8:who prophesy|,|9:and|10:you shall say|11:to|12:the prophets|13:from|15:their|14:heart|,|‘|16:Hear|17:the word of|18:Yahweh|.",
+      "omit": {
+        "7": "English relative who replaces the article"
+      },
+      "transliteration": "ben|ʾāḏām|hinnāḇēʾ|ʾel|nəḇîʾê|yiśrāʾēl|ha|nibbāʾîm|wə|ʾāmartā|li|nəḇîʾê|mi|libbā|m|šimʿû|dəḇar|YHWH"
+    },
+    "lxx": {
+      "literal": "son of|a human|prophesy|against|the|prophets of|the|Israel|and|you shall prophesy|and|you shall say|to|them|hear|word of|the Lord",
+      "direct": "“|1:Son of|2:a human|,|3:prophesy|4:against|5:the|6:prophets of|8:Israel|,|9:and|10:you shall prophesy|11:and|12:you shall say|13:to|14:them|,|‘|15:Hear|16:the word of|17:the Lord|.",
+      "omit": {
+        "7": "English proper name does not take the Greek article"
+      },
+      "transliteration": "Hyie|anthrōpou|prophēteuson|epi|tous|prophētas|tou|Israēl|kai|prophēteuseis|kai|ereis|pros|autous|Akousate|logon|Kyriou",
+      "morphology": [
+        [
+          "υἱός",
+          "N.VOC.SG.M"
+        ],
+        [
+          "ἄνθρωπος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "προφητεύω",
+          "V-AAM-2S"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.M"
+        ],
+        [
+          "προφήτης",
+          "N.ACC.PL.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "προφητεύω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.FUT.ACT.IND.2SG"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "αὐτός",
+          "PRON.ACC.PL.M"
+        ],
+        [
+          "ἀκούω",
+          "V.AOR.ACT.IMP.2PL"
+        ],
+        [
+          "λόγος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "Greek has an additional finite prophesy command and puts the phrase from their hearts in the next verse."
+      ],
+      "source_ref": [
+        13,
+        2,
+        null
+      ]
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "thus|says|Lord|~Divine title ending|Yahweh|woe|upon|the|prophets|the|foolish|who|are going|after|spirit of|their|and|to|not|they have seen",
+      "direct": "1:Thus|2:says|3:Lord|5:Yahweh|:|6:Woe|7:to|8:the|11:foolish|9:prophets|12:who|13:go|14:after|16:their|15:spirit|17:and|20:have|19:not|20:seen|+:anything~English supplies the object implied by the negative|.",
+      "omit": {
+        "4": "English renders Adonai as one title",
+        "10": "English attributive modifier does not repeat article",
+        "18": "The Hebrew negative-purpose construction is rendered as a coordinated clause"
+      },
+      "transliteration": "kōh|ʾāmar|ʾăḏōnā|y|YHWH|hôy|ʿal|ha|nəḇîʾîm|ha|nəḇālîm|ʾăšer|hōləḵîm|ʾaḥar|rûḥā|m|û|lə|ḇiltî|rāʾû",
+      "notes": [
+        "Hebrew names foolish prophets who follow their spirit; Greek addresses those prophesying from their hearts."
+      ]
+    },
+    "lxx": {
+      "literal": "these things|says|the Lord|woe|to those|prophesying|from|heart of|their|and|the|at all|not|seeing",
+      "direct": "1:Thus|2:says|3:the Lord|:|4:Woe|5:to those|6:prophesying|7:from|9:their|8:heart|10:and|+:who~English makes the coordinated clause relative|14:do|13:not|14:see|12:at all|.",
+      "omit": {
+        "11": "English at all renders the fixed adverbial expression without a separate article"
+      },
+      "transliteration": "Tade|legei|Kyrios|Ouai|tois|prophēteuousin|apo|kardias|autōn|kai|to|katholou|mē|blepousin",
+      "morphology": [
+        [
+          "ὅδε",
+          "DEM.ACC.PL.N"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.IND.3SG"
+        ],
+        [
+          "κύριος",
+          "N.NOM.SG.M"
+        ],
+        [
+          "οὐαί",
+          "INTJ"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "προφητεύω",
+          "V.PRES.ACT.IND.3PL"
+        ],
+        [
+          "ἀπό",
+          "PREP"
+        ],
+        [
+          "καρδία",
+          "N.GEN.SG.F"
+        ],
+        [
+          "αὐτός",
+          "PRON.GEN.PL.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "καθόλου",
+          "ADV"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "βλέπω",
+          "V.PRES.ACT.IND.3PL"
+        ]
+      ],
+      "source_ref": [
+        13,
+        3,
+        null
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "literal": "like|foxes|in the|ruins|prophets of|your|Israel|have been",
+      "direct": "1:Like|2:foxes|3:in the|4:ruins|,|6:your|5:prophets|8:have been|,|7:Israel|.",
+      "omit": {},
+      "transliteration": "kə|šuʿālîm|bā|ḥŏrāḇôṯ|nəḇîʾê|ḵā|yiśrāʾēl|hāyû",
+      "notes": [
+        "Hebrew sets the foxes among ruins; Greek sets them in deserted regions."
+      ]
+    },
+    "lxx": {
+      "literal": "like|foxes|in|the|deserted places|the|prophets of|your|Israel",
+      "direct": "1:Like|2:foxes|3:in|4:the|5:deserted places|+:are~English copula|8:your|7:prophets|,|9:Israel|.",
+      "omit": {
+        "6": "English possessive replaces article"
+      },
+      "transliteration": "hōs|alōpekes|en|tais|erēmois|hoi|prophētai|sou|Israēl",
+      "morphology": [
+        [
+          "ὡς",
+          "CONJ"
+        ],
+        [
+          "ἀλώπηξ",
+          "N-NPF"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.F"
+        ],
+        [
+          "ἔρημος",
+          "N-DPF"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "προφήτης",
+          "N.NOM.PL.M"
+        ],
+        [
+          "σύ",
+          "PRON.GEN.SG.2"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ]
+      ],
+      "notes": [
+        "The Greek uses wilderness or deserted places, and has no expressed verb here."
+      ],
+      "source_ref": [
+        13,
+        4,
+        null
+      ]
+    }
+  },
+  "5": {
+    "mt": {
+      "literal": "not|you went up|in the|breaches|and|you repaired|a barrier|for|house of|Israel|to|stand|in the|battle|in|day of|Yahweh",
+      "direct": "2:You did|1:not|2:go up|3:in the|4:breaches|,|5:nor|6:did you repair|7:a barrier|8:for|9:the house of|10:Israel|,|11:to|12:stand|13:in the|14:battle|15:in|16:the day of|17:Yahweh|.",
+      "omit": {},
+      "transliteration": "lōʾ|ʿălîtem|ba|pərāṣôṯ|wa|tiḡdərû|gādēr|ʿal|bêṯ|yiśrāʾēl|la|ʿămōḏ|ba|mmilḥāmāh|bə|yôm|YHWH",
+      "notes": [
+        "The initial negative is understood to cover the coordinated repair clause; this verse differs substantially from the Greek."
+      ]
+    },
+    "lxx": {
+      "literal": "not|they stood|in|a firm place|and|they gathered|flocks|against|the|house of|the|Israel|not|they stood up|the|ones saying|on|day of|the Lord",
+      "direct": "2:They did|1:not|2:stand|3:in|4:a firm place|,|5:and|6:they gathered|7:flocks|8:against|9:the|10:house of|12:Israel|.|15:The|16:ones who say|,|“|17:On|18:the day of|19:the Lord|,”|14:did|13:not|14:stand up|.",
+      "omit": {
+        "11": "English proper name does not take article"
+      },
+      "transliteration": "ouk|estēsan|en|stereōmati|kai|synēgagon|poimnia|epi|ton|oikon|tou|Israēl|ouk|anestēsan|hoi|legontes|En|hēmerai|Kyriou",
+      "morphology": [
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἵστημι",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "στερέωμα",
+          "N.DAT.SG.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "συνάγω",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ποίμνιον",
+          "N.NOM.PL.N"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "Ἰσραὴλ",
+          "PROPN"
+        ],
+        [
+          "οὐ",
+          "PARTICLE"
+        ],
+        [
+          "ἀνίστημι",
+          "V.AOR.ACT.IND.3PL"
+        ],
+        [
+          "ὁ",
+          "ART.NOM.PL.M"
+        ],
+        [
+          "λέγω",
+          "V.PRES.ACT.PTCP.NPM"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ἡμέρα",
+          "N.DAT.SG.F"
+        ],
+        [
+          "κύριος",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "Swete has a firm place, gathered flocks, and those who say “on the day of the Lord.” Hebrew has breaches, repair, and standing in battle."
+      ],
+      "source_ref": [
+        13,
+        5,
+        null
+      ]
+    },
+    "mapping_relation": "partial",
+    "mapping_provenance": "Both address Israel and the day of the Lord, but the Greek clauses about flocks and standing differ from Hebrew breaches and repair."
+  }
+}
