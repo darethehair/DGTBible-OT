@@ -3963,3 +3963,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Preserved the tenth day of the fifth month versus Swete's fifteenth day without a month ordinal; two kinds of oath or hand language, and the rod and covenant-bond contrast. Kept the opening of Greek 20:32's thought in native 20:31 and used a 31–32 span without renumbering.
 - Retained the joined display of the Swete infinitive and its subject at 20:26, with separate occurrence links, and tested the repeated offerings in 20:28.
 - Next unfinished translation: **Ezekiel 21:1**.
+
+### Ezekiel 21 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 37 Hebrew MT and 37 native Swete records in 35 correspondence groups. Hebrew 21:1–5 corresponds to native Swete 20:45–49; the remaining Swete records retain 21:1–32. Two spans preserve the different breaks at Hebrew 21:24–25 and 21:26–27.
+- Preserved the joined place name and listening imperative in Swete 20:47 and the attached printed number in 21:20 without turning it into an aligned word. Kept the written and oral Hebrew 21:28 readings and the separate threefold phrases of ruin and injustice.
+- Next unfinished translation: **Ezekiel 22:1**.
