@@ -15953,6 +15953,21 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(mt(24).layers.direct.text,/groan/);
         assert.match(gr(24).layers.direct.text,/he will plunder/);
     }
+    if (verses.some(v=>v.id==="mt/wlc/Ezek/31/1")) {
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/31/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/31/${n}`);
+        assert.match(mt(3).layers.direct.text,/cedar in Lebanon.*thick boughs/);
+        assert.match(gr(3).layers.direct.text,/cypress in Lebanon.*clouds/);
+        assert.deepEqual(mt(5).readings.map(r=>[r.ketiv.surface,r.qere.surface]),[["פארתו","פֹארֹתָ֛יו"]]);
+        assert.match(mt(15).layers.direct.text,/I caused mourning/);
+        assert.match(gr(15).layers.direct.text,/the deep mourned him/);
+        assert.match(mt(16).layers.direct.text,/were comforted/);
+        assert.match(gr(16).layers.direct.text,/were comforting him/);
+        assert.match(mt(17).layers.direct.text,/his arm/);
+        assert.match(gr(17).layers.direct.text,/his offspring/);
+        assert.match(mt(18).layers.direct.text,/you will be brought down/);
+        assert.match(gr(18).layers.direct.text,/Go down and be brought down/);
+    }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
