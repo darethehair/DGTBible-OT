@@ -15369,6 +15369,35 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    const ezek10=verses.find(v=>v.id==="mt/wlc/Ezek/10/1");
+    if(ezek10){
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/10/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/10/${n}`);
+        for(let n=1;n<=22;n++){
+            const m=findMappingForMT(mt(n).id);
+            assert.deepEqual(m.lxx,n===14?[]:[gr(n).id]);
+        }
+        assert.equal(gr(14),undefined);
+        assert.equal(findMappingForMT(mt(14).id).relation,"unmatched");
+        assert.match(mt(13).layers.direct.text,/wheelwork/);
+        assert.match(gr(13).layers.direct.text,/Gelgel/);
+        assert.match(mt(21).layers.direct.text,/four faces and four wings/);
+        assert.match(gr(21).layers.direct.text,/four faces and eight wings/);
+        const h=mt(21), f=h.layers.direct.tokens.filter(t=>t.surface==="four");
+        const numerals=h.source_tokens.flatMap(t=>t.components).filter(t=>["אַרְבָּעָ֨ה","אַרְבָּעָ֤ה","אַרְבַּ֥ע"].includes(t.surface));
+        assert.equal(f.length,2);
+        assert.equal(numerals.length,3);
+        assert.deepEqual(numerals.filter(t=>highlight(h,f[0].id).has(t.id)).map(t=>t.id),numerals.slice(0,2).map(t=>t.id));
+        assert.deepEqual(numerals.filter(t=>highlight(h,f[1].id).has(t.id)).map(t=>t.id),[numerals[2].id]);
+        for(const [v,form] of [[mt(11),"יִסַּ֖בּוּ"],[gr(11),"ἐπέστρεφον"]]){
+            const src=v.source_tokens.flatMap(t=>t.components).filter(t=>t.surface===form);
+            const en=v.layers.direct.tokens.filter(t=>t.surface==="turn");
+            assert.equal(src.length,2);
+            assert.equal(en.length,2);
+            for(let i=0;i<2;i++) assert.deepEqual(src.filter(t=>highlight(v,en[i].id).has(t.id)).map(t=>t.id),[src[i].id]);
+        }
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
