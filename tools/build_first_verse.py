@@ -1410,6 +1410,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             # Keep the attached Swete reference mark as nonlexical source punctuation.
             words.append((None, None, [(" ¹", None, None)], None))
             chunk = chunk[1:]
+        if (book, chapter, number, paragraph, chunk) == ("Jer", 45, 7, None, "⁷καὶ"):
+            # Keep the printed marker in the native wrapper after the opening continuation.
+            words.append((None, None, [(" ⁷", None, None)], None))
+            chunk = "καὶ"
         if (book, chapter, number, paragraph, chunk) == ("Jer", 38, 1, None, "(24)Ἐν"):
             # Preserve the attached print marker without changing the native verse or lexical link.
             words.append((None, None, [("(24)", None, None)], None))
@@ -2063,6 +2067,13 @@ def import_mt_readings(cache, book, chapter, number):
                 readings.append(dict(display="ketiv", ketiv=group, qere=reading_form(oral[0])))
             elif original.get("id") != ketiv_ids[1]:
                 raise ValueError("Unexpected additional WLC 2 Chronicles 34:6 ketiv")
+            continue
+        elif (book, chapter, number, original.get("id")) == ("Jer", 38, 16, "24Xr8"):
+            # This pinned object marker is written but has an explicitly empty oral reading.
+            oral = note.find("./{*}rdg[@type='x-qere']") if note is not None else None
+            if original.text != "את" or oral is None or len(oral) or (oral.text or "").strip():
+                raise ValueError("Unexpected WLC Jeremiah 38:16 written-only object marker")
+            readings.append(dict(display="ketiv", ketiv=reading_form(original), qere=None))
             continue
         elif note is None:
             raise ValueError(f"Missing WLC reading for {book} {chapter}:{number} {original.get('id')}")
