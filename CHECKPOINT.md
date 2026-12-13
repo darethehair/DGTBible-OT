@@ -4141,3 +4141,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - All 48 chapters are represented in both pinned editions: 1,273 native Hebrew MT records and 1,262 native Greek Swete records. The whole-book inventory requires these exact source references and exactly one occurrence of each in the correspondence graph.
 - The local release gates require complete source, alignment, structural, comparison, split/reader and deterministic repeat checks, protection of Genesis, and unchanged prior corpus records. The public preview is experimental, not a production certification.
+
+### Hosea 1 integrated
+
+- Pinned the exact OSHB WLC Hebrew and Henry Barclay Swete Greek source artifacts and verified their hashes and upstream identity. Independently translated, occurrence-aligned, and separately reviewed nine native records in each edition, with nine correspondences. Native Greek 1:10–11 are reserved for Hebrew 2:1–2.
+- Preserved Hebrew’s house of Jehu versus Greek’s house of Judah, the distinct compassion and opposition expressions, the repeated name links, and the differing ending “I will not be for you” versus “I am not yours.” Focused tests and audit passed; whole-corpus release checks gate integration.
+- Next unfinished translation: **Hosea 2:1**.

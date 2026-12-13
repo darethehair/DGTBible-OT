@@ -16569,6 +16569,42 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
+    if (verses.some(v=>v.id==="mt/wlc/Hos/1/1")) {
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Hos/1/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Hos/1/${n}`);
+        for (let n=1;n<=9;++n) {
+            const row=findMappingForMT(mt(n).id);
+            assert.deepEqual(row.mt,[mt(n).id]);
+            assert.deepEqual(row.lxx,[gr(n).id]);
+        }
+        assert.match(mt(4).layers.direct.text,/house of Jehu/);
+        assert.match(gr(4).layers.direct.text,/house of Judah/);
+        assert.match(mt(6).layers.direct.text,/No Compassion.*pardon them at all/);
+        assert.match(gr(6).layers.direct.text,/Not Shown Mercy.*oppose them in earnest/);
+        assert.match(mt(7).layers.direct.text,/house of Judah/);
+        assert.doesNotMatch(gr(7).layers.direct.text,/Judah/);
+        assert.match(mt(9).layers.direct.text,/will not be for you/);
+        assert.match(gr(9).layers.direct.text,/am not yours/);
+        for (const v of [mt(9),gr(9)]) {
+            const people=v.layers.direct.tokens.filter(t=>t.surface.toLowerCase()==="people");
+            const neg=v.source_tokens.filter(t=>t.surface==="לֹ֣א"||t.surface==="Οὐ"||t.surface==="οὐ");
+            assert.equal(people.length,2);
+            assert.ok(!highlight(v,people[0].id).has(people[1].id));
+            assert.ok(!highlight(v,people[1].id).has(people[0].id));
+            assert.ok(neg.length>=2);
+        }
+        const forms=gr(2).source_tokens.filter(t=>["Ὡσκῆε","Ὡσηέ"].includes(t.surface));
+        assert.equal(forms.length,2);
+        const names=gr(2).layers.direct.tokens.filter(t=>t.surface==="Hosea");
+        assert.equal(names.length,2);
+        for (let i=0;i<2;++i) {
+            const hit=highlight(gr(2),names[i].id);
+            assert.ok(hit.has(forms[i].components[0].id));
+            assert.ok(!hit.has(forms[1-i].components[0].id));
+        }
+    }
+
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
