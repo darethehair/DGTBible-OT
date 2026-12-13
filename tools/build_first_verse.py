@@ -526,6 +526,13 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                   (14, 4, 'U', 'We agree with both BHS 1997 and BHQ on an unexpected reading.'),
               }):
             continue  # Exact printed-edition comparison notes; no running source words.
+        elif (book == 'Mal' and element.tag.endswith("}note") and not list(element)
+              and element.attrib == {"n": element.get("n")}
+              and (chapter, number, element.get("n"), (element.text or "").strip()) in {
+                  (1, 8, 'Q', 'Marks a place where we agree with BHQ against BHS in reading L.'),
+                  (1, 9, 'U', 'We agree with both BHS 1997 and BHQ on an unexpected reading.'),
+              }):
+            continue  # Exact printed-edition comparison notes; no running source words.
         elif element.tag.endswith("}note") and element.get("n") in {"1", "4", "a", "c", "k", "n", "p", "q", "v"}:
             continue
         elif ((book, chapter, number) == ("1Kgs", 22, 44) and element.tag.endswith("}note")
@@ -1361,6 +1368,12 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ('Zech', 12, 11, None):
         if text.count('ἐκκοπτομένου, ¹¹καὶ') != 1:
             raise ValueError("Unexpected exact Swete Zech 12:11 figure")
+    if (book, chapter, number, paragraph) == ('Mal', 3, 7, None):
+        if text.count('ἀπέχεσθε ¹ἀπὸ') != 1:
+            raise ValueError("Unexpected exact Swete Mal 3:7 figure")
+        if text.count("τῶνπατέρων") != 1:
+            raise ValueError("Unexpected exact Swete Malachi 3:7 joined expression")
+        text = text.replace("τῶνπατέρων", "τῶν πατέρων", 1)
     chunks = text.split()
     if (book, chapter, number, paragraph) == ("Prov", 22, 17, None):
         # The pinned section siglum sits immediately before the article.
@@ -1374,6 +1387,9 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             raise ValueError(f"Unaccounted Swete Lamentations {chapter}:{number} acrostic heading")
         words.append((None, None, [(chunks.pop(0), None, None)], None))
     for chunk in chunks:
+        if (book, chapter, number, paragraph, chunk) == ('Mal', 3, 7, None, '¹ἀπὸ'):
+            words.append((None, None, [(' ¹', None, None)], None))
+            chunk = 'ἀπὸ'
         if (book, chapter, number, paragraph, chunk) == ('Zech', 12, 11, None, '¹¹καὶ'):
             words.append((None, None, [(' ¹¹', None, None)], None))
             chunk = 'καὶ'
@@ -2142,6 +2158,10 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      == ("Hag", 2, 4, None, "§4", "καὶ"))
             and not (corpus == "lxx" and (book, chapter, number, paragraph, surface) == ('Zech', 12, 11, None, 'καὶ')
                      and source_text.endswith('ἐκκοπτομένου, ¹¹'))
+            and not (corpus == "lxx" and (book, chapter, number, paragraph, surface) == ('Mal', 3, 7, None, 'ἀπὸ')
+                     and source_text.endswith('ἀπέχεσθε ¹'))
+            and not (corpus == "lxx" and (book, chapter, number, paragraph, surface) == ("Mal", 3, 7, None, "πατέρων")
+                     and source_text.endswith("τῶν ἀδικιῶν τῶν"))
             and not (corpus == "lxx" and (book, chapter, number, surface) == ("Hos", 7, 6, "πρωὶ")
                      and source_text.endswith("Ἐφράιμ ἐνεπλήσθη"))
             and not (corpus == "lxx" and (book, chapter, paragraph) == ("Jonah", 2, None)

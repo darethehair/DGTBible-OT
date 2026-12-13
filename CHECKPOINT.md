@@ -4523,3 +4523,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 21 Hebrew and 21 Swete closing-chapter records in 21 correspondences. Preserved the two Hebrew written/oral readings, flight versus valley closure, different seasons and directions, Ramah versus elevation, rain versus being added to others, and bells versus bridle. Swete’s separately printed fragments remain exact and link together to their English occurrences.
 - Whole-book boundary: 211 Hebrew and 211 Swete displayed native records in 210 correspondences, each record covered once. The Swete record count includes both paragraphs of 12:1, the single combined native 12:11, and the native 11:18 that pairs with Hebrew 11:17. Whole-book exact source coverage, occurrence accounting and the standalone passage tests are required before promotion.
 - Next unfinished translation: **Malachi 1:1**.
+
+### Malachi 1 integrated
+
+- Locked both Malachi editions independently: 55 Hebrew and 55 Swete native verse records. The Hebrew has three native chapters; Swete’s final six native verses are chapter 4 and remain separately labeled. Two exact non-running WLC comparison notes are excluded from the lexical stream, and the attached Greek figure and joined expression at native 3:7 are handled without changing their diplomatic display.
+- Independently translated, occurrence-aligned and separately reviewed 14 Hebrew and 14 Swete records in 14 correspondences. Retained Malachi versus “a messenger,” the different mountain and border descriptions, pollution of “you” versus “them,” the governor and face idioms, and the question versus the closed-door prediction.
+- Preserved the incense and offering distinctions, the printed Greek split at 1:12 with both parts linked to one occurrence, snorting versus blowing away, and the name feared versus manifest among the nations. Applied no reader feature changes.
+- Next unfinished translation: **Malachi 2:1**.
