@@ -4219,3 +4219,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 15 Hebrew and 15 Greek records with 15 correspondences. Retained the Greek creation addition, wilderness shepherding versus knowing, contrary descriptions of the son’s wisdom and the distinct death/Sheol wording. The Hebrew ransom verbs allow either a question or an assurance; the Hebrew rendering uses questions and notes the alternative, while Greek preserves the positive future.
 - The two Hebrew satisfaction verbs link to separate occurrences, and Swete’s printed fullness spelling is preserved with an explanatory note.
 - Next unfinished translation: **Hosea 14:1**.
+
+### Hosea complete as reviewed pilot drafts
+
+- Hosea 14 independently translated, occurrence-aligned and separately reviewed in both editions; ten native Hebrew and ten native Greek records with ten exact correspondences. Preserved the distinction between bulls offered with the lips and the fruit of the lips, turning away versus dwellings, and cypress versus juniper. Both editions retain native 14:1 and the original placement of the divided Swete 11:1.
+- Whole-book boundary: 197 Hebrew MT and 198 Swete native records, accounted for in 197 correspondence rows, with both native Greek 11:1 paragraphs mapped once.
+- Next unfinished translation: **Joel 1:1**.
