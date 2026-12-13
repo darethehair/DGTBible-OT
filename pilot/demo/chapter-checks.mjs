@@ -16336,6 +16336,38 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(18).layers.direct.text,/toward the sea/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Ezek/43/1")) {
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/43/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/43/${n}`);
+        assert.match(mt(2).layers.direct.text,/sound of many waters/);
+        assert.match(gr(2).layers.direct.text,/sound of the camp/);
+        assert.match(mt(3).layers.direct.text,/destroy the city/);
+        assert.match(gr(3).layers.direct.text,/anoint the city.*vision of the chariot/);
+        assert.match(mt(7).layers.direct.text,/where I will dwell.*corpses of their kings/);
+        assert.match(gr(7).layers.direct.text,/my name will dwell.*bloodshed of the rulers/);
+        assert.match(mt(10).layers.direct.text,/be ashamed.*measure the plan/);
+        assert.match(gr(10).layers.direct.text,/cease from their sins/);
+        const readingIds=v=>v.readings.map(r=>[r.ketiv.upstream_id,r.ketiv.surface,r.qere.upstream_id,r.qere.surface]);
+        assert.deepEqual(readingIds(mt(11)),[["26WVg","צורתי","26eP8","צ֨וּרֹתָ֤יו"],["26bie","תורתו","26Ape","תּוֹרֹתָיו֙"]]);
+        assert.deepEqual(readingIds(mt(16)),[["26jjs","והאראיל","26d63","וְהָאֲרִיאֵ֗ל"]]);
+        assert.deepEqual(readingIds(mt(26)),[["26zuf","ידו","266uN","יָדָֽיו"]]);
+        const forms=mt(11).layers.direct.tokens.filter(t=>t.surface==="forms");
+        assert.equal(forms.length,2);
+        const variantForm=mt(11).source_tokens.find(t=>t.upstream_id==="26WVg").components[0].id;
+        assert.ok(!highlight(mt(11),forms[0].id).has(variantForm));
+        assert.ok(highlight(mt(11),forms[1].id).has(variantForm));
+        assert.match(mt(15).layers.direct.text,/four horns/);
+        assert.match(gr(15).layers.direct.text,/above the horns, was a cubit/);
+        assert.match(mt(22).layers.direct.text,/an unblemished male kid/);
+        const g22=gr(22),calf=g22.layers.direct.tokens.find(t=>t.surface==="calf");
+        assert.match(g22.layers.direct.text,/two unblemished kids/);
+        for (const fragment of ["μόσ","χῳ"]) {
+            assert.ok(highlight(g22,calf.id).has(g22.source_tokens.find(t=>t.surface===fragment).components[0].id));
+        }
+        assert.match(mt(26).layers.direct.text,/fill its hands/);
+        assert.match(gr(26).layers.direct.text,/fill their hands/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

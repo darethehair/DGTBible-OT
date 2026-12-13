@@ -4100,3 +4100,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned, and separately reviewed 20 Hebrew MT and 20 native Swete records in 13 correspondences. Preserved the different architecture, priestly restrictions, and the Greek cubits versus Hebrew reeds in the north-side measurement. Used spans at 42:3–6, 42:9–12 and 42:18–19 without altering either source’s native labels or sequence.
 - Preserved all five WLC written/oral pairs; the exact grouped 42:9 reading moves the article from the first written token to the second oral token, while keeping “below” and “chambers” separately linked. The 42:18–19 side measurements are cross-identified in their notes without changing either edition’s running order.
 - Next unfinished translation: **Ezekiel 43:1**.
+
+### Ezekiel 43 integrated
+
+- Independently translated, occurrence-aligned, and separately reviewed 27 Hebrew MT and 27 native Swete records in 27 correspondences. Preserved the many-waters/camp contrast, the destroy/anoint wording, the differing throne and altar descriptions, and the one-versus-two goats on the second day.
+- Checked four exact written/oral variants and separately tested the repeated Hebrew forms in 43:11, the two Swete calf fragments in 43:22, and the consecration idiom’s distinct pronouns. Preserved the native measurement and clause differences without adapting either text to the other.
+- Next unfinished translation: **Ezekiel 44:1**.
