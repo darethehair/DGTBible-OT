@@ -16531,6 +16531,44 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
+    if (verses.some(v=>v.id==="mt/wlc/Ezek/48/1")) {
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/48/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/48/${n}`);
+        for (let n=1;n<=35;++n) {
+            const row=findMappingForMT(mt(n).id);
+            assert.deepEqual(row.mt,[mt(n).id]);
+            assert.deepEqual(row.lxx,[gr(n).id]);
+        }
+        assert.match(mt(9).layers.direct.text,/ten thousand in width/);
+        assert.match(gr(9).layers.direct.text,/twenty-five thousand in width/);
+        assert.match(mt(10).layers.direct.text,/sanctuary of Yahweh/);
+        assert.match(gr(10).layers.direct.text,/mountain of the holy things/);
+        assert.match(mt(13).layers.direct.text,/width is ten thousand/);
+        assert.match(gr(13).layers.direct.text,/width is twenty thousand/);
+        const readingIds=v=>v.readings.map(r=>[r.ketiv.upstream_id,r.ketiv.surface,r.qere?.upstream_id??null,r.qere?.surface??null]);
+        assert.deepEqual(readingIds(mt(14)),[["26jeb","יעבור","26pDo","יַעֲבִ֖יר"]]);
+        assert.deepEqual(readingIds(mt(15)),[["26zsv","בתוכה","26PV1","בְּתוֹכֽוֹ"]]);
+        assert.deepEqual(readingIds(mt(16)),[["26kGq","חמש",null,null]]);
+        assert.deepEqual(readingIds(mt(18)),[["264Pm","תבואתה","26kfc","תְבֽוּאָתוֹ֙"]]);
+        assert.deepEqual(readingIds(mt(21)),[["26K9Z","בתוכה","26fX4","בְּתוֹכֽוֹ"]]);
+        const v16=mt(16), extra=v16.source_tokens.find(w=>w.upstream_id==="26kGq").components[0].id;
+        const readFives=["26Z44","26mxZ","26P6j","26j3B"].map(k=>v16.source_tokens.find(w=>w.upstream_id===k).components[0].id);
+        const fives=v16.layers.direct.tokens.filter(t=>t.surface==="five");
+        assert.equal(fives.length,4);
+        assert.ok(!v16.edges.some(e=>e.target_layer==="direct"&&e.source_ids.includes(extra)));
+        assert.match(v16.accounting.find(a=>a.layer==="direct"&&a.id===extra).reason,/explicitly empty oral reading/);
+        for (const [i,token] of fives.entries()) {
+            const set=highlight(v16,token.id);
+            assert.ok(set.has(readFives[i]));
+            assert.ok(!set.has(extra));
+            readFives.forEach((id,j)=>{if(i!==j) assert.ok(!set.has(id));});
+        }
+        assert.match(mt(35).layers.direct.text,/Yahweh Is There/);
+        assert.match(gr(35).layers.direct.text,/shall be its name/);
+        assert.doesNotMatch(gr(35).layers.direct.text,/Yahweh|Lord is there/i);
+    }
+
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
