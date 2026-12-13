@@ -4207,3 +4207,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 11 native records per edition and 11 correspondence rows. Preserved the opening “my son” versus “his children,” the opposite actions at Ephraim’s feet, the differing accounts of residence in Egypt and the shift of grammatical person in 11:10.
 - Hebrew 11:1 corresponds only to native Swete 11:1 paragraph 2. The earlier paragraph remains uniquely paired with Hebrew 10:15. The two Hebrew roar occurrences link independently; Greek 11:12 is reserved for Hebrew 12:1.
 - Next unfinished translation: **Hosea 12:1**.
+
+### Hosea 12 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 15 Hebrew and 15 Greek native records and 15 correspondence rows. Hebrew 12:1 aligns to Swete 11:12; Hebrew 12:2–15 align to Swete 12:1–14, with no source renumbering.
+- Preserved the distinct wind imagery, the singular versus plural weeping and supplication, Bethel versus the house of On, and altars likened to heaps versus tortoises. Both occurrences of “wife” link independently in each edition.
+- Next unfinished translation: **Hosea 13:1**.
