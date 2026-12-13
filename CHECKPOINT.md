@@ -4330,3 +4330,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Jonah 4 independently translated, occurrence-aligned and separately reviewed in all 11 Hebrew and 11 Swete verse records. Preserved anger versus grief, east of the city versus opposite it, an uncertain Hebrew plant versus the Greek gourd, the east wind versus the explicitly burning wind, and both readings of the final question. Tested that the two plant mentions in 4:6 highlight independently in each edition.
 - Whole-book boundary: exactly 48 Hebrew and 48 Swete native verse records in 48 correspondence rows, all covered exactly once, with the retained native labels and scoped whole-book verification.
 - Next unfinished translation: **Micah 1:1**.
+
+### Micah 1 integrated
+
+- Locked the WLC and Swete sources and checked their seven independent native chapter inventories. Five exact WLC editorial comparison notes are accounted for outside the running text. No native numbering was changed.
+- Independently translated, occurrence-aligned and separately reviewed 16 Hebrew and 16 Swete verse records in 16 correspondences. Preserved the contrasts in the mountains and valleys, the first-person Hebrew lament and third-person Greek lament, Gath’s two warnings, the named places and Hebrew sound play, and baldness versus widowhood. Kept three separate Hebrew written/oral records (1:3, 1:8, 1:10) and both pinned Greek adjective fragments in 1:14, linked together to the single corresponding English occurrence.
+- Next unfinished translation: **Micah 2:1**.
