@@ -16915,6 +16915,38 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
+    if (idIndex.has("mt/wlc/Hos/11/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Hos/11/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Hos/11/"+(n===1?"1/p2":n));
+        const opening=findMappingForMT(mt(1).id);
+        assert.equal(opening.relation,"partial");
+        assert.deepEqual(opening.lxx,[gr(1).id]);
+        for (let n=2;n<=11;++n) {
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        }
+        assert.ok(!idIndex.has("lxx/swete/Hos/11/1"));
+        assert.match(mt(1).layers.direct.text,/called my son/);
+        assert.match(gr(1).layers.direct.text,/called back his children/);
+        assert.match(mt(3).layers.direct.text,/taught Ephraim to walk/);
+        assert.match(gr(3).layers.direct.text,/bound the feet of Ephraim/);
+        assert.match(mt(5).layers.direct.text,/not return to the land of Egypt/);
+        assert.match(gr(5).layers.direct.text,/Ephraim dwelt in Egypt/);
+        assert.match(mt(8).layers.direct.text,/hand you over, Israel/);
+        assert.match(gr(8).layers.direct.text,/I will defend you, Israel/);
+        assert.match(mt(10).layers.direct.text,/They will walk after Yahweh/);
+        assert.match(gr(10).layers.direct.text,/I will go after the Lord/);
+        const verse=mt(10);
+        const src=verse.source_tokens.flatMap(t=>t.components).filter(t=>t.lemma_id==="oshb:7580");
+        const dst=verse.layers.direct.tokens.filter(t=>t.surface==="roar");
+        assert.equal(src.length,2);
+        assert.equal(dst.length,2);
+        for (let n=0;n<2;++n) {
+            const links=highlight(verse,dst[n].id);
+            assert.ok(links.has(src[n].id)&&!links.has(src[1-n].id));
+        }
+    }
+
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

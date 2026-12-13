@@ -4201,3 +4201,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 15 Hebrew and 16 Greek native records with 15 exact correspondences. Preserved the distinct metaphors, harvests and names. Hebrew 10:10 retains the written consonants and an independently identified oral variant.
 - Hebrew 10:15 maps to Swete 10:15 plus the first paragraph of native Greek 11:1, retaining both repeated Greek verbs and their separate links. The second Greek paragraph remains for Hebrew 11:1. Neither source was renumbered.
 - Next unfinished translation: **Hosea 11:1**.
+
+### Hosea 11 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 11 native records per edition and 11 correspondence rows. Preserved the opening “my son” versus “his children,” the opposite actions at Ephraim’s feet, the differing accounts of residence in Egypt and the shift of grammatical person in 11:10.
+- Hebrew 11:1 corresponds only to native Swete 11:1 paragraph 2. The earlier paragraph remains uniquely paired with Hebrew 10:15. The two Hebrew roar occurrences link independently; Greek 11:12 is reserved for Hebrew 12:1.
+- Next unfinished translation: **Hosea 12:1**.
