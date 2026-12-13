@@ -16205,6 +16205,62 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(29).layers.direct.text,/poured out my wrath/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Ezek/40/1")) {
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/40/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/40/${n}`);
+        const expected={
+            6: [["26TE3","26S85","במעלותו","בְּמַֽעֲלוֹתָ֑יו"]],
+            9: [["262Sq","26M6J","ואילו","וְאֵילָ֖יו"]],
+            15: [["26qAb","26K9x","היאתון","הָֽאִית֔וֹן"]],
+            21: [["26PeF","26iyu","ותאו","וְתָאָ֗יו"],["26EPB","26BpP","ואילו","וְאֵילָ֤יו"],["26RS6","26QeB","ואלמו","וְאֵֽלַמָּיו֙"]],
+            22: [["268Rd","26ff8","וחלונו","וְחַלּוֹנָ֤יו"],["26d4k","26Qr5","ואלמו","וְאֵֽלַמָּיו֙"],["261hR","266Qc","ותמרו","וְתִ֣מֹרָ֔יו"],["26GGJ","26pEU","ואילמו","וְאֵֽילַמָּ֖יו"]],
+            24: [["26TES","26APL","אילו","אֵילָיו֙"],["26ZDp","2615v","ואילמו","וְאֵ֣ילַמָּ֔יו"]],
+            25: [["268US","26Hoy","ולאילמו","וּלְאֵֽילַמָּיו֙"]],
+            26: [["26JEr","26QiW","עלותו","עֹֽלוֹתָ֔יו"],["26CT6","26xLM","ואלמו","וְאֵֽלַמָּ֖יו"],["26ZBY","26mqh","אילו","אֵילָֽיו"]],
+            29: [["26hkB","26KCZ","ותאו","וְתָאָ֞יו"],["26Rdk","26pi8","ואילו","וְאֵילָ֤יו"],["26QjT","26cGB","ואלמו","וְאֵֽלַמָּיו֙"],["26fmg","2615j","ולאלמו","וּלְאֵלַמָּ֖יו"]],
+            31: [["26zi4","26KVs","אילו","אֵילָ֑יו"],["26fYp","26Bgt","מעלו","מַעֲלָֽיו"]],
+            33: [["26JdL","26kL5","ותאו","וְתָאָ֞יו"],["26cPL","26pEE","ואלו","וְאֵלָ֤יו"],["26DJz","266kc","ואלמו","וְאֵֽלַמָּיו֙"],["26r9A","26JTd","ולאלמו","וּלְאֵלַמָּ֖יו"]],
+            34: [["26pWm","26JSR","ואלמו","וְאֵלַמָּ֗יו"],["26JVN","26HTu","אלו","אֵלָ֖יו"],["26yWZ","26aqk","מעלו","מַעֲלָֽיו"]],
+            36: [["26SEo","26QQV","תאו","תָּאָיו֙"],["26hQg","26Rqg","אלו","אֵלָ֣יו"],["26uWB","26SXR","ואלמו","וְאֵֽלַמָּ֔יו"]],
+            37: [["26srU","26a4E","ואילו","וְאֵילָ֗יו"],["26dtY","26tt3","אילו","אֵילָ֖יו"],["26kje","261gK","מעלו","מַעֲלָֽיו"]]
+        };
+        for (const [n,readings] of Object.entries(expected)) {
+            assert.deepEqual(mt(n).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id,r.ketiv.surface,r.qere.surface]),readings);
+        }
+        for (const [lo,hi] of [[7,10],[38,41]]) {
+            const row=findMappingForMT(mt(lo).id);
+            assert.equal(row.relation,"span");
+            assert.deepEqual(row.mt,Array.from({length:hi-lo+1},(_,i)=>mt(lo+i).id));
+            assert.deepEqual(row.lxx,Array.from({length:hi-lo+1},(_,i)=>gr(lo+i).id));
+        }
+        assert.equal(gr(30),undefined);
+        assert.equal(findMappingForMT(mt(30).id).relation,"unmatched");
+        assert.deepEqual(findMappingForMT(mt(30).id).lxx,[]);
+        assert.deepEqual(findMappingForMT(mt(31).id).lxx,[gr(31).id]);
+        const v9=gr(9), two=v9.layers.direct.tokens.find(t=>t.surface==="two");
+        const ands=v9.layers.direct.tokens.filter(t=>t.surface==="and" || t.surface==="And");
+        const fused=v9.source_tokens.find(t=>t.surface==="δύοκαὶ").components[0].id;
+        assert.equal(ands.length,3);
+        assert.ok(highlight(v9,two.id).has(fused));
+        assert.ok(highlight(v9,ands[2].id).has(fused));
+        assert.ok(!highlight(v9,ands[1].id).has(fused));
+        assert.match(mt(13).layers.direct.text,/from the roof.*to its roof/);
+        assert.match(gr(13).layers.direct.text,/from the wall.*to the wall/);
+        assert.match(mt(14).layers.direct.text,/sixty cubits/);
+        assert.match(gr(14).layers.direct.text,/twenty cubits/);
+        const v16=gr(16), palms=v16.layers.direct.tokens.find(t=>t.surface==="palms");
+        for (const fragment of ["φοί","νικες"]) {
+            assert.ok(highlight(v16,palms.id).has(v16.source_tokens.find(t=>t.surface===fragment).components[0].id));
+        }
+        assert.match(mt(17).layers.direct.text,/outer court/);
+        assert.match(gr(17).layers.direct.text,/inner court/);
+        assert.match(mt(42).layers.direct.text,/one cubit and a half long/);
+        assert.match(gr(42).layers.direct.text,/two and a half cubits long/);
+        assert.match(mt(49).layers.direct.text,/eleven cubits/);
+        assert.match(gr(49).layers.direct.text,/twelve cubits/);
+        assert.match(gr(49).layers.direct.text,/ten steps/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

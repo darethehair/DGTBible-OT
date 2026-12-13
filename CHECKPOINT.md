@@ -4082,3 +4082,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned, and separately reviewed 29 Hebrew MT and 29 native Swete records in 26 correspondences. Preserved native cross-verse spans at 39:3–4 and 39:11–13 and a partial correspondence at 39:28. The three embedded Greek verse labels retain their exact display as nonlexical text.
 - Preserved and checked the split Greek words for fire, Gog, and gather, including separating the two occurrences of Gog in 39:12. Exported the MT written and oral readings at 39:25. Documented the Magog/Gog distinction, Israel’s burial period, and “my spirit” in Hebrew versus “my wrath” in Swete at 39:29.
 - Next unfinished translation: **Ezekiel 40:1**.
+
+### Ezekiel 40 integrated
+
+- Independently translated, occurrence-aligned, and separately reviewed 49 Hebrew MT and 48 native Swete records in 43 correspondences, including cross-verse spans at 40:7–10 and 40:38–41. Kept Hebrew 40:30 unmatched without shifting Greek 40:31 onward.
+- Exported and checked 35 exact written/oral readings across 14 Hebrew verses. Retained Swete’s fused two-and form and its split palm-tree spelling with occurrence-level links. Preserved the roof/wall and sixty/twenty-cubit differences, outer/inner-court distinctions, and different stone-table and porch measurements; the notes identify the uncertain architectural readings.
+- Next unfinished translation: **Ezekiel 41:1**.
