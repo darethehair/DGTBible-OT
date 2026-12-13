@@ -1488,6 +1488,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             # Preserve the exact Swete number as nonlexical punctuation.
             words.append((None, None, [(" (22)", None, None)], None))
             continue
+        if (book, chapter, number, paragraph, chunk) == ("Ezek", 47, 20, None, "(20)τοῦτο"):
+            # Preserve the attached printed verse label independently of the Greek word.
+            words.append((None, None, [(" (20)", None, None)], None))
+            chunk = "τοῦτο"
         ezra_embedded = {(2, 13): ("14", "υἱοὶ"), (2, 21): ("²²", "υἱοὶ"), (5, 4): ("⁵", "καὶ"), (6, 19): ("20", "ὅτι"), (10, 43): ("⁴⁴", "πάντες")}.get((chapter, number))
         if (book, chapter, number, paragraph, chunk) == ("Neh", 18, 2, None, "³καὶ"):
             # The printed verse 3 is part of this native verse, but not a lexical slot.
@@ -1734,6 +1738,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      == ("Ezek", 39, 3, None, "§ ³", "καὶ"))
             and not (corpus == "lxx" and (book, chapter, number, paragraph, surface) == ("Ezek", 41, 16, None, "ὤστε")
                      and source_text.endswith(" /"))
+            and not (corpus == "lxx" and (book, chapter, number, paragraph, surface) == ("Ezek", 47, 20, None, "τοῦτο")
+                     and source_text.endswith(" (20)"))
             and not (book == "Num" and (chapter, number) == (24, 1) and source_text == "XXIV")
             and not ((book, chapter, number) == ("2Kgs", 7, 1) and source_text == "VII")
             and not ((book, chapter, number, source_text) == ("2Kgs", 23, 1, "XXIII"))

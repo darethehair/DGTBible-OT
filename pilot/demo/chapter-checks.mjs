@@ -16491,6 +16491,46 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
+    if (verses.some(v=>v.id==="mt/wlc/Ezek/47/1")) {
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/47/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/47/${n}`);
+        for (const n of [15,19]) {
+            const row=findMappingForMT(mt(n).id);
+            assert.equal(row.relation,"span");
+            assert.deepEqual(row.mt,[mt(n).id,mt(n+1).id]);
+            assert.deepEqual(row.lxx,[gr(n).id,gr(n+1).id]);
+        }
+        assert.match(mt(3).layers.direct.text,/up to the ankles/);
+        assert.match(gr(3).layers.direct.text,/water of release/);
+        assert.match(mt(4).layers.direct.text,/up to the knees.*up to the waist/);
+        assert.match(gr(4).layers.direct.text,/up to the thighs.*up to the waist/);
+        assert.match(mt(9).layers.direct.text,/two streams/);
+        assert.doesNotMatch(gr(9).layers.direct.text,/two streams/);
+        const readingIds=v=>v.readings.map(r=>[r.ketiv.upstream_id,r.ketiv.surface,r.qere.upstream_id,r.qere.surface]);
+        assert.deepEqual(readingIds(mt(8)),[["265oH","ונרפאו","26NV2","וְנִרְפּ֥וּ"]]);
+        assert.deepEqual(readingIds(mt(10)),[["26Vqs","יעמדו","26v1M","עָמְד֨וּ"]]);
+        assert.deepEqual(readingIds(mt(11)),[["26Fo9","בצאתו","26aY5","בִּצֹּאתָ֧יו"]]);
+        assert.deepEqual(readingIds(mt(12)),[["26zTR","והיו","266we","וְהָיָ֤ה"]]);
+        const v20=gr(20),mark=v20.source_tokens.find(t=>t.surface===" (20)");
+        assert.match(v20.source_text,/\. \(20\)τοῦτο/u);
+        assert.equal(mark.kind,"punctuation");
+        assert.deepEqual(mark.components,[]);
+        assert.deepEqual(highlight(v20,mark.id),new Set([mark.id]));
+        const thisSrc=v20.source_tokens.filter(t=>t.surface==="τοῦτο");
+        const thisEng=v20.layers.direct.tokens.filter(t=>t.surface==="This");
+        assert.equal(thisSrc.length,2);
+        assert.equal(thisEng.length,2);
+        for (let i=0;i<2;++i) {
+            assert.ok(highlight(v20,thisEng[i].id).has(thisSrc[i].components[0].id));
+            assert.ok(!highlight(v20,thisEng[i].id).has(thisSrc[1-i].components[0].id));
+        }
+        assert.match(mt(12).layers.direct.text,/its leaf for healing/);
+        assert.match(gr(12).layers.direct.text,/their growth for health/);
+        assert.match(mt(22).layers.direct.text,/their share shall fall with you/);
+        assert.match(gr(22).layers.direct.text,/they shall eat with you/);
+    }
+
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
