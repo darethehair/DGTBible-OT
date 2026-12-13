@@ -16163,6 +16163,48 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(23).layers.direct.text,/I will be glorified/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Ezek/39/1")) {
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/39/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/39/${n}`);
+        for (const [lo,hi] of [[3,4],[11,13]]) {
+            const map=findMappingForMT(mt(lo).id);
+            assert.equal(map.relation,"span");
+            assert.deepEqual(map.mt,Array.from({length:hi-lo+1},(_,i)=>mt(lo+i).id));
+            assert.deepEqual(map.lxx,Array.from({length:hi-lo+1},(_,i)=>gr(lo+i).id));
+        }
+        assert.equal(findMappingForMT(mt(28).id).relation,"partial");
+        assert.match(gr(3).source_text,/^§ ³καὶ/u);
+        assert.match(gr(3).source_text,/\(⁴\) καὶ/u);
+        assert.match(gr(13).source_text,/\(¹³\) καὶ/u);
+        for (const [n,marks] of [[3,["³","(⁴)"]],[13,["(¹³)"]]]) {
+            const verse=gr(n);
+            for (const mark of marks) {
+                const token=verse.source_tokens.find(t=>t.surface.trim()===mark);
+                assert.equal(token.kind,"punctuation");
+                assert.deepEqual(highlight(verse,token.id),new Set([token.id]));
+            }
+        }
+        for (const [n,english,fragments] of [[9,"fire",["π","ῦρ"]],[12,"Gog",["Γ","ὼγ"]],[27,"gather",["συνα","γαγεῖν"]]]) {
+            const verse=gr(n), target=verse.layers.direct.tokens.find(t=>t.surface===english);
+            const active=highlight(verse,target.id);
+            for (const fragment of fragments) assert.ok(active.has(verse.source_tokens.find(t=>t.surface===fragment).components[0].id));
+            if (n===12) {
+                assert.ok(!active.has(verse.source_tokens.find(t=>t.surface==="Γώγ").components[0].id));
+            }
+        }
+        assert.match(mt(6).layers.direct.text,/fire upon Magog/);
+        assert.match(gr(6).layers.direct.text,/fire upon Gog/);
+        assert.match(mt(20).layers.direct.text,/horse and chariot/);
+        assert.match(gr(20).layers.direct.text,/horse and rider/);
+        assert.deepEqual(mt(25).readings.map(r=>[r.ketiv.surface,r.ketiv.upstream_id,r.qere.surface,r.qere.upstream_id]),
+            [["שבית","26RGN","שְׁב֣וּת","26taf"]]);
+        const v25=mt(25), fortunes=v25.layers.direct.tokens.find(t=>t.surface==="fortunes");
+        assert.ok(highlight(v25,fortunes.id).has(v25.source_tokens.find(t=>t.upstream_id==="26RGN").components[0].id));
+        assert.match(gr(25).source_text,/Nῦν/);
+        assert.match(mt(29).layers.direct.text,/poured out my spirit/);
+        assert.match(gr(29).layers.direct.text,/poured out my wrath/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

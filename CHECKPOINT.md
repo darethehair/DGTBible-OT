@@ -4076,3 +4076,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned, and separately reviewed 23 native Hebrew MT and 23 native Swete records in 23 correspondences. Preserved the Hebrew reading “chief prince of Meshech and Tubal” and the Greek name Rhos. Notes distinguish the Hebrew hooks and the Greek gathering in verse 4, “for them” and “for me” in verse 7, and the respective hands in verse 12.
 - Preserved Swete’s fused καἴπᾶσα and its printed Carthaginian name fragments. Tested each fragment and the exact fused occurrence against its own direct-English target, including exclusion of the other conjunction. Kept the native text differences about Tarshish, the fall of the slopes or ravines, pestilence or death, and the Greek addition “I will be glorified.”
 - Next unfinished translation: **Ezekiel 39:1**.
+
+### Ezekiel 39 integrated
+
+- Independently translated, occurrence-aligned, and separately reviewed 29 Hebrew MT and 29 native Swete records in 26 correspondences. Preserved native cross-verse spans at 39:3–4 and 39:11–13 and a partial correspondence at 39:28. The three embedded Greek verse labels retain their exact display as nonlexical text.
+- Preserved and checked the split Greek words for fire, Gog, and gather, including separating the two occurrences of Gog in 39:12. Exported the MT written and oral readings at 39:25. Documented the Magog/Gog distinction, Israel’s burial period, and “my spirit” in Hebrew versus “my wrath” in Swete at 39:29.
+- Next unfinished translation: **Ezekiel 40:1**.
