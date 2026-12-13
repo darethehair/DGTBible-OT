@@ -4288,3 +4288,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Independently translated, occurrence-aligned and separately reviewed 17 Hebrew and 17 Greek native records, with 17 exact correspondences. Preserved the spring growth versus the morning brood and Gog, the report of relenting versus the plea to relent, the Hebrew plumb-line interpretation versus Greek adamant, Isaac versus laughter, and the distinct descriptions of Amos’s work and call. The Hebrew plumb-line term and Greek adamant both retain separate links for their repeated occurrences.
 - Next unfinished translation: **Amos 8:1**.
+
+### Amos 8 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 14 Hebrew and 14 Greek native records. The opening two records in each edition form one exact correspondence span, because Swete puts the vision and question-and-answer together in native 8:1; all native labels remain unchanged. The chapter has 13 correspondence rows.
+- Preserved the summer-fruit/end soundplay and Swete’s bird catcher’s vessel, songs versus temple panels, grain refuse versus all produce, the two Hebrew written/oral readings, and people staggering versus seawater shaking. Swete’s two nonlexical opening numbers stay visible without borrowing word links, and both bird catcher occurrences highlight separately.
+- Next unfinished translation: **Amos 9:1**.
