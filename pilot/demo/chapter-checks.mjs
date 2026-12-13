@@ -16261,6 +16261,46 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(49).layers.direct.text,/ten steps/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Ezek/41/1")) {
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/41/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/41/${n}`);
+        for (const [lo,hi] of [[1,2],[21,24]]) {
+            const row=findMappingForMT(mt(lo).id);
+            assert.equal(row.relation,"span");
+            assert.deepEqual(row.mt,Array.from({length:hi-lo+1},(_,i)=>mt(lo+i).id));
+            assert.deepEqual(row.lxx,Array.from({length:hi-lo+1},(_,i)=>gr(lo+i).id));
+        }
+        assert.match(gr(2).source_text,/ἔνθεν, \(2\) καὶ/u);
+        assert.match(gr(16).source_text,/τρισὶν \/ὤστε/u);
+        for (const [verse, mark] of [[gr(2),"(2)"],[gr(16),"/"]]) {
+            const punct=verse.source_tokens.find(t=>t.surface.trim()===mark);
+            assert.equal(punct.kind,"punctuation");
+            assert.deepEqual(highlight(verse,punct.id),new Set([punct.id]));
+        }
+        const v16=gr(16), conjunction=v16.source_tokens.find(t=>t.surface==="ὤστε");
+        const so=v16.layers.direct.tokens.find(t=>t.surface==="so");
+        assert.ok(highlight(v16,so.id).has(conjunction.components[0].id));
+        assert.ok(!highlight(v16,so.id).has(v16.source_tokens.find(t=>t.surface.trim()==="/").id));
+        assert.match(mt(4).layers.direct.text,/its length: twenty cubits/);
+        assert.match(gr(4).layers.direct.text,/doors: forty cubits/);
+        assert.match(mt(6).layers.direct.text,/thirty-three times/);
+        assert.match(gr(6).layers.direct.text,/thirty, three times, twice/);
+        for (const [n,k,ks,q,qs,english] of [
+            [8,"26dhx","מיסדות","26vRK","מוּסְד֤וֹת","foundations"],
+            [15,"26ZRL","ואתוקיהא","26jaX","וְאַתִּיקֶ֛יהָא","galleries"],
+        ]) {
+            const v=mt(n);
+            assert.deepEqual(v.readings.map(r=>[r.ketiv.upstream_id,r.ketiv.surface,r.qere.upstream_id,r.qere.surface]),[[k,ks,q,qs]]);
+            const eng=v.layers.direct.tokens.find(t=>t.surface===english);
+            assert.ok(highlight(v,eng.id).has(v.source_tokens.find(t=>t.upstream_id===k).components.find(c=>c.morphology.startsWith("N")).id));
+        }
+        assert.match(mt(20).source_text,/הַׄהֵׄיׄכָֽׄלׄ/u);
+        assert.match(mt(22).layers.direct.text,/corners.*length.*walls were of wood/);
+        assert.match(gr(22).layers.direct.text,/width, two cubits.*horns.*base/);
+        assert.match(mt(22).layers.direct.text,/before Yahweh/);
+        assert.doesNotMatch(gr(22).layers.direct.text,/before the Lord|Yahweh/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

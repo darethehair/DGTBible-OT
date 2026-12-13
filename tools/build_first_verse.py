@@ -1472,6 +1472,14 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             # These verse labels are printed inside the native TEI records.
             words.append((None, None, [(" " + chunk, None, None)], None))
             continue
+        if (book, chapter, number, paragraph, chunk) == ("Ezek", 41, 2, None, "(2)"):
+            # Keep the printed verse label within the native record, not as a word.
+            words.append((None, None, [(" (2)", None, None)], None))
+            continue
+        if (book, chapter, number, paragraph, chunk) == ("Ezek", 41, 16, None, "/ὤστε"):
+            # Retain the source's leading slash, without placing it in the conjunction.
+            words.append((None, None, [(" /", None, None)], None))
+            chunk = "ὤστε"
         ezra_embedded = {(2, 13): ("14", "υἱοὶ"), (2, 21): ("²²", "υἱοὶ"), (5, 4): ("⁵", "καὶ"), (6, 19): ("20", "ὅτι"), (10, 43): ("⁴⁴", "πάντες")}.get((chapter, number))
         if (book, chapter, number, paragraph, chunk) == ("Neh", 18, 2, None, "³καὶ"):
             # The printed verse 3 is part of this native verse, but not a lexical slot.
@@ -1716,6 +1724,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
             and not (corpus == "lxx" and (book, chapter, number, source_text, surface) == ("Song", 1, 3, "§³", "καὶ"))
             and not (corpus == "lxx" and (book, chapter, number, paragraph, source_text, surface)
                      == ("Ezek", 39, 3, None, "§ ³", "καὶ"))
+            and not (corpus == "lxx" and (book, chapter, number, paragraph, surface) == ("Ezek", 41, 16, None, "ὤστε")
+                     and source_text.endswith(" /"))
             and not (book == "Num" and (chapter, number) == (24, 1) and source_text == "XXIV")
             and not ((book, chapter, number) == ("2Kgs", 7, 1) and source_text == "VII")
             and not ((book, chapter, number, source_text) == ("2Kgs", 23, 1, "XXIII"))
