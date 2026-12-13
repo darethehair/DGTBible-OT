@@ -4243,3 +4243,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed five Hebrew and five Greek native records with five correspondences: Hebrew Joel 3:1–5 pairs to Swete 2:28–32, preserving both numbering systems. Swete begins its native chapter 3 at Hebrew Joel 4:1.
 - Preserved the Spirit as the Hebrew direct object versus Swete’s “from my Spirit,” the differing servant possessives, columns versus vapor, and the survivors versus those bringing good news. Each of the three occurrences of the divine name or title in the closing verse highlights separately.
 - Next unfinished translation: **Joel 4:1**.
+
+### Joel complete as reviewed pilot drafts
+
+- Hebrew Joel 4:1–21 and Swete Joel 3:1–21 independently translated, occurrence-aligned and separately reviewed, with 21 exact correspondences and no renumbering. Kept Hebrew's explicit written/oral forms at 4:1, restoration of fortunes versus captivity, the Sabeans versus the unnamed distant nation, multitudes and the valley of decision versus sounds and the valley of judgment, the acacias versus rushes, and the distinct closing clauses on blood. The two valley occurrences and the two Greek flow verbs highlight independently.
+- Whole-book boundary: 73 Hebrew MT and 73 Swete native records, accounted for exactly once in 73 correspondence rows. Hebrew native chapter 3 closes common Joel chapter 2; Hebrew chapter 4 and Swete chapter 3 close the book.
+- Next unfinished translation: **Amos 1:1**.
