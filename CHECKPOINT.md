@@ -4171,3 +4171,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed all 15 native verses in each edition and 15 correspondences. Preserved the distinct agency in Ephraim's oppression, moth/rot versus turmoil/goad, Jareb versus Jareim, and lion versus panther. Repeated Hebrew pronouns have isolated links.
 - Correspondence at 5:15 is expressly partial. The Hebrew distress-and-early-seeking clause opens Greek 6:1, whose original single record will remain intact at the next chapter's primary anchor.
 - Next unfinished translation: **Hosea 6:1**.
+
+### Hosea 6 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 11 native records per edition and 11 correspondence rows. Recorded partial correspondences where the Greek and Hebrew clause boundaries differ, without duplicating or moving any native records.
+- Preserved how each edition describes rising on the third day, the distinct recipients of the hewing and possessors of the judgment, Hebrew's steadfast love and Greek's mercy comparison, and the written and oral forms of the Hebrew word for a horrifying thing. Tests confirm those distinctions and the two isolated questions to Ephraim and Judah.
+- Next unfinished translation: **Hosea 7:1**.

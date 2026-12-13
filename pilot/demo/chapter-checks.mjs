@@ -16744,6 +16744,46 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    if (idIndex.has("mt/wlc/Hos/6/1")) {
+        const mt=n=>idIndex.get(`mt/wlc/Hos/6/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Hos/6/${n}`);
+        for (let n=1;n<=11;++n) {
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        }
+        for (const n of [1,9,10,11]) {
+            assert.equal(findMappingForMT(mt(n).id).relation,"partial");
+        }
+        assert.match(findMappingForMT(mt(1).id).provenance,/Hebrew 5:15/);
+        assert.match(gr(1).layers.direct.text,/^In their distress/);
+        assert.match(mt(2).layers.direct.text,/he will raise us up/);
+        assert.match(gr(2).layers.direct.text,/we will rise/);
+        assert.match(mt(5).layers.direct.text,/by the prophets.*your judgments/);
+        assert.match(gr(5).layers.direct.text,/cut down your prophets.*my judgment/);
+        assert.match(mt(6).layers.direct.text,/steadfast love, and not sacrifice/);
+        assert.match(gr(6).layers.direct.text,/mercy rather than sacrifice/);
+        const conjuncts=gr(6).source_tokens.flatMap(t=>t.components).filter(t=>["ἡ","ἢ"].includes(t.surface));
+        assert.deepEqual(conjuncts.map(t=>[t.surface,t.lemma_id]),[["ἡ","pilot-grc:ἤ"],["ἢ","pilot-grc:ἤ"]]);
+        assert.match(mt(7).layers.direct.text,/like Adam/);
+        assert.match(gr(7).layers.direct.text,/as a human being/);
+        assert.match(gr(10).layers.direct.text,/Israel and Judah were defiled/);
+        assert.match(mt(11).layers.direct.text,/Judah.*set a harvest/);
+        assert.match(gr(11).layers.direct.text,/^Begin to harvest/);
+        const [reading]=mt(10).readings;
+        assert.equal(reading.display,"ketiv");
+        assert.deepEqual([reading.ketiv.surface,reading.ketiv.upstream_id,reading.qere.surface,reading.qere.upstream_id],
+            ["שעריריה","28wz5","שַׁעֲרֽוּרִיָּ֑ה","28g5b"]);
+        assert.match(mt(10).layers.transliteration.text,/šʿryryh/);
+        assert.doesNotMatch(mt(10).source_text,/שַׁעֲרֽוּרִיָּ֑ה/);
+        for (const v of [mt(4),gr(4)]) {
+            const what=v.layers.direct.tokens.filter(t=>t.surface==="What");
+            assert.equal(what.length,2);
+            for (let i=0;i<2;++i) {
+                const active=highlight(v,what[i].id);
+                assert.ok(active.size>1&&!active.has(what[1-i].id));
+            }
+        }
+    }
+
 
 }
 
