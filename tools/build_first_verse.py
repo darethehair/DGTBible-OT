@@ -123,6 +123,12 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
             language = {"H": "hbo", "A": "arc"}[morphology[0]]
             lemmas = element.attrib["lemma"].split("/")
             tags = morphology[1:].split("/")
+            if (book, chapter, number, element.get("id"), element.get("lemma"),
+                    morphology, element.text, len(element)) == (
+                    "Amos", 6, 14, "30HAz", "m/l/935", "HR/Np", "מִ/לְּב֥וֹא", 0):
+                # Keep the upstream prefix and the unsplit vocalized Lebo occurrence.
+                # OSHB records both l and 935 within the latter's proper-name slot.
+                lemmas = ["m", "l/935"]
             # OSHB leaves certain grammatical suffixes unnumbered.
             if len(lemmas) != len(parts):
                 unnumbered = [
@@ -446,6 +452,11 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
               and element.attrib == {"n": "U"} and not list(element)
               and (element.text or "").strip() == 'We agree with both BHS 1997 and BHQ on an unexpected reading.'):
             continue  # Pinned WLC comparison annotations, not running Hebrew or qere.
+        elif (book == "Amos" and element.tag.endswith("}note")
+              and (chapter, number, element.get("n")) in [(1, 1, 'Q'), (1, 2, 'Q'), (1, 14, 'Q'), (4, 11, 'Q'), (6, 2, 'U'), (6, 6, 'Q'), (9, 4, 'U'), (9, 5, 'Q')]
+              and element.attrib == {"n": element.get("n")} and not list(element)
+              and (element.text or "").strip() == {'U': 'We agree with both BHS 1997 and BHQ on an unexpected reading.', 'Q': 'Marks a place where we agree with BHQ against BHS in reading L.'}[element.get("n")]):
+            continue  # Exact pinned edition comparison notes, not running text or qere.
         elif element.tag.endswith("}note") and element.get("n") in {"1", "4", "a", "c", "k", "n", "p", "q", "v"}:
             continue
         elif ((book, chapter, number) == ("1Kgs", 22, 44) and element.tag.endswith("}note")
