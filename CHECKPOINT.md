@@ -4294,3 +4294,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 14 Hebrew and 14 Greek native records. The opening two records in each edition form one exact correspondence span, because Swete puts the vision and question-and-answer together in native 8:1; all native labels remain unchanged. The chapter has 13 correspondence rows.
 - Preserved the summer-fruit/end soundplay and Swete’s bird catcher’s vessel, songs versus temple panels, grain refuse versus all produce, the two Hebrew written/oral readings, and people staggering versus seawater shaking. Swete’s two nonlexical opening numbers stay visible without borrowing word links, and both bird catcher occurrences highlight separately.
 - Next unfinished translation: **Amos 9:1**.
+
+### Amos complete as reviewed pilot drafts
+
+- Hebrew and Swete Amos 9:1–15 independently translated, occurrence-aligned and separately reviewed, with 15 exact correspondences. Preserved the capital versus the place of atonement, digging into Sheol versus hiding in Hades, the Hebrew written and oral forms of “upper rooms,” Caphtor and Kir versus Cappadocia and a pit, and possessing Edom’s remnant versus humanity’s remnant seeking. The independent rebuilding and raising occurrences at 9:11 remain separately linked; neither edition was harmonized to Acts.
+- Whole-book boundary: 146 Hebrew MT and 146 Swete native records, each accounted for exactly once in 145 correspondence rows. Amos 8:1–2 is a two-record span in both editions.
+- Next unfinished translation: **Obadiah 1:1**.
