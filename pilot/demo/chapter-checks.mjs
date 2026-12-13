@@ -16711,6 +16711,39 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    if (idIndex.has("mt/wlc/Hos/5/1")) {
+        const mt=n=>idIndex.get(`mt/wlc/Hos/5/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Hos/5/${n}`);
+        for (let n=1;n<=15;++n) {
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        }
+        assert.match(mt(7).layers.direct.text,/a new moon will devour/);
+        assert.match(gr(7).layers.direct.text,/the blight will devour/);
+        assert.match(mt(11).layers.direct.text,/Ephraim is oppressed/);
+        assert.match(gr(11).layers.direct.text,/Ephraim oppressed his opponent/);
+        assert.match(mt(12).layers.direct.text,/a moth.*rot/);
+        assert.match(gr(12).layers.direct.text,/turmoil.*a goad/);
+        assert.match(mt(13).layers.direct.text,/King Jareb/);
+        assert.match(gr(13).layers.direct.text,/ambassadors to King Jareim/);
+        assert.match(mt(14).layers.direct.text,/a lion.*a young lion/);
+        assert.match(gr(14).layers.direct.text,/a panther.*a lion/);
+        assert.match(mt(15).layers.direct.text,/acknowledge their guilt.*In their distress/);
+        assert.match(gr(15).layers.direct.text,/until they disappear/);
+        assert.doesNotMatch(gr(15).layers.direct.text,/their distress/);
+        const map=findMappingForMT(mt(15).id);
+        assert.equal(map.relation,"partial");
+        assert.match(map.provenance,/Swete 6:1/);
+        const norm=s=>s.normalize("NFD").replace(/\p{M}/gu,"");
+        const v=mt(14);
+        const pair=v.source_tokens.flatMap(t=>t.components).filter(t=>norm(t.surface)==="אני");
+        assert.equal(pair.length,2);
+        for (let i=0;i<2;++i) {
+            const active=highlight(v,pair[i].id);
+            assert.ok(v.layers.direct.tokens.some(t=>t.surface==="I"&&active.has(t.id)));
+            assert.ok(!active.has(pair[1-i].id));
+        }
+    }
+
 
 }
 

@@ -4165,3 +4165,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 19 native records per edition and 19 exact correspondences. Kept the differing priests, lack-of-knowledge statements, placement of prostitution, judgment clauses, and endings. Passage tests distinguish both bloodshed occurrences and verify major source contrasts.
 - Full-corpus regression tests now index exact verse IDs, retaining the first-match behavior of linear lookups. The assertions, build, audit and release gates are unchanged. On the same checksum-verified Hosea 2 corpus, the private comparison took 444 seconds before and 130 seconds with the index; this is one test, not the full release.
 - Next unfinished translation: **Hosea 5:1**.
+
+### Hosea 5 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed all 15 native verses in each edition and 15 correspondences. Preserved the distinct agency in Ephraim's oppression, moth/rot versus turmoil/goad, Jareb versus Jareim, and lion versus panther. Repeated Hebrew pronouns have isolated links.
+- Correspondence at 5:15 is expressly partial. The Hebrew distress-and-early-seeking clause opens Greek 6:1, whose original single record will remain intact at the next chapter's primary anchor.
+- Next unfinished translation: **Hosea 6:1**.
