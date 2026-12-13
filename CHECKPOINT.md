@@ -4388,3 +4388,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 19 Hebrew and 19 Swete records in 19 correspondences. Preserved the written and oral form at 3:3, Hebrew No-Amon (Thebes) versus Swete Ammon and its instruction to tune a string, the different helpers and possessives, the contrasting brickmaking scenes, the multiple locust terms, and the final injury and evil sayings. Greek's two commands to prepare in 3:8 and two commands to hold fast in 3:14 each highlight separately.
 - Whole-book boundary: exactly 47 Hebrew and 48 Swete native verse records in 47 correspondence rows, each covered once. Hebrew 2:1 pairs with native Swete 1:15 and 2:1 without changing either edition's labels.
 - Next unfinished translation: **Habakkuk 1:1**.
+
+### Habakkuk 1 integrated
+
+- Locked and verified independent WLC and Swete inventories. Added exact guards for six non-running WLC comparison notes and for the pinned Swete chapter 3 poetic groups and attached numeral markers, retaining native references and lexical text. Narrowly segmented the joined Swete 1:5 verb and two conjunctions without altering their displayed adjacency.
+- Independently translated, occurrence-aligned and separately reviewed 17 Hebrew and 17 Swete native records in 17 correspondences. Preserved nations versus scoffers, evening wolves versus Arabia, the distinct guilt and atonement clauses, and the two fishing-net accounts without moving wording between native verses. Both occurrences of the Greek conjunction in 1:5 are accounted for.
+- Next unfinished translation: **Habakkuk 2:1**.
