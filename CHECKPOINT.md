@@ -4070,3 +4070,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 28 Hebrew MT and 28 native Swete records in 28 correspondences. Preserved breath, winds and spirit in context, including Swete's explicit “my spirit” at 37:6, and the army versus gathering distinction at 37:10.
 - Kept the two-stick wording, Judah's hand versus God's hand, and the final sanctuary and covenant differences. Exported the written and oral readings at 37:16, 19 and 22. The narrowly scoped 37:16 importer guard distinguishes the separately accented oral forms and identifiers of the two identical written words; both direct links are tested independently.
 - Next unfinished translation: **Ezekiel 38:1**.
+
+### Ezekiel 38 integrated
+
+- Independently translated, occurrence-aligned, and separately reviewed 23 native Hebrew MT and 23 native Swete records in 23 correspondences. Preserved the Hebrew reading “chief prince of Meshech and Tubal” and the Greek name Rhos. Notes distinguish the Hebrew hooks and the Greek gathering in verse 4, “for them” and “for me” in verse 7, and the respective hands in verse 12.
+- Preserved Swete’s fused καἴπᾶσα and its printed Carthaginian name fragments. Tested each fragment and the exact fused occurrence against its own direct-English target, including exclusion of the other conjunction. Kept the native text differences about Tarshish, the fall of the slopes or ravines, pestilence or death, and the Greek addition “I will be glorified.”
+- Next unfinished translation: **Ezekiel 39:1**.
