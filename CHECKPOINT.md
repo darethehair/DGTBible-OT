@@ -4411,3 +4411,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Locked and checked both independent source inventories (53 WLC Hebrew and 51 native Swete Greek records). Retained three exact WLC edition-comparison notes outside the running text and accounted for four Greek figure occurrences outside lexical links, preserving the pinned native containers rather than renumbering.
 - Independently translated, occurrence-aligned and separately reviewed all 18 Hebrew and 18 Swete native records in 18 correspondences. Retained the distinct sweep-away and failing clauses, Baal and priest descriptions, two separately linked oath occurrences in each edition, hush versus reverence, sons versus household, threshold versus gateways, Fish Gate versus gate of piercers, and dregs versus safeguards.
 - Next unfinished translation: **Zephaniah 2:1**.
+
+### Zephaniah 2 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 15 Hebrew and 15 Swete native records in 15 correspondences. Hebrew 2:15 maps to native Swete 3:1 with both labels preserved; its internal figure stays outside lexical links. Hebrew 2:7 and 2:9 retain their written and oral variants.
+- Retained chaff versus a flower, the three Hebrew seek commands, seacoast versus Crete, the distinct borders and places (including Swete Damascus), the different animals and roosts, and security versus hope. The first native Swete verse of chapter 3 is therefore already mapped and will not be reused in the next chapter.
+- Next unfinished translation: **Zephaniah 3:1**.
