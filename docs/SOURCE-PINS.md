@@ -376,3 +376,7 @@ The [OSHB WLC Habakkuk](https://github.com/openscriptures/morphhb/blob/db6c5c9b4
 ## Zephaniah source lock
 
 The [OSHB WLC Zephaniah](https://github.com/openscriptures/morphhb/blob/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Zeph.xml) is Git blob `db77292abc38d6c4655c892f080246883b8180a3`, public-domain Hebrew with CC BY 4.0 annotations. The [First1KGreek Swete Zephaniah](https://github.com/OpenGreekAndLatin/First1KGreek/blob/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg044/tlg0527.tlg044.1st1K-grc1.xml) is Git blob `dcf241f944b25dc48bf9de1dd99fb0b2d1ec1e2d`, 1905 volume III, CC BY-SA 4.0 transcription. SHA-256 pins are in the manifest. The reader retains each edition’s independent native verse references.
+
+## Haggai source lock
+
+The [OSHB WLC Haggai](https://github.com/openscriptures/morphhb/blob/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Hag.xml) is Git blob `f2334fa92e2229a8da8b68d3386335e9836a18ac`, public-domain Hebrew with CC BY 4.0 annotations. The [First1KGreek Swete Haggai](https://github.com/OpenGreekAndLatin/First1KGreek/blob/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg045/tlg0527.tlg045.1st1K-grc1.xml) is Git blob `6a839041f25b660fa3d045f194e6226e351006e4`, 1905 volume III, CC BY-SA 4.0 transcription. SHA-256 pins are in the manifest. The reader retains each edition’s independent native verse references.
