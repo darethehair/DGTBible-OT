@@ -350,3 +350,9 @@ The eight exact Q/U notes in the pinned Amos Hebrew XML are edition comparison a
 In Swete Amos 4:7 and 4:13 the exact joined sequences `μηνῶντοῦ`, `βρέξωμερlς`, and `ἐπιβαίνωνἐπὶἐπὶ` retain their displayed letters and adjacency while separately identifying their constituent occurrences. The repeated preposition is visible in the source and accounted for explicitly in English. The mixed-script parcel noun remains diplomatic.
 
 In native Swete Amos 6:10, `καὶλήμψονται` remains joined in the display, with distinct conjunction and verb links. The pre-existing transcription division of `ἐκθλί ψουσιν` at 6:14 remains visible, and both pieces correspond to the same English verb. The attached numeric marks in native Swete 8:1, `(1)` and `¹`, stay visible but nonlexical. These narrowly guarded source-handling changes were reviewed together to avoid a second shared-importer release for the Amos 8 marks.
+
+## Obadiah source lock
+
+The [OSHB WLC Obadiah](https://github.com/openscriptures/morphhb/blob/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Obad.xml) is Git blob `17496d001587f142484239a7337380c68a30e77e`, public-domain Hebrew with CC BY 4.0 annotations. The [First1KGreek Swete Obadiah](https://github.com/OpenGreekAndLatin/First1KGreek/blob/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg040/tlg0527.tlg040.1st1K-grc1.xml) is Git blob `965c3866a6fe9c75f53265a803776d31a156334d`, 1905 volume III, CC BY-SA 4.0 transcription. SHA-256 pins are in the manifest. The reader retains each edition’s independent native verse references.
+
+The three exact Q/U/C comparison notes in the pinned Obadiah Hebrew text (1:1, 1:17, 1:18) remain non-running annotations. The actual written/oral distinction at 1:11 is preserved separately.
