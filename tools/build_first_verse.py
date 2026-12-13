@@ -1214,6 +1214,14 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             if text.count(joined) != 1:
                 raise ValueError("Unexpected joined Swete Amos 4 word")
             text = text.replace(joined, segmented, 1)
+    if (book, chapter, number, paragraph) == ("Amos", 6, 10, None):
+        # Keep the pinned Greek joined display; link the conjunction separately.
+        if not text.startswith("καὶλήμψονται ") or text.count("καὶλήμψονται") != 1:
+            raise ValueError("Unexpected joined Swete Amos 6:10 word")
+        text = text.replace("καὶλήμψονται", "καὶ λήμψονται", 1)
+    if (book, chapter, number, paragraph) == ("Amos", 8, 1, None):
+        if not text.lstrip().startswith("(1)Οὕτως ") or text.count("¹καὶ") != 1:
+            raise ValueError("Unexpected attached Swete Amos 8:1 verse markers")
     chunks = text.split()
     if (book, chapter, number, paragraph) == ("Prov", 22, 17, None):
         # The pinned section siglum sits immediately before the article.
@@ -1227,6 +1235,12 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             raise ValueError(f"Unaccounted Swete Lamentations {chapter}:{number} acrostic heading")
         words.append((None, None, [(chunks.pop(0), None, None)], None))
     for chunk in chunks:
+        if (book, chapter, number, paragraph, chunk) == ("Amos", 8, 1, None, "(1)Οὕτως"):
+            words.append((None, None, [("(1)", None, None)], None))
+            chunk = "Οὕτως"
+        if (book, chapter, number, paragraph, chunk) == ("Amos", 8, 1, None, "¹καὶ"):
+            words.append((None, None, [(" ¹", None, None)], None))
+            chunk = "καὶ"
         if (book, chapter, number, paragraph, chunk) == ("Jer", 4, 23, None, "Ἐ"):
             # Retain the pinned isolated letter without treating it as an English-bearing word.
             words.append((None, None, [("Ἐ", None, None)], None))
@@ -1947,6 +1961,12 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith("διαπορεύεσθαί"))
             and not (corpus == "lxx" and (book, chapter, number, surface) == ("Hos", 7, 6, "πρωὶ")
                      and source_text.endswith("Ἐφράιμ ἐνεπλήσθη"))
+            and not (corpus == "lxx" and (book, chapter, number) == ("Amos", 6, 10)
+                     and surface == "λήμψονται" and source_text == "καὶ")
+            and not (corpus == "lxx" and (book, chapter, number) == ("Amos", 8, 1)
+                     and (surface, source_text) == ("Οὕτως", "(1)"))
+            and not (corpus == "lxx" and (book, chapter, number) == ("Amos", 8, 1)
+                     and surface == "καὶ" and source_text.endswith(" ¹"))
             and not (corpus == "lxx" and (book, chapter) == ("Amos", 4)
                      and ((number == 7 and surface == "τοῦ" and source_text.endswith("μηνῶν"))
                           or (number == 7 and surface == "μερlς" and source_text.endswith("βρέξω·"))
