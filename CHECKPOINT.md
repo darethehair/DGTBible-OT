@@ -4530,3 +4530,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 14 Hebrew and 14 Swete records in 14 correspondences. Retained Malachi versus “a messenger,” the different mountain and border descriptions, pollution of “you” versus “them,” the governor and face idioms, and the question versus the closed-door prediction.
 - Preserved the incense and offering distinctions, the printed Greek split at 1:12 with both parts linked to one occurrence, snorting versus blowing away, and the name feared versus manifest among the nations. Applied no reader feature changes.
 - Next unfinished translation: **Malachi 2:1**.
+
+### Malachi 2 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 17 Hebrew and 17 Swete records in 17 correspondences. Retained the distinct curse occurrences, seed versus shoulder, Levi versus Levites, Hebrew “made many stumble” versus Greek “weakened many,” and the reversed questions about one father and one God.
+- Preserved Hebrew marriage to the daughter of a foreign god versus Greek devotion to foreign gods, betrayal versus abandonment, and the divergent syntax and images in 2:15–16. The difficult Hebrew pronouns remain unresolved in the English and are documented rather than harmonized. Swete’s pinned spellings, including the leading glyph at 2:16, remain visible and have occurrence-specific links.
+- Next unfinished translation: **Malachi 3:1**.

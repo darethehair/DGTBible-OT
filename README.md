@@ -20,9 +20,9 @@ DGTBible-OT is a free, open-source study Bible for readers who want to examine S
 
 <!-- BEGIN GENERATED PROGRESS -->
 
-![Translation progress: 926 of 929 chapters, 38 of 39 books](docs/assets/translation-progress.svg)
+![Translation progress: 927 of 929 chapters, 38 of 39 books](docs/assets/translation-progress.svg)
 
-**926 of 929 chapters (99.7%) · 38 of 39 books complete** as reviewed drafts.
+**927 of 929 chapters (99.8%) · 38 of 39 books complete** as reviewed drafts.
 
 <details>
 <summary>Book-by-book progress</summary>
@@ -67,7 +67,7 @@ DGTBible-OT is a free, open-source study Bible for readers who want to examine S
 | Zephaniah | 3 / 3 | Complete |
 | Haggai | 2 / 2 | Complete |
 | Zechariah | 14 / 14 | Complete |
-| Malachi | 1 / 4 | In progress |
+| Malachi | 2 / 4 | In progress |
 
 0 books not yet started. Progress uses the standard 929-chapter Protestant OT count, with native MT/LXX verse numbering retained within each passage. Daniel was translated out of sequence.
 
