@@ -16815,6 +16815,40 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    if (idIndex.has("mt/wlc/Hos/8/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Hos/8/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Hos/8/"+n);
+        for (let n=1;n<=14;++n) {
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        }
+        assert.match(mt(1).layers.direct.text,/a horn to your mouth/);
+        assert.match(gr(1).layers.direct.text,/Into their bosom like earth/);
+        assert.match(mt(3).layers.direct.text,/an enemy will pursue him/);
+        assert.match(gr(3).layers.direct.text,/they pursued an enemy/);
+        assert.match(mt(7).layers.direct.text,/sow wind.*reap whirlwind/);
+        assert.match(gr(7).layers.direct.text,/sowed things spoiled by wind.*destruction awaits/);
+        assert.match(mt(10).layers.direct.text,/the burden of the king of princes/);
+        assert.match(gr(10).layers.direct.text,/anointing a king and rulers/);
+        const norm=s=>s.normalize("NFD").replace(/\p{M}/gu,"");
+        for (const [verse,spelling] of [[mt(11),"מזבחת"],[gr(11),"θυσιαστηρια"]]) {
+            const source=verse.source_tokens.flatMap(t=>t.components).filter(t=>norm(t.surface)===spelling||norm(t.surface)==="מזבחות");
+            const target=verse.layers.direct.tokens.filter(t=>t.surface==="altars");
+            assert.equal(source.length,2);
+            assert.equal(target.length,2);
+            for (let i=0;i<2;++i) {
+                const h=highlight(verse,target[i].id);
+                assert.ok(h.has(source[i].id)&&!h.has(source[1-i].id));
+            }
+        }
+        const readings=mt(12).readings;
+        assert.deepEqual(readings.map(r=>[r.display,r.ketiv.surface,r.ketiv.upstream_id,r.qere.upstream_id]),
+            [["ketiv","אכתוב","28Pv9","28u6Y"],["ketiv","רבו","28jDe","28uHz"]]);
+        assert.match(gr(12).layers.direct.text,/The beloved altars/);
+        assert.match(gr(13).layers.direct.text,/unclean things among the Assyrians/);
+        assert.match(mt(14).layers.direct.text,/her palaces/);
+        assert.match(gr(14).layers.direct.text,/their foundations/);
+    }
+
 
 }
 
