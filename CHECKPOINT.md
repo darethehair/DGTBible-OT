@@ -4324,3 +4324,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed all 10 Hebrew and 10 Swete native records, with 10 exact correspondences. Preserved Hebrew's message God is speaking versus Swete's earlier proclamation, forty days versus three days, the active versus passive proclamation, and Hebrew's instructions versus Swete's narration of the response. Kept the travel-day and warning-number occurrences independently linked in both editions.
 - Retained Hebrew's repeated evil/calamity term with context-sensitive English and documented the distinct grammatical expression in the Greek narrative.
 - Next unfinished translation: **Jonah 4:1**.
+
+### Jonah complete as reviewed pilot drafts
+
+- Jonah 4 independently translated, occurrence-aligned and separately reviewed in all 11 Hebrew and 11 Swete verse records. Preserved anger versus grief, east of the city versus opposite it, an uncertain Hebrew plant versus the Greek gourd, the east wind versus the explicitly burning wind, and both readings of the final question. Tested that the two plant mentions in 4:6 highlight independently in each edition.
+- Whole-book boundary: exactly 48 Hebrew and 48 Swete native verse records in 48 correspondence rows, all covered exactly once, with the retained native labels and scoped whole-book verification.
+- Next unfinished translation: **Micah 1:1**.
