@@ -4130,3 +4130,14 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated and occurrence-aligned 23 native Hebrew MT and 23 native Swete records in 21 correspondences and separately reviewed both editions. The 15–16 and 19–20 spans preserve both native orders across the differing boundary descriptions.
 - Retained the differing water depths, the Hebrew dual stream versus the Greek singular river, the healing foliage versus growth for health, and the distinct inheritance wording. Preserved four written/oral forms and the exact attached Greek printed label in 47:20, with nonlexical marking and separate highlights on the two instances of τοῦτο. Focused checks passed; release also requires exact whole-corpus verification.
 - Next unfinished translation: **Ezekiel 48:1**.
+
+### Ezekiel 48 integrated
+
+- Independently translated and occurrence-aligned 35 native Hebrew MT and 35 native Swete records in 35 correspondences and separately reviewed both editions. Kept the different sacred widths, the allocation and gate expressions, and the Hebrew city name “Yahweh Is There” distinct from the unfinished Greek naming phrase.
+- Retained four paired written/oral forms and the south side's explicitly empty oral reading of a second written “five” in 48:16. Tested that the four translated instances of “five” highlight only their own source occurrences, and that the extra written form stays visible but is not linked to the direct English.
+- Next unfinished translation: **Hosea 1:1**.
+
+### Ezekiel complete as reviewed pilot drafts
+
+- All 48 chapters are represented in both pinned editions: 1,273 native Hebrew MT records and 1,262 native Greek Swete records. The whole-book inventory requires these exact source references and exactly one occurrence of each in the correspondence graph.
+- The local release gates require complete source, alignment, structural, comparison, split/reader and deterministic repeat checks, protection of Genesis, and unchanged prior corpus records. The public preview is experimental, not a production certification.
