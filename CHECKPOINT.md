@@ -4312,3 +4312,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Jonah's WLC and Swete source files were locked and all four native chapter inventories checked. Exact OSHB comparison notes are non-running. The importer preserves the pinned Greek object “Jonah” inside the marked wrapper at native 2:1 and treats the eight exact attached verse figures at 2:4–11 as nonlexical. No chapter 2 translation is included yet.
 - Independently translated, occurrence-aligned and separately reviewed 16 native Hebrew and 16 native Swete records in 16 exact correspondence rows. Preserved crying against the city versus proclaiming in it, the ship's versus Jonah's fare, deep sleep versus snoring, “I am a Hebrew” versus “I am a servant of the Lord,” and the different accounts of rowing and sacrifice. The sacrificial verbs and cognate nouns each remain independently linked. Both English layers use the conventional Amittai and Tarshish without changing Greek source spellings.
 - Next unfinished translation: **Jonah 2:1**.
+
+### Jonah 2 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed all 11 Hebrew MT and 11 Swete native verse records, in 11 exact correspondences. Both native editions place the swallowing at 2:1. The Greek accusative and nominative occurrences of Jonah there remain separately linked. The eight exact verse figures stay visible without lexical links.
+- Preserved the great fish versus the large sea creature, answering versus hearing, Hebrew temple affirmation versus the pinned Greek question about holy people, seaweed around the head versus fissures in the mountains, an accomplished rescue versus the wish that ruin rise, and the explicit Hebrew speaker versus the Greek passive command.
+- Next unfinished translation: **Jonah 3:1**.
