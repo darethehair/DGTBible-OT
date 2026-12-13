@@ -16301,6 +16301,41 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(gr(22).layers.direct.text,/before the Lord|Yahweh/);
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Ezek/42/1")) {
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/42/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/42/${n}`);
+        for (const [lo,hi] of [[3,6],[9,12],[18,19]]) {
+            const row=findMappingForMT(mt(lo).id);
+            assert.equal(row.relation,"span");
+            assert.deepEqual(row.mt,Array.from({length:hi-lo+1},(_,i)=>mt(lo+i).id));
+            assert.deepEqual(row.lxx,Array.from({length:hi-lo+1},(_,i)=>gr(lo+i).id));
+        }
+        assert.match(mt(1).layers.direct.text,/outer court/);
+        assert.match(gr(1).layers.direct.text,/inner court/);
+        assert.match(mt(4).layers.direct.text,/a way of one cubit/);
+        assert.match(gr(3).layers.direct.text,/one hundred cubits long/);
+        const actual=v=>v.readings.map(r=>[r.ketiv.upstream_id,r.ketiv.surface,r.qere.upstream_id,r.qere.surface]);
+        assert.deepEqual(actual(mt(9)),[["26Mwv","ומתחתה","262Lg","וּמִתַּ֖חַת"],
+            ["26DfV","לשכות","26CYE","הַלְּשָׁכ֣וֹת"],["26pCg","המבוא","26wTv","הַמֵּבִיא֙"]]);
+        assert.deepEqual(actual(mt(14)),[["26eXX","ילבשו","26EEg","וְלָבְשׁוּ֙"]]);
+        assert.deepEqual(actual(mt(16)),[["269vJ","אמות","26T6b","מֵא֥וֹת"]]);
+        const v9=mt(9), first=v9.source_tokens.find(t=>t.upstream_id==="26Mwv"),
+            second=v9.source_tokens.find(t=>t.upstream_id==="26DfV");
+        const active=word=>highlight(v9,v9.layers.direct.tokens.find(t=>t.surface===word).id);
+        assert.ok(active("below").has(first.components.find(c=>c.surface==="תחת").id));
+        assert.ok(!active("below").has(second.components[0].id));
+        assert.ok(active("chambers").has(second.components[0].id));
+        assert.ok(!active("chambers").has(first.components.find(c=>c.surface==="תחת").id));
+        assert.match(gr(13).layers.direct.text,/sons of Saddouk/);
+        assert.doesNotMatch(mt(13).layers.direct.text,/Zadok|Saddouk/);
+        assert.match(mt(17).layers.direct.text,/five hundred reeds/);
+        assert.match(gr(17).layers.direct.text,/five hundred cubits/);
+        assert.match(mt(18).layers.direct.text,/side of the south/);
+        assert.match(gr(19).layers.direct.text,/toward the south/);
+        assert.match(mt(19).layers.direct.text,/side of the sea/);
+        assert.match(gr(18).layers.direct.text,/toward the sea/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

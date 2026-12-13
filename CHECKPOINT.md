@@ -4094,3 +4094,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned, and separately reviewed 26 MT and 26 native Swete records in 22 correspondences. Used native spans at 41:1–2 and 41:21–24 rather than shifting verse numbers. Preserved Greek’s interior dimensions and different side-room wording, and retained the Hebrew and Greek details of the altar and doors without harmonizing them.
 - Preserved two exact WLC written/oral pairs, the WLC supralinear dots at 41:20, and both nonlexical Swete marks at 41:2 and 41:16. Tested the marks separately from the related lexical highlight, along with the two source variants and representative dimensional and naming differences.
 - Next unfinished translation: **Ezekiel 42:1**.
+
+### Ezekiel 42 integrated
+
+- Independently translated, occurrence-aligned, and separately reviewed 20 Hebrew MT and 20 native Swete records in 13 correspondences. Preserved the different architecture, priestly restrictions, and the Greek cubits versus Hebrew reeds in the north-side measurement. Used spans at 42:3–6, 42:9–12 and 42:18–19 without altering either source’s native labels or sequence.
+- Preserved all five WLC written/oral pairs; the exact grouped 42:9 reading moves the article from the first written token to the second oral token, while keeping “below” and “chambers” separately linked. The 42:18–19 side measurements are cross-identified in their notes without changing either edition’s running order.
+- Next unfinished translation: **Ezekiel 43:1**.
