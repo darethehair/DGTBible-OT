@@ -4382,3 +4382,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed all 14 Hebrew and 15 Swete native records in 14 correspondences. Hebrew 2:1 corresponds to Swete 1:15 and 2:1 together, preserving both native labels. Kept the written and oral Hebrew forms at 2:1 and 2:6.
 - Preserved the scatterer versus the one blowing; majesty versus insolence; river gates versus city gates; the separate plundering actions and their aspect differences; the different lion imagery; and the messengers' voices versus deeds. The two Hebrew plundering commands highlight independently.
 - Next unfinished translation: **Nahum 3:1**.
+
+### Nahum complete as reviewed pilot drafts
+
+- Independently translated, occurrence-aligned and separately reviewed 19 Hebrew and 19 Swete records in 19 correspondences. Preserved the written and oral form at 3:3, Hebrew No-Amon (Thebes) versus Swete Ammon and its instruction to tune a string, the different helpers and possessives, the contrasting brickmaking scenes, the multiple locust terms, and the final injury and evil sayings. Greek's two commands to prepare in 3:8 and two commands to hold fast in 3:14 each highlight separately.
+- Whole-book boundary: exactly 47 Hebrew and 48 Swete native verse records in 47 correspondence rows, each covered once. Hebrew 2:1 pairs with native Swete 1:15 and 2:1 without changing either edition's labels.
+- Next unfinished translation: **Habakkuk 1:1**.
