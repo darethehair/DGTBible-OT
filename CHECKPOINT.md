@@ -4463,3 +4463,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 14 Hebrew and 14 Swete records in 14 correspondences. Kept the written and oral speaker forms at 4:2, bowl versus small lamp, separate Hebrew spout counts, the two strength terms and both clauses contrasting the spirit.
 - Preserved the mountain and stone contrasts, the two separate favor occurrences, hand and number distinctions in the foundation speech, the day of small things versus small days, the tin stone and looking eyes, and the distinct olive-branch, golden conduit and oil imagery. The printed Greek anomalies remain visible and noted.
 - Next unfinished translation: **Zechariah 5:1**.
+
+### Zechariah 5 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 11 Hebrew and 11 Swete records in 11 correspondences. The flying scroll and sickle remain distinct, as do the two punishment clauses and the single Greek reference to death, the appearance and wrongdoing readings, and the separate acts of throwing the woman and the lead stone.
+- Preserved the ephah and generic measure, the Hebrew stork and Greek hoopoe, and the Shinar and Babylonia destinations with their different preparation and placement clauses. The pinned Greek spelling anomalies and the feminine pronoun at 5:8 remain visible and documented.
+- Next unfinished translation: **Zechariah 6:1**.
