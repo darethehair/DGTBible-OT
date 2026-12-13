@@ -4394,3 +4394,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Locked and verified independent WLC and Swete inventories. Added exact guards for six non-running WLC comparison notes and for the pinned Swete chapter 3 poetic groups and attached numeral markers, retaining native references and lexical text. Narrowly segmented the joined Swete 1:5 verb and two conjunctions without altering their displayed adjacency.
 - Independently translated, occurrence-aligned and separately reviewed 17 Hebrew and 17 Swete native records in 17 correspondences. Preserved nations versus scoffers, evening wolves versus Arabia, the distinct guilt and atonement clauses, and the two fishing-net accounts without moving wording between native verses. Both occurrences of the Greek conjunction in 1:5 are accounted for.
 - Next unfinished translation: **Habakkuk 2:1**.
+
+### Habakkuk 2 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed all 20 Hebrew and 20 Swete native records in 20 correspondences. Preserved the rampart and rock, singular versus plural tablets, distinct clauses about the coming vision, “his faithfulness” versus “my faithfulness,” Hebrew wine versus the Greek scorner, the beam versus beetle, and hush versus reverence. The two Greek first-person possessives in 2:4 are separately linked.
+- Next unfinished translation: **Habakkuk 3:1**.
