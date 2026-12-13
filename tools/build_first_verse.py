@@ -1181,6 +1181,11 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         if text.count(joined) != 1:
             raise ValueError(f"Unexpected Swete Ezekiel 3:{number} joined words")
         text = text.replace(joined, parts)
+    if (book, chapter, number, paragraph) == ("Hos", 7, 6, None):
+        # One exact TEI adjacency; separate the verb and adverb for occurrence alignment.
+        if text.count("Ἐφράιμ ἐνεπλήσθηπρωὶ") != 1:
+            raise ValueError("Unexpected Swete Hosea 7:6 joined verb and adverb")
+        text = text.replace("Ἐφράιμ ἐνεπλήσθηπρωὶ", "Ἐφράιμ ἐνεπλήσθη πρωὶ")
     chunks = text.split()
     if (book, chapter, number, paragraph) == ("Prov", 22, 17, None):
         # The pinned section siglum sits immediately before the article.
@@ -1912,6 +1917,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith(" 3"))
             and not (corpus == "lxx" and (book, chapter, number, surface) == ("Ezek", 20, 26, "με")
                      and source_text.endswith("διαπορεύεσθαί"))
+            and not (corpus == "lxx" and (book, chapter, number, surface) == ("Hos", 7, 6, "πρωὶ")
+                     and source_text.endswith("Ἐφράιμ ἐνεπλήσθη"))
             and not (corpus == "lxx" and (book, chapter, number, surface) == ("Ezek", 19, 14, "θρῆνον")
                      and source_text.endswith("ἔσται εἰς"))
             and not (corpus == "lxx" and (book, chapter, number, surface) == ("Ezek", 16, 45, "θυγάτηρ")

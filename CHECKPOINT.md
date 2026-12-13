@@ -4177,3 +4177,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 11 native records per edition and 11 correspondence rows. Recorded partial correspondences where the Greek and Hebrew clause boundaries differ, without duplicating or moving any native records.
 - Preserved how each edition describes rising on the third day, the distinct recipients of the hewing and possessors of the judgment, Hebrew's steadfast love and Greek's mercy comparison, and the written and oral forms of the Hebrew word for a horrifying thing. Tests confirm those distinctions and the two isolated questions to Ephraim and Judah.
 - Next unfinished translation: **Hosea 7:1**.
+
+### Hosea 7 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 16 native verses per edition with 16 mappings. Retained the distinct voices on the baker/Ephraim, willingness to redeem versus redemption in the past, gathering versus cutting, and the treacherous versus drawn bow.
+- Swete 7:6 keeps its exact joined ἐνεπλήσθηπρωὶ display while the verb and adverb have separate source spans, parses and word links. Swete 7:1 keeps its own temporal clause even though its syntax continues native 6:11.
+- Next unfinished translation: **Hosea 8:1**.

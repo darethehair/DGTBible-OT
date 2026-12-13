@@ -16784,6 +16784,37 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    if (idIndex.has("mt/wlc/Hos/7/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Hos/7/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Hos/7/"+n);
+        for (let n=1;n<=16;++n) {
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        }
+        assert.equal(findMappingForMT(mt(1).id).relation,"partial");
+        assert.match(findMappingForMT(mt(1).id).provenance,/Swete 6:11/);
+        assert.match(mt(6).layers.direct.text,/their baker slept/);
+        assert.match(gr(6).layers.direct.text,/Ephraim was filled with sleep/);
+        assert.match(mt(8).layers.direct.text,/a cake without being turned/);
+        assert.match(gr(8).layers.direct.text,/a cake baked in embers/);
+        assert.match(mt(13).layers.direct.text,/would redeem them/);
+        assert.match(gr(13).layers.direct.text,/redeemed them/);
+        assert.match(mt(14).layers.direct.text,/they gather themselves/);
+        assert.match(gr(14).layers.direct.text,/they cut themselves/);
+        assert.match(mt(16).layers.direct.text,/a treacherous bow/);
+        assert.match(gr(16).layers.direct.text,/a drawn bow/);
+        const verse=gr(6);
+        assert.match(verse.source_text,/ἐνεπλήσθηπρωὶ/u);
+        const pieces=verse.source_tokens.flatMap(t=>t.components)
+            .filter(t=>["ἐνεπλήσθη","πρωὶ"].includes(t.surface));
+        assert.deepEqual(pieces.map(x=>x.surface),["ἐνεπλήσθη","πρωὶ"]);
+        assert.equal(pieces[0].end,pieces[1].start);
+        for (const [i,word] of ["filled","morning"].entries()) {
+            const target=verse.layers.direct.tokens.find(t=>t.surface===word);
+            const active=highlight(verse,target.id);
+            assert.ok(active.has(pieces[i].id)&&!active.has(pieces[1-i].id));
+        }
+    }
+
 
 }
 
