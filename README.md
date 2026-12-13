@@ -14,15 +14,15 @@ Two independent direct English translations. Eight interactive text layers. Anci
 
 DGTBible-OT is a free, open-source study Bible for readers who want to examine Scripture beyond a single English translation. Compare the Hebrew Masoretic Text (including Biblical Aramaic) with the Greek Septuagint, see how individual source words correspond to English, and explore the ancient manuscripts themselves.
 
-> **Work in progress:** the available chapters are reviewed experimental drafts, not a formally certified Bible translation. The reader is already usable; the remaining books are being translated.
+> **Translation coverage is complete:** all 39 books are available as reviewed experimental drafts, not a formally certified Bible translation.
 
 ## Translation progress
 
 <!-- BEGIN GENERATED PROGRESS -->
 
-![Translation progress: 927 of 929 chapters, 38 of 39 books](docs/assets/translation-progress.svg)
+![Translation progress: 929 of 929 chapters, 39 of 39 books](docs/assets/translation-progress.svg)
 
-**927 of 929 chapters (99.8%) · 38 of 39 books complete** as reviewed drafts.
+**929 of 929 chapters (100.0%) · 39 of 39 books complete** as reviewed drafts.
 
 <details>
 <summary>Book-by-book progress</summary>
@@ -67,7 +67,7 @@ DGTBible-OT is a free, open-source study Bible for readers who want to examine S
 | Zephaniah | 3 / 3 | Complete |
 | Haggai | 2 / 2 | Complete |
 | Zechariah | 14 / 14 | Complete |
-| Malachi | 2 / 4 | In progress |
+| Malachi | 4 / 4 | Complete |
 
 0 books not yet started. Progress uses the standard 929-chapter Protestant OT count, with native MT/LXX verse numbering retained within each passage. Daniel was translated out of sequence.
 
