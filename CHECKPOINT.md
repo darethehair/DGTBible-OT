@@ -4364,3 +4364,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Independently translated, occurrence-aligned and separately reviewed all 16 Hebrew and 16 Swete native records in 16 exact correspondences. Preserved Shittim versus rushes, walking humbly versus being ready to walk, Hebrew's short dry measure versus Greek fire, and Omri versus Zimri. Retained the marked pinned Greek forms. The two source fragments of the Greek verb for sowing highlight together without including the separate reaping occurrence.
 - Next unfinished translation: **Micah 7:1**.
+
+### Micah complete as reviewed pilot drafts
+
+- Independently translated, occurrence-aligned and separately reviewed all 20 Hebrew and 20 Swete native records in chapter 7, in 20 exact correspondences. Preserved the Hebrew early fig versus Swete's straw and first fruits, the watchman's day and the distinct itineraries, Hebrew “I will show him” versus Swete “you will see,” and the change from “you will cast all their sins” to the Greek passive “all our sins will be cast.” The two sin terms retain independent highlights in both editions.
+- Whole-book boundary: exactly 105 Hebrew and 105 Swete native records in 105 correspondence rows, each covered once. Preserved Hebrew 4:14 corresponding to native Swete 5:1, with no duplicate Greek occurrence.
+- Next unfinished translation: **Nahum 1:1**.
