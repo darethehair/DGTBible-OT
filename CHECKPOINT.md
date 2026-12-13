@@ -4511,3 +4511,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 14 Hebrew and 14 Swete native records in 13 correspondences. Both distinct native Swete 12:1 paragraphs map to Hebrew 12:1. Hebrew 12:11–12 maps to native Greek 12:11 once; the internal printed ¹¹ remains adjacent to the conjunction but carries no lexical links, and there is no native Swete 12:12.
 - Preserved the cup versus shaking entryways, gashing versus mockery descriptions, comparisons involving David, the first-person and third-person mourning pronouns, the piercing and mockery distinction, and the separate mourning for families and women. Hebrew Hadad-rimmon and Megiddo versus the Greek pomegranate grove, and Hebrew Shimeite versus Greek Simeon, remain visibly distinct.
 - Next unfinished translation: **Zechariah 13:1**.
+
+### Zechariah 13 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed nine Hebrew and nine Swete records in nine correspondences. Kept the fountain versus every place opened, the named false prophets in Swete, piercing versus hobbling, the opposite cloak clauses, and acquiring versus begetting.
+- Preserved the loved ones versus beloved house, the singular and plural shepherd and command differences, the separate silver-refining and gold-testing occurrences, and the tense in the closing dialogue. The Swete diplomatic spellings remain visible and are documented where relevant.
+- Next unfinished translation: **Zechariah 14:1**.
