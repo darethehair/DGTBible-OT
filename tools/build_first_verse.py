@@ -2077,6 +2077,19 @@ def import_mt_readings(cache, book, chapter, number):
             if [w.get("id") for w in oral] != ["10gnL", "10u2Q"]:
                 raise ValueError("Unexpected WLC 2 Samuel 21:12 paired reading")
             alternate = oral[{"10nn6": 0, "10srQ": 1}[original.get("id")]]
+        elif note is None and (book, chapter, number) == ("Ezek", 42, 9):
+            # One WLC note covers two words: the article moves to the second oral word.
+            ketiv_ids = ["26Mwv", "26DfV"]
+            written = [(w.get("id"), w.text) for w in entry.findall("./{*}w[@type='x-ketiv']")
+                       if w.get("id") in ketiv_ids]
+            shared = next((n for n in notes if n.findtext("./{*}catchWord") == "ו/מ/תחת/ה לשכות"), None)
+            oral = shared.findall("./{*}rdg[@type='x-qere']/{*}w") if shared is not None else []
+            if (written != [("26Mwv", "ו/מ/תחת/ה"), ("26DfV", "לשכות")]
+                    or [(w.get("id"), w.text) for w in oral]
+                    != [("262Lg", "וּ/מִ/תַּ֖חַת"), ("26CYE", "הַ/לְּשָׁכ֣וֹת")]
+                    or original.get("id") not in ketiv_ids):
+                raise ValueError("Unexpected WLC Ezekiel 42:9 paired reading")
+            alternate = oral[ketiv_ids.index(original.get("id"))]
         elif note is None and (book, chapter, number) == ("1Kgs", 17, 15):
             # The two adjacent written words and two oral words share one source note.
             shared = next(n for n in notes if n.findtext("./{*}catchWord") == "הוא־ו/היא")
