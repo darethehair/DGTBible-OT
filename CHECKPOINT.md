@@ -4353,3 +4353,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 14 Hebrew and 14 Swete verse records in 14 exact mappings. Hebrew 4:14 corresponds to native Swete 5:1; the separate chapter labels stay visible, and Swete 5:1 must not be repeated in the next chapter.
 - Preserved peoples streaming versus hastening, the singular teacher versus plural demonstrators, the different language about how peoples walk, the marked Greek source spellings, the explicit Swete mention of Babylon in 4:8, and the judge versus the gates in the last pair. Both the plural and singular sword occurrences remain separately linked.
 - Next unfinished translation: **Micah 5:1**, corresponding to native Swete 5:2.
+
+### Micah 5 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed all 14 Hebrew and 14 Swete native records in 14 precise mappings. Hebrew 5:1–14 corresponds to native Swete 5:2–15; Swete 5:1 remains mapped only with the prior Hebrew chapter.
+- Preserved Bethlehem Ephrathah versus Bethlehem, house of Ephrathah; the separate coming-out and origins occurrences; the two descriptions of the brothers; leaders versus “bites of men”; showers versus lambs on the grass; and Asherah poles versus groves. The unusual pinned Greek spellings remain visible, with contextual notes.
+- Next unfinished translation: **Micah 6:1**.
