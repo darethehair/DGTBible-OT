@@ -20,9 +20,9 @@ DGTBible-OT is a free, open-source study Bible for readers who want to examine S
 
 <!-- BEGIN GENERATED PROGRESS -->
 
-![Translation progress: 891 of 929 chapters, 31 of 39 books](docs/assets/translation-progress.svg)
+![Translation progress: 892 of 929 chapters, 31 of 39 books](docs/assets/translation-progress.svg)
 
-**891 of 929 chapters (95.9%) · 31 of 39 books complete** as reviewed drafts.
+**892 of 929 chapters (96.0%) · 31 of 39 books complete** as reviewed drafts.
 
 <details>
 <summary>Book-by-book progress</summary>
@@ -60,7 +60,7 @@ DGTBible-OT is a free, open-source study Bible for readers who want to examine S
 | Joel | 3 / 3 | Complete |
 | Amos | 9 / 9 | Complete |
 | Obadiah | 1 / 1 | Complete |
-| Jonah | 2 / 4 | In progress |
+| Jonah | 3 / 4 | In progress |
 
 7 books not yet started. Progress uses the standard 929-chapter Protestant OT count, with native MT/LXX verse numbering retained within each passage. Daniel was translated out of sequence.
 
