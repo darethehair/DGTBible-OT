@@ -35,10 +35,18 @@ full suite calls, on the new published records. The publisher still uses the
 unchanged split format and content-addressed files. Reuse never substitutes
 for checks on new work, source pin verification or official Pages validation.
 
-A new book, the last chapter of any book, the final OT release, a change in any
-shared input or runtime, or a failed proof requires exhaustive verification.
-Retain whole-book native inventory verification at every boundary, and run the
-comprehensive OT gate after the final book. Intentional revisions to earlier
+A new book, the final OT release, a change in any shared input or runtime, an
+unsupported boundary, or a failed proof requires exhaustive verification.
+For an eligible Minor Prophet closure (excluding the final OT book), the
+ordinary checksum and exact-delta proof must pass first. Then enumerate all
+pinned native records for the completed book, open every published part for
+that book, and verify complete exact coverage and correspondence once per
+record. Run the independent structural audit, shared per-record checks,
+named passage regressions and standalone regressions across the whole book;
+do not just test the final chapter. Closed books outside that scope may be
+reused only with the normal exact preservation proof. The last Hebrew
+chapter is detected from the source and the declared boundary must agree.
+A full audit remains mandatory after the final book. Intentional revisions to earlier
 chapters require their existing authorization and verification process.
 
 For local use, verify_incremental_release.py accepts the exact predecessor and

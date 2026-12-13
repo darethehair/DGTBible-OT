@@ -34,7 +34,10 @@ export async function runPublishedChapterRegressions(full) {
 // A standalone diagnostic after packaging loads only relevant native records.
 // The normal exhaustive gate calls the function above with its already-loaded data.
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href && files.length) {
-    const tests=await modules();
+    const scope=process.argv[3];
+    if (scope!==undefined) assert.match(scope,/^[a-zA-Z0-9]+$/);
+    const tests=(await modules()).filter(([,mod])=>
+        scope===undefined || mod.mappingPrefix.startsWith(scope.toLowerCase()+"-"));
     const input=process.argv[2];
     const index=JSON.parse(readFileSync(input,"utf8"));
     const read=part=>JSON.parse(gunzipSync(readFileSync(join(dirname(input),part.file))));

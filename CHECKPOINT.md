@@ -4225,3 +4225,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Hosea 14 independently translated, occurrence-aligned and separately reviewed in both editions; ten native Hebrew and ten native Greek records with ten exact correspondences. Preserved the distinction between bulls offered with the lips and the fruit of the lips, turning away versus dwellings, and cypress versus juniper. Both editions retain native 14:1 and the original placement of the divided Swete 11:1.
 - Whole-book boundary: 197 Hebrew MT and 198 Swete native records, accounted for in 197 correspondence rows, with both native Greek 11:1 paragraphs mapped once.
 - Next unfinished translation: **Joel 1:1**.
+
+### Joel 1 integrated
+
+- Source locks for Joel preserve the WLC and Swete native chapter inventories independently. Joel 1 contains 20 Hebrew and 20 Greek native records, independently translated, occurrence-aligned and separately reviewed, with 20 exact correspondences.
+- Preserved the distinctions between the locust terms and Greek blight, destruction from Shaddai versus repeated Greek distress, and shriveled seed versus heifers at their mangers. The printed Greek join at 1:9 keeps its display and has independent verb/noun links. The exact two WLC comparison notes are non-running markers; the source letters remain unchanged.
+- Next unfinished translation: **Joel 2:1**.
