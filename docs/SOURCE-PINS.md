@@ -384,3 +384,7 @@ The [OSHB WLC Haggai](https://github.com/openscriptures/morphhb/blob/db6c5c9b46b
 ## Zechariah source lock
 
 The [OSHB WLC Zechariah](https://github.com/openscriptures/morphhb/blob/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Zech.xml) is Git blob `d2b0328e0611559396df3c1acbe9d8abe7238199`, public-domain Hebrew with CC BY 4.0 annotations. The [First1KGreek Swete Zechariah](https://github.com/OpenGreekAndLatin/First1KGreek/blob/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg046/tlg0527.tlg046.1st1K-grc1.xml) is Git blob `14b10f9bb1b3c8e65337775f8a9d0de118699cb3`, 1905 volume III, CC BY-SA 4.0 transcription. SHA-256 pins are in the manifest. The reader retains each edition’s independent native verse references.
+
+## Malachi source lock
+
+The [OSHB WLC Malachi](https://github.com/openscriptures/morphhb/blob/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Mal.xml) is Git blob `cbc6a0ee566e2911b2c8c4a229d8ee4af82b587b`, public-domain Hebrew with CC BY 4.0 annotations. The [First1KGreek Swete Malachi](https://github.com/OpenGreekAndLatin/First1KGreek/blob/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg047/tlg0527.tlg047.1st1K-grc1.xml) is Git blob `b6060df7687a44d899620de67edd1b5e7dc1b52d`, 1905 volume III, CC BY-SA 4.0 transcription. SHA-256 pins are in the manifest. The reader retains each edition’s independent native verse references.
