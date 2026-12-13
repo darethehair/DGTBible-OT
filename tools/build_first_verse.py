@@ -20,6 +20,9 @@ EXODUS_STANDALONE_HEADINGS = {(4, 31, "V"), (5, 23, "VI"), (6, 30, "VII"), (7, 1
 
 JONAH_SWETE_NUMERALS = {4: ('⁴', 'ἀπέρριψάς'), 5: ('⁵', 'καὶ'), 6: ('⁶', 'περιεχύθη'), 7: ('⁷', 'κατέβην'), 8: ('8', 'ἐν'), 9: ('⁹', 'φυλασσόμενοι'), 10: ('¹⁰', 'ἐγὼ'), 11: ('¹¹', 'Καὶ')}
 
+HAB_SWETE_FIGURES = {2: ('²', 'Κύριε,', 'Κύριε'), 3: ('3', 'ὁ', 'ὁ'), 4: ('⁴', 'καὶ', 'καὶ'), 5: ('5', 'πρὸ', 'πρὸ'), 6: ('6', 'κατὰ', 'κατὰ'), 7: ('⁷', 'ἀντὶ', 'ἀντὶ'), 8: ('8', 'μὴ', 'μὴ'), 9: ('⁹', 'ἐντείνων', 'ἐντείνων'), 10: ('¹⁰', 'ὄψονταί', 'ὄψονταί'), 12: ('¹²', 'ἐν', 'ἐν'), 13: ('¹³', 'ἐξῆλθες', 'ἐξῆλθες'), 14: ('¹⁴', 'διέκοψας', 'διέκοψας'), 15: ('¹⁵', 'καὶ', 'καὶ'), 16: ('¹⁶', 'ἐφυλαξάμην,', 'ἐφυλαξάμην'), 17: ('¹7', 'διότι', 'διότι'), 18: ('¹⁸', 'ἐγὼ', 'ἐγὼ'), 19: ('¹9', 'Κύριος', 'Κύριος')}
+HAB_SWETE_MID_FIGURES = {6: ('⁶', 'ἔστη,', 'ἔστη', 'αὐτοῦ'), 11: ('¹¹', 'ὁ', 'ὁ', 'ἐπήρθη')}
+
 GREEK_PRIMARY = {"Dan": "swete-old-greek"}
 DANIEL_ATTACHED_HEADINGS = {
     (1, 1): "ΕΙΙΙ", (4, "30a"): "ᵃ", (4, "30b"): "b", (4, "30c"): "c",
@@ -479,6 +482,17 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                   (7, 3, 'Q', 'Marks a place where we agree with BHQ against BHS in reading L.'),
               }):
             continue  # Exact printed-edition comparison notes; no running source words.
+        elif (book == 'Hab' and element.tag.endswith("}note") and not list(element)
+              and element.attrib == {"n": element.get("n")}
+              and (chapter, number, element.get("n"), (element.text or "").strip()) in {
+                  (1, 1, 'C', 'We read one or more accents in L differently from BHQ.'),
+                  (1, 1, 'Q', 'Marks a place where we agree with BHQ against BHS in reading L.'),
+                  (2, 8, 'U', 'We agree with both BHS 1997 and BHQ on an unexpected reading.'),
+                  (3, 3, 'U', 'We agree with both BHS 1997 and BHQ on an unexpected reading.'),
+                  (3, 4, 'Q', 'Marks a place where we agree with BHQ against BHS in reading L.'),
+                  (3, 19, 'Q', 'Marks a place where we agree with BHQ against BHS in reading L.'),
+              }):
+            continue  # Exact printed-edition comparison notes; no running source words.
         elif element.tag.endswith("}note") and element.get("n") in {"1", "4", "a", "c", "k", "n", "p", "q", "v"}:
             continue
         elif ((book, chapter, number) == ("1Kgs", 22, 44) and element.tag.endswith("}note")
@@ -689,6 +703,23 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
                 or list(d[0]) or d[0].text != "Ἰωνᾶν·"):
             raise ValueError("Unexpected Swete Jonah 2:1 source wrapper")
         text_elements.add("del")
+    hab_poem = (book, chapter, paragraph) == ("Hab", 3, None)
+    if hab_poem:
+        shapes = {1: (('lg',), (1,)), 2: (('lg',), (6,)), 3: (('lg',), (4,)), 4: (('lg',), (3,)), 5: (('lg',), (2,)), 6: (('lg',), (4,)), 7: (('lg',), (2,)), 8: (('lg', 'note', 'pb', 'note', 'lg'), (2, 3)), 9: (('lg',), (3,)), 10: (('lg',), (5,)), 11: (('lg',), (3,)), 12: (('lg',), (2,)), 13: (('lg',), (4,)), 14: (('lg',), (3,)), 15: (('lg',), (2,)), 16: (('lg', 'note', 'note', 'pb', 'lg'), (4, 3)), 17: (('lg',), (6,)), 18: (('lg',), (2,)), 19: (('lg',), (4,))}
+        groups = verse.findall("./{*}lg")
+        if (tuple(q.tag.rsplit("}", 1)[-1] for q in verse), tuple(map(len, groups))) != shapes.get(number):
+            raise ValueError("Unexpected exact Swete Habakkuk 3 poem structure")
+        for gi, g in enumerate(groups):
+            if g.attrib or (g.text or "").strip():
+                raise ValueError("Unexpected exact Swete Habakkuk 3 line-group markup")
+            for li, l in enumerate(g):
+                if (number, gi, li) == (16, 1, 1):
+                    if (not l.tag.endswith("}note") or l.attrib != {"type": "marginal"}
+                            or l.text != "B" or list(l) or (l.tail or "").strip()):
+                        raise ValueError("Unexpected exact Swete Habakkuk 3 margin siglum")
+                elif not l.tag.endswith("}l") or l.attrib or list(l) or not l.text or (l.tail or "").strip():
+                    raise ValueError("Unexpected exact Swete Habakkuk 3 line markup")
+        text_elements.add("lg")
     if any(child.tag.rsplit("}", 1)[-1] not in text_elements | allowed_markers | {"lb", "pb", "note", "milestone"} for child in verse):
         raise ValueError(f"Unexpected {book} {chapter}:{number} TEI markup")
     fragments = [verse.text or ""]
@@ -716,6 +747,8 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             fragments.extend((" ", " ".join(line.text for line in child if line.tag.endswith("}l")), " "))
         elif jonah_poetry and child.tag.endswith("}lg"):
             fragments.extend((" ", " ".join(line.text for line in child), " "))
+        elif hab_poem and child.tag.endswith("}lg"):
+            fragments.extend((" ", " ".join(line.text for line in child if line.tag.endswith("}l")), " "))
         elif psalms_verse_group and child.tag.endswith("}lg"):
             fragments.extend((" ", " ".join("".join(line.itertext()) for line in child if line.tag.endswith("}l")), " "))
         elif ((book, chapter, number, paragraph) == ("Song", 4, 7, None)
@@ -1270,6 +1303,21 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
     if (book, chapter, number, paragraph) == ("Amos", 8, 1, None):
         if not text.lstrip().startswith("(1)Οὕτως ") or text.count("¹καὶ") != 1:
             raise ValueError("Unexpected attached Swete Amos 8:1 verse markers")
+    if (book, chapter, paragraph) == ("Hab", 3, None):
+        if number in HAB_SWETE_FIGURES:
+            sign, ident, _ = HAB_SWETE_FIGURES[number]
+            if text.split()[0] != sign + ident:
+                raise ValueError("Unexpected leading Swete Habakkuk 3 verse figure")
+        if number in HAB_SWETE_MID_FIGURES:
+            sign, ident, _, before = HAB_SWETE_MID_FIGURES[number]
+            if text.count(sign + ident) != 1 or before + " " + sign + ident not in text:
+                raise ValueError("Unexpected mid-line Swete Habakkuk 3 verse figure")
+    if (book, chapter, number, paragraph) == ("Hab", 1, 5, None):
+        # Segment only this pinned TEI join; the source display retains both conjunctions and their adjacency.
+        joined = "ἀφανίσθητε·διότιδιότι"
+        if text.split().count(joined) != 1:
+            raise ValueError("Unexpected joined Swete Habakkuk 1:5 form")
+        text = text.replace(joined, "ἀφανίσθητε· διότι διότι", 1)
     chunks = text.split()
     if (book, chapter, number, paragraph) == ("Prov", 22, 17, None):
         # The pinned section siglum sits immediately before the article.
@@ -1289,6 +1337,15 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
                 raise ValueError("Unexpected first token after Swete Jonah 2 verse numeral")
             words.append((None, None, [(marker, None, None)], None))
             chunk = first
+        if (book, chapter, paragraph) == ("Hab", 3, None):
+            first_figure = HAB_SWETE_FIGURES.get(number)
+            mid_figure = HAB_SWETE_MID_FIGURES.get(number)
+            if first_figure and not words:
+                sign, chunk, _ = first_figure
+                words.append((None, None, [(sign, None, None)], None))
+            elif mid_figure and chunk == mid_figure[0] + mid_figure[1]:
+                sign, chunk, _, _ = mid_figure
+                words.append((None, None, [(" " + sign, None, None)], None))
         if (book, chapter, number, paragraph, chunk) == ("Amos", 8, 1, None, "(1)Οὕτως"):
             words.append((None, None, [("(1)", None, None)], None))
             chunk = "Οὕτως"
@@ -2013,10 +2070,18 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith(" 3"))
             and not (corpus == "lxx" and (book, chapter, number, surface) == ("Ezek", 20, 26, "με")
                      and source_text.endswith("διαπορεύεσθαί"))
+            and not (corpus == "lxx" and (book, chapter, number, paragraph, surface) == ("Hab", 1, 5, None, "διότι")
+                     and source_text.endswith(("ἀφανίσθητε·", "ἀφανίσθητε·διότι")))
             and not (corpus == "lxx" and (book, chapter, number, surface) == ("Hos", 7, 6, "πρωὶ")
                      and source_text.endswith("Ἐφράιμ ἐνεπλήσθη"))
             and not (corpus == "lxx" and (book, chapter, paragraph) == ("Jonah", 2, None)
                      and (source_text, surface) == JONAH_SWETE_NUMERALS.get(number))
+            and not (corpus == "lxx" and (book, chapter, paragraph) == ("Hab", 3, None)
+                     and number in HAB_SWETE_FIGURES and
+                     (source_text, surface) == (HAB_SWETE_FIGURES[number][0], HAB_SWETE_FIGURES[number][2]))
+            and not (corpus == "lxx" and (book, chapter, paragraph) == ("Hab", 3, None)
+                     and number in HAB_SWETE_MID_FIGURES and surface == HAB_SWETE_MID_FIGURES[number][2]
+                     and source_text.endswith(HAB_SWETE_MID_FIGURES[number][3] + " " + HAB_SWETE_MID_FIGURES[number][0]))
             and not (corpus == "lxx" and (book, chapter, number) == ("Amos", 6, 10)
                      and surface == "λήμψονται" and source_text == "καὶ")
             and not (corpus == "lxx" and (book, chapter, number) == ("Amos", 8, 1)
