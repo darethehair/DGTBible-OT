@@ -422,6 +422,18 @@
       "sha256": "41d53a9ba5343d4b6a1659f0b30574690343d7d88b2893355f931c57c53aa3de",
       "license": "CC BY-SA 4.0",
       "attribution": "H. B. Swete (1905), volume III, digitized by First1KGreek/Open Greek and Latin and the University of Leipzig, corrected and encoded by Digital Divide Data; see TEI header for contributor credits"
+    },
+    "wlc-zephaniah.xml": {
+      "url": "https://raw.githubusercontent.com/openscriptures/morphhb/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Zeph.xml",
+      "sha256": "eb5bd2a745fba1ffeed31dfafd834ce7c290929c992390be1a2b9451d22dea2e",
+      "license": "Public domain text; CC BY 4.0 annotations",
+      "attribution": "Original work of the Open Scriptures Hebrew Bible available at https://github.com/openscriptures/morphhb"
+    },
+    "swete-zephaniah.xml": {
+      "url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg044/tlg0527.tlg044.1st1K-grc1.xml",
+      "sha256": "c80657e88e5c59c466bf8c301b9b9442a5277762e9a0dbbf987c75e52465cbf1",
+      "license": "CC BY-SA 4.0",
+      "attribution": "H. B. Swete (1905), volume III, digitized by First1KGreek/Open Greek and Latin and the University of Leipzig, corrected and encoded by Digital Divide Data; see TEI header for contributor credits"
     }
   }
 }

@@ -493,6 +493,14 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
                   (3, 19, 'Q', 'Marks a place where we agree with BHQ against BHS in reading L.'),
               }):
             continue  # Exact printed-edition comparison notes; no running source words.
+        elif (book == 'Zeph' and element.tag.endswith("}note") and not list(element)
+              and element.attrib == {"n": element.get("n")}
+              and (chapter, number, element.get("n"), (element.text or "").strip()) in {
+                  (2, 15, 'C', 'We read one or more accents in L differently from BHQ.'),
+                  (3, 10, 'Q', 'Marks a place where we agree with BHQ against BHS in reading L.'),
+                  (3, 17, 'Q', 'We agree with both BHS 1997 and BHQ on an unexpected reading.'),
+              }):
+            continue  # Exact printed-edition comparison notes; no running source words.
         elif element.tag.endswith("}note") and element.get("n") in {"1", "4", "a", "c", "k", "n", "p", "q", "v"}:
             continue
         elif ((book, chapter, number) == ("1Kgs", 22, 44) and element.tag.endswith("}note")
@@ -1318,6 +1326,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         if text.split().count(joined) != 1:
             raise ValueError("Unexpected joined Swete Habakkuk 1:5 form")
         text = text.replace(joined, "ἀφανίσθητε· διότι διότι", 1)
+    if (book, chapter, paragraph) == ("Zeph", 3, None) and number in (1, 2, 12):
+        expected = {1: ("(1) δι᾿",), 2: ("(2) καὶ", "(2)οὐκ"), 12: ("¹³οἱ",)}
+        if any(text.count(q) != 1 for q in expected[number]):
+            raise ValueError("Unexpected exact Swete Zephaniah 3 source figures")
     chunks = text.split()
     if (book, chapter, number, paragraph) == ("Prov", 22, 17, None):
         # The pinned section siglum sits immediately before the article.
@@ -1331,6 +1343,13 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             raise ValueError(f"Unaccounted Swete Lamentations {chapter}:{number} acrostic heading")
         words.append((None, None, [(chunks.pop(0), None, None)], None))
     for chunk in chunks:
+        if (book, chapter, paragraph) == ("Zeph", 3, None):
+            if (number, chunk) in {(1, "(1)"), (2, "(2)")}:
+                words.append((None, None, [(" " + chunk, None, None)], None))
+                continue
+            if (number, chunk) in {(2, "(2)οὐκ"), (12, "¹³οἱ")}:
+                marker, chunk = ("(2)", "οὐκ") if number == 2 else ("¹³", "οἱ")
+                words.append((None, None, [(" " + marker, None, None)], None))
         if (book, chapter, paragraph) == ("Jonah", 2, None) and number in JONAH_SWETE_NUMERALS and not words:
             marker, first = JONAH_SWETE_NUMERALS[number]
             if chunk != marker + first:
@@ -2072,6 +2091,9 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith("διαπορεύεσθαί"))
             and not (corpus == "lxx" and (book, chapter, number, paragraph, surface) == ("Hab", 1, 5, None, "διότι")
                      and source_text.endswith(("ἀφανίσθητε·", "ἀφανίσθητε·διότι")))
+            and not (corpus == "lxx" and (book, chapter, paragraph) == ("Zeph", 3, None)
+                     and ((number == 2 and surface == "οὐκ" and source_text.endswith("περιστερά· (2)"))
+                          or (number == 12 and surface == "οἱ" and source_text.endswith("Κυρίου ¹³"))))
             and not (corpus == "lxx" and (book, chapter, number, surface) == ("Hos", 7, 6, "πρωὶ")
                      and source_text.endswith("Ἐφράιμ ἐνεπλήσθη"))
             and not (corpus == "lxx" and (book, chapter, paragraph) == ("Jonah", 2, None)
