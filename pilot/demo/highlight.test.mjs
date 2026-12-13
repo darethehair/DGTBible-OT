@@ -11,6 +11,9 @@ const input = JSON.parse(readFileSync(inputPath, "utf8"));
 const { verses, correspondence, language_fixture } = input.format === 1
     ? await loadCorpusIndex(input, file => JSON.parse(gunzipSync(readFileSync(join(dirname(inputPath), file)))))
     : input; // Small local fixture only.
+// Match the first record exactly as Array.find would, without rescanning the corpus.
+const idIndex = new Map();
+for (const verse of verses) if (!idIndex.has(verse.id)) idIndex.set(verse.id, verse);
 const [mt, lxx] = verses;
 function check(verse, selected, expected) {
     const qualify = suffix => `${verse.id}/${suffix}`;
@@ -114,8 +117,8 @@ if (verses.length >= 62) {
 }
 
 if (verses.length >= 68) {
-    const mt = verses.find(verse => verse.id === "mt/wlc/Gen/2/2");
-    const lxx = verses.find(verse => verse.id === "lxx/swete/Gen/2/2");
+    const mt = idIndex.get("mt/wlc/Gen/2/2");
+    const lxx = idIndex.get("lxx/swete/Gen/2/2");
     const ordinals = verse => verse.layers.direct.tokens.filter(token =>
         token.surface === "sixth" || token.surface === "seventh");
     assert.deepEqual(ordinals(mt).map(token => token.surface), ["seventh", "seventh"]);
@@ -128,7 +131,7 @@ if (verses.length >= 68) {
 }
 
 if (verses.length >= 112) {
-    const greek = verses.find(verse => verse.id === "lxx/swete/Gen/3/1/p1");
+    const greek = idIndex.get("lxx/swete/Gen/3/1/p1");
     assert.ok(greek);
     assert.equal(greek.native_reference, "Gen 3:1 (paragraph 1)");
     assert.ok(greek.layers.direct.text.includes("were naked"));
@@ -136,7 +139,7 @@ if (verses.length >= 112) {
 }
 
 if (verses.length >= 112) {
-    const greek = verses.find(verse => verse.id === "lxx/swete/Gen/2/19");
+    const greek = idIndex.get("lxx/swete/Gen/2/19");
     const target = greek.layers.direct.tokens.find(token => token.surface === "whatever");
     const edge = greek.edges.find(item => item.target_ids.includes(target.id));
     assert.deepEqual(edge.source_ids.map(id => id.split("/").slice(-2).join("/")),
@@ -148,13 +151,13 @@ if (verses.length >= 112) {
 }
 
 if (verses.length >= 118) {
-    const first = verses.find(verse => verse.id === "lxx/swete/Gen/3/1/p1");
-    const second = verses.find(verse => verse.id === "lxx/swete/Gen/3/1/p2");
+    const first = idIndex.get("lxx/swete/Gen/3/1/p1");
+    const second = idIndex.get("lxx/swete/Gen/3/1/p2");
     assert.ok(first && second);
     assert.ok(!first.source_text.includes("ὄφις"));
     assert.ok(second.source_text.includes("ὄφις"));
     assert.ok(!second.source_text.includes("γυμνοί"));
-    const death = verses.find(verse => verse.id === "mt/wlc/Gen/3/3");
+    const death = idIndex.get("mt/wlc/Gen/3/3");
     const suffix = death.source_tokens.at(-2).components.at(-1);
     assert.equal(suffix.morphology, "Sn");
     assert.equal(suffix.lemma_id, null);
@@ -166,7 +169,7 @@ if (verses.length >= 126) {
         ["mt/wlc/Gen/3/6", "he ate"],
         ["lxx/swete/Gen/3/6", "they ate"],
     ]) {
-        const verse = verses.find(item => item.id === id);
+        const verse = idIndex.get(id);
         assert.ok(verse.layers.direct.text.endsWith(expected + "."));
         const verbs = verse.layers.direct.tokens.filter(token => token.surface === "ate");
         assert.equal(verbs.length, 2);
@@ -194,8 +197,8 @@ if (language_fixture) {
 }
 
 if (verses.length >= 170) {
-    const mt = verses.find(verse => verse.id === "mt/wlc/Gen/4/5");
-    const lxx = verses.find(verse => verse.id === "lxx/swete/Gen/4/5");
+    const mt = idIndex.get("mt/wlc/Gen/4/5");
+    const lxx = idIndex.get("lxx/swete/Gen/4/5");
     assert.match(mt.layers.direct.text, /became very angry/);
     assert.match(lxx.layers.direct.text, /grieved Cain greatly/);
     for (const verse of [mt, lxx]) {
@@ -206,7 +209,7 @@ if (verses.length >= 170) {
 }
 
 if (verses.length >= 276) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     for (const [tradition, number, age] of [
         ["mt/wlc", 3, "130"], ["lxx/swete", 3, "230"],
         ["mt/wlc", 28, "182"], ["lxx/swete", 28, "188"],
@@ -235,7 +238,7 @@ if (verses.length >= 276) {
 }
 
 if (verses.length >= 320) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     const greek = find("lxx/swete/Gen/6/1/p2");
     assert.equal(greek.native_reference, "Gen 6:1 (paragraph 2)");
     assert.ok(greek.source_text.includes("ἤρξαντο"));
@@ -283,7 +286,7 @@ if (verses.length >= 320) {
 }
 
 if (verses.length >= 368) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     for (const [id, ordinal, expected] of [
         ["mt/wlc/Gen/7/11", "seventeenth", 2],
         ["lxx/swete/Gen/7/11", "twenty-seventh", 3],
@@ -319,7 +322,7 @@ if (verses.length >= 368) {
 }
 
 if (verses.length >= 412) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     const hebrew = find("mt/wlc/Gen/8/7");
     const greek = find("lxx/swete/Gen/8/7");
     assert.match(hebrew.layers.direct.text, /went out and back/);
@@ -360,7 +363,7 @@ if (verses.length >= 412) {
 }
 
 if (verses.length >= 470) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     const opening = find("lxx/swete/Gen/9/1");
     assert.ok(opening.source_text.startsWith("IXκαὶ"));
     assert.equal(opening.source_tokens[0].kind, "punctuation");
@@ -400,7 +403,7 @@ if (verses.length >= 470) {
 }
 
 if (verses.length >= 534) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     const lineage = find("lxx/swete/Gen/10/24");
     const [first, second] = lineage.layers.direct.tokens.filter(token => token.surface === "Kainam");
     assert.ok(first && second);
@@ -418,7 +421,7 @@ if (verses.length >= 534) {
 }
 
 if (verses.length >= 598) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     const babel = find("mt/wlc/Gen/11/9");
     const confusion = find("lxx/swete/Gen/11/9");
     assert.match(babel.layers.direct.text, /Babel/);
@@ -457,7 +460,7 @@ if (verses.length >= 598) {
 }
 
 if (verses.length >= 638) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     const hebrew = find("mt/wlc/Gen/12/4");
     const greek = find("lxx/swete/Gen/12/4");
     assert.match(hebrew.layers.direct.text, /75 years old/);
@@ -477,7 +480,7 @@ if (verses.length >= 638) {
 }
 
 if (verses.length >= 674) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     const tent = find("mt/wlc/Gen/13/3");
     const [reading] = tent.readings;
     assert.equal(reading.ketiv.upstream_id, "0188E");
@@ -500,7 +503,7 @@ if (verses.length >= 674) {
 }
 
 if (verses.length >= 722) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     assert.match(find("mt/wlc/Gen/14/16").layers.direct.text, /all the possessions/);
     const greek = find("lxx/swete/Gen/14/16");
     const horses = greek.layers.direct.tokens.find(token => token.surface === "horses");
@@ -522,7 +525,7 @@ if (verses.length >= 722) {
 }
 
 if (verses.length >= 761) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     const land = correspondence.find(mapping => mapping.mapping_id === "gen-15-18");
     assert.deepEqual(land.mt, [18, 19, 20, 21].map(n => `mt/wlc/Gen/15/${n}`));
     assert.deepEqual(land.lxx, ["lxx/swete/Gen/15/18"]);
@@ -542,7 +545,7 @@ if (verses.length >= 761) {
 }
 
 if (verses.length >= 792) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     const ages = correspondence.find(row => row.mapping_id === "gen-16-15");
     assert.deepEqual(ages.mt, ["mt/wlc/Gen/16/15", "mt/wlc/Gen/16/16"]);
     assert.deepEqual(ages.lxx, ["lxx/swete/Gen/16/15"]);
@@ -557,7 +560,7 @@ if (verses.length >= 792) {
 }
 
 if (verses.length >= 846) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     const male = find("lxx/swete/Gen/17/10");
     const target = male.layers.direct.tokens.find(token => token.surface === "male");
     const sources = [...highlight(male, target.id)].filter(id => id.includes("/src/"));
@@ -572,7 +575,7 @@ if (verses.length >= 846) {
 }
 
 if (verses.length >= 912) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     const exchange = find("lxx/swete/Gen/18/28");
     const numbers = exchange.layers.direct.tokens.filter(token =>
         ["five", "forty-five"].includes(token.surface));
@@ -594,7 +597,7 @@ if (verses.length >= 912) {
 }
 
 if (verses.length >= 988) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     const wife = find("lxx/swete/Gen/19/26");
     const marker = wife.source_tokens.find(token => token.surface.trim() === "D");
     assert.equal(marker?.kind, "punctuation");
@@ -620,7 +623,7 @@ if (verses.length >= 988) {
 }
 
 if (verses.length >= 1024) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     const fear = find("lxx/swete/Gen/20/2");
     const kill = fear.layers.direct.tokens.find(token => token.surface === "kill");
     const men = fear.layers.direct.tokens.find(token => token.surface === "men");
@@ -638,7 +641,7 @@ if (verses.length >= 1024) {
 }
 
 if (verses.length >= 1092) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     const mt = find("mt/wlc/Gen/21/16");
     const greek = find("lxx/swete/Gen/21/16");
     assert.match(mt.layers.direct.text, /lifted her voice and wept/);
@@ -664,7 +667,7 @@ if (verses.length >= 1092) {
 }
 
 if (verses.length >= 1140) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     const travel = find("lxx/swete/Gen/22/3");
     const third = travel.layers.direct.tokens.find(token => token.surface === "third");
     assert.ok(highlight(travel, third.id).has("lxx/swete/Gen/22/3/src/40/1"));
@@ -690,7 +693,7 @@ if (verses.length >= 1140) {
 }
 
 if (verses.length >= 1180) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     const age = find("mt/wlc/Gen/23/1");
     const number = age.layers.direct.tokens.find(token => token.surface === "127");
     const years = age.layers.direct.tokens.filter(token => token.surface === "years");
@@ -710,7 +713,7 @@ if (verses.length >= 1180) {
 }
 
 if (verses.length >= 1314) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     const ring = find("mt/wlc/Gen/24/22");
     const mass = ring.layers.direct.tokens.find(token => token.surface === "beka");
     const unit = ring.layers.direct.tokens.find(token => token.surface === "shekels");
@@ -726,7 +729,7 @@ if (verses.length >= 1314) {
 }
 
 if (verses.length >= 1382) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     const oracle = find("mt/wlc/Gen/25/23");
     const [reading] = oracle.readings;
     assert.equal(reading.ketiv.upstream_id, "01ptA");
@@ -760,7 +763,7 @@ if (verses.length >= 1382) {
 }
 
 if (verses.length >= 1452) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     const mt = find("mt/wlc/Gen/26/32");
     const gr = find("lxx/swete/Gen/26/32");
     assert.match(mt.layers.direct.text, /We have found water/);
@@ -776,7 +779,7 @@ if (verses.length >= 1452) {
 }
 
 if (verses.length >= 1544) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     const touch = find("lxx/swete/Gen/27/22");
     const hands = touch.layers.direct.tokens.filter(token => token.surface === "hands");
     assert.equal(hands.length, 2);
@@ -801,7 +804,7 @@ if (verses.length >= 1544) {
 }
 
 if (verses.length >= 1588) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     const opening = find("lxx/swete/Gen/28/1");
     const heading = opening.source_tokens[0];
     assert.equal(heading.surface, "XXVIII");
@@ -832,7 +835,7 @@ if (verses.length >= 1588) {
 }
 
 if (verses.length >= 1658) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     const lxx = find("lxx/swete/Gen/29/5");
     const knows = lxx.layers.direct.tokens.filter(token => token.surface === "know");
     assert.equal(knows.length, 2);
@@ -853,7 +856,7 @@ if (verses.length >= 1658) {
 }
 
 if (verses.length >= 1744) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     const command = find("lxx/swete/Gen/30/3");
     const her = command.layers.direct.tokens.find(token => token.surface === "her");
     assert.deepEqual(highlight(command, her.id), new Set());
@@ -871,7 +874,7 @@ if (verses.length >= 1744) {
 }
 
 if (verses.length >= 1851) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     const names = find("mt/wlc/Gen/31/47");
     const aramaic = names.source_tokens.filter(token => token.language === "arc");
     assert.equal(aramaic.length, 2);
@@ -892,7 +895,7 @@ if (verses.length >= 1917) {
     assert.deepEqual(departure.lxx, ["lxx/swete/Gen/31/55"]);
     assert.equal(departure.relation, "partial");
 
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     const camp = find("lxx/swete/Gen/32/1");
     assert.match(camp.source_text, /^XXXIIεἰς/);
     assert.equal(camp.source_tokens[0].kind, "punctuation");
@@ -904,7 +907,7 @@ if (verses.length >= 1917) {
 }
 
 if (verses.length >= 1957) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     const embrace = find("lxx/swete/Gen/33/4");
     const went = embrace.layers.direct.tokens.find(token => token.surface === "went");
     assert.deepEqual(highlight(embrace, went.id), new Set());
@@ -917,7 +920,7 @@ if (verses.length >= 1957) {
 }
 
 if (verses.length >= 2019) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     const mt = find("mt/wlc/Gen/34/25");
     const lxx = find("lxx/swete/Gen/34/25");
     const male = verse => verse.layers.direct.tokens.find(token => token.surface === "male");
@@ -936,12 +939,12 @@ if (verses.length >= 2077) {
     assert.equal(mapping.relation, "partial");
     assert.deepEqual(mapping.mt, [21, 22].map(n => `mt/wlc/Gen/35/${n}`));
     assert.deepEqual(mapping.lxx, [21, 22].map(n => `lxx/swete/Gen/35/${n}`));
-    const naming = verses.find(verse => verse.id === "lxx/swete/Gen/35/15");
+    const naming = idIndex.get("lxx/swete/Gen/35/15");
     for (const word of ["God", "Bethel"]) {
         const token = naming.layers.direct.tokens.find(item => item.surface === word);
         assert.deepEqual(highlight(naming, token.id), new Set());
     }
-    const death = verses.find(verse => verse.id === "lxx/swete/Gen/35/29");
+    const death = idIndex.get("lxx/swete/Gen/35/29");
     const joined = death.source_tokens.find(token => token.surface === "προσεπρὸς");
     assert.deepEqual(joined.components.map(part => part.surface), ["προσε", "πρὸς"]);
     const to = death.layers.direct.tokens.find(token => token.surface === "to");
@@ -950,7 +953,7 @@ if (verses.length >= 2077) {
 }
 
 if (verses.length >= 2162) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     const migration = correspondence.find(item => item.mapping_id === "gen-36-6");
     assert.deepEqual(migration.mt, [6, 7].map(n => `mt/wlc/Gen/36/${n}`));
     assert.deepEqual(migration.lxx, [6, 7].map(n => `lxx/swete/Gen/36/${n}`));
@@ -972,7 +975,7 @@ if (verses.length >= 2162) {
 }
 
 if (verses.length >= 2233) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     const price = find("lxx/swete/Gen/37/28");
     const gold = price.layers.direct.tokens.find(token => token.surface === "gold");
     assert.ok(highlight(price, gold.id).has("lxx/swete/Gen/37/28/src/25/1"));
@@ -986,7 +989,7 @@ if (verses.length >= 2233) {
 }
 
 if (verses.length >= 2293) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     const shearing = find("lxx/swete/Gen/38/12");
     const joined = shearing.source_tokens.find(token => token.surface === "κείρονταςτὰ");
     assert.deepEqual(joined.components.map(part => part.surface), ["κείροντας", "τὰ"]);
@@ -998,7 +1001,7 @@ if (verses.length >= 2293) {
 }
 
 if (verses.length >= 2339) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     const opening = find("lxx/swete/Gen/39/1");
     const joined = opening.source_tokens.find(token => token.surface === "τῶν,οἳ");
     assert.deepEqual(joined.components.map(part => part.surface), ["τῶν,", "οἳ"]);
@@ -1012,7 +1015,7 @@ if (verses.length >= 2339) {
 }
 
 if (verses.length >= 2385) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     assert.match(find("mt/wlc/Gen/40/13").layers.direct.text, /lift up your head/);
     assert.match(find("lxx/swete/Gen/40/13").layers.direct.text, /remember your office/);
     const interpretation = find("lxx/swete/Gen/40/12");
@@ -1024,7 +1027,7 @@ if (verses.length >= 2385) {
 }
 
 if (verses.length >= 2499) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     const famine = find("lxx/swete/Gen/41/54");
     const no = famine.layers.direct.tokens.find(token => token.surface === "no");
     assert.ok(highlight(famine, no.id).has("lxx/swete/Gen/41/54/src/23/1"));
@@ -1040,7 +1043,7 @@ if (verses.length >= 2499) {
 }
 
 if (verses.length >= 2575) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     const brothers = find("lxx/swete/Gen/42/1");
     const sons = brothers.layers.direct.tokens.find(token => token.surface === "sons");
     assert.deepEqual(highlight(brothers, sons.id), new Set());
@@ -1065,7 +1068,7 @@ if (verses.length >= 2766) {
 }
 
 if (verses.length >= 2834) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     const names = find("lxx/swete/Gen/46/24");
     const naphtali = names.layers.direct.tokens.find(token => token.surface === "Naphtali");
     assert.deepEqual(highlight(names, naphtali.id), new Set());
@@ -1081,7 +1084,7 @@ if (verses.length >= 2834) {
 }
 
 if (verses.length >= 2896) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     for (const number of [5, 6]) {
         const pair = correspondence.find(item => item.mapping_id === `gen-47-${number}`);
         assert.equal(pair.relation, "partial");
@@ -1097,7 +1100,7 @@ if (verses.length >= 2896) {
 }
 
 if (verses.length >= 2940) {
-    const blessing = verses.find(verse => verse.id === "lxx/swete/Gen/48/20");
+    const blessing = idIndex.get("lxx/swete/Gen/48/20");
     for (const name of ["Ephraim", "Manasseh"]) {
         const occurrences = blessing.layers.direct.tokens.filter(token => token.surface === name);
         assert.equal(occurrences.length, 2);
@@ -1108,7 +1111,7 @@ if (verses.length >= 2940) {
 }
 
 if (verses.length >= 3006) {
-    const verse = verses.find(item => item.id === "lxx/swete/Gen/49/4");
+    const verse = idIndex.get("lxx/swete/Gen/49/4");
     const english = verse.layers.direct.tokens.filter(token => token.surface === "defiled");
     const greek = verse.source_tokens.filter(token => token.surface === "ἐμίανας");
     assert.equal(english.length, 2);
@@ -1121,7 +1124,7 @@ if (verses.length >= 3006) {
 }
 
 if (verses.length >= 3058) {
-    const find = id => verses.find(verse => verse.id === id);
+    const find = id => idIndex.get(id);
     const reply = find("mt/wlc/Gen/50/20");
     const intentions = reply.layers.direct.tokens.filter(token => token.surface === "intended");
     const brothers = "mt/wlc/Gen/50/20/src/01Jmh/1";
@@ -1138,20 +1141,20 @@ if (verses.length >= 3058) {
     assert.doesNotMatch(opening.layers.transliteration.text, /\bL\b/);
 }
 
-const exodusOpening = verses.find(verse => verse.id === "mt/wlc/Exod/1/1");
+const exodusOpening = idIndex.get("mt/wlc/Exod/1/1");
 if (exodusOpening) {
     const pair = correspondence.find(item => item.mapping_id === "exod-1-1");
     assert.deepEqual(pair.lxx, ["lxx/swete/Exod/1/1"]);
-    const census = verses.find(verse => verse.id === "lxx/swete/Exod/1/5");
+    const census = idIndex.get("lxx/swete/Exod/1/5");
     assert.match(census.layers.direct.text, /seventy-five/);
-    const hebrew = verses.find(verse => verse.id === "mt/wlc/Exod/1/5");
+    const hebrew = idIndex.get("mt/wlc/Exod/1/5");
     assert.match(hebrew.layers.direct.text, /seventy\./);
-    const departure = verses.find(verse => verse.id === "lxx/swete/Exod/1/10");
+    const departure = idIndex.get("lxx/swete/Exod/1/10");
     const land = departure.layers.direct.tokens.find(token => token.surface === "land");
     assert.deepEqual(highlight(departure, land.id), new Set());
 }
 
-const divineName = verses.find(verse => verse.id === "mt/wlc/Exod/3/14");
+const divineName = idIndex.get("mt/wlc/Exod/3/14");
 if (divineName) {
     const repeated = divineName.layers.direct.tokens.filter(token => token.surface.toLowerCase() === "am");
     const sources = ["02dQK", "02XwG", "02Gxe"].map(id => `mt/wlc/Exod/3/14/src/${id}/1`);
@@ -1159,11 +1162,11 @@ if (divineName) {
     for (const [index, token] of repeated.entries()) {
         assert.deepEqual(sources.filter(id => highlight(divineName, token.id).has(id)), [sources[index]]);
     }
-    const greek = verses.find(verse => verse.id === "lxx/swete/Exod/3/14");
+    const greek = idIndex.get("lxx/swete/Exod/3/14");
     assert.match(greek.layers.direct.text, /I am the One who is/);
 }
 
-const signsToRecount = verses.find(verse => verse.id === "lxx/swete/Exod/10/2");
+const signsToRecount = idIndex.get("lxx/swete/Exod/10/2");
 if (signsToRecount) {
     const joined = signsToRecount.source_tokens.find(token => token.surface === "ὅσαἑ");
     const continuation = signsToRecount.source_tokens.find(token => token.surface === "μπἑπαιχα");
@@ -1177,9 +1180,9 @@ if (signsToRecount) {
     assert.ok(!highlight(signsToRecount, sport.id).has(joined.components[0].id));
 }
 
-const exodusResidence = verses.find(verse => verse.id === "lxx/swete/Exod/12/40");
+const exodusResidence = idIndex.get("lxx/swete/Exod/12/40");
 if (exodusResidence) {
-    const hebrew = verses.find(verse => verse.id === "mt/wlc/Exod/12/40");
+    const hebrew = idIndex.get("mt/wlc/Exod/12/40");
     assert.match(hebrew.layers.direct.text, /four hundred and thirty years/);
     assert.doesNotMatch(hebrew.layers.direct.text, /Canaan/);
     assert.match(exodusResidence.layers.direct.text, /four hundred and thirty-five years/);
@@ -1190,10 +1193,10 @@ if (exodusResidence) {
     assert.ok(!highlight(exodusResidence, canaan.id).has(egyptSource.components[0].id));
 }
 
-const exodusSixDays = verses.find(verse => verse.id === "lxx/swete/Exod/13/6");
+const exodusSixDays = idIndex.get("lxx/swete/Exod/13/6");
 if (exodusSixDays) {
-    const hebrew = verses.find(verse => verse.id === "mt/wlc/Exod/13/6");
-    const following = verses.find(verse => verse.id === "lxx/swete/Exod/13/7");
+    const hebrew = idIndex.get("mt/wlc/Exod/13/6");
+    const following = idIndex.get("lxx/swete/Exod/13/7");
     assert.match(hebrew.layers.direct.text, /seven days/);
     assert.match(exodusSixDays.layers.direct.text, /six days/);
     assert.match(following.layers.direct.text, /seven days/);
@@ -1204,7 +1207,7 @@ if (exodusSixDays) {
     assert.ok(!highlight(exodusSixDays, six.id).has(seventhSource.components[0].id));
 }
 
-const seaRetelling = verses.find(verse => verse.id === "lxx/swete/Exod/15/19");
+const seaRetelling = idIndex.get("lxx/swete/Exod/15/19");
 if (seaRetelling) {
     assert.match(seaRetelling.source_text, /^Ὅτι εἰσῆλθεν ἵππος Φαραὼ/);
     assert.match(seaRetelling.source_text, /καὶ ἐπήγαγεν/);
@@ -1215,7 +1218,7 @@ if (seaRetelling) {
     assert.ok(!highlight(seaRetelling, horse.id).has(firstSea.components[0].id));
 }
 
-const handBattle = verses.find(verse => verse.id === "lxx/swete/Exod/17/12");
+const handBattle = idIndex.get("lxx/swete/Exod/17/12");
 if (handBattle) {
     const passage = correspondence.find(row => row.mapping_id === "exod-17-12");
     assert.deepEqual(passage.mt, [12, 13, 14, 15, 16].map(number => `mt/wlc/Exod/17/${number}`));
@@ -1233,7 +1236,7 @@ if (jethroAdvice) {
     assert.deepEqual(jethroAdvice.lxx, ["lxx/swete/Exod/18/17", "lxx/swete/Exod/18/18"]);
 }
 
-const sinaiBoundary = verses.find(verse => verse.id === "lxx/swete/Exod/19/25");
+const sinaiBoundary = idIndex.get("lxx/swete/Exod/19/25");
 if (sinaiBoundary) {
     assert.match(sinaiBoundary.source_text, / XX$/);
     const heading = sinaiBoundary.source_tokens.find(token => token.surface.trim() === "XX");
@@ -1241,7 +1244,7 @@ if (sinaiBoundary) {
     assert.ok(!sinaiBoundary.layers.transliteration.tokens.some(token => token.surface === "XX"));
 }
 
-const commandmentsHeading = verses.find(verse => verse.id === "lxx/swete/Exod/20/1");
+const commandmentsHeading = idIndex.get("lxx/swete/Exod/20/1");
 if (commandmentsHeading) {
     assert.equal(commandmentsHeading.source_text.trim(), "XX");
     assert.ok(commandmentsHeading.source_tokens.every(token => !token.components.length));
@@ -1255,17 +1258,17 @@ const commandmentsOrder = correspondence.find(row => row.mapping_id === "exod-20
 if (commandmentsOrder) {
     assert.deepEqual(commandmentsOrder.mt, [13, 14, 15].map(number => `mt/wlc/Exod/20/${number}`));
     assert.deepEqual(commandmentsOrder.lxx, [13, 14, 15].map(number => `lxx/swete/Exod/20/${number}`));
-    const swete = commandmentsOrder.lxx.map(id => verses.find(verse => verse.id === id));
+    const swete = commandmentsOrder.lxx.map(id => idIndex.get(id));
     assert.match(swete[1].layers.direct.text, /not steal/);
     assert.match(swete[2].layers.direct.text, /not murder/);
-    const joined = verses.find(verse => verse.id === "lxx/swete/Exod/20/22");
+    const joined = idIndex.get("lxx/swete/Exod/20/22");
     const word = joined.source_tokens.find(token => token.surface === "οὐρανοῦλελάληκα");
     const heaven = joined.layers.direct.tokens.find(token => token.surface === "heaven");
     assert.ok(highlight(joined, heaven.id).has(word.components[0].id));
     assert.ok(!highlight(joined, heaven.id).has(word.components[1].id));
 }
 
-const slaveBetrothal = verses.find(verse => verse.id === "lxx/swete/Exod/21/8");
+const slaveBetrothal = idIndex.get("lxx/swete/Exod/21/8");
 if (slaveBetrothal) {
     const word = slaveBetrothal.source_tokens.find(token => token.surface === "αὐτῆςἣναὐτῷ");
     assert.deepEqual(word.components.map(component => component.surface), ["αὐτῆς", "ἣν", "αὐτῷ"]);
@@ -1298,7 +1301,7 @@ if (firstBreakIn) {
     }
 }
 
-const covenantRefrains = verses.find(verse => verse.id === "lxx/swete/Exod/23/22");
+const covenantRefrains = idIndex.get("lxx/swete/Exod/23/22");
 if (covenantRefrains) {
     const voices = covenantRefrains.source_tokens.filter(token => token.surface === "φωνῆς");
     const translated = covenantRefrains.layers.direct.tokens.filter(token => token.surface === "voice");
@@ -1340,9 +1343,9 @@ if (tentContributions) {
     assert.deepEqual(ends.lxx, ["lxx/swete/Exod/25/39"]);
 }
 
-const northFrames = verses.find(verse => verse.id === "lxx/swete/Exod/26/18");
+const northFrames = idIndex.get("lxx/swete/Exod/26/18");
 if (northFrames) {
-    const southFrames = verses.find(verse => verse.id === "mt/wlc/Exod/26/18");
+    const southFrames = idIndex.get("mt/wlc/Exod/26/18");
     assert.match(northFrames.layers.direct.text, /north/);
     assert.match(southFrames.layers.direct.text, /south/);
     const north = northFrames.layers.direct.tokens.find(token => token.surface === "north");
@@ -1350,9 +1353,9 @@ if (northFrames) {
     assert.ok(highlight(northFrames, north.id).has(source.components[0].id));
 }
 
-const courtyardGate = verses.find(verse => verse.id === "lxx/swete/Exod/27/16");
+const courtyardGate = idIndex.get("lxx/swete/Exod/27/16");
 if (courtyardGate) {
-    const hebrewGate = verses.find(verse => verse.id === "mt/wlc/Exod/27/16");
+    const hebrewGate = idIndex.get("mt/wlc/Exod/27/16");
     assert.match(courtyardGate.layers.direct.text, /twenty cubits high/);
     assert.match(hebrewGate.layers.direct.text, /twenty cubits long/);
     const high = courtyardGate.layers.direct.tokens.find(token => token.surface === "high");
@@ -1365,7 +1368,7 @@ if (breastpiece) {
     assert.deepEqual(breastpiece.mt, [23, 24, 25, 26, 27, 28, 29, 30].map(number => `mt/wlc/Exod/28/${number}`));
     assert.deepEqual(breastpiece.lxx, [23, 24, 25, 26].map(number => `lxx/swete/Exod/28/${number}`));
     assert.deepEqual(correspondence.find(row => row.mapping_id === "exod-28-31").lxx, ["lxx/swete/Exod/28/27"]);
-    const nameStones = verses.find(verse => verse.id === "lxx/swete/Exod/28/9");
+    const nameStones = idIndex.get("lxx/swete/Exod/28/9");
     const stones = nameStones.layers.direct.tokens.filter(token => token.surface === "stones");
     const originals = nameStones.source_tokens.filter(token => /^λ[ίί]θους$/u.test(token.surface));
     assert.equal(stones.length, 2);
@@ -1384,7 +1387,7 @@ if (ordinationBlood) {
     const finalPromise = correspondence.find(row => row.mapping_id === "exod-29-45");
     assert.deepEqual(finalPromise.mt, [45, 46].map(number => `mt/wlc/Exod/29/${number}`));
     assert.deepEqual(finalPromise.lxx, ["lxx/swete/Exod/29/45"]);
-    const blood = verses.find(verse => verse.id === "lxx/swete/Exod/29/20");
+    const blood = idIndex.get("lxx/swete/Exod/29/20");
     const ears = blood.layers.direct.tokens.filter(token => ["ear", "ears"].includes(token.surface));
     const originalEars = blood.source_tokens.filter(token => ["ὠτὸς", "ὤτων"].includes(token.surface));
     assert.equal(ears.length, 2);
@@ -1396,7 +1399,7 @@ if (ordinationBlood) {
     }
 }
 
-const incenseAtonement = verses.find(verse => verse.id === "mt/wlc/Exod/30/10");
+const incenseAtonement = idIndex.get("mt/wlc/Exod/30/10");
 if (incenseAtonement) {
     const times = incenseAtonement.layers.direct.tokens.filter(token => token.surface.toLowerCase() === "once");
     const originals = incenseAtonement.source_tokens.filter(token => token.surface.startsWith("אַחַ"));
@@ -1413,11 +1416,11 @@ const tabernacleInventory = correspondence.find(row => row.mapping_id === "exod-
 if (tabernacleInventory) {
     assert.deepEqual(tabernacleInventory.mt, ["mt/wlc/Exod/31/8", "mt/wlc/Exod/31/9"]);
     assert.deepEqual(tabernacleInventory.lxx, ["lxx/swete/Exod/31/8", "lxx/swete/Exod/31/9"]);
-    const lxx = verses.find(verse => verse.id === "lxx/swete/Exod/31/8");
+    const lxx = idIndex.get("lxx/swete/Exod/31/8");
     assert.match(lxx.layers.direct.text, /^the altars/);
 }
 
-const wineShouts = verses.find(verse => verse.id === "lxx/swete/Exod/32/18");
+const wineShouts = idIndex.get("lxx/swete/Exod/32/18");
 if (wineShouts) {
     const compound = wineShouts.source_tokens.find(token => token.surface === "ἐξαρχόντωνοἴνου");
     const wine = wineShouts.layers.direct.tokens.find(token => token.surface === "wine");
@@ -1427,9 +1430,9 @@ if (wineShouts) {
     assert.ok(!active.has(compound.components[0].id));
 }
 
-const withPresence = verses.find(verse => verse.id === "mt/wlc/Exod/33/15");
+const withPresence = idIndex.get("mt/wlc/Exod/33/15");
 if (withPresence) {
-    const greek = verses.find(verse => verse.id === "lxx/swete/Exod/33/15");
+    const greek = idIndex.get("lxx/swete/Exod/33/15");
     assert.match(withPresence.layers.direct.text, /bring us up/);
     assert.match(greek.layers.direct.text, /bring me up/);
     const me = greek.layers.direct.tokens.find(token => token.surface === "me");
@@ -1437,7 +1440,7 @@ if (withPresence) {
     assert.ok(highlight(greek, me.id).has(meSource.components[0].id));
 }
 
-const mercyName = verses.find(verse => verse.id === "lxx/swete/Exod/34/6");
+const mercyName = idIndex.get("lxx/swete/Exod/34/6");
 if (mercyName) {
     const joined = mercyName.source_tokens.find(token => token.components?.length === 2);
     assert.ok(joined);
@@ -1455,7 +1458,7 @@ if (offeringInventory) {
     const nativeRange = Array.from({length: 12}, (_, index) => index + 8);
     assert.deepEqual(offeringInventory.mt, nativeRange.map(verse => `mt/wlc/Exod/35/${verse}`));
     assert.deepEqual(offeringInventory.lxx, nativeRange.map(verse => `lxx/swete/Exod/35/${verse}`));
-    const ending = verses.find(verse => verse.id === "lxx/swete/Exod/35/35");
+    const ending = idIndex.get("lxx/swete/Exod/35/35");
     const heading = ending.source_tokens.find(token => token.surface.trim() === "XXXVI");
     assert.equal(heading.kind, "punctuation");
     assert.doesNotMatch(ending.layers.transliteration.text, /XXXVI/u);
@@ -1466,7 +1469,7 @@ if (tentConstruction) {
     assert.deepEqual(tentConstruction.lxx, ["lxx/swete/Exod/37/1", "lxx/swete/Exod/37/2"]);
     assert.equal(tentConstruction.mt.length, 27);
     assert.deepEqual(correspondence.find(row => row.mapping_id === "exod-36-35").lxx, ["lxx/swete/Exod/37/3"]);
-    const verse = verses.find(row => row.id === "lxx/swete/Exod/36/1");
+    const verse = idIndex.get("lxx/swete/Exod/36/1");
     assert.equal(verse.source_tokens.find(token => token.surface === "XXXVI").kind, "punctuation");
 }
 
@@ -1481,8 +1484,8 @@ if (arkConstruction) {
 const sanctuaryGold = correspondence.find(row => row.mapping_id === "exod-38-24");
 if (sanctuaryGold) {
     assert.deepEqual(sanctuaryGold.lxx, Array.from({length: 10}, (_, index) => `lxx/swete/Exod/39/${index + 1}`));
-    const hebrew = verses.find(row => row.id === "mt/wlc/Exod/38/24");
-    const greek = verses.find(row => row.id === "lxx/swete/Exod/39/1");
+    const hebrew = idIndex.get("mt/wlc/Exod/38/24");
+    const greek = idIndex.get("lxx/swete/Exod/39/1");
     assert.match(hebrew.layers.direct.text, /730/);
     assert.match(greek.layers.direct.text, /720/);
     const twenty = greek.source_tokens.filter(token => token.surface === "εἴκοσι");
@@ -1502,7 +1505,7 @@ if (priestlyGarments) {
     const completion = correspondence.find(row => row.mapping_id === "exod-39-32");
     assert.deepEqual(completion.lxx, [11, 12, 13].map(number => `lxx/swete/Exod/39/${number}`));
 
-    const hem = verses.find(row => row.id === "mt/wlc/Exod/39/26");
+    const hem = idIndex.get("mt/wlc/Exod/39/26");
     const bells = hem.layers.direct.tokens.filter(token => token.surface === "bell");
     const originals = hem.source_tokens.filter(token => token.surface.startsWith("פַּעֲמֹ"));
     assert.equal(bells.length, 2);
@@ -1512,9 +1515,9 @@ if (priestlyGarments) {
         assert.ok(active.has(originals[index].components[0].id));
         assert.ok(!active.has(originals[1 - index].components[0].id));
     }
-    const sweteHem = verses.find(row => row.id === "lxx/swete/Exod/36/34");
+    const sweteHem = idIndex.get("lxx/swete/Exod/36/34");
     assert.equal(sweteHem.layers.direct.tokens.filter(token => token.surface === "bell").length, 1);
-    const cords = verses.find(row => row.id === "lxx/swete/Exod/36/25");
+    const cords = idIndex.get("lxx/swete/Exod/36/25");
     assert.equal(cords.source_tokens.find(token => token.surface.trim() === "(18)").kind, "punctuation");
     assert.doesNotMatch(cords.layers.transliteration.text, /\(18\)/u);
 }
@@ -1526,8 +1529,8 @@ if (arkInstallation) {
     assert.deepEqual(altar.mt, [28, 29, 30, 31, 32].map(number => `mt/wlc/Exod/40/${number}`));
     assert.deepEqual(altar.lxx, ["lxx/swete/Exod/40/26"]);
 
-    const mt = verses.find(row => row.id === "mt/wlc/Exod/40/20");
-    const lxx = verses.find(row => row.id === "lxx/swete/Exod/40/18");
+    const mt = idIndex.get("mt/wlc/Exod/40/20");
+    const lxx = idIndex.get("lxx/swete/Exod/40/18");
     assert.match(mt.layers.direct.text, /poles on the ark/);
     assert.match(lxx.layers.direct.text, /poles under the ark/);
     for (const [record, spelling, count] of [[mt, /^ארן$/u, 3], [lxx, /^κιβωτον$/u, 2]]) {
@@ -1546,11 +1549,11 @@ if (arkInstallation) {
     }
 }
 
-const danielCourt = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/1/20");
+const danielCourt = idIndex.get("lxx/swete-old-greek/Dan/1/20");
 if (danielCourt) {
     assert.equal(danielCourt.native_reference, "Dan 1:20");
     assert.match(danielCourt.layers.direct.text, /appointed them rulers/);
-    const mt = verses.find(verse => verse.id === "mt/wlc/Dan/1/20");
+    const mt = idIndex.get("mt/wlc/Dan/1/20");
     assert.doesNotMatch(mt.layers.direct.text, /appointed/);
     const kingdom = danielCourt.layers.direct.tokens.filter(token => token.surface === "kingdom");
     const sources = danielCourt.source_tokens.filter(token => token.surface === "βασιλείᾳ");
@@ -1561,30 +1564,30 @@ if (danielCourt) {
         assert.ok(active.has(sources[index].components[0].id));
         assert.ok(!active.has(sources[1 - index].components[0].id));
     }
-    const opening = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/1/1");
+    const opening = idIndex.get("lxx/swete-old-greek/Dan/1/1");
     assert.equal(opening.source_tokens[0].surface, "ΕΙΙΙ");
     assert.equal(opening.source_tokens[0].kind, "punctuation");
 }
 
-const danielLanguage = verses.find(verse => verse.id === "mt/wlc/Dan/2/4");
+const danielLanguage = idIndex.get("mt/wlc/Dan/2/4");
 if (danielLanguage) {
     assert.deepEqual(danielLanguage, language_fixture);
     const transition = danielLanguage.source_tokens.filter(token => token.kind === "word");
     assert.deepEqual(transition.slice(0, 7).map(token => token.language),
         ["hbo", "hbo", "hbo", "hbo", "arc", "arc", "arc"]);
-    const nextVerse = verses.find(verse => verse.id === "mt/wlc/Dan/2/5");
+    const nextVerse = idIndex.get("mt/wlc/Dan/2/5");
     assert.deepEqual(new Set(nextVerse.source_tokens.filter(token => token.kind === "word").map(token => token.language)),
         new Set(["arc"]));
-    const address = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/2/4");
+    const address = idIndex.get("lxx/swete-old-greek/Dan/2/4");
     assert.match(address.layers.direct.text, /O lord king/);
     const answer = address.layers.direct.tokens.find(token => token.surface === "interpretation");
     const interpretation = address.source_tokens.find(token => token.surface === "σύγκρισιν");
     assert.ok(highlight(address, answer.id).has(interpretation.components[0].id));
 }
 
-const danielStone = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/2/34");
+const danielStone = idIndex.get("lxx/swete-old-greek/Dan/2/34");
 if (danielStone) {
-    const mtStone = verses.find(verse => verse.id === "mt/wlc/Dan/2/34");
+    const mtStone = idIndex.get("mt/wlc/Dan/2/34");
     assert.doesNotMatch(mtStone.layers.direct.text, /mountain/);
     assert.match(danielStone.layers.direct.text, /from a mountain/);
     const mountain = danielStone.layers.direct.tokens.find(token => token.surface === "mountain");
@@ -1604,8 +1607,8 @@ if (furnace) {
     assert.deepEqual(greek.map(verse => +verse.id.split("/")[4]),
         [...Array.from({length: 23}, (_, index) => index + 1),
          ...Array.from({length: 10}, (_, index) => index + 91)]);
-    const escape = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/3/92");
-    const mt = verses.find(verse => verse.id === "mt/wlc/Dan/3/25");
+    const escape = idIndex.get("lxx/swete-old-greek/Dan/3/92");
+    const mt = idIndex.get("mt/wlc/Dan/3/25");
     assert.match(mt.layers.direct.text, /son of gods/);
     assert.match(escape.layers.direct.text, /angel of God/);
     const angel = escape.layers.direct.tokens.find(token => token.surface === "angel");

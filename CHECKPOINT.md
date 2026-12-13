@@ -4159,3 +4159,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed five native records from each edition and five correspondence rows. Preserved the passive/active contrast concerning the woman, the distinct amounts and commodities, the elliptical reply, the different religious objects and the final response to Yahweh/the Lord.
 - Passage tests isolate the two Hebrew barley occurrences and check the independent Greek readings. The complete release verification gates promotion.
 - Next unfinished translation: **Hosea 4:1**.
+
+### Hosea 4 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 19 native records per edition and 19 exact correspondences. Kept the differing priests, lack-of-knowledge statements, placement of prostitution, judgment clauses, and endings. Passage tests distinguish both bloodshed occurrences and verify major source contrasts.
+- Full-corpus regression tests now index exact verse IDs, retaining the first-match behavior of linear lookups. The assertions, build, audit and release gates are unchanged. On the same checksum-verified Hosea 2 corpus, the private comparison took 444 seconds before and 130 seconds with the index; this is one test, not the full release.
+- Next unfinished translation: **Hosea 5:1**.
