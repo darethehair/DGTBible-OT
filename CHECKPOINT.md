@@ -4153,3 +4153,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 25 Hebrew and 25 Greek native records, in 25 correspondence rows. Hebrew 2:1–2 align to Swete 1:10–11; Hebrew 2:3–25 align to Swete 2:1–23 without changing source verse IDs. The exact OSHB note guard excludes only twelve verified editorial comparison notes, not any readings or source words.
 - Preserved the different speakers and possessors, Greek's negative in the covering clause, Hebrew's “door of hope” versus Greek opening her understanding, safety versus hope, the distinct repeated betrothal verbs, and the two editions' different closing responses. Tests bind the two printed Greek components of “hope” to one English word and distinguish the two Swete copular occurrences.
 - Next unfinished translation: **Hosea 3:1**.
+
+### Hosea 3 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed five native records from each edition and five correspondence rows. Preserved the passive/active contrast concerning the woman, the distinct amounts and commodities, the elliptical reply, the different religious objects and the final response to Yahweh/the Lord.
+- Passage tests isolate the two Hebrew barley occurrences and check the independent Greek readings. The complete release verification gates promotion.
+- Next unfinished translation: **Hosea 4:1**.

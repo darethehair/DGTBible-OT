@@ -16653,6 +16653,31 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    if (verses.some(v=>v.id==="mt/wlc/Hos/3/1")) {
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Hos/3/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Hos/3/${n}`);
+        for (let n=1;n<=5;++n) {
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        }
+        assert.match(mt(1).layers.direct.text,/loved by a companion/);
+        assert.match(gr(1).layers.direct.text,/loves evil things/);
+        assert.match(mt(2).layers.direct.text,/a homer of barley and a lethech of barley/);
+        assert.match(gr(2).layers.direct.text,/a measure of barley and a jar of wine/);
+        assert.match(mt(4).layers.direct.text,/pillar.*ephod.*teraphim/);
+        assert.match(gr(4).layers.direct.text,/altar.*priesthood.*things that disclose/);
+        assert.match(mt(5).layers.direct.text,/David.*tremble before Yahweh.*his goodness/);
+        assert.match(gr(5).layers.direct.text,/David.*astonished at the Lord.*his good things/);
+        const v=mt(2);
+        const grains=v.source_tokens.flatMap(t=>t.components).filter(t=>t.surface.includes("שְׂעֹרִ"));
+        const barley=v.layers.direct.tokens.filter(t=>t.surface==="barley");
+        assert.equal(grains.length,2);
+        assert.equal(barley.length,2);
+        for (let i=0;i<2;++i) {
+            const seen=highlight(v,barley[i].id);
+            assert.ok(seen.has(grains[i].id)&&!seen.has(grains[1-i].id));
+        }
+    }
+
 
 }
 
