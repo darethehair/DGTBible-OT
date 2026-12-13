@@ -4271,3 +4271,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 13 Hebrew and 13 Greek native records and 13 exact correspondences. Preserved hooks versus weapons and cauldrons, pledged offerings and leaven versus pledges and the public reading, the distinct teeth and plague images, the call to meet versus call upon God, and mountains versus thunder. Three Greek rain verbs remain individually linked.
 - The exact Swete joins at 4:7 and 4:13 retain their diplomatic display and separately accounted occurrences, including the second adjacent preposition.
 - Next unfinished translation: **Amos 5:1**.
+
+### Amos 5 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed Amos 5:1–27 in Hebrew and Swete: 54 native records with 27 exact correspondences. Preserved Beersheba versus the well of the oath, justice as wormwood versus judgment placed on high, Pleiades and Orion versus making and transforming all things, the commands versus declarations in 5:15, and the enduring stream versus impassable torrent. Sikkuth and Kiyyun remain distinct from Swete's tent of Moloch and star of Raiphan.
+- Independently tested the two day-of-Yahweh/Lord occurrences and both Greek hundred numerals.
+- Next unfinished translation: **Amos 6:1**.
