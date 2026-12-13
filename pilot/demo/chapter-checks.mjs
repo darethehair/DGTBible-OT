@@ -16605,6 +16605,55 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
+    if (verses.some(v=>v.id==="mt/wlc/Hos/2/1")) {
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Hos/2/${n}`);
+        const gr=(c,n)=>verses.find(v=>v.id===`lxx/swete/Hos/${c}/${n}`);
+        for (let n=1;n<=25;++n) {
+            const row=findMappingForMT(mt(n).id);
+            assert.deepEqual(row.mt,[mt(n).id]);
+            assert.deepEqual(row.lxx,[gr(n<3?1:2,n<3?n+9:n-2).id]);
+        }
+        assert.match(mt(4).layers.direct.text,/remove her acts of prostitution from her face/);
+        assert.match(gr(2,2).layers.direct.text,/I will remove her prostitution from my face/);
+        assert.match(mt(11).layers.direct.text,/for covering her nakedness/);
+        assert.match(gr(2,9).layers.direct.text,/not to cover her nakedness/);
+        assert.match(mt(17).layers.direct.text,/a door of hope/);
+        assert.match(gr(2,15).layers.direct.text,/to open her understanding/);
+        assert.match(mt(20).layers.direct.text,/make them lie down in safety/);
+        const hope=gr(2,18);
+        assert.match(hope.layers.direct.text,/settle you in hope/);
+        const parts=hope.source_tokens.flatMap(x=>x.components).filter(x=>["ἐλπ","ίδι"].includes(x.surface));
+        const english=hope.layers.direct.tokens.filter(x=>x.surface==="hope");
+        assert.deepEqual(parts.map(x=>x.surface),["ἐλπ","ίδι"]);
+        assert.equal(english.length,1);
+        for (const p of parts) {
+            assert.ok(highlight(hope,english[0].id).has(p.id));
+            assert.ok(highlight(hope,p.id).has(english[0].id));
+        }
+        for (const [v,form] of [[mt(21),"אֵרַשְׂתִּ֥י"],[gr(2,19),"μνηστεύσομαί"]]) {
+            const paired=v.source_tokens.flatMap(x=>x.components).filter(x=>x.surface===form);
+            const targets=v.layers.direct.tokens.filter(x=>x.surface==="betroth");
+            assert.equal(paired.length,2);
+            assert.equal(targets.length,2);
+            for (let i=0;i<2;++i) {
+                const h=highlight(v,targets[i].id);
+                assert.ok(h.has(paired[i].id)&&!h.has(paired[1-i].id));
+            }
+        }
+        const last=gr(2,23);
+        assert.match(mt(25).layers.direct.text,/he will say, “My God/);
+        assert.match(last.layers.direct.text,/You are Lord, my God/);
+        const copulas=last.source_tokens.flatMap(x=>x.components).filter(x=>["εἶ","εἰ"].includes(x.surface));
+        assert.deepEqual(copulas.map(x=>[x.surface,x.lemma_id]),[["εἶ","pilot-grc:εἰμί"],["εἰ","pilot-grc:εἰμί"]]);
+        const are=last.layers.direct.tokens.filter(x=>x.surface==="are");
+        assert.equal(are.length,2);
+        for (let i=0;i<2;++i) {
+            const h=highlight(last,are[i].id);
+            assert.ok(h.has(copulas[i].id)&&!h.has(copulas[1-i].id));
+        }
+    }
+
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

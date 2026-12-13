@@ -436,6 +436,11 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
               and element.attrib == {"type": "exegesis"} and not list(element)
               and (element.text or "").strip() == "A single word in the text has been divided for exegesis."):
             continue  # The separately displayed flame and divine name remain distinct WLC words.
+        elif (book == "Hos" and element.tag.endswith("}note")
+              and (chapter, number, element.get("n")) in [(2, 4, 'U'), (2, 16, 'Q'), (2, 17, 'U'), (4, 19, 'Q'), (8, 3, 'U'), (8, 9, 'Q'), (9, 4, 'U'), (9, 7, 'U'), (10, 3, 'Q'), (11, 7, 'U'), (13, 14, 'U'), (13, 15, 'U')]
+              and element.attrib == {"n": element.get("n")} and not list(element)
+              and (element.text or "").strip() == {'U': 'We agree with both BHS 1997 and BHQ on an unexpected reading.', 'Q': 'Marks a place where we agree with BHQ against BHS in reading L.'}[element.get("n")]):
+            continue  # Exact WLC editorial comparison notes, not running text or qere.
         elif element.tag.endswith("}note") and element.get("n") in {"1", "4", "a", "c", "k", "n", "p", "q", "v"}:
             continue
         elif ((book, chapter, number) == ("1Kgs", 22, 44) and element.tag.endswith("}note")
