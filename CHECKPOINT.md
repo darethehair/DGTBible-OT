@@ -4260,3 +4260,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Independently translated, occurrence-aligned and separately reviewed 16 Hebrew and 16 Swete native records, with 16 exact correspondences. Retained Kerioth and the uproar versus unnamed cities and weakness; garments taken in pledge versus curtains made with cords; Nazirites versus consecration; and the cart pressing down with sheaves versus rolling with straw. The two cart verbs in each edition highlight separately. The Greek numeral μ΄ keeps its printed form and links to forty.
 - Next unfinished translation: **Amos 3:1**.
+
+### Amos 3 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 15 Hebrew and 15 Greek native records, with 15 exact correspondences. Preserved meeting by appointment versus knowing one another, revealed counsel versus instruction, Ashdod versus the regions among the Assyrians, and the different images of houses and their fate. The difficult Hebrew couch/Damascus expression, the Greek addition of priests and the printed split prefix in 3:15 are noted. Both occurrences of the Hebrew visitation verb and the Greek avenging verb highlight independently.
+- Next unfinished translation: **Amos 4:1**.
