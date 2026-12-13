@@ -332,3 +332,7 @@ The [OSHB WLC Lamentations](https://github.com/openscriptures/morphhb/blob/db6c5
 ## Ezekiel source lock
 
 The [OSHB WLC Ezekiel](https://github.com/openscriptures/morphhb/blob/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Ezek.xml) is Git blob `2b9cdaab9f434201f69d5a0d747d8a567f4b9432`, public-domain Hebrew with CC BY 4.0 annotations. The [First1KGreek Swete Ezekiel](https://github.com/OpenGreekAndLatin/First1KGreek/blob/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg053/tlg0527.tlg053.1st1K-grc1.xml) is Git blob `a2b50dcb20a314663c8020a29838434f12c3f6a6`, 1905 volume III, with CC BY-SA 4.0 transcription. SHA-256 pins are recorded in the manifest. Retain the independent native verse numbers.
+
+## Hosea source lock
+
+The [OSHB WLC Hosea](https://github.com/openscriptures/morphhb/blob/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Hos.xml) is Git blob `4e737ff7ae7bdf9f21a9c85eaa6e023005ed51cd`, public-domain Hebrew with CC BY 4.0 annotations. The [First1KGreek Swete Hosea](https://github.com/OpenGreekAndLatin/First1KGreek/blob/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg036/tlg0527.tlg036.1st1K-grc1.xml) is Git blob `66ecbeb97ff1df9eee8065aabd5f34bd09941ae2`, 1905 volume III, CC BY-SA 4.0 transcription. SHA-256 pins are in the manifest. The reader retains each edition’s independent native verse references.
