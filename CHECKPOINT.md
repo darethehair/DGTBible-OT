@@ -4417,3 +4417,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 15 Hebrew and 15 Swete native records in 15 correspondences. Hebrew 2:15 maps to native Swete 3:1 with both labels preserved; its internal figure stays outside lexical links. Hebrew 2:7 and 2:9 retain their written and oral variants.
 - Retained chaff versus a flower, the three Hebrew seek commands, seacoast versus Crete, the distinct borders and places (including Swete Damascus), the different animals and roosts, and security versus hope. The first native Swete verse of chapter 3 is therefore already mapped and will not be reused in the next chapter.
 - Next unfinished translation: **Zephaniah 3:1**.
+
+### Zephaniah complete as reviewed pilot drafts
+
+- Independently translated, occurrence-aligned and separately reviewed 20 Hebrew and 18 Swete Greek records in 18 chapter correspondences. Hebrew 3:1–2 maps to native Swete 3:2; Hebrew 3:12–13 maps to native Swete 3:12, whose internal printed ¹³ remains nonlexical. Greek native 3:1 remains mapped only with Hebrew 2:15.
+- Preserved the opposing city epithets, distinct wolves and remnant readings, the repeated morning occurrences, rising for prey versus testimony, a shared shoulder versus one yoke, quiet versus renewing love, and the different assemblies and restoration details. The Swete 3:2 and 3:12 printed figures remain visible without taking lexical links.
+- Whole-book boundary: exactly 53 Hebrew and 51 Swete native verse records in 51 correspondence rows, each native record covered once.
+- Next unfinished translation: **Haggai 1:1**.
