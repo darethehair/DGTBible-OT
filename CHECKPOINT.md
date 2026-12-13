@@ -4370,3 +4370,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed all 20 Hebrew and 20 Swete native records in chapter 7, in 20 exact correspondences. Preserved the Hebrew early fig versus Swete's straw and first fruits, the watchman's day and the distinct itineraries, Hebrew “I will show him” versus Swete “you will see,” and the change from “you will cast all their sins” to the Greek passive “all our sins will be cast.” The two sin terms retain independent highlights in both editions.
 - Whole-book boundary: exactly 105 Hebrew and 105 Swete native records in 105 correspondence rows, each covered once. Preserved Hebrew 4:14 corresponding to native Swete 5:1, with no duplicate Greek occurrence.
 - Next unfinished translation: **Nahum 1:1**.
+
+### Nahum 1 integrated
+
+- Locked the verified WLC and Swete source texts and checked their independent native inventories. Independently translated, occurrence-aligned and separately reviewed all 14 Hebrew and 14 Swete chapter records in 14 correspondences. Preserved Hebrew 1:3's written and oral readings, whirlwind and storm versus consummation and shaking, stronghold versus waiting, and the two different endings of 1:12. The explicit avenging occurrences in each edition have separate links.
+- Native Swete 1:15 is not included here. Its messenger and festival clauses correspond to Hebrew 2:1, along with the conclusion in native Swete 2:1.
+- Next unfinished translation: **Nahum 2:1**.
