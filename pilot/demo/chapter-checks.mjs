@@ -16412,6 +16412,44 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
+    if (verses.some(v=>v.id==="mt/wlc/Ezek/45/1")) {
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/45/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/45/${n}`);
+        for (let n=1;n<=25;++n) {
+            const row=findMappingForMT(mt(n).id);
+            assert.deepEqual(row.mt,[mt(n).id]);
+            assert.deepEqual(row.lxx,[gr(n).id]);
+        }
+        for (const n of [1,3,5]) {
+            assert.match(mt(n).layers.direct.text,/twenty-five thousand in length and ten thousand in width/);
+            assert.match(gr(n).layers.direct.text,/twenty-five thousand in length and twenty thousand in width/i);
+        }
+        const v1=gr(1), lengths=v1.layers.direct.tokens.filter(t=>t.surface==="thousand");
+        const sourceThousands=v1.source_tokens.filter(t=>t.surface==="χιλιάδας");
+        assert.equal(lengths.length,2);
+        for (const [i,t] of lengths.entries()) {
+            const set=highlight(v1,t.id);
+            assert.ok(set.has(sourceThousands[i].components[0].id));
+            assert.ok(!set.has(sourceThousands[1-i].components[0].id));
+        }
+        const readingIds=v=>v.readings.map(r=>[r.ketiv.upstream_id,r.ketiv.surface,r.qere.upstream_id,r.qere.surface]);
+        assert.deepEqual(readingIds(mt(3)),[["26ETb","חמש","26Qet","חֲמִשָּׁ֤ה"]]);
+        assert.deepEqual(readingIds(mt(5)),[["26hW7","יהיה","26GwM","וְֽהָיָ֡ה"]]);
+        assert.match(mt(5).layers.direct.text,/twenty chambers/);
+        assert.match(gr(5).layers.direct.text,/cities to live in/);
+        assert.match(mt(12).layers.direct.text,/twenty gerahs.*twenty-five shekels, fifteen shekels/);
+        assert.match(gr(12).layers.direct.text,/twenty obols.*ten shekels and fifty shekels/);
+        assert.match(mt(15).layers.direct.text,/out of two hundred.*atonement for them/);
+        assert.match(gr(15).layers.direct.text,/from ten.*atonement for you/);
+        assert.match(mt(19).layers.direct.text,/four corners of the ledge of the altar/);
+        assert.match(gr(19).layers.direct.text,/four corners of the temple, and on the altar/);
+        assert.match(mt(20).layers.direct.text,/seventh day of the month/);
+        assert.match(gr(20).layers.direct.text,/seventh month, on the first day/);
+        assert.match(mt(24).layers.direct.text,/an ephah for the bull and an ephah for the ram/);
+        assert.match(gr(24).layers.direct.text,/a cake for the calf and a cake for the ram/);
+    }
+
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
