@@ -20,9 +20,9 @@ DGTBible-OT is a free, open-source study Bible for readers who want to examine S
 
 <!-- BEGIN GENERATED PROGRESS -->
 
-![Translation progress: 877 of 929 chapters, 28 of 39 books](docs/assets/translation-progress.svg)
+![Translation progress: 878 of 929 chapters, 28 of 39 books](docs/assets/translation-progress.svg)
 
-**877 of 929 chapters (94.4%) · 28 of 39 books complete** as reviewed drafts.
+**878 of 929 chapters (94.5%) · 28 of 39 books complete** as reviewed drafts.
 
 <details>
 <summary>Book-by-book progress</summary>
@@ -57,7 +57,7 @@ DGTBible-OT is a free, open-source study Bible for readers who want to examine S
 | Ezekiel | 48 / 48 | Complete |
 | Daniel | 12 / 12 | Complete |
 | Hosea | 14 / 14 | Complete |
-| Joel | 1 / 3 | In progress |
+| Joel | 2 / 3 | In progress |
 
 10 books not yet started. Progress uses the standard 929-chapter Protestant OT count, with native MT/LXX verse numbering retained within each passage. Daniel was translated out of sequence.
 

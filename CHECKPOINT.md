@@ -4231,3 +4231,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Source locks for Joel preserve the WLC and Swete native chapter inventories independently. Joel 1 contains 20 Hebrew and 20 Greek native records, independently translated, occurrence-aligned and separately reviewed, with 20 exact correspondences.
 - Preserved the distinctions between the locust terms and Greek blight, destruction from Shaddai versus repeated Greek distress, and shriveled seed versus heifers at their mangers. The printed Greek join at 1:9 keeps its display and has independent verb/noun links. The exact two WLC comparison notes are non-running markers; the source letters remain unchanged.
 - Next unfinished translation: **Joel 2:1**.
+
+### Joel 2 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed native Hebrew Joel 2:1–27 and Swete 2:1–27: 54 records and 27 exact correspondences. Swete 2:28–32 remains for Hebrew Joel 3:1–5.
+- Kept the coming-versus-present day, Eden versus a garden of delight, porch-and-altar versus altar-base setting, early rain versus food for righteousness, and the first- versus third-person repayment promise. Preserved the uncertain reading in Hebrew 2:23 in a translation note. The two Hebrew days and the two early-rain occurrences highlight separately.
+- Next unfinished translation: **Joel 3:1**.
