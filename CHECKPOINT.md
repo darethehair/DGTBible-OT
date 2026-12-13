@@ -4147,3 +4147,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Pinned the exact OSHB WLC Hebrew and Henry Barclay Swete Greek source artifacts and verified their hashes and upstream identity. Independently translated, occurrence-aligned, and separately reviewed nine native records in each edition, with nine correspondences. Native Greek 1:10–11 are reserved for Hebrew 2:1–2.
 - Preserved Hebrew’s house of Jehu versus Greek’s house of Judah, the distinct compassion and opposition expressions, the repeated name links, and the differing ending “I will not be for you” versus “I am not yours.” Focused tests and audit passed; whole-corpus release checks gate integration.
 - Next unfinished translation: **Hosea 2:1**.
+
+### Hosea 2 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 25 Hebrew and 25 Greek native records, in 25 correspondence rows. Hebrew 2:1–2 align to Swete 1:10–11; Hebrew 2:3–25 align to Swete 2:1–23 without changing source verse IDs. The exact OSHB note guard excludes only twelve verified editorial comparison notes, not any readings or source words.
+- Preserved the different speakers and possessors, Greek's negative in the covering clause, Hebrew's “door of hope” versus Greek opening her understanding, safety versus hope, the distinct repeated betrothal verbs, and the two editions' different closing responses. Tests bind the two printed Greek components of “hope” to one English word and distinguish the two Swete copular occurrences.
+- Next unfinished translation: **Hosea 3:1**.
