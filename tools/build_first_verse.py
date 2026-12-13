@@ -1207,6 +1207,13 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         if not text.startswith("ἐξῆρταιθυσία") or text.count("ἐξῆρταιθυσία") != 1:
             raise ValueError("Unexpected Swete Joel 1:9 joined verb and noun")
         text = text.replace("ἐξῆρταιθυσία", "ἐξῆρται θυσία", 1)
+    if book == "Amos" and chapter == 4 and paragraph is None and number in (7, 13):
+        # Segment the exact joins for linking, never substituting the pinned spelling.
+        joins = {7: {'μηνῶντοῦ': 'μηνῶν τοῦ', 'βρέξωμερlς': 'βρέξω μερlς'}, 13: {'ἐπιβαίνωνἐπὶἐπὶ': 'ἐπιβαίνων ἐπὶ ἐπὶ'}}[number]
+        for joined, segmented in joins.items():
+            if text.count(joined) != 1:
+                raise ValueError("Unexpected joined Swete Amos 4 word")
+            text = text.replace(joined, segmented, 1)
     chunks = text.split()
     if (book, chapter, number, paragraph) == ("Prov", 22, 17, None):
         # The pinned section siglum sits immediately before the article.
@@ -1940,6 +1947,12 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith("διαπορεύεσθαί"))
             and not (corpus == "lxx" and (book, chapter, number, surface) == ("Hos", 7, 6, "πρωὶ")
                      and source_text.endswith("Ἐφράιμ ἐνεπλήσθη"))
+            and not (corpus == "lxx" and (book, chapter) == ("Amos", 4)
+                     and ((number == 7 and surface == "τοῦ" and source_text.endswith("μηνῶν"))
+                          or (number == 7 and surface == "μερlς" and source_text.endswith("βρέξω·"))
+                          or (number == 7 and surface == "μερlς" and source_text.endswith("βρέξω"))
+                          or (number == 13 and surface == "ἐπὶ" and source_text.endswith(
+                              ("ἐπιβαίνων", "ἐπιβαίνωνἐπὶ")))))
             and not (corpus == "lxx" and (book, chapter, number, surface) == ("Joel", 1, 9, "θυσία")
                      and source_text == "ἐξῆρται")
             and not (corpus == "lxx" and (book, chapter, number, surface) == ("Ezek", 19, 14, "θρῆνον")
