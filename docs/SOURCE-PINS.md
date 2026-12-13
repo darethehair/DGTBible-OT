@@ -340,3 +340,9 @@ The [OSHB WLC Hosea](https://github.com/openscriptures/morphhb/blob/db6c5c9b46b8
 ## Joel source lock
 
 The [OSHB WLC Joel](https://github.com/openscriptures/morphhb/blob/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Joel.xml) is Git blob `d1a160746190931dccd91014499558fae735586a`, public-domain Hebrew with CC BY 4.0 annotations. The [First1KGreek Swete Joel](https://github.com/OpenGreekAndLatin/First1KGreek/blob/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg039/tlg0527.tlg039.1st1K-grc1.xml) is Git blob `73583fa38e3c30f545f114eff6b5f8b1467a611c`, 1905 volume III, CC BY-SA 4.0 transcription. SHA-256 pins are in the manifest. The reader retains each edition’s independent native verse references.
+
+## Amos source lock
+
+The [OSHB WLC Amos](https://github.com/openscriptures/morphhb/blob/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Amos.xml) is Git blob `686510536da8691f7015ade8e472c17f8c50683f`, public-domain Hebrew with CC BY 4.0 annotations. The [First1KGreek Swete Amos](https://github.com/OpenGreekAndLatin/First1KGreek/blob/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg037/tlg0527.tlg037.1st1K-grc1.xml) is Git blob `a4c981601156fb07530931b3c24e3f81a98ac024`, 1905 volume III, CC BY-SA 4.0 transcription. SHA-256 pins are in the manifest. The reader retains each edition’s independent native verse references.
+
+The eight exact Q/U notes in the pinned Amos Hebrew XML are edition comparison annotations, not running words or oral readings. In Amos 6:14 the compound `l/935` remains associated with the single Hebrew proper-name segment `לְּב֥וֹא`; the preceding `מִ` retains its own source segment and lemma. Neither handling changes the manuscript letters.
