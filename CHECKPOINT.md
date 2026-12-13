@@ -4431,3 +4431,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Preserved governor versus tribe, this house versus your house, two separate Hebrew wage occurrences, the written and oral reading at 1:8, drought versus sword, and messenger and mission versus the Greek messenger terms.
 - Hebrew 1:15 has no standalone Swete mate. Its sixth-month date opens native Swete 2:1 before its internal printed (1); the Greek container is retained intact for the following chapter, and the Hebrew note identifies the date counterpart.
 - Next unfinished translation: **Haggai 2:1**.
+
+### Haggai complete as reviewed pilot drafts
+
+- Independently translated, occurrence-aligned and separately reviewed 23 Hebrew and 23 Swete native chapter records. Kept the two dates within native Swete 2:1, including the date corresponding to Hebrew 1:15, with the attached printed figure retained as nonlexical. Also preserved the exact §4 figure in 2:4 separately from its conjunction and linked the two pinned Zerubbabel fragments to the same occurrence.
+- Preserved the distinctive former and latter glory, the exodus covenant phrase, the separate precious things and multiple shaking occurrences, the peace-of-soul addition, the two ritual questions, the barley and measures, and the closing signet image.
+- Whole-book boundary: exactly 38 Hebrew and 37 Swete native verse records in 38 correspondence rows, each covered once; Hebrew 1:15 has no standalone Swete mate, with its date preserved in native Swete 2:1.
+- Next unfinished translation: **Zechariah 1:1**.
