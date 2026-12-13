@@ -16881,6 +16881,39 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
+    if (idIndex.has("mt/wlc/Hos/10/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Hos/10/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Hos/10/"+n);
+        for (let n=1;n<15;++n) {
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        }
+        const map=findMappingForMT(mt(15).id);
+        const dawn=idIndex.get("lxx/swete/Hos/11/1/p1");
+        assert.equal(map.relation,"partial");
+        assert.deepEqual(map.lxx,[gr(15).id,dawn.id]);
+        assert.match(mt(2).layers.direct.text,/heart is deceitful/);
+        assert.match(gr(2).layers.direct.text,/divided their hearts/);
+        assert.match(mt(7).layers.direct.text,/like foam/);
+        assert.match(gr(7).layers.direct.text,/like a twig/);
+        assert.match(mt(12).layers.direct.text,/reap according to steadfast love/);
+        assert.match(gr(12).layers.direct.text,/harvest the fruit of life/);
+        assert.match(mt(14).layers.direct.text,/Shalman devastated Beth-arbel/);
+        assert.match(gr(14).layers.direct.text,/Salaman from the house of Jeroboam/);
+        assert.match(mt(15).layers.direct.text,/At daybreak, the king of Israel/);
+        assert.match(dawn.layers.direct.text,/At dawn.*the king of Israel/);
+        const [reading]=mt(10).readings;
+        assert.deepEqual([reading.display,reading.ketiv.surface,reading.ketiv.upstream_id,reading.qere.surface,reading.qere.upstream_id],
+            ["ketiv","עינתם","28iS2","עוֹנֹתָֽם","28Ua3"]);
+        const source=dawn.source_tokens.flatMap(t=>t.components).filter(t=>t.lemma_id==="pilot-grc:ἀπορρίπτω");
+        const target=dawn.layers.direct.tokens.filter(t=>t.surface==="cast");
+        assert.equal(source.length,2);
+        assert.equal(target.length,2);
+        for (let i=0;i<2;++i) {
+            const h=highlight(dawn,target[i].id);
+            assert.ok(h.has(source[i].id)&&!h.has(source[1-i].id));
+        }
+    }
+
 
 }
 

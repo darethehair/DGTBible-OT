@@ -4195,3 +4195,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 17 native records per edition and 17 exact correspondences. Preserved Egypt/Memphis versus Memphis/Machmas, both accounts of the prophet, Gibeah versus the hill, the Hebrew Tyre comparison, and the different images of childlessness.
 - Hebrew 9:16 keeps its written negative and separately exposes the oral reading. Targeted tests distinguish all three Hebrew give occurrences and confirm the independent Greek readings.
 - Next unfinished translation: **Hosea 10:1**.
+
+### Hosea 10 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 15 Hebrew and 16 Greek native records with 15 exact correspondences. Preserved the distinct metaphors, harvests and names. Hebrew 10:10 retains the written consonants and an independently identified oral variant.
+- Hebrew 10:15 maps to Swete 10:15 plus the first paragraph of native Greek 11:1, retaining both repeated Greek verbs and their separate links. The second Greek paragraph remains for Hebrew 11:1. Neither source was renumbered.
+- Next unfinished translation: **Hosea 11:1**.
