@@ -4088,3 +4088,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned, and separately reviewed 49 Hebrew MT and 48 native Swete records in 43 correspondences, including cross-verse spans at 40:7–10 and 40:38–41. Kept Hebrew 40:30 unmatched without shifting Greek 40:31 onward.
 - Exported and checked 35 exact written/oral readings across 14 Hebrew verses. Retained Swete’s fused two-and form and its split palm-tree spelling with occurrence-level links. Preserved the roof/wall and sixty/twenty-cubit differences, outer/inner-court distinctions, and different stone-table and porch measurements; the notes identify the uncertain architectural readings.
 - Next unfinished translation: **Ezekiel 41:1**.
+
+### Ezekiel 41 integrated
+
+- Independently translated, occurrence-aligned, and separately reviewed 26 MT and 26 native Swete records in 22 correspondences. Used native spans at 41:1–2 and 41:21–24 rather than shifting verse numbers. Preserved Greek’s interior dimensions and different side-room wording, and retained the Hebrew and Greek details of the altar and doors without harmonizing them.
+- Preserved two exact WLC written/oral pairs, the WLC supralinear dots at 41:20, and both nonlexical Swete marks at 41:2 and 41:16. Tested the marks separately from the related lexical highlight, along with the two source variants and representative dimensional and naming differences.
+- Next unfinished translation: **Ezekiel 42:1**.
