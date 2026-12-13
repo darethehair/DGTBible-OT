@@ -4376,3 +4376,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Locked the verified WLC and Swete source texts and checked their independent native inventories. Independently translated, occurrence-aligned and separately reviewed all 14 Hebrew and 14 Swete chapter records in 14 correspondences. Preserved Hebrew 1:3's written and oral readings, whirlwind and storm versus consummation and shaking, stronghold versus waiting, and the two different endings of 1:12. The explicit avenging occurrences in each edition have separate links.
 - Native Swete 1:15 is not included here. Its messenger and festival clauses correspond to Hebrew 2:1, along with the conclusion in native Swete 2:1.
 - Next unfinished translation: **Nahum 2:1**.
+
+### Nahum 2 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed all 14 Hebrew and 15 Swete native records in 14 correspondences. Hebrew 2:1 corresponds to Swete 1:15 and 2:1 together, preserving both native labels. Kept the written and oral Hebrew forms at 2:1 and 2:6.
+- Preserved the scatterer versus the one blowing; majesty versus insolence; river gates versus city gates; the separate plundering actions and their aspect differences; the different lion imagery; and the messengers' voices versus deeds. The two Hebrew plundering commands highlight independently.
+- Next unfinished translation: **Nahum 3:1**.
