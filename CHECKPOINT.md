@@ -4183,3 +4183,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 16 native verses per edition with 16 mappings. Retained the distinct voices on the baker/Ephraim, willingness to redeem versus redemption in the past, gathering versus cutting, and the treacherous versus drawn bow.
 - Swete 7:6 keeps its exact joined ἐνεπλήσθηπρωὶ display while the verb and adverb have separate source spans, parses and word links. Swete 7:1 keeps its own temporal clause even though its syntax continues native 6:11.
 - Next unfinished translation: **Hosea 8:1**.
+
+### Hosea 8 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 14 Hebrew and 14 Greek native records and 14 exact correspondences. Retained the distinct openings, who pursues whom, the calf, the sowing and harvest images, the beloved altars, the Assyrian clause and the final cities and their buildings.
+- Retained both written forms and their separately identified oral alternatives in Hebrew 8:12. Targeted occurrence checks distinguish the two altars in each edition and verify the book's divergent native readings.
+- Next unfinished translation: **Hosea 9:1**.
