@@ -4213,3 +4213,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 15 Hebrew and 15 Greek native records and 15 correspondence rows. Hebrew 12:1 aligns to Swete 11:12; Hebrew 12:2–15 align to Swete 12:1–14, with no source renumbering.
 - Preserved the distinct wind imagery, the singular versus plural weeping and supplication, Bethel versus the house of On, and altars likened to heaps versus tortoises. Both occurrences of “wife” link independently in each edition.
 - Next unfinished translation: **Hosea 13:1**.
+
+### Hosea 13 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 15 Hebrew and 15 Greek records with 15 correspondences. Retained the Greek creation addition, wilderness shepherding versus knowing, contrary descriptions of the son’s wisdom and the distinct death/Sheol wording. The Hebrew ransom verbs allow either a question or an assurance; the Hebrew rendering uses questions and notes the alternative, while Greek preserves the positive future.
+- The two Hebrew satisfaction verbs link to separate occurrences, and Swete’s printed fullness spelling is preserved with an explanatory note.
+- Next unfinished translation: **Hosea 14:1**.
