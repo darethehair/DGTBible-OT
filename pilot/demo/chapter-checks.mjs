@@ -16128,6 +16128,41 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(mt(23).layers.direct.text,/dwelling places where they sinned/);
         assert.match(gr(23).layers.direct.text,/lawless deeds in which they sinned/);
     }
+    if (verses.some(v=>v.id==="mt/wlc/Ezek/38/1")) {
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/38/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/38/${n}`);
+        assert.match(mt(2).layers.direct.text,/chief prince of Meshech and Tubal/);
+        assert.match(gr(2).layers.direct.text,/ruler of Rhos, Mesoch and Thobel/);
+        assert.match(mt(4).layers.direct.text,/hooks in your jaws/);
+        assert.doesNotMatch(gr(4).layers.direct.text,/hooks/);
+        assert.match(gr(5).source_text,/^ΙΙέρσαι/);
+        assert.match(gr(5).layers.direct.text,/^Persians/);
+        assert.match(mt(7).layers.direct.text,/a guard for them/);
+        assert.match(gr(7).layers.direct.text,/a guard for me/);
+        const v7=gr(7), fused=v7.source_tokens.find(t=>t.surface==="καἴπᾶσα");
+        const direct7=v7.layers.direct.tokens.filter(t=>t.surface==="and" || t.surface==="all");
+        assert.equal(direct7.length,3);
+        assert.ok(highlight(v7,direct7[0].id).has(fused.components[0].id));
+        assert.ok(highlight(v7,direct7[1].id).has(fused.components[0].id));
+        assert.ok(!highlight(v7,direct7[2].id).has(fused.components[0].id));
+        assert.match(mt(12).layers.direct.text,/turn your hand/);
+        assert.match(gr(12).layers.direct.text,/turn my hand/);
+        assert.match(mt(13).layers.direct.text,/merchants of Tarshish/);
+        const v13=gr(13), carthage=v13.layers.direct.tokens.find(t=>t.surface==="Carthaginian");
+        assert.match(v13.source_text,/Καρχη· δόνιοι/);
+        for (const fragment of ["Καρχη","δόνιοι"]) {
+            assert.ok(highlight(v13,carthage.id).has(v13.source_tokens.find(t=>t.surface===fragment).components[0].id));
+        }
+        assert.match(mt(14).layers.direct.text,/Will you not know/);
+        assert.match(gr(14).layers.direct.text,/Will you not be roused/);
+        assert.match(mt(20).layers.direct.text,/the steep slopes will fall/);
+        assert.match(gr(20).layers.direct.text,/the ravines will fall/);
+        assert.match(mt(22).layers.direct.text,/pestilence/);
+        assert.match(gr(22).layers.direct.text,/with death/);
+        assert.doesNotMatch(mt(23).layers.direct.text,/glorified/);
+        assert.match(gr(23).layers.direct.text,/I will be glorified/);
+    }
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
