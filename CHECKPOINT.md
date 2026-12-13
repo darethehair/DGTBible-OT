@@ -4064,3 +4064,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 38 Hebrew MT and 38 native Swete records in 36 correspondences. Preserved the branches versus grapes contrast, the cleansing and new-heart promises, Eden versus a garden of delight, and Swete’s distinct future “I will do it.”
 - Exported five written/oral WLC readings across 36:13–15. Marked native Greek 36:15 as partial. The spans at 36:17–18 and 36:29–30 preserve shifts in idolatry and grain/famine wording without changing any native verse label. Retained Swete’s distinct, sometimes irregular spellings.
 - Next unfinished translation: **Ezekiel 37:1**.
+
+### Ezekiel 37 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 28 Hebrew MT and 28 native Swete records in 28 correspondences. Preserved breath, winds and spirit in context, including Swete's explicit “my spirit” at 37:6, and the army versus gathering distinction at 37:10.
+- Kept the two-stick wording, Judah's hand versus God's hand, and the final sanctuary and covenant differences. Exported the written and oral readings at 37:16, 19 and 22. The narrowly scoped 37:16 importer guard distinguishes the separately accented oral forms and identifiers of the two identical written words; both direct links are tested independently.
+- Next unfinished translation: **Ezekiel 38:1**.

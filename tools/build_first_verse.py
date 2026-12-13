@@ -2032,6 +2032,14 @@ def import_mt_readings(cache, book, chapter, number):
                     or [w.text for w in oral] != ["שְׁב֤וּת", "שְׁב֥וּת"] or original.text != "שבית"):
                 raise ValueError("Unexpected WLC Ezekiel 16:53 duplicate catchword")
             note = matches[1]
+        if (book, chapter, number, original.get("id")) == ("Ezek", 37, 16, "267E1"):
+            # Repeated written companions have two separately accented oral occurrences.
+            matches = [n for n in notes if n.findtext("./{*}catchWord") == "חבר/ו"]
+            oral = [n.find("./{*}rdg[@type='x-qere']/{*}w") for n in matches]
+            if ([w.get("id") if w is not None else None for w in oral] != ["26HZ4", "26uQs"]
+                    or [w.text for w in oral] != ["חֲבֵרָ֑י/ו", "חֲבֵרָֽי/ו"] or original.text != "חבר/ו"):
+                raise ValueError("Unexpected WLC Ezekiel 37:16 duplicate catchword")
+            note = matches[1]
         if note is None and (book, chapter, number, original.get("id")) == ("Jer", 48, 44, "24PtS"):
             # The pinned catchword omits the component separator present in OSHB's written word.
             matches = [n for n in notes if n.findtext("./{*}catchWord") == "הניס"]
