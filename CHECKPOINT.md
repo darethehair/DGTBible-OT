@@ -4283,3 +4283,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 14 Hebrew and 14 Greek records, with 14 exact correspondences. Preserved being at ease versus despising Zion, the seat of violence versus false Sabbaths, wine bowls versus strained wine, a departing revel versus the removal of horses' neighing, and place-name wordplay versus Greek nothing and horns. Notes retain uncertainties in the bone-removal passage and the damaged Greek forms.
 - The joined Greek words at 6:10 retain their diplomatic display and separate occurrence links. The divided Greek verb at 6:14 has both pieces linked to the one English action. Exact attached numeric marks in Amos 8:1 were prepared and tested separately with a synthetic fixture; no Amos 8 translation is included.
 - Next unfinished translation: **Amos 7:1**.
+
+### Amos 7 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 17 Hebrew and 17 Greek native records, with 17 exact correspondences. Preserved the spring growth versus the morning brood and Gog, the report of relenting versus the plea to relent, the Hebrew plumb-line interpretation versus Greek adamant, Isaac versus laughter, and the distinct descriptions of Amos’s work and call. The Hebrew plumb-line term and Greek adamant both retain separate links for their repeated occurrences.
+- Next unfinished translation: **Amos 8:1**.
