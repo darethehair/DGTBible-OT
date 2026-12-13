@@ -4359,3 +4359,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed all 14 Hebrew and 14 Swete native records in 14 precise mappings. Hebrew 5:1–14 corresponds to native Swete 5:2–15; Swete 5:1 remains mapped only with the prior Hebrew chapter.
 - Preserved Bethlehem Ephrathah versus Bethlehem, house of Ephrathah; the separate coming-out and origins occurrences; the two descriptions of the brothers; leaders versus “bites of men”; showers versus lambs on the grass; and Asherah poles versus groves. The unusual pinned Greek spellings remain visible, with contextual notes.
 - Next unfinished translation: **Micah 6:1**.
+
+### Micah 6 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed all 16 Hebrew and 16 Swete native records in 16 exact correspondences. Preserved Shittim versus rushes, walking humbly versus being ready to walk, Hebrew's short dry measure versus Greek fire, and Omri versus Zimri. Retained the marked pinned Greek forms. The two source fragments of the Greek verb for sowing highlight together without including the separate reaping occurrence.
+- Next unfinished translation: **Micah 7:1**.
