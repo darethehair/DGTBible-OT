@@ -4517,3 +4517,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed nine Hebrew and nine Swete records in nine correspondences. Kept the fountain versus every place opened, the named false prophets in Swete, piercing versus hobbling, the opposite cloak clauses, and acquiring versus begetting.
 - Preserved the loved ones versus beloved house, the singular and plural shepherd and command differences, the separate silver-refining and gold-testing occurrences, and the tense in the closing dialogue. The Swete diplomatic spellings remain visible and are documented where relevant.
 - Next unfinished translation: **Zechariah 14:1**.
+
+### Zechariah complete as reviewed pilot drafts
+
+- Independently translated, occurrence-aligned and separately reviewed 21 Hebrew and 21 Swete closing-chapter records in 21 correspondences. Preserved the two Hebrew written/oral readings, flight versus valley closure, different seasons and directions, Ramah versus elevation, rain versus being added to others, and bells versus bridle. Swete’s separately printed fragments remain exact and link together to their English occurrences.
+- Whole-book boundary: 211 Hebrew and 211 Swete displayed native records in 210 correspondences, each record covered once. The Swete record count includes both paragraphs of 12:1, the single combined native 12:11, and the native 11:18 that pairs with Hebrew 11:17. Whole-book exact source coverage, occurrence accounting and the standalone passage tests are required before promotion.
+- Next unfinished translation: **Malachi 1:1**.
