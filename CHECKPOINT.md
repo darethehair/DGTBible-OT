@@ -4493,3 +4493,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 17 Hebrew and 17 Swete native records in 17 correspondences. Preserved Hadrach versus Sedrach, resting place versus sacrifice, shame and birth descriptions, singular versus plural cleansing pronouns, and the different descriptions of the leader in Judah.
 - Kept the king’s passive or active deliverance terminology and distinct mount descriptions, the two Hebrew sea occurrences, the speaker change in the prisoner release, hope versus gathering, the differing storm and stones, and new versus fragrant wine. Retained and annotated the Swete diplomatic oddities without changing the source display.
 - Next unfinished translation: **Zechariah 10:1**.
+
+### Zechariah 10 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 12 Hebrew and 12 Swete records in 12 correspondences. Retained the distinct seasons, weather language, idol and diviner descriptions, shepherd or healing ending, goats or lambs, and the four independent “from him” occurrences with the different descriptions and verbs.
+- Preserved compassion versus love, whistle versus signal, accomplished versus future redemption, living with children versus raising them, room versus no one left behind, Nile versus rivers, and walking versus boasting in the name. Noted the pinned spelling and verbal-number distinctions without altering the display.
+- Next unfinished translation: **Zechariah 11:1**.
