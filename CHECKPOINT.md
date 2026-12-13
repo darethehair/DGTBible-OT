@@ -4277,3 +4277,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed Amos 5:1–27 in Hebrew and Swete: 54 native records with 27 exact correspondences. Preserved Beersheba versus the well of the oath, justice as wormwood versus judgment placed on high, Pleiades and Orion versus making and transforming all things, the commands versus declarations in 5:15, and the enduring stream versus impassable torrent. Sikkuth and Kiyyun remain distinct from Swete's tent of Moloch and star of Raiphan.
 - Independently tested the two day-of-Yahweh/Lord occurrences and both Greek hundred numerals.
 - Next unfinished translation: **Amos 6:1**.
+
+### Amos 6 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 14 Hebrew and 14 Greek records, with 14 exact correspondences. Preserved being at ease versus despising Zion, the seat of violence versus false Sabbaths, wine bowls versus strained wine, a departing revel versus the removal of horses' neighing, and place-name wordplay versus Greek nothing and horns. Notes retain uncertainties in the bone-removal passage and the damaged Greek forms.
+- The joined Greek words at 6:10 retain their diplomatic display and separate occurrence links. The divided Greek verb at 6:14 has both pieces linked to the one English action. Exact attached numeric marks in Amos 8:1 were prepared and tested separately with a synthetic fixture; no Amos 8 translation is included.
+- Next unfinished translation: **Amos 7:1**.
