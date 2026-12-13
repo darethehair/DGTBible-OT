@@ -4,6 +4,9 @@ import { pathToFileURL } from "node:url";
 import { highlight } from "./highlight.mjs";
 
 export function checkChapterRegressions({ verses, correspondence }) {
+    // Match the first record exactly as Array.find would, without rescanning the corpus.
+    const idIndex = new Map();
+    for (const verse of verses) if (!idIndex.has(verse.id)) idIndex.set(verse.id, verse);
     // Preserve Array.find's first matching row, including where MT spans overlap.
     const firstMappingByMT = new Map();
     for (const row of correspondence) {
@@ -12,7 +15,7 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
     const findMappingForMT = verseId => firstMappingByMT.get(verseId);
-    const levSix18 = verses.find(verse => verse.id === "mt/wlc/Lev/6/18");
+    const levSix18 = idIndex.get("mt/wlc/Lev/6/18");
     if (levSix18) {
         const norm = s => s.normalize("NFD").replace(/\p{M}/gu, "");
         const verbs = levSix18.source_tokens.flatMap(token => token.components).filter(component => norm(component.surface) === "תשחט");
@@ -25,7 +28,7 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.ok(!active.has(verbs[1-i].id));
         }
     }
-    const lev4 = verses.find(verse => verse.id === "mt/wlc/Lev/4/18");
+    const lev4 = idIndex.get("mt/wlc/Lev/4/18");
     if (lev4) {
         const norm = text => text.normalize("NFD").replace(/\p{M}/gu, "");
         const blood = lev4.source_tokens.flatMap(token => token.components).filter(component => norm(component.surface) === "דם");
@@ -38,7 +41,7 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.ok(!active.has(blood[1-i].id));
         }
     }
-    const lev3 = verses.find(verse => verse.id === "lxx/swete/Lev/3/5");
+    const lev3 = idIndex.get("lxx/swete/Lev/3/5");
     if (lev3) {
         const altars = lev3.source_tokens.filter(token => token.surface.normalize("NFD").replace(/\p{M}/gu, "").startsWith("θυσιαστηρι"));
         const words = lev3.layers.direct.tokens.filter(token => token.surface === "altar");
@@ -50,7 +53,7 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.ok(!active.has(altars[1-i].components[0].id));
         }
     }
-    const lev2 = verses.find(verse => verse.id === "lxx/swete/Lev/2/16");
+    const lev2 = idIndex.get("lxx/swete/Lev/2/16");
     if (lev2) {
         const norm = text => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
         for (const [english, greek] of [["oil", "ελαιω"], ["frankincense", "λιβανον"]]) {
@@ -65,7 +68,7 @@ export function checkChapterRegressions({ verses, correspondence }) {
             }
         }
     }
-    const lev6 = verses.find(verse => verse.id === "lxx/swete/Lev/1/6");
+    const lev6 = idIndex.get("lxx/swete/Lev/1/6");
     if (lev6) {
         const repeated = lev6.source_tokens.filter(token => token.surface.normalize("NFC") === "ἐκδείραντες".normalize("NFC"));
         const words = lev6.layers.direct.tokens.filter(token => token.surface.toLowerCase() === "skinned");
@@ -76,7 +79,7 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.ok(active.has(repeated[index].components[0].id));
             assert.ok(!active.has(repeated[1-index].components[0].id));
         }
-        const lev5 = verses.find(verse => verse.id === "mt/wlc/Lev/1/5");
+        const lev5 = idIndex.get("mt/wlc/Lev/1/5");
         const blood = lev5.layers.direct.tokens.filter(token => token.surface === "blood");
         assert.equal(blood.length, 2);
         const source = lev5.source_tokens.flatMap(token => token.components).filter(component => component.surface.replace(/[\u0591-\u05af\u05bd]/g, "") === "דָּם");
@@ -87,9 +90,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.ok(!active.has(source[1-i].id));
         }
     }
-    const awakening = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/12/2");
+    const awakening = idIndex.get("lxx/swete-old-greek/Dan/12/2");
     if (awakening) {
-        const mt = verses.find(verse => verse.id === "mt/wlc/Dan/12/2");
+        const mt = idIndex.get("mt/wlc/Dan/12/2");
         assert.match(mt.layers.direct.text, /eternal life/);
         assert.match(awakening.layers.direct.text, /others to reproach, others to dispersion and eternal shame/);
         const clauses = awakening.source_tokens.filter(token => token.surface === "οἱ");
@@ -102,30 +105,30 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.ok(!active.has(clauses[2 - index].components[0].id));
         }
         for (const id of ["mt/wlc/Dan/12/", "lxx/swete-old-greek/Dan/12/"]) {
-            assert.match(verses.find(v => v.id === id + "11").layers.direct.text, /a thousand two hundred and ninety days/);
-            assert.match(verses.find(v => v.id === id + "12").layers.direct.text, /a thousand three hundred thirty and five days/);
+            assert.match(idIndex.get(id + "11").layers.direct.text, /a thousand two hundred and ninety days/);
+            assert.match(idIndex.get(id + "12").layers.direct.text, /a thousand three hundred thirty and five days/);
         }
-        assert.match(verses.find(v => v.id === "mt/wlc/Dan/12/13").layers.direct.text, /your lot/);
-        assert.match(verses.find(v => v.id === "lxx/swete-old-greek/Dan/12/13").layers.direct.text, /your glory/);
+        assert.match(idIndex.get("mt/wlc/Dan/12/13").layers.direct.text, /your lot/);
+        assert.match(idIndex.get("lxx/swete-old-greek/Dan/12/13").layers.direct.text, /your glory/);
     }
-    const romans = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/11/30");
+    const romans = idIndex.get("lxx/swete-old-greek/Dan/11/30");
     if (romans) {
-        const mt = verses.find(verse => verse.id === "mt/wlc/Dan/11/30");
+        const mt = idIndex.get("mt/wlc/Dan/11/30");
         assert.match(mt.layers.direct.text, /ships of Kittim/);
         assert.match(romans.layers.direct.text, /Romans/);
         const name = romans.source_tokens.find(token => token.surface === "Ῥωμαῖοι");
         const translation = romans.layers.direct.tokens.find(token => token.surface === "Romans");
         assert.ok(highlight(romans, translation.id).has(name.components[0].id));
-        const king = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/11/5");
+        const king = idIndex.get("lxx/swete-old-greek/Dan/11/5");
         const parts = king.source_tokens.filter(token => ["δυναστεύ", "σει"].includes(token.surface));
         assert.equal(parts.length, 2);
         const rule = king.layers.direct.tokens.find(token => token.surface === "rule");
         const active = highlight(king, rule.id);
         for (const part of parts) assert.ok(active.has(part.components[0].id));
     }
-    const dan10 = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/10/9");
+    const dan10 = idIndex.get("lxx/swete-old-greek/Dan/10/9");
     if (dan10) {
-        const mt = verses.find(verse => verse.id === "mt/wlc/Dan/10/9");
+        const mt = idIndex.get("mt/wlc/Dan/10/9");
         assert.match(mt.layers.direct.text, /I heard the sound/);
         assert.match(dan10.layers.direct.text, /I did not hear/);
         const negation = dan10.source_tokens.find(token => token.surface === "οὐκ");
@@ -140,8 +143,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.ok(active.has(sounds[i].components[0].id));
             assert.ok(!active.has(sounds[1-i].components[0].id));
         }
-        const mtDate = verses.find(verse => verse.id === "mt/wlc/Dan/10/1");
-        const greekDate = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/10/1");
+        const mtDate = idIndex.get("mt/wlc/Dan/10/1");
+        const greekDate = idIndex.get("lxx/swete-old-greek/Dan/10/1");
         assert.match(mtDate.layers.direct.text, /third year/);
         assert.match(greekDate.layers.direct.text, /first year/);
     }
@@ -151,12 +154,12 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(danielDream.lxx, ["7", "9", "8"].map(ref => oldGreek + ref));
         const fulfilled = correspondence.find(row => row.mapping_id === "dan-4-30");
         assert.deepEqual(fulfilled.lxx, ["30", "30a", "30b", "30c"].map(ref => oldGreek + ref));
-        const confession = verses.find(verse => verse.id === oldGreek + "30a");
+        const confession = idIndex.get(oldGreek + "30a");
         assert.equal(confession.source_tokens[0].surface, "ᵃ");
         assert.equal(confession.source_tokens[0].kind, "punctuation");
-        const conclusion = verses.find(verse => verse.id === oldGreek + "34c");
+        const conclusion = idIndex.get(oldGreek + "34c");
         assert.match(conclusion.source_text, /θεκέλ, ἕσταται\.$/u);
-        const beasts = verses.find(verse => verse.id === "mt/wlc/Dan/4/22");
+        const beasts = idIndex.get("mt/wlc/Dan/4/22");
         const recipients = beasts.source_tokens.filter(token => token.surface.endsWith("לָ֣ךְ"));
         const feed = beasts.layers.direct.tokens.find(token => token.surface === "feed");
         const feedRecipient = beasts.layers.direct.tokens[
@@ -167,7 +170,7 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(!active.has(recipients[0].components.at(-1).id));
         assert.ok(!active.has(recipients[2].components[1].id));
     }
-    const inscription = verses.find(verse => verse.id === "mt/wlc/Dan/5/25");
+    const inscription = idIndex.get("mt/wlc/Dan/5/25");
     if (inscription) {
         const names = inscription.layers.direct.tokens.filter(token => token.surface === "Mene");
         const menes = inscription.source_tokens.filter(token => /^מְנֵ/u.test(token.surface));
@@ -184,20 +187,20 @@ export function checkChapterRegressions({ verses, correspondence }) {
     const satraps = correspondence.find(row => row.mapping_id === "dan-6-1");
     if (satraps) {
         assert.deepEqual(satraps.lxx, ["lxx/swete-old-greek/Dan/5/31", "lxx/swete-old-greek/Dan/6/1"]);
-        const mt = verses.find(verse => verse.id === "mt/wlc/Dan/6/2");
-        const greek = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/6/1");
+        const mt = idIndex.get("mt/wlc/Dan/6/2");
+        const greek = idIndex.get("lxx/swete-old-greek/Dan/6/1");
         assert.match(mt.layers.direct.text, /a hundred and twenty satraps/);
         assert.match(greek.layers.direct.text, /a hundred twenty-seven satraps/);
         const marker = greek.source_tokens.find(token => token.surface === "(2)");
         assert.equal(marker.kind, "punctuation");
         assert.deepEqual(highlight(greek, marker.id), new Set([marker.id]));
-        const oath = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/6/12a");
+        const oath = idIndex.get("lxx/swete-old-greek/Dan/6/12a");
         assert.equal(oath.source_tokens[0].kind, "punctuation");
         assert.equal(oath.source_tokens[0].surface, "a");
     }
-    const clouds = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/7/13");
+    const clouds = idIndex.get("lxx/swete-old-greek/Dan/7/13");
     if (clouds) {
-        const mt = verses.find(verse => verse.id === "mt/wlc/Dan/7/13");
+        const mt = idIndex.get("mt/wlc/Dan/7/13");
         assert.match(mt.layers.direct.text, /to the Ancient of Days/);
         assert.match(clouds.layers.direct.text, /like an Ancient of Days/);
         const comparisons = clouds.layers.direct.tokens.filter(token => token.surface === "like");
@@ -209,18 +212,18 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.ok(active.has(sources[index].components[0].id));
             assert.ok(!active.has(sources[1 - index].components[0].id));
         }
-        const kings = verses.find(verse => verse.id === "mt/wlc/Dan/7/17");
-        const kingdoms = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/7/17");
+        const kings = idIndex.get("mt/wlc/Dan/7/17");
+        const kingdoms = idIndex.get("lxx/swete-old-greek/Dan/7/17");
         assert.match(kings.layers.direct.text, /kings who will arise/);
         assert.match(kingdoms.layers.direct.text, /kingdoms which will perish/);
     }
-    const count = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/8/14");
+    const count = idIndex.get("lxx/swete-old-greek/Dan/8/14");
     if (count) {
-        const mt = verses.find(verse => verse.id === "mt/wlc/Dan/8/14");
+        const mt = idIndex.get("mt/wlc/Dan/8/14");
         assert.match(count.layers.direct.text, /three hundred days, evening and morning/);
         assert.match(mt.layers.direct.text, /three hundred evenings and mornings/);
         assert.doesNotMatch(mt.layers.direct.text, /days/);
-        const vision = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/8/25");
+        const vision = idIndex.get("lxx/swete-old-greek/Dan/8/25");
         const lifted = vision.layers.direct.tokens.find(token => token.surface === "lifted");
         const verb = vision.source_tokens.filter(token => ["ὑψωθή", "σεται"].includes(token.surface));
         assert.equal(verb.length, 2);
@@ -229,9 +232,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         const heart = vision.source_tokens.find(token => token.surface === "καρδία");
         assert.ok(!active.has(heart.components[0].id));
     }
-    const prophecy = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/9/26");
+    const prophecy = idIndex.get("lxx/swete-old-greek/Dan/9/26");
     if (prophecy) {
-        const mt = verses.find(verse => verse.id === "mt/wlc/Dan/9/25");
+        const mt = idIndex.get("mt/wlc/Dan/9/25");
         assert.match(mt.layers.direct.text, /seven weeks\. And for sixty-two weeks/);
         const anointing = prophecy.layers.direct.tokens.find(token => token.surface === "anointing");
         const anointed = prophecy.layers.direct.tokens.find(token => token.surface === "anointed");
@@ -241,7 +244,7 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(!highlight(prophecy, anointing.id).has(title.components[0].id));
         assert.ok(highlight(prophecy, anointed.id).has(title.components[0].id));
         assert.ok(!highlight(prophecy, anointed.id).has(noun.components[0].id));
-        const final = verses.find(verse => verse.id === "lxx/swete-old-greek/Dan/9/27");
+        const final = idIndex.get("lxx/swete-old-greek/Dan/9/27");
         assert.match(final.layers.direct.text, /sixty-two years/);
     }
     const levSevenEnd = correspondence.find(row => row.mapping_id === "lev-7-37");
@@ -250,7 +253,7 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(levSevenEnd.lxx, ["lxx/swete/Lev/7/27"]);
         const start = correspondence.find(row => row.mapping_id === "lev-7-1");
         assert.deepEqual(start.lxx, ["lxx/swete/Lev/6/31"]);
-        const fat = verses.find(v => v.id === "lxx/swete/Lev/6/33");
+        const fat = idIndex.get("lxx/swete/Lev/6/33");
         const source = fat.source_tokens.filter(t => t.surface === "στέαρ");
         const direct = fat.layers.direct.tokens.filter(t => t.surface === "fat");
         assert.equal(source.length, 3);
@@ -264,7 +267,7 @@ export function checkChapterRegressions({ verses, correspondence }) {
     if (levEight) {
         assert.deepEqual(levEight.mt, ["mt/wlc/Lev/8/10", "mt/wlc/Lev/8/11"]);
         assert.deepEqual(levEight.lxx, ["lxx/swete/Lev/8/10", "lxx/swete/Lev/8/11"]);
-        const verse = verses.find(v => v.id === "mt/wlc/Lev/8/8");
+        const verse = idIndex.get("mt/wlc/Lev/8/8");
         const norm = s => s.normalize("NFD").replace(/\p{M}/gu, "");
         const source = verse.source_tokens.flatMap(t => t.components).filter(c => norm(c.surface) === "חשן");
         const words = verse.layers.direct.tokens.filter(t => t.surface === "breastpiece");
@@ -276,7 +279,7 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.ok(!active.has(source[1-i].id));
         }
     }
-    const levTen = verses.find(v => v.id === "mt/wlc/Lev/10/1");
+    const levTen = idIndex.get("mt/wlc/Lev/10/1");
     if (levTen) {
         const norm = s => s.normalize("NFD").replace(/\p{M}/gu, "");
         const source = levTen.source_tokens.flatMap(t => t.components).filter(c => norm(c.surface) === "אש");
@@ -289,7 +292,7 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.ok(!active.has(source[1-i].id));
         }
     }
-    const levEleven = verses.find(v => v.id === "mt/wlc/Lev/11/42");
+    const levEleven = idIndex.get("mt/wlc/Lev/11/42");
     if (levEleven) {
         const word = levEleven.source_tokens.find(t => t.surface === "גָּח֜וֹן");
         assert.ok(word, "Enlarged waw must remain within the running Hebrew word");
@@ -301,7 +304,7 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
     for (const [id, numeral] of [["mt/wlc/Lev/12/8", "אחד"], ["lxx/swete/Lev/12/8", "μιαν"]]) {
-        const verse = verses.find(v => v.id === id);
+        const verse = idIndex.get(id);
         if (!verse) continue;
         const norm = text => text.normalize("NFD").replace(/\p{M}/gu, "");
         const sources = verse.source_tokens.flatMap(t => t.components).filter(c => norm(c.surface) === numeral);
@@ -316,7 +319,7 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
     for (const [number, restored] of [[2, ["of", "Israel"]], [8, ["shall", "make", "atonement", "for"]]]) {
-        const verse = verses.find(v => v.id === `lxx/swete/Lev/12/${number}`);
+        const verse = idIndex.get(`lxx/swete/Lev/12/${number}`);
         if (!verse) continue;
         const tokens = new Map(verse.layers.direct.tokens.map(t => [t.id, t.surface]));
         const edge = verse.edges.find(e => e.target_layer === "direct" && e.relation === "supplied"
@@ -325,7 +328,7 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(edge.source_ids, []);
         for (const id of edge.target_ids) assert.equal(highlight(verse, id).size, 0);
     }
-    const levThirteen = verses.find(v => v.id === "lxx/swete/Lev/13/2");
+    const levThirteen = idIndex.get("lxx/swete/Lev/13/2");
     if (levThirteen) {
         const joined = levThirteen.source_tokens.find(t => t.surface === "Ἀνἐάν");
         assert.ok(joined);
@@ -338,7 +341,7 @@ export function checkChapterRegressions({ verses, correspondence }) {
             ["lxx/swete/Lev/13/43", "lxx/swete/Lev/13/44"]);
     }
 
-    const levFourteen = verses.find(v => v.id === "mt/wlc/Lev/14/14");
+    const levFourteen = idIndex.get("mt/wlc/Lev/14/14");
     if (levFourteen) {
         const norm = t => t.normalize("NFD").replace(/\p{M}/gu, "");
         const rights = levFourteen.source_tokens.flatMap(t => t.components).filter(c => norm(c.surface) === "ימנית");
@@ -349,13 +352,13 @@ export function checkChapterRegressions({ verses, correspondence }) {
             const active = highlight(levFourteen, word.id);
             assert.deepEqual(rights.filter(c => active.has(c.id)).map(c => c.id), [rights[i].id]);
         }
-        const mt = verses.find(v => v.id === "mt/wlc/Lev/14/39");
-        const lxx = verses.find(v => v.id === "lxx/swete/Lev/14/39");
+        const mt = idIndex.get("mt/wlc/Lev/14/39");
+        const lxx = idIndex.get("lxx/swete/Lev/14/39");
         assert.match(mt.layers.direct.text, /if the lesion has spread/);
         assert.match(lxx.layers.direct.text, /the lesion did not spread/);
     }
 
-    const levFifteen = verses.find(v => v.id === "lxx/swete/Lev/15/19");
+    const levFifteen = idIndex.get("lxx/swete/Lev/15/19");
     if (levFifteen) {
         const joined = levFifteen.source_tokens.find(t => t.surface === "ἁπτόαὐτῆς");
         assert.deepEqual(joined.components.map(c => c.surface), ["ἁπτό", "αὐτῆς"]);
@@ -365,13 +368,13 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(!highlight(levFifteen, direct[i].id).has(joined.components[1].id));
         assert.ok(highlight(levFifteen, direct[i + 1].id).has(joined.components[1].id));
         assert.ok(!highlight(levFifteen, direct[i + 1].id).has(joined.components[0].id));
-        const mt = verses.find(v => v.id === "mt/wlc/Lev/15/27");
-        const lxx = verses.find(v => v.id === "lxx/swete/Lev/15/27");
+        const mt = idIndex.get("mt/wlc/Lev/15/27");
+        const lxx = idIndex.get("lxx/swete/Lev/15/27");
         assert.match(mt.layers.direct.text, /touching them/);
         assert.match(lxx.layers.direct.text, /touching her/);
     }
 
-    const levSixteen = verses.find(v => v.id === "mt/wlc/Lev/16/8");
+    const levSixteen = idIndex.get("mt/wlc/Lev/16/8");
     if (levSixteen) {
         const norm = t => t.normalize("NFD").replace(/\p{M}/gu, "");
         const sources = levSixteen.source_tokens.flatMap(t => t.components).filter(c => norm(c.surface) === "גורל");
@@ -383,12 +386,12 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.ok(active.has(sources[i].id));
             assert.ok(!active.has(sources[1-i].id));
         }
-        const hands = verses.find(v => v.id === "mt/wlc/Lev/16/21");
+        const hands = idIndex.get("mt/wlc/Lev/16/21");
         assert.equal(norm(hands.readings[0].ketiv.surface), "ידו");
         assert.equal(norm(hands.readings[0].qere.surface), "ידיו");
     }
 
-    const levSeventeen = verses.find(v => v.id === "lxx/swete/Lev/17/6");
+    const levSeventeen = idIndex.get("lxx/swete/Lev/17/6");
     if (levSeventeen) {
         const original = levSeventeen.source_tokens.filter(t => t.surface.startsWith("Τυρ"));
         const english = levSeventeen.layers.direct.tokens.filter(t => t.surface === "Tyrian");
@@ -401,9 +404,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    const levEighteen = verses.find(v => v.id === "mt/wlc/Lev/18/21");
+    const levEighteen = idIndex.get("mt/wlc/Lev/18/21");
     if (levEighteen) {
-        const greek = verses.find(v => v.id === "lxx/swete/Lev/18/21");
+        const greek = idIndex.get("lxx/swete/Lev/18/21");
         assert.match(levEighteen.layers.direct.text, /Molech/);
         assert.match(greek.layers.direct.text, /serve a ruler/);
         const passage = correspondence.find(r => r.mapping_id === "lev-18-14");
@@ -411,12 +414,12 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(passage.lxx, ["lxx/swete/Lev/18/14", "lxx/swete/Lev/18/15"]);
     }
 
-    const levNineteen = verses.find(v => v.id === "mt/wlc/Lev/19/26");
+    const levNineteen = idIndex.get("mt/wlc/Lev/19/26");
     if (levNineteen) {
-        const greek = verses.find(v => v.id === "lxx/swete/Lev/19/26");
+        const greek = idIndex.get("lxx/swete/Lev/19/26");
         assert.match(levNineteen.layers.direct.text, /over the blood/);
         assert.match(greek.layers.direct.text, /on the mountains/);
-        const weights = verses.find(v => v.id === "mt/wlc/Lev/19/36");
+        const weights = idIndex.get("mt/wlc/Lev/19/36");
         const norm = t => t.normalize("NFD").replace(/\p{M}/gu, "");
         const refs = weights.source_tokens.flatMap(t => t.components).filter(c => norm(c.surface) === "צדק");
         const words = weights.layers.direct.tokens.filter(t => t.surface.toLowerCase() === "just");
@@ -428,54 +431,54 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    const levTwenty = verses.find(v => v.id === "mt/wlc/Lev/20/2");
+    const levTwenty = idIndex.get("mt/wlc/Lev/20/2");
     if (levTwenty) {
-        const greek = verses.find(v => v.id === "lxx/swete/Lev/20/2");
+        const greek = idIndex.get("lxx/swete/Lev/20/2");
         assert.match(levTwenty.layers.direct.text, /Molech/);
         assert.match(greek.layers.direct.text, /to a ruler/);
         assert.doesNotMatch(greek.layers.direct.text, /Molech/);
-        const mt = verses.find(v => v.id === "mt/wlc/Lev/20/22");
-        const lxx = verses.find(v => v.id === "lxx/swete/Lev/20/22");
+        const mt = idIndex.get("mt/wlc/Lev/20/22");
+        const lxx = idIndex.get("lxx/swete/Lev/20/22");
         assert.match(mt.layers.direct.text, /vomit you out/);
         assert.match(lxx.layers.direct.text, /disgusted with you/);
     }
 
-    const levTwentyOne = verses.find(v => v.id === "mt/wlc/Lev/21/5");
+    const levTwentyOne = idIndex.get("mt/wlc/Lev/21/5");
     if (levTwentyOne) {
         assert.equal(levTwentyOne.readings[0].ketiv.surface, "יקרחה");
         const nine = correspondence.find(r => r.mapping_id === "lev-21-9");
         assert.deepEqual(nine.mt, ["mt/wlc/Lev/21/9", "mt/wlc/Lev/21/10"]);
         assert.deepEqual(nine.lxx, ["lxx/swete/Lev/21/9", "lxx/swete/Lev/21/10"]);
-        const greek = verses.find(v => v.id === "lxx/swete/Lev/21/10");
+        const greek = idIndex.get("lxx/swete/Lev/21/10");
         assert.match(greek.layers.direct.text, /remove the turban/);
     }
 
-    const levTwentyTwo = verses.find(v => v.id === "mt/wlc/Lev/22/23");
+    const levTwentyTwo = idIndex.get("mt/wlc/Lev/22/23");
     if (levTwentyTwo) {
-        const greek = verses.find(v => v.id === "lxx/swete/Lev/22/23");
+        const greek = idIndex.get("lxx/swete/Lev/22/23");
         assert.match(levTwentyTwo.layers.direct.text, /freewill offering/);
         assert.match(greek.layers.direct.text, /ear cut off or with docked tail/);
-        const commands = verses.find(v => v.id === "lxx/swete/Lev/22/31");
+        const commands = idIndex.get("lxx/swete/Lev/22/31");
         const supplied = commands.layers.direct.tokens.find(t => t.surface === "commands");
         assert.ok(supplied);
         assert.ok(!commands.source_tokens.flatMap(t => t.components).some(c => highlight(commands, supplied.id).has(c.id)));
     }
 
-    const levTwentyThree = verses.find(v => v.id === "mt/wlc/Lev/23/11");
+    const levTwentyThree = idIndex.get("mt/wlc/Lev/23/11");
     if (levTwentyThree) {
-        const greek = verses.find(v => v.id === "lxx/swete/Lev/23/11");
+        const greek = idIndex.get("lxx/swete/Lev/23/11");
         assert.match(levTwentyThree.layers.direct.text, /after the Sabbath/);
         assert.match(greek.layers.direct.text, /after the first day/);
-        const dateMt = verses.find(v => v.id === "mt/wlc/Lev/23/27");
-        const dateLxx = verses.find(v => v.id === "lxx/swete/Lev/23/27");
+        const dateMt = idIndex.get("mt/wlc/Lev/23/27");
+        const dateLxx = idIndex.get("lxx/swete/Lev/23/27");
         assert.match(dateMt.layers.direct.text, /tenth/);
         assert.doesNotMatch(dateLxx.layers.direct.text, /tenth/);
         assert.ok(dateLxx.source_tokens.some(t => t.surface === "ἄτῃ"));
     }
 
-    const levTwentyFour = verses.find(v => v.id === "mt/wlc/Lev/24/7");
+    const levTwentyFour = idIndex.get("mt/wlc/Lev/24/7");
     if (levTwentyFour) {
-        const greek = verses.find(v => v.id === "lxx/swete/Lev/24/7");
+        const greek = idIndex.get("lxx/swete/Lev/24/7");
         assert.doesNotMatch(levTwentyFour.layers.direct.text, /salt/);
         assert.match(greek.layers.direct.text, /frankincense and salt/);
         const salt = greek.layers.direct.tokens.find(t => t.surface === "salt");
@@ -486,61 +489,61 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(!active.has(frankincense.components[0].id));
     }
 
-    const levTwentyFive = verses.find(v => v.id === "mt/wlc/Lev/25/28");
+    const levTwentyFive = idIndex.get("mt/wlc/Lev/25/28");
     if (levTwentyFive) {
-        const greek = verses.find(v => v.id === "lxx/swete/Lev/25/28");
+        const greek = idIndex.get("lxx/swete/Lev/25/28");
         assert.doesNotMatch(levTwentyFive.layers.direct.text, /sixth year/);
         assert.match(greek.layers.direct.text, /sixth year of the release/);
-        const wall = verses.find(v => v.id === "mt/wlc/Lev/25/30");
+        const wall = idIndex.get("mt/wlc/Lev/25/30");
         assert.equal(wall.readings[0].ketiv.surface, "לא");
         assert.match(wall.layers.direct.text, /has a wall/);
         const passage = correspondence.find(r => r.mapping_id === "lev-25-52");
         assert.deepEqual(passage.lxx, ["lxx/swete/Lev/25/52", "lxx/swete/Lev/25/53"]);
     }
 
-    const levTwentySix = verses.find(v => v.id === "mt/wlc/Lev/26/11");
+    const levTwentySix = idIndex.get("mt/wlc/Lev/26/11");
     if (levTwentySix) {
-        const greek = verses.find(v => v.id === "lxx/swete/Lev/26/11");
+        const greek = idIndex.get("lxx/swete/Lev/26/11");
         assert.match(levTwentySix.layers.direct.text, /my dwelling/);
         assert.match(greek.layers.direct.text, /my covenant/);
         const passage = correspondence.find(r => r.mapping_id === "lev-26-5");
         assert.deepEqual(passage.mt, ["mt/wlc/Lev/26/5", "mt/wlc/Lev/26/6"]);
         assert.deepEqual(passage.lxx, ["lxx/swete/Lev/26/5", "lxx/swete/Lev/26/6"]);
-        const greekWar = verses.find(v => v.id === "lxx/swete/Lev/26/5");
+        const greekWar = idIndex.get("lxx/swete/Lev/26/5");
         assert.match(greekWar.layers.direct.text, /war shall not pass/);
     }
 
-    const levTwentySeven = verses.find(v => v.id === "mt/wlc/Lev/27/25");
+    const levTwentySeven = idIndex.get("mt/wlc/Lev/27/25");
     if (levTwentySeven) {
-        const greek = verses.find(v => v.id === "lxx/swete/Lev/27/25");
+        const greek = idIndex.get("lxx/swete/Lev/27/25");
         assert.match(levTwentySeven.layers.direct.text, /shekel shall be twenty gerahs/);
         assert.match(greek.layers.direct.text, /didrachma shall be twenty obols/);
-        const silver = verses.find(v => v.id === "lxx/swete/Lev/27/3");
+        const silver = idIndex.get("lxx/swete/Lev/27/3");
         assert.match(silver.layers.direct.text, /fifty didrachmas of silver/);
-        const partial = verses.find(v => v.id === "lxx/swete/Lev/27/5");
+        const partial = idIndex.get("lxx/swete/Lev/27/5");
         assert.doesNotMatch(partial.layers.direct.text, /female|didrachma/);
     }
 
-    const numbersOne = verses.find(v => v.id === "mt/wlc/Num/1/35");
+    const numbersOne = idIndex.get("mt/wlc/Num/1/35");
     if (numbersOne) {
-        const greek = verses.find(v => v.id === "lxx/swete/Num/1/33");
+        const greek = idIndex.get("lxx/swete/Num/1/33");
         assert.match(numbersOne.layers.direct.text, /thirty-two thousand and two hundred/);
         assert.match(greek.layers.direct.text, /thirty-two thousand and three hundred/);
         const cluster = correspondence.find(r => r.mapping_id === "num-1-24");
         assert.deepEqual(cluster.mt, Array.from({length: 14}, (_, i) => `mt/wlc/Num/1/${24+i}`));
         assert.deepEqual(cluster.lxx, Array.from({length: 14}, (_, i) => `lxx/swete/Num/1/${24+i}`));
-        const tent = verses.find(v => v.id === "lxx/swete/Num/1/1");
+        const tent = idIndex.get("lxx/swete/Num/1/1");
         const supplied = tent.layers.direct.tokens.find(t => t.surface === "tent");
         assert.ok(supplied);
         assert.ok(!tent.source_tokens.flatMap(t => t.components).some(c => highlight(tent, supplied.id).has(c.id)));
     }
 
-    const numbersTwo = verses.find(v => v.id === "mt/wlc/Num/2/21");
+    const numbersTwo = idIndex.get("mt/wlc/Num/2/21");
     if (numbersTwo) {
-        const greek = verses.find(v => v.id === "lxx/swete/Num/2/21");
+        const greek = idIndex.get("lxx/swete/Num/2/21");
         assert.match(numbersTwo.layers.direct.text, /thirty-two thousand and two hundred/);
         assert.match(greek.layers.direct.text, /thirty-two thousand and four hundred/);
-        const tally = verses.find(v => v.id === "lxx/swete/Num/2/30");
+        const tally = idIndex.get("lxx/swete/Num/2/30");
         const repetitions = tally.layers.direct.tokens.filter(t => t.surface === "hundred");
         const originals = tally.source_tokens.filter(t => t.surface.startsWith("τετρακ"));
         assert.equal(repetitions.length, 2);
@@ -552,47 +555,47 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    const numbersThree = verses.find(v => v.id === "mt/wlc/Num/3/34");
+    const numbersThree = idIndex.get("mt/wlc/Num/3/34");
     if (numbersThree) {
-        const greek = verses.find(v => v.id === "lxx/swete/Num/3/34");
+        const greek = idIndex.get("lxx/swete/Num/3/34");
         assert.match(numbersThree.layers.direct.text, /six thousand and two hundred/);
         assert.match(greek.layers.direct.text, /six thousand and fifty/);
-        const fire = verses.find(v => v.id === "lxx/swete/Num/3/4");
+        const fire = idIndex.get("lxx/swete/Num/3/4");
         assert.match(fire.layers.direct.text, /before the Tyrian/);
         assert.match(fire.layers.direct.text, /before the Lord/);
-        const payment = verses.find(v => v.id === "lxx/swete/Num/3/47");
+        const payment = idIndex.get("lxx/swete/Num/3/47");
         assert.match(payment.layers.direct.text, /twenty obols per shekel/);
     }
 
-    const numbersFour = verses.find(v => v.id === "mt/wlc/Num/4/3");
+    const numbersFour = idIndex.get("mt/wlc/Num/4/3");
     if (numbersFour) {
-        const greek = verses.find(v => v.id === "lxx/swete/Num/4/3");
+        const greek = idIndex.get("lxx/swete/Num/4/3");
         assert.match(numbersFour.layers.direct.text, /thirty years old/);
         assert.match(greek.layers.direct.text, /twenty-five years old/);
-        const mtAltar = verses.find(v => v.id === "mt/wlc/Num/4/13");
-        const lxxAltar = verses.find(v => v.id === "lxx/swete/Num/4/13");
+        const mtAltar = idIndex.get("mt/wlc/Num/4/13");
+        const lxxAltar = idIndex.get("lxx/swete/Num/4/13");
         assert.match(mtAltar.layers.direct.text, /remove ashes/);
         assert.match(lxxAltar.layers.direct.text, /lay the cover/);
-        const extra = verses.find(v => v.id === "lxx/swete/Num/4/14");
+        const extra = idIndex.get("lxx/swete/Num/4/14");
         assert.match(extra.layers.direct.text, /the basin and its stand/);
     }
 
-    const numbersFive = verses.find(v => v.id === "mt/wlc/Num/5/17");
+    const numbersFive = idIndex.get("mt/wlc/Num/5/17");
     if (numbersFive) {
-        const greek = verses.find(v => v.id === "lxx/swete/Num/5/17");
+        const greek = idIndex.get("lxx/swete/Num/5/17");
         assert.match(numbersFive.layers.direct.text, /holy water/);
         assert.match(greek.layers.direct.text, /clean living water/);
-        const mtWater = verses.find(v => v.id === "mt/wlc/Num/5/18");
-        const lxxWater = verses.find(v => v.id === "lxx/swete/Num/5/18");
+        const mtWater = idIndex.get("mt/wlc/Num/5/18");
+        const lxxWater = idIndex.get("lxx/swete/Num/5/18");
         assert.match(mtWater.layers.direct.text, /bitter water/);
         assert.match(lxxWater.layers.direct.text, /water of the test/);
-        const oath = verses.find(v => v.id === "mt/wlc/Num/5/19");
+        const oath = idIndex.get("mt/wlc/Num/5/19");
         assert.match(oath.layers.direct.text, /make her swear/);
     }
 
-    const numbersSix = verses.find(v => v.id === "mt/wlc/Num/6/24");
+    const numbersSix = idIndex.get("mt/wlc/Num/6/24");
     if (numbersSix) {
-        const verse = (tradition, n) => verses.find(v => v.id === tradition + "/Num/6/" + n);
+        const verse = (tradition, n) => idIndex.get(tradition + "/Num/6/" + n);
         const direct = (v, word) => v.layers.direct.tokens.filter(t => t.surface === word);
         const source = (v, token) => v.edges.filter(e => e.target_layer === "direct" && e.target_ids.includes(token.id)).flatMap(e => e.source_ids);
         const mtYou = direct(numbersSix, "you");
@@ -610,9 +613,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(verse("lxx/swete", 16).layers.direct.text, /before the Tyrian/);
     }
 
-    const numbersSeven = verses.find(v => v.id === "mt/wlc/Num/7/29");
+    const numbersSeven = idIndex.get("mt/wlc/Num/7/29");
     if (numbersSeven) {
-        const verse = (tradition, n) => verses.find(v => v.id === tradition + "/Num/7/" + n);
+        const verse = (tradition, n) => idIndex.get(tradition + "/Num/7/" + n);
         assert.match(numbersSeven.layers.direct.text, /two cattle, five rams, five he-goats/);
         assert.doesNotMatch(verse("lxx/swete", 29).layers.direct.text, /heifers|rams|he-goats/);
         assert.match(verse("lxx/swete", 41).layers.direct.text, /two heifers, five rams, five year-old ewe lambs/);
@@ -626,9 +629,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.equal(new Set(anchors.flat()).size, 3);
     }
 
-    const numbersEight = verses.find(v => v.id === "mt/wlc/Num/8/26");
+    const numbersEight = idIndex.get("mt/wlc/Num/8/26");
     if (numbersEight) {
-        const verse = (tradition, n) => verses.find(v => v.id === tradition + "/Num/8/" + n);
+        const verse = (tradition, n) => idIndex.get(tradition + "/Num/8/" + n);
         assert.match(numbersEight.layers.direct.text, /shall minister with his brothers/);
         assert.match(verse("lxx/swete", 26).layers.direct.text, /his brother shall serve/);
         assert.match(verse("mt/wlc", 19).layers.direct.text, /there shall not be a plague/);
@@ -639,9 +642,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(!greek.edges.some(e => e.target_layer === "direct" && e.target_ids.includes(levites.id) && e.source_ids.length));
     }
 
-    const numbersNine = verses.find(v => v.id === "mt/wlc/Num/9/3");
+    const numbersNine = idIndex.get("mt/wlc/Num/9/3");
     if (numbersNine) {
-        const verse = (tradition, n) => verses.find(v => v.id === tradition + "/Num/9/" + n);
+        const verse = (tradition, n) => idIndex.get(tradition + "/Num/9/" + n);
         assert.match(numbersNine.layers.direct.text, /this month, between the evenings/);
         assert.match(verse("lxx/swete", 3).layers.direct.text, /first month, toward evening/);
         assert.match(verse("mt/wlc", 22).layers.direct.text, /two days or a month or longer/);
@@ -653,9 +656,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(!greek.edges.some(e => e.target_layer === "direct" && e.target_ids.includes(lord.id) && e.source_ids.length));
     }
 
-    const numbersTen = verses.find(v => v.id === "mt/wlc/Num/10/6");
+    const numbersTen = idIndex.get("mt/wlc/Num/10/6");
     if (numbersTen) {
-        const verse = (tradition, n) => verses.find(v => v.id === tradition + "/Num/10/" + n);
+        const verse = (tradition, n) => idIndex.get(tradition + "/Num/10/" + n);
         assert.match(numbersTen.layers.direct.text, /encamped southward/);
         assert.match(verse("lxx/swete", 6).layers.direct.text, /beside the sea.*fourth signal.*toward the north/);
         assert.match(verse("mt/wlc", 31).layers.direct.text, /as eyes/);
@@ -668,9 +671,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    const numbersEleven = verses.find(v => v.id === "mt/wlc/Num/11/7");
+    const numbersEleven = idIndex.get("mt/wlc/Num/11/7");
     if (numbersEleven) {
-        const verse = (tradition, n) => verses.find(v => v.id === tradition + "/Num/11/" + n);
+        const verse = (tradition, n) => idIndex.get(tradition + "/Num/11/" + n);
         assert.match(numbersEleven.layers.direct.text, /bdellium/);
         assert.match(verse("lxx/swete", 7).layers.direct.text, /crystal/);
         assert.match(verse("mt/wlc", 16).layers.direct.text, /seventy men/);
@@ -685,19 +688,19 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.equal(new Set(hits.flat()).size, 2);
     }
 
-    const numbersTwelve = verses.find(v => v.id === "mt/wlc/Num/12/8");
+    const numbersTwelve = idIndex.get("mt/wlc/Num/12/8");
     if (numbersTwelve) {
-        const verse = (tradition, n) => verses.find(v => v.id === tradition + "/Num/12/" + n);
+        const verse = (tradition, n) => idIndex.get(tradition + "/Num/12/" + n);
         assert.match(numbersTwelve.layers.direct.text, /beholds the form of Yahweh/);
         assert.match(verse("lxx/swete", 8).layers.direct.text, /saw the glory of the Lord/);
         const travel = correspondence.find(row => row.mt.includes("mt/wlc/Num/12/16"));
         assert.deepEqual(travel.lxx, ["lxx/swete/Num/13/1"]);
-        assert.ok(!verses.some(row => row.id === "lxx/swete/Num/12/16"));
+        assert.ok(!idIndex.has("lxx/swete/Num/12/16"));
     }
 
-    const numbersThirteen = verses.find(v => v.id === "mt/wlc/Num/13/33");
+    const numbersThirteen = idIndex.get("mt/wlc/Num/13/33");
     if (numbersThirteen) {
-        const native = (tradition, n) => verses.find(v => v.id === tradition + "/Num/13/" + n);
+        const native = (tradition, n) => idIndex.get(tradition + "/Num/13/" + n);
         assert.match(numbersThirteen.layers.direct.text, /Nephilim.*sons of Anak/);
         assert.doesNotMatch(native("lxx/swete", 34).layers.direct.text, /sons of Anak/);
         assert.match(native("mt/wlc", 23).layers.direct.text, /figs/);
@@ -706,9 +709,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(correspondence.find(row => row.mt.includes(numbersThirteen.id)).lxx, ["lxx/swete/Num/13/34"]);
     }
 
-    const numbersFourteen = verses.find(v => v.id === "mt/wlc/Num/14/23");
+    const numbersFourteen = idIndex.get("mt/wlc/Num/14/23");
     if (numbersFourteen) {
-        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/14/" + ref);
+        const v = (edition, ref) => idIndex.get(edition + "/Num/14/" + ref);
         assert.doesNotMatch(numbersFourteen.layers.direct.text, /inexperienced young/);
         assert.match(v("lxx/swete", 23).layers.direct.text, /inexperienced young/);
         const span = correspondence.find(row => row.mt.includes("mt/wlc/Num/14/24"));
@@ -717,9 +720,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(v("lxx/swete", "24/p2").layers.direct.text, /dwell in the valley/);
     }
 
-    const numbersFifteen = verses.find(v => v.id === "mt/wlc/Num/15/10");
+    const numbersFifteen = idIndex.get("mt/wlc/Num/15/10");
     if (numbersFifteen) {
-        const v = (edition, n) => verses.find(row => row.id === edition + "/Num/15/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Num/15/" + n);
         assert.match(numbersFifteen.layers.direct.text, /half of a hin of wine/);
         assert.doesNotMatch(v("lxx/swete", 10).layers.direct.text, /wine|half/);
         assert.match(v("mt/wlc", 38).layers.direct.text, /blue cord on the tassel of the corner/);
@@ -727,9 +730,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(v("lxx/swete", 28).layers.direct.text, /forgiven/);
     }
 
-    const numbersSixteen = verses.find(v => v.id === "mt/wlc/Num/16/13");
+    const numbersSixteen = idIndex.get("mt/wlc/Num/16/13");
     if (numbersSixteen) {
-        const v = (edition, n) => verses.find(row => row.id === edition + "/Num/16/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Num/16/" + n);
         assert.match(numbersSixteen.layers.direct.text, /from a land flowing with milk and honey/);
         assert.match(v("lxx/swete", 13).layers.direct.text, /into a land flowing with milk and honey/);
         assert.match(v("mt/wlc", 30).layers.direct.text, /alive into Sheol/);
@@ -738,9 +741,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(v("lxx/swete", 26).layers.direct.text, /your wrongdoing/);
     }
 
-    const numbersSeventeen = verses.find(v => v.id === "mt/wlc/Num/17/23");
+    const numbersSeventeen = idIndex.get("mt/wlc/Num/17/23");
     if (numbersSeventeen) {
-        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/" + ref);
+        const v = (edition, ref) => idIndex.get(edition + "/Num/" + ref);
         assert.match(numbersSeventeen.layers.direct.text, /ripened almonds/);
         assert.match(v("lxx/swete", "17/8").layers.direct.text, /Moses and Aaron.*nuts/);
         assert.deepEqual(correspondence.find(row => row.mt.includes("mt/wlc/Num/17/1")).lxx, ["lxx/swete/Num/16/36"]);
@@ -752,9 +755,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    const numbersEighteen = verses.find(v => v.id === "mt/wlc/Num/18/1");
+    const numbersEighteen = idIndex.get("mt/wlc/Num/18/1");
     if (numbersEighteen) {
-        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/18/" + ref);
+        const v = (edition, ref) => idIndex.get(edition + "/Num/18/" + ref);
         assert.match(numbersEighteen.layers.direct.text, /bear the iniquity of the sanctuary/);
         assert.match(v("lxx/swete", "1").layers.direct.text, /receive the first portions of the holy things/);
         assert.match(v("mt/wlc", "16").layers.direct.text, /age of a month.*twenty gerahs/);
@@ -770,9 +773,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    const numbersNineteen = verses.find(v => v.id === "mt/wlc/Num/19/1");
+    const numbersNineteen = idIndex.get("mt/wlc/Num/19/1");
     if (numbersNineteen) {
-        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/19/" + ref);
+        const v = (edition, ref) => idIndex.get(edition + "/Num/19/" + ref);
         const marker = v("lxx/swete", "1");
         assert.equal(marker.source_text, "XIX");
         assert.equal(marker.source_tokens[0].kind, "punctuation");
@@ -786,9 +789,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    const numbersTwenty = verses.find(v => v.id === "mt/wlc/Num/20/1");
+    const numbersTwenty = idIndex.get("mt/wlc/Num/20/1");
     if (numbersTwenty) {
-        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/20/" + ref);
+        const v = (edition, ref) => idIndex.get(edition + "/Num/20/" + ref);
         assert.match(numbersTwenty.layers.direct.text, /Miriam died there/);
         assert.match(v("lxx/swete", "1").layers.direct.text, /Mariam died there/);
         const fused = v("lxx/swete", "3").source_tokens.find(token => token.surface === "ἐλοιὁ");
@@ -802,9 +805,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    const numbersTwentyOne = verses.find(v => v.id === "mt/wlc/Num/21/9");
+    const numbersTwentyOne = idIndex.get("mt/wlc/Num/21/9");
     if (numbersTwentyOne) {
-        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/21/" + ref);
+        const v = (edition, ref) => idIndex.get(edition + "/Num/21/" + ref);
         assert.match(numbersTwentyOne.layers.direct.text, /he lived/);
         assert.doesNotMatch(v("lxx/swete", "9").layers.direct.text, /he lived/);
         assert.match(v("mt/wlc", "21").layers.direct.text, /Israel sent messengers/);
@@ -817,9 +820,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    const numbersTwentyTwo = verses.find(v => v.id === "mt/wlc/Num/22/2");
+    const numbersTwentyTwo = idIndex.get("mt/wlc/Num/22/2");
     if (numbersTwentyTwo) {
-        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/22/" + ref);
+        const v = (edition, ref) => idIndex.get(edition + "/Num/22/" + ref);
         assert.deepEqual(correspondence.find(row => row.mt.includes(numbersTwentyTwo.id)).lxx,
             ["lxx/swete/Num/22/2", "lxx/swete/Num/22/3"]);
         assert.match(v("lxx/swete", "3").layers.direct.text, /^Amorite/);
@@ -832,9 +835,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    const numbersTwentyThree = verses.find(v => v.id === "mt/wlc/Num/23/1");
+    const numbersTwentyThree = idIndex.get("mt/wlc/Num/23/1");
     if (numbersTwentyThree) {
-        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/23/" + ref);
+        const v = (edition, ref) => idIndex.get(edition + "/Num/23/" + ref);
         assert.match(numbersTwentyThree.layers.direct.text, /seven bulls/);
         assert.match(v("lxx/swete", "1").layers.direct.text, /seven calves/);
         assert.match(v("mt/wlc", "22").layers.direct.text, /wild ox/);
@@ -846,9 +849,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    const numbersTwentyFour = verses.find(v => v.id === "mt/wlc/Num/24/7");
+    const numbersTwentyFour = idIndex.get("mt/wlc/Num/24/7");
     if (numbersTwentyFour) {
-        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/24/" + ref);
+        const v = (edition, ref) => idIndex.get(edition + "/Num/24/" + ref);
         assert.match(numbersTwentyFour.layers.direct.text, /Agag/);
         assert.match(v("lxx/swete", "7").layers.direct.text, /higher than Gog/);
         assert.match(v("mt/wlc", "17").layers.direct.text, /a scepter rises/);
@@ -861,9 +864,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    const numbersTwentyFive = verses.find(v => v.id === "mt/wlc/Num/25/6");
+    const numbersTwentyFive = idIndex.get("mt/wlc/Num/25/6");
     if (numbersTwentyFive) {
-        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/25/" + ref);
+        const v = (edition, ref) => idIndex.get(edition + "/Num/25/" + ref);
         assert.match(numbersTwentyFive.layers.direct.text, /the Midianite woman to his brothers/);
         assert.match(v("lxx/swete", "6").layers.direct.text, /his brother.*the Madianite woman/);
         assert.match(v("mt/wlc", "12").layers.direct.text, /my covenant of peace/);
@@ -876,9 +879,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    const numbersTwentySix = verses.find(v => v.id === "mt/wlc/Num/26/18");
+    const numbersTwentySix = idIndex.get("mt/wlc/Num/26/18");
     if (numbersTwentySix) {
-        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/26/" + ref);
+        const v = (edition, ref) => idIndex.get(edition + "/Num/26/" + ref);
         const mapped = (mt, gr) => assert.deepEqual(
             findMappingForMT(v("mt/wlc", mt).id).lxx,
             [v("lxx/swete", gr).id]);
@@ -896,9 +899,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    const numbersTwentySeven = verses.find(v => v.id === "mt/wlc/Num/27/5");
+    const numbersTwentySeven = idIndex.get("mt/wlc/Num/27/5");
     if (numbersTwentySeven) {
-        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/27/" + ref);
+        const v = (edition, ref) => idIndex.get(edition + "/Num/27/" + ref);
         assert.match(numbersTwentySeven.layers.direct.text, /their case/);
         assert(numbersTwentySeven.source_tokens.some(word => word.components.some(c => c.surface === "ן")));
         assert.match(v("mt/wlc", "9").layers.direct.text, /to his brothers/);
@@ -908,9 +911,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(v("lxx/swete", "22").layers.direct.text, /laid his hands upon him/);
     }
 
-    const numbersTwentyEight = verses.find(v => v.id === "mt/wlc/Num/28/4");
+    const numbersTwentyEight = idIndex.get("mt/wlc/Num/28/4");
     if (numbersTwentyEight) {
-        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/28/" + ref);
+        const v = (edition, ref) => idIndex.get(edition + "/Num/28/" + ref);
         assert.match(numbersTwentyEight.layers.direct.text, /between the evenings/);
         assert.match(v("lxx/swete", "4").layers.direct.text, /toward evening/);
         assert.match(v("mt/wlc", "11").layers.direct.text, /beginnings of your months/);
@@ -920,9 +923,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(v("mt/wlc", "5").layers.direct.text, /of of/);
     }
 
-    const numbersTwentyNine = verses.find(v => v.id === "mt/wlc/Num/29/12");
+    const numbersTwentyNine = idIndex.get("mt/wlc/Num/29/12");
     if (numbersTwentyNine) {
-        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/29/" + ref);
+        const v = (edition, ref) => idIndex.get(edition + "/Num/29/" + ref);
         assert.match(numbersTwentyNine.layers.direct.text, /a feast to Yahweh/);
         assert.match(v("lxx/swete", "12").layers.direct.text, /a feast of Tyre/);
         assert.match(v("mt/wlc", "7").layers.direct.text, /this seventh month/);
@@ -935,9 +938,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
             e.source_ids.length === 0 && e.target_ids.includes(lambs.id)));
     }
 
-    const numbersThirty = verses.find(v => v.id === "mt/wlc/Num/30/16");
+    const numbersThirty = idIndex.get("mt/wlc/Num/30/16");
     if (numbersThirty) {
-        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/30/" + ref);
+        const v = (edition, ref) => idIndex.get(edition + "/Num/30/" + ref);
         assert.match(numbersThirty.layers.direct.text, /bear her iniquity/);
         assert.match(v("lxx/swete", "16").layers.direct.text, /bear his sin/);
         assert.match(v("mt/wlc", "6").layers.direct.text, /Yahweh will forgive her/);
@@ -948,9 +951,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(final.lxx, ["lxx/swete/Num/30/16"]);
     }
 
-    const numbersThirtyOne = verses.find(v => v.id === "mt/wlc/Num/31/36");
+    const numbersThirtyOne = idIndex.get("mt/wlc/Num/31/36");
     if (numbersThirtyOne) {
-        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/31/" + ref);
+        const v = (edition, ref) => idIndex.get(edition + "/Num/31/" + ref);
         assert.match(numbersThirtyOne.layers.direct.text, /seven thousand/);
         assert.match(v("lxx/swete", "36").layers.direct.text, /five thousand/);
         assert.doesNotMatch(v("lxx/swete", "36").layers.direct.text, /seven thousand/);
@@ -963,9 +966,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(Object.values(marker.layers).map(layer => layer.text), ["", "", ""]);
     }
 
-    const numbersThirtyTwo = verses.find(v => v.id === "mt/wlc/Num/32/23");
+    const numbersThirtyTwo = idIndex.get("mt/wlc/Num/32/23");
     if (numbersThirtyTwo) {
-        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/32/" + ref);
+        const v = (edition, ref) => idIndex.get(edition + "/Num/32/" + ref);
         assert.match(numbersThirtyTwo.layers.direct.text, /your sin will find you out/);
         assert.match(v("lxx/swete", "23").layers.direct.text, /when the evils overtake you/);
         assert.match(v("mt/wlc", "1").layers.direct.text, /sons of Reuben/);
@@ -978,9 +981,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(v("lxx/swete", "32").layers.direct.text, /before Tyre/);
     }
 
-    const numbersThirtyThree = verses.find(v => v.id === "mt/wlc/Num/33/9");
+    const numbersThirtyThree = idIndex.get("mt/wlc/Num/33/9");
     if (numbersThirtyThree) {
-        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/33/" + ref);
+        const v = (edition, ref) => idIndex.get(edition + "/Num/33/" + ref);
         assert.match(numbersThirtyThree.layers.direct.text, /twelve springs/);
         assert.match(v("lxx/swete", "9").layers.direct.text, /seventy-two springs/);
         assert.match(v("mt/wlc", "36").layers.direct.text, /wilderness of Zin/);
@@ -989,9 +992,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(v("lxx/swete", "56").layers.direct.text, /to you/);
     }
 
-    const numbersThirtyFour = verses.find(v => v.id === "mt/wlc/Num/34/4");
+    const numbersThirtyFour = idIndex.get("mt/wlc/Num/34/4");
     if (numbersThirtyFour) {
-        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/34/" + ref);
+        const v = (edition, ref) => idIndex.get(edition + "/Num/34/" + ref);
         assert.match(numbersThirtyFour.layers.direct.text, /through Zin/);
         assert.match(v("lxx/swete", "4").layers.direct.text, /through Ennak/);
         assert.match(v("mt/wlc", "7").layers.direct.text, /Mount Hor/);
@@ -1001,9 +1004,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(fused.components.map(c => c.surface), ["κατακληρονο", "ὑμῖν"]);
     }
 
-    const numbersThirtyFive = verses.find(v => v.id === "mt/wlc/Num/35/4");
+    const numbersThirtyFive = idIndex.get("mt/wlc/Num/35/4");
     if (numbersThirtyFive) {
-        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/35/" + ref);
+        const v = (edition, ref) => idIndex.get(edition + "/Num/35/" + ref);
         assert.match(numbersThirtyFive.layers.direct.text, /a thousand cubits/);
         assert.match(v("lxx/swete", "4").layers.direct.text, /two thousand cubits/);
         assert.match(v("mt/wlc", "32").layers.direct.text, /death of the priest/);
@@ -1012,9 +1015,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(border.lxx, ["lxx/swete/Num/35/10", "lxx/swete/Num/35/11"]);
     }
 
-    const numbersThirtySix = verses.find(v => v.id === "mt/wlc/Num/36/1");
+    const numbersThirtySix = idIndex.get("mt/wlc/Num/36/1");
     if (numbersThirtySix) {
-        const v = (edition, ref) => verses.find(row => row.id === edition + "/Num/36/" + ref);
+        const v = (edition, ref) => idIndex.get(edition + "/Num/36/" + ref);
         assert.match(numbersThirtySix.layers.direct.text, /before Moses/);
         assert.match(v("lxx/swete", "1").layers.direct.text, /before Eleazar/);
         assert.match(v("mt/wlc", "4").layers.direct.text, /jubilee/);
@@ -1023,9 +1026,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(v("lxx/swete", "11").layers.direct.text, /Thersa.*Maala/);
     }
 
-    const deuteronomyOne = verses.find(v => v.id === "mt/wlc/Deut/1/1");
+    const deuteronomyOne = idIndex.get("mt/wlc/Deut/1/1");
     if (deuteronomyOne) {
-        const v = (edition, ref) => verses.find(row => row.id === edition + "/Deut/1/" + ref);
+        const v = (edition, ref) => idIndex.get(edition + "/Deut/1/" + ref);
         assert.match(deuteronomyOne.layers.direct.text, /Arabah opposite Suph/);
         assert.match(v("lxx/swete", "1").layers.direct.text, /west near the Red Sea/);
         assert.equal(v("lxx/swete", "1").source_tokens[0].surface, "OYTOI");
@@ -1039,9 +1042,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(og.components.map(c => c.surface), ["καὶ", "Ὢγ"]);
     }
 
-    const deuteronomyTwo = verses.find(v => v.id === "mt/wlc/Deut/2/9");
+    const deuteronomyTwo = idIndex.get("mt/wlc/Deut/2/9");
     if (deuteronomyTwo) {
-        const v = (edition, ref) => verses.find(row => row.id === edition + "/Deut/2/" + ref);
+        const v = (edition, ref) => idIndex.get(edition + "/Deut/2/" + ref);
         assert.match(deuteronomyTwo.layers.direct.text, /given Ar/);
         assert.match(v("lxx/swete", "9").layers.direct.text, /given Seeir/);
         assert.match(v("mt/wlc", "23").layers.direct.text, /Caphtorites/);
@@ -1050,9 +1053,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(v("lxx/swete", "33").layers.direct.text, /he struck him and his sons/);
     }
 
-    const deuteronomyThree = verses.find(v => v.id === "mt/wlc/Deut/3/1");
+    const deuteronomyThree = idIndex.get("mt/wlc/Deut/3/1");
     if (deuteronomyThree) {
-        const v = (edition, ref) => verses.find(row => row.id === edition + "/Deut/3/" + ref);
+        const v = (edition, ref) => idIndex.get(edition + "/Deut/3/" + ref);
         assert.match(deuteronomyThree.layers.direct.text, /Og, the king of Bashan/);
         assert.match(v("lxx/swete", "1").layers.direct.text, /Gog, the king of Basan/);
         assert.match(v("mt/wlc", "25").layers.direct.text, /and Lebanon/);
@@ -1065,9 +1068,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    const deutFour = verses.find(v => v.id === "mt/wlc/Deut/4/1");
+    const deutFour = idIndex.get("mt/wlc/Deut/4/1");
     if (deutFour) {
-        const v = (book, n) => verses.find(x => x.id === book + "/Deut/4/" + n);
+        const v = (book, n) => idIndex.get(book + "/Deut/4/" + n);
         assert.doesNotMatch(deutFour.layers.direct.text, /multiplied/);
         assert.match(v("lxx/swete", 1).layers.direct.text, /be multiplied.*fathers…$/);
         const verb = v("lxx/swete", 22).source_tokens.find(t => t.surface === "διαβαίτὸν");
@@ -1082,9 +1085,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(v("mt/wlc", 34).layers.direct.text, /great terrors/);
     }
 
-    const deutFive = verses.find(v => v.id === "mt/wlc/Deut/5/17");
+    const deutFive = idIndex.get("mt/wlc/Deut/5/17");
     if (deutFive) {
-        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/5/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Deut/5/" + n);
         assert.match(deutFive.layers.direct.text, /murder/);
         assert.match(v("lxx/swete", 17).layers.direct.text, /adultery/);
         assert.match(v("mt/wlc", 18).layers.direct.text, /adultery/);
@@ -1098,9 +1101,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(v("mt/wlc", 14).layers.direct.text, /in six days/);
     }
 
-    const deutSix = verses.find(v => v.id === "mt/wlc/Deut/6/4");
+    const deutSix = idIndex.get("mt/wlc/Deut/6/4");
     if (deutSix) {
-        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/6/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Deut/6/" + n);
         const tokens = deutSix.source_tokens.map(t => t.surface);
         assert.match(tokens[0], /ע$/);
         assert.match(tokens.at(-2), /ד$/);
@@ -1116,9 +1119,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(v("lxx/swete", 25).layers.direct.text, /VII/);
     }
 
-    const deutSeven = verses.find(v => v.id === "mt/wlc/Deut/7/1");
+    const deutSeven = idIndex.get("mt/wlc/Deut/7/1");
     if (deutSeven) {
-        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/7/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Deut/7/" + n);
         const start = v("lxx/swete", 1);
         assert.deepEqual(start.source_tokens[0].components.map(c => c.surface), ["VII", "ἐκεῖ"]);
         assert.doesNotMatch(start.layers.direct.text, /VII/);
@@ -1132,9 +1135,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(v("lxx/swete", 23).layers.direct.text, /with a great destruction/);
     }
 
-    const deutEight = verses.find(v => v.id === "mt/wlc/Deut/8/1");
+    const deutEight = idIndex.get("mt/wlc/Deut/8/1");
     if (deutEight) {
-        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/8/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Deut/8/" + n);
         const fused = v("lxx/swete", 1).source_tokens.find(t => t.surface === "κληρονοτὴν");
         assert.deepEqual(fused.components.map(c => c.surface), ["κληρονο", "τὴν"]);
         assert.match(v("mt/wlc", 2).layers.direct.text, /forty years/);
@@ -1147,9 +1150,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(v("lxx/swete", 19).layers.direct.text, /bow down/);
     }
 
-    const deutNine = verses.find(v => v.id === "mt/wlc/Deut/9/4");
+    const deutNine = idIndex.get("mt/wlc/Deut/9/4");
     if (deutNine) {
-        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/9/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Deut/9/" + n);
         assert.match(deutNine.layers.direct.text, /wickedness/);
         assert.doesNotMatch(v("lxx/swete", 4).layers.direct.text, /wickedness/);
         assert.match(v("lxx/swete", 5).layers.direct.text, /his covenant/);
@@ -1163,9 +1166,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(v("lxx/swete", 28).layers.direct.text, /those who live in the land/);
     }
 
-    const deutTen = verses.find(v => v.id === "mt/wlc/Deut/10/2");
+    const deutTen = idIndex.get("mt/wlc/Deut/10/2");
     if (deutTen) {
-        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/10/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Deut/10/" + n);
         assert.match(deutTen.layers.direct.text, /I will write/);
         assert.match(v("lxx/swete", 2).layers.direct.text, /you shall write/);
         assert.match(v("mt/wlc", 3).layers.direct.text, /ark of acacia wood/);
@@ -1177,9 +1180,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(v("lxx/swete", 18).layers.direct.text, /justice for a resident alien/);
     }
 
-    const deutEleven = verses.find(v => v.id === "mt/wlc/Deut/11/14");
+    const deutEleven = idIndex.get("mt/wlc/Deut/11/14");
     if (deutEleven) {
-        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/11/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Deut/11/" + n);
         assert.match(deutEleven.layers.direct.text, /I will give/);
         assert.match(v("lxx/swete", 14).layers.direct.text, /he will give/);
         assert.match(v("mt/wlc", 4).layers.direct.text, /sea of Reeds/);
@@ -1193,9 +1196,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(v("lxx/swete", 30).layers.direct.text, /high oak/);
     }
 
-    const deutTwelve = verses.find(v => v.id === "mt/wlc/Deut/12/5");
+    const deutTwelve = idIndex.get("mt/wlc/Deut/12/5");
     if (deutTwelve) {
-        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/12/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Deut/12/" + n);
         assert.match(deutTwelve.layers.direct.text, /all your tribes/);
         assert.match(v("lxx/swete", 5).layers.direct.text, /one of your cities/);
         assert.match(v("mt/wlc", 6).layers.direct.text, /freewill offerings/);
@@ -1206,12 +1209,12 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(v("lxx/swete", 27).layers.direct.text, /blood|altar/);
     }
 
-    const deutThirteen = verses.find(v => v.id === "mt/wlc/Deut/13/1");
+    const deutThirteen = idIndex.get("mt/wlc/Deut/13/1");
     if (deutThirteen) {
-        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/13/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Deut/13/" + n);
         const mapping = correspondence.find(x => x.mt.includes(deutThirteen.id));
         assert.deepEqual(mapping.lxx, ["lxx/swete/Deut/12/32"]);
-        const end = verses.find(x => x.id === "lxx/swete/Deut/12/32");
+        const end = idIndex.get("lxx/swete/Deut/12/32");
         assert.match(end.layers.direct.text, /not add.*nor take away/);
         assert.match(v("lxx/swete", 1).layers.direct.text, /a prophet/);
         assert.match(v("lxx/swete", 9).layers.direct.text, /surely report/);
@@ -1220,9 +1223,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(v("lxx/swete", 15).layers.direct.text, /livestock/);
     }
 
-    const deutFourteen = verses.find(v => v.id === "mt/wlc/Deut/14/1");
+    const deutFourteen = idIndex.get("mt/wlc/Deut/14/1");
     if (deutFourteen) {
-        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/14/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Deut/14/" + n);
         assert.match(deutFourteen.layers.direct.text, /not cut yourselves/);
         assert.doesNotMatch(v("lxx/swete", 1).layers.direct.text, /cut yourselves/);
         const birds = correspondence.find(x => x.mt.includes("mt/wlc/Deut/14/14"));
@@ -1238,9 +1241,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(carcass.source_tokens.find(t => t.surface === "φάἢ").components.map(c => c.surface), ["φά", "ἢ"]);
     }
 
-    const deutFifteen = verses.find(v => v.id === "mt/wlc/Deut/15/1");
+    const deutFifteen = idIndex.get("mt/wlc/Deut/15/1");
     if (deutFifteen) {
-        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/15/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Deut/15/" + n);
         assert.match(deutFifteen.layers.direct.text, /seven years.*a release/);
         assert.match(v("mt/wlc", 7).layers.direct.text, /not harden your heart/);
         assert.match(v("lxx/swete", 7).layers.direct.text, /not withhold your heart/);
@@ -1252,9 +1255,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(v("lxx/swete", 18).layers.direct.text, /annual wage/);
     }
 
-    const deutSixteen = verses.find(v => v.id === "mt/wlc/Deut/16/1");
+    const deutSixteen = idIndex.get("mt/wlc/Deut/16/1");
     if (deutSixteen) {
-        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/16/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Deut/16/" + n);
         assert.match(deutSixteen.layers.direct.text, /month of Abib/);
         assert.match(v("lxx/swete", 1).layers.direct.text, /month of the new crops/);
         assert.match(v("lxx/swete", 7).layers.direct.text, /boil.*roast/);
@@ -1265,9 +1268,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(span.lxx, ["lxx/swete/Deut/16/21"]);
     }
 
-    const deutSeventeen = verses.find(v => v.id === "mt/wlc/Deut/17/1");
+    const deutSeventeen = idIndex.get("mt/wlc/Deut/17/1");
     if (deutSeventeen) {
-        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/17/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Deut/17/" + n);
         assert.match(deutSeventeen.layers.direct.text, /an ox or a sheep/);
         assert.match(v("lxx/swete", 1).layers.direct.text, /a calf or a sheep/);
         assert.match(v("mt/wlc", 9).layers.direct.text, /Levitical priests/);
@@ -1281,9 +1284,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(v("lxx/swete", 18).layers.direct.text, /this second law/);
     }
 
-    const deutEighteen = verses.find(v => v.id === "mt/wlc/Deut/18/1");
+    const deutEighteen = idIndex.get("mt/wlc/Deut/18/1");
     if (deutEighteen) {
-        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/18/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Deut/18/" + n);
         assert.match(deutEighteen.layers.direct.text, /fire offerings of Yahweh/);
         assert.match(v("lxx/swete", 1).layers.direct.text, /offerings of the Lord, their allotment/);
         assert.match(v("lxx/swete", 5).layers.direct.text, /to bless in his name/);
@@ -1297,9 +1300,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(heading.edges, []);
     }
 
-    const deutNineteen = verses.find(v => v.id === "mt/wlc/Deut/19/1");
+    const deutNineteen = idIndex.get("mt/wlc/Deut/19/1");
     if (deutNineteen) {
-        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/19/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Deut/19/" + n);
         const opening = v("lxx/swete", 1);
         assert.deepEqual(opening.source_tokens.slice(0, 2).map(t => [t.surface, t.language]),
             [["XIX", null], ["τὴν", "grc"]]);
@@ -1312,9 +1315,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(v("lxx/swete", 17).layers.direct.text, /shall know before the Lord/);
     }
 
-    const deutTwenty = verses.find(v => v.id === "mt/wlc/Deut/20/1");
+    const deutTwenty = idIndex.get("mt/wlc/Deut/20/1");
     if (deutTwenty) {
-        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/20/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Deut/20/" + n);
         assert.match(deutTwenty.layers.direct.text, /horses and chariots/);
         assert.match(v("lxx/swete", 1).layers.direct.text, /horses and riders/);
         const span = correspondence.find(x => x.mt.includes("mt/wlc/Deut/20/3"));
@@ -1330,9 +1333,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(v("lxx/swete", 14).layers.direct.text, /livestock/);
     }
 
-    const deutTwentyOne = verses.find(v => v.id === "mt/wlc/Deut/21/1");
+    const deutTwentyOne = idIndex.get("mt/wlc/Deut/21/1");
     if (deutTwentyOne) {
-        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/21/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Deut/21/" + n);
         assert.match(deutTwentyOne.layers.direct.text, /one slain/);
         assert.match(v("lxx/swete", 1).layers.direct.text, /a wounded man/);
         assert.ok(v("mt/wlc", 7).source_tokens.some(t => t.surface === "שפכה"));
@@ -1345,9 +1348,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(v("lxx/swete", 21).layers.direct.text, /cursed by God/);
     }
 
-    const deutTwentyTwo = verses.find(v => v.id === "mt/wlc/Deut/22/1");
+    const deutTwentyTwo = idIndex.get("mt/wlc/Deut/22/1");
     if (deutTwentyTwo) {
-        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/22/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Deut/22/" + n);
         assert.match(deutTwentyTwo.layers.direct.text, /ox of your brother/);
         assert.match(v("lxx/swete", 1).layers.direct.text, /calf of your brother/);
         assert.match(v("mt/wlc", 3).layers.direct.text, /his garment/);
@@ -1363,9 +1366,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         if (extra) assert.ok(extra.mt.includes("mt/wlc/Deut/23/1"));
     }
 
-    const deutTwentyThree = verses.find(v => v.id === "mt/wlc/Deut/23/1");
+    const deutTwentyThree = idIndex.get("mt/wlc/Deut/23/1");
     if (deutTwentyThree) {
-        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/23/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Deut/23/" + n);
         const anchor = n => correspondence.find(x => x.mt.includes("mt/wlc/Deut/23/" + n));
         assert.deepEqual(anchor(1).lxx, ["lxx/swete/Deut/22/30"]);
         assert.deepEqual(anchor(3).mt, ["mt/wlc/Deut/23/2", "mt/wlc/Deut/23/3"]);
@@ -1379,9 +1382,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(v("lxx/swete", 25).layers.direct.text, /grapes/);
     }
 
-    const deutTwentyFour = verses.find(v => v.id === "mt/wlc/Deut/24/1");
+    const deutTwentyFour = idIndex.get("mt/wlc/Deut/24/1");
     if (deutTwentyFour) {
-        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/24/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Deut/24/" + n);
         assert.match(deutTwentyFour.layers.direct.text, /marries her/);
         assert.match(v("lxx/swete", 1).layers.direct.text, /lives with her/);
         assert.match(v("mt/wlc", 7).layers.direct.text, /sells him/);
@@ -1395,9 +1398,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(v("lxx/swete", 20).layers.direct.text, /remember.*household slave/);
     }
 
-    const deutTwentyFive = verses.find(v => v.id === "mt/wlc/Deut/25/1");
+    const deutTwentyFive = idIndex.get("mt/wlc/Deut/25/1");
     if (deutTwentyFive) {
-        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/25/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Deut/25/" + n);
         assert.match(v("mt/wlc", 6).layers.direct.text, /the firstborn/);
         assert.match(v("lxx/swete", 6).layers.direct.text, /the child/);
         const weight = correspondence.find(x => x.mt.includes("mt/wlc/Deut/25/16"));
@@ -1411,9 +1414,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(!v("lxx/swete", 19));
     }
 
-    const deutTwentySix = verses.find(v => v.id === "mt/wlc/Deut/26/1");
+    const deutTwentySix = idIndex.get("mt/wlc/Deut/26/1");
     if (deutTwentySix) {
-        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/26/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Deut/26/" + n);
         assert.match(v("mt/wlc", 2).layers.direct.text, /make his name dwell/);
         assert.match(v("lxx/swete", 2).layers.direct.text, /his name to be invoked/);
         assert.match(v("mt/wlc", 5).layers.direct.text, /a perishing Aramean/);
@@ -1425,9 +1428,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(v("lxx/swete", 17).layers.direct.text, /You chose God/);
     }
 
-    const deutTwentySeven = verses.find(v => v.id === "mt/wlc/Deut/27/1");
+    const deutTwentySeven = idIndex.get("mt/wlc/Deut/27/1");
     if (deutTwentySeven) {
-        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/27/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Deut/27/" + n);
         assert.match(v("mt/wlc", 4).layers.direct.text, /mount Ebal/);
         assert.match(v("lxx/swete", 4).layers.direct.text, /mount Gaibal/);
         assert.match(v("lxx/swete", 7).layers.direct.text, /you shall be filled/);
@@ -1438,9 +1441,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.equal([...v("lxx/swete", 23).layers.direct.text.matchAll(/So be it/g)].length, 2);
     }
 
-    const deutTwentyEight = verses.find(v => v.id === "mt/wlc/Deut/28/1");
+    const deutTwentyEight = idIndex.get("mt/wlc/Deut/28/1");
     if (deutTwentyEight) {
-        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/28/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Deut/28/" + n);
         assert.match(v("mt/wlc", 5).layers.direct.text, /basket and your kneading bowl/);
         assert.match(v("lxx/swete", 5).layers.direct.text, /storehouses and your reserves/);
         assert.match(v("mt/wlc", 19).layers.direct.text, /come in.*go out/);
@@ -1451,13 +1454,13 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(v("lxx/swete", 55).layers.direct.text, /^so as to give/);
         const boundary = correspondence.find(x => x.mt.includes("mt/wlc/Deut/28/69"));
         assert.deepEqual(boundary.lxx, ["lxx/swete/Deut/29/1"]);
-        assert.match(verses.find(x => x.id === "lxx/swete/Deut/29/1").layers.direct.text, /words of the covenant/);
+        assert.match(idIndex.get("lxx/swete/Deut/29/1").layers.direct.text, /words of the covenant/);
     }
 
 
-    const deutTwentyNine = verses.find(v => v.id === "mt/wlc/Deut/29/1");
+    const deutTwentyNine = idIndex.get("mt/wlc/Deut/29/1");
     if (deutTwentyNine) {
-        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/29/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Deut/29/" + n);
         const pair = n => correspondence.find(x => x.mt.includes("mt/wlc/Deut/29/" + n)).lxx;
         assert.deepEqual(pair(1), ["lxx/swete/Deut/29/2"]);
         assert.deepEqual(pair(28), ["lxx/swete/Deut/29/29"]);
@@ -1472,9 +1475,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    const deutThirty = verses.find(v => v.id === "mt/wlc/Deut/30/1");
+    const deutThirty = idIndex.get("mt/wlc/Deut/30/1");
     if (deutThirty) {
-        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/30/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Deut/30/" + n);
         assert.match(v("mt/wlc", 3).layers.direct.text, /restore your fortunes/);
         assert.match(v("lxx/swete", 3).layers.direct.text, /heal your sins and you/);
         assert.match(v("mt/wlc", 6).layers.direct.text, /circumcise your heart/);
@@ -1500,9 +1503,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    const deutThirtyOne = verses.find(v => v.id === "mt/wlc/Deut/31/1");
+    const deutThirtyOne = idIndex.get("mt/wlc/Deut/31/1");
     if (deutThirtyOne) {
-        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/31/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Deut/31/" + n);
         const pair = n => correspondence.find(x => x.mt.includes("mt/wlc/Deut/31/" + n));
         assert.match(v("mt/wlc", 1).layers.direct.text, /went and spoke/);
         assert.match(v("lxx/swete", 1).layers.direct.text, /finished speaking/);
@@ -1526,9 +1529,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    const deutThirtyTwo = verses.find(v => v.id === "mt/wlc/Deut/32/1");
+    const deutThirtyTwo = idIndex.get("mt/wlc/Deut/32/1");
     if (deutThirtyTwo) {
-        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/32/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Deut/32/" + n);
         const t = (edition, n) => v(edition, n).layers.direct.text;
         assert.match(t("mt/wlc", 1), /O heavens/);
         assert.doesNotMatch(t("lxx/swete", 1), /heavens|XXXII/);
@@ -1548,9 +1551,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    const deutThirtyThree = verses.find(v => v.id === "mt/wlc/Deut/33/1");
+    const deutThirtyThree = idIndex.get("mt/wlc/Deut/33/1");
     if (deutThirtyThree) {
-        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/33/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Deut/33/" + n);
         const t = (edition, n) => v(edition, n).layers.direct.text;
         assert.match(t("mt/wlc", 2), /fiery law/);
         assert.match(t("lxx/swete", 2), /were angels/);
@@ -1570,9 +1573,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    const deutThirtyFour = verses.find(v => v.id === "mt/wlc/Deut/34/1");
+    const deutThirtyFour = idIndex.get("mt/wlc/Deut/34/1");
     if (deutThirtyFour) {
-        const v = (edition, n) => verses.find(x => x.id === edition + "/Deut/34/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Deut/34/" + n);
         const t = (edition, n) => v(edition, n).layers.direct.text;
         assert.match(t("mt/wlc", 2), /Naphtali.*western sea/);
         assert.doesNotMatch(t("lxx/swete", 2), /Naphtali/);
@@ -1594,9 +1597,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    const joshOne = verses.find(v => v.id === "mt/wlc/Josh/1/1");
+    const joshOne = idIndex.get("mt/wlc/Josh/1/1");
     if (joshOne) {
-        const v = (edition, n) => verses.find(x => x.id === edition + "/Josh/1/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Josh/1/" + n);
         const t = (edition, n) => v(edition, n).layers.direct.text;
         assert.match(t("mt/wlc", 1), /servant of Yahweh/);
         assert.doesNotMatch(t("lxx/swete", 1), /servant of the Lord/);
@@ -1618,9 +1621,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    const joshTwo = verses.find(v => v.id === "mt/wlc/Josh/2/1");
+    const joshTwo = idIndex.get("mt/wlc/Josh/2/1");
     if (joshTwo) {
-        const v = (edition, n) => verses.find(x => x.id === edition + "/Josh/2/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Josh/2/" + n);
         const t = (edition, n) => v(edition, n).layers.direct.text;
         assert.match(t("mt/wlc", 1), /secretly.*Shittim/);
         assert.doesNotMatch(t("lxx/swete", 1), /secretly/);
@@ -1640,9 +1643,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    const joshThree = verses.find(v => v.id === "mt/wlc/Josh/3/1");
+    const joshThree = idIndex.get("mt/wlc/Josh/3/1");
     if (joshThree) {
-        const v = (edition, n) => verses.find(x => x.id === edition + "/Josh/3/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Josh/3/" + n);
         const t = (edition, n) => v(edition, n).layers.direct.text;
         assert.match(t("mt/wlc", 3), /your God.*priests the Levites/);
         assert.match(t("lxx/swete", 3), /our God.*our priests and the Levites/);
@@ -1663,9 +1666,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    const joshFour = verses.find(v => v.id === "mt/wlc/Josh/4/1");
+    const joshFour = idIndex.get("mt/wlc/Josh/4/1");
     if (joshFour) {
-        const v = (edition, n) => verses.find(x => x.id === edition + "/Josh/4/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Josh/4/" + n);
         const t = (edition, n) => v(edition, n).layers.direct.text;
         const beginning = v("lxx/swete", 1);
         assert.equal(beginning.source_tokens[0].surface, "IV");
@@ -1687,9 +1690,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    const joshFive = verses.find(v => v.id === "mt/wlc/Josh/5/1");
+    const joshFive = idIndex.get("mt/wlc/Josh/5/1");
     if (joshFive) {
-        const v = (edition, n) => verses.find(x => x.id === edition + "/Josh/5/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Josh/5/" + n);
         const t = (edition, n) => v(edition, n).layers.direct.text;
         assert.match(t("mt/wlc", 1), /Canaanites.*until we crossed/);
         assert.match(t("lxx/swete", 1), /Phoinike.*as they crossed/);
@@ -1710,9 +1713,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    const joshSix = verses.find(v => v.id === "mt/wlc/Josh/6/1");
+    const joshSix = idIndex.get("mt/wlc/Josh/6/1");
     if (joshSix) {
-        const v = (edition, n) => verses.find(x => x.id === edition + "/Josh/6/" + n);
+        const v = (edition, n) => idIndex.get(edition + "/Josh/6/" + n);
         const t = (edition, n) => v(edition, n).layers.direct.text;
         assert.equal(v("lxx/swete", 1).source_tokens[0].surface, "VI");
         assert.deepEqual(v("lxx/swete", 1).source_tokens[0].components, []);
@@ -1731,8 +1734,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(t("lxx/swete", 26), /Ozan from Baithel/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Josh/7/1")) {
-        const v = (edition, n) => verses.find(x => x.id === edition + "/Josh/7/" + n);
+    if (idIndex.has("mt/wlc/Josh/7/1")) {
+        const v = (edition, n) => idIndex.get(edition + "/Josh/7/" + n);
         for (const ns of [[2, 3], [16, 17, 18]]) {
             const m = correspondence.find(x => x.mt.includes("mt/wlc/Josh/7/" + ns[0]));
             assert.deepEqual(m.mt, ns.map(n => "mt/wlc/Josh/7/" + n));
@@ -1746,8 +1749,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.equal(highlight(end, end.layers.direct.tokens.find(x => x.surface === "raised").id).size, 0);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Josh/8/1")) {
-        const r = (e,c,n) => verses.find(x => x.id === e + "/Josh/" + c + "/" + n);
+    if (idIndex.has("mt/wlc/Josh/8/1")) {
+        const r = (e,c,n) => idIndex.get(e + "/Josh/" + c + "/" + n);
         for (let n = 30; n <= 35; n++) {
             const m = correspondence.find(x => x.mt.includes("mt/wlc/Josh/8/" + n));
             assert.deepEqual(m.lxx, ["lxx/swete/Josh/9/" + (n-27)]);
@@ -1765,8 +1768,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",8,29).layers.direct.text, /pit/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Josh/9/1")) {
-        const r = (e,n) => verses.find(x => x.id === e + "/Josh/9/" + n);
+    if (idIndex.has("mt/wlc/Josh/9/1")) {
+        const r = (e,n) => idIndex.get(e + "/Josh/9/" + n);
         for (let n = 1; n <= 27; n++) {
             const m = correspondence.find(x => x.mt.includes("mt/wlc/Josh/9/" + n));
             assert.deepEqual(m.lxx, ["lxx/swete/Josh/9/" + (n < 3 ? n : n+6)]);
@@ -1778,8 +1781,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",33).layers.direct.text, /inhabitants of Gabaon/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Josh/10/1")) {
-        const r = (e,n) => verses.find(x => x.id === e + "/Josh/10/" + n);
+    if (idIndex.has("mt/wlc/Josh/10/1")) {
+        const r = (e,n) => idIndex.get(e + "/Josh/10/" + n);
         const m = n => correspondence.find(x => x.mt.includes("mt/wlc/Josh/10/" + n));
         assert.deepEqual(m(14).mt, ["mt/wlc/Josh/10/14","mt/wlc/Josh/10/15"]);
         assert.deepEqual(m(14).lxx, ["lxx/swete/Josh/10/14","lxx/swete/Josh/10/15"]);
@@ -1792,8 +1795,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",33).layers.direct.text, /Ailam.*Gaza/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Josh/11/1")) {
-        const r = (e,n) => verses.find(x => x.id === e + "/Josh/11/" + n);
+    if (idIndex.has("mt/wlc/Josh/11/1")) {
+        const r = (e,n) => idIndex.get(e + "/Josh/11/" + n);
         const m = correspondence.find(x => x.mt.includes("mt/wlc/Josh/11/16"));
         assert.deepEqual(m.mt, ["mt/wlc/Josh/11/16","mt/wlc/Josh/11/17"]);
         assert.deepEqual(m.lxx, ["lxx/swete/Josh/11/16","lxx/swete/Josh/11/17"]);
@@ -1805,8 +1808,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(r("lxx/swete",22).layers.direct.text, /Gath/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Josh/12/1")) {
-        const r = (e,n) => verses.find(x => x.id === e + "/Josh/12/" + n);
+    if (idIndex.has("mt/wlc/Josh/12/1")) {
+        const r = (e,n) => idIndex.get(e + "/Josh/12/" + n);
         const m = correspondence.find(x => x.mt.includes("mt/wlc/Josh/12/20"));
         assert.deepEqual(m.mt, ["mt/wlc/Josh/12/20","mt/wlc/Josh/12/21"]);
         assert.deepEqual(m.lxx, ["lxx/swete/Josh/12/20","lxx/swete/Josh/12/21"]);
@@ -1817,8 +1820,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",21).layers.direct.text, /Azeiph/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Josh/13/1")) {
-        const r = (e,n) => verses.find(x => x.id === e + "/Josh/13/" + n);
+    if (idIndex.has("mt/wlc/Josh/13/1")) {
+        const r = (e,n) => idIndex.get(e + "/Josh/13/" + n);
         for (const [a,b] of [[7,8],[10,11],[16,17],[32,33]]) {
             const m = correspondence.find(x => x.mt.includes("mt/wlc/Josh/13/" + a));
             assert.deepEqual(m.mt,[a,b].map(n => "mt/wlc/Josh/13/" + n));
@@ -1830,8 +1833,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.equal(r("lxx/swete",33),undefined);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Josh/14/1")) {
-        const r = (e,n) => verses.find(x => x.id === e + "/Josh/14/" + n);
+    if (idIndex.has("mt/wlc/Josh/14/1")) {
+        const r = (e,n) => idIndex.get(e + "/Josh/14/" + n);
         const m = correspondence.find(x => x.mt.includes("mt/wlc/Josh/14/2"));
         assert.deepEqual(m.mt,["mt/wlc/Josh/14/2","mt/wlc/Josh/14/3"]);
         assert.deepEqual(m.lxx,["lxx/swete/Josh/14/2","lxx/swete/Josh/14/3"]);
@@ -1843,8 +1846,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",15).layers.direct.text, /Agrob/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Josh/15/1")) {
-        const r = (e,n) => verses.find(x => x.id === e + "/Josh/15/" + n);
+    if (idIndex.has("mt/wlc/Josh/15/1")) {
+        const r = (e,n) => idIndex.get(e + "/Josh/15/" + n);
         const m = correspondence.find(x => x.mt.includes("mt/wlc/Josh/15/59"));
         assert.deepEqual(m.mt,["mt/wlc/Josh/15/59"]);
         assert.deepEqual(m.lxx,["lxx/swete/Josh/15/59","lxx/swete/Josh/15/59a"]);
@@ -1858,8 +1861,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",19).layers.direct.text, /Boththaneis/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Josh/16/1")) {
-        const r = (e,n) => verses.find(x => x.id === e + "/Josh/16/" + n);
+    if (idIndex.has("mt/wlc/Josh/16/1")) {
+        const r = (e,n) => idIndex.get(e + "/Josh/16/" + n);
         const m = correspondence.find(x => x.mt.includes("mt/wlc/Josh/16/6"));
         assert.deepEqual(m.mt,["mt/wlc/Josh/16/6","mt/wlc/Josh/16/7"]);
         assert.deepEqual(m.lxx,["lxx/swete/Josh/16/6","lxx/swete/Josh/16/7"]);
@@ -1871,8 +1874,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.equal(highlight(a,a.layers.direct.tokens.find(t=>t.surface==="burned").id).size,0);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Josh/17/1")) {
-        const r = (e,n) => verses.find(x => x.id === e + "/Josh/17/" + n);
+    if (idIndex.has("mt/wlc/Josh/17/1")) {
+        const r = (e,n) => idIndex.get(e + "/Josh/17/" + n);
         const m = correspondence.find(x => x.mt.includes("mt/wlc/Josh/17/7"));
         assert.deepEqual(m.mt,["mt/wlc/Josh/17/7","mt/wlc/Josh/17/8"]);
         assert.deepEqual(m.lxx,["lxx/swete/Josh/17/7","lxx/swete/Josh/17/8"]);
@@ -1884,8 +1887,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",16).layers.direct.text,/choice horse and iron/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Josh/18/1")) {
-        const r = (e,n) => verses.find(x => x.id === e + "/Josh/18/" + n);
+    if (idIndex.has("mt/wlc/Josh/18/1")) {
+        const r = (e,n) => idIndex.get(e + "/Josh/18/" + n);
         const m = correspondence.find(x => x.mt.includes("mt/wlc/Josh/18/18"));
         assert.deepEqual(m.mt,["mt/wlc/Josh/18/18","mt/wlc/Josh/18/19"]);
         assert.deepEqual(m.lxx,["lxx/swete/Josh/18/18","lxx/swete/Josh/18/19"]);
@@ -1896,8 +1899,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Josh/19/1")) {
-        const r = (e,n) => verses.find(x => x.id === e + "/Josh/19/" + n);
+    if (idIndex.has("mt/wlc/Josh/19/1")) {
+        const r = (e,n) => idIndex.get(e + "/Josh/19/" + n);
         const m = correspondence.find(x => x.mt.includes("mt/wlc/Josh/19/47"));
         assert.deepEqual(m.mt, [47,48].map(n => "mt/wlc/Josh/19/" + n));
         assert.deepEqual(m.lxx, [48,"48a",47,"47a"].map(n => "lxx/swete/Josh/19/" + n));
@@ -1909,8 +1912,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Josh/20/1")) {
-        const r = (e,n) => verses.find(x => x.id === e + "/Josh/20/" + n);
+    if (idIndex.has("mt/wlc/Josh/20/1")) {
+        const r = (e,n) => idIndex.get(e + "/Josh/20/" + n);
         const m = correspondence.find(x => x.mt.includes("mt/wlc/Josh/20/3"));
         assert.deepEqual(m.mt, [3,4,5,6].map(n => "mt/wlc/Josh/20/" + n));
         assert.deepEqual(m.lxx, ["lxx/swete/Josh/20/3"]);
@@ -1920,8 +1923,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Josh/21/1")) {
-        const r = (e,n) => verses.find(x => x.id === e + "/Josh/21/" + n);
+    if (idIndex.has("mt/wlc/Josh/21/1")) {
+        const r = (e,n) => idIndex.get(e + "/Josh/21/" + n);
         const m = correspondence.find(x => x.mt.includes("mt/wlc/Josh/21/42"));
         assert.deepEqual(m.mt, ["mt/wlc/Josh/21/42"]);
         assert.deepEqual(m.lxx, [42,"42a","42b","42c","42d"].map(n => "lxx/swete/Josh/21/" + n));
@@ -1933,8 +1936,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Josh/22/1")) {
-        const r = (e,n) => verses.find(x => x.id === e + "/Josh/22/" + n);
+    if (idIndex.has("mt/wlc/Josh/22/1")) {
+        const r = (e,n) => idIndex.get(e + "/Josh/22/" + n);
         const m = correspondence.find(x => x.mt.includes("mt/wlc/Josh/22/7"));
         assert.deepEqual(m.mt, [7,8].map(n => "mt/wlc/Josh/22/" + n));
         assert.deepEqual(m.lxx, [7,8].map(n => "lxx/swete/Josh/22/" + n));
@@ -1947,8 +1950,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Josh/23/1")) {
-        const r = (e,n) => verses.find(x => x.id === e + "/Josh/23/" + n);
+    if (idIndex.has("mt/wlc/Josh/23/1")) {
+        const r = (e,n) => idIndex.get(e + "/Josh/23/" + n);
         assert.match(r("lxx/swete",5).layers.direct.text, /wild animals/);
         assert.doesNotMatch(r("mt/wlc",5).layers.direct.text, /wild animals/);
         assert.match(r("mt/wlc",13).layers.direct.text, /whip in your sides/);
@@ -1958,8 +1961,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Josh/24/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/Josh/24/" + n);
+    if (idIndex.has("mt/wlc/Josh/24/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/Josh/24/" + n);
         const m = correspondence.find(x => x.mt.includes("mt/wlc/Josh/24/29"));
         assert.deepEqual(m.mt, [29,30,31].map(n => "mt/wlc/Josh/24/" + n));
         assert.deepEqual(m.lxx, [31,29,30,"30a"].map(n => "lxx/swete/Josh/24/" + n));
@@ -1974,8 +1977,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Judg/1/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/Judg/1/" + n);
+    if (idIndex.has("mt/wlc/Judg/1/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/Judg/1/" + n);
         assert.match(r("mt/wlc",18).layers.direct.text, /Judah captured Gaza/);
         assert.match(r("lxx/swete",18).layers.direct.text, /Ioudas did not take possession of Gaza/);
         assert.match(r("lxx/swete",18).layers.direct.text, /Azotos/);
@@ -1986,8 +1989,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Judg/2/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/Judg/2/" + n);
+    if (idIndex.has("mt/wlc/Judg/2/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/Judg/2/" + n);
         assert.match(r("mt/wlc",1).layers.direct.text, /Bochim/);
         assert.match(r("lxx/swete",1).layers.direct.text, /weeping place.*Baithel/);
         assert.match(r("mt/wlc",16).layers.direct.text, /judges and they rescued/);
@@ -1997,8 +2000,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Judg/3/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/Judg/3/" + n);
+    if (idIndex.has("mt/wlc/Judg/3/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/Judg/3/" + n);
         assert.match(r("mt/wlc",15).layers.direct.text, /restricted in his right hand/);
         assert.match(r("lxx/swete",15).layers.direct.text, /ambidextrous/);
         assert.match(r("mt/wlc",17).layers.direct.text, /very fat/);
@@ -2010,8 +2013,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Judg/4/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/Judg/4/" + n);
+    if (idIndex.has("mt/wlc/Judg/4/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/Judg/4/" + n);
         assert.match(r("mt/wlc",5).layers.direct.text, /Ramah/);
         assert.match(r("lxx/swete",5).layers.direct.text, /Bama/);
         assert.match(r("lxx/swete",8).layers.direct.text, /the messenger/);
@@ -2021,8 +2024,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Judg/5/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/Judg/5/" + n);
+    if (idIndex.has("mt/wlc/Judg/5/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/Judg/5/" + n);
         assert.match(r("mt/wlc",7).layers.direct.text, /Village life/);
         assert.match(r("lxx/swete",7).layers.direct.text, /Mighty ones/);
         assert.match(r("mt/wlc",16).layers.direct.text, /flocks/);
@@ -2034,8 +2037,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Judg/6/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/Judg/6/" + n);
+    if (idIndex.has("mt/wlc/Judg/6/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/Judg/6/" + n);
         assert.match(r("mt/wlc",17).layers.direct.text, /a sign/);
         assert.doesNotMatch(r("lxx/swete",17).layers.direct.text, /a sign/);
         assert.match(r("mt/wlc",31).layers.direct.text, /Joash said/);
@@ -2051,8 +2054,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Judg/7/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/Judg/7/" + n);
+    if (idIndex.has("mt/wlc/Judg/7/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/Judg/7/" + n);
         assert.match(r("mt/wlc",3).layers.direct.text, /ten thousand remained/);
         assert.match(r("lxx/swete",3).layers.direct.text, /thousands were left/);
         assert.doesNotMatch(r("lxx/swete",3).layers.direct.text, /ten thousand/);
@@ -2065,8 +2068,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Judg/8/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/Judg/8/" + n);
+    if (idIndex.has("mt/wlc/Judg/8/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/Judg/8/" + n);
         assert.match(r("mt/wlc",4).layers.direct.text, /exhausted/);
         assert.match(r("lxx/swete",4).layers.direct.text, /hungry/);
         assert.match(r("mt/wlc",26).layers.direct.text, /seven hundred/);
@@ -2080,8 +2083,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Judg/9/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/Judg/9/" + n);
+    if (idIndex.has("mt/wlc/Judg/9/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/Judg/9/" + n);
         const p = correspondence.find(x => x.mt.includes("mt/wlc/Judg/9/3"));
         assert.deepEqual(p.lxx,[3,4].map(n=>"lxx/swete/Judg/9/"+n));
         assert.match(r("mt/wlc",4).layers.direct.text, /silver/);
@@ -2095,8 +2098,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Judg/10/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/Judg/10/" + n);
+    if (idIndex.has("mt/wlc/Judg/10/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/Judg/10/" + n);
         assert.match(r("mt/wlc",1).layers.direct.text, /son of Dodo/);
         assert.match(r("lxx/swete",1).layers.direct.text, /paternal uncle/);
         assert.match(r("mt/wlc",4).layers.direct.text, /thirty sons/);
@@ -2108,8 +2111,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Judg/11/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/Judg/11/" + n);
+    if (idIndex.has("mt/wlc/Judg/11/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/Judg/11/" + n);
         assert.match(r("mt/wlc",24).layers.direct.text, /Chemosh/);
         assert.match(r("lxx/swete",24).layers.direct.text, /Hamos/);
         assert.match(r("mt/wlc",26).layers.direct.text, /Arnon/);
@@ -2126,8 +2129,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Judg/12/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/Judg/12/" + n);
+    if (idIndex.has("mt/wlc/Judg/12/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/Judg/12/" + n);
         assert.match(r("lxx/swete",1).layers.direct.text, /^northward/);
         assert.match(r("mt/wlc",6).layers.direct.text, /Shibboleth.*Sibboleth/);
         assert.match(r("lxx/swete",6).layers.direct.text, /ear of grain/);
@@ -2137,8 +2140,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Judg/13/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/Judg/13/" + n);
+    if (idIndex.has("mt/wlc/Judg/13/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/Judg/13/" + n);
         assert.match(r("mt/wlc",5).layers.direct.text, /razor/);
         assert.match(r("lxx/swete",5).layers.direct.text, /iron/);
         assert.match(r("mt/wlc",7).layers.direct.text, /Nazirite/);
@@ -2154,8 +2157,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Judg/14/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/Judg/14/" + n);
+    if (idIndex.has("mt/wlc/Judg/14/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/Judg/14/" + n);
         assert.match(r("lxx/swete",1).layers.direct.text, /^to Thamnatha/);
         const p = correspondence.find(x => x.mt.includes("mt/wlc/Judg/14/11"));
         assert.deepEqual(p.lxx,[11,12].map(n=>"lxx/swete/Judg/14/"+n));
@@ -2168,8 +2171,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Judg/15/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/Judg/15/" + n);
+    if (idIndex.has("mt/wlc/Judg/15/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/Judg/15/" + n);
         assert.match(r("mt/wlc",1).layers.direct.text, /harvest of wheat/);
         assert.doesNotMatch(r("lxx/swete",1).layers.direct.text, /harvest/);
         assert.match(r("mt/wlc",13).layers.direct.text, /new ropes/);
@@ -2181,8 +2184,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Judg/16/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/Judg/16/" + n);
+    if (idIndex.has("mt/wlc/Judg/16/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/Judg/16/" + n);
         assert.match(r("mt/wlc",17).layers.direct.text, /razor/);
         assert.doesNotMatch(r("lxx/swete",17).layers.direct.text, /razor/);
         assert.match(r("mt/wlc",24).layers.direct.text, /slain/);
@@ -2194,8 +2197,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Judg/17/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/Judg/17/" + n);
+    if (idIndex.has("mt/wlc/Judg/17/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/Judg/17/" + n);
         assert.match(r("mt/wlc",4).layers.direct.text, /two hundred/);
         assert.doesNotMatch(r("lxx/swete",4).layers.direct.text, /two hundred/);
         assert.match(r("mt/wlc",10).layers.direct.text, /for the days/);
@@ -2207,8 +2210,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Judg/18/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/Judg/18/" + n);
+    if (idIndex.has("mt/wlc/Judg/18/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/Judg/18/" + n);
         const g8 = r("lxx/swete",8);
         const rec = g8.source_tokens.flatMap(t => t.components)
             .filter(t => t.language === "grc").map(t => t.surface);
@@ -2224,8 +2227,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",31).layers.direct.text, /no king in Israel/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Judg/19/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/Judg/19/" + n);
+    if (idIndex.has("mt/wlc/Judg/19/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/Judg/19/" + n);
         assert.match(r("mt/wlc",2).layers.direct.text, /unfaithful/);
         const g2 = r("lxx/swete",2);
         assert.doesNotMatch(g2.layers.direct.text, /unfaithful/);
@@ -2245,8 +2248,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",30).layers.direct.text, /sons of Israel came out/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Judg/20/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/Judg/20/" + n);
+    if (idIndex.has("mt/wlc/Judg/20/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/Judg/20/" + n);
         assert.match(r("mt/wlc",1).layers.direct.text, /came out/);
         assert.doesNotMatch(r("lxx/swete",1).layers.direct.text, /came out/);
         assert.match(r("mt/wlc",15).layers.direct.text, /twenty-six/);
@@ -2269,8 +2272,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(r("lxx/swete",48).layers.direct.text, /fire/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Judg/21/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/Judg/21/" + n);
+    if (idIndex.has("mt/wlc/Judg/21/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/Judg/21/" + n);
         assert.match(r("mt/wlc",1).layers.direct.text, /swore at Mizpah/);
         assert.doesNotMatch(r("lxx/swete",1).layers.direct.text, /swore/);
         assert.match(r("lxx/swete",11).layers.direct.text, /preserve the virgins/);
@@ -2282,8 +2285,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         for (const ed of ["mt/wlc","lxx/swete"]) assert.match(r(ed,25).layers.direct.text, /no king in Israel/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ruth/1/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/Ruth/1/" + n);
+    if (idIndex.has("mt/wlc/Ruth/1/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/Ruth/1/" + n);
         assert.match(r("mt/wlc",2).layers.direct.text, /his wife was Naomi/);
         assert.doesNotMatch(r("lxx/swete",2).layers.direct.text, /wife|Noemein/);
         assert.match(r("mt/wlc",6).layers.direct.text, /she had heard/);
@@ -2296,8 +2299,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",21).layers.direct.text, /humbled me/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ruth/2/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/Ruth/2/" + n);
+    if (idIndex.has("mt/wlc/Ruth/2/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/Ruth/2/" + n);
         assert.match(r("mt/wlc",2).layers.direct.text, /let me glean/);
         assert.doesNotMatch(r("lxx/swete",2).layers.direct.text, /let me glean/);
         assert.match(r("mt/wlc",7).layers.direct.text, /sitting in the house/);
@@ -2310,8 +2313,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(r("lxx/swete",20).layers.direct.text, /redeemers/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ruth/3/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/Ruth/3/" + n);
+    if (idIndex.has("mt/wlc/Ruth/3/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/Ruth/3/" + n);
         assert.match(r("mt/wlc",3).layers.direct.text, /go down.*eating and drinking/);
         assert.match(r("lxx/swete",3).layers.direct.text, /go up.*drinking and eating/);
         assert.match(r("mt/wlc",9).layers.direct.text, /wing.*redeemer/);
@@ -2325,8 +2328,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ruth/4/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/Ruth/4/" + n);
+    if (idIndex.has("mt/wlc/Ruth/4/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/Ruth/4/" + n);
         assert.match(r("mt/wlc",3).layers.direct.text, /has sold/);
         assert.match(r("lxx/swete",3).layers.direct.text, /has been given/);
         assert.match(r("mt/wlc",5).layers.direct.text, /you acquire it/);
@@ -2340,8 +2343,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(g22.layers.direct.text, /Daueid|David/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Sam/1/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/1/" + n);
+    if (idIndex.has("mt/wlc/1Sam/1/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/1Sam/1/" + n);
         assert.match(r("mt/wlc",11).layers.direct.text, /razor/);
         assert.doesNotMatch(r("mt/wlc",11).layers.direct.text, /strong drink/);
         assert.match(r("lxx/swete",11).layers.direct.text, /wine and strong drink/);
@@ -2360,8 +2363,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(pair.lxx,[26,27].map(n=>"lxx/swete/1Sam/1/"+n));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Sam/2/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/2/" + n);
+    if (idIndex.has("mt/wlc/1Sam/2/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/1Sam/2/" + n);
         const g1 = r("lxx/swete",1);
         assert.match(g1.source_text,/^II/);
         assert.doesNotMatch(g1.layers.direct.text,/Hannah prayed/);
@@ -2378,8 +2381,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",32).layers.direct.text,/my house/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Sam/3/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/3/" + n);
+    if (idIndex.has("mt/wlc/1Sam/3/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/1Sam/3/" + n);
         assert.match(r("mt/wlc",3).layers.direct.text,/not yet gone out/);
         assert.match(r("lxx/swete",3).layers.direct.text,/lamp of God was tended/);
         const g4 = r("lxx/swete",4);
@@ -2391,8 +2394,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",21).layers.direct.text,/their way was evil/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Sam/4/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/4/" + n);
+    if (idIndex.has("mt/wlc/1Sam/4/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/1Sam/4/" + n);
         assert.match(r("mt/wlc",1).layers.direct.text,/word of Samuel/);
         assert.doesNotMatch(r("lxx/swete",1).layers.direct.text,/word of Samouel/);
         assert.match(r("mt/wlc",15).layers.direct.text,/ninety and eight years old/);
@@ -2406,8 +2409,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(end.lxx, ["lxx/swete/1Sam/4/21"]);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Sam/5/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/5/" + n);
+    if (idIndex.has("mt/wlc/1Sam/5/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/1Sam/5/" + n);
         assert.match(r("lxx/swete",3).layers.direct.text,/struck them in their buttocks/);
         assert.match(r("mt/wlc",4).layers.direct.text,/body of Dagon/);
         assert.match(r("lxx/swete",4).layers.direct.text,/backbone of Dagon/);
@@ -2421,8 +2424,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(g12.layers.direct.text,/heaven|VI/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Sam/6/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/6/" + n);
+    if (idIndex.has("mt/wlc/1Sam/6/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/1Sam/6/" + n);
         assert.match(r("mt/wlc",1).layers.direct.text,/seven months/);
         assert.doesNotMatch(r("lxx/swete",1).layers.direct.text,/seven/);
         assert.match(r("lxx/swete",1).layers.direct.text,/swarmed with mice/);
@@ -2434,8 +2437,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(r("lxx/swete",21).source_tokens.some(t=>t.surface.trim()==="VII" && t.kind==="punctuation"));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Sam/7/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/7/" + n);
+    if (idIndex.has("mt/wlc/1Sam/7/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/1Sam/7/" + n);
         assert.match(r("mt/wlc",4).layers.direct.text,/Baals and the Ashtaroth/);
         assert.match(r("lxx/swete",4).layers.direct.text,/groves of Astaroth/);
         const g10 = r("lxx/swete",10);
@@ -2447,8 +2450,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",14).layers.direct.text,/Askalon as far as Azob/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Sam/8/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/8/" + n);
+    if (idIndex.has("mt/wlc/1Sam/8/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/1Sam/8/" + n);
         assert.match(r("mt/wlc",2).layers.direct.text,/was Abijah/);
         assert.doesNotMatch(r("lxx/swete",2).layers.direct.text,/Abijah|ΑΣ1ΛΕmΝ|VIII/);
         assert.ok(r("lxx/swete",2).source_tokens.some(t=>t.surface.trim()==="VIII" && t.kind==="punctuation"));
@@ -2462,8 +2465,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(end.lxx,["lxx/swete/1Sam/8/21"]);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Sam/9/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/9/" + n);
+    if (idIndex.has("mt/wlc/1Sam/9/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/1Sam/9/" + n);
         assert.match(r("mt/wlc",1).layers.direct.text,/son of Zeror/);
         assert.match(r("lxx/swete",1).layers.direct.text,/Ared, son of Bachei/);
         assert.match(r("mt/wlc",22).layers.direct.text,/about thirty men/);
@@ -2475,8 +2478,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(g27.source_tokens.some(t=>t.surface.trim()==="X" && t.kind==="punctuation"));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Sam/10/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/10/" + n);
+    if (idIndex.has("mt/wlc/1Sam/10/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/1Sam/10/" + n);
         assert.match(r("mt/wlc",1).layers.direct.text,/flask of the oil/);
         const g1=r("lxx/swete",1);
         assert.match(g1.layers.direct.text,/^upon his head/);
@@ -2489,8 +2492,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(r("lxx/swete",27).layers.direct.text,/silent/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Sam/11/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/11/" + n);
+    if (idIndex.has("mt/wlc/1Sam/11/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/1Sam/11/" + n);
         assert.match(r("lxx/swete",1).layers.direct.text,/after about a month/);
         assert.doesNotMatch(r("mt/wlc",1).layers.direct.text,/month/);
         assert.match(r("mt/wlc",8).layers.direct.text,/three hundred thousand/);
@@ -2504,8 +2507,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",15).layers.direct.text,/Samouel anointed Saoul/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Sam/12/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/12/" + n);
+    if (idIndex.has("mt/wlc/1Sam/12/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/1Sam/12/" + n);
         assert.match(r("mt/wlc",3).layers.direct.text,/shut my eyes/);
         assert.match(r("lxx/swete",3).layers.direct.text,/a sandal/);
         for (const ns of [[7,8],[10,11]]) {
@@ -2519,8 +2522,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",25).layers.direct.text,/will be added/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Sam/13/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/13/" + n);
+    if (idIndex.has("mt/wlc/1Sam/13/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/1Sam/13/" + n);
         assert.match(r("mt/wlc",1).layers.direct.text,/a year old/);
         assert.equal(r("lxx/swete",1).layers.direct.text,"");
         assert.equal(r("lxx/swete",1).source_tokens.length,0);
@@ -2533,8 +2536,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(end.lxx,["lxx/swete/1Sam/13/21"]);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Sam/14/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/14/" + n);
+    if (idIndex.has("mt/wlc/1Sam/14/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/1Sam/14/" + n);
         assert.match(r("mt/wlc",18).layers.direct.text,/ark of God/);
         assert.match(r("lxx/swete",18).layers.direct.text,/ephoud/);
         assert.match(r("mt/wlc",41).layers.direct.text,/Give wholeness/);
@@ -2549,8 +2552,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(end.lxx,["lxx/swete/1Sam/14/51"]);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Sam/15/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/15/" + n);
+    if (idIndex.has("mt/wlc/1Sam/15/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/1Sam/15/" + n);
         assert.match(r("mt/wlc",4).layers.direct.text,/two hundred thousand/);
         assert.match(r("lxx/swete",4).layers.direct.text,/four hundred thousand/);
         assert.match(r("mt/wlc",20).layers.direct.text,/voice of YHWH/);
@@ -2571,8 +2574,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.notEqual(targets[0][0],targets[1][0]);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Sam/16/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/16/" + n);
+    if (idIndex.has("mt/wlc/1Sam/16/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/1Sam/16/" + n);
         const g5=r("lxx/swete",5);
         assert.ok(g5.source_tokens.some(t=>t.kind==="punctuation" && t.surface.trim()==="B"));
         assert.match(g5.layers.direct.text,/rejoice with me today/);
@@ -2589,8 +2592,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         for (const component of bits) assert.ok(g10.edges.some(e=>e.target_layer==="direct" && e.source_ids.includes(component.id)));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Sam/17/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/17/" + n);
+    if (idIndex.has("mt/wlc/1Sam/17/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/1Sam/17/" + n);
         assert.match(r("mt/wlc",4).layers.direct.text,/six cubits/);
         assert.match(r("lxx/swete",4).layers.direct.text,/four cubits/);
         for (const n of [...Array.from({length:20},(_,i)=>12+i),50,55,56,57,58]) {
@@ -2611,8 +2614,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",52).layers.direct.text,/gate of Askalon/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Sam/18/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/18/" + n);
+    if (idIndex.has("mt/wlc/1Sam/18/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/1Sam/18/" + n);
         assert.equal(r("lxx/swete",1).layers.direct.text,"");
         assert.equal(r("lxx/swete",1).source_tokens.length,0);
         for (const n of [2,3,4,5,10,11,17,18,19,30]) {
@@ -2631,8 +2634,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(bridge.lxx,["lxx/swete/1Sam/18/28"]);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Sam/19/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/19/" + n);
+    if (idIndex.has("mt/wlc/1Sam/19/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/1Sam/19/" + n);
         for (const [a,b] of [[1,2],[10,11]]) {
             const span=correspondence.find(x=>x.mt.includes("mt/wlc/1Sam/19/"+a));
             assert.deepEqual(span.mt,[a,b].map(n=>"mt/wlc/1Sam/19/"+n));
@@ -2649,8 +2652,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(heading.source_tokens.some(t=>t.kind==="punctuation" && t.surface.trim()==="XX"));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Sam/20/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/20/" + n);
+    if (idIndex.has("mt/wlc/1Sam/20/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/1Sam/20/" + n);
         assert.ok(r("lxx/swete",1).source_tokens.some(t=>t.kind==="punctuation" && t.surface.trim()==="XX"));
         assert.match(r("mt/wlc",5).layers.direct.text,/sit with the king/);
         assert.match(r("lxx/swete",5).layers.direct.text,/will not sit/);
@@ -2662,8 +2665,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(ending.lxx,[42,43].map(n=>"lxx/swete/1Sam/20/"+n));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Sam/21/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/21/" + n);
+    if (idIndex.has("mt/wlc/1Sam/21/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/1Sam/21/" + n);
         const first=correspondence.find(x=>x.mt.includes("mt/wlc/1Sam/21/1"));
         assert.equal(first.relation,"unmatched");
         assert.deepEqual(first.lxx,[]);
@@ -2679,8 +2682,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",13).layers.direct.text,/drumming/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Sam/22/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/22/" + n);
+    if (idIndex.has("mt/wlc/1Sam/22/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/1Sam/22/" + n);
         assert.match(r("mt/wlc",5).layers.direct.text,/forest of Hereth/);
         assert.match(r("lxx/swete",5).layers.direct.text,/city of Sareik/);
         assert.match(r("mt/wlc",9).layers.direct.text,/Edomite.*servants/);
@@ -2691,8 +2694,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(r("lxx/swete",23).source_tokens.some(t=>t.kind==="punctuation" && t.surface.trim()==="XXIII"));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Sam/23/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/23/" + n);
+    if (idIndex.has("mt/wlc/1Sam/23/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/1Sam/23/" + n);
         assert.ok(r("lxx/swete",1).source_tokens.some(t=>t.kind==="punctuation" && t.surface.trim()==="XXIII"));
         assert.match(r("lxx/swete",1).layers.direct.text,/plundering and trampling/);
         assert.match(r("mt/wlc",13).layers.direct.text,/about six hundred/);
@@ -2707,8 +2710,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",28).layers.direct.text,/Divided Rock/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Sam/24/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/24/" + n);
+    if (idIndex.has("mt/wlc/1Sam/24/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/1Sam/24/" + n);
         assert.ok(r("lxx/swete",2).source_tokens.some(t=>t.kind==="punctuation" && t.surface.trim()==="B"));
         assert.match(r("mt/wlc",4).layers.direct.text,/cover his feet/);
         assert.match(r("lxx/swete",4).layers.direct.text,/prepare himself/);
@@ -2719,8 +2722,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",23).layers.direct.text,/narrow place Messara/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Sam/25/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/25/" + n);
+    if (idIndex.has("mt/wlc/1Sam/25/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/1Sam/25/" + n);
         assert.match(r("mt/wlc",1).layers.direct.text,/wilderness of Paran/);
         assert.match(r("lxx/swete",1).layers.direct.text,/wilderness of Maan/);
         assert.match(r("mt/wlc",3).layers.direct.text,/Calebite/);
@@ -2736,8 +2739,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(row.lxx,["lxx/swete/1Sam/25/43"]);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Sam/26/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/26/" + n);
+    if (idIndex.has("mt/wlc/1Sam/26/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/1Sam/26/" + n);
         assert.match(r("lxx/swete",1).layers.direct.text,/Chelmath/);
         assert.match(r("lxx/swete",3).layers.direct.text,/Echela/);
         assert.match(r("mt/wlc",5).layers.direct.text,/encampment circle/);
@@ -2749,8 +2752,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.equal((r("lxx/swete",24).layers.direct.text.match(/my life be made great/g)||[]).length,2);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Sam/27/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/27/" + n);
+    if (idIndex.has("mt/wlc/1Sam/27/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/1Sam/27/" + n);
         assert.match(r("mt/wlc",2).layers.direct.text,/six hundred.*Maoch/);
         assert.match(r("lxx/swete",2).layers.direct.text,/four hundred.*Ammach/);
         assert.match(r("mt/wlc",6).layers.direct.text,/kings of Judah/);
@@ -2762,8 +2765,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",11).layers.direct.text,/I did not preserve alive/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Sam/28/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/28/" + n);
+    if (idIndex.has("mt/wlc/1Sam/28/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/1Sam/28/" + n);
         assert.match(r("mt/wlc",8).source_text,/קסומי/);
         assert.doesNotMatch(r("mt/wlc",8).source_text,/Yathir/);
         assert.match(r("mt/wlc",6).layers.direct.text,/Urim/);
@@ -2782,8 +2785,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",19).layers.direct.text,/with you will fall/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Sam/29/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/29/" + n);
+    if (idIndex.has("mt/wlc/1Sam/29/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/1Sam/29/" + n);
         assert.match(r("mt/wlc",1).layers.direct.text,/spring.*Jezreel/);
         assert.match(r("lxx/swete",1).layers.direct.text,/Aeddon.*Israel/);
         assert.match(r("mt/wlc",6).layers.direct.text,/not good in the eyes of the lords/);
@@ -2794,8 +2797,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",11).layers.direct.text,/to fight against Israel/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Sam/30/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/30/" + n);
+    if (idIndex.has("mt/wlc/1Sam/30/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/1Sam/30/" + n);
         assert.match(r("mt/wlc",1).layers.direct.text,/came to Ziklag/);
         assert.match(r("lxx/swete",1).layers.direct.text,/Keeila.*Sekelak/);
         assert.match(r("mt/wlc",9).layers.direct.text,/six hundred/);
@@ -2808,8 +2811,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",27).layers.direct.text,/Baithsour/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Sam/31/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/1Sam/31/" + n);
+    if (idIndex.has("mt/wlc/1Sam/31/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/1Sam/31/" + n);
         assert.match(r("mt/wlc",2).layers.direct.text,/Abinadab/);
         assert.match(r("lxx/swete",2).layers.direct.text,/Ionadab/);
         assert.match(r("mt/wlc",6).layers.direct.text,/all his men/);
@@ -2820,8 +2823,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",13).layers.direct.text,/field.*Sekelak two days/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Sam/1/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/2Sam/1/" + n);
+    if (idIndex.has("mt/wlc/2Sam/1/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/2Sam/1/" + n);
         assert.ok(r("lxx/swete",1).source_tokens.some(t=>t.kind==="punctuation" && t.surface.trim()==="Β."));
         assert.match(r("mt/wlc",12).layers.direct.text,/people of YHWH/);
         assert.match(r("lxx/swete",12).layers.direct.text,/people of Jouda/);
@@ -2832,8 +2835,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",24).layers.direct.text,/weep, weep/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Sam/2/1")) {
-        const r = (ed,n) => verses.find(x => x.id === ed + "/2Sam/2/" + n);
+    if (idIndex.has("mt/wlc/2Sam/2/1")) {
+        const r = (ed,n) => idIndex.get(ed + "/2Sam/2/" + n);
         const p4=correspondence.find(x=>x.mt.includes("mt/wlc/2Sam/2/4"));
         assert.deepEqual(p4.lxx,["lxx/swete/2Sam/2/4/p1","lxx/swete/2Sam/2/4/p2"]);
         assert.match(r("lxx/swete","4/p1").layers.direct.text,/reign over the house/);
@@ -2846,8 +2849,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(r("lxx/swete",32).source_tokens.some(t=>t.kind==="punctuation" && t.surface.trim()==="III"));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Sam/3/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Sam/3/"+n);
+    if (idIndex.has("mt/wlc/2Sam/3/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Sam/3/"+n);
         for (const [n,marker] of [[1,"III"],[39,"IV"]])
             assert.ok(r("lxx/swete",n).source_tokens.some(t=>t.kind==="punctuation" && t.surface.trim()===marker));
         assert.deepEqual(r("lxx/swete",32).source_tokens.find(t=>t.surface==="ὁλαὸς").components.map(c=>c.surface),["ὁ","λαὸς"]);
@@ -2858,8 +2861,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(r("lxx/swete",39).layers.direct.text,/repay/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Sam/4/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Sam/4/"+n);
+    if (idIndex.has("mt/wlc/2Sam/4/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Sam/4/"+n);
         assert.ok(r("lxx/swete",1).source_tokens.some(t=>t.kind==="punctuation" && t.surface.trim()==="IV"));
         assert.match(r("lxx/swete",1).layers.direct.text,/Memphibosthe/);
         assert.doesNotMatch(r("mt/wlc",1).layers.direct.text,/Memphibosheth/);
@@ -2872,8 +2875,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("mt/wlc",12).layers.direct.text,/pool/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Sam/5/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Sam/5/"+n);
+    if (idIndex.has("mt/wlc/2Sam/5/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Sam/5/"+n);
         for (const [n,ids] of [[2,["10YiJ","10C33","102Z4"]],[8,["10cvb"]],[24,["10ayp"]]]) {
             const readings=r("mt/wlc",n).readings;
             assert.deepEqual(readings.map(x=>x.qere.upstream_id),ids);
@@ -2891,8 +2894,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",25).layers.direct.text,/Gabaon.*Gazera/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Sam/6/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Sam/6/"+n);
+    if (idIndex.has("mt/wlc/2Sam/6/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Sam/6/"+n);
         assert.match(r("mt/wlc",1).layers.direct.text,/thirty thousand/);
         assert.match(r("lxx/swete",1).layers.direct.text,/about seventy thousand/);
         assert.match(r("lxx/swete",9).layers.direct.text,/ark of Tyre/);
@@ -2905,8 +2908,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",22).layers.direct.text,/in your eyes/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Sam/7/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Sam/7/"+n);
+    if (idIndex.has("mt/wlc/2Sam/7/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Sam/7/"+n);
         assert.match(r("mt/wlc",11).layers.direct.text,/Yahweh will make for you a house/);
         assert.match(r("lxx/swete",11).layers.direct.text,/you will build a house for him/);
         assert.match(r("mt/wlc",19).layers.direct.text,/instruction for humanity/);
@@ -2916,8 +2919,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.deepEqual(v.source_tokens.find(t=>t.surface===surface).components.map(c=>c.surface),components);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Sam/8/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Sam/8/"+n);
+    if (idIndex.has("mt/wlc/2Sam/8/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Sam/8/"+n);
         assert.match(r("mt/wlc",2).layers.direct.text,/one full length/);
         assert.match(r("lxx/swete",2).layers.direct.text,/two cord lengths.*two cord lengths/);
         assert.match(r("mt/wlc",4).layers.direct.text,/a thousand and seven hundred horsemen/);
@@ -2930,8 +2933,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",18).layers.direct.text,/court chiefs/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Sam/9/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Sam/9/"+n);
+    if (idIndex.has("mt/wlc/2Sam/9/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Sam/9/"+n);
         for (const [n,surface,components] of [[1,"μετ’αὐτοῦ",["μετ’","αὐτοῦ"]],[2,"Σειβά;καὶ",["Σειβά;","καὶ"]]])
             assert.deepEqual(r("lxx/swete",n).source_tokens.find(t=>t.surface===surface).components.map(c=>c.surface),components);
         assert.match(r("lxx/swete",4).layers.direct.text,/Amaer/);
@@ -2942,8 +2945,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",12).layers.direct.text,/servants of the[…]/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Sam/10/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Sam/10/"+n);
+    if (idIndex.has("mt/wlc/2Sam/10/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Sam/10/"+n);
         const v=r("mt/wlc",9);
         assert.deepEqual(v.readings.map(r=>[r.display,r.ketiv.upstream_id,r.qere.upstream_id]),[["ketiv","10GXL","10KEX"]]);
         assert.match(r("mt/wlc",4).layers.direct.text,/half of their beards/);
@@ -2955,8 +2958,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",19).layers.direct.text,/defected/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Sam/11/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Sam/11/"+n);
+    if (idIndex.has("mt/wlc/2Sam/11/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Sam/11/"+n);
         assert.match(r("mt/wlc",1).layers.literal.text,/messengers/);
         assert.match(r("mt/wlc",1).layers.direct.text,/kings/);
         assert.deepEqual(r("mt/wlc",24).readings.map(r=>r.qere.upstream_id),["109RY","10aqQ"]);
@@ -2971,8 +2974,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(last.layers.direct.text,/the Lord sent Nathan the prophet to[…]/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Sam/12/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Sam/12/"+n);
+    if (idIndex.has("mt/wlc/2Sam/12/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Sam/12/"+n);
         assert.ok(r("lxx/swete",1).source_tokens.some(t=>t.kind==="punctuation" && t.surface.trim()==="XII"));
         assert.match(r("lxx/swete",1).layers.direct.text,/^Daueid\./);
         assert.match(r("mt/wlc",6).layers.direct.text,/fourfold/);
@@ -2987,8 +2990,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",30).layers.direct.text,/Melchol/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Sam/13/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Sam/13/"+n);
+    if (idIndex.has("mt/wlc/2Sam/13/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Sam/13/"+n);
         const g=r("lxx/swete",2);
         const sister=g.layers.direct.tokens.find(t=>t.surface==="sister");
         const ids=g.source_tokens.filter(t=>["ἀδε","λφὴν"].includes(t.surface)).flatMap(t=>t.components.map(c=>c.id));
@@ -3002,8 +3005,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",39).layers.direct.text,/ceased/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Sam/14/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Sam/14/"+n);
+    if (idIndex.has("mt/wlc/2Sam/14/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Sam/14/"+n);
         for (const [n,id] of [[7,"10mps"],[11,"10RKz"],[22,"10pWC"],[30,"10E6M"]])
             assert.deepEqual(r("mt/wlc",n).readings.map(x=>[x.display,x.qere.upstream_id]),[["ketiv",id]]);
         assert.match(r("mt/wlc",14).layers.direct.text,/God does not take away life/);
@@ -3015,8 +3018,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",30).layers.direct.text,/having torn their garments/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Sam/15/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Sam/15/"+n);
+    if (idIndex.has("mt/wlc/2Sam/15/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Sam/15/"+n);
         for (const [n,id] of [[8,"10poz"],[20,"10NXX"],[28,"10cj2"]])
             assert.deepEqual(r("mt/wlc",n).readings.map(x=>[x.display,x.qere.upstream_id]),[["ketiv",id]]);
         assert.match(r("lxx/swete",18).layers.direct.text,/olive tree.*six hundred men.*six hundred men/);
@@ -3027,8 +3030,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(r("lxx/swete",37).source_tokens.some(t=>t.kind==="punctuation" && t.surface.trim()==="XVI"));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Sam/16/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Sam/16/"+n);
+    if (idIndex.has("mt/wlc/2Sam/16/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Sam/16/"+n);
         for (const [n,label] of [[1,"XVI"],[23,"XVII"]])
             assert.ok(r("lxx/swete",n).source_tokens.some(t=>t.kind==="punctuation" && t.surface.trim()===label));
         assert.deepEqual(r("mt/wlc",10).readings.map(x=>x.qere.upstream_id),["10Qq5","10Cyg"]);
@@ -3043,8 +3046,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.equal(r("lxx/swete",n).source_tokens.find(t=>t.surface===surface).components.map(c=>c.surface).join(""),surface);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Sam/17/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Sam/17/"+n);
+    if (idIndex.has("mt/wlc/2Sam/17/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Sam/17/"+n);
         assert.deepEqual(r("mt/wlc",12).readings.map(x=>[x.display,x.qere.upstream_id]),[["ketiv","10DE1"]]);
         for (const [n,mark] of [[1,"XVII"],[25,"β"]])
             assert.ok(r("lxx/swete",n).source_tokens.some(t=>t.kind==="punctuation" && t.surface.trim()===mark));
@@ -3065,8 +3068,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Sam/18/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Sam/18/"+n);
+    if (idIndex.has("mt/wlc/2Sam/18/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Sam/18/"+n);
         for (const [n,id] of [[3,"10FQw"],[8,"10YV4"],[12,"10uD3"],[13,"10NhT"],[17,"10S4c"],[18,"10zkp"],[20,"10HX9"]])
             assert.deepEqual(r("mt/wlc",n).readings.map(x=>[x.display,x.qere.upstream_id]),[["ketiv",id]]);
         assert.match(r("mt/wlc",6).layers.direct.text,/into the field/);
@@ -3082,8 +3085,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(r("lxx/swete",31).source_tokens.find(t=>t.surface==="χειρὸςν").components.map(c=>c.surface),["χειρὸς","ν"]);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Sam/19/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Sam/19/"+n);
+    if (idIndex.has("mt/wlc/2Sam/19/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Sam/19/"+n);
         const start=correspondence.find(x=>x.mapping_id==="2sam-19-1");
         const last=correspondence.find(x=>x.mapping_id==="2sam-19-43");
         assert.deepEqual(start.lxx,["lxx/swete/2Sam/18/33"]);
@@ -3102,8 +3105,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(r("lxx/swete",41).source_tokens.find(x=>x.surface==="μετ’αὐτοῦ").components.map(x=>x.surface),["μετ’","αὐτοῦ"]);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Sam/20/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Sam/20/"+n);
+    if (idIndex.has("mt/wlc/2Sam/20/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Sam/20/"+n);
         for (const [n,id] of [[5,"10qhb"],[8,"10bus"],[14,"10n34"],[23,"10N2F"],[25,"10buz"]])
             assert.deepEqual(r("mt/wlc",n).readings.map(x=>[x.display,x.qere.upstream_id]),[["ketiv",id]]);
         assert.ok(r("lxx/swete",1).source_tokens.some(x=>x.kind==="punctuation" && x.surface.trim()==="XX"));
@@ -3116,8 +3119,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("mt/wlc",23).layers.direct.text,/Benaiah.*Jehoiada/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Sam/21/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Sam/21/"+n);
+    if (idIndex.has("mt/wlc/2Sam/21/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Sam/21/"+n);
         for (const [n,ids] of [[4,["10njs"]],[6,["10YGC"]],[9,["10o59","10ZbA","10zBH"]],[16,["1079S"]],[20,["10FaA"]],[21,["103y6"]]])
             assert.deepEqual(r("mt/wlc",n).readings.map(x=>x.qere.upstream_id),ids);
         assert.deepEqual(r("mt/wlc",12).readings.map(x=>[x.ketiv.upstream_id,x.qere.upstream_id]),[["104P3","102PP"],["10nn6","10gnL"],["10srQ","10u2Q"]]);
@@ -3131,8 +3134,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",19).layers.direct.text,/struck Godolias the Chettaian/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Sam/22/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Sam/22/"+n);
+    if (idIndex.has("mt/wlc/2Sam/22/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Sam/22/"+n);
         for (const [n,id] of [[8,"10acR"],[15,"10DVe"],[23,"10K9C"],[33,"109MF"],[34,"10LH8"],[51,"10BX2"]])
             assert.deepEqual(r("mt/wlc",n).readings.map(x=>x.qere.upstream_id),[id]);
         assert.match(r("mt/wlc",6).layers.direct.text,/cords of Sheol/);
@@ -3147,8 +3150,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("lxx/swete",36).layers.direct.text,/your obedience/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Sam/23/1")) {
-        const r=(ed,no)=>verses.find(x=>x.id===ed+"/2Sam/23/"+no);
+    if (idIndex.has("mt/wlc/2Sam/23/1")) {
+        const r=(ed,no)=>idIndex.get(ed+"/2Sam/23/"+no);
         const pair=n=>correspondence.find(x=>x.mapping_id==="2sam-23-"+n);
         assert.deepEqual(pair(5).lxx,["lxx/swete/2Sam/23/5/p1","lxx/swete/2Sam/23/5/p2"]);
         assert.deepEqual(pair(30).lxx,["lxx/swete/2Sam/23/30a"]);
@@ -3162,8 +3165,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(r("mt/wlc",23).layers.direct.text,/names of the mighty ones/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Sam/24/1")) {
-        const r=(ed,no)=>verses.find(x=>x.id===ed+"/2Sam/24/"+no);
+    if (idIndex.has("mt/wlc/2Sam/24/1")) {
+        const r=(ed,no)=>idIndex.get(ed+"/2Sam/24/"+no);
         for (const [no,id] of [[14,"10MWL"],[16,"10dix"],[18,"10TEw"],[22,"10pLt"]])
             assert.deepEqual(r("mt/wlc",no).readings.map(x=>x.qere.upstream_id),[id]);
         assert.match(r("mt/wlc",6).layers.direct.text,/Tahtim-hodshi/);
@@ -3178,8 +3181,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(r("mt/wlc",25).layers.direct.text,/Solomon|Salomon/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Kgs/1/1")) {
-        const r=(ed,no)=>verses.find(x=>x.id===ed+"/1Kgs/1/"+no);
+    if (idIndex.has("mt/wlc/1Kgs/1/1")) {
+        const r=(ed,no)=>idIndex.get(ed+"/1Kgs/1/"+no);
         for (const [no,k,q] of [[27,"11XMu","11mrn"],[37,"11Ta6","11ER2"],[47,"112oH","11H3W"]])
             assert.deepEqual(r("mt/wlc",no).readings.map(x=>[x.ketiv.upstream_id,x.qere.upstream_id]),[[k,q]]);
         assert.match(r("mt/wlc",3).layers.direct.text,/Abishag the Shunammite/);
@@ -3193,8 +3196,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(r("lxx/swete",30).source_tokens.find(t=>t.surface==="ἀντ’ἐμοῦ,ὅτι").components.map(c=>c.surface),["ἀντ’","ἐμοῦ,","ὅτι"]);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Kgs/2/1")) {
-        const r=(ed,no)=>verses.find(x=>x.id===ed+"/1Kgs/2/"+no);
+    if (idIndex.has("mt/wlc/1Kgs/2/1")) {
+        const r=(ed,no)=>idIndex.get(ed+"/1Kgs/2/"+no);
         const pair=n=>correspondence.find(x=>x.mapping_id==="1kgs-2-"+n);
         const greekId=no=>"lxx/swete/1Kgs/2/"+no;
         assert.deepEqual(pair(35).lxx,["35","35a","35b","35c","35d","35e","35f","35g","35h","35I","35k","35i","35m","35n","35o"].map(greekId));
@@ -3216,8 +3219,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(r("mt/wlc",38).layers.direct.text,/many days/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Kgs/3/1")) {
-        const r=(ed,no)=>verses.find(x=>x.id===ed+"/1Kgs/3/"+no);
+    if (idIndex.has("mt/wlc/1Kgs/3/1")) {
+        const r=(ed,no)=>idIndex.get(ed+"/1Kgs/3/"+no);
         const m=correspondence.find(x=>x.mapping_id==="1kgs-3-1");
         assert.equal(m.relation,"unmatched");
         assert.deepEqual(m.lxx,[]);
@@ -3231,8 +3234,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(r("mt/wlc",27).layers.direct.text,/one who said/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Kgs/4/1")) {
-        const r=(ed,no)=>verses.find(x=>x.id===ed+"/1Kgs/4/"+no);
+    if (idIndex.has("mt/wlc/1Kgs/4/1")) {
+        const r=(ed,no)=>idIndex.get(ed+"/1Kgs/4/"+no);
         const m=n=>correspondence.find(x=>x.mapping_id==="1kgs-4-"+n);
         assert.deepEqual(r("mt/wlc",7).readings.map(x=>x.qere.upstream_id),["11vua"]);
         assert.deepEqual(m(8).lxx,[8,9,10,11].map(n=>"lxx/swete/1Kgs/4/"+n));
@@ -3245,8 +3248,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(m(20).lxx,[]);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Kgs/5/1")) {
-        const r=(ed,ch,no)=>verses.find(x=>x.id===ed+"/1Kgs/"+ch+"/"+no);
+    if (idIndex.has("mt/wlc/1Kgs/5/1")) {
+        const r=(ed,ch,no)=>idIndex.get(ed+"/1Kgs/"+ch+"/"+no);
         const m=n=>correspondence.find(x=>x.mapping_id==="1kgs-5-"+n);
         const g=(ch,no)=>"lxx/swete/1Kgs/"+ch+"/"+no;
         assert.deepEqual(m(1).lxx,[20,21,22,23,24].map(n=>g(4,n)));
@@ -3262,8 +3265,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.ok(r("lxx/swete",ch,no).source_tokens.some(t=>t.kind==="punctuation"&&t.surface.trim()===marker));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Kgs/6/1")) {
-        const r=(ed,no)=>verses.find(x=>x.id===ed+"/1Kgs/6/"+no);
+    if (idIndex.has("mt/wlc/1Kgs/6/1")) {
+        const r=(ed,no)=>idIndex.get(ed+"/1Kgs/6/"+no);
         const m=n=>correspondence.find(x=>x.mapping_id==="1kgs-6-"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         assert.deepEqual(m(1).lxx,[1,2,3,4,5].map(n=>"lxx/swete/1Kgs/6/"+n));
@@ -3280,8 +3283,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.deepEqual(mt(r).readings.map(x=>x.qere.upstream_id),[id]);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Kgs/7/1")) {
-        const r=(ed,no)=>verses.find(x=>x.id===ed+"/1Kgs/7/"+no);
+    if (idIndex.has("mt/wlc/1Kgs/7/1")) {
+        const r=(ed,no)=>idIndex.get(ed+"/1Kgs/7/"+no);
         const m=n=>correspondence.find(x=>x.mapping_id==="1kgs-7-"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         assert.equal(m(1).relation,"unmatched");
@@ -3298,8 +3301,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/1Kgs/8/1")) {
-        const r=(ed,no)=>verses.find(x=>x.id===ed+"/1Kgs/8/"+no);
+    if (idIndex.has("mt/wlc/1Kgs/8/1")) {
+        const r=(ed,no)=>idIndex.get(ed+"/1Kgs/8/"+no);
         const m=n=>correspondence.find(x=>x.mapping_id==="1kgs-8-"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         assert.equal(m(12).relation,"unmatched");
@@ -3318,8 +3321,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/1Kgs/9/1")) {
-        const r=(ed,no)=>verses.find(x=>x.id===ed+"/1Kgs/9/"+no);
+    if (idIndex.has("mt/wlc/1Kgs/9/1")) {
+        const r=(ed,no)=>idIndex.get(ed+"/1Kgs/9/"+no);
         const m=n=>correspondence.find(x=>x.mapping_id==="1kgs-9-"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         assert.equal(m(9).relation,"partial");
@@ -3335,8 +3338,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/1Kgs/10/1")) {
-        const r=(ed,no)=>verses.find(x=>x.id===ed+"/1Kgs/10/"+no);
+    if (idIndex.has("mt/wlc/1Kgs/10/1")) {
+        const r=(ed,no)=>idIndex.get(ed+"/1Kgs/10/"+no);
         const m=n=>correspondence.find(x=>x.mapping_id==="1kgs-10-"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         assert.deepEqual(mt(5).readings.map(x=>x.qere.upstream_id),["11jg4"]);
@@ -3355,8 +3358,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/1Kgs/11/1")) {
-        const r=(ed,no)=>verses.find(x=>x.id===ed+"/1Kgs/11/"+no);
+    if (idIndex.has("mt/wlc/1Kgs/11/1")) {
+        const r=(ed,no)=>idIndex.get(ed+"/1Kgs/11/"+no);
         const m=n=>correspondence.find(x=>x.mapping_id==="1kgs-11-"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         assert.deepEqual(m(1).mt,[1,2,3].map(n=>"mt/wlc/1Kgs/11/"+n));
@@ -3372,8 +3375,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/1Kgs/12/1")) {
-        const r=(ed,no)=>verses.find(x=>x.id===ed+"/1Kgs/12/"+no);
+    if (idIndex.has("mt/wlc/1Kgs/12/1")) {
+        const r=(ed,no)=>idIndex.get(ed+"/1Kgs/12/"+no);
         const m=n=>correspondence.find(x=>x.mapping_id==="1kgs-12-"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         assert.equal(gr(2),undefined);
@@ -3392,8 +3395,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/1Kgs/13/1")) {
-        const r=(ed,no)=>verses.find(x=>x.id===ed+"/1Kgs/13/"+no);
+    if (idIndex.has("mt/wlc/1Kgs/13/1")) {
+        const r=(ed,no)=>idIndex.get(ed+"/1Kgs/13/"+no);
         const m=n=>correspondence.find(x=>x.mapping_id==="1kgs-13-"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         assert.match(mt(2).layers.direct.text,/Altar, altar.*Josiah/);
@@ -3410,8 +3413,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/1Kgs/14/1")) {
-        const r=(ed,no)=>verses.find(x=>x.id===ed+"/1Kgs/14/"+no);
+    if (idIndex.has("mt/wlc/1Kgs/14/1")) {
+        const r=(ed,no)=>idIndex.get(ed+"/1Kgs/14/"+no);
         const m=n=>correspondence.find(x=>x.mapping_id==="1kgs-14-"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         assert.equal(m(1).relation,"unmatched");
@@ -3427,8 +3430,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/1Kgs/15/1")) {
-        const r=(ed,no)=>verses.find(x=>x.id===ed+"/1Kgs/15/"+no);
+    if (idIndex.has("mt/wlc/1Kgs/15/1")) {
+        const r=(ed,no)=>idIndex.get(ed+"/1Kgs/15/"+no);
         const m=n=>correspondence.find(x=>x.mapping_id==="1kgs-15-"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         for (const n of [6,32]) {
@@ -3451,8 +3454,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/1Kgs/16/1")) {
-        const r=(ed,no)=>verses.find(x=>x.id===ed+"/1Kgs/16/"+no);
+    if (idIndex.has("mt/wlc/1Kgs/16/1")) {
+        const r=(ed,no)=>idIndex.get(ed+"/1Kgs/16/"+no);
         const m=n=>correspondence.find(x=>x.mapping_id==="1kgs-16-"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         assert.equal(m(1).relation,"unmatched");
@@ -3470,8 +3473,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/1Kgs/17/1")) {
-        const r=(ed,no)=>verses.find(x=>x.id===ed+"/1Kgs/17/"+no);
+    if (idIndex.has("mt/wlc/1Kgs/17/1")) {
+        const r=(ed,no)=>idIndex.get(ed+"/1Kgs/17/"+no);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         assert.match(mt(6).layers.direct.text,/bread and meat in the morning and bread and meat in the evening/);
         assert.match(gr(6).layers.direct.text,/loaves in the morning and meat in the evening/);
@@ -3483,8 +3486,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/1Kgs/18/1")) {
-        const r=(ed,no)=>verses.find(x=>x.id===ed+"/1Kgs/18/"+no);
+    if (idIndex.has("mt/wlc/1Kgs/18/1")) {
+        const r=(ed,no)=>idIndex.get(ed+"/1Kgs/18/"+no);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         assert.match(gr(9).layers.direct.text,/Abdeiou said.*me/);
         assert.doesNotMatch(gr(9).layers.direct.text,/sinned|servant|kill/);
@@ -3501,8 +3504,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/1Kgs/19/1")) {
-        const r=(ed,no)=>verses.find(x=>x.id===ed+"/1Kgs/19/"+no);
+    if (idIndex.has("mt/wlc/1Kgs/19/1")) {
+        const r=(ed,no)=>idIndex.get(ed+"/1Kgs/19/"+no);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         assert.match(mt(3).layers.direct.text,/he saw/);
         assert.match(gr(3).layers.direct.text,/became afraid/);
@@ -3520,8 +3523,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/1Kgs/20/1")) {
-        const r=(ed,ch,no)=>verses.find(x=>x.id===ed+"/1Kgs/"+ch+"/"+no);
+    if (idIndex.has("mt/wlc/1Kgs/20/1")) {
+        const r=(ed,ch,no)=>idIndex.get(ed+"/1Kgs/"+ch+"/"+no);
         const mt=n=>r("mt/wlc",20,n),gr=n=>r("lxx/swete",21,n);
         for (let n=1; n<=43; n++) {
             const m=correspondence.find(x=>x.mapping_id==="1kgs-20-"+n);
@@ -3541,8 +3544,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/1Kgs/21/1")) {
-        const r=(ed,ch,no)=>verses.find(x=>x.id===ed+"/1Kgs/"+ch+"/"+no);
+    if (idIndex.has("mt/wlc/1Kgs/21/1")) {
+        const r=(ed,ch,no)=>idIndex.get(ed+"/1Kgs/"+ch+"/"+no);
         const mt=n=>r("mt/wlc",21,n),gr=n=>r("lxx/swete",20,n);
         for (let n=1; n<=29; n++) {
             const m=correspondence.find(x=>x.mapping_id==="1kgs-21-"+n);
@@ -3567,8 +3570,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/1Kgs/22/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/1Kgs/22/"+n);
+    if (idIndex.has("mt/wlc/1Kgs/22/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/1Kgs/22/"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         const m=n=>correspondence.find(x=>x.mapping_id==="1kgs-22-"+n);
         assert.deepEqual(mt(13).readings.map(x=>x.qere.upstream_id),["11yBS"]);
@@ -3596,8 +3599,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/2Kgs/1/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/1/"+n);
+    if (idIndex.has("mt/wlc/2Kgs/1/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Kgs/1/"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         const m=n=>correspondence.find(x=>x.mapping_id==="2kgs-1-"+n);
         assert.match(mt(2).layers.direct.text,/Baal-zebub/);
@@ -3614,8 +3617,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/2Kgs/2/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/2/"+n);
+    if (idIndex.has("mt/wlc/2Kgs/2/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Kgs/2/"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         assert.match(mt(1).layers.direct.text,/from Gilgal/);
         assert.match(gr(1).layers.direct.text,/from Iereeicho/);
@@ -3633,8 +3636,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/2Kgs/3/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/3/"+n);
+    if (idIndex.has("mt/wlc/2Kgs/3/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Kgs/3/"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         assert.match(mt(4).layers.direct.text,/wool of a hundred thousand rams/);
         assert.match(gr(4).layers.direct.text,/a hundred thousand woolly rams/);
@@ -3649,8 +3652,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/2Kgs/4/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/4/"+n);
+    if (idIndex.has("mt/wlc/2Kgs/4/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Kgs/4/"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         for (const [n,...ids] of [[2,"12WRL"],[3,"12r5i"],[5,"1216M"],[7,"12cc4","12MVU"],[16,"12kWB"],[23,"127rm","12F4N"],[34,"12J1i"]])
             assert.deepEqual(mt(n).readings.map(x=>x.qere.upstream_id),ids);
@@ -3667,8 +3670,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/2Kgs/5/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/5/"+n);
+    if (idIndex.has("mt/wlc/2Kgs/5/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Kgs/5/"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         for (const [n,id] of [[9,"12JqE"],[12,"126a2"],[25,"12vQm"]])
             assert.deepEqual(mt(n).readings.map(x=>x.qere.upstream_id),[id]);
@@ -3687,8 +3690,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/2Kgs/6/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/6/"+n);
+    if (idIndex.has("mt/wlc/2Kgs/6/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Kgs/6/"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         assert.match(mt(5).layers.direct.text,/it was borrowed/);
         assert.match(gr(5).layers.direct.text,/it was hidden/);
@@ -3711,8 +3714,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/2Kgs/7/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/7/"+n);
+    if (idIndex.has("mt/wlc/2Kgs/7/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Kgs/7/"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         assert.match(gr(1).source_text,/^VIIἡ /);
         assert.equal(gr(1).source_tokens[0].language,null);
@@ -3734,8 +3737,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/2Kgs/8/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/8/"+n);
+    if (idIndex.has("mt/wlc/2Kgs/8/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Kgs/8/"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         for (const [n,id] of [[1,"12Wxh"],[10,"125P4"],[17,"12jxp"]])
             assert.deepEqual(mt(n).readings.map(x=>x.qere.upstream_id),[id]);
@@ -3753,8 +3756,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/2Kgs/9/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/9/"+n);
+    if (idIndex.has("mt/wlc/2Kgs/9/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Kgs/9/"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         for (const [n,id] of [[15,"12JFe"],[25,"12xcf"],[33,"12x2S"],[37,"126sJ"]])
             assert.deepEqual(mt(n).readings.map(x=>x.qere.upstream_id),[id]);
@@ -3773,8 +3776,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/2Kgs/10/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/10/"+n);
+    if (idIndex.has("mt/wlc/2Kgs/10/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Kgs/10/"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         assert.match(mt(1).layers.direct.text,/officials of Jezreel/);
         assert.match(gr(1).layers.direct.text,/officials of Samaria/);
@@ -3792,8 +3795,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/2Kgs/11/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/11/"+n);
+    if (idIndex.has("mt/wlc/2Kgs/11/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Kgs/11/"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         for (const [n,id] of [[1,"12YnQ"],[2,"128fH"],[4,"12PRQ"],[9,"12TnS"],[10,"12SM8"],[15,"12ZxC"],[18,"12omm"],[20,"12k2Q"]])
             assert.deepEqual(mt(n).readings.map(x=>x.qere.upstream_id),[id]);
@@ -3813,10 +3816,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/2Kgs/12/1")) {
-        const mt=n=>verses.find(x=>x.id==="mt/wlc/2Kgs/12/"+n);
-        const gr=n=>verses.find(x=>x.id==="lxx/swete/2Kgs/12/"+n);
-        const opening=verses.find(x=>x.id==="lxx/swete/2Kgs/11/21");
+    if (idIndex.has("mt/wlc/2Kgs/12/1")) {
+        const mt=n=>idIndex.get("mt/wlc/2Kgs/12/"+n);
+        const gr=n=>idIndex.get("lxx/swete/2Kgs/12/"+n);
+        const opening=idIndex.get("lxx/swete/2Kgs/11/21");
         const m=n=>correspondence.find(x=>x.mapping_id==="2kgs-12-"+n);
         assert.deepEqual(m(1).lxx,[opening.id]);
         assert.equal(m(1).relation,"partial");
@@ -3834,8 +3837,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/2Kgs/13/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/13/"+n);
+    if (idIndex.has("mt/wlc/2Kgs/13/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Kgs/13/"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         assert.match(mt(1).layers.direct.text,/seventeen years/);
         assert.match(gr(1).layers.direct.text,/seven years and ten years/);
@@ -3853,8 +3856,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/2Kgs/14/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/14/"+n);
+    if (idIndex.has("mt/wlc/2Kgs/14/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Kgs/14/"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         for (const [n,id] of [[2,"12rrT"],[6,"12ywD"],[7,"12yHv"],[12,"12frk"],[13,"12zbT"]])
             assert.deepEqual(mt(n).readings.map(x=>x.qere.upstream_id),[id]);
@@ -3873,8 +3876,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/2Kgs/15/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/15/"+n);
+    if (idIndex.has("mt/wlc/2Kgs/15/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Kgs/15/"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         assert.match(mt(5).layers.direct.text,/separate house and Jotham/);
         assert.match(gr(5).layers.direct.text,/Haffousoth and Jonathan/);
@@ -3892,8 +3895,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/2Kgs/16/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/16/"+n);
+    if (idIndex.has("mt/wlc/2Kgs/16/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Kgs/16/"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         for (const [n,id] of [[6,"128XN"],[15,"12zJN"],[17,"12XUn"],[18,"12PHM"]])
             assert.deepEqual(mt(n).readings.map(x=>x.qere.upstream_id),[id]);
@@ -3912,8 +3915,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/2Kgs/17/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/17/"+n);
+    if (idIndex.has("mt/wlc/2Kgs/17/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Kgs/17/"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         for (const [n,ids] of [[13,["12z6T"]],[16,["12a9C"]],[21,["12gFy"]],[31,["12eQ5","12ew3"]]])
             assert.deepEqual(mt(n).readings.map(x=>x.qere.upstream_id),ids);
@@ -3938,8 +3941,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/2Kgs/18/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/18/"+n);
+    if (idIndex.has("mt/wlc/2Kgs/18/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Kgs/18/"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         assert.match(mt(2).layers.direct.text,/Abi/);
         assert.match(gr(2).layers.direct.text,/Abou/);
@@ -3966,8 +3969,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/2Kgs/19/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/19/"+n);
+    if (idIndex.has("mt/wlc/2Kgs/19/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Kgs/19/"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         const printed=gr(1).source_tokens[0], king=gr(1).source_tokens[1];
         assert.equal(printed.surface,"XIX");
@@ -3993,8 +3996,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/2Kgs/20/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/20/"+n);
+    if (idIndex.has("mt/wlc/2Kgs/20/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Kgs/20/"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         assert.equal(mt(4).readings[0].qere.upstream_id,"12kL7");
         assert.match(mt(4).layers.direct.text,/middle city/);
@@ -4015,8 +4018,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/2Kgs/21/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/21/"+n);
+    if (idIndex.has("mt/wlc/2Kgs/21/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Kgs/21/"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         assert.match(mt(1).layers.direct.text,/Hephzibah/);
         assert.match(gr(1).layers.direct.text,/Opheiba/);
@@ -4037,8 +4040,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/2Kgs/22/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/22/"+n);
+    if (idIndex.has("mt/wlc/2Kgs/22/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Kgs/22/"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         assert.match(mt(1).layers.direct.text,/Jedidah/);
         assert.match(gr(1).layers.direct.text,/Iedeia/);
@@ -4057,8 +4060,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/2Kgs/23/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/23/"+n);
+    if (idIndex.has("mt/wlc/2Kgs/23/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Kgs/23/"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         const [heading,word]=gr(1).source_tokens;
         assert.equal(heading.surface,"XXIII");
@@ -4083,8 +4086,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/2Kgs/24/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/24/"+n);
+    if (idIndex.has("mt/wlc/2Kgs/24/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Kgs/24/"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         const [heading,word]=gr(1).source_tokens;
         assert.equal(heading.surface,"XXIV");
@@ -4109,8 +4112,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/2Kgs/25/1")) {
-        const r=(ed,n)=>verses.find(x=>x.id===ed+"/2Kgs/25/"+n);
+    if (idIndex.has("mt/wlc/2Kgs/25/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Kgs/25/"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         const [heading,word]=gr(1).source_tokens;
         assert.equal(heading.surface,"XXV");
@@ -4134,8 +4137,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/1Chr/1/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/1/"+n);
+    if (idIndex.has("mt/wlc/1Chr/1/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/1Chr/1/"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         for (const [n,id] of [[11,"13bmv"],[46,"13V8b"],[51,"13mGU"]])
             assert.deepEqual(mt(n).readings.map(x=>x.qere.upstream_id),[id]);
@@ -4175,8 +4178,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/1Chr/2/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/2/"+n);
+    if (idIndex.has("mt/wlc/1Chr/2/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/1Chr/2/"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         for (const [n,id] of [[16,"13yP1"],[55,"13xKf"]])
             assert.deepEqual(mt(n).readings.map(x=>x.qere.upstream_id),[id]);
@@ -4206,8 +4209,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/1Chr/3/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/3/"+n);
+    if (idIndex.has("mt/wlc/1Chr/3/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/1Chr/3/"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         for (const n of [1,4,19,21])
             assert.equal(correspondence.find(m=>m.mapping_id==="1chr-3-"+n).relation,"partial");
@@ -4237,8 +4240,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/1Chr/4/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/4/"+n);
+    if (idIndex.has("mt/wlc/1Chr/4/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/1Chr/4/"+n);
         const mt=n=>r("mt/wlc",n),gr=n=>r("lxx/swete",n);
         for (const [n,id] of [[7,"13aWe"],[20,"134i9"],[41,"13ojQ"]])
             assert.deepEqual(mt(n).readings.map(x=>x.qere.upstream_id),[id]);
@@ -4263,8 +4266,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/1Chr/5/1")) {
-        const r=(ed,c,n)=>verses.find(v=>v.id===ed+"/1Chr/"+c+"/"+n);
+    if (idIndex.has("mt/wlc/1Chr/5/1")) {
+        const r=(ed,c,n)=>idIndex.get(ed+"/1Chr/"+c+"/"+n);
         const mt=n=>r("mt/wlc",5,n), gr=(c,n)=>r("lxx/swete",c,n);
         const map=n=>correspondence.find(m=>m.mapping_id==="1chr-5-"+n);
         assert.match(mt(1).layers.direct.text,/defiled his father’s beds/);
@@ -4291,8 +4294,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/1Chr/6/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/6/"+n);
+    if (idIndex.has("mt/wlc/1Chr/6/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/1Chr/6/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         const map=n=>correspondence.find(m=>m.mapping_id==="1chr-6-"+n);
         assert.deepEqual(map(1).lxx,[gr(16).id]);
@@ -4324,8 +4327,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/1Chr/7/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/7/"+n);
+    if (idIndex.has("mt/wlc/1Chr/7/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/1Chr/7/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         const map=n=>correspondence.find(m=>m.mapping_id==="1chr-7-"+n);
         for (const [n,ids] of [[1,["13D5E"]],[10,["13tTX"]],[31,["13cpy"]],[34,["13grp","133iU"]]])
@@ -4349,8 +4352,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/1Chr/8/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/8/"+n);
+    if (idIndex.has("mt/wlc/1Chr/8/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/1Chr/8/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.deepEqual(mt(25).readings.map(q=>q.qere.upstream_id),["13KVb"]);
         const heading=gr(6).source_tokens.find(t=>t.surface==="οὗτοιυἱοὶ");
@@ -4383,8 +4386,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/1Chr/9/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/9/"+n);
+    if (idIndex.has("mt/wlc/1Chr/9/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/1Chr/9/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         const q=mt(4).readings[0];
         assert.equal(q.ketiv.upstream_id,"1339a");
@@ -4412,8 +4415,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/1Chr/10/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/10/"+n);
+    if (idIndex.has("mt/wlc/1Chr/10/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/1Chr/10/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.match(mt(3).layers.direct.text,/found him/);
         assert.match(gr(3).layers.direct.text,/found them/);
@@ -4433,8 +4436,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         for(const surf of ["ἐφύ","λαξεν"]) assert.ok(active.has(gr(13).source_tokens.find(t=>t.surface===surf).components[0].id));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Chr/11/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/11/"+n);
+    if (idIndex.has("mt/wlc/1Chr/11/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/1Chr/11/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         for(const [n,id] of [[11,"13eUm"],[17,"13yML"],[20,"13WV1"],[44,"13JnZ"]])
             assert.deepEqual(mt(n).readings.map(q=>q.qere.upstream_id),[id]);
@@ -4455,8 +4458,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.ok(selected.has(gr(11).source_tokens.find(t=>t.surface===surf).components[0].id));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Chr/12/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/12/"+n);
+    if (idIndex.has("mt/wlc/1Chr/12/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/1Chr/12/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         const map=n=>correspondence.find(m=>m.mapping_id==="1chr-12-"+n);
         for(const [n,id] of [[3,"13cLd"],[6,"13FpW"],[16,"13hNu"],[19,"13icS"]])
@@ -4485,8 +4488,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Chr/13/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/13/"+n);
+    if (idIndex.has("mt/wlc/1Chr/13/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/1Chr/13/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.match(mt(2).layers.direct.text,/our brothers/);
         assert.match(gr(2).layers.direct.text,/your brothers/);
@@ -4514,8 +4517,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Chr/14/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/14/"+n);
+    if (idIndex.has("mt/wlc/1Chr/14/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/1Chr/14/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         for(const [n,id] of [[1,"13WLs"],[10,"13XTu"]])
             assert.deepEqual(mt(n).readings.map(q=>q.qere.upstream_id),[id]);
@@ -4537,8 +4540,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.ok(active.has(gr(16).source_tokens.find(t=>t.surface===surf).components[0].id));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Chr/15/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/15/"+n);
+    if (idIndex.has("mt/wlc/1Chr/15/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/1Chr/15/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.deepEqual(mt(24).readings.map(q=>q.qere.upstream_id),["13r8i"]);
         assert.match(mt(2).layers.direct.text,/chose them to carry the ark/);
@@ -4562,8 +4565,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(27).layers.direct.text,/a robe of fine linen on David/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Chr/16/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/16/"+n);
+    if (idIndex.has("mt/wlc/1Chr/16/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/1Chr/16/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         const map=n=>correspondence.find(m=>m.mapping_id==="1chr-16-"+n);
         assert.equal(gr(24),undefined);
@@ -4599,8 +4602,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(mt(40).layers.direct.text,/through Moses/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Chr/17/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/17/"+n);
+    if (idIndex.has("mt/wlc/1Chr/17/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/1Chr/17/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.match(mt(1).layers.direct.text,/under curtains/);
         assert.match(gr(1).layers.direct.text,/underneath skins/);
@@ -4622,8 +4625,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.ok(active.has(gr(12).source_tokens.find(t=>t.surface===surf).components[0].id));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Chr/18/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/18/"+n);
+    if (idIndex.has("mt/wlc/1Chr/18/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/1Chr/18/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.deepEqual(mt(10).readings.map(q=>q.qere.upstream_id),["13Qnx"]);
         assert.match(mt(1).layers.direct.text,/Gath and its dependent towns/);
@@ -4643,8 +4646,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(17).layers.direct.text,/the priests and Phalteia/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Chr/19/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/19/"+n);
+    if (idIndex.has("mt/wlc/1Chr/19/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/1Chr/19/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.match(mt(1).layers.direct.text,/Nahash, king/);
         assert.doesNotMatch(gr(1).layers.direct.text,/Nahash/);
@@ -4663,8 +4666,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(highlight(gr(3),comforters.id).has(gr(3).source_tokens.find(t=>t.surface==="παρακα").components[0].id));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Chr/20/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/20/"+n);
+    if (idIndex.has("mt/wlc/1Chr/20/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/1Chr/20/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         const map=n=>correspondence.find(m=>m.mapping_id==="1chr-20-"+n);
         assert.equal(gr(3),undefined);
@@ -4691,8 +4694,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(8).layers.direct.text,/four giants/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Chr/21/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/21/"+n);
+    if (idIndex.has("mt/wlc/1Chr/21/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/1Chr/21/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.match(mt(1).layers.direct.text,/against Israel/);
         assert.match(gr(1).layers.direct.text,/in Israel/);
@@ -4715,8 +4718,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(30).layers.direct.text,/did not hurry/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Chr/22/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/22/"+n);
+    if (idIndex.has("mt/wlc/1Chr/22/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/1Chr/22/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.deepEqual(mt(7).readings.map(q=>q.qere.upstream_id),["13W2d"]);
         assert.match(mt(3).layers.direct.text,/doors of the gates.*fittings/);
@@ -4736,8 +4739,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(19).source_tokens.some(t=>t.surface==="υῦν"));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Chr/23/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/23/"+n);
+    if (idIndex.has("mt/wlc/1Chr/23/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/1Chr/23/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.deepEqual(mt(9).readings.map(q=>q.qere.upstream_id),["13UFD"]);
         assert.doesNotMatch(mt(1).layers.direct.text,/in his place/);
@@ -4758,8 +4761,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(gr(32).layers.direct.text,/the holy place/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/1Chr/24/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/24/"+n);
+    if (idIndex.has("mt/wlc/1Chr/24/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/1Chr/24/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         const map=n=>correspondence.find(m=>m.mapping_id==="1chr-24-"+n);
         assert.deepEqual(mt(24).readings.map(q=>q.qere.upstream_id),["13bXf"]);
@@ -4782,8 +4785,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/1Chr/25/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/25/"+n);
+    if (idIndex.has("mt/wlc/1Chr/25/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/1Chr/25/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.deepEqual(mt(1).readings.map(q=>q.qere.upstream_id),["13veq"]);
         assert.match(mt(1).layers.direct.text,/the prophets/);
@@ -4812,8 +4815,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/1Chr/26/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/26/"+n);
+    if (idIndex.has("mt/wlc/1Chr/26/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/1Chr/26/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.deepEqual(mt(25).readings.map(q=>q.qere.upstream_id),["13F7i"]);
         assert.match(mt(1).layers.direct.text,/sons of Asaph/);
@@ -4840,8 +4843,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/1Chr/27/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/27/"+n);
+    if (idIndex.has("mt/wlc/1Chr/27/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/1Chr/27/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.match(mt(1).layers.direct.text,/officers, who served the king/);
         assert.match(gr(1).layers.direct.text,/scribes who served the people/);
@@ -4872,8 +4875,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/1Chr/28/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/28/"+n);
+    if (idIndex.has("mt/wlc/1Chr/28/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/1Chr/28/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.equal(gr(3),undefined);
         const merged=correspondence.find(m=>m.mapping_id==="1chr-28-2");
@@ -4902,8 +4905,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/1Chr/29/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/1Chr/29/"+n);
+    if (idIndex.has("mt/wlc/1Chr/29/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/1Chr/29/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.deepEqual(mt(16).readings.map(q=>q.qere.upstream_id),["139Vh"]);
         assert.match(mt(1).layers.direct.text,/the palace is not for a man/);
@@ -4939,8 +4942,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/2Chr/1/1")) {
-        const r=(ed,ch,n)=>verses.find(v=>v.id===ed+"/2Chr/"+ch+"/"+n);
+    if (idIndex.has("mt/wlc/2Chr/1/1")) {
+        const r=(ed,ch,n)=>idIndex.get(ed+"/2Chr/"+ch+"/"+n);
         const mt=n=>r("mt/wlc",1,n), gr=n=>r("lxx/swete",1,n);
         assert.match(mt(3).layers.direct.text,/tent of meeting/);
         assert.match(gr(3).layers.direct.text,/tent of the testimony/);
@@ -4964,8 +4967,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/2Chr/2/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/2/"+n);
+    if (idIndex.has("mt/wlc/2Chr/2/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Chr/2/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         for (let n=1;n<=17;n++) {
             const m=correspondence.find(m=>m.mapping_id==="2chr-2-"+n);
@@ -4990,8 +4993,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/2Chr/3/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/3/"+n);
+    if (idIndex.has("mt/wlc/2Chr/3/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Chr/3/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.match(mt(1).layers.direct.text,/Moriah.*Ornan/);
         assert.match(gr(1).layers.direct.text,/Amoreia.*Phrna/);
@@ -5023,8 +5026,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/2Chr/4/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/4/"+n);
+    if (idIndex.has("mt/wlc/2Chr/4/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Chr/4/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.match(mt(2).layers.direct.text,/from its rim to its rim/);
         assert.match(gr(2).layers.direct.text,/ten cubits in the diameter/);
@@ -5050,12 +5053,12 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/2Chr/5/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/5/"+n);
+    if (idIndex.has("mt/wlc/2Chr/5/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Chr/5/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.match(mt(1).layers.direct.text,/all the work.*was completed/);
         assert.doesNotMatch(gr(1).layers.direct.text,/was completed/);
-        const prior=verses.find(v=>v.id==="lxx/swete/2Chr/4/22");
+        const prior=idIndex.get("lxx/swete/2Chr/4/22");
         if(prior) assert.match(prior.layers.direct.text,/all the work was completed/);
         assert.match(mt(5).layers.direct.text,/tent of meeting/);
         assert.match(gr(5).layers.direct.text,/tent of the testimony/);
@@ -5074,8 +5077,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/2Chr/6/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/6/"+n);
+    if (idIndex.has("mt/wlc/2Chr/6/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Chr/6/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.doesNotMatch(mt(2).layers.direct.text,/your name/);
         assert.match(gr(2).layers.direct.text,/for your name/);
@@ -5099,8 +5102,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/2Chr/7/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/7/"+n);
+    if (idIndex.has("mt/wlc/2Chr/7/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Chr/7/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.doesNotMatch(mt(2).layers.direct.text,/at that time/);
         assert.match(gr(2).layers.direct.text,/at that time/);
@@ -5120,8 +5123,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(20).layers.direct.text,/remove you from the land/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Chr/8/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/8/"+n);
+    if (idIndex.has("mt/wlc/2Chr/8/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Chr/8/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.match(mt(4).layers.direct.text,/Tadmor.*storage cities/);
         assert.match(gr(4).layers.direct.text,/Oedomor.*fortified cities/);
@@ -5138,8 +5141,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(18).layers.direct.text,/he went.*he took.*four hundred and fifty.*they came/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Chr/9/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/9/"+n);
+    if (idIndex.has("mt/wlc/2Chr/9/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Chr/9/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.match(mt(4).layers.direct.text,/his ascent.*no spirit remained/);
         assert.match(gr(4).layers.direct.text,/the burnt offerings.*she was beside herself/);
@@ -5162,8 +5165,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(29).layers.direct.text,/Ioel, the seer/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Chr/10/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/10/"+n);
+    if (idIndex.has("mt/wlc/2Chr/10/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Chr/10/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.match(gr(2).layers.direct.text,/Ieroboam settled in Aigyptos/);
         assert.doesNotMatch(mt(2).layers.direct.text,/settled/);
@@ -5185,8 +5188,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(18).layers.direct.text,/Roboam sent Adoneiram.*Ieroboam hastened/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Chr/11/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/11/"+n);
+    if (idIndex.has("mt/wlc/2Chr/11/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Chr/11/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.match(mt(1).layers.direct.text,/to fight against Israel/);
         assert.match(gr(1).layers.direct.text,/was fighting against Israel/);
@@ -5208,8 +5211,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(21).layers.direct.text,/thirty concubines/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Chr/12/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/12/"+n);
+    if (idIndex.has("mt/wlc/2Chr/12/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Chr/12/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.ok(gr(2).source_tokens.some(t=>t.surface==="Αἰγύπτου"));
         assert.match(mt(3).layers.direct.text,/sixty thousand horsemen/);
@@ -5230,8 +5233,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.equal((gr(16).layers.direct.text.match(/was buried/g)||[]).length,2);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Chr/13/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/13/"+n);
+    if (idIndex.has("mt/wlc/2Chr/13/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Chr/13/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.match(mt(1).layers.direct.text,/over Judah/);
         assert.match(gr(1).layers.direct.text,/over Israel/);
@@ -5247,14 +5250,14 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(mt(19).readings.map(q=>q.qere.upstream_id),["14Lmq"]);
         assert.match(mt(19).layers.direct.text,/Jeshanah.*Ephrain/);
         assert.match(gr(19).layers.direct.text,/Kana.*Ephron/);
-        const successor=verses.find(v=>v.id==="lxx/swete/2Chr/14/1");
+        const successor=idIndex.get("lxx/swete/2Chr/14/1");
         const m=correspondence.find(m=>m.mapping_id==="2chr-13-23");
         assert.deepEqual(m.mt,[mt(23).id]); assert.deepEqual(m.lxx,[successor.id]);
         assert.match(successor.layers.direct.text,/In the days of Aka, the land of Iouda was quiet ten years/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Chr/14/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/2Chr/14/"+n);
+    if (idIndex.has("mt/wlc/2Chr/14/1")) {
+        const mt=n=>idIndex.get("mt/wlc/2Chr/14/"+n);
         const gr=n=>verses.find(v=>v.id==="lxx/swete/2Chr/14/"+(n+1));
         for (let n=1;n<=14;n++) {
             const m=correspondence.find(m=>m.mapping_id==="2chr-14-"+n);
@@ -5275,8 +5278,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(14).layers.direct.text,/Amazoneis/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Chr/15/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/15/"+n);
+    if (idIndex.has("mt/wlc/2Chr/15/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Chr/15/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.ok(gr(1).source_tokens.some(t=>t.surface==="0δῆδ"));
         assert.match(mt(2).layers.direct.text,/when you are with him/);
@@ -5295,8 +5298,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(18).layers.direct.text,/Daueid, his father.*dedicated things of the house/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Chr/16/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/16/"+n);
+    if (idIndex.has("mt/wlc/2Chr/16/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Chr/16/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.match(mt(1).layers.direct.text,/thirty-sixth year/);
         assert.match(gr(1).layers.direct.text,/thirty-eighth year/);
@@ -5314,8 +5317,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(14).layers.direct.text,/a very great funeral procession/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Chr/17/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/17/"+n);
+    if (idIndex.has("mt/wlc/2Chr/17/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Chr/17/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.match(mt(3).layers.direct.text,/David.*Baals/);
         assert.match(gr(3).layers.direct.text,/his father.*idols/);
@@ -5334,8 +5337,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(12).layers.direct.text,/dwellings.*fortified cities/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Chr/18/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/18/"+n);
+    if (idIndex.has("mt/wlc/2Chr/18/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Chr/18/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.match(mt(4).layers.direct.text,/word of Yahweh/);
         assert.match(gr(4).layers.direct.text,/today the Lord/);
@@ -5355,8 +5358,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(34).layers.direct.text,/battle turned/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Chr/19/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/19/"+n);
+    if (idIndex.has("mt/wlc/2Chr/19/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Chr/19/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.match(mt(1).layers.direct.text,/in peace/);
         assert.doesNotMatch(gr(1).layers.direct.text,/peace/);
@@ -5372,8 +5375,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(11).layers.direct.text,/scribes and the Levites.*the Lord will be with/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Chr/20/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/20/"+n);
+    if (idIndex.has("mt/wlc/2Chr/20/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Chr/20/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.match(mt(1).layers.direct.text,/some from the Ammonites/);
         assert.match(gr(1).layers.direct.text,/some from the Meinaians/);
@@ -5394,8 +5397,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(37).source_tokens.some(t=>t.surface==="bαρσείς"));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Chr/21/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/21/"+n);
+    if (idIndex.has("mt/wlc/2Chr/21/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Chr/21/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.match(mt(2).layers.direct.text,/Azariah.*Azariahu.*king of Israel/);
         assert.match(gr(2).layers.direct.text,/six brothers.*king of Iouda/);
@@ -5413,8 +5416,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(20).layers.direct.text,/without praise/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Chr/22/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/22/"+n);
+    if (idIndex.has("mt/wlc/2Chr/22/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Chr/22/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.match(mt(2).layers.direct.text,/forty-two years old/);
         assert.match(gr(2).layers.direct.text,/twenty years old/);
@@ -5432,8 +5435,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(12).layers.direct.text,/hidden with him/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Chr/23/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/23/"+n);
+    if (idIndex.has("mt/wlc/2Chr/23/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Chr/23/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.match(mt(1).layers.direct.text,/seventh year.*in a covenant/);
         assert.match(gr(1).layers.direct.text,/eighth year.*into a house/);
@@ -5451,8 +5454,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(mt(20).layers.direct.text,/upper gate/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Chr/24/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/24/"+n);
+    if (idIndex.has("mt/wlc/2Chr/24/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Chr/24/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.match(mt(1).layers.direct.text,/Zibiah/);
         assert.match(gr(1).layers.direct.text,/Abia/);
@@ -5479,8 +5482,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(y.lxx,[gr(26).id]);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Chr/25/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/25/"+n);
+    if (idIndex.has("mt/wlc/2Chr/25/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Chr/25/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.match(mt(1).layers.direct.text,/Jehoaddan/);
         assert.match(gr(1).layers.direct.text,/Ionaa/);
@@ -5500,8 +5503,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(28).layers.direct.text,/city of Daueid/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Chr/26/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/26/"+n);
+    if (idIndex.has("mt/wlc/2Chr/26/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Chr/26/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.match(mt(1).layers.direct.text,/people of Judah took Uzziahu/);
         assert.match(gr(1).layers.direct.text,/people of the land took Ochozeias/);
@@ -5523,8 +5526,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Chr/27/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/27/"+n);
+    if (idIndex.has("mt/wlc/2Chr/27/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Chr/27/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.match(mt(1).layers.direct.text,/Jerushah, daughter of Zadok/);
         assert.match(gr(1).layers.direct.text,/Ieroussa, daughter of Sador/);
@@ -5545,8 +5548,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.equal(only.relation,"unmatched");
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Chr/28/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/28/"+n);
+    if (idIndex.has("mt/wlc/2Chr/28/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Chr/28/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.match(mt(4).layers.direct.text,/on the hills/);
         assert.match(gr(4).layers.direct.text,/on the rooftops/);
@@ -5569,8 +5572,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(27).layers.direct.text,/city of Daueid/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Chr/29/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/29/"+n);
+    if (idIndex.has("mt/wlc/2Chr/29/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Chr/29/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.match(mt(3).layers.direct.text,/first year of his reign/);
         assert.doesNotMatch(gr(3).layers.direct.text,/first year/);
@@ -5590,8 +5593,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Chr/30/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/30/"+n);
+    if (idIndex.has("mt/wlc/2Chr/30/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Chr/30/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.match(mt(3).layers.direct.text,/had not consecrated themselves in sufficient numbers/);
         assert.match(gr(3).layers.direct.text,/had not purified themselves in sufficient numbers/);
@@ -5609,8 +5612,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(24).layers.direct.text,/holy gifts of the priests were in abundance/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Chr/31/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/31/"+n);
+    if (idIndex.has("mt/wlc/2Chr/31/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Chr/31/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.match(mt(2).layers.direct.text,/camps of Yahweh/);
         assert.match(gr(2).layers.direct.text,/courts of the house of the Lord.*portion of the king/);
@@ -5633,8 +5636,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(21).layers.direct.text,/with all his soul/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Chr/32/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/32/"+n);
+    if (idIndex.has("mt/wlc/2Chr/32/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Chr/32/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.match(mt(3).layers.direct.text,/his officials/);
         assert.match(gr(3).layers.direct.text,/his elders/);
@@ -5655,8 +5658,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(32).layers.direct.text,/prophecy of Isaias/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/2Chr/33/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/33/"+n);
+    if (idIndex.has("mt/wlc/2Chr/33/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Chr/33/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.ok(gr(1).source_tokens.some(t=>t.surface==="πεντήκοντα" && t.components.length===1));
         assert.match(mt(3).layers.direct.text,/altars for the Baals/);
@@ -5678,8 +5681,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/2Chr/34/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/34/"+n);
+    if (idIndex.has("mt/wlc/2Chr/34/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Chr/34/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.ok(gr(1).source_text.startsWith("Ὢυ ὀκτὼ ἐτῶν"));
         assert.match(mt(3).layers.direct.text,/Asherim, the carved images/);
@@ -5701,8 +5704,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/2Chr/35/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/35/"+n);
+    if (idIndex.has("mt/wlc/2Chr/35/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Chr/35/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.match(mt(1).layers.direct.text,/in Jerusalem/);
         assert.ok(!gr(1).layers.direct.text.includes("Jerusalem"));
@@ -5726,8 +5729,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/2Chr/36/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/2Chr/36/"+n);
+    if (idIndex.has("mt/wlc/2Chr/36/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/2Chr/36/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.match(gr(1).layers.direct.text,/anointed him/);
         assert.ok(!mt(1).layers.direct.text.includes("anointed"));
@@ -5757,8 +5760,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Ezra/1/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/Ezra/1/"+n);
+    if (idIndex.has("mt/wlc/Ezra/1/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/Ezra/1/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.match(mt(1).layers.direct.text,/word of Yahweh.*Yahweh stirred up/);
         assert.match(gr(1).layers.direct.text,/what was spoken.*he stirred up/);
@@ -5778,8 +5781,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Ezra/2/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/Ezra/2/"+n);
+    if (idIndex.has("mt/wlc/Ezra/2/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/Ezra/2/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.equal(mt(1).readings[0].qere.upstream_id,"15PGK");
         assert.match(mt(4).layers.direct.text,/Shephatiah, three hundred seventy-two/);
@@ -5812,8 +5815,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Ezra/3/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/Ezra/3/"+n);
+    if (idIndex.has("mt/wlc/Ezra/3/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/Ezra/3/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.match(mt(2).layers.direct.text,/Zerubbabel/);
         assert.ok(!gr(2).layers.direct.text.includes("Zorobabel"));
@@ -5831,8 +5834,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Ezra/4/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/Ezra/4/"+n);
+    if (idIndex.has("mt/wlc/Ezra/4/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/Ezra/4/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         const langs=v=>[...new Set(v.source_tokens.flatMap(t=>t.components.map(c=>c.language)))];
         for(let n=1;n<=7;n++) assert.deepEqual(langs(mt(n)),["hbo"]);
@@ -5858,8 +5861,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Ezra/5/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/Ezra/5/"+n);
+    if (idIndex.has("mt/wlc/Ezra/5/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/Ezra/5/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.deepEqual(mt(1).readings.map(x=>x.qere.upstream_id),["15KNH","15nkE"]);
         assert.equal(mt(2).readings[0].qere.upstream_id,"15MWU");
@@ -5884,8 +5887,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Ezra/6/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/Ezra/6/"+n);
+    if (idIndex.has("mt/wlc/Ezra/6/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/Ezra/6/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         const langs=v=>[...new Set(v.source_tokens.flatMap(t=>t.components.map(c=>c.language)))];
         for(let n=1;n<=18;n++) assert.deepEqual(langs(mt(n)),["arc"]);
@@ -5915,8 +5918,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Ezra/7/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/Ezra/7/"+n);
+    if (idIndex.has("mt/wlc/Ezra/7/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/Ezra/7/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         const langs=v=>[...new Set(v.source_tokens.flatMap(t=>t.components.map(c=>c.language)))];
         for(let n=1;n<=28;n++) assert.deepEqual(langs(mt(n)),[n>=12&&n<=26?"arc":"hbo"]);
@@ -5941,8 +5944,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(26).layers.direct.text,/discipline.*handing over/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ezra/8/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/Ezra/8/"+n);
+    if (idIndex.has("mt/wlc/Ezra/8/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/Ezra/8/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         assert.equal(gr(5),undefined);
         const only=findMappingForMT(mt(5).id);
@@ -5973,8 +5976,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(!gr(35).layers.direct.text.includes("Lord"));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ezra/9/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/Ezra/9/"+n);
+    if (idIndex.has("mt/wlc/Ezra/9/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/Ezra/9/"+n);
         const mt=n=>r("mt/wlc",n).layers.direct.text, gr=n=>r("lxx/swete",n).layers.direct.text;
         assert.match(mt(1),/Egyptians/);
         assert.match(gr(1),/Moserei/);
@@ -5995,8 +5998,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(14),/we turned back.*Do not be provoked/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ezra/10/1")) {
-        const r=(ed,n)=>verses.find(v=>v.id===ed+"/Ezra/10/"+n);
+    if (idIndex.has("mt/wlc/Ezra/10/1")) {
+        const r=(ed,n)=>idIndex.get(ed+"/Ezra/10/"+n);
         const mt=n=>r("mt/wlc",n), gr=n=>r("lxx/swete",n);
         const m=n=>mt(n).layers.direct.text, g=n=>gr(n).layers.direct.text;
         assert.match(m(1),/prostrating himself.*children/);
@@ -6045,12 +6048,12 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.equal(group.relation,"span");
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Neh/1/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Neh/1/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Neh/11/"+n);
+    if (idIndex.has("mt/wlc/Neh/1/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Neh/1/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Neh/11/"+n);
         for(let n=1;n<=11;n++) {
             assert.ok(gr(n));
-            assert.ok(!verses.some(v=>v.id==="lxx/swete/Neh/1/"+n));
+            assert.ok(!idIndex.has("lxx/swete/Neh/1/"+n));
             const passage=findMappingForMT(mt(n).id);
             assert.deepEqual(passage.lxx,[gr(n).id]);
         }
@@ -6071,9 +6074,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(11).layers.direct.text,/a eunuch to the king/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Neh/2/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Neh/2/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Neh/12/"+n);
+    if (idIndex.has("mt/wlc/Neh/2/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Neh/2/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Neh/12/"+n);
         const m=n=>mt(n).layers.direct.text, g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=20;n++) {
             const passage=findMappingForMT(mt(n).id);
@@ -6104,9 +6107,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(20),/his pure servants/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Neh/3/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Neh/3/"+n);
-        const gr=(c,n)=>verses.find(v=>v.id==="lxx/swete/Neh/"+c+"/"+n);
+    if (idIndex.has("mt/wlc/Neh/3/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Neh/3/"+n);
+        const gr=(c,n)=>idIndex.get("lxx/swete/Neh/"+c+"/"+n);
         const mapping=n=>findMappingForMT(mt(n).id);
         assert.equal(gr(13,7),undefined);
         assert.deepEqual(mapping(7).lxx,[]);
@@ -6128,12 +6131,12 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(mapping(37).lxx,[gr(14,6).id]);
         assert.deepEqual(mapping(38).lxx,[]);
         assert.equal(mapping(38).relation,"unmatched");
-        assert.ok(!verses.some(v=>v.id==="lxx/swete/Neh/13/33"));
+        assert.ok(!idIndex.has("lxx/swete/Neh/13/33"));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Neh/4/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Neh/4/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Neh/14/"+n);
+    if (idIndex.has("mt/wlc/Neh/4/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Neh/4/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Neh/14/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         assert.match(m(1),/Ashdodites/);
         assert.ok(!g(7).includes("Ashdodites"));
@@ -6159,9 +6162,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(!g(23).includes("water"));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Neh/5/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Neh/5/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Neh/15/"+n);
+    if (idIndex.has("mt/wlc/Neh/5/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Neh/5/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Neh/15/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=19;n++) {
             const passage=findMappingForMT(mt(n).id);
@@ -6187,9 +6190,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(18),/choice sheep.*a kid/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Neh/6/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Neh/6/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Neh/16/"+n);
+    if (idIndex.has("mt/wlc/Neh/6/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Neh/6/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Neh/16/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=19;n++) {
             const passage=findMappingForMT(mt(n).id);
@@ -6218,9 +6221,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Neh/7/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Neh/7/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Neh/17/"+n);
+    if (idIndex.has("mt/wlc/Neh/7/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Neh/7/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Neh/17/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=72;n++) {
             const mapping=findMappingForMT(mt(n).id);
@@ -6247,9 +6250,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Neh/8/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Neh/8/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Neh/18/"+n);
+    if (idIndex.has("mt/wlc/Neh/8/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Neh/8/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Neh/18/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for (let n=1;n<=18;n++) {
             const mapping=findMappingForMT(mt(n).id);
@@ -6278,9 +6281,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Neh/9/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Neh/9/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Neh/19/"+n);
+    if (idIndex.has("mt/wlc/Neh/9/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Neh/9/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Neh/19/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for (let n=1;n<=37;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.equal(mt(6).readings[0].qere.upstream_id,"1662m");
@@ -6307,9 +6310,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Neh/10/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Neh/10/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Neh/20/"+n);
+    if (idIndex.has("mt/wlc/Neh/10/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Neh/10/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Neh/20/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         assert.deepEqual(findMappingForMT(mt(1).id).lxx,["lxx/swete/Neh/19/38"]);
         assert.deepEqual(findMappingForMT(mt(12).id).lxx,[]);
@@ -6333,9 +6336,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Neh/11/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Neh/11/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Neh/21/"+n);
+    if (idIndex.has("mt/wlc/Neh/11/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Neh/11/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Neh/21/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         const gaps=new Set([16,20,21,28,29,32,33,34,35]);
         for(let n=1;n<=36;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,gaps.has(n)?[]:[gr(n).id]);
@@ -6354,9 +6357,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Neh/12/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Neh/12/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Neh/22/"+n);
+    if (idIndex.has("mt/wlc/Neh/12/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Neh/12/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Neh/22/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         const gaps=new Set([4,5,6,15,16,17,18,19,20,21,38,40,41]);
         for (let n=1;n<=47;n++) {
@@ -6380,9 +6383,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Neh/13/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Neh/13/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Neh/23/"+n);
+    if (idIndex.has("mt/wlc/Neh/13/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Neh/13/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Neh/23/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=31;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.deepEqual(mt(23).readings.map(x=>x.qere.upstream_id),["16TsQ","16HAP"]);
@@ -6409,9 +6412,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Esth/1/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Esth/1/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Esth/1/"+n);
+    if (idIndex.has("mt/wlc/Esth/1/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Esth/1/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Esth/1/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=22;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.equal(mt(16).readings[0].qere.upstream_id,"172tG");
@@ -6436,9 +6439,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Esth/2/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Esth/2/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Esth/2/"+n);
+    if (idIndex.has("mt/wlc/Esth/2/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Esth/2/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Esth/2/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=23;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         const control=gr(3).source_tokens.find(t=>t.surface.trim()==="\u0081");
@@ -6462,9 +6465,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Esth/3/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Esth/3/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Esth/3/"+n);
+    if (idIndex.has("mt/wlc/Esth/3/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Esth/3/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Esth/3/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=15;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.equal(mt(4).readings[0].qere.upstream_id,"171go");
@@ -6482,9 +6485,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Esth/4/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Esth/4/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Esth/4/"+n);
+    if (idIndex.has("mt/wlc/Esth/4/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Esth/4/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Esth/4/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=17;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,n===6?[]:[gr(n).id]);
         assert.equal(gr(6),undefined);
@@ -6502,9 +6505,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Esth/5/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Esth/5/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Esth/5/"+n);
+    if (idIndex.has("mt/wlc/Esth/5/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Esth/5/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Esth/5/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=14;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,n<3?[]:[gr(n).id]);
         assert.equal(gr(1),undefined);
@@ -6532,9 +6535,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Esth/6/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Esth/6/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Esth/6/"+n);
+    if (idIndex.has("mt/wlc/Esth/6/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Esth/6/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Esth/6/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=12;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         const span=findMappingForMT(mt(13).id);
@@ -6556,9 +6559,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Esth/7/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Esth/7/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Esth/7/"+n);
+    if (idIndex.has("mt/wlc/Esth/7/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Esth/7/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Esth/7/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=10;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(3),/my people as my request/);
@@ -6576,9 +6579,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Esth/8/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Esth/8/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Esth/8/"+n);
+    if (idIndex.has("mt/wlc/Esth/8/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Esth/8/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Esth/8/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=17;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.deepEqual([1,7,13].flatMap(n=>mt(n).readings.map(r=>r.qere.upstream_id)),["173sH","17spB","17s9p","17wPL"]);
@@ -6597,9 +6600,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Esth/9/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Esth/9/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Esth/9/"+n);
+    if (idIndex.has("mt/wlc/Esth/9/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Esth/9/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Esth/9/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=29;n++) {
             const refs=n===5?[]:n===27||n===28?[gr(27).id,gr(28).id]:[gr(n).id];
@@ -6624,9 +6627,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Esth/10/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Esth/10/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Esth/10/"+n+"a");
+    if (idIndex.has("mt/wlc/Esth/10/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Esth/10/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Esth/10/"+n+"a");
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=3;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.ok(!verses.some(v=>/^lxx\/swete\/Esth\/10\/\d+$/.test(v.id)));
@@ -6640,9 +6643,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Job/1/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/1/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/1/"+n);
+    if (idIndex.has("mt/wlc/Job/1/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/1/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/1/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=22;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.deepEqual([4,10,21].flatMap(n=>mt(n).readings.map(r=>r.qere.upstream_id)),["18wM5","18J9J","182tS"]);
@@ -6665,9 +6668,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Job/2/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/2/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/2/"+n);
+    if (idIndex.has("mt/wlc/Job/2/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/2/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/2/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for (let n=1;n<=13;n++) {
             const refs=n===7||n===8?[7,8]:n===9?[9,"9a","9b","9c","9d"]:[n];
@@ -6691,9 +6694,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Job/3/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/3/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/3/"+n);
+    if (idIndex.has("mt/wlc/Job/3/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/3/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/3/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=26;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,(n===22||n===23?[22,23]:[n]).map(k=>gr(k).id));
         assert.match(m(4),/That day/);
@@ -6713,9 +6716,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Job/4/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/4/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/4/"+n);
+    if (idIndex.has("mt/wlc/Job/4/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/4/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/4/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=21;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(gr(5).source_text,/ἐσπούδασας\.5$/);
@@ -6735,9 +6738,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Job/5/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/5/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/5/"+n);
+    if (idIndex.has("mt/wlc/Job/5/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/5/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/5/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=27;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/holy ones/);
@@ -6757,9 +6760,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Job/6/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/6/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/6/"+n);
+    if (idIndex.has("mt/wlc/Job/6/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/6/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/6/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=30;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.deepEqual([2,21,29].flatMap(n=>mt(n).readings.map(r=>r.qere.upstream_id)),["18jJf","18Env","18zd1"]);
@@ -6779,9 +6782,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Job/7/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/7/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/7/"+n);
+    if (idIndex.has("mt/wlc/Job/7/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/7/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/7/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=21;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n===15?14:n).id]);
         assert.equal(gr(15),undefined);
@@ -6802,9 +6805,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Job/8/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/8/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/8/"+n);
+    if (idIndex.has("mt/wlc/Job/8/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/8/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/8/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=22;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/Bildad the Shuhite/);
@@ -6824,9 +6827,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Job/9/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/9/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/9/"+n);
+    if (idIndex.has("mt/wlc/Job/9/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/9/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/9/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=35;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.deepEqual([13,30].flatMap(n=>mt(n).readings.map(r=>r.qere.upstream_id)),["18BqY","181ME"]);
@@ -6845,9 +6848,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Job/10/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/10/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/10/"+n);
+    if (idIndex.has("mt/wlc/Job/10/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/10/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/10/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=22;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n===22?21:n).id]);
         assert.equal(gr(22),undefined);
@@ -6866,9 +6869,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v => v.id === "mt/wlc/Job/11/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/11/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/11/"+n);
+    if (idIndex.has("mt/wlc/Job/11/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/11/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/11/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=20;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/Zophar the Naamathite/);
@@ -6885,9 +6888,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(17),/prayer.*morning star/);
       }
 
-    if (verses.some(v => v.id === "mt/wlc/Job/12/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/12/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/12/"+n);
+    if (idIndex.has("mt/wlc/Job/12/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/12/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/12/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=25;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(4),/called to God/);
@@ -6908,9 +6911,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(25),/^May they grope/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Job/13/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/13/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/13/"+n);
+    if (idIndex.has("mt/wlc/Job/13/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/13/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/13/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=28;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,
             n===7||n===8?[gr(7).id,gr(8).id]:[gr(n).id]);
@@ -6930,9 +6933,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(28),/a leather bag/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Job/14/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/14/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/14/"+n);
+    if (idIndex.has("mt/wlc/Job/14/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/14/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/14/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=22;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n===7?6:n).id]);
         assert.equal(gr(7),undefined);
@@ -6951,9 +6954,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(19),/endurance of a human/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Job/15/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/15/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/15/"+n);
+    if (idIndex.has("mt/wlc/Job/15/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/15/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/15/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=35;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.deepEqual([15,22,31].flatMap(n=>mt(n).readings.map(r=>r.qere.upstream_id)),["18Vdb","18Ade","18e1m"]);
@@ -6972,9 +6975,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(35),/receive pains/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Job/16/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/16/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/16/"+n);
+    if (idIndex.has("mt/wlc/Job/16/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/16/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/16/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=22;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,
             n===4?[gr(4).id,gr(5).id]:[gr(n<4?n:n+1).id]);
@@ -6995,9 +6998,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(23),/numbered years have come/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Job/17/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/17/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/17/"+n);
+    if (idIndex.has("mt/wlc/Job/17/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/17/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/17/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=16;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/my days are extinguished/);
@@ -7014,9 +7017,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(16),/with me into Hades/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Job/18/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/18/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/18/"+n);
+    if (idIndex.has("mt/wlc/Job/18/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/18/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/18/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=21;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(3),/counted as a beast/);
@@ -7036,9 +7039,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(19),/others will live in what was his/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Job/19/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/19/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/19/"+n);
+    if (idIndex.has("mt/wlc/Job/19/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/19/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/19/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=29;n++){
             const refs=n===4?[4,"4a"]:n===16||n===17?[16,17]:n===25||n===26?[25,26]:[n];
@@ -7073,9 +7076,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(29),/where their substance is/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Job/20/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/20/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/20/"+n);
+    if (idIndex.has("mt/wlc/Job/20/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/20/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/20/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=29;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.deepEqual(mt(11).readings.map(r=>r.qere.upstream_id),["18R1Q"]);
@@ -7094,9 +7097,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(29),/from the overseer/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Job/21/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/21/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/21/"+n);
+    if (idIndex.has("mt/wlc/Job/21/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/21/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/21/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=34;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.deepEqual([13,20].flatMap(n=>mt(n).readings.map(r=>r.qere.upstream_id)),["18Kmu","18Pf6"]);
@@ -7118,9 +7121,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(25).source_tokens.some(t=>t.surface==="φαγὼν"&&t.components.length===1));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Job/22/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/22/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/22/"+n);
+    if (idIndex.has("mt/wlc/Job/22/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/22/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/22/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=30;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(2),/a man be of use to God/);
@@ -7140,9 +7143,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(30),/deliver an innocent one/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Job/23/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/23/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/23/"+n);
+    if (idIndex.has("mt/wlc/Job/23/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/23/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/23/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=17;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.equal(gr(1).source_tokens.find(t=>t.surface.trim()==="᾿")?.components.length,0);
@@ -7160,9 +7163,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(17),/did not know that darkness would come/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Job/24/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/24/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/24/"+n);
+    if (idIndex.has("mt/wlc/Job/24/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/24/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/24/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=25;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.deepEqual([1,6].flatMap(n=>mt(n).readings.map(r=>r.qere.upstream_id)),["186Qq","18Afb"]);
@@ -7183,9 +7186,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(22),/the weak/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Job/25/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/25/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/25/"+n);
+    if (idIndex.has("mt/wlc/Job/25/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/25/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/25/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=6;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/Bildad the Shuhite/);
@@ -7201,9 +7204,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(6),/a human is decay/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Job/26/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/26/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/26/"+n);
+    if (idIndex.has("mt/wlc/Job/26/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/26/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/26/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=14;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.deepEqual([12,14].flatMap(n=>mt(n).readings.map(r=>r.qere.upstream_id)),["18EUu","18jpx","18hwb"]);
@@ -7221,9 +7224,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(14),/drop of a word/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Job/27/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/27/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/27/"+n);
+    if (idIndex.has("mt/wlc/Job/27/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/27/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/27/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=23;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.deepEqual(mt(15).readings.map(r=>r.qere.upstream_id),["18FeL"]);
@@ -7241,9 +7244,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(21),/scorching wind/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Job/28/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/28/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/28/"+n);
+    if (idIndex.has("mt/wlc/Job/28/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/28/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/28/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=28;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(2),/copper is poured from stone/);
@@ -7262,9 +7265,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(28),/reverence for God is wisdom/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Job/29/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/29/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/29/"+n);
+    if (idIndex.has("mt/wlc/Job/29/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/29/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/29/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=25;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(4),/days of my prime/);
@@ -7283,9 +7286,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(23),/thirsting earth/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Job/30/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/30/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/30/"+n);
+    if (idIndex.has("mt/wlc/Job/30/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/30/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/30/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=31;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.deepEqual([11,22].flatMap(n=>mt(n).readings.map(r=>r.qere.upstream_id)),["18EEj","18XBR"]);
@@ -7305,9 +7308,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(29),/a brother of sirens/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Job/31/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/31/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/31/"+n);
+    if (idIndex.has("mt/wlc/Job/31/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/31/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/31/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=40;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.equal(gr(6).source_tokens.find(t=>t.surface.trim()==="§6")?.components.length,0);
@@ -7326,9 +7329,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(g(40),/words of Job/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Job/32/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/32/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/32/"+n);
+    if (idIndex.has("mt/wlc/Job/32/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/32/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/32/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=22;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,
             n===17||n===18?[gr(17).id,gr(18).id]:[gr(n).id]);
@@ -7348,9 +7351,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(22),/moths will eat me/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Job/33/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/33/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/33/"+n);
+    if (idIndex.has("mt/wlc/Job/33/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/33/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/33/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=33;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n===32?31:n).id]);
         assert.equal(gr(32),undefined);
@@ -7371,9 +7374,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(31),/I want you to be justified/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Job/34/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/34/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/34/"+n);
+    if (idIndex.has("mt/wlc/Job/34/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/34/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/34/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=37;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,
             n===31||n===32?[gr(31).id,gr(32).id]:[gr(n).id]);
@@ -7394,9 +7397,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(35),/spoke without understanding/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Job/35/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/35/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/35/"+n);
+    if (idIndex.has("mt/wlc/Job/35/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/35/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/35/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=16;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,
             n===2||n===3?[gr(2).id]:n===13||n===14?[gr(13).id,gr(14).id]:[gr(n).id]);
@@ -7413,9 +7416,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(16),/weighs down words/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Job/36/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/36/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/36/"+n);
+    if (idIndex.has("mt/wlc/Job/36/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/36/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/36/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=33;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,
             n===28?[gr(28).id,gr("28a").id,gr("28b").id]:[gr(n).id]);
@@ -7435,9 +7438,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(31),/food to the one who listens/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Job/37/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/37/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/37/"+n);
+    if (idIndex.has("mt/wlc/Job/37/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/37/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/37/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=24;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.deepEqual(mt(12).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["18MJT","18w2K"]]);
@@ -7453,9 +7456,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(24),/the wise in heart will fear him/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Job/38/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/38/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/38/"+n);
+    if (idIndex.has("mt/wlc/Job/38/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/38/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/38/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=41;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         const paired=mt(1).readings[0];
@@ -7480,9 +7483,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(39),/souls of dragons/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Job/39/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/39/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/39/"+n);
+    if (idIndex.has("mt/wlc/Job/39/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/39/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/39/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=30;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,
             n===27||n===28?[gr(27).id,gr(28).id]:[gr(n).id]);
@@ -7501,9 +7504,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(27),/a vulture perched/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Job/40/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/40/"+n);
-        const gr=(c,n)=>verses.find(v=>v.id==="lxx/swete/Job/"+c+"/"+n);
+    if (idIndex.has("mt/wlc/Job/40/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/40/"+n);
+        const gr=(c,n)=>idIndex.get("lxx/swete/Job/"+c+"/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n<=5?39:40,n<=5?n+30:n-5).layers.direct.text;
         for(let n=1;n<=32;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,
             [gr(n<=5?39:40,n<=5?n+30:n-5).id]);
@@ -7525,9 +7528,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(25),/a muzzle around its nose/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Job/41/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/41/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/41/"+n);
+    if (idIndex.has("mt/wlc/Job/41/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/41/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/41/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=26;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,
             n<=3?[gr(1).id,gr(2).id]:[gr(n-1).id]);
@@ -7548,9 +7551,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(25),/those in the waters/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Job/42/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Job/42/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Job/42/"+n);
+    if (idIndex.has("mt/wlc/Job/42/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Job/42/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Job/42/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         const appendix=["17a","17b","17c","17d","17e"];
         for(let n=1;n<=17;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,
@@ -7581,9 +7584,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g("17e"),/king of the Minaeans/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/1/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/1/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/1/"+n);
+    if (idIndex.has("mt/wlc/Ps/1/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/1/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/1/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=6;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         const opening=gr(1);
@@ -7610,9 +7613,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/2/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/2/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/2/"+n);
+    if (idIndex.has("mt/wlc/Ps/2/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/2/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/2/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=12;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(g(2),/Diapsalma/);
@@ -7634,9 +7637,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(12),/from the right way/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/3/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/3/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/3/"+n);
+    if (idIndex.has("mt/wlc/Ps/3/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/3/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/3/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=9;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/A psalm of David, when he fled/);
@@ -7653,9 +7656,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(g(9),/Diapsalma|Selah/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/4/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/4/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/4/"+n);
+    if (idIndex.has("mt/wlc/Ps/4/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/4/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/4/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=9;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/For the director, with stringed instruments/);
@@ -7674,9 +7677,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(9),/settled me apart in hope/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/5/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/5/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/5/"+n);
+    if (idIndex.has("mt/wlc/Ps/5/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/5/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/5/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=13;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/for the flutes/);
@@ -7694,9 +7697,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(13),/crowned us as with a weapon of favor/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/6/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/6/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/6/"+n);
+    if (idIndex.has("mt/wlc/Ps/6/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/6/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/6/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=11;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.deepEqual(mt(4).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["19kwz","19tc4"]]);
@@ -7722,9 +7725,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/7/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/7/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/7/"+n);
+    if (idIndex.has("mt/wlc/Ps/7/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/7/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/7/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=18;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/Shiggaion/);
@@ -7741,9 +7744,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(13),/If you do not turn back/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/8/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/8/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/8/"+n);
+    if (idIndex.has("mt/wlc/Ps/8/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/8/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/8/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=10;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/according to the Gittith/);
@@ -7763,9 +7766,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/9/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/9/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/9/"+n);
+    if (idIndex.has("mt/wlc/Ps/9/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/9/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/9/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=21;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.deepEqual([13,19].flatMap(n=>mt(n).readings.map(r=>r.qere.upstream_id)),["19y7z","19twL"]);
@@ -7785,9 +7788,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(21),/Appoint a lawgiver over them/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/10/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/10/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/9/"+n);
+    if (idIndex.has("mt/wlc/Ps/10/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/10/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/9/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=18;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,
             n===3||n===4?[gr(24).id,gr(25).id]:[gr(n+21).id]);
@@ -7807,9 +7810,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(39),/to vaunt on the earth/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/11/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/11/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/10/"+n);
+    if (idIndex.has("mt/wlc/Ps/11/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/11/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/10/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=7;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.deepEqual(mt(1).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["19Ynf","195pP"]]);
@@ -7823,9 +7826,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(7),/his face saw uprightness/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/12/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/12/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/11/"+n);
+    if (idIndex.has("mt/wlc/Ps/12/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/12/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/11/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=9;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(2),/faithful people have vanished/);
@@ -7842,9 +7845,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(9),/you highly esteemed/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/13/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/13/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/12/"+n);
+    if (idIndex.has("mt/wlc/Ps/13/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/13/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/12/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=6;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         for(const [v,surface] of [[mt(2),"עד"],[mt(3),"עד"],[gr(2),"εως"],[gr(3),"εως"]]) {
@@ -7867,9 +7870,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(6),/the name of the Lord, the Most High/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/14/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/14/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/13/"+n);
+    if (idIndex.has("mt/wlc/Ps/14/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/14/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/13/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=7;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(g(1),/there is not even one/);
@@ -7884,9 +7887,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(7),/brings back the captivity/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/15/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/15/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/14/"+n);
+    if (idIndex.has("mt/wlc/Ps/15/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/15/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/14/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=5;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/A psalm of David/);
@@ -7909,9 +7912,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/16/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/16/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/15/"+n);
+    if (idIndex.has("mt/wlc/Ps/16/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/16/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/15/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=11;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/A miktam of David/);
@@ -7930,9 +7933,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(11),/the ways of life/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/17/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/17/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/16/"+n);
+    if (idIndex.has("mt/wlc/Ps/17/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/17/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/16/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=15;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(JSON.stringify(gr(1).notes),/Προσευχὴ τοῦ Δαυείδ/);
@@ -7952,9 +7955,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(15),/will appear before your face/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/18/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/18/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/17/"+n);
+    if (idIndex.has("mt/wlc/Ps/18/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/18/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/17/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=51;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(5),/cords of death/);
@@ -7985,9 +7988,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/19/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/19/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/18/"+n);
+    if (idIndex.has("mt/wlc/Ps/19/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/19/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/18/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=15;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(4),/; their voice is not heard/);
@@ -8016,9 +8019,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/20/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/20/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/19/"+n);
+    if (idIndex.has("mt/wlc/Ps/20/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/20/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/19/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=10;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(4),/regard your burnt offering as fat.*Selah/);
@@ -8038,9 +8041,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(10),/Lord, save your king and hear us/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/21/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/21/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/20/"+n);
+    if (idIndex.has("mt/wlc/Ps/21/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/21/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/20/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=14;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.deepEqual(mt(2).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["19enN","19vBq"]]);
@@ -8065,9 +8068,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/22/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/22/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/21/"+n);
+    if (idIndex.has("mt/wlc/Ps/22/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/22/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/21/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=32;n++) {
             const map=findMappingForMT(mt(n).id);
@@ -8102,9 +8105,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(32),/whom the Lord made/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/23/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/23/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/22/"+n);
+    if (idIndex.has("mt/wlc/Ps/23/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/23/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/22/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=6;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(JSON.stringify(gr(1).notes),/Ψαλμὸς τῷ Δαυείδ/);
@@ -8122,9 +8125,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(6),/will dwell in the house/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/24/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/24/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/23/"+n);
+    if (idIndex.has("mt/wlc/Ps/24/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/24/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/23/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=10;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(JSON.stringify(gr(1).notes),/first day of the week/);
@@ -8146,9 +8149,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(g(10),/Selah|Diapsalma/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/25/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/25/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/24/"+n);
+    if (idIndex.has("mt/wlc/Ps/25/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/25/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/24/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=22;n++) {
             const map=findMappingForMT(mt(n).id);
@@ -8172,9 +8175,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(22).layers.literal.text,/Israel/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/26/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/26/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/25/"+n);
+    if (idIndex.has("mt/wlc/Ps/26/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/26/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/25/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=12;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(JSON.stringify(gr(1).notes),/Τοῦ Δαυείδ.*Of David/);
@@ -8193,9 +8196,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(11),/I walked/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/27/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/27/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/26/"+n);
+    if (idIndex.has("mt/wlc/Ps/27/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/27/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/26/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=14;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(JSON.stringify(gr(1).notes),/before he was anointed/);
@@ -8225,9 +8228,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/28/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/28/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/27/"+n);
+    if (idIndex.has("mt/wlc/Ps/28/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/28/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/27/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=9;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(JSON.stringify(gr(1).notes),/Τοῦ Δαυείδ.*Of David/);
@@ -8254,9 +8257,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/29/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/29/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/28/"+n);
+    if (idIndex.has("mt/wlc/Ps/29/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/29/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/28/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=11;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(JSON.stringify(gr(1).notes),/departure of the tent/);
@@ -8283,9 +8286,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/30/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/30/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/29/"+n);
+    if (idIndex.has("mt/wlc/Ps/30/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/30/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/29/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=13;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.deepEqual(mt(4).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["198b9","192Bh"]]);
@@ -8301,9 +8304,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(13),/my glory may sing praise.*not be pierced/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/31/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/31/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/30/"+n);
+    if (idIndex.has("mt/wlc/Ps/31/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/31/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/30/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=25;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(gr(3).source_text,/οδς/);
@@ -8321,9 +8324,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(24),/the Lord seeks out truth/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/32/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/32/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/31/"+n);
+    if (idIndex.has("mt/wlc/Ps/32/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/32/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/31/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=11;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(JSON.stringify(gr(1).notes),/For understanding, for David/);
@@ -8340,9 +8343,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(9),/restrain the jaws/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/33/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/33/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/32/"+n);
+    if (idIndex.has("mt/wlc/Ps/33/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/33/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/32/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=22;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(JSON.stringify(gr(1).notes),/Τῷ Δαυείδ.*For David/);
@@ -8369,9 +8372,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/34/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/34/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/33/"+n);
+    if (idIndex.has("mt/wlc/Ps/34/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/34/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/33/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=23;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/changed his behavior before Abimelech/);
@@ -8390,9 +8393,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(22),/^Death of sinners is evil/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/35/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/35/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/34/"+n);
+    if (idIndex.has("mt/wlc/Ps/35/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/35/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/34/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=28;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(JSON.stringify(gr(1).notes),/Τῷ Δαυείδ.*For David/);
@@ -8412,9 +8415,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(27),/those wanting the peace of his servant/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/36/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/36/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/35/"+n);
+    if (idIndex.has("mt/wlc/Ps/36/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/36/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/35/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=13;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[6,7].includes(n)?[gr(6).id,gr(7).id]:[gr(n).id]);
         assert.deepEqual(findMappingForMT(mt(6).id).mt,[mt(6).id,mt(7).id]);
@@ -8439,9 +8442,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/37/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/37/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/36/"+n);
+    if (idIndex.has("mt/wlc/Ps/37/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/37/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/36/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=40;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(3),/feed on faithfulness/);
@@ -8470,9 +8473,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/38/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/38/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/37/"+n);
+    if (idIndex.has("mt/wlc/Ps/38/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/38/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/37/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=23;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.doesNotMatch(m(1),/Sabbath/);
@@ -8489,9 +8492,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(21),/I pursued righteousness/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/39/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/39/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/38/"+n);
+    if (idIndex.has("mt/wlc/Ps/39/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/39/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/38/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=14;n++) if(n!==4&&n!==5)
             assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
@@ -8514,9 +8517,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(13),/in the land and a stranger/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/40/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/40/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/39/"+n);
+    if (idIndex.has("mt/wlc/Ps/40/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/40/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/39/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=18;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(3),/pit of roaring/);
@@ -8533,9 +8536,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(17),/continually loving your salvation say always/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/41/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/41/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/40/"+n);
+    if (idIndex.has("mt/wlc/Ps/41/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/41/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/40/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=14;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(2),/consideration for a weak person/);
@@ -8552,9 +8555,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(14),/So be it\. So be it/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/42/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/42/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/41/"+n);
+    if (idIndex.has("mt/wlc/Ps/42/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/42/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/41/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=12;n++) if(n!==6&&n!==7)
             assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
@@ -8575,9 +8578,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(10),/my helper/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/43/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/43/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/42/"+n);
+    if (idIndex.has("mt/wlc/Ps/43/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/43/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/42/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=5;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.doesNotMatch(gr(1).source_text,/Δαυείδ/);
@@ -8585,13 +8588,13 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(3),/they guided me and led me/);
         assert.match(m(4),/joy of my exultation/);
         assert.match(g(4),/gladdens my youth/);
-        const sibling=verses.find(v=>v.id==="mt/wlc/Ps/42/12");
+        const sibling=idIndex.get("mt/wlc/Ps/42/12");
         if(sibling) assert.equal(m(5),sibling.layers.direct.text);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/44/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/44/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/43/"+n);
+    if (idIndex.has("mt/wlc/Ps/44/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/44/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/43/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=27;n++) if(n!==8)
             assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
@@ -8610,9 +8613,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(27),/for the sake of your name/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/45/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/45/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/44/"+n);
+    if (idIndex.has("mt/wlc/Ps/45/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/45/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/44/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=18;n++) if(n!==12&&n!==13)
             assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
@@ -8635,9 +8638,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(18),/^They will remember your name/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/46/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/46/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/45/"+n);
+    if (idIndex.has("mt/wlc/Ps/46/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/46/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/45/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=12;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/according to Alamoth/);
@@ -8655,9 +8658,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(g(12),/Interlude/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/47/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/47/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/46/"+n);
+    if (idIndex.has("mt/wlc/Ps/47/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/47/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/46/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=10;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(gr(2).source_text,/^ΙΙάντα/);
@@ -8672,9 +8675,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(10),/they were greatly exalted/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/48/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/48/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/47/"+n);
+    if (idIndex.has("mt/wlc/Ps/48/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/48/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/47/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=15;n++) if(n!==6&&n!==7)
             assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
@@ -8693,9 +8696,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(g(15),/guide|death/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/49/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/49/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/48/"+n);
+    if (idIndex.has("mt/wlc/Ps/49/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/49/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/48/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=21;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(8),/cannot possibly redeem a brother/);
@@ -8714,9 +8717,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(21).source_text,/ὧν/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/50/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/50/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/49/"+n);
+    if (idIndex.has("mt/wlc/Ps/50/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/50/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/49/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=23;n++) if(n!==2&&n!==3)
             assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
@@ -8737,9 +8740,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(17),/hated childishness/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/51/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/51/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/50/"+n);
+    if (idIndex.has("mt/wlc/Ps/51/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/51/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/50/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=21;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(2),/Bathsheba/);
@@ -8759,9 +8762,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(21),/bring up calves/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/52/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/52/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/51/"+n);
+    if (idIndex.has("mt/wlc/Ps/52/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/52/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/51/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=11;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(gr(1).source_text,/συέσεως/);
@@ -8777,9 +8780,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(10),/fruitful olive tree/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/53/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/53/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/52/"+n);
+    if (idIndex.has("mt/wlc/Ps/53/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/53/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/52/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=7;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/according to Mahalath/);
@@ -8793,9 +8796,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(7),/Lord turns back the captivity/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/54/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/54/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/53/"+n);
+    if (idIndex.has("mt/wlc/Ps/54/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/54/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/53/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=9;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(2),/the Ziphites came and they said/);
@@ -8810,9 +8813,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(9),/you rescued me/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/55/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/55/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/54/"+n);
+    if (idIndex.has("mt/wlc/Ps/55/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/55/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/54/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=24;n++) if(n!==6&&n!==11&&n!==12)
             assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
@@ -8837,9 +8840,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(23),/Cast your care upon the Lord/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/56/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/56/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/55/"+n);
+    if (idIndex.has("mt/wlc/Ps/56/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/56/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/55/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=14;n++) if(n!==3&&n!==4)
             assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
@@ -8859,9 +8862,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(14),/be pleasing before God/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/57/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/57/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/56/"+n);
+    if (idIndex.has("mt/wlc/Ps/57/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/57/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/56/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=12;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         const first=gr(1);
@@ -8883,9 +8886,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(11),/Interlude/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/58/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/58/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/57/"+n);
+    if (idIndex.has("mt/wlc/Ps/58/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/58/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/57/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=12;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(2),/speak righteousness in silence/);
@@ -8901,9 +8904,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(11),/wash his hands/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/59/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/59/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/58/"+n);
+    if (idIndex.has("mt/wlc/Ps/59/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/59/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/58/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=18;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/and they watched the house/);
@@ -8923,9 +8926,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(16),/if they are satisfied/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/60/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/60/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/59/"+n);
+    if (idIndex.has("mt/wlc/Ps/60/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/60/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/59/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=3;n<=14;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         const span=findMappingForMT(mt(1).id);
@@ -8947,9 +8950,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(10),/cauldron of my hope/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/61/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/61/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/60/"+n);
+    if (idIndex.has("mt/wlc/Ps/61/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/61/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/60/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=9;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(3),/Lead me onto a rock higher than me/);
@@ -8963,9 +8966,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(9).source_text,/ἀνόματί/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/62/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/62/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/61/"+n);
+    if (idIndex.has("mt/wlc/Ps/62/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/62/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/61/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=13;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(2),/my soul waits in silence/);
@@ -8986,9 +8989,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(10),/balances to act unjustly/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/63/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/63/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/62/"+n);
+    if (idIndex.has("mt/wlc/Ps/63/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/63/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/62/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=12;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/wilderness of Judah/);
@@ -9004,9 +9007,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(11),/portions of foxes/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/64/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/64/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/63/"+n);
+    if (idIndex.has("mt/wlc/Ps/64/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/64/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/63/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=11;n++) if(n!==3)
             assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
@@ -9024,9 +9027,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(1).source_text,/^Bἰς/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/65/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/65/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/64/"+n);
+    if (idIndex.has("mt/wlc/Ps/65/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/65/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/64/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=14;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(3),/hearer of prayer/);
@@ -9039,9 +9042,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(14),/rams of the flocks put on clothing/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/66/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/66/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/65/"+n);
+    if (idIndex.has("mt/wlc/Ps/66/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/66/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/65/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=20;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.doesNotMatch(m(1),/resurrection/);
@@ -9056,9 +9059,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(13).source_text,/ὁλοκαθτώμασιν/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/67/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/67/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/66/"+n);
+    if (idIndex.has("mt/wlc/Ps/67/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/67/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/66/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=8;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/stringed instruments/);
@@ -9070,9 +9073,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(4).notes.some(x=>x.includes("second refrain")));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/68/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/68/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/67/"+n);
+    if (idIndex.has("mt/wlc/Ps/68/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/68/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/67/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=36;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(5),/desert plains/);
@@ -9090,9 +9093,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(34),/toward the east/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/69/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/69/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/68/"+n);
+    if (idIndex.has("mt/wlc/Ps/69/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/69/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/68/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=37;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/Lilies/);
@@ -9109,9 +9112,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(36),/cities of Judea will be built/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/70/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/70/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/69/"+n);
+    if (idIndex.has("mt/wlc/Ps/70/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/70/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/69/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=6;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.doesNotMatch(m(1),/save me/);
@@ -9124,9 +9127,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(4),/at once/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/71/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/71/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/70/"+n);
+    if (idIndex.has("mt/wlc/Ps/71/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/71/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/70/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=24;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.doesNotMatch(m(1),/Jonadab/);
@@ -9142,9 +9145,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(mt(20).notes.some(x=>x.includes("oral reading")));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/72/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/72/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/71/"+n);
+    if (idIndex.has("mt/wlc/Ps/72/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/72/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/71/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=20;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/For Solomon/);
@@ -9162,9 +9165,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(20),/hymns of David/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/73/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/73/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/72/"+n);
+    if (idIndex.has("mt/wlc/Ps/73/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/73/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/72/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=28;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/psalm of Asaph/);
@@ -9181,9 +9184,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(28),/gates of the daughter Zion/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/74/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/74/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/73/"+n);
+    if (idIndex.has("mt/wlc/Ps/74/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/74/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/73/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=23;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(3),/Lift your steps toward the lasting ruins/);
@@ -9200,9 +9203,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(23),/voice of your suppliants/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/75/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/75/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/74/"+n);
+    if (idIndex.has("mt/wlc/Ps/75/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/75/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/74/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=11;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(2),/your name is near/);
@@ -9216,9 +9219,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(9).notes.some(x=>x.includes("rather than reconciled")));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/76/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/76/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/75/"+n);
+    if (idIndex.has("mt/wlc/Ps/76/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/76/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/75/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=13;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.doesNotMatch(m(1),/Assyrian/);
@@ -9233,9 +9236,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(12).source_text,/^εδξασθε/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/77/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/77/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/76/"+n);
+    if (idIndex.has("mt/wlc/Ps/77/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/77/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/76/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=21;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(4),/remember God and I groan/);
@@ -9251,9 +9254,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(g(19),/lightning/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/78/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/78/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/77/"+n);
+    if (idIndex.has("mt/wlc/Ps/78/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/78/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/77/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=72;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.ok(gr(1).notes.some(x=>x.includes("unnumbered Greek heading")));
@@ -9274,9 +9277,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(72),/understanding of his hands/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/79/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/79/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/78/"+n);
+    if (idIndex.has("mt/wlc/Ps/79/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/79/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/78/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=13;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/heaps of ruins/);
@@ -9288,9 +9291,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(11),/preserve the sons of the ones put to death/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/80/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/80/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/79/"+n);
+    if (idIndex.has("mt/wlc/Ps/80/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/80/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/79/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=20;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         for(const n of [4,8,20]) {
@@ -9307,9 +9310,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(16),/restore what your right hand planted/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/81/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/81/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/80/"+n);
+    if (idIndex.has("mt/wlc/Ps/81/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/81/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/80/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=17;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/the Gittith/);
@@ -9323,9 +9326,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(17),/he satisfied them/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/82/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/82/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/81/"+n);
+    if (idIndex.has("mt/wlc/Ps/82/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/82/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/81/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=8;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/assembly of El/);
@@ -9338,9 +9341,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(7),/you die like human beings/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/83/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/83/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/82/"+n);
+    if (idIndex.has("mt/wlc/Ps/83/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/83/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/82/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=19;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(2),/no silence from you/);
@@ -9354,9 +9357,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(19),/whose name is Lord/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/84/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/84/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/83/"+n);
+    if (idIndex.has("mt/wlc/Ps/84/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/84/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/83/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=13;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(7),/Valley of Baca/);
@@ -9370,9 +9373,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(mt(12).notes.some(x=>x.includes("mercy and truth")));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/85/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/85/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/84/"+n);
+    if (idIndex.has("mt/wlc/Ps/85/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/85/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/84/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=14;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(2),/fortunes of Jacob/);
@@ -9386,9 +9389,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(12),/sprang up/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/86/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/86/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/85/"+n);
+    if (idIndex.has("mt/wlc/Ps/86/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/86/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/85/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=17;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/^A prayer for David/);
@@ -9402,9 +9405,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(11).source_tokens.some(t=>t.surface==="δήγησόν"));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/87/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/87/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/86/"+n);
+    if (idIndex.has("mt/wlc/Ps/87/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/87/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/86/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=7;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(4),/Philistia and Tyre with Cush/);
@@ -9418,9 +9421,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(6).source_tokens.some(t=>t.surface==="γεγενημέναων"));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/88/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/88/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/87/"+n);
+    if (idIndex.has("mt/wlc/Ps/88/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/88/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/87/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=19;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/Heman the Ezrahite/);
@@ -9437,9 +9440,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(g(19),/darkness/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/89/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/89/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/88/"+n);
+    if (idIndex.has("mt/wlc/Ps/89/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/89/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/88/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=53;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n===48?84:n).id]);
         assert.equal(gr(48),undefined);
@@ -9462,9 +9465,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(53),/May it be, may it be/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/90/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/90/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/89/"+n);
+    if (idIndex.has("mt/wlc/Ps/90/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/90/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/89/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=17;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/^A prayer for Moses/);
@@ -9480,9 +9483,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.equal((g(17).match(/works of our hands/g)||[]).length,1);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/91/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/91/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/90/"+n);
+    if (idIndex.has("mt/wlc/Ps/91/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/91/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/90/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=16;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(2),/^I will say to Yahweh/);
@@ -9499,9 +9502,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(16).notes.some(x=>x.includes("numbered heading of the next psalm")));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/92/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/92/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/91/"+n);
+    if (idIndex.has("mt/wlc/Ps/92/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/92/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/91/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=14;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         const span=findMappingForMT(mt(15).id);
@@ -9517,9 +9520,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(mt(16).readings.length);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/93/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/93/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/92/"+n);
+    if (idIndex.has("mt/wlc/Ps/93/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/93/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/92/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=5;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/the world stands firm/);
@@ -9532,9 +9535,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(4),/the Lord is wondrous on high/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/94/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/94/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/93/"+n);
+    if (idIndex.has("mt/wlc/Ps/94/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/94/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/93/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=23;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/shine forth/);
@@ -9549,9 +9552,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(18).source_tokens.some(t=>t.surface==="τ"));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/95/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/95/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/94/"+n);
+    if (idIndex.has("mt/wlc/Ps/95/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/95/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/94/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(const n of [1,2,3,4,5,6,9,10,11]) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         const span=findMappingForMT(mt(7).id);
@@ -9572,9 +9575,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(11),/They will not enter into my rest/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/96/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/96/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/95/"+n);
+    if (idIndex.has("mt/wlc/Ps/96/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/96/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/95/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=13;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.ok(gr(1).notes.some(x=>x.includes("after the captivity")));
@@ -9588,9 +9591,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(11),/the sea and its fullness be shaken/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/97/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/97/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/96/"+n);
+    if (idIndex.has("mt/wlc/Ps/97/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/97/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/96/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=12;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.ok(gr(1).notes.some(x=>x.includes("his land is established")));
@@ -9602,9 +9605,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(11),/^Light dawned/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/98/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/98/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/97/"+n);
+    if (idIndex.has("mt/wlc/Ps/98/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/98/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/97/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=9;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.ok(gr(1).notes.some(x=>x.includes("A psalm for David")));
@@ -9617,9 +9620,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(8),/Rivers will clap their hands together/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/99/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/99/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/98/"+n);
+    if (idIndex.has("mt/wlc/Ps/99/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/99/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/98/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(const n of [1,2,3,4,7,8,9]) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         const span=findMappingForMT(mt(5).id);
@@ -9636,9 +9639,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(6).source_tokens.some(t=>t.kind==="word"&&t.surface==="Μωυσῆς"));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/100/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/100/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/99/"+n);
+    if (idIndex.has("mt/wlc/Ps/100/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/100/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/99/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=5;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/^A psalm for thanksgiving/);
@@ -9651,9 +9654,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(3).notes.some(x=>x.includes("we are his")));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/101/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/101/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/100/"+n);
+    if (idIndex.has("mt/wlc/Ps/101/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/101/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/100/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(const n of [1,3]) {
             const span=findMappingForMT(mt(n).id);
@@ -9672,9 +9675,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(mt(5).notes.some(x=>x.includes("would not eat")));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/102/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/102/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/101/"+n);
+    if (idIndex.has("mt/wlc/Ps/102/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/102/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/101/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=29;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(5),/^My heart was struck/);
@@ -9689,9 +9692,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(27),/you will roll them up like a cloak/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/103/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/103/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/102/"+n);
+    if (idIndex.has("mt/wlc/Ps/103/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/103/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/102/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=22;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(2),/his benefits/);
@@ -9706,9 +9709,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(16),/it will not recognize its place again/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/104/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/104/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/103/"+n);
+    if (idIndex.has("mt/wlc/Ps/104/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/104/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/103/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=35;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(4),/makes winds his messengers/);
@@ -9724,9 +9727,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(g(35),/Praise Yah/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/105/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/105/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/104/"+n);
+    if (idIndex.has("mt/wlc/Ps/105/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/105/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/104/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=45;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.ok(gr(1).notes.some(x=>x.includes("Hallelujah")));
@@ -9742,9 +9745,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(g(45),/Praise Yah/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/106/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/106/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/105/"+n);
+    if (idIndex.has("mt/wlc/Ps/106/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/106/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/105/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=48;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/^Praise Yah/);
@@ -9761,9 +9764,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(48),/may it be/i);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/107/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/107/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/106/"+n);
+    if (idIndex.has("mt/wlc/Ps/107/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/107/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/106/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         const inversions=new Set([20,21,22,23,24,25,39]);
         for(let n=1;n<=43;n++) {
@@ -9784,9 +9787,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(g(35),/dry land/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/108/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/108/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/107/"+n);
+    if (idIndex.has("mt/wlc/Ps/108/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/108/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/107/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=14;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.ok(mt(1).notes.some(x=>x.includes("Psalm 57")&&x.includes("Psalm 60")));
@@ -9800,9 +9803,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(12),/will you not go out/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/109/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/109/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/108/"+n);
+    if (idIndex.has("mt/wlc/Ps/109/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/109/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/108/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=31;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(4),/my love.*I am prayer/);
@@ -9817,9 +9820,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(31),/pursuing my soul/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/110/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/110/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/109/"+n);
+    if (idIndex.has("mt/wlc/Ps/110/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/110/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/109/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=7;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/of Yahweh to my lord/);
@@ -9835,9 +9838,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(6),/a fallen body.*heads/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/111/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/111/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/110/"+n);
+    if (idIndex.has("mt/wlc/Ps/111/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/111/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/110/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=10;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/^Praise Yah!/);
@@ -9851,9 +9854,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(10),/who do it/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/112/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/112/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/111/"+n);
+    if (idIndex.has("mt/wlc/Ps/112/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/112/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/111/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=10;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/^Praise Yah!/);
@@ -9867,9 +9870,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(9).notes.some(x=>x.includes("2 Corinthians 9:9")));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/113/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/113/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/112/"+n);
+    if (idIndex.has("mt/wlc/Ps/113/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/113/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/112/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=9;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/^Praise Yah!/);
@@ -9882,9 +9885,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(9).notes.some(x=>x.includes("Greek genitive plural")&&x.includes("children")));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/114/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/114/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/113/"+n);
+    if (idIndex.has("mt/wlc/Ps/114/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/114/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/113/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=8;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.ok(gr(1).notes.some(x=>x.includes("Greek 113:9")));
@@ -9898,8 +9901,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(8),/pools of water.*springs of water/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/115/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/115/"+n);
+    if (idIndex.has("mt/wlc/Ps/115/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/115/"+n);
         const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/113/"+(n+8));
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=18;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
@@ -9919,12 +9922,12 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(18),/let us, the living, bless/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/116/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/116/"+n);
+    if (idIndex.has("mt/wlc/Ps/116/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/116/"+n);
         const gr=n=>verses.find(v=>v.id===(n<=9?"lxx/swete/Ps/114/"+n:"lxx/swete/Ps/115/"+(n===15?5:n-9)));
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=19;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,n===14?[]:[gr(n).id]);
-        assert.ok(!verses.some(v=>v.id==="lxx/swete/Ps/115/6"));
+        assert.ok(!idIndex.has("lxx/swete/Ps/115/6"));
         assert.match(m(2),/my days/);
         assert.match(g(2),/his days/);
         assert.match(m(8),/you have delivered/);
@@ -9937,9 +9940,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(18),/pay my vows/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/117/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/117/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/116/"+n);
+    if (idIndex.has("mt/wlc/Ps/117/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/117/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/116/"+n);
         for(let n=1;n<=2;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(1).layers.direct.text,/Extol him, all the peoples/);
         assert.match(gr(1).layers.direct.text,/Let all the peoples praise him/);
@@ -9949,9 +9952,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(gr(2).layers.direct.text,/Praise Yah|Hallelujah/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/118/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/118/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/117/"+n);
+    if (idIndex.has("mt/wlc/Ps/118/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/118/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/117/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=29;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,n===4?[]:[gr(n).id]);
         assert.ok(!gr(4));
@@ -9969,9 +9972,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(g(28).endsWith(g(21)));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/119/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/119/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/118/"+n);
+    if (idIndex.has("mt/wlc/Ps/119/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/119/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/118/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         const mapping=n=>findMappingForMT(mt(n).id);
         assert.equal(verses.filter(v=>v.id.startsWith("mt/wlc/Ps/119/")).length,176);
@@ -10000,9 +10003,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(176),/revive your servant/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/120/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/120/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/119/"+n);
+    if (idIndex.has("mt/wlc/Ps/120/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/120/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/119/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=7;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n===4?3:n).id]);
         assert.deepEqual(findMappingForMT(mt(3).id).mt,[mt(3).id,mt(4).id]);
@@ -10015,9 +10018,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(7),/they fought me without cause/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/121/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/121/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/120/"+n);
+    if (idIndex.has("mt/wlc/Ps/121/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/121/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/120/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=8;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/will my help come/);
@@ -10030,9 +10033,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(8),/your coming in and your going out/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/122/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/122/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/121/"+n);
+    if (idIndex.has("mt/wlc/Ps/122/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/122/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/121/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=9;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(2),/your gates, Jerusalem/);
@@ -10045,9 +10048,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(9).notes.some(x=>x.includes("supplied")));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/123/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/123/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/122/"+n);
+    if (idIndex.has("mt/wlc/Ps/123/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/123/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/122/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=4;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/enthroned in the heavens/);
@@ -10058,9 +10061,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(3),/Have mercy on us, Lord; have mercy on us/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/124/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/124/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/123/"+n);
+    if (idIndex.has("mt/wlc/Ps/124/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/124/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/123/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=8;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(2),/Yahweh had not been for us/);
@@ -10073,9 +10076,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(7),/was rescued like a sparrow/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/125/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/125/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/124/"+n);
+    if (idIndex.has("mt/wlc/Ps/125/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/125/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/124/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=5;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/Mount Zion; it will not be shaken; it abides forever/);
@@ -10088,9 +10091,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(5),/into the entanglements/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/126/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/126/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/125/"+n);
+    if (idIndex.has("mt/wlc/Ps/126/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/126/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/125/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=6;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/like dreamers/);
@@ -10104,9 +10107,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(6),/they will come back/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/127/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/127/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/126/"+n);
+    if (idIndex.has("mt/wlc/Ps/127/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/127/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/126/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=5;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/For Solomon.*Unless Yahweh builds/);
@@ -10119,9 +10122,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(5),/will fill his desire.*He will not.*they speak/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/128/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/128/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/127/"+n);
+    if (idIndex.has("mt/wlc/Ps/128/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/128/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/127/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=6;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(2),/labor of your hands/);
@@ -10133,9 +10136,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(6),/Peace be upon Israel/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/129/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/129/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/128/"+n);
+    if (idIndex.has("mt/wlc/Ps/129/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/129/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/128/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=8;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(3),/plowers plowed.*made their furrows long/);
@@ -10147,9 +10150,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(8),/blessing of the Lord be upon us/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/130/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/130/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/129/"+n);
+    if (idIndex.has("mt/wlc/Ps/130/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/130/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/129/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=8;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,n===6||n===7?[gr(6).id,gr(7).id]:[gr(n).id]);
         assert.deepEqual(findMappingForMT(mt(6).id).mt,[mt(6).id,mt(7).id]);
@@ -10163,9 +10166,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(7),/from the watch of morning until night/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/131/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/131/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/130/"+n);
+    if (idIndex.has("mt/wlc/Ps/131/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/131/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/130/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=3;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/^A song of ascents\. For David/);
@@ -10176,9 +10179,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(2),/I raised my soul.*until you repay/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/132/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/132/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/131/"+n);
+    if (idIndex.has("mt/wlc/Ps/132/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/132/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/131/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=18;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/hardships/);
@@ -10194,9 +10197,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(13).notes.some(x=>x.includes("Κύρμιος")));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/133/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/133/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/132/"+n);
+    if (idIndex.has("mt/wlc/Ps/133/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/133/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/132/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=3;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/^A song of ascents\. For David/);
@@ -10208,9 +10211,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(3),/blessing and life forever/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/134/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/134/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/133/"+n);
+    if (idIndex.has("mt/wlc/Ps/134/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/134/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/133/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=2;n++) {
             assert.deepEqual(findMappingForMT(mt(n).id).mt,[mt(1).id,mt(2).id]);
@@ -10225,9 +10228,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(3),/^The Lord.*will bless you from Zion/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/135/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/135/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/134/"+n);
+    if (idIndex.has("mt/wlc/Ps/135/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/135/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/134/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=21;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/^Praise Yah!/);
@@ -10242,9 +10245,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(18),/^May .*become like them/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/136/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/136/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/135/"+n);
+    if (idIndex.has("mt/wlc/Ps/136/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/136/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/135/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=26;n++) {
             const mapping=findMappingForMT(mt(n).id);
@@ -10268,9 +10271,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(26),/Lord of heaven/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/137/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/137/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/136/"+n);
+    if (idIndex.has("mt/wlc/Ps/137/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/137/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/136/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=9;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(2),/our lyres/);
@@ -10285,9 +10288,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(8),/^Wretched daughter/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/138/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/138/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/137/"+n);
+    if (idIndex.has("mt/wlc/Ps/138/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/138/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/137/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=8;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/before the gods/);
@@ -10300,9 +10303,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(7),/stretched out my hands.*saved me/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/139/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/139/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/138/"+n);
+    if (idIndex.has("mt/wlc/Ps/139/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/139/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/138/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=24;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.ok(mt(6).readings.some(x=>x.display==="ketiv"&&x.qere));
@@ -10319,9 +10322,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(23),/my paths/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/140/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/140/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/139/"+n);
+    if (idIndex.has("mt/wlc/Ps/140/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/140/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/139/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=14;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,n===11||n===12?[gr(11).id,gr(12).id]:[gr(n).id]);
         assert.deepEqual(findMappingForMT(mt(11).id).mt,[mt(11).id,mt(12).id]);
@@ -10334,9 +10337,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         for(const n of [10,11,13]) assert.ok(mt(n).readings.some(x=>x.display==="ketiv"&&x.qere));
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/141/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/141/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/140/"+n);
+    if (idIndex.has("mt/wlc/Ps/141/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/141/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/140/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=10;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(2),/incense.*evening offering/);
@@ -10350,9 +10353,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(10),/I am alone until I pass by/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/142/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/142/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/141/"+n);
+    if (idIndex.has("mt/wlc/Ps/142/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/142/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/141/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=8;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/in the cave\. A prayer/);
@@ -10366,9 +10369,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(8),/righteous will wait for me/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/143/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/143/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/142/"+n);
+    if (idIndex.has("mt/wlc/Ps/143/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/143/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/142/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=12;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.ok(gr(1).notes.some(x=>x.includes("his son was pursuing him")));
@@ -10380,9 +10383,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(10),/holy spirit.*straight way/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/144/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/144/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/143/"+n);
+    if (idIndex.has("mt/wlc/Ps/144/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/144/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/143/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=15;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,n===10||n===11?[gr(10).id,gr(11).id]:[gr(n).id]);
         assert.deepEqual(findMappingForMT(mt(10).id).mt,[mt(10).id,mt(11).id]);
@@ -10398,9 +10401,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(14),/^Their cattle/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/145/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/145/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/144/"+n);
+    if (idIndex.has("mt/wlc/Ps/145/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/145/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/144/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=21;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(2),/forever and ever/);
@@ -10414,9 +10417,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(16),/open your hands and/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/146/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/146/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/145/"+n);
+    if (idIndex.has("mt/wlc/Ps/146/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/146/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/145/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=10;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/^Praise Yah!/);
@@ -10429,8 +10432,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(g(10),/Praise Yah|Alleluia/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/147/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/147/"+n);
+    if (idIndex.has("mt/wlc/Ps/147/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/147/"+n);
         const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/"+(n<12?"146/"+n:"147/"+(n-11)));
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=20;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
@@ -10445,9 +10448,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(20),/did not make known his judgments/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/148/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/148/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/148/"+n);
+    if (idIndex.has("mt/wlc/Ps/148/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/148/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/148/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=14;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,n===4||n===5?[gr(4).id,gr(5).id]:[gr(n).id]);
         assert.deepEqual(findMappingForMT(mt(4).id).mt,[mt(4).id,mt(5).id]);
@@ -10462,9 +10465,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(14),/will raise a horn/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/149/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/149/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/149/"+n);
+    if (idIndex.has("mt/wlc/Ps/149/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/149/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/149/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=9;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/^Praise Yah! Sing/);
@@ -10478,9 +10481,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(g(9),/Praise Yah|Alleluia/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Ps/150/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Ps/150/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Ps/150/"+n);
+    if (idIndex.has("mt/wlc/Ps/150/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Ps/150/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Ps/150/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=6;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(1),/^Praise Yah! Praise God in his sanctuary/);
@@ -10493,9 +10496,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(6),/everything that breathes praise the Lord\. Alleluia!$/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Prov/1/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/1/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/1/"+n);
+    if (idIndex.has("mt/wlc/Prov/1/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Prov/1/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Prov/1/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=33;n++) {
             const row=findMappingForMT(mt(n).id);
@@ -10517,9 +10520,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(29),/word of the Lord/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Prov/2/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/2/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/2/"+n);
+    if (idIndex.has("mt/wlc/Prov/2/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Prov/2/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Prov/2/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=22;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,n===7||n===8?[gr(7).id,gr(8).id]:[gr(n).id]);
         assert.deepEqual(findMappingForMT(mt(7).id).mt,[mt(7).id,mt(8).id]);
@@ -10533,9 +10536,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(mt(21).source_text,/BHS|BHQ|anomalous/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Prov/3/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/3/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/3/"+n);
+    if (idIndex.has("mt/wlc/Prov/3/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Prov/3/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Prov/3/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=35;n++) {
             let refs=n===3||n===4?[3,4]:n===16||n===22?[n,n+"a"]:[n];
@@ -10557,9 +10560,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(32),/he does not sit in council with the righteous/);
     }
 
-    if (verses.some(v => v.id === "mt/wlc/Prov/4/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/4/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/4/"+n);
+    if (idIndex.has("mt/wlc/Prov/4/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Prov/4/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Prov/4/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=27;n++) {
             const row=findMappingForMT(mt(n).id);
@@ -10583,9 +10586,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g("27b"),/will make your tracks straight/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Prov/5/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/5/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/5/"+n);
+    if (idIndex.has("mt/wlc/Prov/5/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Prov/5/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Prov/5/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=23;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(4),/wormwood/);
@@ -10600,9 +10603,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(23),/cast out from the fullness of his own life/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Prov/6/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/6/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/6/"+n);
+    if (idIndex.has("mt/wlc/Prov/6/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Prov/6/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Prov/6/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=35;n++) {
             const refs=n===8?[8,"8a","8b","8c"]:n===11?[11,"11a"]:[n];
@@ -10621,9 +10624,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(26),/the price of a prostitute/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Prov/7/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/7/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/7/"+n);
+    if (idIndex.has("mt/wlc/Prov/7/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Prov/7/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Prov/7/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=27;n++) {
             const refs=n===1?[1,"1a"]:n===18?[17]:[n];
@@ -10644,9 +10647,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         for (const n of [13,22]) assert.doesNotMatch(mt(n).source_text,/BHS|BHQ/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Prov/8/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/8/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/8/"+n);
+    if (idIndex.has("mt/wlc/Prov/8/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Prov/8/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Prov/8/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=36;n++) {
             const refs=n===21?[21,"21a"]:n>=32&&n<=34?[32,34]:[n];
@@ -10669,9 +10672,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         for (const n of [20,26,28,35]) assert.doesNotMatch(mt(n).source_text,/BHS|BHQ/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Prov/9/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/9/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/9/"+n);
+    if (idIndex.has("mt/wlc/Prov/9/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Prov/9/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Prov/9/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=18;n++) {
             const refs=[12,18].includes(n)?[n,n+"a",n+"b",n+"c"]:[n];
@@ -10691,9 +10694,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(18),/a trap of Hades/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Prov/10/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/10/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/10/"+n);
+    if (idIndex.has("mt/wlc/Prov/10/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Prov/10/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Prov/10/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=32;n++) {
             const refs=n===4?[4,"4a"]:[n];
@@ -10714,9 +10717,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(26),/an unripe grape.*lawlessness/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Prov/11/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/11/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/11/"+n);
+    if (idIndex.has("mt/wlc/Prov/11/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Prov/11/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Prov/11/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         assert.equal(gr(4),undefined);
         for(let n=1;n<=31;n++) {
@@ -10735,9 +10738,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(31),/scarcely saved/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Prov/12/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/12/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/12/"+n);
+    if (idIndex.has("mt/wlc/Prov/12/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Prov/12/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Prov/12/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=28;n++) {
             const refs=[11,13].includes(n)?[n,n+"a"]:[n];
@@ -10757,9 +10760,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         for(const n of [1,18,24]) assert.doesNotMatch(mt(n).source_text,/BHS|BHQ/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Prov/13/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/13/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/13/"+n);
+    if (idIndex.has("mt/wlc/Prov/13/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Prov/13/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Prov/13/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=25;n++) {
             const refs=n===6?[]:[9,13].includes(n)?[n,n+"a"]:[n];
@@ -10778,9 +10781,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(23),/many years in wealth/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Prov/14/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/14/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/14/"+n);
+    if (idIndex.has("mt/wlc/Prov/14/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Prov/14/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Prov/14/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=35;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(m(12),/its end is ways of death/);
@@ -10796,9 +10799,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         for(const n of [13,31]) assert.doesNotMatch(mt(n).source_text,/BHS|BHQ/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Prov/15/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/15/"+n);
-        const gr=(n,c=15)=>verses.find(v=>v.id==="lxx/swete/Prov/"+c+"/"+n);
+    if (idIndex.has("mt/wlc/Prov/15/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Prov/15/"+n);
+        const gr=(n,c=15)=>idIndex.get("lxx/swete/Prov/"+c+"/"+n);
         const m=n=>mt(n).layers.direct.text,g=(n,c=15)=>gr(n,c).layers.direct.text;
         for(let n=1;n<=33;n++) {
             const refs=n===18?[gr(18),gr("18a")]:n===31?[]:n===30?[gr(2,16)]:n===32?[gr(3,16)]:n===33?[gr(4,16)]:[gr(n)];
@@ -10815,9 +10818,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         for(const n of [3,18,31,32]) assert.doesNotMatch(mt(n).source_text,/BHS|BHQ/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Prov/16/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/16/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/16/"+n);
+    if (idIndex.has("mt/wlc/Prov/16/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Prov/16/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Prov/16/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=33;n++) {
             const refs=n<=9?[1,5,6,7,8,9]:[n];
@@ -10838,9 +10841,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(g(33),/all the just things come from the Lord/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Prov/17/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/17/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/17/"+n);
+    if (idIndex.has("mt/wlc/Prov/17/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Prov/17/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Prov/17/"+n);
         const m=n=>mt(n).layers.direct.text,g=n=>gr(n).layers.direct.text;
         for(let n=1;n<=28;n++) {
             const refs=n===6?[6,"6a"]:[n];
@@ -10857,9 +10860,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         for (const n of [13,27]) assert.ok(mt(n).readings.some(x=>x.display==="ketiv"&&x.qere));
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Prov/18/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/18/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/18/"+n);
+    if (idIndex.has("mt/wlc/Prov/18/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Prov/18/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Prov/18/"+n);
         for(let n=1;n<=24;n++) {
             const refs=n===22?[22,"22a"]:n<23?[n]:[];
             const map=findMappingForMT(mt(n).id);
@@ -10874,9 +10877,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr("22a").layers.direct.text,/casts out a good wife/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Prov/19/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/19/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/19/"+n);
+    if (idIndex.has("mt/wlc/Prov/19/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Prov/19/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Prov/19/"+n);
         for(let n=1;n<=29;n++) {
             const refs=n<3?[]:n===3?["lxx/swete/Prov/18/23"]:[gr(n-3).id];
             const map=findMappingForMT(mt(n).id);
@@ -10895,9 +10898,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(13).layers.direct.text,/will perish/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Prov/20/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/20/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/20/"+n);
+    if (idIndex.has("mt/wlc/Prov/20/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Prov/20/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Prov/20/"+n);
         const refs=[1,2,3,4,5,6,7,8,9,13,14,15,16,0,0,0,0,0,0,10,11,12,17,18,19,20,21,22,23,24];
         for(let n=1;n<=30;n++) {
             const map=findMappingForMT(mt(n).id), ref=refs[n-1];
@@ -10912,9 +10915,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(23).layers.direct.text,/Wisdom is an adornment for young men/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Prov/21/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/21/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/21/"+n);
+    if (idIndex.has("mt/wlc/Prov/21/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Prov/21/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Prov/21/"+n);
         for(let n=1;n<=31;n++) {
             const map=findMappingForMT(mt(n).id);
             assert.deepEqual(map.lxx,n===5?[]:[gr(n).id]);
@@ -10930,9 +10933,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(31).layers.direct.text,/help comes from the Lord/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Prov/22/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/22/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/22/"+n);
+    if (idIndex.has("mt/wlc/Prov/22/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Prov/22/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Prov/22/"+n);
         for(let n=1;n<=29;n++) {
             const refs=n===6?[]:[n===27?26:n===29?28:n,...([8,9,14].includes(n)?[n+"a"]:[])];
             const map=findMappingForMT(mt(n).id);
@@ -10949,9 +10952,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(25).layers.direct.text,/for your…$/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Prov/23/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/23/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/23/"+n);
+    if (idIndex.has("mt/wlc/Prov/23/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Prov/23/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Prov/23/"+n);
         for(let n=1;n<=35;n++) {
             const map=findMappingForMT(mt(n).id);
             assert.deepEqual(map.lxx,n===23?[]:[gr(n).id]);
@@ -10968,9 +10971,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(34).layers.direct.text,/helmsman in a great swell/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Prov/24/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/24/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/24/"+n);
+    if (idIndex.has("mt/wlc/Prov/24/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Prov/24/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Prov/24/"+n);
         for(let n=1;n<=34;n++) {
             const refs=n===22?[22,"22a","22b","22c","22d","22e"]:[n<23?n:n+15];
             assert.deepEqual(findMappingForMT(mt(n).id).lxx,refs.map(ref=>gr(ref).id));
@@ -10987,9 +10990,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(49).layers.direct.text,/like a good runner/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Prov/25/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/25/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/25/"+n);
+    if (idIndex.has("mt/wlc/Prov/25/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Prov/25/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Prov/25/"+n);
         for(let n=1;n<=28;n++) {
             const refs=n===10?[10,"10a"]:n===20?[20,"29a"]:[n];
             assert.deepEqual(findMappingForMT(mt(n).id).lxx,refs.map(ref=>gr(ref).id));
@@ -11004,9 +11007,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(20).layers.direct.text,/vinegar is harmful to a wound/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Prov/26/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/26/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/26/"+n);
+    if (idIndex.has("mt/wlc/Prov/26/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Prov/26/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Prov/26/"+n);
         for(let n=1;n<=28;n++) {
             const refs=n===11?[11,"11a"]:[n];
             assert.deepEqual(findMappingForMT(mt(n).id).lxx,refs.map(ref=>gr(ref).id));
@@ -11021,9 +11024,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(17).layers.direct.text,/the tail of a dog/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Prov/27/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/27/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/27/"+n);
+    if (idIndex.has("mt/wlc/Prov/27/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Prov/27/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Prov/27/"+n);
         for(let n=1;n<=27;n++) {
             const refs=[20,21].includes(n)?[n,n+"a"]:[n];
             assert.deepEqual(findMappingForMT(mt(n).id).lxx,refs.map(ref=>gr(ref).id));
@@ -11038,9 +11041,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(19).layers.direct.text,/faces are unlike other faces/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Prov/28/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/28/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/28/"+n);
+    if (idIndex.has("mt/wlc/Prov/28/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Prov/28/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Prov/28/"+n);
         for(let n=1;n<=28;n++) {
             const refs=n===17?[17,"17a"]:[n];
             assert.deepEqual(findMappingForMT(mt(n).id).lxx,refs.map(ref=>gr(ref).id));
@@ -11053,9 +11056,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(13).layers.direct.text,/recounts reproofs will be loved/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Prov/29/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/29/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/29/"+n);
+    if (idIndex.has("mt/wlc/Prov/29/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Prov/29/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Prov/29/"+n);
         for(let n=1;n<=27;n++) {
             assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         }
@@ -11067,9 +11070,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Prov/30/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/30/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Prov/24/"+n);
+    if (idIndex.has("mt/wlc/Prov/30/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Prov/30/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Prov/24/"+n);
         for(let n=1;n<=33;n++) {
             assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n+(n<=14?23:35)).id]);
         }
@@ -11084,9 +11087,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Prov/31/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Prov/31/"+n);
-        const gr=(chapter,n)=>verses.find(v=>v.id==="lxx/swete/Prov/"+chapter+"/"+n);
+    if (idIndex.has("mt/wlc/Prov/31/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Prov/31/"+n);
+        const gr=(chapter,n)=>idIndex.get("lxx/swete/Prov/"+chapter+"/"+n);
         for(let n=1;n<=31;n++) {
             const grec=n<=9?gr(24,68+n):gr(29,n===25?44:n===26?43:n+18);
             assert.deepEqual(findMappingForMT(mt(n).id).lxx,[grec.id]);
@@ -11112,9 +11115,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Eccl/1/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Eccl/1/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Eccl/1/"+n);
+    if (idIndex.has("mt/wlc/Eccl/1/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Eccl/1/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Eccl/1/"+n);
         const span=findMappingForMT(mt(16).id);
         assert.deepEqual(span.mt,[mt(16).id,mt(17).id]);
         assert.deepEqual(span.lxx,[gr(16).id,gr(17).id]);
@@ -11130,9 +11133,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Eccl/2/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Eccl/2/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Eccl/2/"+n);
+    if (idIndex.has("mt/wlc/Eccl/2/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Eccl/2/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Eccl/2/"+n);
         for(let n=1;n<=26;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(8).layers.direct.text,/a concubine and concubines/);
         assert.match(gr(8).layers.direct.text,/a male cupbearer and female wine-pourers/);
@@ -11146,9 +11149,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Eccl/3/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Eccl/3/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Eccl/3/"+n);
+    if (idIndex.has("mt/wlc/Eccl/3/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Eccl/3/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Eccl/3/"+n);
         for(let n=1;n<=22;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.ok(gr(5).source_tokens.some(t=>t.surface==="περιλήμψεως"));
         assert.match(mt(11).layers.direct.text,/put eternity in their hearts/);
@@ -11162,9 +11165,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Eccl/4/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Eccl/4/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Eccl/4/"+n);
+    if (idIndex.has("mt/wlc/Eccl/4/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Eccl/4/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Eccl/4/"+n);
         for(let n=1;n<=17;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         for(const n of [8,17]) assert.ok(mt(n).readings.some(x=>x.display==="ketiv"&&x.qere));
         assert.match(mt(8).layers.direct.text,/his eyes are not sated/);
@@ -11176,9 +11179,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Eccl/5/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Eccl/5/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Eccl/5/"+n);
+    if (idIndex.has("mt/wlc/Eccl/5/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Eccl/5/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Eccl/5/"+n);
         for(let n=1;n<=19;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         for(const n of [8,10,17]) assert.ok(mt(n).readings.some(x=>x.display==="ketiv"&&x.qere));
         assert.match(mt(1).layers.direct.text,/^Do not be hasty with your mouth/);
@@ -11192,9 +11195,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Eccl/6/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Eccl/6/"+n);
-        const gr=(c,n)=>verses.find(v=>v.id==="lxx/swete/Eccl/"+c+"/"+n);
+    if (idIndex.has("mt/wlc/Eccl/6/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Eccl/6/"+n);
+        const gr=(c,n)=>idIndex.get("lxx/swete/Eccl/"+c+"/"+n);
         for(let n=1;n<=10;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(6,n).id]);
         const span=findMappingForMT(mt(11).id);
         assert.deepEqual(span.mt,[mt(11).id,mt(12).id]);
@@ -11209,9 +11212,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Eccl/7/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Eccl/7/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Eccl/7/"+n);
+    if (idIndex.has("mt/wlc/Eccl/7/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Eccl/7/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Eccl/7/"+n);
         for(let n=1;n<=29;n++) {
             if(n===23||n===24) continue;
             assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n+1).id]);
@@ -11227,9 +11230,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Eccl/8/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Eccl/8/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Eccl/8/"+n);
+    if (idIndex.has("mt/wlc/Eccl/8/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Eccl/8/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Eccl/8/"+n);
         for(let n=1;n<=17;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(1).layers.direct.text,/Who is like the wise one.*hardness of his face is changed/);
         assert.match(gr(1).layers.direct.text,/^The wisdom of a person.*the brazen-faced one will be hated/);
@@ -11240,9 +11243,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(17).layers.direct.text,/For I put all this into my heart/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Eccl/9/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Eccl/9/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Eccl/9/"+n);
+    if (idIndex.has("mt/wlc/Eccl/9/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Eccl/9/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Eccl/9/"+n);
         for(let n=1;n<=18;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.ok(mt(4).readings.some(x=>x.display==="ketiv"&&x.qere));
         assert.doesNotMatch(mt(2).layers.direct.text,/to the evil/);
@@ -11254,9 +11257,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         for (const v of [mt(15),gr(15)]) assert.match(v.layers.direct.text,/a wise poor man/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Eccl/10/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Eccl/10/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Eccl/10/"+n);
+    if (idIndex.has("mt/wlc/Eccl/10/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Eccl/10/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Eccl/10/"+n);
         for(let n=1;n<=20;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         for(const n of [3,10,20]) assert.ok(mt(n).readings.some(x=>x.display==="ketiv"&&x.qere));
         assert.match(mt(1).layers.direct.text,/A little folly is weightier than wisdom/);
@@ -11268,9 +11271,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(19).layers.direct.text,/wine and oil/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Eccl/11/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Eccl/11/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Eccl/11/"+n);
+    if (idIndex.has("mt/wlc/Eccl/11/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Eccl/11/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Eccl/11/"+n);
         for(let n=1;n<=10;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(gr(2).source_text,/ηʹ/);
         assert.match(gr(2).layers.direct.text,/even to eight/);
@@ -11280,9 +11283,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(10).layers.direct.text,/folly are futility/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Eccl/12/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Eccl/12/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Eccl/12/"+n);
+    if (idIndex.has("mt/wlc/Eccl/12/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Eccl/12/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Eccl/12/"+n);
         for(let n=1;n<=14;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.ok(mt(6).readings.some(x=>x.display==="ketiv"&&x.qere));
         assert.match(mt(5).layers.direct.text,/the grasshopper drags itself/);
@@ -11294,9 +11297,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(13).layers.direct.text,/hear the whole/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Song/1/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Song/1/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Song/1/"+n);
+    if (idIndex.has("mt/wlc/Song/1/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Song/1/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Song/1/"+n);
         for(let n=1;n<=17;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(2).layers.direct.text,/expressions of love/);
         assert.match(gr(2).layers.direct.text,/your breasts/);
@@ -11309,9 +11312,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(mt(17).readings.some(x=>x.display==="ketiv"&&x.qere));
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Song/2/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Song/2/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Song/2/"+n);
+    if (idIndex.has("mt/wlc/Song/2/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Song/2/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Song/2/"+n);
         for(let n=1;n<=17;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(1).layers.direct.text,/flower of Sharon/);
         assert.match(gr(1).layers.direct.text,/flower of the plain/);
@@ -11325,9 +11328,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(12).layers.direct.text,/season of pruning/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Song/3/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Song/3/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Song/3/"+n);
+    if (idIndex.has("mt/wlc/Song/3/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Song/3/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Song/3/"+n);
         for(let n=1;n<=11;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.doesNotMatch(mt(1).layers.direct.text,/I called him/);
         assert.match(gr(1).layers.direct.text,/I called him, but he did not answer me/);
@@ -11337,9 +11340,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(gr(11).layers.direct.text,/daughters of Zion/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Song/4/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Song/4/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Song/4/"+n);
+    if (idIndex.has("mt/wlc/Song/4/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Song/4/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Song/4/"+n);
         for(let n=1;n<=16;n++) {
             const map=findMappingForMT(mt(n).id);
             if(n===7||n===8) {
@@ -11360,11 +11363,11 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(gr(16).layers.direct.text,/beloved/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Song/5/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Song/5/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Song/5/"+n);
+    if (idIndex.has("mt/wlc/Song/5/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Song/5/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Song/5/"+n);
         for(let n=1;n<=16;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
-        if(gr(17)) assert.ok(verses.some(v=>v.id==="mt/wlc/Song/6/1"));
+        if(gr(17)) assert.ok(idIndex.has("mt/wlc/Song/6/1"));
         assert.match(mt(1).layers.direct.text,/^I came to my garden.*honeycomb/);
         assert.match(gr(1).layers.direct.text,/^Let my beloved come down.*I entered the garden.*my bread/);
         assert.match(gr(1).source_text,/\(¹\)Εἰοῆλθον/u);
@@ -11376,8 +11379,8 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(12).source_text,/^Ζφθαλμοὶ/u);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Song/6/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Song/6/"+n);
+    if (idIndex.has("mt/wlc/Song/6/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Song/6/"+n);
         const gr=n=>verses.find(v=>v.id===(n===1?"lxx/swete/Song/5/17":"lxx/swete/Song/6/"+(n-1)));
         for(let n=1;n<=12;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(2).layers.direct.text,/My beloved.*beds of balsam/);
@@ -11392,10 +11395,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(12).layers.direct.text,/Amminadab/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Song/7/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Song/7/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Song/7/"+n);
-        const tail=verses.find(v=>v.id==="lxx/swete/Song/6/12");
+    if (idIndex.has("mt/wlc/Song/7/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Song/7/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Song/7/"+n);
+        const tail=idIndex.get("lxx/swete/Song/6/12");
         const span=findMappingForMT(mt(1).id);
         assert.equal(span.relation,"span");
         assert.deepEqual(span.mt,[mt(1).id,mt(2).id]);
@@ -11413,9 +11416,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(10).layers.direct.text,/his turning/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Song/8/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Song/8/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Song/8/"+n);
+    if (idIndex.has("mt/wlc/Song/8/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Song/8/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Song/8/"+n);
         for(let n=1;n<=14;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(2).layers.direct.text,/my pomegranate/);
         assert.doesNotMatch(gr(2).layers.direct.text,/pomegranates?/);
@@ -11429,9 +11432,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/1/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/1/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/1/"+n);
+    if (idIndex.has("mt/wlc/Isa/1/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/1/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/1/"+n);
         for (let n=1;n<=31;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(gr(1).source_text,/^OPAΣΙΣ/u);
         assert.match(gr(1).layers.direct.text,/son of Amoz.*which he saw/);
@@ -11460,9 +11463,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/2/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/2/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/2/"+n);
+    if (idIndex.has("mt/wlc/Isa/2/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/2/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/2/"+n);
         for (let n=1;n<=21;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         const tail=findMappingForMT(mt(22).id);
         assert.equal(tail.relation,"unmatched");
@@ -11489,9 +11492,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/3/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/3/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/3/"+n);
+    if (idIndex.has("mt/wlc/Isa/3/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/3/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/3/"+n);
         for (let n=1;n<=26;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(6).layers.direct.text,/this ruin.*under your hand/);
         assert.match(gr(6).layers.direct.text,/my food be under you/);
@@ -11517,9 +11520,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/4/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/4/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/4/"+n);
+    if (idIndex.has("mt/wlc/Isa/4/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/4/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/4/"+n);
         for (let n=1;n<=6;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(1).layers.direct.text,/on that day/);
         assert.doesNotMatch(gr(1).layers.direct.text,/on that day/);
@@ -11534,9 +11537,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/5/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/5/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/5/"+n);
+    if (idIndex.has("mt/wlc/Isa/5/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/5/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/5/"+n);
         for (let n=1;n<=30;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         for (const n of [2,4]) {
             assert.match(mt(n).layers.direct.text,/bad grapes/);
@@ -11561,9 +11564,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/6/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/6/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/6/"+n);
+    if (idIndex.has("mt/wlc/Isa/6/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/6/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/6/"+n);
         for (let n=1;n<=13;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(1).layers.direct.text,/robe hems filled the temple/);
         assert.match(gr(1).layers.direct.text,/house was full of his glory/);
@@ -11591,9 +11594,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/7/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/7/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/7/"+n);
+    if (idIndex.has("mt/wlc/Isa/7/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/7/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/7/"+n);
         for (let n=1;n<=25;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(3).layers.direct.text,/Shear-jashub/);
         assert.match(gr(3).layers.direct.text,/one left behind, Jasub/);
@@ -11614,9 +11617,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/8/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/8/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/8/"+n);
+    if (idIndex.has("mt/wlc/Isa/8/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/8/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/8/"+n);
         for (let n=1;n<=21;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         const tail=findMappingForMT(mt(22).id);
         assert.equal(tail.relation,"span");
@@ -11624,7 +11627,7 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.deepEqual(tail.lxx,[gr(22).id,"lxx/swete/Isa/9/1"]);
         assert.equal(gr(23),undefined);
         assert.match(gr(22).layers.direct.text,/the one who is in distress/);
-        assert.match(verses.find(v=>v.id==="lxx/swete/Isa/9/1").layers.direct.text,/Zebulun.*Naphtali/);
+        assert.match(idIndex.get("lxx/swete/Isa/9/1").layers.direct.text,/Zebulun.*Naphtali/);
         assert.match(mt(3).layers.direct.text,/Maher-shalal-hash-baz/);
         assert.match(gr(3).layers.direct.text,/Take spoil quickly.*take plunder swiftly/);
         assert.equal(gr(7).source_tokens.filter(w=>w.surface==="τεῖχος").length,1);
@@ -11636,9 +11639,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/9/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/9/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/9/"+n);
+    if (idIndex.has("mt/wlc/Isa/9/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/9/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/9/"+n);
         for (const n of [1,2,3,4,5,6,7,10,11,12,15,16,17,18,19,20]) {
             assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n+1).id]);
         }
@@ -11664,9 +11667,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/10/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/10/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/10/"+n);
+    if (idIndex.has("mt/wlc/Isa/10/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/10/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/10/"+n);
         for (let n=1;n<=34;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(1).layers.direct.text,/decree decrees of injustice/);
         assert.match(gr(1).layers.direct.text,/write evil/);
@@ -11686,9 +11689,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/11/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/11/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/11/"+n);
+    if (idIndex.has("mt/wlc/Isa/11/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/11/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/11/"+n);
         for (let n=1;n<=16;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(1).layers.direct.text,/shoot.*stump of Jesse.*branch.*bear fruit/);
         assert.match(gr(1).layers.direct.text,/rod.*root of Jesse.*flower/);
@@ -11705,9 +11708,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/12/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/12/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/12/"+n);
+    if (idIndex.has("mt/wlc/Isa/12/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/12/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/12/"+n);
         for (let n=1;n<=6;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(1).layers.direct.text,/may your anger turn back/);
         assert.match(gr(1).layers.direct.text,/you turned away your anger.*had mercy/);
@@ -11721,9 +11724,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/13/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/13/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/13/"+n);
+    if (idIndex.has("mt/wlc/Isa/13/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/13/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/13/"+n);
         for (const n of [...Array.from({length:18},(_,i)=>i+1),21,22]) {
             assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         }
@@ -11745,9 +11748,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/14/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/14/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/14/"+n);
+    if (idIndex.has("mt/wlc/Isa/14/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/14/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/14/"+n);
         for (let n=1;n<=32;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(4).layers.direct.text,/taunt against the king of Babylon/);
         assert.match(gr(4).layers.direct.text,/lament against the king of Babylon/);
@@ -11765,9 +11768,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/15/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/15/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/15/"+n);
+    if (idIndex.has("mt/wlc/Isa/15/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/15/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/15/"+n);
         for (let n=1;n<=9;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(1).layers.direct.text,/Ar of Moab.*Kir of Moab/);
         assert.match(gr(1).layers.direct.text,/the wall of Moab/);
@@ -11781,9 +11784,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/16/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/16/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/16/"+n);
+    if (idIndex.has("mt/wlc/Isa/16/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/16/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/16/"+n);
         for (let n=1;n<=14;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(1).layers.direct.text,/Send a lamb.*Sela/);
         assert.match(gr(1).layers.direct.text,/I will send them like creeping things/);
@@ -11801,9 +11804,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/17/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/17/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/17/"+n);
+    if (idIndex.has("mt/wlc/Isa/17/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/17/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/17/"+n);
         for (let n=1;n<=14;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(1).layers.direct.text,/oracle concerning Damascus/);
         assert.doesNotMatch(gr(1).source_text,/Τὸ ῥῆμα/u);
@@ -11818,9 +11821,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/18/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/18/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/18/"+n);
+    if (idIndex.has("mt/wlc/Isa/18/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/18/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/18/"+n);
         for (let n=1;n<=7;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(1).layers.direct.text,/whirring wings.*Cush/);
         assert.match(gr(1).layers.direct.text,/wings of ships.*Ethiopia/);
@@ -11835,9 +11838,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/19/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/19/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/19/"+n);
+    if (idIndex.has("mt/wlc/Isa/19/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/19/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/19/"+n);
         for (let n=1;n<=25;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(1).layers.direct.text,/riding upon a swift cloud/);
         assert.match(gr(1).layers.direct.text,/sits upon a light cloud/);
@@ -11856,9 +11859,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/20/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/20/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/20/"+n);
+    if (idIndex.has("mt/wlc/Isa/20/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/20/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/20/"+n);
         for (let n=1;n<=6;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(1).layers.direct.text,/Tartan.*Sargon/);
         assert.match(gr(1).layers.direct.text,/Tanathan.*Arna/);
@@ -11874,9 +11877,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/21/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/21/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/21/"+n);
+    if (idIndex.has("mt/wlc/Isa/21/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/21/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/21/"+n);
         const lead=findMappingForMT(mt(1).id);
         assert.equal(lead.relation,"span");
         assert.deepEqual(lead.mt,[mt(1).id,mt(2).id]);
@@ -11897,9 +11900,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/22/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/22/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/22/"+n);
+    if (idIndex.has("mt/wlc/Isa/22/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/22/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/22/"+n);
         for (let n=1;n<=22;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         const span=findMappingForMT(mt(23).id);
         assert.equal(span.relation,"span");
@@ -11919,9 +11922,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/23/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/23/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/23/"+n);
+    if (idIndex.has("mt/wlc/Isa/23/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/23/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/23/"+n);
         for (const n of [...Array.from({length:15},(_,i)=>i+1),18]) {
             assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         }
@@ -11944,9 +11947,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/24/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/24/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/24/"+n);
+    if (idIndex.has("mt/wlc/Isa/24/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/24/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/24/"+n);
         for (let n=1;n<=23;n++) if (n!==15 && n!==16) {
             assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         }
@@ -11970,9 +11973,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/25/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/25/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/25/"+n);
+    if (idIndex.has("mt/wlc/Isa/25/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/25/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/25/"+n);
         for (let n=1;n<=12;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(5).layers.direct.text,/heat in a dry land/);
         assert.match(gr(5).layers.direct.text,/thirsting in Zion/);
@@ -11993,9 +11996,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/26/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/26/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/26/"+n);
+    if (idIndex.has("mt/wlc/Isa/26/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/26/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/26/"+n);
         for (const [a,b] of [[2,4],[8,9]]) {
             const span=findMappingForMT(mt(a).id);
             const ns=Array.from({length:b-a+1},(_,i)=>a+i);
@@ -12021,9 +12024,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/27/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/27/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/27/"+n);
+    if (idIndex.has("mt/wlc/Isa/27/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/27/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/27/"+n);
         for (let n=1;n<=13;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.equal((mt(1).layers.direct.text.match(/Leviathan/g)||[]).length,2);
         assert.equal((gr(1).layers.direct.text.match(/dragon/g)||[]).length,3);
@@ -12040,9 +12043,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/28/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/28/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/28/"+n);
+    if (idIndex.has("mt/wlc/Isa/28/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/28/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/28/"+n);
         for (const n of [2,5,27]) {
             const span=findMappingForMT(mt(n).id);
             assert.equal(span.relation,"span");
@@ -12072,9 +12075,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/29/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/29/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/29/"+n);
+    if (idIndex.has("mt/wlc/Isa/29/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/29/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/29/"+n);
         for (let n=1;n<=24;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(1).layers.direct.text,/Ariel, Ariel.*David camped/);
         assert.match(gr(1).layers.direct.text,/David fought.*with Moab/);
@@ -12091,9 +12094,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/30/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/30/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/30/"+n);
+    if (idIndex.has("mt/wlc/Isa/30/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/30/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/30/"+n);
         for (let n=1;n<=33;n++) if (![5,6].includes(n)) {
             assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         }
@@ -12118,9 +12121,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/31/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/31/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/31/"+n);
+    if (idIndex.has("mt/wlc/Isa/31/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/31/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/31/"+n);
         for (const n of [1,4,5,6,7,8,9]) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         const span=findMappingForMT(mt(2).id);
         assert.equal(span.relation,"span");
@@ -12140,9 +12143,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/32/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/32/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/32/"+n);
+    if (idIndex.has("mt/wlc/Isa/32/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/32/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/32/"+n);
         for (let n=1;n<=20;n++) if (![13,14,15].includes(n)) {
             assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         }
@@ -12163,9 +12166,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/33/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/33/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/33/"+n);
+    if (idIndex.has("mt/wlc/Isa/33/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/33/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/33/"+n);
         for (let n=1;n<=24;n++) if (![5,6,18,19].includes(n)) {
             assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         }
@@ -12191,9 +12194,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/34/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/34/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/34/"+n);
+    if (idIndex.has("mt/wlc/Isa/34/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/34/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/34/"+n);
         for (let n=1;n<=17;n++) if (![9,10].includes(n)) {
             assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         }
@@ -12215,9 +12218,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/35/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/35/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/35/"+n);
+    if (idIndex.has("mt/wlc/Isa/35/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/35/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/35/"+n);
         for (const n of [1,2,5,6,7,8]) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         const middle=findMappingForMT(mt(3).id);
         assert.equal(middle.relation,"span");
@@ -12238,9 +12241,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/36/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/36/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/36/"+n);
+    if (idIndex.has("mt/wlc/Isa/36/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/36/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/36/"+n);
         for (let n=1;n<=22;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(7).layers.direct.text,/high places and whose altars/);
         assert.doesNotMatch(gr(7).layers.direct.text,/altars/);
@@ -12260,9 +12263,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/37/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/37/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/37/"+n);
+    if (idIndex.has("mt/wlc/Isa/37/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/37/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/37/"+n);
         for (let n=1;n<=38;n++) if (![10,11,14,15].includes(n)) {
             assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         }
@@ -12289,9 +12292,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/38/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/38/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/38/"+n);
+    if (idIndex.has("mt/wlc/Isa/38/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/38/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/38/"+n);
         for (let n=1;n<=22;n++) if (![16,17].includes(n)) {
             assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         }
@@ -12316,9 +12319,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/39/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/39/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/39/"+n);
+    if (idIndex.has("mt/wlc/Isa/39/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/39/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/39/"+n);
         for (let n=1;n<=8;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(gr(1).layers.direct.text,/letters and envoys and gifts/);
         assert.doesNotMatch(mt(1).layers.direct.text,/envoys/);
@@ -12336,9 +12339,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/40/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/40/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/40/"+n);
+    if (idIndex.has("mt/wlc/Isa/40/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/40/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/40/"+n);
         for (let n=1;n<=31;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         for (const v of [mt(1),gr(1)]) {
             for (const layer of ["direct","literal"]) {
@@ -12364,9 +12367,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/41/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/41/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/41/"+n);
+    if (idIndex.has("mt/wlc/Isa/41/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/41/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/41/"+n);
         for (let n=1;n<=29;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(1).layers.direct.text,/Be silent/);
         assert.match(gr(1).layers.direct.text,/Renew yourselves/);
@@ -12384,9 +12387,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/42/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/42/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/42/"+n);
+    if (idIndex.has("mt/wlc/Isa/42/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/42/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/42/"+n);
         for (let n=1;n<=25;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(gr(1).layers.direct.text,/Jacob, my servant.*Israel, my chosen one/);
         assert.doesNotMatch(mt(1).layers.direct.text,/Jacob|Israel/);
@@ -12405,9 +12408,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/43/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/43/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/43/"+n);
+    if (idIndex.has("mt/wlc/Isa/43/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/43/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/43/"+n);
         for (let n=1;n<=28;n++) if (![18,19].includes(n)) {
             assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         }
@@ -12430,9 +12433,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/44/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/44/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/44/"+n);
+    if (idIndex.has("mt/wlc/Isa/44/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/44/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/44/"+n);
         for (let n=1;n<=28;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(2).layers.direct.text,/Jeshurun/);
         assert.match(gr(2).layers.direct.text,/beloved Israel/);
@@ -12453,9 +12456,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/45/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/45/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/45/"+n);
+    if (idIndex.has("mt/wlc/Isa/45/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/45/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/45/"+n);
         for (let n=1;n<=25;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(1).layers.direct.text,/his anointed one, to Cyrus/);
         assert.match(gr(1).layers.direct.text,/my anointed one, Cyrus/);
@@ -12473,9 +12476,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(23).layers.direct.text,/every tongue will swear by God/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/46/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/46/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/46/"+n);
+    if (idIndex.has("mt/wlc/Isa/46/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/46/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/46/"+n);
         for (let n=1;n<=13;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(1).layers.direct.text,/Nebo is stooping/);
         assert.match(gr(1).layers.direct.text,/Nabo was shattered/);
@@ -12502,9 +12505,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(13).layers.direct.text,/I will not delay/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/47/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/47/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/47/"+n);
+    if (idIndex.has("mt/wlc/Isa/47/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/47/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/47/"+n);
         for (let n=1;n<=15;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n===8?7:n).id]);
         assert.equal(gr(8),undefined);
         assert.deepEqual(findMappingForMT(mt(7).id).mt,[mt(7).id,mt(8).id]);
@@ -12532,9 +12535,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(14).layers.direct.text,/you have coals of fire/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/48/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/48/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/48/"+n);
+    if (idIndex.has("mt/wlc/Isa/48/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/48/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/48/"+n);
         for (let n=1;n<=22;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(1).layers.direct.text,/waters of Judah/);
         assert.doesNotMatch(gr(1).layers.direct.text,/waters/);
@@ -12564,9 +12567,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(22).layers.direct.text,/no rejoicing/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/49/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/49/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/49/"+n);
+    if (idIndex.has("mt/wlc/Isa/49/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/49/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/49/"+n);
         for (let n=1;n<=26;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n===13?12:n).id]);
         assert.equal(gr(13),undefined);
         assert.deepEqual(findMappingForMT(mt(13).id).mt,[mt(12).id,mt(13).id]);
@@ -12599,9 +12602,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(24).layers.direct.text,/unjustly/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/50/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/50/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/50/"+n);
+    if (idIndex.has("mt/wlc/Isa/50/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/50/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/50/"+n);
         for (let n=1;n<=11;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(1).layers.direct.text,/your mother was sent away/);
         assert.match(gr(1).layers.direct.text,/I sent away your mother/);
@@ -12627,9 +12630,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(11).layers.direct.text,/because of me/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/51/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/51/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/51/"+n);
+    if (idIndex.has("mt/wlc/Isa/51/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/51/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/51/"+n);
         for (let n=1;n<=23;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(1).layers.direct.text,/from which you were hewn/);
         assert.match(gr(1).layers.direct.text,/which you quarried/);
@@ -12656,9 +12659,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/52/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/52/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/52/"+n);
+    if (idIndex.has("mt/wlc/Isa/52/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/52/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/52/"+n);
         for (let n=1;n<=15;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n===3?2:n).id]);
         assert.equal(gr(3),undefined);
         assert.deepEqual(findMappingForMT(mt(3).id).mt,[mt(2).id,mt(3).id]);
@@ -12692,9 +12695,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/53/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/53/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/53/"+n);
+    if (idIndex.has("mt/wlc/Isa/53/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/53/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/53/"+n);
         for (let n=1;n<=12;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(gr(1).layers.direct.text,/^Lord, who/);
         assert.match(mt(1).layers.direct.text,/^Who/);
@@ -12721,9 +12724,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/54/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/54/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/54/"+n);
+    if (idIndex.has("mt/wlc/Isa/54/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/54/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/54/"+n);
         for (let n=1;n<=17;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.ok(gr(1).source_tokens.some(t=>t.surface==="ὠίνουσα"));
         assert.ok(gr(5).source_tokens.some(t=>t.surface==="σαβαλὼθ"));
@@ -12751,9 +12754,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/55/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/55/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/55/"+n);
+    if (idIndex.has("mt/wlc/Isa/55/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/55/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/55/"+n);
         for (let n=1;n<=13;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(1).layers.direct.text,/wine and milk/);
         assert.match(gr(1).layers.direct.text,/wine and fat/);
@@ -12783,9 +12786,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/56/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/56/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/56/"+n);
+    if (idIndex.has("mt/wlc/Isa/56/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/56/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/56/"+n);
         for (let n=1;n<=11;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(1).layers.direct.text,/my righteousness to be revealed/);
         assert.match(gr(1).layers.direct.text,/my mercy to be revealed/);
@@ -12811,9 +12814,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/57/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/57/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/57/"+n);
+    if (idIndex.has("mt/wlc/Isa/57/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/57/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/57/"+n);
         for (let n=1;n<=21;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(2).layers.direct.text,/rest on their beds/);
         assert.match(gr(2).layers.direct.text,/His burial will be in peace/);
@@ -12839,9 +12842,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/58/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/58/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/58/"+n);
+    if (idIndex.has("mt/wlc/Isa/58/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/58/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/58/"+n);
         for (let n=1;n<=14;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(5).layers.direct.text,/head like a reed/);
         assert.match(gr(5).layers.direct.text,/neck like a ring/);
@@ -12868,9 +12871,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/59/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/59/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/59/"+n);
+    if (idIndex.has("mt/wlc/Isa/59/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/59/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/59/"+n);
         for (let n=1;n<=21;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(5).layers.direct.text,/will die/);
         assert.match(gr(5).layers.direct.text,/a wind egg.*a basilisk/);
@@ -12897,9 +12900,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/60/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/60/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/60/"+n);
+    if (idIndex.has("mt/wlc/Isa/60/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/60/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/60/"+n);
         for (let n=1;n<=22;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(1).layers.direct.text,/^Arise, shine/);
         const verse=gr(1);
@@ -12926,9 +12929,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/61/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/61/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/61/"+n);
+    if (idIndex.has("mt/wlc/Isa/61/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/61/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/61/"+n);
         for (let n=1;n<=11;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         const opening=mt(1);
         const openingParts=opening.source_tokens.filter(t=>["פְּקַח","קֽוֹחַ"].includes(t.surface));
@@ -12957,9 +12960,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/62/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/62/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/62/"+n);
+    if (idIndex.has("mt/wlc/Isa/62/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/62/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/62/"+n);
         for (let n=1;n<=12;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(1).layers.direct.text,/her salvation/);
         assert.match(gr(1).layers.direct.text,/my salvation/);
@@ -12984,9 +12987,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/63/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/63/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/63/"+n);
+    if (idIndex.has("mt/wlc/Isa/63/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/63/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/63/"+n);
         for (let n=1;n<=18;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(3).layers.direct.text,/I trod a winepress alone/);
         assert.doesNotMatch(gr(3).layers.direct.text,/I trod a winepress alone/);
@@ -13000,13 +13003,13 @@ export function checkChapterRegressions({ verses, correspondence }) {
         const last=findMappingForMT(mt(19).id);
         assert.equal(last.relation,"span");
         assert.deepEqual(last.lxx,["lxx/swete/Isa/63/19","lxx/swete/Isa/64/1"]);
-        assert.match(verses.find(v=>v.id==="lxx/swete/Isa/64/1").layers.direct.text,/^If you open the heaven/);
+        assert.match(idIndex.get("lxx/swete/Isa/64/1").layers.direct.text,/^If you open the heaven/);
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/64/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/64/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/64/"+n);
+    if (idIndex.has("mt/wlc/Isa/64/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/64/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/64/"+n);
         for (let n=1;n<=11;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n+1).id]);
         assert.match(mt(1).layers.direct.text,/fire kindles brushwood.*fire boils waters/);
         assert.match(gr(2).layers.direct.text,/wax melts from fire/);
@@ -13030,9 +13033,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/65/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/65/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/65/"+n);
+    if (idIndex.has("mt/wlc/Isa/65/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/65/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/65/"+n);
         for (const n of [...Array.from({length:19},(_,i)=>i+1),23,24,25])
             assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.deepEqual(mt(4).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["238Zw","23b3J"]]);
@@ -13065,9 +13068,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Isa/66/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Isa/66/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Isa/66/"+n);
+    if (idIndex.has("mt/wlc/Isa/66/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Isa/66/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Isa/66/"+n);
         for (let n=1;n<=24;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(2).layers.direct.text,/all these came to be/);
         assert.match(gr(2).layers.direct.text,/all these things are mine/);
@@ -13093,9 +13096,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Jer/1/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/1/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/1/"+n);
+    if (idIndex.has("mt/wlc/Jer/1/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Jer/1/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Jer/1/"+n);
         for (let n=1;n<=19;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(1).layers.direct.text,/^The words of Jeremiah/);
         assert.match(gr(1).layers.direct.text,/^The word of God/);
@@ -13125,9 +13128,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Jer/2/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/2/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/2/"+n);
+    if (idIndex.has("mt/wlc/Jer/2/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Jer/2/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Jer/2/"+n);
         for (const [n, end, greekNumbers] of [[1,2,[2]],[5,6,[5]],[16,17,[16,17]],[36,37,[36]]]) {
             const row=findMappingForMT(mt(n).id);
             assert.equal(row.relation,"span");
@@ -13162,9 +13165,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Jer/3/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/3/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/3/"+n);
+    if (idIndex.has("mt/wlc/Jer/3/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Jer/3/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Jer/3/"+n);
         for (let n=1;n<=25;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         for (const [n,pairs] of [[2,[["24t98","24YfW"]]],[4,[["24Gne","24uXm"]]],
             [5,[["24tQE","24wtX"]]],[7,[["24JH9","24Cdg"]]],[19,[["24AkY","24e5T"],["24WBd","24jGt"]]]]) {
@@ -13193,9 +13196,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Jer/4/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/4/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/4/"+n);
+    if (idIndex.has("mt/wlc/Jer/4/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Jer/4/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Jer/4/"+n);
         for (let n=1;n<=31;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         for (const [n,pairs] of [[5,[["24Lz7","24C5b"]]],[19,[["24ikx","245Xt"],["24abv","249XH"]]],
             [30,[["24Bi2","24DdX"]]]]) {
@@ -13222,9 +13225,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Jer/5/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/5/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/5/"+n);
+    if (idIndex.has("mt/wlc/Jer/5/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Jer/5/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Jer/5/"+n);
         for (let n=1;n<=31;n++) if (n!==16 && n!==17) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         const pair=findMappingForMT(mt(16).id);
         assert.equal(pair.relation,"span");
@@ -13250,9 +13253,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Jer/6/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/6/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/6/"+n);
+    if (idIndex.has("mt/wlc/Jer/6/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Jer/6/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Jer/6/"+n);
         for (let n=1;n<=30;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         for (const [n,pairs] of [[7,[["249Nr","24FSa"]]],[21,[["24uoD","24vu4"]]],
             [25,[["24VR2","24MrQ"],["24YS7","24ST2"]]],[29,[["24qeA","243Hf"]]]]) {
@@ -13279,9 +13282,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Jer/7/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/7/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/7/"+n);
+    if (idIndex.has("mt/wlc/Jer/7/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Jer/7/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Jer/7/"+n);
         for (let n=1;n<=34;n++) {
             const row=findMappingForMT(mt(n).id);
             if (n===1 || n===27) {
@@ -13310,9 +13313,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Jer/8/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/8/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/8/"+n);
+    if (idIndex.has("mt/wlc/Jer/8/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Jer/8/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Jer/8/"+n);
         for (let n=1;n<=22;n++) {
             const row=findMappingForMT(mt(n).id);
             if (n===11 || n===12) {
@@ -13322,7 +13325,7 @@ export function checkChapterRegressions({ verses, correspondence }) {
             } else assert.deepEqual(row.lxx,[gr(n).id]);
         }
         assert.equal(gr(23),undefined);
-        const lament=verses.find(v=>v.id==="lxx/swete/Jer/9/1");
+        const lament=idIndex.get("lxx/swete/Jer/9/1");
         assert.deepEqual(findMappingForMT(mt(23).id).lxx,[lament.id]);
         assert.match(mt(23).layers.direct.text,/the slain/);
         assert.match(lament.layers.direct.text,/the ones wounded/);
@@ -13345,9 +13348,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(22).layers.direct.text,/resin in Gilead/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Jer/9/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/9/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/9/"+n);
+    if (idIndex.has("mt/wlc/Jer/9/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Jer/9/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Jer/9/"+n);
         for (let n=1;n<=25;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n+1).id]);
         assert.ok(!correspondence.some(r=>r.mt.some(id=>id.startsWith("mt/wlc/Jer/9/")) && r.lxx.includes("lxx/swete/Jer/9/1")));
         assert.deepEqual(mt(7).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["24ZeR","24hgx"]]);
@@ -13371,9 +13374,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(26).layers.direct.text,/upon Idumea and upon Edom/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Jer/10/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/10/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/10/"+n);
+    if (idIndex.has("mt/wlc/Jer/10/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Jer/10/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Jer/10/"+n);
         const row=findMappingForMT(mt(5).id);
         assert.equal(row.relation,"span");
         assert.deepEqual(row.mt,[5,6,7,8,9].map(n=>mt(n).id));
@@ -13405,9 +13408,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(24).layers.direct.text,/Discipline us/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Jer/11/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/11/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/11/"+n);
+    if (idIndex.has("mt/wlc/Jer/11/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Jer/11/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Jer/11/"+n);
         for (let n=1;n<=23;n++) if (n!==7) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.equal(gr(7),undefined);
         assert.equal(findMappingForMT(mt(7).id).relation,"unmatched");
@@ -13432,9 +13435,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(21).layers.direct.text,/seeking my life/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Jer/12/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/12/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/12/"+n);
+    if (idIndex.has("mt/wlc/Jer/12/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Jer/12/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Jer/12/"+n);
         for (let n=1;n<=17;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         for (const [v,stem,word] of [[mt(9),"עיט","prey"],[gr(9),"σπηλαιον","den"],[mt(10),"חלקת","plot"],[gr(10),"μεριδα","portion"]]) {
             const sources=v.source_tokens.flatMap(t=>t.components).filter(c=>c.surface.normalize("NFD").replace(/\p{M}/gu,"")===stem);
@@ -13455,9 +13458,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(gr(17).layers.direct.text,/says the Lord/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Jer/13/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/13/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/13/"+n);
+    if (idIndex.has("mt/wlc/Jer/13/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Jer/13/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Jer/13/"+n);
         for (let n=1;n<=27;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(7).layers.direct.text,/to Perath/);
         assert.match(gr(7).layers.direct.text,/Euphrates river/);
@@ -13478,9 +13481,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Jer/14/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/14/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/14/"+n);
+    if (idIndex.has("mt/wlc/Jer/14/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Jer/14/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Jer/14/"+n);
         for (let n=1;n<=22;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.deepEqual(mt(3).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["24nVn","24rN2"]]);
         assert.deepEqual(mt(14).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["24FwU","249Yo"],["24jBe","24t1Z"]]);
@@ -13509,9 +13512,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(17).layers.direct.text,/your eyes by day and by night/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Jer/15/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/15/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/15/"+n);
+    if (idIndex.has("mt/wlc/Jer/15/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Jer/15/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Jer/15/"+n);
         for (let n=1;n<=21;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         for (const [n,k,q] of [[4,"24Njp","24U8E"],[9,"24Ps1","24x3o"],[11,"24SsZ","24gHx"],[16,"24oke","24Wom"]]) {
             assert.deepEqual(mt(n).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[[k,q]]);
@@ -13532,9 +13535,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(19).layers.direct.text,/from what is worthy/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Jer/16/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/16/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/16/"+n);
+    if (idIndex.has("mt/wlc/Jer/16/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Jer/16/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Jer/16/"+n);
         const open=findMappingForMT(mt(1).id);
         assert.equal(open.relation,"span");
         assert.equal(open,findMappingForMT(mt(2).id));
@@ -13560,9 +13563,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(gr(18).layers.direct.text,/double/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Jer/17/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/17/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/17/"+n);
+    if (idIndex.has("mt/wlc/Jer/17/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Jer/17/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Jer/17/"+n);
         for (let n=1;n<=27;n++) {
             const map=findMappingForMT(mt(n).id);
             if (n<=4) {
@@ -13598,9 +13601,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(26).layers.direct.text,/incense offerings and manna/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Jer/18/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/18/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/18/"+n);
+    if (idIndex.has("mt/wlc/Jer/18/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Jer/18/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Jer/18/"+n);
         for (let n=1;n<=23;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         for (const [n,k,q] of [[3,"24j9y","24FZn"],[10,"24TKy","24Zvg"],[16,"24k8w","24Jo5"],[22,"24bUa","24L1P"],[23,"24GHd","24CbA"]]) {
             assert.deepEqual(mt(n).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[[k,q]]);
@@ -13627,9 +13630,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(21).source_tokens.some(t=>t.surface==="υεανίσκοι"));
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Jer/19/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/19/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/19/"+n);
+    if (idIndex.has("mt/wlc/Jer/19/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Jer/19/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Jer/19/"+n);
         for (let n=1;n<=15;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.deepEqual(mt(2).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["24sBg","24mtF"]]);
         assert.deepEqual(mt(15).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["24w2K","24NL7"]]);
@@ -13652,9 +13655,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(15).source_tokens.some(t=>t.surface==="ἀποντα"));
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Jer/20/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/20/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/20/"+n);
+    if (idIndex.has("mt/wlc/Jer/20/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Jer/20/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Jer/20/"+n);
         for (let n=1;n<=18;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(3).layers.direct.text,/Terror on Every Side/);
         assert.match(gr(3).layers.direct.text,/rather Exile/);
@@ -13678,9 +13681,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(gr(9).layers.direct.text,/heart/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Jer/21/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/21/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/21/"+n);
+    if (idIndex.has("mt/wlc/Jer/21/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Jer/21/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Jer/21/"+n);
         for (let n=1;n<=14;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.deepEqual(mt(9).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["24AcS","24Ui1"]]);
         assert.deepEqual(mt(12).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["24phZ","24ytA"]]);
@@ -13702,9 +13705,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(13).layers.direct.text,/valley of Sor/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Jer/22/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/22/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/22/"+n);
+    if (idIndex.has("mt/wlc/Jer/22/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Jer/22/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Jer/22/"+n);
         for (let n=1;n<=30;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         for (const [n,pairs] of [[4,[["24dUR","24Xge"]]],[6,[["241h7","24yT7"]]],[23,[["24HVc","24zeo"],["24kf1","24ZPC"]]]])
             assert.deepEqual(mt(n).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),pairs);
@@ -13728,9 +13731,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(30).layers.direct.text,/banished/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Jer/23/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/23/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/23/"+n);
+    if (idIndex.has("mt/wlc/Jer/23/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Jer/23/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Jer/23/"+n);
         for (let n=1;n<=40;n++) {
             const mapping=findMappingForMT(mt(n).id);
             if (n===30 || n===31) {
@@ -13759,9 +13762,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(33).layers.direct.text,/You are the burden/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Jer/24/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/24/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/24/"+n);
+    if (idIndex.has("mt/wlc/Jer/24/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Jer/24/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Jer/24/"+n);
         for (let n=1;n<=10;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.deepEqual(mt(9).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["24hFJ","2466z"]]);
         for (const [v,stem,word] of [[mt(2),"דוד","basket"],[gr(2),"καλαθος","basket"],[mt(3),"טבות","good"],[gr(3),"χρηστα","good"],[mt(3),"רעות","bad"],[gr(3),"πονηρα","bad"],[gr(6),"αγαθα","good"]]) {
@@ -13782,9 +13785,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(gr(10).layers.direct.text,/ancestors/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Jer/25/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/25/"+n);
-        const gr=(c,n)=>verses.find(v=>v.id==="lxx/swete/Jer/"+c+"/"+n);
+    if (idIndex.has("mt/wlc/Jer/25/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Jer/25/"+n);
+        const gr=(c,n)=>idIndex.get("lxx/swete/Jer/"+c+"/"+n);
         for (let n=1;n<=38;n++) {
             const row=findMappingForMT(mt(n).id);
             if (n===14) {
@@ -13827,9 +13830,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Jer/26/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/26/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/33/"+n);
+    if (idIndex.has("mt/wlc/Jer/26/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Jer/26/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Jer/33/"+n);
         for (let n=1;n<=24;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.deepEqual(mt(6).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["24PyF","24h7X"]]);
         assert.deepEqual(mt(18).readings.map(r=>[r.ketiv.upstream_id,r.qere.upstream_id]),[["24fjn","24CTb"]]);
@@ -13852,9 +13855,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Jer/27/1")) {
-        const mt=n=>verses.find(v=>v.id==="mt/wlc/Jer/27/"+n);
-        const gr=n=>verses.find(v=>v.id==="lxx/swete/Jer/34/"+n);
+    if (idIndex.has("mt/wlc/Jer/27/1")) {
+        const mt=n=>idIndex.get("mt/wlc/Jer/27/"+n);
+        const gr=n=>idIndex.get("lxx/swete/Jer/34/"+n);
         const expected={2:1,3:2,4:3,5:4,6:5,8:6,9:7,10:8,11:9,12:10,14:11,15:12,18:15,19:16,20:17};
         for (let n=1;n<=22;n++) {
             const m=findMappingForMT(mt(n).id);
@@ -13882,10 +13885,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(gr(18).layers.direct.text,/back/);
     }
 
-    const jer28 = verses.find(v => v.id === "mt/wlc/Jer/28/1");
+    const jer28 = idIndex.get("mt/wlc/Jer/28/1");
     if (jer28) {
-        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/28/${n}`);
-        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/35/${n}`);
+        const mt = n => idIndex.get(`mt/wlc/Jer/28/${n}`);
+        const gr = n => idIndex.get(`lxx/swete/Jer/35/${n}`);
         for (let n = 1; n <= 17; n++) {
             const map = findMappingForMT(mt(n).id);
             assert.equal(map.relation, "equivalent");
@@ -13919,10 +13922,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(gr(17).layers.direct.text, /that year/);
     }
 
-    const jer29 = verses.find(v => v.id === "mt/wlc/Jer/29/1");
+    const jer29 = idIndex.get("mt/wlc/Jer/29/1");
     if (jer29) {
-        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/29/${n}`);
-        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/36/${n}`);
+        const mt = n => idIndex.get(`mt/wlc/Jer/29/${n}`);
+        const gr = n => idIndex.get(`lxx/swete/Jer/36/${n}`);
         for (let n = 1; n <= 32; n++) {
             const map = findMappingForMT(mt(n).id);
             if (n >= 16 && n <= 20) {
@@ -13964,10 +13967,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(gr(23).source_tokens.some(t => normalized(t.surface) === "συνεταξζ"));
     }
 
-    const jer30 = verses.find(v => v.id === "mt/wlc/Jer/30/1");
+    const jer30 = idIndex.get("mt/wlc/Jer/30/1");
     if (jer30) {
-        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/30/${n}`);
-        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/37/${n}`);
+        const mt = n => idIndex.get(`mt/wlc/Jer/30/${n}`);
+        const gr = n => idIndex.get(`lxx/swete/Jer/37/${n}`);
         for (let n = 1; n <= 24; n++) {
             const m = findMappingForMT(mt(n).id);
             if ([10, 11, 22].includes(n)) {
@@ -14006,10 +14009,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    const jer31 = verses.find(v => v.id === "mt/wlc/Jer/31/1");
+    const jer31 = idIndex.get("mt/wlc/Jer/31/1");
     if (jer31) {
-        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/31/${n}`);
-        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/38/${n}`);
+        const mt = n => idIndex.get(`mt/wlc/Jer/31/${n}`);
+        const gr = n => idIndex.get(`lxx/swete/Jer/38/${n}`);
         const reordered = new Map([[35,36],[36,37],[37,35]]);
         for (let n = 1; n <= 40; n++) {
             const row = findMappingForMT(mt(n).id);
@@ -14042,10 +14045,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(35).layers.direct.text, /I do not reject/);
     }
 
-    const jer32 = verses.find(v => v.id === "mt/wlc/Jer/32/1");
+    const jer32 = idIndex.get("mt/wlc/Jer/32/1");
     if (jer32) {
-        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/32/${n}`);
-        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/39/${n}`);
+        const mt = n => idIndex.get(`mt/wlc/Jer/32/${n}`);
+        const gr = n => idIndex.get(`lxx/swete/Jer/39/${n}`);
         for (let n = 1; n <= 44; n++) {
             const row = findMappingForMT(mt(n).id);
             if (n === 21 || n === 22) {
@@ -14085,10 +14088,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(39).layers.direct.text, /another way and another heart/);
     }
 
-    const jer33 = verses.find(v => v.id === "mt/wlc/Jer/33/1");
+    const jer33 = idIndex.get("mt/wlc/Jer/33/1");
     if (jer33) {
-        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/33/${n}`);
-        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/40/${n}`);
+        const mt = n => idIndex.get(`mt/wlc/Jer/33/${n}`);
+        const gr = n => idIndex.get(`lxx/swete/Jer/40/${n}`);
         for (let n = 1; n <= 26; n++) {
             const row = findMappingForMT(mt(n).id);
             if (n <= 13) {
@@ -14126,10 +14129,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(11).layers.direct.text,/bring in gifts/);
     }
 
-    const jer34 = verses.find(v => v.id === "mt/wlc/Jer/34/1");
+    const jer34 = idIndex.get("mt/wlc/Jer/34/1");
     if (jer34) {
-        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/34/${n}`);
-        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/41/${n}`);
+        const mt = n => idIndex.get(`mt/wlc/Jer/34/${n}`);
+        const gr = n => idIndex.get(`lxx/swete/Jer/41/${n}`);
         for (let n = 1; n <= 22; n++) {
             const row = findMappingForMT(mt(n).id);
             if (n === 10 || n === 11) {
@@ -14166,10 +14169,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(22).layers.direct.text,/back to this land/);
     }
 
-    const jer35 = verses.find(v => v.id === "mt/wlc/Jer/35/1");
+    const jer35 = idIndex.get("mt/wlc/Jer/35/1");
     if (jer35) {
-        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/35/${n}`);
-        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/42/${n}`);
+        const mt = n => idIndex.get(`mt/wlc/Jer/35/${n}`);
+        const gr = n => idIndex.get(`lxx/swete/Jer/42/${n}`);
         for (let n = 1; n <= 19; n++) {
             const row = findMappingForMT(mt(n).id);
             assert.equal(row.relation,"equivalent");
@@ -14206,10 +14209,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    const jer36 = verses.find(v => v.id === "mt/wlc/Jer/36/1");
+    const jer36 = idIndex.get("mt/wlc/Jer/36/1");
     if (jer36) {
-        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/36/${n}`);
-        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/43/${n}`);
+        const mt = n => idIndex.get(`mt/wlc/Jer/36/${n}`);
+        const gr = n => idIndex.get(`lxx/swete/Jer/43/${n}`);
         for (let n = 1; n <= 32; n++) {
             const row = findMappingForMT(mt(n).id);
             assert.equal(row.relation,"equivalent");
@@ -14250,10 +14253,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    const jer37 = verses.find(v => v.id === "mt/wlc/Jer/37/1");
+    const jer37 = idIndex.get("mt/wlc/Jer/37/1");
     if (jer37) {
-        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/37/${n}`);
-        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/44/${n}`);
+        const mt = n => idIndex.get(`mt/wlc/Jer/37/${n}`);
+        const gr = n => idIndex.get(`lxx/swete/Jer/44/${n}`);
         for (let n = 1; n <= 21; n++) {
             const row = findMappingForMT(mt(n).id);
             assert.equal(row.relation,"equivalent");
@@ -14289,10 +14292,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    const jer38 = verses.find(v => v.id === "mt/wlc/Jer/38/1");
+    const jer38 = idIndex.get("mt/wlc/Jer/38/1");
     if (jer38) {
-        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/38/${n}`);
-        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/45/${n}`);
+        const mt = n => idIndex.get(`mt/wlc/Jer/38/${n}`);
+        const gr = n => idIndex.get(`lxx/swete/Jer/45/${n}`);
         for (let n = 1; n <= 28; n++) {
             const row = findMappingForMT(mt(n).id);
             if (n === 6 || n === 7) {
@@ -14340,10 +14343,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    const jer39 = verses.find(v => v.id === "mt/wlc/Jer/39/1");
+    const jer39 = idIndex.get("mt/wlc/Jer/39/1");
     if (jer39) {
-        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/39/${n}`);
-        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/46/${n}`);
+        const mt = n => idIndex.get(`mt/wlc/Jer/39/${n}`);
+        const gr = n => idIndex.get(`lxx/swete/Jer/46/${n}`);
         for (let n = 1; n <= 18; n++) {
             const row = findMappingForMT(mt(n).id);
             if (n >= 4 && n <= 13) {
@@ -14381,10 +14384,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    const jer40 = verses.find(v => v.id === "mt/wlc/Jer/40/1");
+    const jer40 = idIndex.get("mt/wlc/Jer/40/1");
     if (jer40) {
-        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/40/${n}`);
-        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/47/${n}`);
+        const mt = n => idIndex.get(`mt/wlc/Jer/40/${n}`);
+        const gr = n => idIndex.get(`lxx/swete/Jer/47/${n}`);
         for (let n = 1; n <= 16; n++) {
             const row = findMappingForMT(mt(n).id);
             if (n === 4 || n === 5) {
@@ -14430,10 +14433,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    const jer41 = verses.find(v => v.id === "mt/wlc/Jer/41/1");
+    const jer41 = idIndex.get("mt/wlc/Jer/41/1");
     if (jer41) {
-        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/41/${n}`);
-        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/48/${n===11?"11s":n}`);
+        const mt = n => idIndex.get(`mt/wlc/Jer/41/${n}`);
+        const gr = n => idIndex.get(`lxx/swete/Jer/48/${n===11?"11s":n}`);
         for (let n = 1; n <= 18; n++) {
             const row = findMappingForMT(mt(n).id);
             const span = n === 2 || n === 3 ? [2,3] : n === 13 || n === 14 ? [13,14] : null;
@@ -14448,7 +14451,7 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
         assert.equal(mt(17).readings[0].ketiv.upstream_id,"24hJ4");
         assert.equal(mt(17).readings[0].qere.upstream_id,"24aMS");
-        assert.ok(!verses.some(v=>v.id==="lxx/swete/Jer/48/11"));
+        assert.ok(!idIndex.has("lxx/swete/Jer/48/11"));
         assert.ok(gr(11).source_tokens.some(t=>t.surface==="δυνάμεαως"));
         assert.match(gr(15).source_text,/καὶ᾿/);
         assert.equal(gr(15).source_tokens.find(t=>t.surface==="καὶ")?.kind,"word");
@@ -14472,10 +14475,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    const jer42 = verses.find(v => v.id === "mt/wlc/Jer/42/1");
+    const jer42 = idIndex.get("mt/wlc/Jer/42/1");
     if (jer42) {
-        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/42/${n}`);
-        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/49/${n}`);
+        const mt = n => idIndex.get(`mt/wlc/Jer/42/${n}`);
+        const gr = n => idIndex.get(`lxx/swete/Jer/49/${n}`);
         for (let n = 1; n <= 22; n++) {
             const row = findMappingForMT(mt(n).id);
             const span = n === 1 || n === 2 ? [1,2] : n === 19 || n === 20 ? [19,20] : null;
@@ -14516,10 +14519,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    const jer43 = verses.find(v => v.id === "mt/wlc/Jer/43/1");
+    const jer43 = idIndex.get("mt/wlc/Jer/43/1");
     if (jer43) {
-        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/43/${n}`);
-        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/50/${n}`);
+        const mt = n => idIndex.get(`mt/wlc/Jer/43/${n}`);
+        const gr = n => idIndex.get(`lxx/swete/Jer/50/${n}`);
         for (let n = 1; n <= 13; n++) {
             const row = findMappingForMT(mt(n).id);
             assert.equal(row.relation,"equivalent");
@@ -14553,10 +14556,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    const jer44 = verses.find(v => v.id === "mt/wlc/Jer/44/1");
+    const jer44 = idIndex.get("mt/wlc/Jer/44/1");
     if (jer44) {
-        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/44/${n}`);
-        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/51/${n}`);
+        const mt = n => idIndex.get(`mt/wlc/Jer/44/${n}`);
+        const gr = n => idIndex.get(`lxx/swete/Jer/51/${n}`);
         for (let n = 1; n <= 30; n++) {
             const row = findMappingForMT(mt(n).id);
             if (n === 11 || n === 12) {
@@ -14598,10 +14601,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    const jer45 = verses.find(v => v.id === "mt/wlc/Jer/45/1");
+    const jer45 = idIndex.get("mt/wlc/Jer/45/1");
     if (jer45) {
-        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/45/${n}`);
-        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/51/${n}`);
+        const mt = n => idIndex.get(`mt/wlc/Jer/45/${n}`);
+        const gr = n => idIndex.get(`lxx/swete/Jer/51/${n}`);
         for (let n = 1; n <= 5; n++) {
             const row = findMappingForMT(mt(n).id);
             assert.equal(row.relation,"equivalent");
@@ -14627,10 +14630,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    const jer46 = verses.find(v => v.id === "mt/wlc/Jer/46/1");
+    const jer46 = idIndex.get("mt/wlc/Jer/46/1");
     if (jer46) {
-        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/46/${n}`);
-        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/26/${n}`);
+        const mt = n => idIndex.get(`mt/wlc/Jer/46/${n}`);
+        const gr = n => idIndex.get(`lxx/swete/Jer/26/${n}`);
         for (const n of [1,26]) {
             const row = findMappingForMT(mt(n).id);
             assert.equal(row.relation,"unmatched");
@@ -14666,10 +14669,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    const jer47 = verses.find(v => v.id === "mt/wlc/Jer/47/1");
+    const jer47 = idIndex.get("mt/wlc/Jer/47/1");
     if (jer47) {
-        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/47/${n}`);
-        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/29/${n}`);
+        const mt = n => idIndex.get(`mt/wlc/Jer/47/${n}`);
+        const gr = n => idIndex.get(`lxx/swete/Jer/29/${n}`);
         assert.deepEqual(findMappingForMT(mt(1).id).lxx,[gr("1/p1").id]);
         assert.deepEqual(findMappingForMT(mt(2).id).lxx,[gr("1/p2").id,gr(2).id]);
         for (const n of [5,6]) {
@@ -14704,10 +14707,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    const jer48 = verses.find(v => v.id === "mt/wlc/Jer/48/1");
+    const jer48 = idIndex.get("mt/wlc/Jer/48/1");
     if (jer48) {
-        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/48/${n}`);
-        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/31/${n}`);
+        const mt = n => idIndex.get(`mt/wlc/Jer/48/${n}`);
+        const gr = n => idIndex.get(`lxx/swete/Jer/31/${n}`);
         assert.deepEqual(findMappingForMT(mt(1).id).lxx,[gr("1/p1").id,gr("1/p2").id]);
         for (let n=2;n<=44;n++)
             assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
@@ -14740,10 +14743,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    const jer49 = verses.find(v => v.id === "mt/wlc/Jer/49/1");
+    const jer49 = idIndex.get("mt/wlc/Jer/49/1");
     if (jer49) {
-        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/49/${n}`);
-        const gr = (c,n) => verses.find(v => v.id === `lxx/swete/Jer/${c}/${n}`);
+        const mt = n => idIndex.get(`mt/wlc/Jer/49/${n}`);
+        const gr = (c,n) => idIndex.get(`lxx/swete/Jer/${c}/${n}`);
         for (const [n,c,v] of [[1,30,1],[7,29,8],[23,30,12],[28,30,6]]) {
             const row=findMappingForMT(mt(n).id);
             assert.equal(row.relation,"span");
@@ -14775,10 +14778,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    const jer50 = verses.find(v => v.id === "mt/wlc/Jer/50/1");
+    const jer50 = idIndex.get("mt/wlc/Jer/50/1");
     if (jer50) {
-        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/50/${n}`);
-        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/27/${n}`);
+        const mt = n => idIndex.get(`mt/wlc/Jer/50/${n}`);
+        const gr = n => idIndex.get(`lxx/swete/Jer/27/${n}`);
         for (let n=1;n<=46;n++) {
             const row=findMappingForMT(mt(n).id);
             if (n>=36 && n<=38) {
@@ -14812,10 +14815,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    const jer51 = verses.find(v => v.id === "mt/wlc/Jer/51/1");
+    const jer51 = idIndex.get("mt/wlc/Jer/51/1");
     if (jer51) {
-        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/51/${n}`);
-        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/28/${n}`);
+        const mt = n => idIndex.get(`mt/wlc/Jer/51/${n}`);
+        const gr = n => idIndex.get(`lxx/swete/Jer/28/${n}`);
         for (let n=1;n<=64;n++) {
             const row=findMappingForMT(mt(n).id);
             if (n>=45&&n<=48) {
@@ -14855,10 +14858,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(gr(64).layers.direct.text,/words of Jeremiah/);
     }
 
-    const jer52 = verses.find(v => v.id === "mt/wlc/Jer/52/1");
+    const jer52 = idIndex.get("mt/wlc/Jer/52/1");
     if (jer52) {
-        const mt = n => verses.find(v => v.id === `mt/wlc/Jer/52/${n}`);
-        const gr = n => verses.find(v => v.id === `lxx/swete/Jer/52/${n}`);
+        const mt = n => idIndex.get(`mt/wlc/Jer/52/${n}`);
+        const gr = n => idIndex.get(`lxx/swete/Jer/52/${n}`);
         for (let n=1;n<=34;n++) {
             const row=findMappingForMT(mt(n).id);
             if ([2,3,15,28,29,30].includes(n)) {
@@ -14905,10 +14908,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    const lam1 = verses.find(v => v.id === "mt/wlc/Lam/1/1");
+    const lam1 = idIndex.get("mt/wlc/Lam/1/1");
     if (lam1) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Lam/1/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Lam/1/${n}`);
+        const mt=n=>idIndex.get(`mt/wlc/Lam/1/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Lam/1/${n}`);
         const labels=["Ἄλεφ.","Ἄλεφ.","Γἱμελ","Δάλεθ.","Ἥ","Οὐαύ","Ζάιν.",
             "Ἤθ.","Τήθ.","Ἰώθ.","Χάφ.","Αάμεδ.","Μήμ.","Nούν.","Σάμχ.",
             "Ἅιν.","Φή.","Γωδή.","Κώφ.","Ῥήχς.","Χσέν.","Θαύ."];
@@ -14951,10 +14954,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(22).layers.direct.text,/they did a gleaning/);
     }
 
-    const lam2=verses.find(v=>v.id==="mt/wlc/Lam/2/1");
+    const lam2=idIndex.get("mt/wlc/Lam/2/1");
     if (lam2) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Lam/2/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Lam/2/${n}`);
+        const mt=n=>idIndex.get(`mt/wlc/Lam/2/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Lam/2/${n}`);
         for (let n=1;n<=22;n++)
             assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         for (const [n,ids] of [[2,["25xkK","25rGa"]],[14,["25pYb","25g5u"]],[19,["25dWm","25BYg"]]])
@@ -14986,10 +14989,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.deepEqual(lexical.map(c=>highlight(he,t.id).has(c.id)),lexical.map((_,j)=>i===j));
     }
 
-    const lam3=verses.find(v=>v.id==="mt/wlc/Lam/3/1");
+    const lam3=idIndex.get("mt/wlc/Lam/3/1");
     if (lam3) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Lam/3/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Lam/3/${n}`);
+        const mt=n=>idIndex.get(`mt/wlc/Lam/3/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Lam/3/${n}`);
         assert.equal(verses.filter(v=>v.id.startsWith("lxx/swete/Lam/3/")).length,62);
         for (let n=1;n<=66;n++) {
             const row=findMappingForMT(mt(n).id);
@@ -15028,10 +15031,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(59).layers.direct.text,/you judged my case/);
     }
 
-    const lam4=verses.find(v=>v.id==="mt/wlc/Lam/4/1");
+    const lam4=idIndex.get("mt/wlc/Lam/4/1");
     if (lam4) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Lam/4/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Lam/4/${n}`);
+        const mt=n=>idIndex.get(`mt/wlc/Lam/4/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Lam/4/${n}`);
         for (let n=1;n<=22;n++) {
             const row=findMappingForMT(mt(n).id);
             if (n>=17&&n<=19) {
@@ -15064,10 +15067,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.deepEqual(src.map(c=>highlight(he,t.id).has(c.id)),src.map((_,j)=>i===j));
     }
 
-    const lam5=verses.find(v=>v.id==="mt/wlc/Lam/5/1");
+    const lam5=idIndex.get("mt/wlc/Lam/5/1");
     if (lam5) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Lam/5/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Lam/5/${n}`);
+        const mt=n=>idIndex.get(`mt/wlc/Lam/5/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Lam/5/${n}`);
         for (let n=1;n<=22;n++) {
             assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
             assert.equal(gr(n).source_tokens[0].kind,"word");
@@ -15094,10 +15097,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.deepEqual(words.map(c=>highlight(v,t.id).has(c.id)),words.map((_,j)=>i===j));
     }
 
-    const ezek1=verses.find(v=>v.id==="mt/wlc/Ezek/1/1");
+    const ezek1=idIndex.get("mt/wlc/Ezek/1/1");
     if (ezek1) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/1/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/1/${n}`);
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/1/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/1/${n}`);
         assert.equal(verses.filter(v=>v.id.startsWith("lxx/swete/Ezek/1/")).length,27);
         for (let n=1;n<=28;n++) {
             const row=findMappingForMT(mt(n).id);
@@ -15143,10 +15146,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    const ezek2=verses.find(v=>v.id==="mt/wlc/Ezek/2/1");
+    const ezek2=idIndex.get("mt/wlc/Ezek/2/1");
     if (ezek2) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/2/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/2/${n}`);
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/2/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/2/${n}`);
         for (let n=1;n<=10;n++) {
             const row=findMappingForMT(mt(n).id);
             assert.deepEqual(row.lxx,[gr(n).id]);
@@ -15173,10 +15176,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.deepEqual(src.map(c=>highlight(he,t.id).has(c.id)),src.map((_,j)=>i===j));
     }
 
-    const ezek3=verses.find(v=>v.id==="mt/wlc/Ezek/3/1");
+    const ezek3=idIndex.get("mt/wlc/Ezek/3/1");
     if (ezek3) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/3/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/3/${n}`);
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/3/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/3/${n}`);
         for (let n=1;n<=27;n++)
             assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         const gv=gr(3);
@@ -15205,10 +15208,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(26).layers.direct.text,/bind your tongue/);
     }
 
-    const ezek4=verses.find(v=>v.id==="mt/wlc/Ezek/4/1");
+    const ezek4=idIndex.get("mt/wlc/Ezek/4/1");
     if (ezek4) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/4/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/4/${n}`);
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/4/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/4/${n}`);
         for (let n=1;n<=17;n++)
             assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         for (const n of [5,9]) {
@@ -15234,10 +15237,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(gr(13).layers.direct.text,/banish them/);
     }
 
-    const ezek5=verses.find(v=>v.id==="mt/wlc/Ezek/5/1");
+    const ezek5=idIndex.get("mt/wlc/Ezek/5/1");
     if(ezek5){
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/5/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/5/${n}`);
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/5/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/5/${n}`);
         for (let n=1;n<=17;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         for (const [v,word,form,count] of [[mt(2),"third",/^שלשית$/u,3],[gr(2),"fourth",/^τεταρτον$/u,4]]){
             const src=v.source_tokens.flatMap(t=>t.components).filter(t=>form.test(t.surface.normalize("NFD").replace(/\p{M}/gu,"")));
@@ -15252,10 +15255,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(11).layers.direct.text,/my holy things/);
     }
 
-    const ezek6=verses.find(v=>v.id==="mt/wlc/Ezek/6/1");
+    const ezek6=idIndex.get("mt/wlc/Ezek/6/1");
     if(ezek6){
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/6/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/6/${n}`);
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/6/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/6/${n}`);
         for (let n=1;n<=14;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         const readings=mt(3).readings;
         assert.equal(readings.length,1);
@@ -15273,10 +15276,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
         for(let i=0;i<2;i++) assert.deepEqual(exclamations.filter(t=>highlight(gv,tokens[i].id).has(t.id)).map(t=>t.id),[exclamations[i].id]);
     }
 
-    const ezek7=verses.find(v=>v.id==="mt/wlc/Ezek/7/1");
+    const ezek7=idIndex.get("mt/wlc/Ezek/7/1");
     if(ezek7){
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/7/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/7/${n}`);
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/7/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/7/${n}`);
         const ordered=[1,2,7,8,null,3,4,5,6,9,"11s",12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27];
         for(const [i,g] of ordered.entries()){
             const mapping=findMappingForMT(mt(i+1).id);
@@ -15309,10 +15312,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    const ezek8=verses.find(v=>v.id==="mt/wlc/Ezek/8/1");
+    const ezek8=idIndex.get("mt/wlc/Ezek/8/1");
     if(ezek8){
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/8/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/8/${n}`);
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/8/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/8/${n}`);
         const span=findMappingForMT(ezek8.id);
         assert.deepEqual(span.mt,[mt(1).id,mt(2).id]);
         assert.deepEqual(span.lxx,[gr(1).id]);
@@ -15347,10 +15350,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(mt(16).layers.direct.text,/twenty-five men/);
     }
 
-    const ezek9=verses.find(v=>v.id==="mt/wlc/Ezek/9/1");
+    const ezek9=idIndex.get("mt/wlc/Ezek/9/1");
     if(ezek9){
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/9/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/9/${n}`);
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/9/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/9/${n}`);
         for(let n=1;n<=11;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         const first=gr(1),rec=first.layers.direct.tokens.find(t=>t.surface==="reckoning");
         for(const form of ["ἐκδί","κησις"]){
@@ -15377,10 +15380,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    const ezek10=verses.find(v=>v.id==="mt/wlc/Ezek/10/1");
+    const ezek10=idIndex.get("mt/wlc/Ezek/10/1");
     if(ezek10){
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/10/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/10/${n}`);
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/10/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/10/${n}`);
         for(let n=1;n<=22;n++){
             const m=findMappingForMT(mt(n).id);
             assert.deepEqual(m.lxx,n===14?[]:[gr(n).id]);
@@ -15406,10 +15409,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    const ezek11=verses.find(v=>v.id==="mt/wlc/Ezek/11/1");
+    const ezek11=idIndex.get("mt/wlc/Ezek/11/1");
     if(ezek11){
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/11/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/11/${n}`);
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/11/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/11/${n}`);
         for(let n=1;n<=25;n++){
             const m=findMappingForMT(mt(n).id);
             assert.deepEqual(m.lxx,[11,12].includes(n)?[]:[gr(n).id]);
@@ -15435,10 +15438,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    const ezek12=verses.find(v=>v.id==="mt/wlc/Ezek/12/1");
+    const ezek12=idIndex.get("mt/wlc/Ezek/12/1");
     if(ezek12){
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/12/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/12/${n}`);
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/12/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/12/${n}`);
         for(let n=1;n<=28;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         const reading=mt(14).readings[0];
         assert.equal(reading.display,"ketiv");
@@ -15459,10 +15462,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    const ezek13=verses.find(v=>v.id==="mt/wlc/Ezek/13/1");
+    const ezek13=idIndex.get("mt/wlc/Ezek/13/1");
     if(ezek13){
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/13/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/13/${n}`);
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/13/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/13/${n}`);
         for(let n=1;n<=23;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(4).layers.direct.text,/foxes in the ruins/);
         assert.match(gr(4).layers.direct.text,/foxes in the deserted places/);
@@ -15485,10 +15488,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    const ezek14=verses.find(v=>v.id==="mt/wlc/Ezek/14/1");
+    const ezek14=idIndex.get("mt/wlc/Ezek/14/1");
     if(ezek14){
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/14/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/14/${n}`);
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/14/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/14/${n}`);
         for(let n=1;n<=21;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         const span=findMappingForMT(mt(22).id);
         assert.equal(span.relation,"span");
@@ -15512,10 +15515,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    const ezek15=verses.find(v=>v.id==="mt/wlc/Ezek/15/1");
+    const ezek15=idIndex.get("mt/wlc/Ezek/15/1");
     if(ezek15){
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/15/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/15/${n}`);
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/15/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/15/${n}`);
         for(let n=1;n<=8;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(4).layers.direct.text,/both its ends.*its middle was charred/);
         assert.match(gr(4).layers.direct.text,/annual pruning/);
@@ -15531,10 +15534,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    const ezek16=verses.find(v=>v.id==="mt/wlc/Ezek/16/1");
+    const ezek16=idIndex.get("mt/wlc/Ezek/16/1");
     if(ezek16){
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/16/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/16/${n}`);
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/16/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/16/${n}`);
         for(let n=1;n<=63;n++) {
             if(n!==44&&n!==45) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         }
@@ -15570,10 +15573,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    const ezek17=verses.find(v=>v.id==="mt/wlc/Ezek/17/1");
+    const ezek17=idIndex.get("mt/wlc/Ezek/17/1");
     if(ezek17){
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/17/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/17/${n}`);
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/17/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/17/${n}`);
         for(let n=1;n<=24;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(3).layers.direct.text,/full of plumage/);
         assert.match(gr(3).layers.direct.text,/full of talons/);
@@ -15594,10 +15597,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    const ezek18=verses.find(v=>v.id==="mt/wlc/Ezek/18/1");
+    const ezek18=idIndex.get("mt/wlc/Ezek/18/1");
     if(ezek18){
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/18/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/18/${n}`);
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/18/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/18/${n}`);
         for(let n=1;n<=32;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.doesNotMatch(mt(2).layers.direct.text,/Son of a human/);
         assert.match(gr(2).layers.direct.text,/Son of a human/);
@@ -15620,10 +15623,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    const ezek19=verses.find(v=>v.id==="mt/wlc/Ezek/19/1");
+    const ezek19=idIndex.get("mt/wlc/Ezek/19/1");
     if(ezek19){
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/19/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/19/${n}`);
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/19/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/19/${n}`);
         for(let n=1;n<=14;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.match(mt(1).layers.direct.text,/princes of Israel/);
         assert.match(gr(1).layers.direct.text,/ruler of Israel/);
@@ -15644,10 +15647,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    const ezek20=verses.find(v=>v.id==="mt/wlc/Ezek/20/1");
+    const ezek20=idIndex.get("mt/wlc/Ezek/20/1");
     if(ezek20){
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/20/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/20/${n}`);
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/20/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/20/${n}`);
         for(let n=1;n<=44;n++) {
             if(n!==31&&n!==32) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         }
@@ -15681,9 +15684,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    const ezek21=verses.find(v=>v.id==="mt/wlc/Ezek/21/1");
+    const ezek21=idIndex.get("mt/wlc/Ezek/21/1");
     if(ezek21){
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/21/${n}`);
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/21/${n}`);
         const gr=n=>verses.find(v=>v.id===(n<=5?`lxx/swete/Ezek/20/${44+n}`:`lxx/swete/Ezek/21/${n-5}`));
         for(let n=1;n<=37;n++) {
             if(n<24||n>27) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
@@ -15715,10 +15718,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    const ezek22=verses.find(v=>v.id==="mt/wlc/Ezek/22/1");
+    const ezek22=idIndex.get("mt/wlc/Ezek/22/1");
     if(ezek22){
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/22/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/22/${n}`);
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/22/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/22/${n}`);
         for(let n=1;n<=31;n++) assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         assert.equal(mt(2).layers.direct.tokens.filter(t=>t.surface==="judge").length,2);
         assert.equal(gr(2).layers.direct.tokens.filter(t=>t.surface==="judge").length,1);
@@ -15737,10 +15740,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
         for(let i=0;i<2;i++) assert.deepEqual(src.filter(t=>highlight(v,en[i].id).has(t.id)).map(t=>t.id),[src[i].id]);
     }
 
-    const ezek23=verses.find(v=>v.id==="mt/wlc/Ezek/23/1");
+    const ezek23=idIndex.get("mt/wlc/Ezek/23/1");
     if (ezek23) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/23/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/23/${n}`);
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/23/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/23/${n}`);
         const first=findMappingForMT(mt(3).id);
         assert.equal(first.relation,"span");
         assert.deepEqual(first.mt,[mt(2).id,mt(3).id]);
@@ -15775,10 +15778,10 @@ export function checkChapterRegressions({ verses, correspondence }) {
             assert.ok(!active.has(originals[1-i].components[0].id));
         }
     }
-    const ezek24=verses.find(v=>v.id==="mt/wlc/Ezek/24/1");
+    const ezek24=idIndex.get("mt/wlc/Ezek/24/1");
     if (ezek24) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/24/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/24/${n}`);
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/24/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/24/${n}`);
         assert.deepEqual(mt(2).readings.map(r=>[r.ketiv.surface,r.qere.surface]),[["כתוב","כְּתָב"]]);
         assert.match(mt(4).layers.direct.text,/choice bones/);
         assert.match(gr(4).layers.direct.text,/stripped from the bones/);
@@ -15809,9 +15812,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.ok(!highlight(intro,and.components[0].id).has(direct[1].id));
         assert.ok(highlight(intro,you.components[0].id).has(direct[1].id));
     }
-    if (verses.some(v=>v.id==="mt/wlc/Ezek/25/1")) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/25/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/25/${n}`);
+    if (idIndex.has("mt/wlc/Ezek/25/1")) {
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/25/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/25/${n}`);
         assert.match(mt(3).layers.direct.text,/Aha/);
         assert.match(gr(3).layers.direct.text,/you rejoiced/);
         assert.match(mt(4).layers.direct.text,/your milk/);
@@ -15826,9 +15829,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(16).layers.direct.text,/Cretans/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Ezek/26/1")) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/26/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/26/${n}`);
+    if (idIndex.has("mt/wlc/Ezek/26/1")) {
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/26/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/26/${n}`);
         assert.match(mt(2).layers.direct.text,/gates of the peoples were broken/);
         assert.match(gr(2).layers.direct.text,/nations have perished/);
         const gr2=gr(2), said=gr2.layers.direct.tokens.find(t=>t.surface==="said");
@@ -15852,9 +15855,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(mt(21).layers.direct.text,/will be sought/);
         assert.doesNotMatch(gr(21).layers.direct.text,/sought/);
     }
-    if (verses.some(v=>v.id==="mt/wlc/Ezek/27/1")) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/27/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/27/${n}`);
+    if (idIndex.has("mt/wlc/Ezek/27/1")) {
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/27/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/27/${n}`);
         assert.match(mt(12).layers.direct.text,/Tarshish/);
         assert.match(gr(12).layers.direct.text,/Carthaginians/);
         assert.doesNotMatch(mt(12).layers.direct.text,/gold/);
@@ -15875,9 +15878,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(mt(36).layers.direct.text,/hissed over you/);
         assert.match(gr(36).layers.direct.text,/hissed at you/);
     }
-    if (verses.some(v=>v.id==="mt/wlc/Ezek/28/1")) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/28/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/28/${n}`);
+    if (idIndex.has("mt/wlc/Ezek/28/1")) {
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/28/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/28/${n}`);
         assert.deepEqual(mt(3).readings.map(r=>[r.ketiv.surface,r.qere.surface]),[["מדנאל","מִדָּֽנִיֵּ֑אל"]]);
         assert.match(mt(14).layers.direct.text,/an anointed cherub, the guardian/);
         assert.match(gr(14).layers.direct.text,/you were created with the cherub/);
@@ -15911,9 +15914,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(mt(26).layers.direct.text,/in safety/);
         assert.match(v.layers.direct.text,/God of their fathers/);
     }
-    if (verses.some(v=>v.id==="mt/wlc/Ezek/29/1")) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/29/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/29/${n}`);
+    if (idIndex.has("mt/wlc/Ezek/29/1")) {
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/29/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/29/${n}`);
         assert.match(mt(1).layers.direct.text,/tenth year.*twelfth day/);
         assert.match(gr(1).layers.direct.text,/twelfth year.*first day/);
         assert.match(mt(3).layers.direct.text,/I made myself/);
@@ -15931,9 +15934,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(mt(21).layers.direct.text,/I will make a horn sprout/);
         assert.match(gr(21).layers.direct.text,/a horn will spring up/);
     }
-    if (verses.some(v=>v.id==="mt/wlc/Ezek/30/1")) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/30/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/30/${n}`);
+    if (idIndex.has("mt/wlc/Ezek/30/1")) {
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/30/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/30/${n}`);
         assert.match(mt(3).layers.direct.text,/day of cloud/);
         assert.match(gr(3).layers.direct.text,/end of nations/);
         assert.doesNotMatch(gr(3).layers.direct.text,/cloud/);
@@ -15953,9 +15956,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(mt(24).layers.direct.text,/groan/);
         assert.match(gr(24).layers.direct.text,/he will plunder/);
     }
-    if (verses.some(v=>v.id==="mt/wlc/Ezek/31/1")) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/31/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/31/${n}`);
+    if (idIndex.has("mt/wlc/Ezek/31/1")) {
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/31/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/31/${n}`);
         assert.match(mt(3).layers.direct.text,/cedar in Lebanon.*thick boughs/);
         assert.match(gr(3).layers.direct.text,/cypress in Lebanon.*clouds/);
         assert.deepEqual(mt(5).readings.map(r=>[r.ketiv.surface,r.qere.surface]),[["פארתו","פֹארֹתָ֛יו"]]);
@@ -15968,9 +15971,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(mt(18).layers.direct.text,/you will be brought down/);
         assert.match(gr(18).layers.direct.text,/Go down and be brought down/);
     }
-    if (verses.some(v=>v.id==="mt/wlc/Ezek/32/1")) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/32/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/32/${n}`);
+    if (idIndex.has("mt/wlc/Ezek/32/1")) {
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/32/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/32/${n}`);
         assert.match(mt(1).layers.direct.text,/twelfth year.*twelfth month/);
         assert.match(gr(1).layers.direct.text,/twelfth year.*tenth month/);
         assert.match(mt(17).layers.direct.text,/fifteenth day of the month/);
@@ -15999,9 +16002,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(mt(32).layers.direct.text,/my terror/);
         assert.match(gr(32).layers.direct.text,/his terror/);
     }
-    if (verses.some(v=>v.id==="mt/wlc/Ezek/33/1")) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/33/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/33/${n}`);
+    if (idIndex.has("mt/wlc/Ezek/33/1")) {
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/33/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/33/${n}`);
         assert.match(mt(7).layers.direct.text,/warn them on my behalf/);
         assert.doesNotMatch(gr(7).layers.direct.text,/warn/);
         const v=mt(11), calls=v.layers.direct.tokens.filter(t=>t.surface==="Turn");
@@ -16027,9 +16030,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(mt(32).layers.direct.text,/song of love/);
         assert.match(gr(32).layers.direct.text,/stringed instrument/);
     }
-    if (verses.some(v=>v.id==="mt/wlc/Ezek/34/1")) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/34/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/34/${n}`);
+    if (idIndex.has("mt/wlc/Ezek/34/1")) {
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/34/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/34/${n}`);
         assert.match(mt(3).layers.direct.text,/eat the fat/);
         assert.match(gr(3).layers.direct.text,/consume the milk/);
         assert.equal(findMappingForMT(mt(9).id).relation,"partial");
@@ -16049,9 +16052,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(mt(31).layers.direct.text,/You are humans/);
         assert.doesNotMatch(gr(31).layers.direct.text,/humans/);
     }
-    if (verses.some(v=>v.id==="mt/wlc/Ezek/35/1")) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/35/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/35/${n}`);
+    if (idIndex.has("mt/wlc/Ezek/35/1")) {
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/35/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/35/${n}`);
         for (const [n,phrase,english,parts] of [[2,/ἐπί στρεψον/,"turn",["ἐπί","στρεψον"]],[11,/γνωσθή\. σομαί/,"known",["γνωσθή","σομαί"]]]) {
             const v=gr(n);
             assert.match(v.source_text,phrase);
@@ -16072,9 +16075,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(10).layers.direct.text,/I will inherit them.*the Lord is there/);
         assert.equal(findMappingForMT(mt(15).id).relation,"partial");
     }
-    if (verses.some(v=>v.id==="mt/wlc/Ezek/36/1")) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/36/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/36/${n}`);
+    if (idIndex.has("mt/wlc/Ezek/36/1")) {
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/36/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/36/${n}`);
         assert.match(mt(8).layers.direct.text,/branches.*fruit.*will soon come/);
         assert.match(gr(8).layers.direct.text,/eat your grapes and fruit.*hope to come/);
         assert.deepEqual(mt(13).readings.map(r=>[r.ketiv.surface,r.qere.surface]),[["אתי","אָ֑תְּ"],["גויך","גּוֹיַ֖יִךְ"]]);
@@ -16097,9 +16100,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(mt(36).layers.direct.text,/have done it/);
         assert.match(gr(36).layers.direct.text,/will do it/);
     }
-    if (verses.some(v=>v.id==="mt/wlc/Ezek/37/1")) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/37/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/37/${n}`);
+    if (idIndex.has("mt/wlc/Ezek/37/1")) {
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/37/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/37/${n}`);
         assert.match(gr(4).source_text,/ΙΙροφήτευσον.*Tὰ ὀστᾶ/);
         assert.match(gr(5).layers.direct.text,/breath of life/);
         assert.match(mt(6).layers.direct.text,/put breath into you/);
@@ -16128,9 +16131,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(mt(23).layers.direct.text,/dwelling places where they sinned/);
         assert.match(gr(23).layers.direct.text,/lawless deeds in which they sinned/);
     }
-    if (verses.some(v=>v.id==="mt/wlc/Ezek/38/1")) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/38/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/38/${n}`);
+    if (idIndex.has("mt/wlc/Ezek/38/1")) {
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/38/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/38/${n}`);
         assert.match(mt(2).layers.direct.text,/chief prince of Meshech and Tubal/);
         assert.match(gr(2).layers.direct.text,/ruler of Rhos, Mesoch and Thobel/);
         assert.match(mt(4).layers.direct.text,/hooks in your jaws/);
@@ -16163,9 +16166,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(23).layers.direct.text,/I will be glorified/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Ezek/39/1")) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/39/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/39/${n}`);
+    if (idIndex.has("mt/wlc/Ezek/39/1")) {
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/39/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/39/${n}`);
         for (const [lo,hi] of [[3,4],[11,13]]) {
             const map=findMappingForMT(mt(lo).id);
             assert.equal(map.relation,"span");
@@ -16205,9 +16208,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(29).layers.direct.text,/poured out my wrath/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Ezek/40/1")) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/40/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/40/${n}`);
+    if (idIndex.has("mt/wlc/Ezek/40/1")) {
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/40/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/40/${n}`);
         const expected={
             6: [["26TE3","26S85","במעלותו","בְּמַֽעֲלוֹתָ֑יו"]],
             9: [["262Sq","26M6J","ואילו","וְאֵילָ֖יו"]],
@@ -16261,9 +16264,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(49).layers.direct.text,/ten steps/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Ezek/41/1")) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/41/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/41/${n}`);
+    if (idIndex.has("mt/wlc/Ezek/41/1")) {
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/41/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/41/${n}`);
         for (const [lo,hi] of [[1,2],[21,24]]) {
             const row=findMappingForMT(mt(lo).id);
             assert.equal(row.relation,"span");
@@ -16301,9 +16304,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.doesNotMatch(gr(22).layers.direct.text,/before the Lord|Yahweh/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Ezek/42/1")) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/42/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/42/${n}`);
+    if (idIndex.has("mt/wlc/Ezek/42/1")) {
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/42/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/42/${n}`);
         for (const [lo,hi] of [[3,6],[9,12],[18,19]]) {
             const row=findMappingForMT(mt(lo).id);
             assert.equal(row.relation,"span");
@@ -16336,9 +16339,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(18).layers.direct.text,/toward the sea/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Ezek/43/1")) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/43/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/43/${n}`);
+    if (idIndex.has("mt/wlc/Ezek/43/1")) {
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/43/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/43/${n}`);
         assert.match(mt(2).layers.direct.text,/sound of many waters/);
         assert.match(gr(2).layers.direct.text,/sound of the camp/);
         assert.match(mt(3).layers.direct.text,/destroy the city/);
@@ -16368,9 +16371,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         assert.match(gr(26).layers.direct.text,/fill their hands/);
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Ezek/44/1")) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/44/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/44/${n}`);
+    if (idIndex.has("mt/wlc/Ezek/44/1")) {
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/44/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/44/${n}`);
         for (let n=1;n<=31;++n) {
             const row=findMappingForMT(mt(n).id);
             assert.deepEqual(row.mt,[mt(n).id]);
@@ -16412,9 +16415,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Ezek/45/1")) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/45/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/45/${n}`);
+    if (idIndex.has("mt/wlc/Ezek/45/1")) {
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/45/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/45/${n}`);
         for (let n=1;n<=25;++n) {
             const row=findMappingForMT(mt(n).id);
             assert.deepEqual(row.mt,[mt(n).id]);
@@ -16450,9 +16453,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Ezek/46/1")) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/46/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/46/${n}`);
+    if (idIndex.has("mt/wlc/Ezek/46/1")) {
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/46/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/46/${n}`);
         for (const n of [2,21]) {
             const row=findMappingForMT(mt(n).id);
             assert.equal(row.relation,"span");
@@ -16491,9 +16494,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Ezek/47/1")) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/47/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/47/${n}`);
+    if (idIndex.has("mt/wlc/Ezek/47/1")) {
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/47/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/47/${n}`);
         for (const n of [15,19]) {
             const row=findMappingForMT(mt(n).id);
             assert.equal(row.relation,"span");
@@ -16531,9 +16534,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Ezek/48/1")) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/48/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/48/${n}`);
+    if (idIndex.has("mt/wlc/Ezek/48/1")) {
+        const mt=n=>idIndex.get(`mt/wlc/Ezek/48/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Ezek/48/${n}`);
         for (let n=1;n<=35;++n) {
             const row=findMappingForMT(mt(n).id);
             assert.deepEqual(row.mt,[mt(n).id]);
@@ -16569,9 +16572,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Hos/1/1")) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Hos/1/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Hos/1/${n}`);
+    if (idIndex.has("mt/wlc/Hos/1/1")) {
+        const mt=n=>idIndex.get(`mt/wlc/Hos/1/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Hos/1/${n}`);
         for (let n=1;n<=9;++n) {
             const row=findMappingForMT(mt(n).id);
             assert.deepEqual(row.mt,[mt(n).id]);
@@ -16605,9 +16608,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
-    if (verses.some(v=>v.id==="mt/wlc/Hos/2/1")) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Hos/2/${n}`);
-        const gr=(c,n)=>verses.find(v=>v.id===`lxx/swete/Hos/${c}/${n}`);
+    if (idIndex.has("mt/wlc/Hos/2/1")) {
+        const mt=n=>idIndex.get(`mt/wlc/Hos/2/${n}`);
+        const gr=(c,n)=>idIndex.get(`lxx/swete/Hos/${c}/${n}`);
         for (let n=1;n<=25;++n) {
             const row=findMappingForMT(mt(n).id);
             assert.deepEqual(row.mt,[mt(n).id]);
@@ -16653,9 +16656,9 @@ export function checkChapterRegressions({ verses, correspondence }) {
         }
     }
 
-    if (verses.some(v=>v.id==="mt/wlc/Hos/3/1")) {
-        const mt=n=>verses.find(v=>v.id===`mt/wlc/Hos/3/${n}`);
-        const gr=n=>verses.find(v=>v.id===`lxx/swete/Hos/3/${n}`);
+    if (idIndex.has("mt/wlc/Hos/3/1")) {
+        const mt=n=>idIndex.get(`mt/wlc/Hos/3/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Hos/3/${n}`);
         for (let n=1;n<=5;++n) {
             assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
         }
@@ -16675,6 +16678,36 @@ export function checkChapterRegressions({ verses, correspondence }) {
         for (let i=0;i<2;++i) {
             const seen=highlight(v,barley[i].id);
             assert.ok(seen.has(grains[i].id)&&!seen.has(grains[1-i].id));
+        }
+    }
+
+    if (idIndex.has("mt/wlc/Hos/4/1")) {
+        const mt=n=>idIndex.get(`mt/wlc/Hos/4/${n}`);
+        const gr=n=>idIndex.get(`lxx/swete/Hos/4/${n}`);
+        for (let n=1;n<=19;++n) {
+            assert.deepEqual(findMappingForMT(mt(n).id).lxx,[gr(n).id]);
+        }
+        assert.match(mt(6).layers.direct.text,/destroyed for lack of knowledge/);
+        assert.match(gr(6).layers.direct.text,/likened to someone without knowledge/);
+        assert.match(gr(10).layers.direct.text,/keep prostitution/);
+        assert.match(mt(11).layers.direct.text,/Prostitution and wine and new wine/);
+        assert.match(gr(11).layers.direct.text,/heart of my people received wine/);
+        assert.match(mt(14).layers.direct.text,/does not understand will come to ruin/);
+        assert.match(gr(14).layers.direct.text,/who understood became entangled/);
+        assert.match(mt(17).layers.direct.text,/Leave him alone/);
+        assert.match(gr(17).layers.direct.text,/placed stumbling blocks for himself/);
+        assert.match(mt(19).layers.direct.text,/their sacrifices/);
+        assert.match(gr(19).layers.direct.text,/their altars/);
+        const norm=s=>s.normalize("NFD").replace(/\p{M}/gu,"");
+        for (const [record,forms] of [[mt(2),["דמים","דמים"]],[gr(2),["αιματα","αιμασιν"]]]) {
+            const source=record.source_tokens.flatMap(t=>t.components).filter(t=>forms.includes(norm(t.surface)));
+            const target=record.layers.direct.tokens.filter(t=>t.surface==="bloodshed");
+            assert.deepEqual(source.map(t=>norm(t.surface)),forms);
+            assert.equal(target.length,2);
+            for (let i=0;i<2;++i) {
+                const h=highlight(record,target[i].id);
+                assert.ok(h.has(source[i].id)&&!h.has(source[1-i].id));
+            }
         }
     }
 
