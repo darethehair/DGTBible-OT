@@ -4255,3 +4255,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed Amos 1:1–15 in both editions: 30 native records and 15 exact correspondences. Preserved the Hebrew sheep breeders and Israel versus Akkareim and Jerusalem, the threshing versus sawing expressions, Kir versus the Greek clauses about Harran and captive Syria, the distinct exile expressions, and the Greek addition of priests.
 - Locked both editions independently and verified all nine native chapter inventories. Exact OSHB comparison notes are non-running, and the attested compound in 6:14 keeps its two source slots and source spelling.
 - Next unfinished translation: **Amos 2:1**.
+
+### Amos 2 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 16 Hebrew and 16 Swete native records, with 16 exact correspondences. Retained Kerioth and the uproar versus unnamed cities and weakness; garments taken in pledge versus curtains made with cords; Nazirites versus consecration; and the cart pressing down with sheaves versus rolling with straw. The two cart verbs in each edition highlight separately. The Greek numeral μ΄ keeps its printed form and links to forty.
+- Next unfinished translation: **Amos 3:1**.
