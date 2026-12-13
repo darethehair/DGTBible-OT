@@ -1484,6 +1484,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             # The leading printed verse number is visible but not a lexical word.
             words.append((None, None, [(" 20", None, None)], None))
             continue
+        if (book, chapter, number, paragraph, chunk) == ("Ezek", 46, 22, None, "(22)"):
+            # Preserve the exact Swete number as nonlexical punctuation.
+            words.append((None, None, [(" (22)", None, None)], None))
+            continue
         ezra_embedded = {(2, 13): ("14", "υἱοὶ"), (2, 21): ("²²", "υἱοὶ"), (5, 4): ("⁵", "καὶ"), (6, 19): ("20", "ὅτι"), (10, 43): ("⁴⁴", "πάντες")}.get((chapter, number))
         if (book, chapter, number, paragraph, chunk) == ("Neh", 18, 2, None, "³καὶ"):
             # The printed verse 3 is part of this native verse, but not a lexical slot.

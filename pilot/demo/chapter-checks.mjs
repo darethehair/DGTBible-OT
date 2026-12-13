@@ -16450,6 +16450,47 @@ export function checkChapterRegressions({ verses, correspondence }) {
     }
 
 
+    if (verses.some(v=>v.id==="mt/wlc/Ezek/46/1")) {
+        const mt=n=>verses.find(v=>v.id===`mt/wlc/Ezek/46/${n}`);
+        const gr=n=>verses.find(v=>v.id===`lxx/swete/Ezek/46/${n}`);
+        for (const n of [2,21]) {
+            const row=findMappingForMT(mt(n).id);
+            assert.equal(row.relation,"span");
+            assert.deepEqual(row.mt,[mt(n).id,mt(n+1).id]);
+            assert.deepEqual(row.lxx,[gr(n).id,gr(n+1).id]);
+        }
+        assert.match(mt(2).layers.direct.text,/bow down on the threshold.*until the evening/);
+        assert.doesNotMatch(gr(2).layers.direct.text,/bow down/);
+        assert.match(gr(3).layers.direct.text,/bow down at the threshold.*until evening/);
+        assert.match(mt(5).layers.direct.text,/an ephah for the ram/);
+        assert.match(gr(5).layers.direct.text,/a cake for the ram/);
+        assert.match(mt(10).layers.direct.text,/they shall go out/);
+        assert.match(gr(10).layers.direct.text,/he shall go out/);
+        assert.match(mt(12).layers.direct.text,/shall be opened for him/);
+        assert.match(gr(12).layers.direct.text,/shall open .* for himself/);
+        const readings=v=>v.readings.map(r=>[r.ketiv.upstream_id,r.ketiv.surface,r.qere.upstream_id,r.qere.surface]);
+        assert.deepEqual(readings(mt(9)),[["262oU","יצאו","26CHT","יֵצֵֽא"]]);
+        assert.deepEqual(readings(mt(15)),[["26SZz","ועשו","26oWQ","יַעֲשׂ֨וּ"]]);
+        assert.deepEqual(readings(mt(19)),[["26FZ9","בירכתם","26rgN","בַּיַּרְכָתַ֖יִם"]]);
+        for (const v of [mt(9),gr(9)]) {
+            const gates=v.layers.direct.tokens.filter(t=>t.surface==="gate");
+            assert.equal(gates.length,5);
+            // Opposite gate occurrences are not interchangeable, even with the same English surface.
+            for (const g of gates.slice(0,4))
+                for (const other of gates.filter(t=>t.id!==g.id))
+                    assert.ok(!highlight(v,g.id).has(other.id));
+        }
+        const v22=gr(22), mark=v22.source_tokens.find(t=>t.surface===" (22)");
+        assert.match(v22.source_text,/αὐλή, \(22\) αὐλὴ/u);
+        assert.equal(mark.kind,"punctuation");
+        assert.deepEqual(mark.components,[]);
+        assert.deepEqual(highlight(v22,mark.id),new Set([mark.id]));
+        assert.match(v22.layers.direct.text,/forty cubits in length and thirty cubits in width/);
+        assert.match(mt(19).layers.direct.text,/toward the west/);
+        assert.doesNotMatch(gr(19).layers.direct.text,/toward the west/);
+    }
+
+
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
