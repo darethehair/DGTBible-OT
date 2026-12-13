@@ -4424,3 +4424,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Preserved the opposing city epithets, distinct wolves and remnant readings, the repeated morning occurrences, rising for prey versus testimony, a shared shoulder versus one yoke, quiet versus renewing love, and the different assemblies and restoration details. The Swete 3:2 and 3:12 printed figures remain visible without taking lexical links.
 - Whole-book boundary: exactly 53 Hebrew and 51 Swete native verse records in 51 correspondence rows, each native record covered once.
 - Next unfinished translation: **Haggai 1:1**.
+
+### Haggai 1 integrated
+
+- Locked 38 WLC and 37 Swete native verse records, including the exact WLC comparison note outside the text and the attached figure in native Swete 2:1. Independently translated, occurrence-aligned and separately reviewed 15 Hebrew and 14 Swete chapter records in 15 correspondences.
+- Preserved governor versus tribe, this house versus your house, two separate Hebrew wage occurrences, the written and oral reading at 1:8, drought versus sword, and messenger and mission versus the Greek messenger terms.
+- Hebrew 1:15 has no standalone Swete mate. Its sixth-month date opens native Swete 2:1 before its internal printed (1); the Greek container is retained intact for the following chapter, and the Hebrew note identifies the date counterpart.
+- Next unfinished translation: **Haggai 2:1**.
