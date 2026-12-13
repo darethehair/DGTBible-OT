@@ -4118,3 +4118,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated and occurrence-aligned 25 native Hebrew MT and 25 native Swete records in 25 correspondences, then separately reviewed both editions against the pinned sources. Preserved the differing sacred widths, the Levites’ chambers versus cities, native measurement lists, animal contribution rates, and the distinct cleansing date and offering terms.
 - Kept the exact written and oral readings in 45:3 and 45:5 and tested that the two Greek thousands in 45:1 do not highlight each other. Focused preflight, passage regressions and chapter audit passed; integration is gated by the full releases, repeated build and prior-record preservation checks.
 - Next unfinished translation: **Ezekiel 46:1**.
+
+### Ezekiel 46 integrated
+
+- Independently translated and occurrence-aligned 24 native Hebrew MT and 24 native Swete records in 22 correspondences, with a separate linguistic review. The 2–3 and 21–22 spans preserve the native order and numbering where the editions split the ruler’s movements and the court descriptions differently.
+- Retained the written and oral readings in 46:9, 15 and 19, the Greek (22) as a nonlexical printed label, and the distinct lexemes in the offering and inheritance passages. Focused checks passed, including isolation of repeated gate occurrences; release requires the full exact deterministic and prior-preservation checks.
+- Next unfinished translation: **Ezekiel 47:1**.
