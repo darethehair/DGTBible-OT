@@ -4306,3 +4306,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed all 21 Hebrew MT and 21 Swete native records. The exact whole-book inventory has 20 correspondences: Hebrew and Swete 1:9–10 form one span because Swete attaches slaughter to the opening of verse 10. No source references were renumbered.
 - Preserved the Hebrew vision heading versus the Greek numbered opening, plural versus singular hearing, being deceived versus being lifted up, the distinct ambush and bread clauses, no survivor versus no fire bearer, Sepharad versus Ephrathah, and deliverers versus those saved. The written/oral reading for the gates is exposed at Hebrew 1:11; three source comparison notes stay non-running.
 - Next unfinished translation: **Jonah 1:1**.
+
+### Jonah 1 integrated
+
+- Jonah's WLC and Swete source files were locked and all four native chapter inventories checked. Exact OSHB comparison notes are non-running. The importer preserves the pinned Greek object “Jonah” inside the marked wrapper at native 2:1 and treats the eight exact attached verse figures at 2:4–11 as nonlexical. No chapter 2 translation is included yet.
+- Independently translated, occurrence-aligned and separately reviewed 16 native Hebrew and 16 native Swete records in 16 exact correspondence rows. Preserved crying against the city versus proclaiming in it, the ship's versus Jonah's fare, deep sleep versus snoring, “I am a Hebrew” versus “I am a servant of the Lord,” and the different accounts of rowing and sacrifice. The sacrificial verbs and cognate nouns each remain independently linked. Both English layers use the conventional Amittai and Tarshish without changing Greek source spellings.
+- Next unfinished translation: **Jonah 2:1**.

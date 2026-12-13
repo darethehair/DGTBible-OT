@@ -18,6 +18,8 @@ BOOK_SLUGS = {b["code"]: b["slug"] for b in BOOKS}
 EXODUS_ATTACHED_HEADINGS = {(5, 1): "V", (6, 1): "VI", (16, 1): "XVI", (36, 1): "XXXVI", (37, 1): "1"}
 EXODUS_STANDALONE_HEADINGS = {(4, 31, "V"), (5, 23, "VI"), (6, 30, "VII"), (7, 1, "VII"), (8, 18, "F"), (8, 21, "2"), (12, 31, "F"), (15, 27, "XVI"), (19, 25, "XX"), (20, 1, "XX"), (20, 14, "(13)"), (21, 1, "XXI"), (25, 11, "B"), (25, 25, "(27)"), (35, 35, "XXXVI"), (37, 1, "(9)"), (37, 6, "(9)"), (38, 24, "(5,6)"), (38, 24, "(7)"), (38, 24, "(29)"), (39, 1, "1"), (36, 25, "(18)"), (39, 16, "(37)"), (39, 21, "(34)"), (39, 21, "(40)")}
 
+JONAH_SWETE_NUMERALS = {4: ('⁴', 'ἀπέρριψάς'), 5: ('⁵', 'καὶ'), 6: ('⁶', 'περιεχύθη'), 7: ('⁷', 'κατέβην'), 8: ('8', 'ἐν'), 9: ('⁹', 'φυλασσόμενοι'), 10: ('¹⁰', 'ἐγὼ'), 11: ('¹¹', 'Καὶ')}
+
 GREEK_PRIMARY = {"Dan": "swete-old-greek"}
 DANIEL_ATTACHED_HEADINGS = {
     (1, 1): "ΕΙΙΙ", (4, "30a"): "ᵃ", (4, "30b"): "b", (4, "30c"): "c",
@@ -462,6 +464,11 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
               and element.attrib == {"n": element.get("n")} and not list(element)
               and (element.text or "").strip() == {'Q': 'Marks a place where we agree with BHQ against BHS in reading L.', 'U': 'We agree with both BHS 1997 and BHQ on an unexpected reading.', 'C': 'We read one or more accents in L differently from BHQ.'}[element.get("n")]):
             continue  # Exact pinned Obadiah edition comparison notes, not running text.
+        elif (book == "Jonah" and element.tag.endswith("}note")
+              and (chapter, number) in [(1, 3), (3, 2), (3, 3), (3, 6)]
+              and element.attrib == {"n": "U"} and not list(element)
+              and (element.text or "").strip() == 'We agree with both BHS 1997 and BHQ on an unexpected reading.'):
+            continue  # Exact WLC comparison notes, not running words.
         elif element.tag.endswith("}note") and element.get("n") in {"1", "4", "a", "c", "k", "n", "p", "q", "v"}:
             continue
         elif ((book, chapter, number) == ("1Kgs", 22, 44) and element.tag.endswith("}note")
@@ -652,6 +659,26 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
                 or not (verse.text or "").strip().endswith("Κύριος Ἰωσέδεκ.")):
             raise ValueError("Unexpected Swete Jeremiah 23:6 section heading")
         text_elements.add("lg")
+    jonah_poetry = book == "Jonah" and chapter == 2 and paragraph is None and number in (3, 4, 5, 6, 7, 8, 9, 10, 11)
+    if jonah_poetry:
+        lines = verse.findall("./{*}lg")
+        expected = {3: 3, 4: 4, 5: 3, 6: 3, 7: 2, 8: 3, 9: 2, 10: 2, 11: 1}[number]
+        if (len(lines) != 1 or len(lines[0]) != expected or lines[0].attrib
+                or any(not q.tag.endswith("}l") or list(q)
+                       or (q.attrib and (number != 8 or q.attrib != {"rend":"indent"} or q.text != "ἐμνήσθην,"))
+                       for q in lines[0])):
+            raise ValueError("Unexpected exact Swete Jonah 2 line group")
+        if [q.tag.rsplit("}",1)[-1] for q in verse] != (["note","pb","note","lg"] if number == 3 else ["lg"]):
+            raise ValueError("Unexpected Swete Jonah 2 verse structure")
+        text_elements.add("lg")
+    if (book, chapter, number, paragraph) == ("Jonah", 2, 1, None):
+        # The named object of swallowing appears in Swete's running text.
+        # Account for its exact erroneous TEI delete wrapper without changing the word.
+        d = list(verse)
+        if (len(d) != 1 or not d[0].tag.endswith("}del") or d[0].attrib != {"status":"error"}
+                or list(d[0]) or d[0].text != "Ἰωνᾶν·"):
+            raise ValueError("Unexpected Swete Jonah 2:1 source wrapper")
+        text_elements.add("del")
     if any(child.tag.rsplit("}", 1)[-1] not in text_elements | allowed_markers | {"lb", "pb", "note", "milestone"} for child in verse):
         raise ValueError(f"Unexpected {book} {chapter}:{number} TEI markup")
     fragments = [verse.text or ""]
@@ -677,6 +704,8 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         if (chronicler_song or chronicles_temple_hymn or chronicles_dedication_hymn
                 or chronicles_jehoshaphat_hymn or ezra_foundation_hymn) and child.tag.endswith("}lg"):
             fragments.extend((" ", " ".join(line.text for line in child if line.tag.endswith("}l")), " "))
+        elif jonah_poetry and child.tag.endswith("}lg"):
+            fragments.extend((" ", " ".join(line.text for line in child), " "))
         elif psalms_verse_group and child.tag.endswith("}lg"):
             fragments.extend((" ", " ".join("".join(line.itertext()) for line in child if line.tag.endswith("}l")), " "))
         elif ((book, chapter, number, paragraph) == ("Song", 4, 7, None)
@@ -1224,6 +1253,10 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         if not text.startswith("καὶλήμψονται ") or text.count("καὶλήμψονται") != 1:
             raise ValueError("Unexpected joined Swete Amos 6:10 word")
         text = text.replace("καὶλήμψονται", "καὶ λήμψονται", 1)
+    if (book, chapter, paragraph) == ("Jonah", 2, None) and number in JONAH_SWETE_NUMERALS:
+        marker, first = JONAH_SWETE_NUMERALS[number]
+        if text.split()[0] != marker + first:
+            raise ValueError("Unexpected attached Swete Jonah 2 verse numeral")
     if (book, chapter, number, paragraph) == ("Amos", 8, 1, None):
         if not text.lstrip().startswith("(1)Οὕτως ") or text.count("¹καὶ") != 1:
             raise ValueError("Unexpected attached Swete Amos 8:1 verse markers")
@@ -1240,6 +1273,12 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
             raise ValueError(f"Unaccounted Swete Lamentations {chapter}:{number} acrostic heading")
         words.append((None, None, [(chunks.pop(0), None, None)], None))
     for chunk in chunks:
+        if (book, chapter, paragraph) == ("Jonah", 2, None) and number in JONAH_SWETE_NUMERALS and not words:
+            marker, first = JONAH_SWETE_NUMERALS[number]
+            if chunk != marker + first:
+                raise ValueError("Unexpected first token after Swete Jonah 2 verse numeral")
+            words.append((None, None, [(marker, None, None)], None))
+            chunk = first
         if (book, chapter, number, paragraph, chunk) == ("Amos", 8, 1, None, "(1)Οὕτως"):
             words.append((None, None, [("(1)", None, None)], None))
             chunk = "Οὕτως"
@@ -1966,6 +2005,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith("διαπορεύεσθαί"))
             and not (corpus == "lxx" and (book, chapter, number, surface) == ("Hos", 7, 6, "πρωὶ")
                      and source_text.endswith("Ἐφράιμ ἐνεπλήσθη"))
+            and not (corpus == "lxx" and (book, chapter, paragraph) == ("Jonah", 2, None)
+                     and (source_text, surface) == JONAH_SWETE_NUMERALS.get(number))
             and not (corpus == "lxx" and (book, chapter, number) == ("Amos", 6, 10)
                      and surface == "λήμψονται" and source_text == "καὶ")
             and not (corpus == "lxx" and (book, chapter, number) == ("Amos", 8, 1)
