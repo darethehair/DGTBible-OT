@@ -4438,3 +4438,10 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Preserved the distinctive former and latter glory, the exodus covenant phrase, the separate precious things and multiple shaking occurrences, the peace-of-soul addition, the two ritual questions, the barley and measures, and the closing signet image.
 - Whole-book boundary: exactly 38 Hebrew and 37 Swete native verse records in 38 correspondence rows, each covered once; Hebrew 1:15 has no standalone Swete mate, with its date preserved in native Swete 2:1.
 - Next unfinished translation: **Zechariah 1:1**.
+
+### Zechariah 1 integrated
+
+- Locked the independent Zechariah editions, 211 Hebrew verse records and 210 Swete verse containers (211 displayed records because one Greek verse has two source paragraphs). Preserved 14 exact non-running WLC comparison notes outside the text and the attached nonlexical figure needed in Swete 12:11.
+- Independently translated, occurrence-aligned and separately reviewed 17 Hebrew and 17 Swete native records in 17 correspondences. Retained the written and oral readings at Hebrew 1:4 and 1:16, the myrtles and hollow versus shaded mountains, different horse colors, seventy years versus a seventieth year, returning versus looking on Jerusalem, and all four independently linked Hebrew occurrences of “again” in 1:17.
+- Swete 1:18–21 match Hebrew 2:1–4, not any Hebrew chapter 1 record; those native Greek labels remain intact for the next chapter.
+- Next unfinished translation: **Zechariah 2:1**.
