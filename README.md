@@ -20,9 +20,9 @@ DGTBible-OT is a free, open-source study Bible for readers who want to examine S
 
 <!-- BEGIN GENERATED PROGRESS -->
 
-![Translation progress: 888 of 929 chapters, 30 of 39 books](docs/assets/translation-progress.svg)
+![Translation progress: 889 of 929 chapters, 31 of 39 books](docs/assets/translation-progress.svg)
 
-**888 of 929 chapters (95.6%) · 30 of 39 books complete** as reviewed drafts.
+**889 of 929 chapters (95.7%) · 31 of 39 books complete** as reviewed drafts.
 
 <details>
 <summary>Book-by-book progress</summary>
@@ -59,8 +59,9 @@ DGTBible-OT is a free, open-source study Bible for readers who want to examine S
 | Hosea | 14 / 14 | Complete |
 | Joel | 3 / 3 | Complete |
 | Amos | 9 / 9 | Complete |
+| Obadiah | 1 / 1 | Complete |
 
-9 books not yet started. Progress uses the standard 929-chapter Protestant OT count, with native MT/LXX verse numbering retained within each passage. Daniel was translated out of sequence.
+8 books not yet started. Progress uses the standard 929-chapter Protestant OT count, with native MT/LXX verse numbering retained within each passage. Daniel was translated out of sequence.
 
 </details>
 

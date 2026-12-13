@@ -4300,3 +4300,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Hebrew and Swete Amos 9:1–15 independently translated, occurrence-aligned and separately reviewed, with 15 exact correspondences. Preserved the capital versus the place of atonement, digging into Sheol versus hiding in Hades, the Hebrew written and oral forms of “upper rooms,” Caphtor and Kir versus Cappadocia and a pit, and possessing Edom’s remnant versus humanity’s remnant seeking. The independent rebuilding and raising occurrences at 9:11 remain separately linked; neither edition was harmonized to Acts.
 - Whole-book boundary: 146 Hebrew MT and 146 Swete native records, each accounted for exactly once in 145 correspondence rows. Amos 8:1–2 is a two-record span in both editions.
 - Next unfinished translation: **Obadiah 1:1**.
+
+### Obadiah complete as reviewed pilot drafts
+
+- Independently translated, occurrence-aligned and separately reviewed all 21 Hebrew MT and 21 Swete native records. The exact whole-book inventory has 20 correspondences: Hebrew and Swete 1:9–10 form one span because Swete attaches slaughter to the opening of verse 10. No source references were renumbered.
+- Preserved the Hebrew vision heading versus the Greek numbered opening, plural versus singular hearing, being deceived versus being lifted up, the distinct ambush and bread clauses, no survivor versus no fire bearer, Sepharad versus Ephrathah, and deliverers versus those saved. The written/oral reading for the gates is exposed at Hebrew 1:11; three source comparison notes stay non-running.
+- Next unfinished translation: **Jonah 1:1**.

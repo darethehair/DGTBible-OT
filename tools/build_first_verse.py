@@ -457,6 +457,11 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
               and element.attrib == {"n": element.get("n")} and not list(element)
               and (element.text or "").strip() == {'U': 'We agree with both BHS 1997 and BHQ on an unexpected reading.', 'Q': 'Marks a place where we agree with BHQ against BHS in reading L.'}[element.get("n")]):
             continue  # Exact pinned edition comparison notes, not running text or qere.
+        elif (book == "Obad" and element.tag.endswith("}note")
+              and (chapter, number, element.get("n")) in [(1, 1, 'Q'), (1, 17, 'U'), (1, 18, 'C')]
+              and element.attrib == {"n": element.get("n")} and not list(element)
+              and (element.text or "").strip() == {'Q': 'Marks a place where we agree with BHQ against BHS in reading L.', 'U': 'We agree with both BHS 1997 and BHQ on an unexpected reading.', 'C': 'We read one or more accents in L differently from BHQ.'}[element.get("n")]):
+            continue  # Exact pinned Obadiah edition comparison notes, not running text.
         elif element.tag.endswith("}note") and element.get("n") in {"1", "4", "a", "c", "k", "n", "p", "q", "v"}:
             continue
         elif ((book, chapter, number) == ("1Kgs", 22, 44) and element.tag.endswith("}note")
