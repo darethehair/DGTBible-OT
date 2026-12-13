@@ -4341,3 +4341,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Independently translated, occurrence-aligned and separately reviewed all 13 Hebrew and 13 Swete native records in 13 mappings. Kept the ability to do harm versus not raising hands to God, Swete’s addition of orphans, the two forms of the land lament, the repeated Hebrew preaching metaphor versus Greek tears, women and children versus leaders and mountains, and the distinct shepherding and breach imagery. The three Hebrew preaching occurrences highlight independently.
 - Next unfinished translation: **Micah 3:1**.
+
+### Micah 3 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 12 Hebrew and 12 Swete verse records, in 12 exact mappings. Preserved Hebrew rulers versus Swete’s remaining people, the oral choice at 3:2, the seers covering their lips versus people speaking against them, the two presentations of the prophet’s empowerment, priests teaching versus answering for payment, and Jerusalem as heaps of ruins versus an orchard watch-hut.
+- Retained and documented the pinned Greek anomalies in 3:5 and 3:8. The three different forms of payment in 3:11 highlight independently in both editions.
+- Next unfinished translation: **Micah 4:1**.
