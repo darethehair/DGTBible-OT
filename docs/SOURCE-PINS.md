@@ -364,3 +364,7 @@ The [OSHB WLC Jonah](https://github.com/openscriptures/morphhb/blob/db6c5c9b46b8
 ## Micah source lock
 
 The [OSHB WLC Micah](https://github.com/openscriptures/morphhb/blob/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Mic.xml) is Git blob `91f1eb9525085bdf34d5554d93e38943ea350452`, public-domain Hebrew with CC BY 4.0 annotations. The [First1KGreek Swete Micah](https://github.com/OpenGreekAndLatin/First1KGreek/blob/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg038/tlg0527.tlg038.1st1K-grc1.xml) is Git blob `65ed25535ea997078c22a59564ceb1a45a49fd1c`, 1905 volume III, CC BY-SA 4.0 transcription. SHA-256 pins are in the manifest. The reader retains each edition’s independent native verse references.
+
+## Nahum source lock
+
+The [OSHB WLC Nahum](https://github.com/openscriptures/morphhb/blob/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Nah.xml) is Git blob `dc0341e8b053449e92daae8197cd28240fd57d00`, public-domain Hebrew with CC BY 4.0 annotations. The [First1KGreek Swete Nahum](https://github.com/OpenGreekAndLatin/First1KGreek/blob/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg042/tlg0527.tlg042.1st1K-grc1.xml) is Git blob `7934f90770e2cbbb7b7f0382cec2255be7415074`, 1905 volume III, CC BY-SA 4.0 transcription. SHA-256 pins are in the manifest. The reader retains each edition’s independent native verse references.
