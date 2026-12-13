@@ -4265,3 +4265,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Independently translated, occurrence-aligned and separately reviewed 15 Hebrew and 15 Greek native records, with 15 exact correspondences. Preserved meeting by appointment versus knowing one another, revealed counsel versus instruction, Ashdod versus the regions among the Assyrians, and the different images of houses and their fate. The difficult Hebrew couch/Damascus expression, the Greek addition of priests and the printed split prefix in 3:15 are noted. Both occurrences of the Hebrew visitation verb and the Greek avenging verb highlight independently.
 - Next unfinished translation: **Amos 4:1**.
+
+### Amos 4 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 13 Hebrew and 13 Greek native records and 13 exact correspondences. Preserved hooks versus weapons and cauldrons, pledged offerings and leaven versus pledges and the public reading, the distinct teeth and plague images, the call to meet versus call upon God, and mountains versus thunder. Three Greek rain verbs remain individually linked.
+- The exact Swete joins at 4:7 and 4:13 retain their diplomatic display and separately accounted occurrences, including the second adjacent preposition.
+- Next unfinished translation: **Amos 5:1**.
