@@ -20,9 +20,9 @@ DGTBible-OT is a free, open-source study Bible for readers who want to examine S
 
 <!-- BEGIN GENERATED PROGRESS -->
 
-![Translation progress: 906 of 929 chapters, 35 of 39 books](docs/assets/translation-progress.svg)
+![Translation progress: 907 of 929 chapters, 35 of 39 books](docs/assets/translation-progress.svg)
 
-**906 of 929 chapters (97.5%) · 35 of 39 books complete** as reviewed drafts.
+**907 of 929 chapters (97.6%) · 35 of 39 books complete** as reviewed drafts.
 
 <details>
 <summary>Book-by-book progress</summary>
@@ -64,8 +64,9 @@ DGTBible-OT is a free, open-source study Bible for readers who want to examine S
 | Micah | 7 / 7 | Complete |
 | Nahum | 3 / 3 | Complete |
 | Habakkuk | 3 / 3 | Complete |
+| Zephaniah | 1 / 3 | In progress |
 
-4 books not yet started. Progress uses the standard 929-chapter Protestant OT count, with native MT/LXX verse numbering retained within each passage. Daniel was translated out of sequence.
+3 books not yet started. Progress uses the standard 929-chapter Protestant OT count, with native MT/LXX verse numbering retained within each passage. Daniel was translated out of sequence.
 
 </details>
 
