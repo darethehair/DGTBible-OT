@@ -4336,3 +4336,8 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Locked the WLC and Swete sources and checked their seven independent native chapter inventories. Five exact WLC editorial comparison notes are accounted for outside the running text. No native numbering was changed.
 - Independently translated, occurrence-aligned and separately reviewed 16 Hebrew and 16 Swete verse records in 16 correspondences. Preserved the contrasts in the mountains and valleys, the first-person Hebrew lament and third-person Greek lament, Gath’s two warnings, the named places and Hebrew sound play, and baldness versus widowhood. Kept three separate Hebrew written/oral records (1:3, 1:8, 1:10) and both pinned Greek adjective fragments in 1:14, linked together to the single corresponding English occurrence.
 - Next unfinished translation: **Micah 2:1**.
+
+### Micah 2 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed all 13 Hebrew and 13 Swete native records in 13 mappings. Kept the ability to do harm versus not raising hands to God, Swete’s addition of orphans, the two forms of the land lament, the repeated Hebrew preaching metaphor versus Greek tears, women and children versus leaders and mountains, and the distinct shepherding and breach imagery. The three Hebrew preaching occurrences highlight independently.
+- Next unfinished translation: **Micah 3:1**.
