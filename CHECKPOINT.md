@@ -4499,3 +4499,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 12 Hebrew and 12 Swete records in 12 correspondences. Retained the distinct seasons, weather language, idol and diviner descriptions, shepherd or healing ending, goats or lambs, and the four independent “from him” occurrences with the different descriptions and verbs.
 - Preserved compassion versus love, whistle versus signal, accomplished versus future redemption, living with children versus raising them, room versus no one left behind, Nile versus rivers, and walking versus boasting in the name. Noted the pinned spelling and verbal-number distinctions without altering the display.
 - Next unfinished translation: **Zechariah 11:1**.
+
+### Zechariah 11 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 17 Hebrew and 17 Swete records in 17 correspondences. The native Swete 11:2 also contains the shepherds’ lament, before the lion clause at 11:3. The final Hebrew 11:17 maps to native Swete 11:18; there is no Swete 11:17 in the pinned source.
+- Preserved the written and oral form in Hebrew 11:2; the exact joined Greek display in 11:7 preserves two separately linked source components. Kept the staffs’ different names, the flock or Canaanites passages, the two potter or smelting-vessel occurrences, the brotherhood versus bond, and the exact native distinctions in the shepherd woe.
+- Next unfinished translation: **Zechariah 12:1**.
