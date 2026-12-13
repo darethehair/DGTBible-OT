@@ -4505,3 +4505,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 17 Hebrew and 17 Swete records in 17 correspondences. The native Swete 11:2 also contains the shepherds’ lament, before the lion clause at 11:3. The final Hebrew 11:17 maps to native Swete 11:18; there is no Swete 11:17 in the pinned source.
 - Preserved the written and oral form in Hebrew 11:2; the exact joined Greek display in 11:7 preserves two separately linked source components. Kept the staffs’ different names, the flock or Canaanites passages, the two potter or smelting-vessel occurrences, the brotherhood versus bond, and the exact native distinctions in the shepherd woe.
 - Next unfinished translation: **Zechariah 12:1**.
+
+### Zechariah 12 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 14 Hebrew and 14 Swete native records in 13 correspondences. Both distinct native Swete 12:1 paragraphs map to Hebrew 12:1. Hebrew 12:11–12 maps to native Greek 12:11 once; the internal printed ¹¹ remains adjacent to the conjunction but carries no lexical links, and there is no native Swete 12:12.
+- Preserved the cup versus shaking entryways, gashing versus mockery descriptions, comparisons involving David, the first-person and third-person mourning pronouns, the piercing and mockery distinction, and the separate mourning for families and women. Hebrew Hadad-rimmon and Megiddo versus the Greek pomegranate grove, and Hebrew Shimeite versus Greek Simeon, remain visibly distinct.
+- Next unfinished translation: **Zechariah 13:1**.
