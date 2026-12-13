@@ -4445,3 +4445,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 17 Hebrew and 17 Swete native records in 17 correspondences. Retained the written and oral readings at Hebrew 1:4 and 1:16, the myrtles and hollow versus shaded mountains, different horse colors, seventy years versus a seventieth year, returning versus looking on Jerusalem, and all four independently linked Hebrew occurrences of “again” in 1:17.
 - Swete 1:18–21 match Hebrew 2:1–4, not any Hebrew chapter 1 record; those native Greek labels remain intact for the next chapter.
 - Next unfinished translation: **Zechariah 2:1**.
+
+### Zechariah 2 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 17 Hebrew and 17 Swete native records in 17 correspondences. The horns and craftsmen in Hebrew 2:1–4 retain native Swete 1:18–21, and Hebrew 2:5–17 maps to native Swete 2:1–13, all once.
+- Retained the different treatment of the horns and the Lord’s or Judah’s land, the standing or departing messenger, Jerusalem's unwalled settlement versus being abundantly inhabited, scattering like four winds versus gathering from them, the two independent exclamations, the speaker and people distinctions, and holy dwelling versus holy clouds. Noted the pinned Greek spellings without silently changing their display.
+- Next unfinished translation: **Zechariah 3:1**.
