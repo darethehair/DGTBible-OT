@@ -4347,3 +4347,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 12 Hebrew and 12 Swete verse records, in 12 exact mappings. Preserved Hebrew rulers versus Swete’s remaining people, the oral choice at 3:2, the seers covering their lips versus people speaking against them, the two presentations of the prophet’s empowerment, priests teaching versus answering for payment, and Jerusalem as heaps of ruins versus an orchard watch-hut.
 - Retained and documented the pinned Greek anomalies in 3:5 and 3:8. The three different forms of payment in 3:11 highlight independently in both editions.
 - Next unfinished translation: **Micah 4:1**.
+
+### Micah 4 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 14 Hebrew and 14 Swete verse records in 14 exact mappings. Hebrew 4:14 corresponds to native Swete 5:1; the separate chapter labels stay visible, and Swete 5:1 must not be repeated in the next chapter.
+- Preserved peoples streaming versus hastening, the singular teacher versus plural demonstrators, the different language about how peoples walk, the marked Greek source spellings, the explicit Swete mention of Babylon in 4:8, and the judge versus the gates in the last pair. Both the plural and singular sword occurrences remain separately linked.
+- Next unfinished translation: **Micah 5:1**, corresponding to native Swete 5:2.
