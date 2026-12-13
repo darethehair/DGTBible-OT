@@ -4399,3 +4399,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 
 - Independently translated, occurrence-aligned and separately reviewed all 20 Hebrew and 20 Swete native records in 20 correspondences. Preserved the rampart and rock, singular versus plural tablets, distinct clauses about the coming vision, “his faithfulness” versus “my faithfulness,” Hebrew wine versus the Greek scorner, the beam versus beetle, and hush versus reverence. The two Greek first-person possessives in 2:4 are separately linked.
 - Next unfinished translation: **Habakkuk 3:1**.
+
+### Habakkuk complete as reviewed pilot drafts
+
+- Independently translated, occurrence-aligned and separately reviewed all 19 Hebrew and 19 Swete closing-prayer records in 19 correspondences. Preserved the Hebrew musical directions and written/oral record at 3:14, the repeated “midst of the years” versus the Greek “between two living beings,” pestilence versus a word, the two separately linked river occurrences, and deer/stringed instruments versus consummation/victory in song.
+- Whole-book boundary: exactly 56 Hebrew and 56 Swete native verse records in 56 correspondence rows, each covered once. Greek poem line groups and their 19 source numerals were independently checked without changing the native labels; chapter regressions verify nonlexical status and exact adjacency at leading and internal numerals.
+- Next unfinished translation: **Zephaniah 1:1**.
