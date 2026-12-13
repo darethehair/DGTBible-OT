@@ -4318,3 +4318,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed all 11 Hebrew MT and 11 Swete native verse records, in 11 exact correspondences. Both native editions place the swallowing at 2:1. The Greek accusative and nominative occurrences of Jonah there remain separately linked. The eight exact verse figures stay visible without lexical links.
 - Preserved the great fish versus the large sea creature, answering versus hearing, Hebrew temple affirmation versus the pinned Greek question about holy people, seaweed around the head versus fissures in the mountains, an accomplished rescue versus the wish that ruin rise, and the explicit Hebrew speaker versus the Greek passive command.
 - Next unfinished translation: **Jonah 3:1**.
+
+### Jonah 3 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed all 10 Hebrew and 10 Swete native records, with 10 exact correspondences. Preserved Hebrew's message God is speaking versus Swete's earlier proclamation, forty days versus three days, the active versus passive proclamation, and Hebrew's instructions versus Swete's narration of the response. Kept the travel-day and warning-number occurrences independently linked in both editions.
+- Retained Hebrew's repeated evil/calamity term with context-sensitive English and documented the distinct grammatical expression in the Greek narrative.
+- Next unfinished translation: **Jonah 4:1**.
