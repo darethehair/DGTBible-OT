@@ -4469,3 +4469,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 11 Hebrew and 11 Swete records in 11 correspondences. The flying scroll and sickle remain distinct, as do the two punishment clauses and the single Greek reference to death, the appearance and wrongdoing readings, and the separate acts of throwing the woman and the lead stone.
 - Preserved the ephah and generic measure, the Hebrew stork and Greek hoopoe, and the Shinar and Babylonia destinations with their different preparation and placement clauses. The pinned Greek spelling anomalies and the feminine pronoun at 5:8 remain visible and documented.
 - Next unfinished translation: **Zechariah 6:1**.
+
+### Zechariah 6 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 15 Hebrew and 15 Swete records in 15 correspondences. Retained the different fourth-team descriptions, departures and directions, spirit versus anger, and individual repetitions of going and patrolling. The joined Swete 6:7 color and verb keep their exact display with two independently linked source components.
+- Preserved Hebrew names versus Greek descriptive groups, Branch versus Rising, the priest’s differing position, crowns versus the later Greek singular crown, and the memorial and psalm distinction. The pinned Greek anomalies stay visible and documented.
+- Next unfinished translation: **Zechariah 7:1**.
