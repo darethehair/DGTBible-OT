@@ -4451,3 +4451,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 17 Hebrew and 17 Swete native records in 17 correspondences. The horns and craftsmen in Hebrew 2:1–4 retain native Swete 1:18–21, and Hebrew 2:5–17 maps to native Swete 2:1–13, all once.
 - Retained the different treatment of the horns and the Lord’s or Judah’s land, the standing or departing messenger, Jerusalem's unwalled settlement versus being abundantly inhabited, scattering like four winds versus gathering from them, the two independent exclamations, the speaker and people distinctions, and holy dwelling versus holy clouds. Noted the pinned Greek spellings without silently changing their display.
 - Next unfinished translation: **Zechariah 3:1**.
+
+### Zechariah 3 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 10 Hebrew and 10 Swete native records in 10 correspondences. Joshua is named consistently in both witnesses. Preserved the Hebrew accuser and Greek slanderer; the doubled rebukes and clean head coverings remain occurrence-specific.
+- Retained the different clothing commands and garment descriptions, condition and court wording, access versus people moving about, Branch versus Rising, and engraving and removing guilt versus digging a pit and feeling wrongdoing. The pinned Greek wording in 3:3 remains visible with a contextual note.
+- Next unfinished translation: **Zechariah 4:1**.
