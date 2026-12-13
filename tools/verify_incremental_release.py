@@ -9,6 +9,7 @@ from build_delta_preview import build
 from check_release_inputs import check as check_inputs
 from prove_publication_delta import check as prove, decode, filehash
 from release_certificate import build as certificate
+from prove_book_slice import prove as prove_book, APPROVED as SCOPED_BOUNDARIES
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -37,8 +38,8 @@ def execute(args):
     slug,n=matches[0].groups()
     auth=check_inputs(str(ROOT),before,after,slug,int(n),True)
     scope=decode((ROOT/"pilot/release-scope"/f"{slug}-{n}.json").read_bytes())
-    if set(scope)!={"book","chapter","greek","boundary"} or scope["chapter"]!=int(n) or scope["boundary"] is not False:
-        raise ValueError("invalid scope or mandatory boundary full gate")
+    if set(scope)!={"book","chapter","greek","boundary"} or scope["chapter"]!=int(n) or type(scope["boundary"]) is not bool:
+        raise ValueError("invalid chapter scope")
     book=next(x for x in decode((ROOT/"sources/books.json").read_bytes()) if x["slug"]==slug)["code"]
     if book!=scope["book"] or not scope["greek"] or not all(
             isinstance(r,str) and re.fullmatch(r"[1-9][0-9]*:[1-9][0-9]*[a-z]?(?::p[1-9][0-9]*)?",r)
@@ -50,8 +51,11 @@ def execute(args):
     from build_first_verse import GREEK_PRIMARY
     next_refs=chapter_refs(args.sources,source_manifest(args.sources,book,GREEK_PRIMARY.get(book,"swete")),
                           book,int(n)+1,"mt")
-    if not next_refs:
-        raise ValueError("end of book requires full book/source and release verification")
+    boundary=not next_refs
+    if scope["boundary"]!=boundary:
+        raise ValueError("boundary declaration differs from the pinned Hebrew source")
+    if boundary and (book not in SCOPED_BOUNDARIES or book=="Mal"):
+        raise ValueError("boundary is not eligible for a scoped proof; require the full gate")
     sealed=args.predecessor/"release-verification.json"
     prior=args.predecessor/"corpus/index.json"
     cert=decode(sealed.read_bytes())
@@ -82,6 +86,14 @@ def execute(args):
     if test.is_file():
         run("node","pilot/demo/check-published-chapter.mjs",str(delta),str(test))
     run("python","tools/audit_pilot.py","--chapter",str(delta))
+    if boundary:
+        whole=args.work/"published-book.json"
+        index=args.destination/"index.json"
+        prove_book(args.sources,book,index,filehash(index),whole)
+        run("node","pilot/demo/check-published-chapter.mjs",str(whole))
+        run("node","pilot/demo/run-published-chapter-regressions.mjs",str(index),book)
+        run("python","tools/audit_pilot.py","--chapter",str(whole))
+        print(f"Whole-book scope proved on certified predecessor and complete native {book} output.")
     run("node","pilot/demo/corpus.test.mjs")
     if git("write-tree")!=git("rev-parse",after+"^{tree}"):
         raise ValueError("staged tree moved while verifying")

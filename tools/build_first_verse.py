@@ -441,6 +441,11 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
               and element.attrib == {"n": element.get("n")} and not list(element)
               and (element.text or "").strip() == {'U': 'We agree with both BHS 1997 and BHQ on an unexpected reading.', 'Q': 'Marks a place where we agree with BHQ against BHS in reading L.'}[element.get("n")]):
             continue  # Exact WLC editorial comparison notes, not running text or qere.
+        elif (book == "Joel" and element.tag.endswith("}note")
+              and (chapter, number) in [(1, 15), (2, 12)]
+              and element.attrib == {"n": "U"} and not list(element)
+              and (element.text or "").strip() == 'We agree with both BHS 1997 and BHQ on an unexpected reading.'):
+            continue  # Pinned WLC comparison annotations, not running Hebrew or qere.
         elif element.tag.endswith("}note") and element.get("n") in {"1", "4", "a", "c", "k", "n", "p", "q", "v"}:
             continue
         elif ((book, chapter, number) == ("1Kgs", 22, 44) and element.tag.endswith("}note")
@@ -1186,6 +1191,11 @@ def import_lxx(cache, morphology, number=1, chapter=1, paragraph=None, book="Gen
         if text.count("Ἐφράιμ ἐνεπλήσθηπρωὶ") != 1:
             raise ValueError("Unexpected Swete Hosea 7:6 joined verb and adverb")
         text = text.replace("Ἐφράιμ ἐνεπλήσθηπρωὶ", "Ἐφράιμ ἐνεπλήσθη πρωὶ")
+    if (book, chapter, number, paragraph) == ("Joel", 1, 9, None):
+        # Separate the joined verb and noun only for the attested Joel token.
+        if not text.startswith("ἐξῆρταιθυσία") or text.count("ἐξῆρταιθυσία") != 1:
+            raise ValueError("Unexpected Swete Joel 1:9 joined verb and noun")
+        text = text.replace("ἐξῆρταιθυσία", "ἐξῆρται θυσία", 1)
     chunks = text.split()
     if (book, chapter, number, paragraph) == ("Prov", 22, 17, None):
         # The pinned section siglum sits immediately before the article.
@@ -1919,6 +1929,8 @@ def build_verse(corpus, draft, words, number=1, chapter=1, paragraph=None, book=
                      and source_text.endswith("διαπορεύεσθαί"))
             and not (corpus == "lxx" and (book, chapter, number, surface) == ("Hos", 7, 6, "πρωὶ")
                      and source_text.endswith("Ἐφράιμ ἐνεπλήσθη"))
+            and not (corpus == "lxx" and (book, chapter, number, surface) == ("Joel", 1, 9, "θυσία")
+                     and source_text == "ἐξῆρται")
             and not (corpus == "lxx" and (book, chapter, number, surface) == ("Ezek", 19, 14, "θρῆνον")
                      and source_text.endswith("ἔσται εἰς"))
             and not (corpus == "lxx" and (book, chapter, number, surface) == ("Ezek", 16, 45, "θυγάτηρ")
