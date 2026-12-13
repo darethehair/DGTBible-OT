@@ -4106,3 +4106,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned, and separately reviewed 27 Hebrew MT and 27 native Swete records in 27 correspondences. Preserved the many-waters/camp contrast, the destroy/anoint wording, the differing throne and altar descriptions, and the one-versus-two goats on the second day.
 - Checked four exact written/oral variants and separately tested the repeated Hebrew forms in 43:11, the two Swete calf fragments in 43:22, and the consecration idiom’s distinct pronouns. Preserved the native measurement and clause differences without adapting either text to the other.
 - Next unfinished translation: **Ezekiel 44:1**.
+
+### Ezekiel 44 integrated
+
+- Independently translated and occurrence-aligned 31 native Hebrew MT records and 31 Swete records in 31 correspondences, then separately reviewed their wording, morphology and alignment against the pinned sources. Preserved the Hebrew completed versus Greek future entrance, the contrasting hair instructions, the Greek case involving blood, and the offerings and first produce each edition names.
+- Kept the exact written and oral forms in 44:5 and 44:24, the linked pieces of the split Greek word in 44:9, and the printed nonlexical label in Greek 44:20. Focused source, link and distinction checks passed; the complete release is gated by the deterministic builds, full audits and exact preservation of prior records.
+- Next unfinished translation: **Ezekiel 45:1**.
