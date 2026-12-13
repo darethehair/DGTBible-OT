@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   audit:
     outputs:
@@ -24,7 +25,27 @@ jobs:
           node-version: '22'
       - name: Fetch pinned sources
         run: python tools/fetch_pilot_sources.py /tmp/dgt-sources
-      - name: Build and test
+      - name: Check and assemble an eligible incremental release
+        id: incremental
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRIOR_COMMIT: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          mkdir -p preview
+          if [[ "$PRIOR_COMMIT" =~ ^[0-9a-f]{40}$ ]] &&
+             git diff --name-only --diff-filter=A "$PRIOR_COMMIT" "$GITHUB_SHA" -- pilot/release-scope/ | grep -q . &&
+             bash tools/verified_predecessor.sh "$GITHUB_REPOSITORY" "$PRIOR_COMMIT" "$RUNNER_TEMP/dgt-prior" &&
+             python tools/verify_incremental_release.py "$PRIOR_COMMIT" "$GITHUB_SHA" /tmp/dgt-sources "$RUNNER_TEMP/dgt-prior" preview/corpus "$RUNNER_TEMP/dgt-incremental"; then
+            echo "passed=yes" >> "$GITHUB_OUTPUT"
+          else
+            # Remove only unpublished partial output; run the original full gate.
+            rm -rf -- preview/corpus
+            echo "passed=no" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Full release verification and fallback
+        if: steps.incremental.outputs.passed != 'yes'
         run: |
           python tools/build_first_verse.py /tmp/dgt-sources pilot/demo/verse.json --chapter-batch
           python tools/verify_genesis_baseline.py pilot/demo/verse.json
@@ -38,6 +59,13 @@ jobs:
           python tools/audit_pilot.py pilot/demo/verse.json
           python tools/build_first_verse.py /tmp/dgt-sources /tmp/repeat.json --chapter-batch
           cmp pilot/demo/verse.json /tmp/repeat.json
+      - name: Seal the verified build for exact-commit reuse
+        env:
+          FAST_PASSED: ${{ steps.incremental.outputs.passed }}
+        run: |
+          mode=full
+          if [[ "$FAST_PASSED" == yes ]]; then mode=incremental; fi
+          python tools/release_certificate.py seal "$GITHUB_SHA" preview/corpus/index.json preview/release-verification.json --mode "$mode"
       - name: Cache pinned dictionary derivatives
         id: ot-lexicons
         uses: actions/cache@v4
@@ -57,7 +85,7 @@ jobs:
           python tools/build_leningrad_index.py preview/manuscript-engine/data
           node --check preview/manuscript-engine/leningrad.mjs
           node --check preview/manuscript-engine/viewer.mjs
-          node pilot/demo/manuscript-engine/alexandrinus.test.mjs pilot/demo/verse.json
+          node pilot/demo/manuscript-engine/alexandrinus.test.mjs
           rm preview/manuscript-engine/alexandrinus.test.mjs preview/manuscript-engine/alexandrinus-estimates.mjs
           cp pilot/demo/index.html pilot/demo/reader.mjs pilot/demo/highlight.mjs pilot/demo/version-check.js pilot/demo/offline.js pilot/demo/sw.js pilot/demo/manifest.webmanifest pilot/demo/icon.svg pilot/demo/corpus.mjs preview/
           python - <<'PY'
