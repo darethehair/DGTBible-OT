@@ -4457,3 +4457,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 10 Hebrew and 10 Swete native records in 10 correspondences. Joshua is named consistently in both witnesses. Preserved the Hebrew accuser and Greek slanderer; the doubled rebukes and clean head coverings remain occurrence-specific.
 - Retained the different clothing commands and garment descriptions, condition and court wording, access versus people moving about, Branch versus Rising, and engraving and removing guilt versus digging a pit and feeling wrongdoing. The pinned Greek wording in 3:3 remains visible with a contextual note.
 - Next unfinished translation: **Zechariah 4:1**.
+
+### Zechariah 4 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 14 Hebrew and 14 Swete records in 14 correspondences. Kept the written and oral speaker forms at 4:2, bowl versus small lamp, separate Hebrew spout counts, the two strength terms and both clauses contrasting the spirit.
+- Preserved the mountain and stone contrasts, the two separate favor occurrences, hand and number distinctions in the foundation speech, the day of small things versus small days, the tin stone and looking eyes, and the distinct olive-branch, golden conduit and oil imagery. The printed Greek anomalies remain visible and noted.
+- Next unfinished translation: **Zechariah 5:1**.
