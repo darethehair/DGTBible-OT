@@ -1,0 +1,1069 @@
+{
+  "1": {
+    "mt": {
+      "literal": "and|he brought|me|to|the|hall|and|he measured|[marks the object]|the|jambs|six|cubits|width|from|here|and|six|cubits|width|from|here|width of|the|tent",
+      "direct": "1:And|2:he brought|3:me|4:to|5:the|6:hall|7:and|8:he measured|10:the|11:jambs|:|12:six|13:cubits|14:wide|15,16:on this side|17:and|18:six|19:cubits|20:wide|21,22:on that side|,|23:the width of|24:the|25:tent|.",
+      "omit": {
+        "9": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "wa|yəḇîʾē|nî|ʾel|ha|hêḵāl|wa|yāmāḏ|ʾeṯ|hā|ʾêlîm|šēš|ʾammôṯ|rōḥaḇ|mi|pô|wə|šēš|ʾammôṯ|rōḥaḇ|mi|pô|rōḥaḇ|hā|ʾōhel",
+      "notes": [
+        "Hebrew measures the hall’s jambs and preserves its difficult closing phrase “width of the tent.” Swete measures the porch width and gives the opposite side at the start of native 41:2."
+      ]
+    },
+    "lxx": {
+      "literal": "and|he brought in|me|into|the|temple hall|where|he measured|the|porch|cubits|six|the|width|on this side",
+      "direct": "1:And|2:he brought|3:me|4:into|5:the|6:temple hall|,|7:where|8:he measured|9:the|10:porch|:|12:six|11:cubits|14:wide|15:on this side",
+      "omit": {
+        "13": "English uses the dimension as a predicate without an article"
+      },
+      "transliteration": "Kai|eisēgagen|me|eis|ton|naon|hōi|diemetrēsen|to|ailam|pēchōn|ex|to|platos|enthen",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰσάγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "ἐγώ",
+          "PRON.ACC.SG.1"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "ναός",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ὅς",
+          "REL.DAT.SG.M"
+        ],
+        [
+          "διαμετρέω",
+          "V-AAI-3S"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "Αἰλὰμ",
+          "PROPN"
+        ],
+        [
+          "πῆχυς",
+          "N.GEN.PL.M"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "πλάτος",
+          "N.NOM.SG.N"
+        ],
+        [
+          "ἔνθεν",
+          "ADV"
+        ]
+      ],
+      "notes": [
+        "The other six-cubit width continues in native Greek 41:2."
+      ],
+      "source_ref": [
+        41,
+        1,
+        null
+      ]
+    },
+    "mt_through": 2,
+    "mapping_relation": "span",
+    "mapping_provenance": "The parallel second six-cubit width is in native Greek 41:2 before the printed (2); it is in Hebrew 41:1.",
+    "lxx_continuations": [
+      {
+        "literal": "and|cubits|six|the|width of|the|porch|on this side|and|the|width of|the|gatehouse|cubits|ten|and|shoulders of|the|gatehouse|cubits|five|on this side|and|cubits|five|on this side|and|he measured|the|length of|its|cubits|forty|and|the|width|cubits|twenty",
+        "direct": "1:and|3:six|2:cubits|5:wide|6:at the|7:porch|8:on that side|.|9:And|10:the|11:width of|12:the|13:gatehouse|+:was~English supplies the copula|15:ten|14:cubits|,|16:and|17:the shoulders of|18:the|19:gatehouse|+:were~English supplies the copula|21:five|20:cubits|22:on this side|23:and|25:five|24:cubits|26:on that side|.|27:And|28:he measured|31:its|30:length|:|33:forty|32:cubits|,|34:and|35:the|36:width|,|38:twenty|37:cubits|.",
+        "omit": {
+          "4": "English uses the dimension as a predicate without an article",
+          "29": "English possessive replaces article"
+        },
+        "transliteration": "kai|pēchōn|hex|to|euros|tou|ailam|enthen|kai|to|euros|tou|pylōnos|pēchōn|deka|kai|epōmides|tou|pylōnos|pēchōn|pente|enthen|kai|pēchōn|peute|euthen|kai|diemetrēsen|to|mēkos|autou|pēchōn|tesserakonta|kai|to|euros|pēchōn|heikosi",
+        "morphology": [
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "πῆχυς",
+            "N.GEN.PL.M"
+          ],
+          [
+            "ἐκ",
+            "PREP"
+          ],
+          [
+            "ὁ",
+            "ART.ACC.SG.N"
+          ],
+          [
+            "εὖρος",
+            "N.ACC.SG.N"
+          ],
+          [
+            "ὁ",
+            "ART.GEN.SG.M"
+          ],
+          [
+            "Αἰλὰμ",
+            "PROPN"
+          ],
+          [
+            "ἔνθεν",
+            "ADV"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "ὁ",
+            "ART.ACC.SG.N"
+          ],
+          [
+            "εὖρος",
+            "N.ACC.SG.N"
+          ],
+          [
+            "ὁ",
+            "ART.GEN.SG.M"
+          ],
+          [
+            "πυλών",
+            "N-GSM"
+          ],
+          [
+            "πῆχυς",
+            "N.GEN.PL.M"
+          ],
+          [
+            "δέκα",
+            "NUM"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "ἐπωμίς",
+            "N.NOM.PL.F"
+          ],
+          [
+            "ὁ",
+            "ART.GEN.SG.M"
+          ],
+          [
+            "πυλών",
+            "N-GSM"
+          ],
+          [
+            "πῆχυς",
+            "N.GEN.PL.M"
+          ],
+          [
+            "πέντε",
+            "NUM"
+          ],
+          [
+            "ἔνθεν",
+            "ADV"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "πῆχυς",
+            "N.GEN.PL.M"
+          ],
+          [
+            "πέντε",
+            "NUM"
+          ],
+          [
+            "ἔνθεν",
+            "ADV"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "διαμετρέω",
+            "V-AAI-3S"
+          ],
+          [
+            "ὁ",
+            "ART.ACC.SG.N"
+          ],
+          [
+            "μῆκος",
+            "N.ACC.SG.N"
+          ],
+          [
+            "αὐτός",
+            "PRON.GEN.SG.M"
+          ],
+          [
+            "πῆχυς",
+            "N.GEN.PL.M"
+          ],
+          [
+            "τεσσεράκοντα",
+            "NUM"
+          ],
+          [
+            "καί",
+            "CONJ"
+          ],
+          [
+            "ὁ",
+            "ART.ACC.SG.N"
+          ],
+          [
+            "εὖρος",
+            "N.ACC.SG.N"
+          ],
+          [
+            "πῆχυς",
+            "N.GEN.PL.M"
+          ],
+          [
+            "εἴκοσι",
+            "NUM"
+          ]
+        ],
+        "notes": [
+          "The printed (2) occurs after the second porch width, which belongs to the native wrapper and carries over the first verse’s syntax."
+        ],
+        "source_ref": [
+          41,
+          2,
+          null
+        ]
+      }
+    ]
+  },
+  "2": {
+    "mt": {
+      "literal": "and|width of|the|opening|ten|cubits|and|shoulders of|the|opening|five|cubits|from|here|and|five|cubits|from|here|and|he measured|length of|its|forty|cubits|and|width|twenty|cubits",
+      "direct": "1:And|2:the width of|3:the|4:opening|+:was~English supplies the copula|5:ten|6:cubits|,|7:and|8:the shoulders of|9:the|10:opening|+:were~English supplies the copula|11:five|12:cubits|13,14:on this side|15:and|16:five|17:cubits|18,19:on that side|.|20:And|21:he measured|23:its|22:length|:|24:forty|25:cubits|,|26:and|27:the width|,|28:twenty|29:cubits|.",
+      "omit": {},
+      "transliteration": "wə|rōḥaḇ|ha|peṯaḥ|ʿeśer|ʾammôṯ|wə|ḵiṯp̄ôṯ|ha|peṯaḥ|ḥāmēš|ʾammôṯ|mi|pô|wə|ḥāmēš|ʾammôṯ|mi|pô|wa|yāmāḏ|ʾorkə|ô|ʾarbāʿîm|ʾammā|wə|rōḥaḇ|ʿeśrîm|ʾammā"
+    }
+  },
+  "3": {
+    "mt": {
+      "literal": "and|he entered|to|inside|and|he measured|jamb of|the|opening|two|cubits|and|the|opening|six|cubits|and|width of|the|opening|seven|cubits",
+      "direct": "1:And|2:he entered|3,4:inside|7:the jamb of|8:the|9:opening|5:and|6:measured|:|10:two|11:cubits|.|12:And|13:the|14:opening|+:was~English supplies the copula|15:six|16:cubits|,|17:and|18:the width of|19:the|20:opening|,|21:seven|22:cubits|.",
+      "omit": {},
+      "transliteration": "û|ḇāʾ|li|p̄ənîmā|wa|yāmāḏ|ʾêl|ha|peṯaḥ|šətayim|ʾammôṯ|wə|ha|peṯaḥ|šēš|ʾammôṯ|wə|rōḥaḇ|ha|peṯaḥ|šeḇaʿ|ʾammôṯ",
+      "notes": [
+        "Hebrew attributes seven cubits to the width of the opening; Greek gives seven on each side for its shoulders."
+      ]
+    },
+    "lxx": {
+      "literal": "and|he entered|into|the|court|the|inner|and|he measured|the|jamb of|the|opening|cubits|two|and|the|opening|cubits|six|and|the|shoulders of|the|opening|cubits|seven|on this side|and|cubits|seven|on this side",
+      "direct": "1:And|2:he entered|3:into|4:the|7:inner|5:court|8:and|9:he measured|10:the|11:jamb of|12:the|13:opening|:|15:two|14:cubits|.|16:And|17:the|18:opening|+:was~English supplies the copula|20:six|19:cubits|21:and|22:the|23:shoulders of|24:the|25:opening|+:were~English supplies the copula|27:seven|26:cubits|28:on this side|29:and|31:seven|30:cubits|32:on that side|.",
+      "omit": {
+        "6": "English uses one article with the prenominal adjective"
+      },
+      "transliteration": "kai|eisēlthen|eis|tēn|aulēn|tēn|esōteran|kai|diemetrēsen|to|hail|tou|thyrōmatos|pēchōn|dyo|kai|to|thyrōma|pēchōn|hex|kai|tas|epōmidas|tou|thyrōmatos|pēchōn|hepta|enthen|kai|pēchōn|hepta|enthen",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εἰσέρχομαι",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "εἰς",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "αὐλή",
+          "N.ACC.SG.F"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ἐσώτερος",
+          "ADJ.ACC.SG.F"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "διαμετρέω",
+          "V-AAI-3S"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "αἴλ",
+          "INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "θύρωμα",
+          "N.GEN.SG.N"
+        ],
+        [
+          "πῆχυς",
+          "N.GEN.PL.M"
+        ],
+        [
+          "δύο",
+          "NUM"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "θύρωμα",
+          "N-ASN"
+        ],
+        [
+          "πῆχυς",
+          "N.GEN.PL.M"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.F"
+        ],
+        [
+          "ἐπωμίς",
+          "N.ACC.PL.F"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "θύρωμα",
+          "N.GEN.SG.N"
+        ],
+        [
+          "πῆχυς",
+          "N.GEN.PL.M"
+        ],
+        [
+          "ἑπτά",
+          "NUM"
+        ],
+        [
+          "ἔνθεν",
+          "ADV"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πῆχυς",
+          "N.GEN.PL.M"
+        ],
+        [
+          "ἑπτά",
+          "NUM"
+        ],
+        [
+          "ἔνθεν",
+          "ADV"
+        ]
+      ],
+      "source_ref": [
+        41,
+        3,
+        null
+      ]
+    }
+  },
+  "4": {
+    "mt": {
+      "literal": "and|he measured|[marks the object]|length of|its|twenty|cubits|and|width|twenty|cubits|to|front of|the|hall|and|he said|to|me|this|holy place of|the|holy things",
+      "direct": "1:And|2:he measured|5:its|4:length|:|6:twenty|7:cubits|,|8:and|9:the width|,|10:twenty|11:cubits|12,13:in front of|14:the|15:hall|.|16:And|17:he said|18:to|19:me|,|“|20:This|+:is~English supplies the copula|21:the Holy|+:of~English introduces the dependent superlative|22,23:Holies|.”",
+      "omit": {
+        "3": "Direct-object marker not separately expressed in English"
+      },
+      "transliteration": "wa|yāmāḏ|ʾeṯ|ʾorkə|ô|ʿeśrîm|ʾammā|wə|rōḥaḇ|ʿeśrîm|ʾammā|ʾel|pənê|ha|hêḵāl|wa|yyōʾmer|ʾēla|y|zeh|qōḏeš|ha|qŏḏāšîm",
+      "notes": [
+        "Hebrew has twenty by twenty cubits here. Swete gives the doors’ length as forty cubits, their width twenty, and retains the designation Holy of Holies."
+      ]
+    },
+    "lxx": {
+      "literal": "and|he measured|the|length of|the|doors|cubits|forty|and|width|cubits|twenty|toward|face of|the|temple hall|and|he said|this|the|holy place of|the|holy things",
+      "direct": "1:And|2:he measured|3:the|4:length of|5:the|6:doors|:|8:forty|7:cubits|,|9:and|10:the width|,|12:twenty|11:cubits|13,14:in front of|15:the|16:temple hall|.|17:And|18:he said|,|“|19:This|+:is~English supplies the copula|20:the|21:Holy of|22,23:Holies|.”",
+      "omit": {},
+      "transliteration": "kai|diemetrēsen|to|mēkos|tōn|thyrōn|pēchōn|tesserakonta|kai|euros|pēchōn|heikosi|kata|prosōpon|tou|naou|kai|eipen|Touto|to|hagion|tōn|hagiōn",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "διαμετρέω",
+          "V-AAI-3S"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "μῆκος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "θύρα",
+          "N.GEN.PL.F"
+        ],
+        [
+          "πῆχυς",
+          "N.GEN.PL.M"
+        ],
+        [
+          "τεσσεράκοντα",
+          "NUM"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "εὖρος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "πῆχυς",
+          "N.GEN.PL.M"
+        ],
+        [
+          "εἴκοσι",
+          "NUM"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "πρόσωπον",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "ναός",
+          "N.GEN.SG.M"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "λέγω",
+          "V.AOR.ACT.IND.3SG"
+        ],
+        [
+          "οὗτος",
+          "DEM.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "ἅγιος",
+          "ADJ.NOM.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "ἅγιος",
+          "ADJ.GEN.PL.N"
+        ]
+      ],
+      "source_ref": [
+        41,
+        4,
+        null
+      ]
+    }
+  },
+  "5": {
+    "mt": {
+      "literal": "and|he measured|wall of|the|house|six|cubits|and|width of|the|side room|four|cubits|around|around|of the|house|around",
+      "direct": "1:And|2:he measured|3:the wall of|4:the|5:house|:|6:six|7:cubits|.|8:And|9:the width of|10:the|11:side room|+:was~English supplies the copula|12:four|13:cubits|14,15:all around|16:of the|17:house|18:around|.",
+      "omit": {},
+      "transliteration": "wa|yāmāḏ|qîr|ha|bayiṯ|šēš|ʾammôṯ|wə|rōḥaḇ|ha|ṣṣēlāʿ|ʾarbaʿ|ʾammôṯ|sāḇîḇ|sāḇîḇ|la|bayiṯ|sāḇîḇ"
+    },
+    "lxx": {
+      "literal": "and|he measured|the|wall of|the|house|cubits|six|and|the|width of|the|side room|cubits|four|around",
+      "direct": "1:And|2:he measured|3:the|4:wall of|5:the|6:house|:|8:six|7:cubits|,|9:and|10:the|11:width of|12:the|13:side room|,|15:four|14:cubits|16:around|.",
+      "omit": {},
+      "transliteration": "kai|diemetrēsen|ton|toichon|tou|oikou|pēchōn|hex|kai|to|euros|tēs|pleuras|pēchōn|tessarōn|kyklothen",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "διαμετρέω",
+          "V-AAI-3S"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.M"
+        ],
+        [
+          "τοῖχος",
+          "N.ACC.SG.M"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "πῆχυς",
+          "N.GEN.PL.M"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "εὖρος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "πλευρά",
+          "N.GEN.SG.F"
+        ],
+        [
+          "πῆχυς",
+          "N.GEN.PL.M"
+        ],
+        [
+          "τέσσαρες",
+          "NUM"
+        ],
+        [
+          "κυκλόθεν",
+          "ADV"
+        ]
+      ],
+      "source_ref": [
+        41,
+        5,
+        null
+      ]
+    }
+  },
+  "6": {
+    "mt": {
+      "literal": "and|the|side rooms|side room|to|side room|three|and|thirty|times|and|coming|in the|wall|which|for the|house|for the|side rooms|around|around|to|be|supported|and|not|they would be|supported|in|wall of|the|house",
+      "direct": "1:And|2:the|3:side rooms|+:were~English supplies the copula|4:side room|5:beside|6:side room|,|9:thirty|8:and|7:three|10:times|,|11:and|12:coming|13:in the|14:wall|15:which|+:was~English supplies the relative-clause copula|16:for the|17:house|18:for the|19:side rooms|20,21:all around|,|22:to|23:be|24:supported|,|25:and|27:they would|26:not|27:be|28:supported|29:in|30:the wall of|31:the|32:house|.",
+      "omit": {},
+      "transliteration": "wə|ha|ṣṣəlāʿôṯ|ṣēlāʿ|ʾel|ṣēlāʿ|šālôš|û|šəlōšîm|pəʿāmîm|û|ḇāʾôṯ|ba|qîr|ʾăšer|la|bayiṯ|la|ṣṣəlāʿôṯ|sāḇîḇ|sāḇîḇ|li|hyôṯ|ʾăḥûzîm|wə|lōʾ|yihyû|ʾăḥûzîm|bə|qîr|ha|bāyiṯ",
+      "notes": [
+        "The MT has “three and thirty times”; Swete prints thirty, three times, twice, preserving a different and difficult count. Both describe supports not gripping the house wall itself."
+      ]
+    },
+    "lxx": {
+      "literal": "and|side rooms|side room|upon|side room|thirty|three times|twice|and|space|in|the|wall|of the|house|at|the|side rooms|around|the|to be|for the|ones grasping|to see|so that|the|beside|every|not|they may touch|the|walls|of the|house",
+      "direct": "1:And|2:side rooms|+:were~English supplies the copula|3:side room|4:upon|5:side room|,|6:thirty|,|7:three times|,|8:twice|.|9:And|21:there was|10:space|11:in|12:the|13:wall|14:of the|15:house|16:at|17:the|18:side rooms|19:around|,|22,23:for those grasping|24:to see|25:so that|28:every|26:part|27:beside|29:without|30:touching|31:the|32:walls|33:of the|34:house|.",
+      "omit": {
+        "20": "English does not use the article of the Greek articulated infinitive"
+      },
+      "transliteration": "kai|pleura|pleuron|epi|pleuron|triakonta|tris|dis|kai|diastēma|en|tōi|toichōi|tou|oikou|en|tois|pleurois|kyklōi|tou|einai|tois|epilambanomenois|orain|hopōs|to|para|pan|mē|aptōntai|tōn|toichaōn|tou|oikou",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "πλευρά",
+          "N.ACC.PL.N"
+        ],
+        [
+          "πλευρόν",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "πλευρόν",
+          "N.ACC.SG.N"
+        ],
+        [
+          "τριάκοντα",
+          "NUM"
+        ],
+        [
+          "τρίς",
+          "ADV"
+        ],
+        [
+          "δίς",
+          "ADV"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "διάστημα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "τοῖχος",
+          "N-DSM"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ἐν",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "πλευρόν",
+          "N.DAT.PL.N"
+        ],
+        [
+          "κύκλῳ",
+          "ADV"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "εἰμί",
+          "V.PRES.ACT.INF"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.PL.N"
+        ],
+        [
+          "ἐπιλαμβάνομαι",
+          "V-PMP-DPN"
+        ],
+        [
+          "ὁράω",
+          "V.PRES.ACT.INF"
+        ],
+        [
+          "ὅπως",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "παρά",
+          "PREP"
+        ],
+        [
+          "πᾶς",
+          "ADJ.ACC.SG.N"
+        ],
+        [
+          "μή",
+          "PARTICLE"
+        ],
+        [
+          "ἅπτω",
+          "V-PMS-3P"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "τοῖχος",
+          "N-GPM"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ]
+      ],
+      "notes": [
+        "The placement of “to see” and the wording of the side supports are difficult in this pinned text; the literal layer retains their original order."
+      ],
+      "source_ref": [
+        41,
+        6,
+        null
+      ]
+    }
+  },
+  "7": {
+    "mt": {
+      "literal": "and|it widened|and|it wound upward|to|up|~Directional ending|to|up|~Directional ending|for the|side rooms|for|winding circuit of|the|house|to|up|~Directional ending|to|up|~Directional ending|around|around|for the|house|upon|so|width|for the|house|to|up|~Directional ending|and|thus|the|lower|one would go up|to|the|upper|by the|middle",
+      "direct": "1:And|2:it widened|3:and|4:it wound upward|5,6:higher|8,9:and higher|11:for the|12:side rooms|,|13:for|14:the winding circuit of|15:the|16:house|+:went~English supplies the spatial predicate|17,18:higher|20,21:and higher|23,24:all around|25:for the|26:house|.|27,28:Therefore|+:there was~English supplies the existential construction|29:more width|30:for the|31:house|32,33:higher up|,|35:and|36:thus|39:one could go up|+:from~English supplies the starting point of the ascent|37:the|38:lower|40:to|41:the|42:upper|43:by the|44:middle|.",
+      "omit": {
+        "7": "Directional ending",
+        "10": "Directional ending",
+        "19": "Directional ending",
+        "22": "Directional ending",
+        "34": "Directional ending"
+      },
+      "transliteration": "wə|rāḥăḇāh|wə|nāsəḇāh|lə|maʿlā|h|lə|maʿlā|h|la|ṣṣəlāʿôṯ|kî|mûsaḇ|ha|bayiṯ|lə|maʿlā|h|lə|maʿlā|h|sāḇîḇ|sāḇîḇ|la|bayiṯ|ʿal|kēn|rōḥaḇ|la|bayiṯ|lə|māʿlā|h|wə|ḵēn|ha|taḥtônāh|yaʿăle|ʿal|hā|ʿelyônâ|la|tîḵônā",
+      "notes": [
+        "Hebrew repeats the upward movement and has lower, middle, and upper levels. The compressed description does not fix the exact path of the stair."
+      ]
+    },
+    "lxx": {
+      "literal": "and|the|width of|the|upper part|of the|side rooms|according to|the|projection|from|the|wall|toward|the|upper part|around|the|house|so that|it might widen|above|and|from|the|lower parts|they might ascend|to|the|upper rooms|and|from|the|ledges|to|the|three-storied rooms",
+      "direct": "1:And|2:the|3:width of|4:the|5:upper part|6:of the|7:side rooms|+:was~English supplies the copula|8:according to|9:the|10:projection|11:from|12:the|13:wall|14:toward|15:the|16:upper part|17:around|18:the|19:house|,|20:so that|21:it might widen|22:above|,|23:and|27:they might ascend|24:from|25:the|26:lower parts|28:to|29:the|30:upper rooms|31:and|32:from|33:the|34:ledges|35:to|36:the|37:three-storied rooms|.",
+      "omit": {},
+      "transliteration": "kai|to|euros|tēs|anōteras|tōn|pleurōn|kata|to|prosthema|ek|tou|toichou|pros|tēn|anōteran|kyklōi|tou|oikou|hopōs|diaplatynētai|anōthen|kai|ek|tōn|katōthen|anabainōsin|epi|ta|hyperōia|kai|ek|tōn|geisōn|epi|ta|triōropha",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "εὖρος",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.F"
+        ],
+        [
+          "ἀνώτερος",
+          "A-GSF"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "πλευρά",
+          "N.GEN.PL.F"
+        ],
+        [
+          "κατά",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "πρόσθεμα",
+          "N.NOM.SG.N"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "τοῖχος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "πρός",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.F"
+        ],
+        [
+          "ἀνώτερος",
+          "A-ASF"
+        ],
+        [
+          "κύκλῳ",
+          "ADV"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὅπως",
+          "CONJ"
+        ],
+        [
+          "διαπλατύνω",
+          "V-PPS-3S"
+        ],
+        [
+          "ἄνωθεν",
+          "ADV"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "κάτωθεν",
+          "ADV"
+        ],
+        [
+          "ἀναβαίνω",
+          "V-PAS-3P"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "ὑπερῷον",
+          "N.ACC.PL.N"
+        ],
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "γεισῶν",
+          "PROPN"
+        ],
+        [
+          "ἐπί",
+          "PREP"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.PL.N"
+        ],
+        [
+          "τριώροφος",
+          "ADJ.ACC.PL.N"
+        ]
+      ],
+      "source_ref": [
+        41,
+        7,
+        null
+      ]
+    }
+  },
+  "8": {
+    "mt": {
+      "literal": "and|I saw|for the|house|raised height|around|around|foundations of|the|side rooms|full measure of|the|reed|six|cubits|to the joint",
+      "direct": "1:And|2:I saw|5:a raised platform|6,7:all around|3:for the|4:house|.|8:The foundations of|9:the|10:side rooms|+:were~English supplies the copula|11:the full measure of|12:the|13:reed|,|14:six|15:cubits|16:to the joint|.",
+      "omit": {},
+      "transliteration": "wə|rāʾîṯî|la|bayiṯ|gōḇah|sāḇîḇ|sāḇîḇ|mysḏwṯ|ha|ṣṣəlāʿôṯ|məlō|ha|qāneh|šēš|ʾammôṯ|ʾaṣṣîlāh",
+      "notes": [
+        "The MT oral reading has “foundations.” Its last noun is difficult and is read here as the joint or offset. Compare Swete’s explicit spacing and measuring-reed wording."
+      ],
+      "export_readings": true
+    },
+    "lxx": {
+      "literal": "and|the|threshold|of the|house|height|around|space of|the|side rooms|equal|to the|reed|cubits|six|spaces",
+      "direct": "1:And|2:the|3:threshold|4:of the|5:house|+:was~English supplies the copula|6:elevated|7:all around|.|8:The space of|9:the|10:side rooms|+:was~English supplies the copula|11:equal|12:to the|13:reed|:|15:six|14:cubits|16:in the spaces|.",
+      "omit": {},
+      "transliteration": "kai|to|thrael|tou|oikou|ypsos|kyklōi|diastēma|tōn|pleurōn|ison|tōi|kalamōi|pēcheōn|ex|diastēmata",
+      "morphology": [
+        [
+          "καί",
+          "CONJ"
+        ],
+        [
+          "ὁ",
+          "ART.ACC.SG.N"
+        ],
+        [
+          "θραέλ",
+          "INDECL"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.SG.M"
+        ],
+        [
+          "οἶκος",
+          "N.GEN.SG.M"
+        ],
+        [
+          "ὕψος",
+          "N.NOM.SG.N"
+        ],
+        [
+          "κύκλῳ",
+          "ADV"
+        ],
+        [
+          "διάστημα",
+          "N.ACC.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.GEN.PL.M"
+        ],
+        [
+          "πλευρά",
+          "N.GEN.PL.F"
+        ],
+        [
+          "ἴσος",
+          "ADJ.NOM.SG.N"
+        ],
+        [
+          "ὁ",
+          "ART.DAT.SG.N"
+        ],
+        [
+          "κάλαμος",
+          "N-DSM"
+        ],
+        [
+          "πῆχυς",
+          "N.GEN.PL.M"
+        ],
+        [
+          "ἐκ",
+          "PREP"
+        ],
+        [
+          "διάστημα",
+          "N-NPN"
+        ]
+      ],
+      "notes": [
+        "The printed θραὲλ is an obscure architectural term, rendered provisionally as “threshold.”"
+      ],
+      "source_ref": [
+        41,
+        8,
+        null
+      ]
+    }
+  }
+}
