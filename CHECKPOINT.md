@@ -4487,3 +4487,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed 23 Hebrew and 23 Swete records in 23 correspondences. Preserved the differences in the return to Zion, the children and elders, extraordinary versus impossible, and the Hebrew people dwelling versus the Lord encamping in Swete.
 - Retained the foundation and wages distinctions, the seed of peace versus showing peace, each of the three crop and dew provisions and four numbered fasts, one city to another versus five cities converging on one, and the singular/plural address contrast in 8:23. The causative inheritance verbs in 8:12 take a deliberately explicit English phrase, reviewed separately in both editions.
 - Next unfinished translation: **Zechariah 9:1**.
+
+### Zechariah 9 integrated
+
+- Independently translated, occurrence-aligned and separately reviewed 17 Hebrew and 17 Swete native records in 17 correspondences. Preserved Hadrach versus Sedrach, resting place versus sacrifice, shame and birth descriptions, singular versus plural cleansing pronouns, and the different descriptions of the leader in Judah.
+- Kept the king’s passive or active deliverance terminology and distinct mount descriptions, the two Hebrew sea occurrences, the speaker change in the prisoner release, hope versus gathering, the differing storm and stones, and new versus fragrant wine. Retained and annotated the Swete diplomatic oddities without changing the source display.
+- Next unfinished translation: **Zechariah 10:1**.
