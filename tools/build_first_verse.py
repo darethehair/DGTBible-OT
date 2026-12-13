@@ -469,6 +469,16 @@ def import_mt(cache, number=1, chapter=1, book="Gen"):
               and element.attrib == {"n": "U"} and not list(element)
               and (element.text or "").strip() == 'We agree with both BHS 1997 and BHQ on an unexpected reading.'):
             continue  # Exact WLC comparison notes, not running words.
+        elif (book == 'Mic' and element.tag.endswith("}note") and not list(element)
+              and element.attrib == {"n": element.get("n")}
+              and (chapter, number, element.get("n"), (element.text or "").strip()) in {
+                  (1, 15, 'Q', 'Marks a place where we agree with BHQ against BHS in reading L.'),
+                  (3, 7, 'C', 'We read one or more accents in L differently from BHQ.'),
+                  (5, 7, 'Q', 'Marks a place where we agree with BHQ against BHS in reading L.'),
+                  (6, 3, 'Q', 'Marks a place where we agree with BHQ against BHS in reading L.'),
+                  (7, 3, 'Q', 'Marks a place where we agree with BHQ against BHS in reading L.'),
+              }):
+            continue  # Exact printed-edition comparison notes; no running source words.
         elif element.tag.endswith("}note") and element.get("n") in {"1", "4", "a", "c", "k", "n", "p", "q", "v"}:
             continue
         elif ((book, chapter, number) == ("1Kgs", 22, 44) and element.tag.endswith("}note")
