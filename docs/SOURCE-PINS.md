@@ -356,3 +356,7 @@ In native Swete Amos 6:10, `καὶλήμψονται` remains joined in the dis
 The [OSHB WLC Obadiah](https://github.com/openscriptures/morphhb/blob/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Obad.xml) is Git blob `17496d001587f142484239a7337380c68a30e77e`, public-domain Hebrew with CC BY 4.0 annotations. The [First1KGreek Swete Obadiah](https://github.com/OpenGreekAndLatin/First1KGreek/blob/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg040/tlg0527.tlg040.1st1K-grc1.xml) is Git blob `965c3866a6fe9c75f53265a803776d31a156334d`, 1905 volume III, CC BY-SA 4.0 transcription. SHA-256 pins are in the manifest. The reader retains each edition’s independent native verse references.
 
 The three exact Q/U/C comparison notes in the pinned Obadiah Hebrew text (1:1, 1:17, 1:18) remain non-running annotations. The actual written/oral distinction at 1:11 is preserved separately.
+
+## Jonah source lock
+
+The [OSHB WLC Jonah](https://github.com/openscriptures/morphhb/blob/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Jonah.xml) is Git blob `158c18ecbf3026fa845105d34b8766d89bcd039e`, public-domain Hebrew with CC BY 4.0 annotations. The [First1KGreek Swete Jonah](https://github.com/OpenGreekAndLatin/First1KGreek/blob/eb81494731fd632f582c4b94634127bdbd596b43/data/tlg0527/tlg041/tlg0527.tlg041.1st1K-grc1.xml) is Git blob `189ca0ca03993390bdd2e696da04594c26d00cfc`, 1905 volume III, CC BY-SA 4.0 transcription. SHA-256 pins are in the manifest. The reader retains each edition’s independent native verse references.
