@@ -4237,3 +4237,9 @@ Whole-book boundary: all 34 chapters of Deuteronomy are complete as reviewed exp
 - Independently translated, occurrence-aligned and separately reviewed native Hebrew Joel 2:1–27 and Swete 2:1–27: 54 records and 27 exact correspondences. Swete 2:28–32 remains for Hebrew Joel 3:1–5.
 - Kept the coming-versus-present day, Eden versus a garden of delight, porch-and-altar versus altar-base setting, early rain versus food for righteousness, and the first- versus third-person repayment promise. Preserved the uncertain reading in Hebrew 2:23 in a translation note. The two Hebrew days and the two early-rain occurrences highlight separately.
 - Next unfinished translation: **Joel 3:1**.
+
+### Joel native chapter 3 integrated (ends canonical Joel 2)
+
+- Independently translated, occurrence-aligned and separately reviewed five Hebrew and five Greek native records with five correspondences: Hebrew Joel 3:1–5 pairs to Swete 2:28–32, preserving both numbering systems. Swete begins its native chapter 3 at Hebrew Joel 4:1.
+- Preserved the Spirit as the Hebrew direct object versus Swete’s “from my Spirit,” the differing servant possessives, columns versus vapor, and the survivors versus those bringing good news. Each of the three occurrences of the divine name or title in the closing verse highlights separately.
+- Next unfinished translation: **Joel 4:1**.
