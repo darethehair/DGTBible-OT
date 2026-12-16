@@ -12,6 +12,8 @@ Two independent direct English translations. Eight interactive text layers. Anci
 
 </div>
 
+> **Now part of DirectBible!** The unified Old and New Testament study Bible is available at [**DirectBible — open the live app →**](https://darethehair.github.io/DirectBible/). This original reader remains available as a historical project; ongoing unified development takes place in [DirectBible on GitHub](https://github.com/darethehair/DirectBible).
+
 DGTBible-OT is a free, open-source study Bible for readers who want to examine Scripture beyond a single English translation. Compare the Hebrew Masoretic Text (including Biblical Aramaic) with the Greek Septuagint, see how individual source words correspond to English, and explore the ancient manuscripts themselves.
 
 > **Translation coverage is complete:** all 39 books are available as reviewed experimental drafts, not a formally certified Bible translation.
